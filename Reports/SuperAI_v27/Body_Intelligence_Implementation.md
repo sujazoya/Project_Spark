@@ -1,0 +1,10 @@
+# Body intelligence implementation
+
+- The existing native performer requests adaptive admission after a real tool route supplies an authorized action and a live target. The body rejects admission during emergency stop or recovery. Tool-specific reach and collision checks still run on the native path.
+- The native route prefers stationary original-hand reach where both contacts are available. The flagged board routes can look for a grounded two-contact stance before using a separate pickup stance. Rejected live detour waypoints are excluded from subsequent searches. Stance and carry searches reuse a bounded set of NavMesh corner buffers.
+- The arm owner filters held board cable motion against the existing lead envelope. Grip targets, shoulder detours, and wrist corrections must fit that envelope. Native cable simulation and the Wire Tool validate actual cable geometry at runtime.
+- Board release preparation checks the detached hand's lift before destination registration. Ground and hover searches can check the original arm's predicted rest pose on boards that request withdrawal planning. Recovery can coordinate the wrist and elbow through paired waypoints, with live pose checks through the final fold and return to rest.
+- Recovery of an interrupted native right-arm action tracks that arm. The explicit return-to-idle and emergency commands can request both arms to recover. An emergency latch clears after the arms report rest and Spark Live receives acknowledgment. A timed-out recovery publishes the native diagnostic while keeping the hold active.
+- Existing mechanical articulation fades the cyan joint emission as the original arm starts and recovers. Lower Android quality tiers use fewer sleeve stages and tube sides. The visual tier leaves native motion and electrical constraints unchanged.
+
+The current native wire, shelf, and lever adapters use the right hand. The left hand remains available to the original arm system. This revision leaves generalized tool hand selection, bilateral transfer, dynamic balance, and whole-body trajectory certification open.

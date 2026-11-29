@@ -1,0 +1,30 @@
+2026-11-29T17:17:54.4616299+05:30 PLAN Level_54_Layout | 45853FBBF1F33B091ED556E7479F59E522F90A7789A8EB9DA2588FD5BECAB5ED | Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel54Critical.cs#Wires | official goals 6
+2026-11-29T17:17:54.4616299+05:30 DEPENDENCY wire-001 NativeWire SUPPLY_POS → CTRL_POS  requires []
+2026-11-29T17:17:54.4616299+05:30 DEPENDENCY wire-002 NativeWire SUPPLY_NEG → CTRL_GND  requires [wire-001]
+2026-11-29T17:17:54.4616299+05:30 DEPENDENCY wire-003 NativeWire SUPPLY_POS → MDRV_POS  requires [wire-002]
+2026-11-29T17:17:54.4616299+05:30 DEPENDENCY wire-004 NativeWire SUPPLY_NEG → MDRV_GND  requires [wire-003]
+2026-11-29T17:17:54.4626774+05:30 DEPENDENCY wire-005 NativeWire SUPPLY_POS → XS_POS  requires [wire-004]
+2026-11-29T17:17:54.4626774+05:30 DEPENDENCY wire-006 NativeWire SUPPLY_NEG → XS_GND  requires [wire-005]
+2026-11-29T17:17:54.4626774+05:30 DEPENDENCY wire-007 NativeWire SUPPLY_POS → YS_POS  requires [wire-006]
+2026-11-29T17:17:54.4626774+05:30 DEPENDENCY wire-008 NativeWire SUPPLY_NEG → YS_GND  requires [wire-007]
+2026-11-29T17:17:54.4636760+05:30 DEPENDENCY wire-009 NativeWire SUPPLY_POS → DDRV_POS  requires [wire-008]
+2026-11-29T17:17:54.4636760+05:30 DEPENDENCY wire-010 NativeWire SUPPLY_NEG → DDRV_GND  requires [wire-009]
+2026-11-29T17:17:54.4636760+05:30 DEPENDENCY wire-011 NativeWire CTRL_MOTOR_PWM → MDRV_PWM  requires [wire-010]
+2026-11-29T17:17:54.4636760+05:30 DEPENDENCY wire-012 NativeWire MDRV_MPOS → MOTOR_POS  requires [wire-011]
+2026-11-29T17:17:54.4636760+05:30 DEPENDENCY wire-013 NativeWire MDRV_MNEG → MOTOR_NEG  requires [wire-012]
+2026-11-29T17:17:54.4636760+05:30 DEPENDENCY wire-014 NativeWire XS_OUT → CTRL_X_IN  requires [wire-013]
+2026-11-29T17:17:54.4636760+05:30 DEPENDENCY wire-015 NativeWire YS_OUT → CTRL_Y_IN  requires [wire-014]
+2026-11-29T17:17:54.4647812+05:30 DEPENDENCY wire-016 NativeWire ENC_A → CTRL_ENC_A  requires [wire-015]
+2026-11-29T17:17:54.4647812+05:30 DEPENDENCY wire-017 NativeWire ENC_B → CTRL_ENC_B  requires [wire-016]
+2026-11-29T17:17:54.4647812+05:30 DEPENDENCY wire-018 NativeWire ENC_Z → CTRL_ENC_Z  requires [wire-017]
+2026-11-29T17:17:54.4647812+05:30 DEPENDENCY wire-019 NativeWire CTRL_DAMP_CMD → DDRV_CMD  requires [wire-018]
+2026-11-29T17:17:54.4647812+05:30 DEPENDENCY wire-020 NativeWire DDRV_ACTPOS → DAMP_POS  requires [wire-019]
+2026-11-29T17:17:54.4647812+05:30 DEPENDENCY wire-021 NativeWire DDRV_ACTNEG → DAMP_NEG  requires [wire-020]
+2026-11-29T17:17:54.4647812+05:30 DEPENDENCY wire-022 NativeWire GUARD_NC → CTRL_SAFE_IN  requires [wire-021]
+2026-11-29T17:17:54.4647812+05:30 DEPENDENCY official-evaluation VerifyObjective  →  level_54 requires [wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,wire-008,wire-009,wire-010,wire-011,wire-012,wire-013,wire-014,wire-015,wire-016,wire-017,wire-018,wire-019,wire-020,wire-021,wire-022]
+2026-11-29T17:17:54.7608730+05:30 LIVE native player tool CircuitWire , initial electrical evaluation current=False
+2026-11-29T17:17:54.8459763+05:30 SPARK Turn the virtual power output OFF before AI wiring.
+2026-11-29T17:17:54.8459763+05:30 STOP Spark Live dispatch | System.InvalidOperationException: Turn the virtual power output OFF before AI wiring.
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.VerifyLevel (System.Int32 number, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkNativeWireCinematic performer, ProjectSpark.SparkV5.Pro.SparkAINativeSignalWirePort port, System.Reflection.FieldInfo seam, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawSourceDiscovery discovery, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification+Result result, System.Action`1[T] log) [0x008ea] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:242 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Verify (System.Int32[] levels, System.Action`1[T] batchLog, System.String folder) [0x003f3] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:123 
+2026-11-29T17:17:54.8459763+05:30 Blocked | 0/22 original-hand registrations | 0 verified controller actions | official 0/6 | Spark Live dispatch | Turn the virtual power output OFF before AI wiring. | Campaign checkpoint unchanged

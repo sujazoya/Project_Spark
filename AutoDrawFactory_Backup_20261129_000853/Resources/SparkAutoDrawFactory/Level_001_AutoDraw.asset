@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: Level_001_AutoDraw
+  m_EditorClassIdentifier: Assembly-CSharp:ProjectSpark.AutoDrawFactory:SparkAutoDrawPlan
+  levelNumber: 1
+  layoutName: Level_01_Layout
+  sourceRevision: 8bec7342c16fdf2874fce0eaf5ac55d36e7e901cd754742b6aae0ed23c561e30
+  reviewedRevision: 
+  authoredSourceGuid: 
+  state: 1
+  steps:
+  - id: wire_001
+    action: 0
+    fromId: Battery_positive
+    toId: Register_Input
+    targetId: 
+    evidence: 'Assets/Resources/SparkNativeWirePlans/Level_001_NativeWiring_Reviewed.asset#Wires[0]'
+    dependsOn: 
+  - id: wire_002
+    action: 0
+    fromId: Register_Output
+    toId: LED_Anode
+    targetId: 
+    evidence: 'Assets/Resources/SparkNativeWirePlans/Level_001_NativeWiring_Reviewed.asset#Wires[1]'
+    dependsOn: wire_001
+  - id: wire_003
+    action: 0
+    fromId: Battery_negative
+    toId: LED_Cathode
+    targetId: 
+    evidence: 'Assets/Resources/SparkNativeWirePlans/Level_001_NativeWiring_Reviewed.asset#Wires[2]'
+    dependsOn: wire_002

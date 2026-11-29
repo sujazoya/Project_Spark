@@ -1,0 +1,35 @@
+{
+    "schemaVersion": 1,
+    "levelNumber": 1,
+    "layoutName": "Level_01_Layout",
+    "recordedUtc": "",
+    "wires": [
+        {
+            "fromId": "Battery_positive",
+            "toId": "Register_Input"
+        },
+        {
+            "fromId": "Register_Output",
+            "toId": "LED_Anode"
+        },
+        {
+            "fromId": "Battery_negative",
+            "toId": "LED_Cathode"
+        }
+    ],
+    "registrationControls": [],
+    "replacement": {
+        "slotId": "",
+        "inputId": "",
+        "outputId": "",
+        "supplyId": "",
+        "switchId": "",
+        "graspBand": "",
+        "resistanceOhms": 0
+    },
+    "boardProcedure": 0,
+    "kelvinProcedure": false,
+    "workstationProcedure": false,
+    "completionSupplyId": "PowerSupply_01",
+    "isolateSupplyBeforeWiring": true
+}

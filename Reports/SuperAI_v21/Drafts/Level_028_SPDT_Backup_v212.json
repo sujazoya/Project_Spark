@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "level": 28,
+  "layout": "Level_28_Layout",
+  "approvalStatus": "UNAPPROVED DRAFT",
+  "validation": "Authored table and serialized declarations checked. Live bindings, phase evaluator and original-hand replay pending.",
+  "evidence": {
+    "Game-Creations/Level Creations/Level-28/Level28_Full_Design.md": "B43A40713F7BEE574DAA7C1AB1FFFA41EBDD420FAD2E9C298B16A15344E62199",
+    "Game-Creations/Level Creations/Level-28/Level28_Exact_Wiring.csv": "BC71EA8AABC0B27F49B729B3503ABCEF57A3FAD103EA08F4C3DF8F5DC212A4F6",
+    "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_28_Layout/Level_28.asset": "674513664904321CE7A12057572D4160901CA46ABF98F177884A53E31545224D",
+    "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_28_Layout/Level_28_Layout.prefab": "AF41C9DE3FDB0E57004700EE15440210C95FF6DAE7AC1C307039917529484836"
+  },
+  "workstations": [
+    {
+      "slot": "Slot_01",
+      "componentId": "D_PROTECT_Component",
+      "terminalIds": [
+        "D_PROTECT_Anode",
+        "D_PROTECT_Cathode"
+      ]
+    },
+    {
+      "slot": "Slot_02",
+      "componentId": "R_CHARGE_Component",
+      "terminalIds": [
+        "R_CHARGE_Input",
+        "R_CHARGE_Output"
+      ]
+    },
+    {
+      "slot": "Slot_03",
+      "componentId": "C_BACKUP_Component",
+      "terminalIds": [
+        "C_BACKUP_Positive",
+        "C_BACKUP_Negative"
+      ]
+    },
+    {
+      "slot": "Slot_04",
+      "componentId": "R_LED_Component",
+      "terminalIds": [
+        "R_LED_Input",
+        "R_LED_Output"
+      ]
+    },
+    {
+      "slot": "Slot_05",
+      "componentId": "R_BLEED_Component",
+      "terminalIds": [
+        "R_BLEED_Input",
+        "R_BLEED_Output"
+      ]
+    }
+  ],
+  "selector": {
+    "terminals": [
+      "SPDT_A",
+      "SPDT_COM",
+      "SPDT_B"
+    ],
+    "branches": [
+      "SPDT_COM_A",
+      "SPDT_COM_B"
+    ]
+  },
+  "wires": [
+    {
+      "id": "W01",
+      "fromId": "Battery_positive",
+      "toId": "SwitchInput"
+    },
+    {
+      "id": "W02",
+      "fromId": "SwitchOutput",
+      "toId": "D_PROTECT_Anode"
+    },
+    {
+      "id": "W03",
+      "fromId": "D_PROTECT_Cathode",
+      "toId": "R_CHARGE_Input"
+    },
+    {
+      "id": "W04",
+      "fromId": "R_CHARGE_Output",
+      "toId": "SPDT_A"
+    },
+    {
+      "id": "W05",
+      "fromId": "SPDT_COM",
+      "toId": "C_BACKUP_Positive"
+    },
+    {
+      "id": "W06",
+      "fromId": "C_BACKUP_Negative",
+      "toId": "Battery_negative"
+    },
+    {
+      "id": "W07",
+      "fromId": "SPDT_B",
+      "toId": "R_LED_Input"
+    },
+    {
+      "id": "W08",
+      "fromId": "R_LED_Output",
+      "toId": "LED_Anode"
+    },
+    {
+      "id": "W09",
+      "fromId": "LED_Cathode",
+      "toId": "Battery_negative"
+    },
+    {
+      "id": "W10",
+      "fromId": "SPDT_B",
+      "toId": "R_BLEED_Input"
+    },
+    {
+      "id": "W11",
+      "fromId": "R_BLEED_Output",
+      "toId": "Battery_negative"
+    }
+  ],
+  "authoredSequence": [
+    "Verify the installed parts and select CHARGE with MAIN open. Build the eleven exact pairs.",
+    "Close MAIN in CHARGE and verify the capacitor charges with its load disconnected.",
+    "Open MAIN while CHARGE remains selected and verify isolated storage.",
+    "Select BACKUP with MAIN open and observe capacitor-powered LED current.",
+    "Verify the authored hold-up and discharge conditions through a native temporal observer."
+  ],
+  "promotionBlocker": "The active definition measures six instantaneous BACKUP targets. Confirm native temporal evidence, live selector bindings and original-hand action authority."
+}

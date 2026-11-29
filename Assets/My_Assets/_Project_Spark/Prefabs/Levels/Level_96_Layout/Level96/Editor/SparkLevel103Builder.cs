@@ -150,6 +150,7 @@ namespace ProjectSpark.EditorTools
                     var targetObject=Child(slots,part.reference,Position(new Vector3(part.xMm,2.5f,part.zMm))).gameObject;
                     targetObject.layer=LayerMask.NameToLayer("UI");
                     var collider=targetObject.AddComponent<BoxCollider>();
+                    collider.isTrigger=true;
                     collider.size=new Vector3(Mathf.Max(.06f,part.widthMm*.04f),.07f,Mathf.Max(.06f,part.depthMm*.04f));
                     var target=targetObject.AddComponent<SparkVirtualPCBTarget>();
                     target.Configure(part.reference,part.reference+" "+part.value,"SMX4-EDU-1",SparkPCBTargetKind.IC,

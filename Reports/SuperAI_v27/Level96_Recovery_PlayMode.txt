@@ -1,0 +1,26 @@
+Spark MainMenu verification 29-11-2026 10:40:32 +05:30
+PASS D1 repair target accepts native picking and is excluded from physical sweeps.
+PASS Production Auto rejected unreviewed Level 96 before the first native action.
+PASS Spark Live stop released the unfinished native cable, blocked restart while latched, and returned to idle after original-arm recovery.
+Native original-hand route W001 registered and grounded.
+PASS Pause waited for verified attachment and withdrawal, released native custody, and resumed after revalidation.
+Native original-hand route W002 registered and grounded.
+Native original-hand route W003 registered and grounded.
+Native original-hand route W004 registered and grounded.
+Native original-hand route W005 registered and grounded.
+Native original-hand route W006 registered and grounded.
+Native original-hand route W007 registered and grounded.
+Native original-hand route W008 registered and grounded.
+Native original-hand route W009 registered and grounded.
+Native original-hand route W010 front registered and grounded.
+W010 front grip error 0.0000 m, extension ratio 4.790, cable path 1.027 m, stretch 0.00% at registration.
+[Spark board motion] Raising the original elbow to (0.820, 0.973, -0.879) before folding.
+[Spark board motion] Raising the original elbow to (0.872, 0.970, -0.738) before folding.
+[Spark board motion] Raising the original elbow to (0.871, 1.128, -0.738) before folding.
+Adaptive Body observed 12 native actions. Final body state Recovering.
+Native retraction audit: 11 completed, 1239 tabletop samples, 0 penetrations, minimum clearance 0.0701 m. Right arm at rest: False.
+FAIL System.InvalidOperationException: STOPPED: Route W010 back with the original hand stopped. Native cable attached; original-hand retraction incomplete. bread-board on layer SparkInteractable blocks retraction from (0.818, 0.814, -0.878) towards (0.837, 0.789, -0.825). Probe radius 0.0220 m, start clearance -1.0000 m, surface normal (0.000, 1.000, 0.000). The bounded detour search reached its limit at wrist (1.051, 1.745, -0.746).
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPanelBoardVerification.Verify (System.Int32 number, System.Action`1[T] log, System.Boolean adaptiveReplay) [0x015ac] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPanelBoardVerification.cs:280 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x0055d] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:281 
+PASS Player board checkpoint presence and digest unchanged. Discarded isolated fixture data.
+Returned to Edit Mode.

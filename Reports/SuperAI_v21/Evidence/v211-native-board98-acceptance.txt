@@ -1,0 +1,77 @@
+TRANSIENT SHIELD / PIS6-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Serialized transient profile resolves.
+PASS Campaign and native Wire tool resolve.
+PASS MainMenu loads Transient Shield.
+PASS Empty board starts at 0/6 with W075 open and power isolated.
+PASS 148 unique route endpoints, four layers and 16 native via barrels are serialized.
+PASS Board art fits 10.69 × 6.75 on the 15.79 × 8.54 table.
+PASS Wrong component is rejected.
+PASS Wrong orientation and unsoldered placement are rejected.
+PASS Fit part is available.
+PASS Solder is available.
+PASS Player controls close a real assembly contact.
+PASS Restart Transient Shield to verify the checkpoint.
+PASS Resume is available.
+PASS Resume restores the assembly contact with power isolated.
+PASS Manager objective 1/6.
+PASS Wrong-layer copper and vias are rejected.
+PASS Route cannot bypass its open via.
+PASS Native Wire gesture connects the selected pads.
+PASS Copper and vias cannot substitute for W075.
+PASS Removing a trace retracts native continuity.
+PASS Native W075 link connects the U8 and U9 contacts.
+PASS Manager objective 2/6.
+PASS Five construction branches conduct.
+PASS 12 V input and regulated rail sequence are distinct.
+PASS Calibrate 1.822 V and 0.506 A.
+PASS Manager objective 3/6.
+PASS Start a native load-step capture.
+Min 1.677 V · droop 137 mV · overshoot 0 mV | Peak 2.91 A · return 3 mV · ESR 7 mV
+PASS Manager objective 4/6.
+PASS Seed circuit fault 1.
+PASS CP2 ESR increased on the real capacitor branch.
+PASS Start a native load-step capture.
+Min 1.679 V · droop 130 mV · overshoot 0 mV | Peak 2.89 A · return 3 mV · ESR 93 mV
+PASS Native trace exposed the fault and live repair was rejected.
+PASS Only the diagnosed target can be repaired.
+PASS Return bench power after isolation and repair.
+PASS Calibrate 1.823 V and 0.506 A.
+PASS Start a native load-step capture.
+Min 1.677 V · droop 146 mV · overshoot 0 mV | Peak 2.91 A · return 3 mV · ESR 7 mV
+PASS Fresh captured profile qualifies the repair.
+PASS Seed circuit fault 2.
+PASS V16 electrical barrel opened, reducing plated continuity.
+PASS Start a native load-step capture.
+Min 1.310 V · droop 427 mV · overshoot 0 mV | Peak 2.27 A · return 408 mV · ESR 5 mV
+PASS Native trace exposed the fault and live repair was rejected.
+PASS Only the diagnosed target can be repaired.
+PASS Return bench power after isolation and repair.
+PASS Calibrate 1.823 V and 0.506 A.
+PASS Start a native load-step capture.
+Min 1.677 V · droop 146 mV · overshoot 0 mV | Peak 2.91 A · return 3 mV · ESR 7 mV
+PASS Fresh captured profile qualifies the repair.
+PASS Seed circuit fault 3.
+PASS Fault removes the actual W074 Kelvin edge.
+PASS Start a native load-step capture.
+Min 1.677 V · droop 146 mV · overshoot 0 mV | Peak 2.91 A · return 3 mV · ESR 7 mV
+PASS Native trace exposed the fault and live repair was rejected.
+PASS Only the diagnosed target can be repaired.
+PASS Return bench power after isolation and repair.
+PASS Calibrate 1.823 V and 0.506 A.
+PASS Start a native load-step capture.
+Min 1.677 V · droop 146 mV · overshoot 0 mV | Peak 2.91 A · return 3 mV · ESR 7 mV
+PASS Fresh captured profile qualifies the repair.
+PASS Manager objective 5/6.
+PASS Open W075 is available.
+PASS W075 loss turns off actual load current while the 12 V and 5 V diagnostics survive.
+PASS Restore W075 is available.
+PASS Jumper alone keeps the safety latch set.
+PASS Calibrate 1.837 V and 0.000 A.
+PASS New calibration and explicit reset are required.
+PASS Start a native load-step capture.
+Min 1.677 V · droop 146 mV · overshoot 0 mV | Peak 2.91 A · return 3 mV · ESR 7 mV
+PASS Manager objective 6/6.
+PASS Native supervisor output and 6/6 campaign completion agree.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

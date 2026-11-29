@@ -1,0 +1,356 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee2e8d7390b3c6347b30b5346759580e, type: 3}
+  m_Name: Level_042_AutoDraw
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AutoDrawFactory.SparkAutoDrawPlan
+  levelNumber: 42
+  layoutName: Level_42_SAR_ADC_Layout
+  sourceRevision: B0045754A8F613A3077A32AEBCD508D94CFD2663EED026D4A18A4DFF8A6CBA7D
+  reviewedRevision: 
+  authoredSourceGuid: 181fba7d97faf68408fe0ac78349ad3c
+  state: 4
+  steps:
+  - id: wire-001
+    action: 0
+    fromId: BIT2
+    toId: B2_R_IN
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#initialWiring[0]'
+    dependsOn: 
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-002
+    action: 0
+    fromId: BIT1
+    toId: B1_R_IN
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#initialWiring[1]'
+    dependsOn: wire-001
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-003
+    action: 0
+    fromId: BIT0
+    toId: B0_R_IN
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#initialWiring[2]'
+    dependsOn: wire-002
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-004
+    action: 0
+    fromId: B2_R_OUT
+    toId: LINK21_IN
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#initialWiring[3]'
+    dependsOn: wire-003
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-005
+    action: 0
+    fromId: LINK21_OUT
+    toId: B1_R_OUT
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#initialWiring[4]'
+    dependsOn: wire-004
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-006
+    action: 0
+    fromId: B1_R_OUT
+    toId: LINK10_IN
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#initialWiring[5]'
+    dependsOn: wire-005
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-007
+    action: 0
+    fromId: LINK10_OUT
+    toId: B0_R_OUT
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#initialWiring[6]'
+    dependsOn: wire-006
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-008
+    action: 0
+    fromId: B0_R_OUT
+    toId: TERM_R_IN
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#initialWiring[7]'
+    dependsOn: wire-007
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-009
+    action: 0
+    fromId: TERM_OUT
+    toId: DAC_RETURN
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#initialWiring[8]'
+    dependsOn: wire-008
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-010
+    action: 0
+    fromId: SENSOR_OUT
+    toId: CMP_PLUS
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#initialWiring[9]'
+    dependsOn: wire-009
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-011
+    action: 0
+    fromId: B2_R_OUT
+    toId: CMP_MINUS
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#initialWiring[10]'
+    dependsOn: wire-010
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: phase-1
+    action: 26
+    fromId: 
+    toId: 
+    targetId: ladder
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#nativeSequence[0]'
+    dependsOn: wire-011
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Authored gameplay controller
+    parameters: '{"phase":"ladder","requires":"All 11 published links with W10 and
+      W11 last. Native controller owns the zero-code and source checks.","nativeGate":"L42_Wired"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: All 11 published links with W10 and W11 last. Native controller
+      owns the zero-code and source checks.
+    verification: All 11 published links with W10 and W11 last. Native controller
+      owns the zero-code and source checks.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: phase-2
+    action: 26
+    fromId: 
+    toId: 
+    targetId: sensor A
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#nativeSequence[1]'
+    dependsOn: phase-1
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Authored gameplay controller
+    parameters: '{"phase":"sensor A","requires":"Use TestBit and read the comparator
+      for every Keep or Clear, then Submit. The authored example is 100 keep, 110
+      clear, 101 keep.","nativeGates":["L42_Msb","L42_SensorA"]}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Use TestBit and read the comparator for every Keep or Clear,
+      then Submit. The authored example is 100 keep, 110 clear, 101 keep.
+    verification: Use TestBit and read the comparator for every Keep or Clear, then
+      Submit. The authored example is 100 keep, 110 clear, 101 keep.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: phase-3
+    action: 26
+    fromId: 
+    toId: 
+    targetId: sensor B
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#nativeSequence[2]'
+    dependsOn: phase-2
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Authored gameplay controller
+    parameters: '{"phase":"sensor B","requires":"Use NextSignal, test all three bits
+      based on the live comparator and Submit. The authored example is 100 clear,
+      010 clear, 001 keep.","nativeGate":"L42_SensorB"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Use NextSignal, test all three bits based on the live comparator
+      and Submit. The authored example is 100 clear, 010 clear, 001 keep.
+    verification: Use NextSignal, test all three bits based on the live comparator
+      and Submit. The authored example is 100 clear, 010 clear, 001 keep.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: phase-4
+    action: 26
+    fromId: 
+    toId: 
+    targetId: input fault
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#nativeSequence[3]'
+    dependsOn: phase-3
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Authored gameplay controller
+    parameters: "{\"phase\":{\"phase\":\"input fault\",\"requires\":\"Use NextSignal,
+      remove W10\u2013W11 through the native tool, then install the two crossed pairs.
+      The controller must see BELOW at 100. Remove both crossed pairs, restore W10\u2013W11,
+      and verify ABOVE at 100 and BELOW at 110.\",\"nativeGate\":\"L42_InputFault\"},\"crossedPairs\":[{\"fromId\":\"SENSOR_OUT\",\"toId\":\"CMP_MINUS\"},{\"fromId\":\"B2_R_OUT\",\"toId\":\"CMP_PLUS\"}]}"
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: "Use NextSignal, remove W10\u2013W11 through the native tool,
+      then install the two crossed pairs. The controller must see BELOW at 100. Remove
+      both crossed pairs, restore W10\u2013W11, and verify ABOVE at 100 and BELOW
+      at 110."
+    verification: "Use NextSignal, remove W10\u2013W11 through the native tool, then
+      install the two crossed pairs. The controller must see BELOW at 100. Remove
+      both crossed pairs, restore W10\u2013W11, and verify ABOVE at 100 and BELOW
+      at 110."
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: phase-5
+    action: 26
+    fromId: 
+    toId: 
+    targetId: sweep
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_042_SAR_ADC_v213.json#nativeSequence[4]'
+    dependsOn: phase-4
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: Authored gameplay controller
+    parameters: '{"phase":"sweep","requires":"Use RunSweep on the restored comparator
+      topology. The native controller must verify all eight input bands.","nativeGate":"L42_Sweep"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Use RunSweep on the restored comparator topology. The native
+      controller must verify all eight input bands.
+    verification: Use RunSweep on the restored comparator topology. The native controller
+      must verify all eight input bands.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: official-evaluation
+    action: 10
+    fromId: 
+    toId: 
+    targetId: level_42
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_42_Layout/Level_42.asset#targets
+    dependsOn: wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,wire-008,wire-009,wire-010,wire-011,phase-1,phase-2,phase-3,phase-4,phase-5
+    levelNumber: 42
+    layoutRevision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
+    nativeTool: LevelGamePlayManager
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Read all 6 objective results from LevelGamePlayManager.
+    verification: Read all 6 objective results from LevelGamePlayManager.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  definition: {fileID: 11400000, guid: c314cb4cb0f711947b9f141f02ffc56a, type: 2}
+  layout: {fileID: 4312312759791992469, guid: 8f7a780cce222cd45b837e8b276d4936, type: 3}
+  graphDigest: 3C5BF2AFA9DBB077FF9A16A2790F6393D4B831A4F2FC85DBA003D6F89562407A
+  reviewer: 
+  requiresRevalidation: 0
+  nativeExecution: {fileID: 0}

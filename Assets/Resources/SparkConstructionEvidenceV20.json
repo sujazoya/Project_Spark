@@ -189,27 +189,87 @@
         {
             "level": 14,
             "layout": "Level_14_Layout",
-            "revision": "",
-            "evidence": "",
-            "blocker": "No terminal-pair recipe was identified in the active layout's level controller.",
-            "runtimeEndpoints": [],
-            "wires": []
+            "revision": "81FE7BA1C0B9567A48EB9AB46350FC6CDDCA640F5236AD0ECDAD24B6008F7309",
+            "evidence": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset#description, powerSources, targets",
+            "blocker": "",
+            "runtimeEndpoints": [
+                "R_LIMIT_Input",
+                "R_LIMIT_Output"
+            ],
+            "wires": [
+                {
+                    "fromId": "Battery_positive",
+                    "toId": "SwitchInput"
+                },
+                {
+                    "fromId": "SwitchOutput",
+                    "toId": "R_LIMIT_Input"
+                },
+                {
+                    "fromId": "R_LIMIT_Output",
+                    "toId": "LED_Anode"
+                },
+                {
+                    "fromId": "LED_Cathode",
+                    "toId": "Battery_negative"
+                },
+                {
+                    "fromId": "SwitchOutput",
+                    "toId": "Resistor_470_Input"
+                },
+                {
+                    "fromId": "Resistor_470_Output",
+                    "toId": "Battery_negative"
+                }
+            ]
         },
         {
             "level": 15,
             "layout": "Level_15_Layout",
-            "revision": "",
-            "evidence": "",
-            "blocker": "No terminal-pair recipe was identified in the active layout's level controller.",
-            "runtimeEndpoints": [],
-            "wires": []
+            "revision": "11248965E72F1872B5CF35116405B4D4D8E1D9DAE2CFFABC2FB49434056439AB",
+            "evidence": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_15_Layout/Level_15.asset#description, powerSources, targets",
+            "blocker": "",
+            "runtimeEndpoints": [
+                "R1_Input",
+                "R1_Output"
+            ],
+            "wires": [
+                {
+                    "fromId": "Battery_positive",
+                    "toId": "SwitchInput"
+                },
+                {
+                    "fromId": "SwitchOutput",
+                    "toId": "R1_Input"
+                },
+                {
+                    "fromId": "R1_Output",
+                    "toId": "LED_Anode"
+                },
+                {
+                    "fromId": "LED_Cathode",
+                    "toId": "Battery_negative"
+                },
+                {
+                    "fromId": "SwitchOutput",
+                    "toId": "Resistor_470_Input"
+                },
+                {
+                    "fromId": "Resistor_470_Output",
+                    "toId": "led_2_Anode"
+                },
+                {
+                    "fromId": "led_2_Cathode",
+                    "toId": "Battery_negative"
+                }
+            ]
         },
         {
             "level": 16,
             "layout": "Level_16_Layout",
             "revision": "",
             "evidence": "",
-            "blocker": "No terminal-pair recipe was identified in the active layout's level controller.",
+            "blocker": "The objective reads Register_100_* on a static bound resistor while the authored replacement workstation publishes R_LIMIT_*. Reconcile which instance the evaluator and recipe should use.",
             "runtimeEndpoints": [],
             "wires": []
         },
@@ -218,7 +278,7 @@
             "layout": "Level_17_Layout",
             "revision": "",
             "evidence": "",
-            "blocker": "No terminal-pair recipe was identified in the active layout's level controller.",
+            "blocker": "Register_Slot_2 has no valid resistor terminal aliases; only the red and green branch workstations publish their authored aliases.",
             "runtimeEndpoints": [],
             "wires": []
         },
@@ -401,20 +461,114 @@
         {
             "level": 26,
             "layout": "Level_26_Layout",
-            "revision": "",
-            "evidence": "",
-            "blocker": "No terminal-pair recipe was identified in the active layout's level controller.",
-            "runtimeEndpoints": [],
-            "wires": []
+            "revision": "579FF67ACE076A1AA02B75641CB371D8F0E87A5B1EABF2F3537DA8203677AB62",
+            "evidence": "Game-Creations/Level Creations/Level-26/Level26_Creation_Process.md#native wire table",
+            "blocker": "",
+            "runtimeEndpoints": [
+                "D_BRIDGE_1_Anode",
+                "D_BRIDGE_1_Cathode",
+                "D_BRIDGE_2_Anode",
+                "D_BRIDGE_2_Cathode",
+                "D_BRIDGE_3_Anode",
+                "D_BRIDGE_3_Cathode",
+                "D_BRIDGE_4_Anode",
+                "D_BRIDGE_4_Cathode",
+                "R_LIMIT_Input",
+                "R_LIMIT_Output"
+            ],
+            "wires": [
+                {
+                    "fromId": "Battery_positive",
+                    "toId": "SwitchInput"
+                },
+                {
+                    "fromId": "SwitchOutput",
+                    "toId": "D_BRIDGE_1_Anode"
+                },
+                {
+                    "fromId": "SwitchOutput",
+                    "toId": "D_BRIDGE_3_Cathode"
+                },
+                {
+                    "fromId": "Battery_negative",
+                    "toId": "D_BRIDGE_2_Anode"
+                },
+                {
+                    "fromId": "Battery_negative",
+                    "toId": "D_BRIDGE_4_Cathode"
+                },
+                {
+                    "fromId": "D_BRIDGE_1_Cathode",
+                    "toId": "R_LIMIT_Input"
+                },
+                {
+                    "fromId": "D_BRIDGE_2_Cathode",
+                    "toId": "R_LIMIT_Input"
+                },
+                {
+                    "fromId": "R_LIMIT_Output",
+                    "toId": "LED_Anode"
+                },
+                {
+                    "fromId": "LED_Cathode",
+                    "toId": "D_BRIDGE_3_Anode"
+                },
+                {
+                    "fromId": "LED_Cathode",
+                    "toId": "D_BRIDGE_4_Anode"
+                }
+            ]
         },
         {
             "level": 27,
             "layout": "Level_27_Layout",
-            "revision": "",
-            "evidence": "",
-            "blocker": "No terminal-pair recipe was identified in the active layout's level controller.",
-            "runtimeEndpoints": [],
-            "wires": []
+            "revision": "60D44E9FA5C11ACA9D2FAF6F0269EFEF2C86D22608051655CB765BA50D142FD0",
+            "evidence": "Game-Creations/Level Creations/Level-27/Level27_Creation_Process.md#native wire table",
+            "blocker": "",
+            "runtimeEndpoints": [
+                "C_RESERVOIR_Negative",
+                "C_RESERVOIR_Positive",
+                "D_ISOLATE_Anode",
+                "D_ISOLATE_Cathode",
+                "R_CHARGE_Input",
+                "R_CHARGE_Output",
+                "R_LED_Input",
+                "R_LED_Output"
+            ],
+            "wires": [
+                {
+                    "fromId": "Battery_positive",
+                    "toId": "SwitchInput"
+                },
+                {
+                    "fromId": "SwitchOutput",
+                    "toId": "D_ISOLATE_Anode"
+                },
+                {
+                    "fromId": "D_ISOLATE_Cathode",
+                    "toId": "R_CHARGE_Input"
+                },
+                {
+                    "fromId": "R_CHARGE_Output",
+                    "toId": "C_RESERVOIR_Positive"
+                },
+                {
+                    "fromId": "R_CHARGE_Output",
+                    "toId": "R_LED_Input"
+                },
+                {
+                    "fromId": "R_LED_Output",
+                    "toId": "LED_Anode"
+                },
+                {
+                    "fromId": "LED_Cathode",
+                    "toId": "Battery_negative"
+                },
+                {
+                    "fromId": "C_RESERVOIR_Negative",
+                    "toId": "Battery_negative"
+                }
+            ]
         },
         {
             "level": 28,
@@ -1187,7 +1341,7 @@
         {
             "level": 48,
             "layout": "Level_48_Layout",
-            "revision": "0B50AAB0C7B905D83BAC1D3F0868A013E79A72C183F28A3E700A9E74746E2B2B",
+            "revision": "96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2",
             "evidence": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel48Registration.cs#RequiredWires",
             "blocker": "",
             "runtimeEndpoints": [],

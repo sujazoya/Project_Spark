@@ -6,6 +6,21 @@ using UnityEngine;
 
 namespace ProjectSpark.SparkV5.Pro
 {
+    internal interface ISparkBoardMotionPlanning
+    {
+        bool PlanPickupDetour(string routeId);
+        bool PlanWithdrawal(string routeId);
+        bool PlanShortLeadStance(string routeId) => false;
+        bool PlanWidePickupTurns(string routeId) => false;
+    }
+
+    internal interface ISparkBoardCopperRoute
+    {
+        bool TryPreparePhysicalRoute(string routeId, out SparkTerminal from, out SparkTerminal to, out string reason);
+        bool OwnsPhysicalRoute(string routeId, SparkTerminal from, SparkTerminal to,
+            SignalWireBuilder builder, bool routeMayBeConnected);
+    }
+
     /// <summary>
     /// Real native-wire adapter for Project Spark's existing PLAYER SignalWireBuilder.
     /// There is NO LineRenderer, second cable prefab, or direct TryCreateConnection call here.
@@ -39,6 +54,35 @@ namespace ProjectSpark.SparkV5.Pro
         private SparkCircuitSystem lastCircuit;
         private SignalWireBuilder lastBuilder;
         private string lastError = "Not initialized";
+        private ISparkBoardCopperRoute routeBoard;
+        private string routeId;
+        private SparkTerminal routeFrom, routeTo;
+        internal bool HasBoardRoute => routeId != null;
+
+        internal bool ReserveBoardRoute(ISparkBoardCopperRoute board, string id, SparkTerminal from, SparkTerminal to)
+        {
+            if (active || HasBoardRoute || board == null || !TryFindPlayerBuilder(out var builder, out _) ||
+                !board.OwnsPhysicalRoute(id, from, to, builder, routeMayBeConnected: false)) return false;
+            routeBoard = board;
+            routeId = id;
+            routeFrom = from;
+            routeTo = to;
+            return true;
+        }
+
+        internal void ReleaseBoardRoute()
+        {
+            routeBoard = null;
+            routeId = null;
+            routeFrom = routeTo = null;
+        }
+
+        internal bool BoardRouteStillValid(bool connected)
+        {
+            var builder = engagedBuilder;
+            if (!builder && !TryFindPlayerBuilder(out builder, out _)) return false;
+            return routeBoard != null && routeBoard.OwnsPhysicalRoute(routeId, routeFrom, routeTo, builder, connected);
+        }
 
         public string LastError => lastError;
         public SignalWireBuilder ResolvedPlayerBuilder => engagedBuilder != null ? engagedBuilder : playerBuilder;
@@ -66,9 +110,10 @@ namespace ProjectSpark.SparkV5.Pro
         private void OnDisable()
         {
             if (active) Abort();
+            ReleaseBoardRoute();
         }
 
-        private bool TryFindPlayerBuilder(out SignalWireBuilder resolved, out string error)
+        internal bool TryFindPlayerBuilder(out SignalWireBuilder resolved, out string error)
         {
             resolved = null;
             error = null;
@@ -95,7 +140,8 @@ namespace ProjectSpark.SparkV5.Pro
             SignalWireBuilder[] all = FindObjectsByType<SignalWireBuilder>(
                 FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             SignalWireBuilder only = null;
-            int count = 0;
+            SignalWireBuilder exact = null;
+            int count = 0, exactCount = 0;
             for (int i = 0; i < all.Length; i++)
             {
                 SignalWireBuilder candidate = all[i];
@@ -103,20 +149,26 @@ namespace ProjectSpark.SparkV5.Pro
                     continue;
                 if (expected != null && candidate.Circuit == expected)
                 {
-                    resolved = candidate;
-                    return true;
+                    exact = candidate;
+                    exactCount++;
+                    continue;
                 }
                 if (expected != null && candidate.Circuit != null && candidate.Circuit != expected)
                     continue;
                 count++;
                 only = candidate;
             }
-            if (count == 1)
+            if (exactCount == 1)
+            {
+                resolved = exact;
+                return true;
+            }
+            if (exactCount == 0 && count == 1)
             {
                 resolved = only;
                 return true;
             }
-            error = count == 0
+            error = exactCount + count == 0
                 ? "No active player SignalWireBuilder was found in this laboratory."
                 : "Multiple player wire builders are active; assign the correct builder explicitly.";
             return false;
@@ -170,7 +222,9 @@ namespace ProjectSpark.SparkV5.Pro
                 error = "These terminals are already connected.";
                 return false;
             }
-            if (a.SharesElectricalOwnerWith(b))
+            if (routeId != null && (playerPointer || a != routeFrom || b != routeTo || !BoardRouteStillValid(false)))
+            { error = "The exact isolated board route is no longer available for the physical tool."; return false; }
+            if (a.SharesElectricalOwnerWith(b) && routeId == null)
             {
                 error = "Refusing a direct short across the same component.";
                 return false;
@@ -213,6 +267,8 @@ namespace ProjectSpark.SparkV5.Pro
                 error = "Invalid native wire source stage.";
                 return false;
             }
+            if (routeId != null && !BoardRouteStillValid(false))
+            { error = "The selected board route changed before pickup."; return false; }
             if (engagedBuilder.IsDrawing)
             {
                 error = "Player wire builder was taken by another action.";
@@ -268,6 +324,8 @@ namespace ProjectSpark.SparkV5.Pro
         {
             if (!active || !sourceAttached || usePlayerPointer || !engagedBuilder || !source)
             { lastError = "The active native preview is unavailable."; return false; }
+            if (routeId != null && !BoardRouteStillValid(false))
+            { lastError = "The selected board route changed during cable handling."; return false; }
             if (!TryValidateCableGeometry(cable.Points, source.transform.position, cable.Length, extensionLimit,
                     out _, out _, out lastError))
                 return false;
@@ -318,6 +376,8 @@ namespace ProjectSpark.SparkV5.Pro
                 return false;
             }
             SignalWireBuilder builder = engagedBuilder;
+            if (routeId != null && !BoardRouteStillValid(false))
+            { error = "The selected board route changed before insertion."; return false; }
             SparkCircuitSystem circuit = authoritativeCircuit;
             SparkTerminal a = source;
             // Finishes the real player cable mesh AND commits its electrical link.

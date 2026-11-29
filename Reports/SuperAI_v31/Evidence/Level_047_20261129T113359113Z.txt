@@ -1,0 +1,22 @@
+2026-11-29T17:06:55.8908312+05:30 PLAN Level_47_Tension_Layout | 0FC26F15A9223C614ED280915F59C51B63BF0FDA4EC5DD19B9452407493130A7 | Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel47Tension.cs#CheckWiring | official goals 6
+2026-11-29T17:06:55.8918326+05:30 DEPENDENCY wire-001 NativeWire SUPPLY_PLUS_5V → CTRL_PLUS_5V  requires []
+2026-11-29T17:06:55.8918326+05:30 DEPENDENCY wire-002 NativeWire SUPPLY_RETURN → CTRL_GND  requires [wire-001]
+2026-11-29T17:06:55.8918326+05:30 DEPENDENCY wire-003 NativeWire CTRL_FEED_PWM → DRIVER_FEED_PWM  requires [wire-002]
+2026-11-29T17:06:55.8929383+05:30 DEPENDENCY wire-004 NativeWire CTRL_TAKEUP_PWM → DRIVER_TAKEUP_PWM  requires [wire-003]
+2026-11-29T17:06:55.8929383+05:30 DEPENDENCY wire-005 NativeWire DRIVER_FEED_PLUS → FEED_MOTOR_PLUS  requires [wire-004]
+2026-11-29T17:06:55.8929383+05:30 DEPENDENCY wire-006 NativeWire DRIVER_FEED_MINUS → FEED_MOTOR_MINUS  requires [wire-005]
+2026-11-29T17:06:55.8929383+05:30 DEPENDENCY wire-007 NativeWire DRIVER_TAKEUP_PLUS → TAKEUP_MOTOR_PLUS  requires [wire-006]
+2026-11-29T17:06:55.8939449+05:30 DEPENDENCY wire-008 NativeWire DRIVER_TAKEUP_MINUS → TAKEUP_MOTOR_MINUS  requires [wire-007]
+2026-11-29T17:06:55.8939449+05:30 DEPENDENCY wire-009 NativeWire FEED_ENC_A → CTRL_FEED_A  requires [wire-008]
+2026-11-29T17:06:55.8939449+05:30 DEPENDENCY wire-010 NativeWire FEED_ENC_B → CTRL_FEED_B  requires [wire-009]
+2026-11-29T17:06:55.8939449+05:30 DEPENDENCY wire-011 NativeWire TAKEUP_ENC_A → CTRL_TAKEUP_A  requires [wire-010]
+2026-11-29T17:06:55.8939449+05:30 DEPENDENCY wire-012 NativeWire TAKEUP_ENC_B → CTRL_TAKEUP_B  requires [wire-011]
+2026-11-29T17:06:55.8939449+05:30 DEPENDENCY wire-013 NativeWire SUPPLY_PLUS_5V → SENSOR_PLUS_5V  requires [wire-012]
+2026-11-29T17:06:55.8939449+05:30 DEPENDENCY wire-014 NativeWire SUPPLY_RETURN → SENSOR_GND  requires [wire-013]
+2026-11-29T17:06:55.8952166+05:30 DEPENDENCY wire-015 NativeWire SENSOR_SIGNAL → CTRL_TENSION_IN  requires [wire-014]
+2026-11-29T17:06:55.8952166+05:30 DEPENDENCY official-evaluation VerifyObjective  →  level_47 requires [wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,wire-008,wire-009,wire-010,wire-011,wire-012,wire-013,wire-014,wire-015]
+2026-11-29T17:07:31.0741042+05:30 STOP Load level | System.InvalidOperationException: Timed out waiting for active layout, circuit and native Wire Tool
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Wait (System.Func`1[TResult] ready, System.String phase, System.Int32 seconds) [0x00095] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:283 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.VerifyLevel (System.Int32 number, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkNativeWireCinematic performer, ProjectSpark.SparkV5.Pro.SparkAINativeSignalWirePort port, AAAUI.VFX.SignalWireBuilder builder, System.Reflection.FieldInfo seam, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawSourceDiscovery discovery, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification+Result result, System.Action`1[T] log) [0x00520] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:187 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Verify (System.Int32[] levels, System.Action`1[T] batchLog, System.String folder) [0x0042b] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:124 
+2026-11-29T17:07:31.0741042+05:30 Blocked | 0/15 original-hand registrations | 0 verified controller actions | official 0/6 | Load level | Timed out waiting for active layout, circuit and native Wire Tool | Campaign checkpoint unchanged

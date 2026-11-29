@@ -1,0 +1,4 @@
+id,action,fromId,toId,targetId,evidence,dependsOn
+wire01,NativeWire,SOURCE_POS,SWITCH_IN,,Authoring/Level999/Wiring.csv#row-1,
+wire02,NativeWire,SWITCH_OUT,LOAD_POS,,Authoring/Level999/Wiring.csv#row-2,wire01
+wire03,NativeWire,LOAD_NEG,SOURCE_NEG,,Authoring/Level999/Wiring.csv#row-3,wire02

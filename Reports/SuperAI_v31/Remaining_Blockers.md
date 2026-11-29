@@ -1,0 +1,10 @@
+# Remaining blockers
+
+- Level 96’s W010 back endpoint is 0.1018 m below the solid tabletop in the measured prefab. The v31 native search tested 5,760 poses with a 1.750 m alternate reach. Of these, 1,600 were outside the working volume and 4,160 were out of reach. Eleven earlier withdrawals passed and the arm was at rest when the run ended. [v31 replay](Evidence/v31-board96.txt)
+- Level 98 registered W029 and W034 on foot in v31 and reached 49/75 native connections. The W050 search selected a checked detour via `(-2.755, 0.743, -2.302)`. Live body clearance still reported `Contacts` at `(-2.507, 0.743, -2.569)`. A route from the live pose must also clear this opening corner. [v31 replay](Evidence/v31-board98.txt)
+- Level 97 registered W001/01 through W001/03. The last released connector reached the board before `D1` stopped the original hand from withdrawing. Its isolated board checkpoint digest matched.
+- Levels 38–40 and 51–60 open with live virtual outputs. Their wire-only drafts need reviewed isolation, power restoration and the authored mission-specific powered steps. Level 40 reached this guard after the fixture's opening-evaluation dependency was removed. The Level 41, 43–47 and 49–50 batches retain their original load-preflight failures pending targeted replay with the more precise diagnostics.
+- The campaign index still lists missing executable source records for Levels 2–10, 16 and 17. The per-level ledger records the missing input or conflicting binding.
+- Campaign-wide original-hand measurement, arbitrary-pair wire removal, direct PCB tooling and fault repair remain incomplete. Review the per-level blocker column for missing authored source records and unavailable or unverified adapters.
+- The live wire performer validates staged approach, grip, span, contact and recovery. A general preflight that certifies the complete withdrawal path before every native commit remains incomplete.
+- Production approval remains separate from isolated authorization. The campaign cannot approve drafts on behalf of a reviewer.

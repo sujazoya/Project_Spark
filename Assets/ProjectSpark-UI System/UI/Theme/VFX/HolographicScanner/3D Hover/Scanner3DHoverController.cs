@@ -72,9 +72,7 @@ namespace ProjectSpark.Scanner
 
         private Scanner3DHoverTarget RaycastHoverTarget()
         {
-            Ray ray =
-                targetCamera.ScreenPointToRay(
-                    Input.mousePosition);
+            if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryGetPointerRay(targetCamera, out Ray ray)) return null;
 
             if (!Physics.Raycast(
                     ray,

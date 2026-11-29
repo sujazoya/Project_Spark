@@ -1,0 +1,47 @@
+Spark MainMenu verification 28-11-2026 14:11:00 +05:30
+PASS Cable geometry contract. Normal 1.185 over 1.160, peak segment 1.021. Rejected synthetic 10.540 route, short lead, stale source and backward segment.
+PASS Fixed terminal resolution, unknown ID rejection and explicit unpopulated workstation diagnosis.
+PASS Four authored bridge workstations populated via the native shelf with 330/470 ohm parts.
+PASS v19 runtime dependency, Assisted suggestion, revision invalidation and pending stop.
+Live Level 20 start (-0.446, 0.718, 1.340), shoulder (-0.669, 1.690, 1.366), SwitchOutput (-1.044, 0.774, -1.874), R_LTOP_Input (-0.122, 0.752, -1.169).
+V13.2 legacy volume required root world Y >= 0.068. Highest upright candidate Y was 0.052.
+PASS Manual takeoff, hover and landing.
+PASS Manual ownership, incomplete-circuit guard, Mission Advisor readback, power and exam restrictions.
+PASS Obstructed source produced no cable. Spark could not complete the physical wiring: Flight verification obstacle physically blocks SwitchOutput.
+PASS Cancellation removed the native preview and left the circuit unchanged.
+PASS Authored Level 20 use of player draw, wire 3, walked during action True, zero flight, 25 points, length 1.186 for a 1.160 terminal span.
+APPROVED PRACTICE PLAN: Level_020_NativeWiring_DRAFT
+1. SwitchOutput -> R_LTOP_Input [pending]
+2. R_LTOP_Output -> Battery_negative__1_ [pending]
+3. R_LBOTTOM_Input -> Battery_negative__1_ [pending]
+4. Battery_negative__1_ -> LCD_Terminal_B [pending]
+5. R_LTOP_Input -> R_RTOP_Input [pending]
+6. R_RTOP_Output -> Battery_negative__2_ [pending]
+7. Battery_negative__2_ -> R_RBOTTOM_Input [pending]
+8. Battery_negative -> R_LBOTTOM_Output [pending]
+9. R_LBOTTOM_Output -> R_RBOTTOM_Output [pending]
+10. Battery_negative__2_ -> LCD_Terminal_A [pending]
+Reviewed plan: 1/10 native links.
+Reviewed plan: 2/10 native links.
+Reviewed plan: 3/10 native links.
+Reviewed plan: 4/10 native links.
+Reviewed plan: 5/10 native links.
+Reviewed plan: 6/10 native links.
+Reviewed plan: 7/10 native links.
+Reviewed plan: 8/10 native links.
+Reviewed plan: 9/10 native links.
+Reviewed plan: 10/10 native links.
+Authored plan walking carry samples: 219; maximum grip/preview gap 0.0000.
+Editor carry counters: 224 polls, mean main thread 19.61 ms, mean total frame GC allocation 239703 bytes.
+PASS Exact v19 command ran the reviewed plan and honored pause and resume.
+PASS Standing switch OFF, root (-0.825, 0.743, -1.414), index gap 0.0037 m, original arm retracted.
+PASS Standing switch ON, root (-0.825, 0.743, -1.414), index gap 0.0000 m, original arm retracted.
+PASS Reviewed 10-wire plan and native powered evaluator at 5/5.
+PASS v16 authored switch and power operated through Spark Live with fresh electrical readback.
+PASS Four authored bridge workstations populated via the native shelf with 330/470 ohm parts.
+PASS Active level change cancelled the grounded wiring action.
+PASS Four authored bridge workstations populated via the native shelf with 330/470 ohm parts.
+FAIL System.InvalidOperationException: Walking=True, carrying while walking=True, samples=67, gap=0.0000. Spark could not complete the physical wiring: Original hand could not draw wire to destination: Blocked at Register_Input. Fingertip (5.9474, 1.6768, 0.5534), wrist (6.0591, 1.6947, 0.5048), target (6.3200, 1.6569, 0.6360), gap 0.3822 m (started 0.7376, best 0.3822), pose 0.16/1.38s, wall 0.17/15.00s, peak frame 25 ms. Reach available
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.Verify (System.Action`1[T] log, System.String cableCase) [0x0516c] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:675 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x00219] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:169 
+Returned to Edit Mode.

@@ -5,7 +5,6 @@ using ProjectSpark.Gameplay;
 using ProjectSpark.AI;
 using ProjectSpark.Gameplay.Shelf;
 using TMPro;
-using UnityEngine.EventSystems;
 using ProjectSpark.Circuit;
 using ProjectSpark.Electrical;
 using ProjectSpark.UI.VisualTeaching;
@@ -353,14 +352,12 @@ private void TrackInspectableUnderCursor()
 
     // Keep the previous world selection while the
     // player moves the cursor over a UI button.
-    if (EventSystem.current != null &&
-        EventSystem.current.IsPointerOverGameObject())
+    if (SparkBenchPointer.IsOverUI())
     {
         return;
     }
 
-    Ray ray = sceneCamera.ScreenPointToRay(
-        Input.mousePosition);
+    if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryGetPointerRay(sceneCamera, out Ray ray)) return;
 
     if (TryFindInspectable(ray, out GameObject found))
     {
@@ -2325,8 +2322,9 @@ private string ExplainLevelObjectives()
 
         private SparkResistor ResistorUnderCursor()
         {
-            if (sceneCamera == null) return null;
-            RaycastHit[] hits = Physics.RaycastAll(sceneCamera.ScreenPointToRay(Input.mousePosition),
+            if (SparkBenchPointer.IsOverUI() ||
+                !global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryGetPointerRay(sceneCamera, out Ray ray)) return null;
+            RaycastHit[] hits = Physics.RaycastAll(ray,
                 inspectDistance, inspectLayers, QueryTriggerInteraction.Ignore);
             Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
             foreach (var hit in hits)
@@ -2386,19 +2384,12 @@ public void InspectUnderCursor()
 
     GameObject target = null;
 
-    bool pointerOverUI =
-        EventSystem.current != null &&
-        EventSystem.current.IsPointerOverGameObject();
+    bool pointerOverUI = SparkBenchPointer.IsOverUI();
 
     // If INSPECT was triggered while looking at
     // the 3D world, use the object under the cursor.
-    if (!pointerOverUI)
-    {
-        Ray ray = sceneCamera.ScreenPointToRay(
-            Input.mousePosition);
-
+    if (!pointerOverUI && global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryGetPointerRay(sceneCamera, out Ray ray))
         TryFindInspectable(ray, out target);
-    }
 
     // Clicking the UI button moves the mouse away
     // from the world object. Use our last valid hover.

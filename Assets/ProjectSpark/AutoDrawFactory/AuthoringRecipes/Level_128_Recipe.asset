@@ -1,0 +1,236 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89984e4922f96e04e9148a718ffcbab9, type: 3}
+  m_Name: Level_128_Recipe
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AutoDrawFactory.SparkAutoDrawRecipe
+  levelNumber: 128
+  layoutName: Level_128_Layout
+  layoutPrefab: {fileID: 3108739306701486540, guid: 5ed786fcf056b7a47a343667f5051cdd, type: 3}
+  authoringEvidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Unity/Runtime/SparkL128Workshop.cs
+  steps:
+  - id: isolate-service
+    action: 17
+    fromId: 
+    toId: 
+    targetId: workshop supplies
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Unity/Runtime/SparkL128Workshop.cs#Choice
+    dependsOn: 
+    levelNumber: 128
+    layoutRevision: E2B99BBC437A285D5290B5941513250107DEA74DCBB4EBFCDF97E5CCBA458685
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Service work must pass the native isolation interlock.
+    verification: Service work must pass the native isolation interlock.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: seat-01
+    action: 4
+    fromId: 
+    toId: 
+    targetId: AM5 socket
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Unity/Runtime/SparkL128Workshop.cs#service[0]'
+    dependsOn: isolate-service
+    levelNumber: 128
+    layoutRevision: E2B99BBC437A285D5290B5941513250107DEA74DCBB4EBFCDF97E5CCBA458685
+    nativeTool: Authored board panel
+    parameters: GlobalObjectId_V1-1-5ed786fcf056b7a47a343667f5051cdd-3080006199579061255-0
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native Seat verifies the selected module, key and named footprint.
+    verification: Native Seat verifies the selected module, key and named footprint.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: secure-01
+    action: 2
+    fromId: 
+    toId: 
+    targetId: AM5 socket
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Unity/Runtime/SparkL128Workshop.cs#service[0]'
+    dependsOn: seat-01
+    levelNumber: 128
+    layoutRevision: E2B99BBC437A285D5290B5941513250107DEA74DCBB4EBFCDF97E5CCBA458685
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native Secure verifies the site's contact and installed state.
+    verification: Native Secure verifies the site's contact and installed state.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: seat-02
+    action: 4
+    fromId: 
+    toId: 
+    targetId: AM5 cooler
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Unity/Runtime/SparkL128Workshop.cs#service[1]'
+    dependsOn: isolate-service
+    levelNumber: 128
+    layoutRevision: E2B99BBC437A285D5290B5941513250107DEA74DCBB4EBFCDF97E5CCBA458685
+    nativeTool: Authored board panel
+    parameters: GlobalObjectId_V1-1-5ed786fcf056b7a47a343667f5051cdd-7752509671005880760-0
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native Seat verifies the selected module, key and named footprint.
+    verification: Native Seat verifies the selected module, key and named footprint.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: secure-02
+    action: 2
+    fromId: 
+    toId: 
+    targetId: AM5 cooler
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Unity/Runtime/SparkL128Workshop.cs#service[1]'
+    dependsOn: seat-02
+    levelNumber: 128
+    layoutRevision: E2B99BBC437A285D5290B5941513250107DEA74DCBB4EBFCDF97E5CCBA458685
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native Secure verifies the site's contact and installed state.
+    verification: Native Secure verifies the site's contact and installed state.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: seat-03
+    action: 4
+    fromId: 
+    toId: 
+    targetId: DDR5 A2
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Unity/Runtime/SparkL128Workshop.cs#service[2]'
+    dependsOn: isolate-service
+    levelNumber: 128
+    layoutRevision: E2B99BBC437A285D5290B5941513250107DEA74DCBB4EBFCDF97E5CCBA458685
+    nativeTool: Authored board panel
+    parameters: GlobalObjectId_V1-1-5ed786fcf056b7a47a343667f5051cdd-4908240904526427498-0
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native Seat verifies the selected module, key and named footprint.
+    verification: Native Seat verifies the selected module, key and named footprint.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: secure-03
+    action: 2
+    fromId: 
+    toId: 
+    targetId: DDR5 A2
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Unity/Runtime/SparkL128Workshop.cs#service[2]'
+    dependsOn: seat-03
+    levelNumber: 128
+    layoutRevision: E2B99BBC437A285D5290B5941513250107DEA74DCBB4EBFCDF97E5CCBA458685
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native Secure verifies the site's contact and installed state.
+    verification: Native Secure verifies the site's contact and installed state.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: seat-04
+    action: 4
+    fromId: 
+    toId: 
+    targetId: DDR5 B2
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Unity/Runtime/SparkL128Workshop.cs#service[3]'
+    dependsOn: isolate-service
+    levelNumber: 128
+    layoutRevision: E2B99BBC437A285D5290B5941513250107DEA74DCBB4EBFCDF97E5CCBA458685
+    nativeTool: Authored board panel
+    parameters: GlobalObjectId_V1-1-5ed786fcf056b7a47a343667f5051cdd-291237408920942408-0
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native Seat verifies the selected module, key and named footprint.
+    verification: Native Seat verifies the selected module, key and named footprint.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: secure-04
+    action: 2
+    fromId: 
+    toId: 
+    targetId: DDR5 B2
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Unity/Runtime/SparkL128Workshop.cs#service[3]'
+    dependsOn: seat-04
+    levelNumber: 128
+    layoutRevision: E2B99BBC437A285D5290B5941513250107DEA74DCBB4EBFCDF97E5CCBA458685
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native Secure verifies the site's contact and installed state.
+    verification: Native Secure verifies the site's contact and installed state.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: seat-05
+    action: 4
+    fromId: 
+    toId: 
+    targetId: M.2 A boot drive
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Unity/Runtime/SparkL128Workshop.cs#service[4]'
+    dependsOn: isolate-service
+    levelNumber: 128
+    layoutRevision: E2B99BBC437A285D5290B5941513250107DEA74DCBB4EBFCDF97E5CCBA458685
+    nativeTool: Authored board panel
+    parameters: GlobalObjectId_V1-1-5ed786fcf056b7a47a343667f5051cdd-6593700819418372275-0
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native Seat verifies the selected module, key and named footprint.
+    verification: Native Seat verifies the selected module, key and named footprint.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: secure-05
+    action: 2
+    fromId: 
+    toId: 
+    targetId: M.2 A boot drive
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Unity/Runtime/SparkL128Workshop.cs#service[4]'
+    dependsOn: seat-05
+    levelNumber: 128
+    layoutRevision: E2B99BBC437A285D5290B5941513250107DEA74DCBB4EBFCDF97E5CCBA458685
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native Secure verifies the site's contact and installed state.
+    verification: Native Secure verifies the site's contact and installed state.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: official-evaluation
+    action: 10
+    fromId: 
+    toId: 
+    targetId: level_128
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/Level_128.asset#targets
+    dependsOn: isolate-service,seat-01,secure-01,seat-02,secure-02,seat-03,secure-03,seat-04,secure-04,seat-05,secure-05
+    levelNumber: 128
+    layoutRevision: E2B99BBC437A285D5290B5941513250107DEA74DCBB4EBFCDF97E5CCBA458685
+    nativeTool: LevelGamePlayManager
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Read all 6 objective results from LevelGamePlayManager.
+    verification: Read all 6 objective results from LevelGamePlayManager.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  generatedDigest: DB2D91B046FB05B80F36DFA3E85BA47D6FAE448109F803062E4E2E1FD57ADFD9

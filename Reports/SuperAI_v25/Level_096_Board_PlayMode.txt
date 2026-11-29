@@ -1,0 +1,21 @@
+Spark MainMenu verification 29-11-2026 03:26:01 +05:30
+PASS D1 repair target accepts native picking and is excluded from physical sweeps.
+PASS Production Auto rejected unreviewed Level 96 before the first native action.
+Native original-hand route W001 registered and grounded.
+Native original-hand route W002 registered and grounded.
+Native original-hand route W003 registered and grounded.
+Native original-hand route W004 registered and grounded.
+Native original-hand route W005 registered and grounded.
+Native original-hand route W006 registered and grounded.
+Native original-hand route W007 registered and grounded.
+Native original-hand route W008 registered and grounded.
+Native original-hand route W009 registered and grounded.
+Native original-hand route W010 front registered and grounded.
+[Spark board motion] Raising the original elbow to (0.826, 0.963, -0.846) before folding.
+[Spark board motion] Raising the original elbow to (0.860, 1.004, -0.751) before folding.
+Adaptive Body observed 11 native actions. Final body state Recovering.
+FAIL System.InvalidOperationException: STOPPED: Route W010 back with the original hand stopped. Native cable attached; original-hand retraction incomplete. bread-board on layer SparkInteractable blocks retraction from (0.828, 0.802, -0.847) towards (0.861, 0.762, -0.757). Probe radius 0.0220 m, start clearance -1.0000 m, surface normal (0.000, 1.000, 0.000). The bounded detour search reached its limit at wrist (1.041, 1.735, -0.735).
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPanelBoardVerification.Verify (System.Int32 number, System.Action`1[T] log) [0x00e96] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPanelBoardVerification.cs:216 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x0053a] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:273 
+PASS Player board checkpoint presence and digest unchanged. Discarded isolated fixture data.
+Returned to Edit Mode.

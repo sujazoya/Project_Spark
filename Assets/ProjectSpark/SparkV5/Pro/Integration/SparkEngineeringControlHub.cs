@@ -3,13 +3,17 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
+using AAAUI.VFX;
+using ProjectSpark.AdaptiveBody;
 using ProjectSpark.AI;
 using ProjectSpark.AI.Tutorial;
 using ProjectSpark.Circuit;
 using ProjectSpark.Electrical;
 using ProjectSpark.Gameplay;
+using ProjectSpark.Gameplay.Shelf;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using RegistrationControl = ProjectSpark.Gameplay.SparkLevel48Registration.ConstructionControl;
 
 namespace ProjectSpark.SparkV5.Pro
 {
@@ -19,7 +23,7 @@ namespace ProjectSpark.SparkV5.Pro
     /// Completion remains exclusively under LevelGamePlayManager / the circuit evaluator.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class SparkEngineeringControlHub : MonoBehaviour
+    public sealed partial class SparkEngineeringControlHub : MonoBehaviour
     {
         public enum OperatingMode { Manual, Assisted, Auto }
         public enum ExecutionPhase { Idle, Running, Paused, Completed, Failed, Cancelled }
@@ -37,6 +41,7 @@ namespace ProjectSpark.SparkV5.Pro
         private SparkProExecutive executive;
         private SparkNativeWireDirector director;
         private SparkNativeWireCinematic performer;
+        private SparkAdaptiveBodyOrchestrator adaptiveBody;
         private SparkNativeWireAutoEngineer existingRecorder;
         private SparkEngineeringDeviceOperator deviceOperator;
         private SparkNativeWiringPlan[] loadedPlans;
@@ -44,6 +49,20 @@ namespace ProjectSpark.SparkV5.Pro
         private SparkCircuitSystem activeCircuit;
         private Transform activeRoot;
         private SparkNativeWiringPlan activePlan;
+        private SparkLevel48Registration registrationMachine;
+        private bool registrationControlsRunning;
+        private RegistrationControl? registrationDispatch;
+        private int registrationTopology;
+        private SparkPowerSupply replacementSupply;
+        private SparkSwitch replacementSwitch;
+        private SwitchLeverController replacementLever;
+        private SparkShelfSlot replacementSlot;
+        private SparkShelfItem replacementStock;
+        private SparkManualShelfPlacement replacementPlacement;
+        private MeshRenderer replacementBand;
+        private SparkElectronicObject replacementDispatch;
+        private bool replacementDesired;
+        private bool replacementEnergized;
         private bool cancelRequested;
         private bool pauseRequested;
         private int completedSteps;
@@ -83,6 +102,20 @@ namespace ProjectSpark.SparkV5.Pro
             string.Equals(dispatchFrom, from, StringComparison.Ordinal) &&
             string.Equals(dispatchTo, to, StringComparison.Ordinal) && ContextMatches(out _);
 
+        internal bool OwnsRegistrationDispatch(SparkNativeWiringPlan plan, SparkLevel48Registration machine,
+            RegistrationControl control) =>
+            IsExecuting && phase == ExecutionPhase.Running && mode == OperatingMode.Auto && !cancelRequested &&
+            registrationControlsRunning && plan == activePlan && machine && machine == registrationMachine &&
+            registrationDispatch == control && ContextMatches(out _, requireIsolation: false) &&
+            (control == RegistrationControl.Isolate || activeCircuit.TopologyVersion == registrationTopology) &&
+            !SignalWireBuilder.AnyWireDrawing;
+
+        internal bool OwnsReplacementDevice(SparkNativeWiringPlan plan, SparkElectronicObject target, bool desired) =>
+            IsExecuting && phase == ExecutionPhase.Running && mode == OperatingMode.Auto && !cancelRequested &&
+            plan == activePlan && (plan.Replacement != null || plan.WorkstationProcedure) && target && target == replacementDispatch &&
+            desired == replacementDesired && (target == replacementSupply || target == replacementSwitch) &&
+            ContextMatches(out _, requireIsolation: false) && !SignalWireBuilder.AnyWireDrawing;
+
         private bool DispatchReviewedWire(string from, string to, out string detail)
         {
             dispatchFrom = from;
@@ -96,6 +129,7 @@ namespace ProjectSpark.SparkV5.Pro
             executive = GetComponent<SparkProExecutive>();
             director = GetComponent<SparkNativeWireDirector>();
             performer = GetComponent<SparkNativeWireCinematic>();
+            adaptiveBody = GetComponent<SparkAdaptiveBodyOrchestrator>();
             existingRecorder = GetComponent<SparkNativeWireAutoEngineer>();
             deviceOperator = GetComponent<SparkEngineeringDeviceOperator>();
             mode = startingMode;
@@ -267,9 +301,14 @@ namespace ProjectSpark.SparkV5.Pro
                 var prefab = executive.ActiveLevelManager.LayoutLoader.ActiveSourcePrefab;
                 if (!match.MatchesReviewedLayout(level.Definition, prefab, out error)) return null;
 #if UNITY_EDITOR
-                if (SparkNativeWiringPlan.AuthoredRevision(level.Definition, prefab, match.SchematicReference) != match.ReviewedRevision)
-                { error = "Authored layout or level definition changed after review."; return null; }
+                if (!match.ValidateStoredAuthoredRevision(out error)) return null;
 #endif
+            }
+            if (!match)
+            {
+                match = ProjectSpark.AutoDrawFactory.SparkAutoDrawRuntime.Resolve(level.Definition,
+                    executive.ActiveLevelManager.LayoutLoader.ActiveSourcePrefab, out string factoryError);
+                if (!string.IsNullOrEmpty(factoryError)) error = factoryError;
             }
             if (match) error = null;
             return match;
@@ -284,6 +323,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         public string DrawCurrentLevel()
         {
+            if (BodyHoldsEngineering(out string hold)) return Message(hold);
             if (!GetContext(out var manager, out var level, out string reason)) return Message(reason);
             if (mode == OperatingMode.Manual)
                 return Message($"Level {level.Definition.LevelNumber} is in Manual mode. Select Assisted or Auto to authorize Spark construction.");
@@ -306,7 +346,9 @@ namespace ProjectSpark.SparkV5.Pro
             if (!plan)
                 return Message($"Level {level.Definition.LevelNumber}: {reason} {verdict} " +
                     "Review the authored layout, task requirements, and native tool capabilities before approving construction.");
-            return Message($"Level {level.Definition.LevelNumber}: {plan.Wires.Count} reviewed wires. Evidence: " +
+            string machine = plan.RegistrationControls.Count > 0
+                ? $" plus {plan.RegistrationControls.Count} reviewed panel operations" : "";
+            return Message($"Level {level.Definition.LevelNumber}: {plan.Wires.Count} reviewed wires{machine}. Evidence: " +
                 $"{plan.SchematicReference}. {verdict} " + PreviewDetails(plan, manager, level));
         }
 
@@ -318,7 +360,7 @@ namespace ProjectSpark.SparkV5.Pro
             var layout = manager && manager.LayoutLoader ? manager.LayoutLoader.ActiveLayout : null;
             string power = layout ? (HasActivePower(layout) ? "On" : "Off") : "Unavailable";
             return $"Level {(level ? level.LevelNumber.ToString() : "—")}, {mode}, {phase}, " +
-                $"{completedSteps}/{totalSteps} reviewed wires. {currentAction}. Hand: {stage}. " +
+                $"{completedSteps}/{totalSteps} reviewed actions. {currentAction}. Hand: {stage}. " +
                 $"Native tool: {(director && director.IsBusy ? "Busy" : "Idle")}. Power: {power}.";
         }
 
@@ -371,6 +413,27 @@ namespace ProjectSpark.SparkV5.Pro
             bool reviewed = true)
         {
             var result = new StringBuilder(reviewed ? "APPROVED PRACTICE PLAN: " : "REVIEW REQUIRED: ").Append(plan.name);
+            if (plan.WorkstationProcedure)
+                return result.Append("\nOriginal-hand native stock placement, reviewed wire pairs, physical switches and official circuit validation.").ToString();
+            if (plan.NativeBoardProcedure == SparkNativeWiringPlan.BoardProcedure.VoltageGuardianCommissioning)
+                return result.Append("\nVoltage Guardian native fit, flux and solder, plated vias, exact original-hand copper, sequenced rail startup and protected W067 recovery.").ToString();
+            if (plan.NativeBoardProcedure == SparkNativeWiringPlan.BoardProcedure.SensorMatrixCommissioning)
+                return result.Append("\nSensor Matrix native fit, flux and solder, 12 split vias and exact original-hand copper, four-channel acquisition and safety recovery.").ToString();
+            if (plan.NativeBoardProcedure == SparkNativeWiringPlan.BoardProcedure.BoardFoundryCommissioning)
+                return result.Append("\nBoard Foundry native net inspection, 27 fitting and solder steps, six split vias, original-hand W001–W035 and protected load recovery.").ToString();
+            if (plan.NativeBoardProcedure == SparkNativeWiringPlan.BoardProcedure.PulseArchitectCommissioning)
+                return result.Append("\nPulse Architect net inspection, native fit and solder, split front/back copper and W049, followed by measured clock and PWM qualification.").ToString();
+            if (plan.NativeBoardProcedure == SparkNativeWiringPlan.BoardProcedure.TransientShieldCommissioning)
+                return result.Append("\nTransient Shield fit, solder, vias, original-hand copper and W075, followed by calibrated native load captures and protected recovery.").ToString();
+            if (plan.NativeBoardProcedure == SparkNativeWiringPlan.BoardProcedure.SiliconBrainCommissioning)
+                return result.Append("\nSilicon Brain fit, solder, vias, original-hand copper and W083, followed by native SWD, peripheral diagnostics and protected recovery.").ToString();
+            if (plan.NativeBoardProcedure != SparkNativeWiringPlan.BoardProcedure.None)
+            {
+                result.Append("\nDigital Nexus isolated construction: native fit, solder and via panel controls, original-hand copper, W093 and fresh official continuity evaluation.");
+                if (plan.NativeBoardProcedure == SparkNativeWiringPlan.BoardProcedure.DigitalNexusCommissioning)
+                    result.Append("\nPowered commissioning includes firmware, boot, native bus diagnosis, fault repairs and W093 recovery.");
+                return result.ToString();
+            }
             for (int i = 0; i < plan.Wires.Count; i++)
             {
                 var step = plan.Wires[i];
@@ -397,6 +460,8 @@ namespace ProjectSpark.SparkV5.Pro
             if (!GetContext(out var manager, out var level, out string reason)) return Message(reason);
             var plan = FindApprovedPlan(level, out reason, requireRevision);
             if (!plan) return Message(requireRevision ? ConstructionBlock(level, reason) : reason);
+            if (plan.NativeBoardProcedure != SparkNativeWiringPlan.BoardProcedure.None || plan.KelvinProcedure)
+                return Message("This mixed procedure uses reviewed Auto execution. Native controls remain with the player in Assisted mode.");
             ClearPending();
             for (int i = 0; i < plan.Wires.Count; i++)
             {
@@ -430,6 +495,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         public string ApproveSuggested()
         {
+            if (BodyHoldsEngineering(out string hold)) return Message(hold);
             if (mode != OperatingMode.Assisted) return Message("This command requires Assisted mode.");
             if (deviceOperator && deviceOperator.IsBusy) return Message("A device action already owns Spark's hands.");
             if (IsExecuting || (director && director.IsBusy)) return Message("A wiring action is already running.");
@@ -535,6 +601,12 @@ private IEnumerator ExecuteSingle(
         yield break;
     }
 
+    if (performer && !performer.Succeeded)
+    {
+        FinishFailure("Native physical action did not finish safely. " + director.LastStatus);
+        yield break;
+    }
+
     // Verify the authoritative electrical graph.
     if (!activeCircuit ||
         !a ||
@@ -557,6 +629,7 @@ private IEnumerator ExecuteSingle(
 
         private string StartAuto(bool requireRevision)
         {
+            if (BodyHoldsEngineering(out string hold)) return Message(hold);
             if (mode != OperatingMode.Auto) return Message("Select Auto AI mode first.");
             if (deviceOperator && deviceOperator.IsBusy) return Message("A device action already owns Spark's hands.");
             if (IsExecuting || (director && director.IsBusy)) return Message("A wiring operation is already active.");
@@ -566,79 +639,150 @@ private IEnumerator ExecuteSingle(
             if (!GetContext(out var manager, out var level, out string reason)) return Message(reason);
             var plan = FindApprovedPlan(level, out reason, requireRevision);
             if (!plan) return Message(requireRevision ? ConstructionBlock(level, reason) : reason);
-            if (!PowerSafe(level)) return Message("Turn the virtual power output OFF before AI wiring.");
+            if (plan.NativeBoardProcedure is SparkNativeWiringPlan.BoardProcedure.SiliconBrainCommissioning or
+                SparkNativeWiringPlan.BoardProcedure.TransientShieldCommissioning or
+                SparkNativeWiringPlan.BoardProcedure.PulseArchitectCommissioning or
+                SparkNativeWiringPlan.BoardProcedure.BoardFoundryCommissioning or
+                SparkNativeWiringPlan.BoardProcedure.SensorMatrixCommissioning or
+                SparkNativeWiringPlan.BoardProcedure.VoltageGuardianCommissioning)
+                return StartPanelBoard(plan, manager, level);
+            if (plan.NativeBoardProcedure != SparkNativeWiringPlan.BoardProcedure.None)
+                return StartIsolatedBoard(plan, manager, level);
+            if (plan.KelvinProcedure) return StartKelvin(plan, manager, level);
+            if (plan.WorkstationProcedure) return StartWorkstation(plan, manager, level);
+            SparkPowerSupply reviewedSupply = null;
+            if (!string.IsNullOrWhiteSpace(plan.CompletionSupplyId) &&
+                !TryBindConstructionSupply(level, plan, out reviewedSupply, out reason)) return Message(reason);
+            SparkLevel48Registration machine = null;
+            if (plan.RegistrationControls.Count > 0)
+            {
+                machine = level.Layout.GetComponentInChildren<SparkLevel48Registration>(true);
+                if (!plan.HasRevisionReview || !deviceOperator || !machine || machine.layout != level.Layout ||
+                    !machine.CanBeginConstruction || machine.ConstructionWireCount != plan.Wires.Count)
+                    return Message("The reviewed native registration procedure needs its exact initialized Level 48 controller at mission start.");
+            }
+            else if (!reviewedSupply && plan.Replacement == null && !PowerSafe(level)) return Message("Turn the virtual power output OFF before AI wiring.");
+            if (plan.Replacement != null && (!plan.HasRevisionReview || !TryBindReplacement(level, plan.Replacement, out reason)))
+                return Message("Reviewed resistor construction is unavailable. " + reason);
             for (int i = 0; i < plan.Wires.Count; i++)
-                if (!ValidPair(level, plan.Wires[i], out _, out _, out reason))
+            {
+                if (!ValidPair(level, plan.Wires[i], out var from, out var to, out reason))
+                {
+                    if (plan.Replacement != null && ReplacementPairAwaitsPlacement(level, plan.Wires[i], plan.Replacement))
+                        continue;
                     return Message("Approved step " + (i + 1) + " invalid: " + reason);
+                }
+                if (machine && !machine.MatchesConstructionWire(i, from, to))
+                    return Message("Reviewed wiring order differs from the active native registration controller.");
+            }
             cancelRequested = false;
             pauseRequested = false;
             completedSteps = 0;
-            totalSteps = plan.Wires.Count;
+            totalSteps = plan.Wires.Count + plan.RegistrationControls.Count + (plan.Replacement != null ? 4 : 0);
+            if (reviewedSupply) totalSteps += plan.IsolateSupplyBeforeWiring ? 2 : 1;
             activeRoot = level.Layout.transform;
             activeCircuit = manager.CircuitSystem;
             activePlan = plan;
+            constructionSupply = reviewedSupply;
+            registrationMachine = machine;
             currentAction = "Preparing approved plan: " + plan.name;
             WiringOperationRevision++;
             SetPhase(ExecutionPhase.Running);
-            activeRoutine = StartCoroutine(ExecutePlan(plan));
-            return Message("AUTO started: " + totalSteps + " reviewed wires using the real PLAYER Wire Tool. Pause operates between cables.");
+            activeRoutine = StartCoroutine(ExecutePlan(plan, requireRevision && plan.LevelNumber != 20));
+            return Message("AUTO started: " + plan.Wires.Count + " reviewed wires using the real PLAYER Wire Tool" +
+                (machine ? $" and {plan.RegistrationControls.Count} reviewed native machine controls."
+                    : plan.Replacement != null ? ", native resistor placement and reviewed power sequencing."
+                    : reviewedSupply ? " and reviewed native supply commissioning." : ".") +
+                " Pause operates between actions.");
         }
 
-        private IEnumerator ExecutePlan(SparkNativeWiringPlan plan)
+        private IEnumerator ExecutePlan(SparkNativeWiringPlan plan, bool requireOfficialCompletion)
         {
             yield return null;
+            if (constructionSupply && plan.IsolateSupplyBeforeWiring)
+            {
+                currentAction = "Isolate reviewed supply: " + plan.CompletionSupplyId;
+                if (!DispatchConstructionSupply(plan, false, out string isolationError) || !ContextMatches(out isolationError))
+                { FinishFailure("Native supply isolation did not verify. " + isolationError); yield break; }
+                completedSteps++;
+                Note("Native device operator verified output OFF for " + plan.CompletionSupplyId + ".");
+            }
+            if (registrationMachine)
+            {
+                registrationControlsRunning = true;
+                yield return RunRegistrationControl(plan, RegistrationControl.Isolate);
+                if (phase != ExecutionPhase.Running) yield break;
+                registrationControlsRunning = false;
+            }
+            if (plan.Replacement != null)
+            {
+                yield return PrepareReplacement(plan);
+                if (!IsExecuting) yield break;
+            }
             for (int i = 0; i < plan.Wires.Count; i++)
             {
-                while (pauseRequested && !cancelRequested)
-                {
-                    if (phase != ExecutionPhase.Paused) SetPhase(ExecutionPhase.Paused);
-                    if (!ContextMatches(out string pausedError))
-                    { FinishFailure("While paused: " + pausedError); yield break; }
-                    yield return new WaitForSecondsRealtime(0.2f);
-                }
-                if (cancelRequested) { FinishCancelled(); yield break; }
-                if (!ContextMatches(out string validationError))
-                { FinishFailure("Safety interrupted the plan: " + validationError); yield break; }
-                var level = SparkAILevelContext.Capture(executive.ActiveLevelManager);
-                var step = plan.Wires[i];
-                if (!ValidPair(level, step, out var a, out var b, out validationError))
-                { FinishFailure("Step " + (i + 1) + ": " + validationError); yield break; }
-                currentAction = (i + 1) + "/" + plan.Wires.Count + ": " + step.fromId + " -> " + step.toId;
-                SetPhase(ExecutionPhase.Running);
-                if (activeCircuit.HasConnectionBetween(a, b))
-                {
-                    completedSteps++;
-                    Note("Already connected; verified " + currentAction + ".", false);
-                    continue;
-                }
-                Note("I will approach " + step.fromId + " and carry the native cable to " + step.toId + ".");
-                if (!DispatchReviewedWire(step.fromId, step.toId, out string startInfo))
-                { FinishFailure("Native director rejected step " + (i + 1) + ": " + startInfo); yield break; }
-                float deadline = Time.realtimeSinceStartup + maxSecondsPerCable;
-                float nextSafetyProbe = 0f;
-                while (director && director.IsBusy && !cancelRequested && Time.realtimeSinceStartup < deadline)
-                {
-                    if (Time.realtimeSinceStartup >= nextSafetyProbe)
-                    {
-                        if (!ContextMatches(out string runningError))
-                        { FinishFailure("Safety interrupted native wiring: " + runningError); yield break; }
-                        nextSafetyProbe = Time.realtimeSinceStartup + 0.15f;
-                    }
-                    yield return null;
-                }
-                if (cancelRequested) { FinishCancelled(); yield break; }
-                if (director && director.IsBusy) { FinishFailure("Wire " + (i + 1) + " timed out."); yield break; }
-                if (!activeCircuit || !a || !b || !activeCircuit.HasConnectionBetween(a, b))
-                { FinishFailure("Native cable for step " + (i + 1) + " was not registered by SparkCircuitSystem."); yield break; }
-                completedSteps++;
-                Note("Native cable confirmed: " + currentAction + ".");
-                yield return new WaitForFixedUpdate();
-                if (executive.ActiveLevelManager.IsFailed)
-                { FinishFailure("Official evaluator reported a failed level. No override attempted."); yield break; }
+                yield return ExecuteReviewedWire(plan, i);
+                if (!IsExecuting) yield break;
             }
             if (!ContextMatches(out string finalError))
             { FinishFailure("Final evaluation interrupted: " + finalError); yield break; }
+            if (registrationMachine)
+            {
+                registrationTopology = activeCircuit.TopologyVersion;
+                registrationControlsRunning = true;
+                for (int i = 1; i < plan.RegistrationControls.Count; i++)
+                {
+                    while (pauseRequested && !cancelRequested)
+                    {
+                        if (!ContextMatches(out string pausedError, requireIsolation: false) ||
+                            activeCircuit.TopologyVersion != registrationTopology)
+                        { FinishFailure("Registration changed while paused. " + pausedError); yield break; }
+                        if (phase != ExecutionPhase.Paused) SetPhase(ExecutionPhase.Paused);
+                        yield return null;
+                    }
+                    if (cancelRequested) { FinishCancelled(); yield break; }
+                    SetPhase(ExecutionPhase.Running);
+                    yield return RunRegistrationControl(plan, plan.RegistrationControls[i]);
+                    if (phase != ExecutionPhase.Running) yield break;
+                }
+                var machineEvaluator = executive.ActiveLevelManager;
+                if (!machineEvaluator.HasCurrentElectricalEvaluation || !machineEvaluator.IsCompleted)
+                { FinishFailure("Registration ended without fresh official completion."); yield break; }
+                FinishSuccess("Reviewed registration wiring and device operations passed all six official objectives.");
+                yield break;
+            }
+            if (plan.Replacement != null)
+            {
+                yield return CompleteReplacement(plan);
+                yield break;
+            }
+            if (constructionSupply)
+            {
+                yield return CommissionWiring(plan);
+                yield break;
+            }
             var evaluator = executive ? executive.ActiveLevelManager : null;
+            if (requireOfficialCompletion)
+            {
+                currentAction = "Verify official objectives";
+                double deadline = Time.realtimeSinceStartupAsDouble + 6d;
+                while (evaluator && !evaluator.HasCurrentElectricalEvaluation && Time.realtimeSinceStartupAsDouble < deadline)
+                {
+                    if (cancelRequested) { FinishCancelled(); yield break; }
+                    if (!ContextMatches(out string issue)) { FinishFailure("Verification interrupted. " + issue); yield break; }
+                    yield return null;
+                }
+                if (!ContextMatches(out string verificationIssue))
+                { FinishFailure("Verification interrupted. " + verificationIssue); yield break; }
+                if (!evaluator || !evaluator.HasCurrentElectricalEvaluation || !evaluator.IsCompleted)
+                {
+                    string count = evaluator && evaluator.HasCurrentElectricalEvaluation
+                        ? $"Official evaluator {evaluator.SatisfiedTargetCount}/{evaluator.ActiveTargetCount}."
+                        : "A fresh official evaluation is unavailable.";
+                    FinishFailure("All reviewed native connections verified. " + count + " Remaining actions require authored review.");
+                    yield break;
+                }
+            }
             string verdict = evaluator && evaluator.HasCurrentElectricalEvaluation
                 ? evaluator.IsCompleted ? "Official level evaluator reports completed."
                     : $"Official evaluator reports {evaluator.SatisfiedTargetCount}/{evaluator.ActiveLevel.TargetCount} objectives. Turn on power or complete remaining tasks through the native controls."
@@ -646,18 +790,313 @@ private IEnumerator ExecuteSingle(
             FinishSuccess("All approved practice wires checked. " + verdict);
         }
 
-        private bool ContextMatches(out string error)
+        private IEnumerator ExecuteReviewedWire(SparkNativeWiringPlan plan, int i)
+        {
+            while (pauseRequested && !cancelRequested)
+            {
+                if (phase != ExecutionPhase.Paused) SetPhase(ExecutionPhase.Paused);
+                if (!ContextMatches(out string pausedError))
+                { FinishFailure("While paused: " + pausedError); yield break; }
+                yield return new WaitForSecondsRealtime(0.2f);
+            }
+            if (cancelRequested) { FinishCancelled(); yield break; }
+            if (!ContextMatches(out string validationError))
+            { FinishFailure("Safety interrupted the plan: " + validationError); yield break; }
+            var level = SparkAILevelContext.Capture(executive.ActiveLevelManager);
+            var step = plan.Wires[i];
+            if (!ValidPair(level, step, out var a, out var b, out validationError))
+            { FinishFailure("Step " + (i + 1) + ": " + validationError); yield break; }
+            currentAction = (i + 1) + "/" + plan.Wires.Count + ": " + step.fromId + " -> " + step.toId;
+            SetPhase(ExecutionPhase.Running);
+            if (activeCircuit.HasConnectionBetween(a, b))
+            {
+                completedSteps++;
+                Note("Already connected; verified " + currentAction + ".", false);
+                yield break;
+            }
+            Note("I will approach " + step.fromId + " and carry the native cable to " + step.toId + ".");
+            if (!DispatchReviewedWire(step.fromId, step.toId, out string startInfo))
+            { FinishFailure("Native director rejected step " + (i + 1) + ": " + startInfo); yield break; }
+            float deadline = Time.realtimeSinceStartup + maxSecondsPerCable;
+            float nextSafetyProbe = 0f;
+            while (director && director.IsBusy && !cancelRequested && Time.realtimeSinceStartup < deadline)
+            {
+                if (Time.realtimeSinceStartup >= nextSafetyProbe)
+                {
+                    if (!ContextMatches(out string runningError))
+                    { FinishFailure("Safety interrupted native wiring: " + runningError); yield break; }
+                    nextSafetyProbe = Time.realtimeSinceStartup + 0.15f;
+                }
+                yield return null;
+            }
+            if (cancelRequested) { FinishCancelled(); yield break; }
+            if (director && director.IsBusy) { FinishFailure("Wire " + (i + 1) + " timed out."); yield break; }
+            if (performer && !performer.Succeeded)
+            { FinishFailure($"Wire {i + 1} did not finish its physical action safely. " + director.LastStatus); yield break; }
+            if (!activeCircuit || !a || !b || !activeCircuit.HasConnectionBetween(a, b))
+            { FinishFailure("Native cable for step " + (i + 1) + " was not registered by SparkCircuitSystem."); yield break; }
+            completedSteps++;
+            Note("Native cable confirmed: " + currentAction + ".");
+            yield return new WaitForFixedUpdate();
+            if (executive.ActiveLevelManager.IsFailed)
+            { FinishFailure("Official evaluator reported a failed level. No override attempted."); yield break; }
+        }
+
+        private bool TryBindReplacement(SparkAILevelContext level, SparkNativeWiringPlan.ResistorReplacement recipe, out string reason)
+        {
+            reason = "The reviewed replacement needs an idle original hand, native Device Operator, stock and authored workstation.";
+            if (!performer || performer.IsPerforming || !deviceOperator) return false;
+            var bindings = level.Layout.SceneBindings;
+            if (!bindings.TryGetComponent(recipe.supplyId, out var supply) || supply is not SparkPowerSupply source ||
+                !bindings.TryGetComponent(recipe.switchId, out var device) || device is not SparkSwitch control ||
+                !source.transform.IsChildOf(level.Layout.transform) || !control.transform.IsChildOf(level.Layout.transform) ||
+                !control.TryGetComponent<SwitchLeverController>(out var lever) || lever.Switch != control ||
+                !lever.TryGetPressPoint(out _) || !bindings.IsTerminalIdDeclared(recipe.inputId) ||
+                !bindings.IsTerminalIdDeclared(recipe.outputId)) return false;
+            SparkShelfSlot slot = null;
+            foreach (var candidate in level.Layout.GetComponentsInChildren<SparkShelfSlot>())
+            {
+                if (candidate.Kind != SparkShelfSlotKind.Workstation || candidate.SlotId != recipe.slotId) continue;
+                if (slot) return false;
+                slot = candidate;
+            }
+            if (!slot || (slot.Occupant && (!slot.InstalledItem || !MatchesResistor(slot.InstalledItem, recipe)))) return false;
+            var shelf = FindFirstObjectByType<SparkObjectShelf>();
+            var placement = FindFirstObjectByType<SparkManualShelfPlacement>();
+            if (!shelf || !placement || placement.HasSelection) return false;
+            SparkShelfItem stock = slot.InstalledItem;
+            MeshRenderer band = null;
+            if (!stock)
+            {
+                foreach (var item in shelf.RegisteredItems)
+                {
+                    if (!item || !item.IsInStorage || item.CurrentSlot != item.PreferredStorageSlot || !item.CanBeSelected ||
+                        !MatchesResistor(item, recipe) || !placement.AllowsPlacement(item, slot)) continue;
+                    foreach (var mesh in item.GetComponentsInChildren<MeshRenderer>())
+                        if (mesh.enabled && mesh.name == recipe.graspBand) { band = mesh; break; }
+                    if (band) { stock = item; break; }
+                }
+                if (!stock) return false;
+            }
+            replacementSupply = source;
+            replacementSwitch = control;
+            replacementLever = lever;
+            replacementSlot = slot;
+            replacementStock = stock;
+            replacementPlacement = placement;
+            replacementBand = band;
+            reason = null;
+            return true;
+        }
+
+        private static bool MatchesResistor(SparkShelfItem item, SparkNativeWiringPlan.ResistorReplacement recipe) =>
+            item.TryGetComponent<SparkResistor>(out var resistor) && Mathf.Approximately(resistor.ResistanceOhms, recipe.resistanceOhms);
+
+        private static bool ReplacementPairAwaitsPlacement(SparkAILevelContext level, SparkNativeWiringPlan.WireStep step,
+            SparkNativeWiringPlan.ResistorReplacement recipe)
+        {
+            var bindings = level.Layout.SceneBindings;
+            bool IsPending(string id) => (id == recipe.inputId || id == recipe.outputId) &&
+                bindings.ResolveLiveTerminal(level.Layout, id, out _) == SparkLevelSceneBindings.TerminalResolution.RUNTIME_SLOT_UNPOPULATED;
+            bool Available(string id) => IsPending(id) ||
+                bindings.ResolveLiveTerminal(level.Layout, id, out _) == SparkLevelSceneBindings.TerminalResolution.Resolved;
+            return (IsPending(step.fromId) || IsPending(step.toId)) && Available(step.fromId) && Available(step.toId);
+        }
+
+        private bool ReplacementValid(bool isolated) =>
+            !cancelRequested && !SignalWireBuilder.AnyWireDrawing && ContextMatches(out _, requireIsolation: false) && (!isolated ||
+                !HasActivePower(executive.ActiveLevelManager.LayoutLoader.ActiveLayout));
+
+        private IEnumerator AwaitReplacementAction()
+        {
+            while (pauseRequested && ReplacementValid(true))
+            {
+                if (phase != ExecutionPhase.Paused) SetPhase(ExecutionPhase.Paused);
+                yield return null;
+            }
+            if (!ReplacementValid(true)) FinishFailure("Replacement context changed during a reviewed action.");
+            else SetPhase(ExecutionPhase.Running);
+        }
+
+        private IEnumerator SetReplacementSwitch(SparkNativeWiringPlan plan, bool closed)
+        {
+            if (replacementSwitch.IsClosed == closed) yield break;
+            var control = replacementSwitch;
+            bool dispatched = false;
+            string error = null;
+            void Dispatch()
+            {
+                replacementDispatch = control;
+                replacementDesired = closed;
+                try { dispatched = deviceOperator.TrySetReplacementSwitch(plan, control, closed, out error); }
+                finally { replacementDispatch = null; }
+            }
+            yield return performer.OperateDevice(replacementLever, director.Workbench, activeRoot,
+                () => ReplacementValid(true), Dispatch);
+            var arms = performer.GetComponent<SparkTelescopicArms>();
+            if (!dispatched || !control || control.IsClosed != closed || !arms || !arms.IsRightArmResting)
+                FinishFailure("Original-hand switch operation failed. " + (error ?? performer.LastError));
+        }
+
+        private IEnumerator PrepareReplacement(SparkNativeWiringPlan plan)
+        {
+            var recipe = plan.Replacement;
+            currentAction = "Isolate reviewed virtual supply";
+            replacementDispatch = replacementSupply;
+            replacementDesired = false;
+            bool isolated = deviceOperator.TrySetReplacementSupply(plan, replacementSupply, false, out string error);
+            replacementDispatch = null;
+            if (!isolated || !ReplacementValid(true))
+            { FinishFailure("Could not isolate the replacement layout. " + error); yield break; }
+            yield return SetReplacementSwitch(plan, false);
+            if (!IsExecuting) yield break;
+            completedSteps++;
+            yield return AwaitReplacementAction();
+            if (!IsExecuting) yield break;
+            currentAction = $"Place the reviewed {recipe.resistanceOhms} ohm resistor in {recipe.slotId}";
+            if (replacementSlot.InstalledItem != replacementStock)
+            {
+                yield return performer.PlaceShelfPart(replacementPlacement, replacementStock, replacementSlot,
+                    replacementBand, director.Workbench, activeRoot, () => ReplacementValid(true));
+                if (!performer.Succeeded || !ReplacementValid(true))
+                { FinishFailure("Original-hand placement failed. " + performer.LastError); yield break; }
+            }
+            var layout = executive.ActiveLevelManager.LayoutLoader.ActiveLayout;
+            var bindings = layout.SceneBindings;
+            float deadline = Time.realtimeSinceStartup + 2f;
+            bool Installed()
+            {
+                return replacementSlot && replacementStock && replacementSlot.InstalledItem == replacementStock &&
+                    replacementStock.TryGetComponent<SparkResistor>(out var resistor) &&
+                    bindings.ResolveLiveTerminal(layout, recipe.inputId, out var input) == SparkLevelSceneBindings.TerminalResolution.Resolved &&
+                    bindings.ResolveLiveTerminal(layout, recipe.outputId, out var output) == SparkLevelSceneBindings.TerminalResolution.Resolved &&
+                    input != output && input.Owner == resistor && output.Owner == resistor;
+            }
+            while (ReplacementValid(true) && !Installed() && Time.realtimeSinceStartup < deadline) yield return null;
+            if (!ReplacementValid(true) || !Installed())
+            { FinishFailure("Installed resistor did not own both reviewed native terminals."); yield break; }
+            completedSteps++;
+            Note("Original-hand placement verified with both installed stock terminals.");
+        }
+
+        private IEnumerator CompleteReplacement(SparkNativeWiringPlan plan)
+        {
+            yield return AwaitReplacementAction();
+            if (!IsExecuting) yield break;
+            currentAction = "Physically close reviewed bench switch";
+            yield return SetReplacementSwitch(plan, true);
+            if (!IsExecuting) yield break;
+            completedSteps++;
+            yield return AwaitReplacementAction();
+            if (!IsExecuting) yield break;
+            var manager = executive.ActiveLevelManager;
+            float deadline = Time.realtimeSinceStartup + 6f;
+            while (ReplacementValid(true) && !pauseRequested && !manager.HasCurrentElectricalEvaluation &&
+                Time.realtimeSinceStartup < deadline) yield return null;
+            yield return AwaitReplacementAction();
+            if (!IsExecuting) yield break;
+            if (!manager.HasCurrentElectricalEvaluation)
+            { FinishFailure("Fresh isolated evaluation was unavailable before power."); yield break; }
+            currentAction = "Activate reviewed virtual supply";
+            int previousSolve = manager.ElectricalSolver.CompletedSolveRevision;
+            int topology = activeCircuit.TopologyVersion;
+            replacementDispatch = replacementSupply;
+            replacementDesired = true;
+            replacementEnergized = deviceOperator.TrySetReplacementSupply(plan, replacementSupply, true, out string error);
+            replacementDispatch = null;
+            if (!replacementEnergized) { FinishFailure("Native power rejected. " + error); yield break; }
+            deadline = Time.realtimeSinceStartup + 8f;
+            while (ReplacementValid(false) && replacementSupply.IsOutputActive && activeCircuit.TopologyVersion == topology &&
+                Time.realtimeSinceStartup < deadline)
+            {
+                if (manager.HasCurrentElectricalEvaluation && manager.LastEvaluatedSolveRevision > previousSolve)
+                {
+                    if (manager.SourceShorted || manager.TargetShorted || manager.Overloaded) break;
+                    if (manager.IsCompleted && manager.SatisfiedTargetCount == manager.ActiveLevel.TargetCount)
+                    {
+                        completedSteps++;
+                        FinishSuccess($"Reviewed resistor construction verified by the official evaluator at {manager.SatisfiedTargetCount}/{manager.ActiveLevel.TargetCount}.");
+                        yield break;
+                    }
+                }
+                yield return null;
+            }
+            FinishFailure("Native power never produced fresh official completion.");
+        }
+
+        private IEnumerator RunRegistrationControl(SparkNativeWiringPlan plan, RegistrationControl control)
+        {
+            currentAction = "Native registration: " + control;
+            Note("Checking " + currentAction + ".", false);
+            bool applied = false;
+            bool evaluatedAfterStop = false;
+            float deadline = Time.realtimeSinceStartup + 55f;
+            int objective = control switch
+            {
+                RegistrationControl.Energize => 1,
+                RegistrationControl.Calibrate => 2,
+                RegistrationControl.Start30 => 3,
+                RegistrationControl.Select60 => 4,
+                RegistrationControl.TestGlare => 5,
+                RegistrationControl.ResumeWeb or RegistrationControl.StopVerifiedWeb => 6,
+                _ => 0
+            };
+            while (Time.realtimeSinceStartup < deadline)
+            {
+                if (!ContextMatches(out string error, requireIsolation: false) || !registrationMachine ||
+                    SignalWireBuilder.AnyWireDrawing ||
+                    control != RegistrationControl.Isolate && activeCircuit.TopologyVersion != registrationTopology)
+                { FinishFailure($"Registration interrupted during {control}. " + error); yield break; }
+                if (!registrationMachine.TryObserveConstructionControl(control, out bool available,
+                    out bool confirmed, out error))
+                { FinishFailure($"{control}: " + error); yield break; }
+                var manager = executive.ActiveLevelManager;
+                if (control == RegistrationControl.StopVerifiedWeb && confirmed && !evaluatedAfterStop)
+                {
+                    // Completed levels stop queuing evaluations. Stopping the
+                    // drive dirties the solver, so explicitly ask the same
+                    // native evaluator for its final readback.
+                    evaluatedAfterStop = true;
+                    manager.EvaluateNow();
+                    if (!ContextMatches(out error, requireIsolation: false))
+                    { FinishFailure("Registration changed during the final evaluation. " + error); yield break; }
+                }
+                if (confirmed && (objective == 0 || manager.HasCurrentElectricalEvaluation &&
+                    manager.SatisfiedTargetCount >= objective))
+                {
+                    completedSteps++;
+                    Note($"Native registration confirmed {control}" +
+                        (objective > 0 ? $" with official evaluator {manager.SatisfiedTargetCount}/6." : "."));
+                    yield break;
+                }
+                if (!applied && available && (control != RegistrationControl.Energize || manager.HasCurrentElectricalEvaluation))
+                {
+                    registrationDispatch = control;
+                    applied = deviceOperator && deviceOperator.TryDispatchRegistrationControl(plan, registrationMachine, control, out error);
+                    registrationDispatch = null;
+                    if (!applied) { FinishFailure($"{control}: " + error); yield break; }
+                }
+                yield return new WaitForSecondsRealtime(0.05f);
+            }
+            var evaluator = executive ? executive.ActiveLevelManager : null;
+            bool fresh = evaluator && evaluator.HasCurrentElectricalEvaluation;
+            FinishFailure($"Native registration did not verify {control} within 55 seconds. " +
+                $"Native command dispatched: {applied}; current evaluator: {fresh}.");
+        }
+
+        private bool ContextMatches(out string error, bool requireIsolation = true)
         {
             if (!GetContext(out var manager, out var level, out error)) return false;
             if (!activeRoot || level.Layout.transform != activeRoot ||
                 !activeCircuit || manager.CircuitSystem != activeCircuit)
             { error = "Active level, layout or circuit system changed."; return false; }
-            if (activePlan && !activePlan.IsApproved)
+            if (!ReferenceEquals(activePlan, null) && (!activePlan || !activePlan.IsApproved))
             { error = "Approved plan was edited or revoked."; return false; }
             if (activePlan && activePlan.HasRevisionReview &&
                 !activePlan.MatchesReviewedLayout(level.Definition, manager.LayoutLoader.ActiveSourcePrefab, out error))
                 return false;
-            if (!PowerSafe(level))
+            if (requireIsolation && (kelvinFixture || constructionSupply || activePlan && activePlan.Replacement != null
+                ? HasActivePower(level.Layout) : !PowerSafe(level)))
             { error = "Virtual supply became active while wiring."; return false; }
             return true;
         }
@@ -666,13 +1105,21 @@ private IEnumerator ExecuteSingle(
         {
             if (mode != OperatingMode.Auto || !IsExecuting) return Message("No Auto AI plan is currently running.");
             pauseRequested = true;
-            return Message("Pause requested. Spark will finish the current native cable safely, then pause before the next wire.");
+            return Message("Pause requested. Spark will finish the current native action safely, then pause before the next one.");
         }
 
         public string Resume()
         {
+            if (BodyHoldsEngineering(out string hold)) return Message(hold);
             if (!IsExecuting || !pauseRequested) return Message("No paused Auto AI operation exists.");
-            if (!ContextMatches(out string error)) return Message("Cannot resume: " + error);
+            if (constructionBoard != null && (boardCommissioningActive
+                ? !DigitalNexusCommissioningContext()
+                : !constructionBoard.CanRunIsolatedConstruction))
+                return Message("Cannot resume: the reviewed board or bench state changed.");
+            if (panelBoard != null && !PanelBoardContextValid())
+                return Message("Cannot resume: the reviewed board or bench state changed.");
+            if (!ContextMatches(out string error, requireIsolation: !registrationControlsRunning && constructionBoard == null && panelBoard == null && !kelvinFixture))
+                return Message("Cannot resume: " + error);
             pauseRequested = false;
             SetPhase(ExecutionPhase.Running);
             return Message("Resumed reviewed plan after rechecking safety and active level.");
@@ -686,12 +1133,40 @@ private IEnumerator ExecuteSingle(
             return Message("AI wiring cancelled; native tool released. Previously confirmed connections are retained.");
         }
 
+        private bool BodyHoldsEngineering(out string reason)
+        {
+            reason = null;
+            if (!adaptiveBody || !adaptiveBody.SupervisesMotion) return false;
+            if (adaptiveBody.EmergencyLatched)
+                reason = "Spark's emergency stop is active. Use ‘return to idle’ after both original arms recover.";
+            else if (adaptiveBody.WaitingForRecovery)
+                reason = adaptiveBody.LastReason;
+            return reason != null;
+        }
+
+        private string StopBodyMotion(bool emergency)
+        {
+            if (IsExecuting || director && director.IsBusy || deviceOperator && deviceOperator.IsBusy)
+                CancelAutomation();
+            if (performer && performer.IsPerforming) performer.CancelPerformance();
+            if (!adaptiveBody) return Message("The original body is unavailable.");
+            if (emergency)
+            {
+                adaptiveBody.EmergencyStop();
+                return Message("Engineering motion stopped. The original arms will retract when clear. Say ‘return to idle’ to release the stop after recovery.");
+            }
+            return Message(adaptiveBody.TryReturnToIdle()
+                ? adaptiveBody.LastReason
+                : "The original arms must reach their resting pose before the emergency stop can be cleared.");
+        }
+
         private void CancelInternal(string why, bool cancelWire)
         {
             cancelRequested = true;
             if (activeRoutine != null) StopCoroutine(activeRoutine);
             activeRoutine = null;
             if (cancelWire && director && director.IsBusy) director.Cancel();
+            ReleaseRegistration(isolate: true);
             activeCircuit = null;
             activeRoot = null;
             activePlan = null;
@@ -703,6 +1178,7 @@ private IEnumerator ExecuteSingle(
 
         private void FinishCancelled()
         {
+            ReleaseRegistration(isolate: true);
             activeRoutine = null;
             activeCircuit = null;
             activeRoot = null;
@@ -715,6 +1191,7 @@ private IEnumerator ExecuteSingle(
         private void FinishFailure(string problem)
         {
             if (director && director.IsBusy) director.Cancel();
+            ReleaseRegistration(isolate: true);
             activeRoutine = null;
             activeCircuit = null;
             activeRoot = null;
@@ -726,6 +1203,7 @@ private IEnumerator ExecuteSingle(
 
         private void FinishSuccess(string result)
         {
+            ReleaseRegistration(isolate: false);
             activeRoutine = null;
             activeCircuit = null;
             activeRoot = null;
@@ -733,6 +1211,34 @@ private IEnumerator ExecuteSingle(
             currentAction = "None";
             SetPhase(ExecutionPhase.Completed);
             Note(result);
+        }
+
+        private void ReleaseRegistration(bool isolate)
+        {
+            ReleaseConstructionSupply(isolate);
+            ReleaseBoardConstruction(isolate);
+            ReleasePanelBoard(isolate);
+            ReleaseKelvin(isolate);
+            if (isolate && replacementEnergized && replacementSupply && replacementSupply.IsOutputActive &&
+                (!deviceOperator || !deviceOperator.IsolateInterruptedReplacement(replacementSupply, activeRoot)))
+                Debug.LogWarning("Spark could not confirm isolation of the interrupted replacement supply.", this);
+            if (isolate && activePlan && (activePlan.Replacement != null || activePlan.WorkstationProcedure) &&
+                performer && performer.IsPerforming)
+                performer.CancelPerformance();
+            replacementEnergized = replacementDesired = false;
+            replacementDispatch = null;
+            replacementSupply = null;
+            replacementSwitch = null;
+            replacementLever = null;
+            replacementSlot = null;
+            replacementStock = null;
+            replacementPlacement = null;
+            replacementBand = null;
+            if (isolate && registrationMachine && registrationControlsRunning)
+                registrationMachine.IsolateInterruptedConstruction();
+            registrationMachine = null;
+            registrationDispatch = null;
+            registrationControlsRunning = false;
         }
 
         private bool HasNativeAIWireCommand(string q)
@@ -772,6 +1278,7 @@ private IEnumerator ExecuteSingle(
                 case "spark drawing status":
                     response = hub.ConstructionStatus(); return true;
                 case "spark explain current construction": case "spark inspect current level":
+                case "inspect the board": case "spark inspect the board":
                     response = hub.ExplainConstruction(); return true;
                 case "spark preview construction":
                     response = hub.Preview(requireCurrentRevision: true); return true;
@@ -811,8 +1318,15 @@ private IEnumerator ExecuteSingle(
                     response = hub.Pause(); return true;
                 case "spark resume automation": case "resume auto wiring":
                     response = hub.Resume(); return true;
-                case "spark cancel automation": case "cancel auto wiring": case "spark stop":
+                case "spark cancel automation": case "cancel auto wiring":
                     response = hub.CancelAutomation(); return true;
+                case "spark stop": case "emergency stop": case "spark emergency stop":
+                case "stop" when hub.IsExecuting || hub.director && hub.director.IsBusy ||
+                    hub.performer && hub.performer.IsPerforming || hub.deviceOperator && hub.deviceOperator.IsBusy ||
+                    hub.adaptiveBody && hub.adaptiveBody.ArmsInMotion:
+                    response = hub.StopBodyMotion(emergency: true); return true;
+                case "return to idle": case "spark return to idle":
+                    response = hub.StopBodyMotion(emergency: false); return true;
                 case "cancel wire": case "stop wiring":
                     response = hub.CancelAutomation(); return true;
                 case "spark reload engineering plans":
@@ -824,8 +1338,11 @@ private IEnumerator ExecuteSingle(
                 case "spark engineering narration off":
                     hub.SetSpokenNarration(false); response = hub.Message("Action speech disabled; visual explanations remain enabled.");
                     return true;
-                case "confirm wire": case "spark connect wire":
+                case "confirm wire": case "spark connect wire": case "connect this wire": case "spark connect this wire":
                     response = hub.Message("Direct AI wiring is controlled by mode. In Assisted mode, use 'spark suggest next wire' then 'spark approve suggested wire'. In Auto mode, execute an approved plan.");
+                    return true;
+                case "install this component": case "spark install this component":
+                    response = hub.Message("Spark installs components through reviewed construction actions with a bound stock item and slot. Use ‘draw current level’ to run the reviewed procedure in Auto mode.");
                     return true;
             }
             if (hub.HasNativeAIWireCommand(q))

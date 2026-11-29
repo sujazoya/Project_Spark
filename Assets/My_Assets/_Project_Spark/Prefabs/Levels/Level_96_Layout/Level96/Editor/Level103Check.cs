@@ -12,20 +12,39 @@ using Object=UnityEngine.Object;
 [InitializeOnLoad] internal static class Level103Check
 {
  const string Request="Logs/SparkLevel103Check.request",Report="Logs/SparkLevel103Check.txt",Key="Spark.Level103.Verification";
+ const string Level96Request = "Logs/SparkLevel96Check.request";
+ const string Level96Report = "Logs/SparkLevel96Check.txt";
+ const string SaveKey = "ProjectSpark.Level103.Board.v1";
+ static bool IsLevel96 => SessionState.GetBool(Key + ".Level96", false);
  static Level103Check(){EditorApplication.update+=Poll;EditorApplication.playModeStateChanged+=State;}
- static void Poll(){if(!File.Exists(Request)||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorApplication.isPlayingOrWillChangePlaymode)return;File.Delete(Request);File.WriteAllText(Report,"LEVEL 103 / LIVE PLAY MODE ACCEPTANCE\n");SessionState.SetBool(Key,true);EditorApplication.EnterPlaymode();}
- static void Log(string s)=>File.AppendAllText(Report,s+"\n");
+ static void Poll()
+ {
+  if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
+  bool level96 = File.Exists(Level96Request);
+  if (!level96 && !File.Exists(Request)) return;
+  File.Delete(level96 ? Level96Request : Request);
+  File.WriteAllText(level96 ? Level96Report : Report, $"LEVEL {(level96 ? 96 : 103)} / LIVE PLAY MODE ACCEPTANCE\n");
+  SessionState.SetBool(Key + ".Level96", level96);
+  SessionState.SetBool(Key, true);
+  EditorApplication.EnterPlaymode();
+ }
+ static void Log(string s)=>File.AppendAllText(IsLevel96 ? Level96Report : Report,s+"\n");
  static async void State(PlayModeStateChange state)
  {
   if(!SessionState.GetBool(Key,false))return;
-  if(state==PlayModeStateChange.EnteredEditMode){SessionState.EraseBool(Key);Log("Returned to Edit Mode.");return;}
+  if(state==PlayModeStateChange.EnteredEditMode){Log("Returned to Edit Mode.");SessionState.EraseBool(Key);SessionState.EraseBool(Key + ".Level96");return;}
   if(state!=PlayModeStateChange.EnteredPlayMode)return;
   var old=Debug.unityLogger.filterLogType;bool bg=Application.runInBackground;Application.runInBackground=true;Debug.unityLogger.filterLogType=LogType.Error;
+  bool hadSave = PlayerPrefs.HasKey(SaveKey);
+  string savedBoard = PlayerPrefs.GetString(SaveKey);
   try{
-   var manager=Object.FindFirstObjectByType<LevelGamePlayManager>();var so=new SerializedObject(manager);so.FindProperty("enforceProgressionAccess").boolValue=false;so.ApplyModifiedPropertiesWithoutUndo();if(manager.LevelProgression)manager.LevelProgression.enabled=false;
-   var entries=so.FindProperty("levels");int index=Enumerable.Range(0,entries.arraySize).Single(i=>entries.GetArrayElementAtIndex(i).objectReferenceValue is SparkLevelDefinition d&&d.LevelId=="level_103");
-   if(!manager.StartLevel(index))throw new Exception("Cannot load Level 103");await Task.Delay(1500);
-   var b=Object.FindFirstObjectByType<SparkLevel103Process>();if(!b)throw new Exception("Missing process");
+   var manager=Object.FindFirstObjectByType<LevelGamePlayManager>();var so=new SerializedObject(manager);so.FindProperty("enforceProgressionAccess").boolValue=false;so.FindProperty("autoAdvanceOnCompletion").boolValue=false;so.ApplyModifiedPropertiesWithoutUndo();if(manager.LevelProgression)manager.LevelProgression.enabled=false;
+   string levelId = IsLevel96 ? "level_96" : "level_103";
+   var entries=so.FindProperty("levels");int index=Enumerable.Range(0,entries.arraySize).Single(i=>entries.GetArrayElementAtIndex(i).objectReferenceValue is SparkLevelDefinition d&&d.LevelId==levelId);
+   if(!manager.StartLevel(index))throw new Exception("Cannot load " + levelId);await Task.Delay(1500);
+   var active = manager.LayoutLoader.ActiveLayout;
+   var b=active ? active.GetComponent<SparkLevel103Process>() : null;
+   if(!b || b.layout != active)throw new Exception("Missing native process for " + levelId);
    Object.FindFirstObjectByType<ProjectSpark.UIManagement.SparkUIManager>()?.Open("active-level");Object.FindFirstObjectByType<ProjectSpark.UIManagement.SparkUIManager>()?.Close("live-coach");
    async Task Wait(Func<bool> f,string s){var until=DateTime.UtcNow.AddSeconds(45);while(!f()){if(DateTime.UtcNow>until)throw new Exception(s+" | "+b.heading.text+" | "+b.detail.text+" | "+b.readings.text);await Task.Delay(70);}}
    Task Stage(int n)=>Wait(()=>b.Stage==n&&manager.SatisfiedTargetCount==n,"Expected "+n+"/6");
@@ -34,7 +53,7 @@ using Object=UnityEngine.Object;
    b.RotatePart();b.FitPart();if(b.InstalledCount!=0)throw new Exception("Wrong orientation accepted");for(int i=0;i<3;i++)b.RotatePart();
    for(int i=0;i<44;i++){b.FitPart();b.FluxPart();b.SolderPart();await Task.Yield();}
    await Stage(1);Log("PASS 1/6 actual solder switches and native devices enabled.");
-   b.BoardView();await Task.Delay(600);ScreenCapture.CaptureScreenshot("Logs/SparkLevel103Assembly.png");
+   b.BoardView();await Task.Delay(600);ScreenCapture.CaptureScreenshot(IsLevel96 ? "Logs/SparkLevel96Assembly.png" : "Logs/SparkLevel103Assembly.png");
    b.WireMode();await Task.Yield();
    var pointer=new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current){position=Camera.main.WorldToScreenPoint(b.routes[0].from.transform.position)};
    var hits=new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();UnityEngine.EventSystems.EventSystem.current.RaycastAll(pointer,hits);
@@ -54,8 +73,17 @@ using Object=UnityEngine.Object;
    await Stage(5);Log("PASS 5/6 three independent diagnosed repairs and fresh qualification.");
    b.ArmW059();var before=b.acquisition.channels.Select(c=>c.stimulus).ToArray();b.UndoCopper();await Wait(()=>b.SafetyLatched&&!b.Trusted,"W059 loss");if(!before.SequenceEqual(b.acquisition.channels.Select(c=>c.stimulus))||b.Stage!=5)throw new Exception("Loss discarded physical state or evidence");
    b.RouteCopper();await Wait(()=>b.Trusted,"W059 continuity restored");await Cal();b.ResetSafety();b.TestBoard();await Stage(6);await Wait(()=>manager.IsCompleted,"Campaign completion");Log("PASS 6/6 authoritative manager completion; W059 loss preserved stimuli and evidence, recalibration/reset/requalification required.");
-   b.BoardView();await Task.Delay(700);ScreenCapture.CaptureScreenshot("Logs/SparkLevel103Complete.png");await Task.Delay(300);
-  }catch(Exception e){Log("FAIL "+e);}finally{Debug.unityLogger.filterLogType=old;Application.runInBackground=bg;EditorApplication.ExitPlaymode();}
+   b.BoardView();await Task.Delay(700);ScreenCapture.CaptureScreenshot(IsLevel96 ? "Logs/SparkLevel96Complete.png" : "Logs/SparkLevel103Complete.png");await Task.Delay(300);
+  }catch(Exception e){Log("FAIL "+e);}
+  finally
+  {
+   if (hadSave) PlayerPrefs.SetString(SaveKey, savedBoard);
+   else PlayerPrefs.DeleteKey(SaveKey);
+   PlayerPrefs.Save();
+   Debug.unityLogger.filterLogType=old;
+   Application.runInBackground=bg;
+   EditorApplication.ExitPlaymode();
+  }
  }
 }
 #endif

@@ -1,0 +1,65 @@
+Spark MainMenu verification 30-11-2026 00:23:06 +05:30
+PASS MainMenu unified control, advanced control and Factory facade use the live Hub, original rig and native player tool. Both modes selected and unapproved dispatch refused.
+PASS Production Auto rejected unreviewed Level 98 before the first native action.
+Factory fixture reviewed 235 authored actions at revision 12F325FD72DD6FD62DEEBC98791903C005A36B17D93AFF5AE9ABFFDE0B2E75C4. No production review was written.
+Native original-hand route W001 registered and grounded.
+Native original-hand route W002 registered and grounded.
+Native original-hand route W003 registered and grounded.
+Native original-hand route W004 registered and grounded.
+Native original-hand route W005 registered and grounded.
+Native original-hand route W006 registered and grounded.
+Native original-hand route W007 registered and grounded.
+Native original-hand route W008 registered and grounded.
+Native original-hand route W009 registered and grounded.
+Native original-hand route W010 registered and grounded.
+Native original-hand route W011 registered and grounded.
+Native original-hand route W012 registered and grounded.
+Native original-hand route W013 registered and grounded.
+Native original-hand route W014 registered and grounded.
+Native original-hand route W015 registered and grounded.
+Native original-hand route W016 registered and grounded.
+Native original-hand route W017 registered and grounded.
+Native original-hand route W018 registered and grounded.
+Native original-hand route W019 registered and grounded.
+Native original-hand route W020 registered and grounded.
+Native original-hand route W021 registered and grounded.
+Native original-hand route W022 registered and grounded.
+Native original-hand route W023 registered and grounded.
+Native original-hand route W024 registered and grounded.
+Native original-hand route W025 registered and grounded.
+Native original-hand route W026 registered and grounded.
+Native original-hand route W027 registered and grounded.
+Native original-hand route W028 registered and grounded.
+[Spark board motion] Two-contact stance (1.303, 0.743, -1.757) for W029.A and W029.B. Socket span 0.334 m, lead rest 1.234 m, extension limit 1.265 m.
+Native original-hand route W029 registered and grounded.
+Native original-hand route W030 registered and grounded.
+Native original-hand route W031 registered and grounded.
+Native original-hand route W032 registered and grounded.
+Native original-hand route W033 registered and grounded.
+Native original-hand route W034 registered and grounded.
+W034 grip error 0.0000 m, extension ratio 1.551, cable path 0.344 m, stretch 0.00% at registration.
+[Spark Engineering v14] Route W034 with the original hand verified. Level 98 stage 1, Scope idle, load 0.000 V and 0.000 A. Right arm at rest: True.
+Native original-hand route W035 registered and grounded.
+Native original-hand route W036 registered and grounded.
+Native original-hand route W037 registered and grounded.
+Native original-hand route W038 registered and grounded.
+Native original-hand route W039 registered and grounded.
+Native original-hand route W040 registered and grounded.
+Native original-hand route W041 registered and grounded.
+Native original-hand route W042 registered and grounded.
+Native original-hand route W043 registered and grounded.
+Native original-hand route W044 registered and grounded.
+Native original-hand route W045 registered and grounded.
+Native original-hand route W046 registered and grounded.
+Native original-hand route W047 registered and grounded.
+Native original-hand route W048 registered and grounded.
+Native original-hand route W049 registered and grounded.
+[Spark board motion] W050.A uses a checked pickup detour via (-2.756, 0.743, -2.273) to (2.052, 0.743, -1.260).
+[Spark board motion] Live body sweep stopped W050.A detour at (-2.546, 0.743, -2.656): Contacts on layer SparkInteractable (15).
+Adaptive Body observed 50 native actions. Final body state Blocked.
+Native retraction audit: 49 completed, 988 tabletop samples, 0 penetrations, minimum clearance 0.3051 m. Right arm at rest: True.
+FAIL System.InvalidOperationException: STOPPED: Route W050 with the original hand stopped. Board pickup was blocked by Contacts on layer SparkInteractable (15). No alternative clear original-hand stance was found. Stationary hover: Flight approach failed: No safe flight approach to W050.A. Table CentralTable, center (0.120, 0.520, -2.064), size (15.788, 0.354, 8.539) world units. Bounds in tabletop local space (-5.117, 0.085, -2.867) to (5.117, 1.662, 2.867). Spark (-2.546, 0.743, -2.656), terminal W050.A (3.992, 0.989, -2.064), shoulder offset (0.226, 0.969, -0.018), sample (3.710, 0.045, -1.862), candidate world y 0.045 to 1.676, arm reach 1.750. Tested 5760, outside volume 640, out of reach 2852, occupied 647, blocked route 1621, clear routes 0. Main blocker W044.A on layer Pin (10) (936). No approach selected.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPanelBoardVerification.Verify (System.Int32 number, System.Action`1[T] log, System.Boolean adaptiveReplay, System.Boolean reliabilityReplay, System.Boolean verifyStationaryBoardHover) [0x01943] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPanelBoardVerification.cs:325 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x007c5] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:412 
+PASS Player board checkpoint presence and digest unchanged. Discarded isolated fixture data.
+Returned to Edit Mode.

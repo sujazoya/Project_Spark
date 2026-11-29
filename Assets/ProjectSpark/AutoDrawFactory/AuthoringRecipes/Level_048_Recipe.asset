@@ -1,0 +1,506 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89984e4922f96e04e9148a718ffcbab9, type: 3}
+  m_Name: Level_048_Recipe
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AutoDrawFactory.SparkAutoDrawRecipe
+  levelNumber: 48
+  layoutName: Level_48_Layout
+  layoutPrefab: {fileID: 7297268251820689735, guid: 6f58b053dfbd5a041a048d1decff8027, type: 3}
+  authoringEvidence: Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json
+  steps:
+  - id: isolate-machine
+    action: 17
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.Isolate
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[0]'
+    dependsOn: 
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The native machine and bench outputs are off.
+    verification: The native machine and bench outputs are off.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-001
+    action: 0
+    fromId: SUPPLY_PLUS
+    toId: CTRL_PLUS
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[0]'
+    dependsOn: isolate-machine
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-002
+    action: 0
+    fromId: SUPPLY_RETURN
+    toId: CTRL_GND
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[1]'
+    dependsOn: wire-001
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-003
+    action: 0
+    fromId: SUPPLY_PLUS
+    toId: SENSOR_PLUS
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[2]'
+    dependsOn: wire-002
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-004
+    action: 0
+    fromId: SUPPLY_RETURN
+    toId: SENSOR_GND
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[3]'
+    dependsOn: wire-003
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-005
+    action: 0
+    fromId: ENCODER_A
+    toId: CTRL_ENC_A
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[4]'
+    dependsOn: wire-004
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-006
+    action: 0
+    fromId: ENCODER_B
+    toId: CTRL_ENC_B
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[5]'
+    dependsOn: wire-005
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-007
+    action: 0
+    fromId: SENSOR_SIGNAL
+    toId: CTRL_MARK_IN
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[6]'
+    dependsOn: wire-006
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-008
+    action: 0
+    fromId: CTRL_INDEX_PWM
+    toId: DRIVER_PWM
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[7]'
+    dependsOn: wire-007
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-009
+    action: 0
+    fromId: DRIVER_MOTOR_PLUS
+    toId: PRINT_MOTOR_PLUS
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[8]'
+    dependsOn: wire-008
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-010
+    action: 0
+    fromId: DRIVER_MOTOR_MINUS
+    toId: PRINT_MOTOR_MINUS
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[9]'
+    dependsOn: wire-009
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-011
+    action: 0
+    fromId: CTRL_PRINT_TRIG
+    toId: PRINT_HEAD_TRIG
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[10]'
+    dependsOn: wire-010
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-012
+    action: 0
+    fromId: SUPPLY_PLUS
+    toId: DRIVER_PLUS
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[11]'
+    dependsOn: wire-011
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-013
+    action: 0
+    fromId: SUPPLY_RETURN
+    toId: DRIVER_GND
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#wires[12]'
+    dependsOn: wire-012
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: machine-1
+    action: 26
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.Energize
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[1]'
+    dependsOn: wire-013
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native machine state verifies the control.
+    verification: Native machine state verifies the control.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: machine-2
+    action: 26
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.Calibrate
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[2]'
+    dependsOn: machine-1
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native machine state verifies the control.
+    verification: Native machine state verifies the control.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: machine-3
+    action: 26
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.SelectAuto
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[3]'
+    dependsOn: machine-2
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native machine state verifies the control.
+    verification: Native machine state verifies the control.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: machine-4
+    action: 26
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.Select30
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[4]'
+    dependsOn: machine-3
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native machine state verifies the control.
+    verification: Native machine state verifies the control.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: machine-5
+    action: 26
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.Start30
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[5]'
+    dependsOn: machine-4
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native machine state verifies the control.
+    verification: Native machine state verifies the control.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: machine-6
+    action: 26
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.Select60
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[6]'
+    dependsOn: machine-5
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native machine state verifies the control.
+    verification: Native machine state verifies the control.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: machine-7
+    action: 26
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.TestGlare
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[7]'
+    dependsOn: machine-6
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native machine state verifies the control.
+    verification: Native machine state verifies the control.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: machine-8
+    action: 26
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.CoverEye
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[8]'
+    dependsOn: machine-7
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native machine state verifies the control.
+    verification: Native machine state verifies the control.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: machine-9
+    action: 26
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.RestoreEye
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[9]'
+    dependsOn: machine-8
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native machine state verifies the control.
+    verification: Native machine state verifies the control.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: machine-10
+    action: 26
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.ResetFault
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[10]'
+    dependsOn: machine-9
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native machine state verifies the control.
+    verification: Native machine state verifies the control.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: machine-11
+    action: 26
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.ResumeWeb
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[11]'
+    dependsOn: machine-10
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native machine state verifies the control.
+    verification: Native machine state verifies the control.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: machine-12
+    action: 26
+    fromId: 
+    toId: 
+    targetId: SparkLevel48Registration.StopVerifiedWeb
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_048_Registration_v211.json#registrationControls[12]'
+    dependsOn: machine-11
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native machine state verifies the control.
+    verification: Native machine state verifies the control.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: official-evaluation
+    action: 10
+    fromId: 
+    toId: 
+    targetId: level_48
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_48_Layout/Level_48.asset#targets
+    dependsOn: isolate-machine,wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,wire-008,wire-009,wire-010,wire-011,wire-012,wire-013,machine-1,machine-2,machine-3,machine-4,machine-5,machine-6,machine-7,machine-8,machine-9,machine-10,machine-11,machine-12
+    levelNumber: 48
+    layoutRevision: 96CEBA3B3B8090451D2C5968CCEDC7E52A51127489F73F3ED5D552A0942789A2
+    nativeTool: LevelGamePlayManager
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Read all 6 objective results from LevelGamePlayManager.
+    verification: Read all 6 objective results from LevelGamePlayManager.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  generatedDigest: 0DF281F0237DC8BCB4DFC93F4E6FF8BDAAC3A6C23246158315E72AA8F7AC4235

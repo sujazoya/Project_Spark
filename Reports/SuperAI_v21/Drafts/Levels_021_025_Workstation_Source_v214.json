@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "approvalStatus": "UNAPPROVED SOURCE DRAFTS",
+  "levels": [
+    {
+      "level": 21,
+      "layout": "Level_21_Layout",
+      "authoredLayout": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_21_Layout/Level_21_Layout.prefab",
+      "authoredDefinition": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_21_Layout/Level_21.asset",
+      "authoredEvidence": [
+        "Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_21_Drawing.asset#Exact Wiring Guide",
+        "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_21_Layout/Level_21_Layout.prefab#SparkLevelSceneBindings",
+        "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_21_Layout/Level_21.asset#targets"
+      ],
+      "officialTargetCount": 3,
+      "promotionBlocker": "Requires approved native resistor and capacitor stock transfer, isolated power sequencing and a real replay. The current evaluator checks settled voltage, replacing the older lesson's transient current requirement.",
+      "actions": [
+        {
+          "id": "isolate-bench",
+          "kind": "PowerControl",
+          "target": {
+            "binding": "PowerSupply_01",
+            "outputActive": false
+          },
+          "verify": "Confirm the native supply output is off before replacing components or wiring.",
+          "dependsOn": []
+        },
+        {
+          "id": "Register_Slot_L_TOP",
+          "kind": "PlaceComponent",
+          "target": {
+            "slot": "Register_Slot_L_TOP",
+            "componentId": "R_CHARGE_Component",
+            "resistanceOhms": 1000
+          },
+          "verify": "Verify the installed R_CHARGE_Component publishes both required native terminals.",
+          "dependsOn": [
+            "isolate-bench"
+          ]
+        },
+        {
+          "id": "Capacitor_Slot_01",
+          "kind": "PlaceComponent",
+          "target": {
+            "slot": "Capacitor_Slot_01",
+            "componentId": "C_STORE_Component",
+            "capacitanceFarads": 0.001,
+            "minimumVoltageRating": 5
+          },
+          "verify": "Verify the installed C_STORE_Component publishes both required native terminals.",
+          "dependsOn": [
+            "Register_Slot_L_TOP"
+          ]
+        },
+        {
+          "id": "wire-01",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "Battery_positive",
+            "toId": "SwitchInput"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "Capacitor_Slot_01"
+          ]
+        },
+        {
+          "id": "wire-02",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "SwitchOutput",
+            "toId": "R_CHARGE_Input"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "wire-01"
+          ]
+        },
+        {
+          "id": "wire-03",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "R_CHARGE_Output",
+            "toId": "C_STORE_Input"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "wire-02"
+          ]
+        },
+        {
+          "id": "wire-04",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "C_STORE_Output",
+            "toId": "Battery_negative"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "wire-03"
+          ]
+        },
+        {
+          "id": "wire-05",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "LCD_Terminal_A",
+            "toId": "C_STORE_Input"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "wire-04"
+          ]
+        },
+        {
+          "id": "wire-06",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "LCD_Terminal_B",
+            "toId": "C_STORE_Output"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "wire-05"
+          ]
+        },
+        {
+          "id": "enable-bench",
+          "kind": "PowerControl",
+          "target": {
+            "binding": "PowerSupply_01",
+            "outputActive": true
+          },
+          "verify": "Require the reviewed branch wiring and native 5 V output before operating the switch.",
+          "dependsOn": [
+            "wire-06"
+          ]
+        },
+        {
+          "id": "switch-Power_Switch",
+          "kind": "SwitchOperation",
+          "target": {
+            "switch": "Power_Switch",
+            "closed": true
+          },
+          "verify": "Read the physical switch state through its native controller.",
+          "dependsOn": [
+            "enable-bench"
+          ]
+        },
+        {
+          "id": "official",
+          "kind": "VerifyObjective",
+          "target": {
+            "binding": "level_21"
+          },
+          "verify": "Use the current official three voltage targets. Verify the 4.8–5.2 V native supply, capacitor at 4.75–5.1 V and charging-resistor drop at 0–0.25 V.",
+          "dependsOn": [
+            "switch-Power_Switch"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 25,
+      "layout": "Level_25_Layout",
+      "authoredLayout": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_25_Layout/Level_25_Layout.prefab",
+      "authoredDefinition": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_25_Layout/Level_25.asset",
+      "authoredEvidence": [
+        "Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#CONNECT 8 WIRES",
+        "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_25_Layout/Level_25_Layout.prefab#SparkLevelSceneBindings",
+        "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_25_Layout/Level_25.asset#targets"
+      ],
+      "officialTargetCount": 5,
+      "promotionBlocker": "Both native switches, terminal pairs and levers passed the Unity binding check. Native diode and resistor stock transfer and an official full replay remain pending.",
+      "actions": [
+        {
+          "id": "isolate-bench",
+          "kind": "PowerControl",
+          "target": {
+            "binding": "PowerSupply_01",
+            "outputActive": false
+          },
+          "verify": "Confirm the native supply output is off before replacing components or wiring.",
+          "dependsOn": []
+        },
+        {
+          "id": "Slot_01",
+          "kind": "PlaceComponent",
+          "target": {
+            "slot": "Slot_01",
+            "componentId": "R_LIMIT_Component",
+            "resistanceOhms": 330
+          },
+          "verify": "Verify the installed R_LIMIT_Component publishes both required native terminals.",
+          "dependsOn": [
+            "isolate-bench"
+          ]
+        },
+        {
+          "id": "Slot_02",
+          "kind": "PlaceComponent",
+          "target": {
+            "slot": "Slot_02",
+            "componentId": "D_OR_A_Component",
+            "part": "1N4007"
+          },
+          "verify": "Verify the installed D_OR_A_Component publishes both required native terminals.",
+          "dependsOn": [
+            "Slot_01"
+          ]
+        },
+        {
+          "id": "Slot_03",
+          "kind": "PlaceComponent",
+          "target": {
+            "slot": "Slot_03",
+            "componentId": "D_OR_B_Component",
+            "part": "1N4007"
+          },
+          "verify": "Verify the installed D_OR_B_Component publishes both required native terminals.",
+          "dependsOn": [
+            "Slot_02"
+          ]
+        },
+        {
+          "id": "wire-01",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "Battery_positive",
+            "toId": "SwitchInput"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "Slot_03"
+          ]
+        },
+        {
+          "id": "wire-02",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "Battery_positive",
+            "toId": "SwitchB_Input"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "wire-01"
+          ]
+        },
+        {
+          "id": "wire-03",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "SwitchOutput",
+            "toId": "D_OR_A_Anode"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "wire-02"
+          ]
+        },
+        {
+          "id": "wire-04",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "SwitchB_Output",
+            "toId": "D_OR_B_Anode"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "wire-03"
+          ]
+        },
+        {
+          "id": "wire-05",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "D_OR_A_Cathode",
+            "toId": "R_LIMIT_Input"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "wire-04"
+          ]
+        },
+        {
+          "id": "wire-06",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "D_OR_B_Cathode",
+            "toId": "R_LIMIT_Input"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "wire-05"
+          ]
+        },
+        {
+          "id": "wire-07",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "R_LIMIT_Output",
+            "toId": "LED_Anode"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "wire-06"
+          ]
+        },
+        {
+          "id": "wire-08",
+          "kind": "NativeWire",
+          "target": {
+            "fromId": "LED_Cathode",
+            "toId": "Battery_negative"
+          },
+          "verify": "Verify the authoritative connection registered through the player Wire Tool.",
+          "dependsOn": [
+            "wire-07"
+          ]
+        },
+        {
+          "id": "switch-Power_Switch_B",
+          "kind": "SwitchOperation",
+          "target": {
+            "switch": "Power_Switch_B",
+            "closed": false
+          },
+          "verify": "Read the physical switch state through its native controller.",
+          "dependsOn": [
+            "wire-08"
+          ]
+        },
+        {
+          "id": "enable-bench",
+          "kind": "PowerControl",
+          "target": {
+            "binding": "PowerSupply_01",
+            "outputActive": true
+          },
+          "verify": "Require the reviewed branch wiring and native 5 V output before operating the switch.",
+          "dependsOn": [
+            "switch-Power_Switch_B"
+          ]
+        },
+        {
+          "id": "switch-Power_Switch",
+          "kind": "SwitchOperation",
+          "target": {
+            "switch": "Power_Switch",
+            "closed": true
+          },
+          "verify": "Read the physical switch state through its native controller.",
+          "dependsOn": [
+            "enable-bench"
+          ]
+        },
+        {
+          "id": "official",
+          "kind": "VerifyObjective",
+          "target": {
+            "binding": "level_25"
+          },
+          "verify": "With switch A closed and B open, verify the five authored evaluator readings for supply, A diode drop, LED state, common current and limiter voltage.",
+          "dependsOn": [
+            "switch-Power_Switch"
+          ]
+        }
+      ],
+      "boundSwitchB": {
+        "componentFileId": "8728925482316000702",
+        "inputFileId": "5595496814823960150",
+        "outputFileId": "2283224382472642046"
+      }
+    }
+  ]
+}

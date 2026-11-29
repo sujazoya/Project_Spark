@@ -1,0 +1,90 @@
+DIGITAL NEXUS / DNX8-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign and native Wire tool resolve.
+PASS MainMenu loads Digital Nexus.
+PASS Campaign starts at 0/6 with the board empty and W093 open.
+PASS Serialized board has 184 route endpoints, four layers and 20 native via barrels.
+PASS W093 maps to the intended U1 and U9 terminals.
+PASS Board art fits 10.13 × 6.99 on the 15.79 × 8.54 table.
+PASS Wrong component is rejected.
+PASS Wrong orientation and incomplete placement cannot be soldered.
+PASS Fit part is available.
+PASS Fit preview leaves the solder contact open.
+PASS Solder is available.
+PASS Assembly controls close a real contact.
+PASS Reload Digital Nexus for checkpoint verification.
+PASS Resume is available.
+PASS Resume restores the solder contact with power isolated and blank firmware.
+PASS Manager objective 1/6.
+PASS Wrong-layer copper and via actions are blocked.
+PASS An open barrel blocks its required copper.
+PASS Native Wire tool connects the exact pair of highlighted pads.
+PASS An assembled 92-route network still requires W093.
+PASS W093 connected through the native circuit graph.
+PASS Manager objective 2/6.
+PASS All six training continuity branches conduct.
+PASS Enable the isolated 5 V bench.
+PASS Bench startup begins with the regulator gate open.
+PASS Blank internal firmware cannot boot.
+PASS SWD rejects an incompatible image.
+PASS SWD rejects a corrupt digest.
+PASS SWD accepts the approved curated image.
+PASS SWD readback names the verified image and digest.
+PASS Start an application boot.
+PASS Boot qualifies Y1 and reset without enabling the protected output or awarding a bus objective.
+PASS Start I²C and SPI commissioning.
+PASS Manager objective 3/6.
+PASS Three I²C devices responded and two SPI targets completed separate exchanges.
+PASS Start multi-bus diagnostics.
+Epoch 1 · I²C / SPI / UART verified
+PASS Manager objective 4/6.
+PASS UART verifies both decoded directions.
+PASS Capture newly injected fault 1.
+PASS Fault leaves the MCU running.
+PASS R1 changes native SDA rise while SCL stays qualified.
+F01 · R1 SDA rise missed the window · 0.80 V
+PASS The failing transaction identifies the correct target.
+PASS Physical repair requires isolated bench power.
+PASS Enable the isolated 5 V bench.
+PASS Bench startup begins with the regulator gate open.
+PASS Start an application boot.
+PASS Start multi-bus diagnostics.
+Epoch 2 · I²C / SPI / UART verified
+PASS Each repair requires a fresh boot and successful three-bus qualification.
+PASS Capture newly injected fault 2.
+PASS Fault leaves the MCU running.
+PASS V11 opens only the real SPI clock path.
+SPI SCK · drive 3.30 V / receive 0.00 V
+PASS The failing transaction identifies the correct target.
+PASS Physical repair requires isolated bench power.
+PASS Enable the isolated 5 V bench.
+PASS Bench startup begins with the regulator gate open.
+PASS Start an application boot.
+PASS Start multi-bus diagnostics.
+Epoch 3 · I²C / SPI / UART verified
+PASS Each repair requires a fresh boot and successful three-bus qualification.
+PASS Capture newly injected fault 3.
+PASS Fault leaves the MCU running.
+PASS Receiver sampling detects the 9600 baud mismatch.
+F03 · U8 UART frame or payload mismatch
+PASS The failing transaction identifies the correct target.
+PASS U8 is repaired through live 115200 8N1 configuration.
+PASS Start an application boot.
+PASS Start multi-bus diagnostics.
+Epoch 4 · I²C / SPI / UART verified
+PASS Each repair requires a fresh boot and successful three-bus qualification.
+PASS Manager objective 5/6.
+PASS Open W093 is available.
+PASS W093 removes actual continuity and protected output while U1 stays powered and running.
+PASS Restore W093 is available.
+PASS Reconnecting W093 alone cannot release the load.
+PASS Explicit reset requires a newer boot and diagnostic epoch before enabling the output.
+PASS Start an application boot.
+PASS Fresh boot alone cannot authorize the protected output.
+PASS Start multi-bus diagnostics.
+Epoch 5 · I²C / SPI / UART verified
+PASS Manager objective 6/6.
+PASS Fresh protected output and the campaign manager both confirm all six objectives.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+PASS Player checkpoint presence and digest unchanged. Discarded isolated fixture data.
+Returned to Edit Mode.

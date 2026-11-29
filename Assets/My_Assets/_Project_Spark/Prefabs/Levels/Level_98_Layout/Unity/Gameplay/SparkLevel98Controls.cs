@@ -226,7 +226,7 @@ namespace ProjectSpark.Gameplay
             assemblyControls.SetActive(stage == 0);
             copperControls.SetActive(stage == 1 || stage is >= 2 and <= 5 && !Construction && !TrialTopology && !powered);
             postControls.SetActive(stage >= 2 && !copperControls.activeSelf);
-            if (assemblyControls.activeSelf) resumeButton.interactable = installed == 0 && PlayerPrefs.HasKey(CheckpointKey);
+            if (assemblyControls.activeSelf) resumeButton.interactable = installed == 0 && SparkBoardCheckpointStore.Exists(CheckpointKey);
             progressText.text = $"{stage}/6 OBJECTIVES\n{installed}/56 parts    {routed}/74 routes    {plated}/16 vias";
             progressFill.rectTransform.sizeDelta = new Vector2(338f * stage / 6f, 4f);
             var route = Selected;

@@ -7,6 +7,8 @@ namespace ProjectSpark.Gameplay
 {
     public sealed partial class SparkLevel103Process
     {
+        internal const string BoardCheckpointKey = "ProjectSpark.Level103.Board.v1";
+
         [Serializable] private sealed class SavedBoard
         {
             public string design;
@@ -29,15 +31,14 @@ namespace ProjectSpark.Gameplay
                 segmentB=routes.Select(route=>route.via && Edge(route.viaBottom,route.to)).ToArray(),
                 repairs=repairProved.ToArray(),stage=stage,revision=revision,fault=fault,pendingRepair=pendingRepair,diagnosed=diagnosed,lossObserved=lossObserved,
                 recoveryReset=recoveryReset,latched=latched,evidence=evidence.ToArray(),calibration=acquisition};
-            PlayerPrefs.SetString("ProjectSpark.Level103.Board.v1",JsonUtility.ToJson(state));
-            PlayerPrefs.Save();
+            SparkBoardCheckpointStore.Write(BoardCheckpointKey, JsonUtility.ToJson(state));
             notice="Board topology, installed identities, calibration provenance and objective evidence saved.";
         }
 
         public void LoadBoard()
         {
             if(!Active || supply.IsOutputActive){notice="Isolate power before loading board state.";return;}
-            string json=PlayerPrefs.GetString("ProjectSpark.Level103.Board.v1","");
+            string json=SparkBoardCheckpointStore.Read(BoardCheckpointKey);
             if(string.IsNullOrWhiteSpace(json)){notice="No Level 103 board save exists.";return;}
             SavedBoard saved;
             try{saved=JsonUtility.FromJson<SavedBoard>(json);}

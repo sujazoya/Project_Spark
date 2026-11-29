@@ -2,15 +2,69 @@ using System;
 using System.Collections.Generic;
 using AAAUI.VFX;
 using ProjectSpark.Circuit;
+using ProjectSpark.SparkV5.Pro;
 using UnityEngine;
 
 namespace ProjectSpark.Gameplay
 {
-    public sealed partial class SparkLevel100Process : MonoBehaviour
+    public sealed partial class SparkLevel100Process : MonoBehaviour, ISparkBoardCopperRoute
     {
         public const string Design = "DNX8-EDU-1";
         public const int PartCount = 70, RouteCount = 92, ViaCount = 20;
         public static string Proof(int index) => $"L100_Proof_{index + 1}";
+
+        internal enum ConstructionAction { FitPart, SolderPart, PlateVia, PrepareCopper }
+
+        internal bool TryExecuteConstructionAction(ConstructionAction action, string targetId, string routeId,
+            out SparkTerminal from, out SparkTerminal to, out string reason)
+        {
+            from = to = null;
+            if (action == ConstructionAction.PrepareCopper)
+                return TryPrepareConstructionRoute(targetId, false, out from, out to, out reason);
+            if (action == ConstructionAction.PlateVia)
+            {
+                var route = routes != null ? Array.Find(routes, row => row != null && row.id == routeId) : null;
+                if (route == null || string.IsNullOrWhiteSpace(targetId) || route.viaId != targetId)
+                { reason = "The authored via does not belong to the requested board route."; return false; }
+                return TryPrepareConstructionRoute(routeId, true, out from, out to, out reason);
+            }
+            if (!CheckConstructionContext(0, out reason)) return false;
+            if (action != ConstructionAction.FitPart && action != ConstructionAction.SolderPart)
+            { reason = "This construction action has no native board operation."; return false; }
+
+            int index = -1;
+            for (int i = 0; parts != null && i < parts.Length; i++)
+            {
+                if (parts[i] == null || string.IsNullOrWhiteSpace(targetId) ||
+                    !string.Equals(parts[i].label, targetId, StringComparison.Ordinal)) continue;
+                if (index >= 0) { reason = "Multiple authored footprints match this part ID."; return false; }
+                index = i;
+            }
+            if (index < 0)
+            { reason = "No authored footprint matches this part ID."; return false; }
+            var part = parts[index];
+            if (!part.footprint || !part.model || !part.contact ||
+                !part.footprint.IsChildOf(layout.transform) || !part.model.transform.IsChildOf(layout.transform) ||
+                !part.contact.transform.IsChildOf(layout.transform))
+            { reason = "The part, footprint and assembly contact must belong to this active board."; return false; }
+
+            if (action == ConstructionAction.FitPart)
+            {
+                if (part.contact.IsClosed)
+                { reason = "The selected footprint is already soldered."; return false; }
+                SelectFootprint(index);
+                SelectPart(index);
+                if (FitPart() && seated && footprint == index && !part.contact.IsClosed) return true;
+                reason = message;
+                return false;
+            }
+
+            if (footprint != index || selectedPart != index || !seated)
+            { reason = "Solder requires the matching native part to be fitted first."; return false; }
+            if (Solder() && part.contact.IsClosed) return true;
+            reason = message;
+            return false;
+        }
 
         [Serializable]
         public sealed class Part
@@ -63,8 +117,13 @@ namespace ProjectSpark.Gameplay
         public bool Powered => powered;
         public bool JumperPresent => linked;
         public bool Inhibited => !workload.IsConducting;
+        internal bool IsConstructionReady => isActiveAndEnabled && manager && manager.LayoutLoader &&
+            layout && manager.LayoutLoader.ActiveLayout == layout && wire;
         private Route Selected => selectedRoute == routes.Length ? jumper : routes[selectedRoute];
         private bool Construction => installed == PartCount && routed == RouteCount && plated == ViaCount && !unauthorized;
+        internal bool CanRunIsolatedConstruction => IsConstructionReady && stage is >= 0 and <= 2 &&
+            !powered && bench && !bench.IsClosed && !bench.IsConducting && !unauthorized;
+        internal bool IsIsolatedConstructionVerified => CanRunIsolatedConstruction && stage == 2 && Construction && HasWire(jumper);
         private bool TrialTopology => !unauthorized && installed == PartCount && (Construction ||
             stage == 4 && activeFault == 1 && !reworked && plated == ViaCount - 1 && routed == RouteCount - 1 &&
             !routes[spiRoute].barrel.IsClosed && HasWire(routes[spiRoute]));
@@ -298,6 +357,86 @@ namespace ProjectSpark.Gameplay
 
         private bool MayConnect(Route route) => stage >= 1 && (stage <= 5 && !powered || stage >= 5 && route == jumper) &&
             layer == route.layer && (!route.barrel || route.barrel.IsConducting) && !HasWire(route);
+
+        internal bool TryPrepareConstructionRoute(string routeId, bool plateVia, out SparkTerminal from,
+            out SparkTerminal to, out string reason)
+        {
+            from = to = null;
+            if (!CheckConstructionContext(1, out reason)) return false;
+            if (string.IsNullOrWhiteSpace(routeId))
+            { reason = "An authored board route ID is required."; return false; }
+
+            int index = -1;
+            for (int i = 0; i <= routes.Length; i++)
+            {
+                var candidate = i == routes.Length ? jumper : routes[i];
+                if (candidate == null || !string.Equals(candidate.id, routeId, StringComparison.Ordinal)) continue;
+                if (index >= 0) { reason = "Multiple authored routes have this ID."; return false; }
+                index = i;
+            }
+            if (index < 0)
+            { reason = "The route ID is absent from the authored copper routes."; return false; }
+            var route = index == routes.Length ? jumper : routes[index];
+            if (route == jumper && (plateVia || !Construction))
+            { reason = "The protected jumper follows verified part, via and copper assembly."; return false; }
+            if (!route.from || !route.to || !route.from.isActiveAndEnabled || !route.to.isActiveAndEnabled ||
+                !route.from.transform.IsChildOf(layout.transform) || !route.to.transform.IsChildOf(layout.transform))
+            { reason = "The route endpoints do not belong to the active board."; return false; }
+            if (HasWire(route))
+            { reason = "The native circuit already has this route."; return false; }
+            if (plateVia)
+            {
+                if (!route.barrel || route.barrel.IsClosed)
+                { reason = "This route has no open via to plate."; return false; }
+                SelectRoute(index);
+                if (!PlateVia() || !route.barrel.IsConducting)
+                { reason = "The board did not confirm its native via contact."; return false; }
+                return true;
+            }
+            if (route.barrel && !route.barrel.IsConducting)
+            { reason = "The authored via must conduct before preparing this cable."; return false; }
+            SelectRoute(index);
+            if (!MayConnect(route))
+            { reason = "The board rejected the route in its current phase."; return false; }
+            from = route.from;
+            to = route.to;
+            return true;
+        }
+
+        private bool CheckConstructionContext(int expectedStage, out string reason)
+        {
+            reason = null;
+            if (!IsConstructionReady || stage != expectedStage || Powered || !bench || bench.IsClosed || bench.IsConducting)
+            { reason = "The active board must be in the requested assembly phase with the bench isolated."; return false; }
+            if (!wire || wire.IsDrawing || SignalWireBuilder.AnyWireDrawing)
+            { reason = "Finish the current player wire before selecting a board action."; return false; }
+            return true;
+        }
+
+        bool ISparkBoardCopperRoute.TryPreparePhysicalRoute(string routeId, out SparkTerminal from,
+            out SparkTerminal to, out string reason)
+        {
+            if (this) return TryPrepareConstructionRoute(routeId, false, out from, out to, out reason);
+            from = to = null;
+            reason = "The board is no longer loaded.";
+            return false;
+        }
+
+        bool ISparkBoardCopperRoute.OwnsPhysicalRoute(string routeId, SparkTerminal from, SparkTerminal to,
+            SignalWireBuilder builder, bool routeMayBeConnected)
+        {
+            if (!this || !IsConstructionReady || (stage != 1 && !(routeMayBeConnected && stage == 2)) ||
+                powered || !bench || bench.IsClosed || bench.IsConducting || wire != builder ||
+                !from || !to || !from.isActiveAndEnabled || !to.isActiveAndEnabled ||
+                !from.transform.IsChildOf(layout.transform) || !to.transform.IsChildOf(layout.transform))
+                return false;
+            var route = routeMayBeConnected
+                ? (jumper != null && jumper.id == routeId ? jumper : Array.Find(routes, candidate => candidate != null && candidate.id == routeId))
+                : Selected;
+            return route != null && route.id == routeId && route.from == from && route.to == to &&
+                (route == jumper ? Construction : route.barrel == null || route.barrel.IsConducting) &&
+                (routeMayBeConnected ? HasWire(route) : layer == route.layer && MayConnect(route) && !HasWire(route));
+        }
 
         public bool ConnectPads()
         {

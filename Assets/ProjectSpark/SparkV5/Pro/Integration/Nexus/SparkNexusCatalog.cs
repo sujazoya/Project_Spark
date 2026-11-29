@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace ProjectSpark.SparkV5.Pro
 {
-    internal enum NexusCapability { Ask, Engineering, NativeRecorder, NativeWire, Lab, Demo, Mission, Flight, Arms, Devices, Teaching }
+    internal enum NexusCapability { Ask, Engineering, NativeRecorder, NativeWire, Lab, Demo, Mission, Flight, Arms, Devices, Teaching, Ability }
     internal enum NexusParameter { None, Text, Level, Terminal, Device, Metres }
     internal enum NexusEvidence { Reply, Mode, Plan, Wire, Suggestion, Device, Proposal, Pause, Resume, CancelPlan, CancelDevice, Observe }
     internal enum NexusMode { Retain, Manual, Assisted, Auto }
@@ -166,6 +166,32 @@ namespace ProjectSpark.SparkV5.Pro
             yield return new("demo.repeat", teach, "Repeat demo step", "repeat demo", NexusCapability.Demo, aliases: "retry demo|redo demo|show again demo");
             yield return new("demo.stop", teach, "Stop demo", "stop demo", NexusCapability.Demo, aliases: "end demo|cancel demo|close demo");
             yield return new("demo.status", teach, "Demo status", "demo status", NexusCapability.Demo, aliases: "demo progress|where are we in the demo");
+            yield return new("omega.status", "OMEGA", "Core status", "spark ability status", NexusCapability.Ability);
+            yield return new("omega.auto_off", "OMEGA", "Manual mode", "spark ability auto off", NexusCapability.Ability);
+            yield return new("omega.assisted", "OMEGA", "Assisted suggestions", "spark ability assisted", NexusCapability.Ability);
+            yield return new("omega.auto_on", "OMEGA", "Auto inspection", "spark ability auto on", NexusCapability.Ability, approval: NexusApproval.Confirm);
+            yield return new("omega.report", "OMEGA", "Inspection evidence", "spark ability report", NexusCapability.Ability);
+            yield return new("omega.combo", "OMEGA", "Titan inspect sequence / Geometry", "spark ability inspect combo", NexusCapability.Ability);
+            yield return new("omega.scan", "OMEGA", "Neural scan  /  Geometry / visual", "spark ability scan", NexusCapability.Ability);
+            yield return new("omega.swarm", "OMEGA", "Neural swarm  /  Geometry / visual", "spark ability swarm", NexusCapability.Ability);
+            yield return new("omega.ascension", "OMEGA", "Ascension  /  Visual", "spark ability ascension", NexusCapability.Ability);
+            yield return new("omega.barrier", "OMEGA", "Energy barrier  /  Visual only", "spark ability barrier", NexusCapability.Ability);
+            yield return new("omega.blueprint", "OMEGA", "Reality blueprint  /  Geometry", "spark ability blueprint", NexusCapability.Ability);
+            yield return new("omega.echo", "OMEGA", "Temporal echo  /  Position history", "spark ability echo", NexusCapability.Ability);
+            yield return new("omega.reach", "OMEGA", "Original-hand reach  /  Native request", "spark ability reach", NexusCapability.Ability, approval: NexusApproval.Confirm);
+            yield return new("omega.retract", "OMEGA", "Retract hand  /  Native request", "spark ability retract", NexusCapability.Ability);
+            yield return new("omega.takeoff", "OMEGA", "Takeoff  /  Native request", "spark ability takeoff", NexusCapability.Ability, approval: NexusApproval.Confirm);
+            yield return new("omega.fly", "OMEGA", "Fly to selected  /  Native request", "spark ability fly", NexusCapability.Ability, approval: NexusApproval.Confirm);
+            yield return new("omega.hover", "OMEGA", "Hover  /  Native request", "spark ability hover", NexusCapability.Ability);
+            yield return new("omega.land", "OMEGA", "Land  /  Native request", "spark ability land", NexusCapability.Ability);
+            yield return new("omega.inspect_mission", "OMEGA", "Inspect mission  /  Native advisor", "spark ability inspect mission", NexusCapability.Ability);
+            yield return new("omega.preview_wiring", "OMEGA", "Preview wiring  /  Native preview", "spark ability preview wiring", NexusCapability.Ability);
+            yield return new("omega.library", "OMEGA", "Hologram library", "spark ability library", NexusCapability.Ability);
+            yield return new("omega.zoom", "OMEGA", "Zoom hologram", "spark ability zoom", NexusCapability.Ability);
+            yield return new("omega.isolate", "OMEGA", "Isolate hologram", "spark ability isolate", NexusCapability.Ability);
+            yield return new("omega.reset_view", "OMEGA", "Reset hologram view", "spark ability reset view", NexusCapability.Ability);
+            yield return new("omega.clear_hologram", "OMEGA", "Clear hologram", "spark ability clear hologram", NexusCapability.Ability);
+            yield return new("omega.cancel", "OMEGA", "Cancel ability  /  Cleanup", "spark ability cancel", NexusCapability.Ability);
             yield return new("session.chapter", session, "Current chapter", "current chapter", ask, aliases: "which chapter|current campaign|explain the current mission|explain current mission");
             yield return new("session.catalog", session, "Campaign catalog coverage", "catalog coverage", ask);
             yield return new("session.level", session, "Look up a level", "catalog level {value}", ask, NexusParameter.Level);

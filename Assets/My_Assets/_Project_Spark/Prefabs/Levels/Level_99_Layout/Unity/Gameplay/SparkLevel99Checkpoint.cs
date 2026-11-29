@@ -35,17 +35,16 @@ namespace ProjectSpark.Gameplay
                 vias = Array.ConvertAll(routes, route => route.barrel && route.barrel.IsClosed),
                 jumper = HasWire(jumper)
             };
-            PlayerPrefs.SetString(CheckpointKey, JsonUtility.ToJson(checkpoint));
-            PlayerPrefs.Save();
+            SparkBoardCheckpointStore.Write(CheckpointKey, JsonUtility.ToJson(checkpoint));
             saveAt = float.PositiveInfinity;
         }
 
         public bool Resume()
         {
-            if (stage != 0 || installed != 0 || !PlayerPrefs.HasKey(CheckpointKey))
+            if (stage != 0 || installed != 0 || !SparkBoardCheckpointStore.Exists(CheckpointKey))
                 return Reject("Resume is available on an empty board with a saved checkpoint.");
             Checkpoint saved;
-            try { saved = JsonUtility.FromJson<Checkpoint>(PlayerPrefs.GetString(CheckpointKey)); }
+            try { saved = JsonUtility.FromJson<Checkpoint>(SparkBoardCheckpointStore.Read(CheckpointKey)); }
             catch (ArgumentException) { return Reject("The saved checkpoint is unreadable."); }
             if (saved == null || saved.design != Design || saved.parts?.Length != PartCount ||
                 saved.wires?.Length != RouteCount || saved.vias?.Length != RouteCount ||

@@ -23,6 +23,10 @@ namespace ProjectSpark.SparkV5.Pro
         public SparkState State { get; private set; }
         public bool WarningActive { get; private set; }
         public AudioSource Voice => voice;       
+        internal float VisualEyeOpening { get; private set; } = 1f;
+        internal float VisualVoiceOpening => State == SparkState.Speaking
+            ? visemeValid && mouth is not (SparkMouth.Rest or SparkMouth.MBP) ? Mathf.Max(.28f, amplitude) : amplitude
+            : 0f;
         
         public NavMeshAgent NavigationAgent => agent;
 
@@ -34,6 +38,7 @@ namespace ProjectSpark.SparkV5.Pro
         readonly float[] audio = new float[256];
         // Unity native objects and shader IDs must be initialized on the main thread.
         MaterialPropertyBlock block;
+        SparkTelescopicArms originalArms;
         int Emission;
         int BaseColor;
         SparkState requested; SparkGesture gesture; SparkMouth mouth;
@@ -79,10 +84,20 @@ namespace ProjectSpark.SparkV5.Pro
           walkArrivalTolerance=Mathf.Max(0f,arrivalTolerance);walking=true;return true; }
         public void StopNavigation(){walking=false;if(agent && agent.isActiveAndEnabled && agent.isOnNavMesh){agent.isStopped=true;agent.ResetPath();}}
         public Transform GetAnchor(string name){return rigs.Count>0?rigs[0].Get(name):null;}
+        internal Transform ResolveOriginalAnchor(string name)
+        {
+            var bound = GetAnchor(name);
+            if (bound) return bound;
+            if (modelRoots == null || modelRoots.Length == 0 || !modelRoots[0]) return null;
+            foreach (var joint in modelRoots[0].GetComponentsInChildren<Transform>(true))
+                if (joint.name == name) return joint;
+            return null;
+        }
         internal int RigCount => rigs.Count;
         internal Transform GetAnchor(string name, int rigIndex) => rigs[rigIndex].Get(name);
         void Awake()
         {
+            originalArms = GetComponent<SparkTelescopicArms>();
             block = new MaterialPropertyBlock();
             Emission = Shader.PropertyToID("_EmissionColor");
             BaseColor = Shader.PropertyToID("_BaseColor");
@@ -115,6 +130,7 @@ namespace ProjectSpark.SparkV5.Pro
             if(next!=State){State=next;StateChanged?.Invoke(next);}
             if(now>=gestureEnd)ClearGesture();if(now>=blinkAt){blinkStart=now;blinkAt=now+UnityEngine.Random.Range(2.5f,5.2f);}
             float bp=(now-blinkStart)/.17f;float blink=bp>=0&&bp<=1?1-.94f*Mathf.Sin(bp*Mathf.PI):1;
+            VisualEyeOpening = blink * (State == SparkState.Listening ? 1.12f : 1f);
             float rms=0;if(speaking){voice.GetOutputData(audio,0);for(int i=0;i<audio.Length;i++)rms+=audio[i]*audio[i];rms=Mathf.Clamp01(Mathf.Sqrt(rms/audio.Length)*10);}
             amplitude=Mathf.Lerp(amplitude,rms,k);phase+=dt*(walking?9f:2f);
             foreach(var r in rigs)Animate(r,now,k,blink,speaking);
@@ -145,11 +161,16 @@ namespace ProjectSpark.SparkV5.Pro
             Rotate(r,"Ankle_L",new Vector3(-swing*.3f,0,0),k);Rotate(r,"Ankle_R",new Vector3(swing*.3f,0,0),k);
             SparkGesture active=warn?SparkGesture.Stop:gesture==SparkGesture.None?(State==SparkState.Teaching||speaking?SparkGesture.Explain:think?SparkGesture.Think:happy?SparkGesture.Celebrate:SparkGesture.None):gesture;
             float arm=active==SparkGesture.Explain?22+10*Mathf.Sin(now*2.7f):active==SparkGesture.Celebrate?60:active==SparkGesture.Stop?42:active==SparkGesture.Wave?55:active==SparkGesture.Think?26:active==SparkGesture.Offer?34:active==SparkGesture.Inspect?30:active==SparkGesture.Count?40:0;
-            Rotate(r,"Shoulder_L",new Vector3(-arm*.75f-swing*.5f,0,-arm*.6f),k);Rotate(r,"Shoulder_R",new Vector3(-arm*.75f+swing*.5f,0,arm*.6f),k);
-            Rotate(r,"Elbow_L",new Vector3(-arm*.65f,0,0),k);Rotate(r,"Elbow_R",new Vector3(-arm*.65f,0,0),k);
-            Rotate(r,"Wrist_L",new Vector3(0,0,0),k);Rotate(r,"Wrist_R",new Vector3(0,0,active==SparkGesture.Wave?Mathf.Sin(now*9)*25:0),k);
+            bool OwnsArm(int side) => originalArms && originalArms.OwnsPose(side == 0
+                ? SparkTelescopicArms.ManipulatorSide.Left : SparkTelescopicArms.ManipulatorSide.Right);
             for (int side = 0; side < 2; side++)
             {
+                if (OwnsArm(side)) continue;
+                string suffix = side == 0 ? "_L" : "_R";
+                float sign = side == 0 ? -1f : 1f;
+                Rotate(r, "Shoulder" + suffix, new Vector3(-arm * .75f + sign * swing * .5f, 0, sign * arm * .6f), k);
+                Rotate(r, "Elbow" + suffix, new Vector3(-arm * .65f, 0, 0), k);
+                Rotate(r, "Wrist" + suffix, new Vector3(0, 0, side == 1 && active == SparkGesture.Wave ? Mathf.Sin(now * 9) * 25 : 0), k);
                 bool indexPose = (active == SparkGesture.Point && side == (pointLeft ? 0 : 1)) ||
                     (active == SparkGesture.Press && side == 1);
                 for (int finger = 0; finger < 4; finger++)
@@ -162,7 +183,8 @@ namespace ProjectSpark.SparkV5.Pro
                 }
                 Rotate(r, ThumbNames[side], new Vector3(active == SparkGesture.Grasp ? -32 : 0, 0, 0), k);
             }
-            if(active==SparkGesture.Point&&(pointTarget||pointPosition.HasValue)){Vector3 target=pointTarget?pointTarget.position:pointPosition.Value;AimArm(r,pointLeft?"L":"R",target,k);}
+            if (active == SparkGesture.Point && (pointTarget || pointPosition.HasValue) && !OwnsArm(pointLeft ? 0 : 1))
+                AimArm(r, pointLeft ? "L" : "R", pointTarget ? pointTarget.position : pointPosition.Value, k);
             DrawMouth(r,speaking,think,warn,happy); Color c=warn?new Color(1,.08f,.08f):happy?new Color(.15f,1,.32f):think?new Color(.58f,.23f,1):State==SparkState.Teaching?new Color(1,.65f,.08f):State==SparkState.Diagnosing?new Color(1,.32f,.06f):new Color(.15f,.95f,1);
             float glow=warn ? 1.4f+.6f*Mathf.Sin(now*8) : .8f+.18f*breathe+amplitude*.65f;
             foreach(var rr in r.core){if(!rr)continue;rr.GetPropertyBlock(block);block.SetColor(Emission,c*glow);block.SetColor(BaseColor,c);rr.SetPropertyBlock(block);}

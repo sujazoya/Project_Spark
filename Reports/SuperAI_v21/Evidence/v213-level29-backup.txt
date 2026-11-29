@@ -1,0 +1,21 @@
+Spark MainMenu verification 28-11-2026 22:28:33 +05:30
+PASS Cable geometry contract. Normal 1.185 over 1.160, peak segment 1.021. Rejected synthetic 10.540 route, short lead, stale source and backward segment.
+PASS Level 29 resolved all authored terminal IDs against the live layout and workstation parts.
+Level 29 authoring gap: fixed feed F0 is absent. The fixture will install its exact published pair with the player Wire Tool.
+Native tool registered F0 Battery_positive → SwitchInput.
+Native tool registered W1 SwitchOutput → D_MAIN_Anode.
+Native tool registered W2 D_MAIN_Cathode → R_LED_Input.
+Native tool registered W3 SwitchOutput → D_CHARGE_Anode.
+Native tool registered W4 D_CHARGE_Cathode → R_CHARGE_Input.
+Native tool registered W5 R_CHARGE_Output → C_STORE_Positive.
+Native tool registered W6 C_STORE_Positive → D_BACKUP_Anode.
+Native tool registered W7 D_BACKUP_Cathode → R_LED_Input.
+Native tool registered W8 R_LED_Output → LED_Anode.
+Native tool registered W9 LED_Cathode → Battery_negative.
+Native tool registered W10 C_STORE_Negative → Battery_negative.
+PASS Level 29 native solver observer accepted the exact isolated topology.
+PASS Level 29 native observer qualified capacitor charge.
+PASS Level 29 native observer qualified isolation and sustained automatic backup.
+PASS Level 29 native player-tool replay reached official 6/6 through charge, isolation, backup and recharge.
+PASS Verification complete.
+Returned to Edit Mode.

@@ -1,0 +1,27 @@
+2026-11-29T17:17:52.6632726+05:30 PLAN Level_51_Layout | 2B06A54383A60681464A73800FE97F2A3239EB6D9AF0B3C19A8B7293AC6C6AC9 | Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel51Maintenance.cs#Wires | official goals 6
+2026-11-29T17:17:52.6637778+05:30 DEPENDENCY wire-001 NativeWire SUPPLY_PLUS → CTRL_PLUS  requires []
+2026-11-29T17:17:52.6637778+05:30 DEPENDENCY wire-002 NativeWire SUPPLY_RETURN → CTRL_GND  requires [wire-001]
+2026-11-29T17:17:52.6637778+05:30 DEPENDENCY wire-003 NativeWire SUPPLY_PLUS → DRIVER_PLUS  requires [wire-002]
+2026-11-29T17:17:52.6647839+05:30 DEPENDENCY wire-004 NativeWire SUPPLY_RETURN → DRIVER_GND  requires [wire-003]
+2026-11-29T17:17:52.6647839+05:30 DEPENDENCY wire-005 NativeWire CTRL_PWM_OUT → DRIVER_PWM_IN  requires [wire-004]
+2026-11-29T17:17:52.6647839+05:30 DEPENDENCY wire-006 NativeWire DRIVER_MOTOR_PLUS → SHUNT_IN  requires [wire-005]
+2026-11-29T17:17:52.6647839+05:30 DEPENDENCY wire-007 NativeWire SHUNT_OUT → MOTOR_PLUS  requires [wire-006]
+2026-11-29T17:17:52.6647839+05:30 DEPENDENCY wire-008 NativeWire DRIVER_MOTOR_MINUS → MOTOR_MINUS  requires [wire-007]
+2026-11-29T17:17:52.6647839+05:30 DEPENDENCY wire-009 NativeWire SUPPLY_PLUS → VIB_PLUS  requires [wire-008]
+2026-11-29T17:17:52.6647839+05:30 DEPENDENCY wire-010 NativeWire SUPPLY_RETURN → VIB_GND  requires [wire-009]
+2026-11-29T17:17:52.6657825+05:30 DEPENDENCY wire-011 NativeWire VIB_OUT → CTRL_VIB_IN  requires [wire-010]
+2026-11-29T17:17:52.6657825+05:30 DEPENDENCY wire-012 NativeWire SUPPLY_PLUS → TEMP_PLUS  requires [wire-011]
+2026-11-29T17:17:52.6657825+05:30 DEPENDENCY wire-013 NativeWire SUPPLY_RETURN → TEMP_GND  requires [wire-012]
+2026-11-29T17:17:52.6657825+05:30 DEPENDENCY wire-014 NativeWire TEMP_OUT → CTRL_TEMP_IN  requires [wire-013]
+2026-11-29T17:17:52.6657825+05:30 DEPENDENCY wire-015 NativeWire SHUNT_SENSE_PLUS → CTRL_CURRENT_PLUS  requires [wire-014]
+2026-11-29T17:17:52.6657825+05:30 DEPENDENCY wire-016 NativeWire SHUNT_SENSE_MINUS → CTRL_CURRENT_MINUS  requires [wire-015]
+2026-11-29T17:17:52.6657825+05:30 DEPENDENCY wire-017 NativeWire ENCODER_A → CTRL_ENC_A  requires [wire-016]
+2026-11-29T17:17:52.6657825+05:30 DEPENDENCY wire-018 NativeWire ENCODER_B → CTRL_ENC_B  requires [wire-017]
+2026-11-29T17:17:52.6668564+05:30 DEPENDENCY wire-019 NativeWire GUARD_NC_OUT → CTRL_SAFETY_IN  requires [wire-018]
+2026-11-29T17:17:52.6668564+05:30 DEPENDENCY official-evaluation VerifyObjective  →  level_51 requires [wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,wire-008,wire-009,wire-010,wire-011,wire-012,wire-013,wire-014,wire-015,wire-016,wire-017,wire-018,wire-019]
+2026-11-29T17:17:52.9785775+05:30 LIVE native player tool CircuitWire , initial electrical evaluation current=False
+2026-11-29T17:17:53.1221474+05:30 SPARK Turn the virtual power output OFF before AI wiring.
+2026-11-29T17:17:53.1256602+05:30 STOP Spark Live dispatch | System.InvalidOperationException: Turn the virtual power output OFF before AI wiring.
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.VerifyLevel (System.Int32 number, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkNativeWireCinematic performer, ProjectSpark.SparkV5.Pro.SparkAINativeSignalWirePort port, System.Reflection.FieldInfo seam, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawSourceDiscovery discovery, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification+Result result, System.Action`1[T] log) [0x008ea] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:242 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Verify (System.Int32[] levels, System.Action`1[T] batchLog, System.String folder) [0x003f3] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:123 
+2026-11-29T17:17:53.1266590+05:30 Blocked | 0/19 original-hand registrations | 0 verified controller actions | official 0/6 | Spark Live dispatch | Turn the virtual power output OFF before AI wiring. | Campaign checkpoint unchanged

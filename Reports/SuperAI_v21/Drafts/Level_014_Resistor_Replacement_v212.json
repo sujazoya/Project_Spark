@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "levelNumber": 14,
+  "layoutName": "Level_14_Layout",
+  "approvalStatus": "UNAPPROVED DRAFT",
+  "reviewRevision": "81FE7BA1C0B9567A48EB9AB46350FC6CDDCA640F5236AD0ECDAD24B6008F7309",
+  "schematicReference": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset#description, powerSources, targets",
+  "replacement": {
+    "slotId": "Register_Slot_2",
+    "inputId": "R_LIMIT_Input",
+    "outputId": "R_LIMIT_Output",
+    "supplyId": "PowerSupply_01",
+    "switchId": "Power_Switch",
+    "graspBand": "Strip3",
+    "resistanceOhms": 330
+  },
+  "wires": [
+    {
+      "fromId": "Battery_positive",
+      "toId": "SwitchInput"
+    },
+    {
+      "fromId": "SwitchOutput",
+      "toId": "R_LIMIT_Input"
+    },
+    {
+      "fromId": "R_LIMIT_Output",
+      "toId": "LED_Anode"
+    },
+    {
+      "fromId": "LED_Cathode",
+      "toId": "Battery_negative"
+    },
+    {
+      "fromId": "SwitchOutput",
+      "toId": "Resistor_470_Input"
+    },
+    {
+      "fromId": "Resistor_470_Output",
+      "toId": "Battery_negative"
+    }
+  ]
+}

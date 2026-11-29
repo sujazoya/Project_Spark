@@ -1,0 +1,12 @@
+Spark MainMenu verification 29-11-2026 14:22:04 +05:30
+PASS Production Auto rejected unreviewed Level 97 before the first native action.
+[Spark board motion] Two-contact stance (-4.383, 0.743, -1.597) for J1.P01 and V01.L1. Socket span 4.066 m, lead rest 4.966 m, extension limit 5.090 m.
+Native original-hand route W001/01 registered and grounded.
+Native original-hand route W001/02 registered and grounded.
+Native original-hand route W001/03 registered and grounded.
+Adaptive Body observed 3 native actions. Final body state Recovering.
+FAIL System.InvalidOperationException: STOPPED: Route W001/03 with the original hand stopped. Native cable attached; original-hand retraction incomplete. D1 on layer UI blocks retraction from (-3.238, 0.943, -2.358) towards (-3.166, 0.987, -2.351). Probe radius 0.0220 m, start clearance 0.0000 m, surface normal (-0.854, -0.514, -0.082).
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPanelBoardVerification.Verify (System.Int32 number, System.Action`1[T] log, System.Boolean adaptiveReplay) [0x01735] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPanelBoardVerification.cs:294 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x0065f] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:323 
+PASS Player board checkpoint presence and digest unchanged. Discarded isolated fixture data.
+Returned to Edit Mode.

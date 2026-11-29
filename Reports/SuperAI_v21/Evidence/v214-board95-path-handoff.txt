@@ -1,0 +1,8 @@
+Spark MainMenu verification 29-11-2026 02:03:57 +05:30
+PASS Production Auto rejected unreviewed Level 95 before the first native action.
+Native original-hand route W001 registered and grounded.
+FAIL System.InvalidOperationException: STOPPED: Route W001 with the original hand stopped. Native Wire Tool refused destination: Electrical connection exists, but the native SignalPath cable is missing; rolled back.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPanelBoardVerification.Verify (System.Int32 number, System.Action`1[T] log) [0x008fd] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPanelBoardVerification.cs:169 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x0040b] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:249 
+PASS Player board checkpoint presence and digest unchanged. Discarded isolated fixture data.
+Returned to Edit Mode.

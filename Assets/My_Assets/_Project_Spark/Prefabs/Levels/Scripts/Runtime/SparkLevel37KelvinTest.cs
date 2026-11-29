@@ -163,6 +163,16 @@ namespace ProjectSpark.Gameplay
                 return;
             }
 
+            if (stage == 1 && !source.IsOutputActive)
+            {
+                // Keep the recorded FORCE reading while the validated loop is
+                // isolated for sense wiring. New measurements require power.
+                forceReady = senseReady = false;
+                measuredResult = null;
+                Show(senseIssue ?? "Sense leads in place. Restore the bench supply for the Kelvin reading.");
+                return;
+            }
+
             float rail = source.ElectricalState.Voltage;
             testCurrent = Mathf.Abs(limiter.ElectricalState.Current);
             if (!source.IsOutputActive || source.IsOverloaded || !(rail >= 4.8f && rail <= 5.2f) ||

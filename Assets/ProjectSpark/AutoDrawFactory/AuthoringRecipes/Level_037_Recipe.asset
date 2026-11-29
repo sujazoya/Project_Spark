@@ -1,0 +1,407 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89984e4922f96e04e9148a718ffcbab9, type: 3}
+  m_Name: Level_037_Recipe
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AutoDrawFactory.SparkAutoDrawRecipe
+  levelNumber: 37
+  layoutName: Level_37_Kelvin_Test_Layout
+  layoutPrefab: {fileID: 3672575975501712069, guid: d015849f1279b744d9c4f4641c806c1d, type: 3}
+  authoringEvidence: Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json
+  steps:
+  - id: isolate-force
+    action: 17
+    fromId: 
+    toId: 
+    targetId: SparkLevel37KelvinTest.source
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[0]'
+    dependsOn: 
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Authored gameplay controller
+    parameters: '{"target":"SparkLevel37KelvinTest.source","outputActive":false}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native supply output is isolated.
+    verification: Native supply output is isolated.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W01
+    action: 0
+    fromId: Battery_positive
+    toId: LIMIT_IN
+    targetId: 
+    evidence: Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[1]|Game-Creations/Level
+      Creations/Level-37/Level37_Kelvin_Test/Level37_Exact_Wiring.csv#W01
+    dependsOn: isolate-force
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"Battery_positive","toId":"LIMIT_IN"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The supply output is off and the native graph confirms the exact
+      link.
+    verification: The supply output is off and the native graph confirms the exact
+      link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W02
+    action: 0
+    fromId: LIMIT_OUT
+    toId: LEAD_PLUS_IN
+    targetId: 
+    evidence: Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[2]|Game-Creations/Level
+      Creations/Level-37/Level37_Kelvin_Test/Level37_Exact_Wiring.csv#W02
+    dependsOn: W01
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"LIMIT_OUT","toId":"LEAD_PLUS_IN"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The supply output is off and the native graph confirms the exact
+      link.
+    verification: The supply output is off and the native graph confirms the exact
+      link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W03
+    action: 0
+    fromId: LEAD_PLUS_OUT
+    toId: CONNECTOR_PLUS
+    targetId: 
+    evidence: Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[3]|Game-Creations/Level
+      Creations/Level-37/Level37_Kelvin_Test/Level37_Exact_Wiring.csv#W03
+    dependsOn: W02
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"LEAD_PLUS_OUT","toId":"CONNECTOR_PLUS"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The supply output is off and the native graph confirms the exact
+      link.
+    verification: The supply output is off and the native graph confirms the exact
+      link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W04
+    action: 0
+    fromId: CONNECTOR_MINUS
+    toId: LEAD_RETURN_IN
+    targetId: 
+    evidence: Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[4]|Game-Creations/Level
+      Creations/Level-37/Level37_Kelvin_Test/Level37_Exact_Wiring.csv#W04
+    dependsOn: W03
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"CONNECTOR_MINUS","toId":"LEAD_RETURN_IN"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The supply output is off and the native graph confirms the exact
+      link.
+    verification: The supply output is off and the native graph confirms the exact
+      link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W05
+    action: 0
+    fromId: LEAD_RETURN_OUT
+    toId: Battery_negative
+    targetId: 
+    evidence: Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[5]|Game-Creations/Level
+      Creations/Level-37/Level37_Kelvin_Test/Level37_Exact_Wiring.csv#W05
+    dependsOn: W04
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"LEAD_RETURN_OUT","toId":"Battery_negative"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The supply output is off and the native graph confirms the exact
+      link.
+    verification: The supply output is off and the native graph confirms the exact
+      link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: power-force
+    action: 18
+    fromId: 
+    toId: 
+    targetId: SparkLevel37KelvinTest.source
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[6]'
+    dependsOn: W05
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Authored gameplay controller
+    parameters: '{"target":"SparkLevel37KelvinTest.source","outputActive":true}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The native supply and solved FORCE circuit are ready for measurement.
+    verification: The native supply and solved FORCE circuit are ready for measurement.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: read-force
+    action: 23
+    fromId: 
+    toId: 
+    targetId: SparkLevel37KelvinTest.ReadLoop
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[7]'
+    dependsOn: power-force
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Authored gameplay controller
+    parameters: '{"controller":"SparkLevel37KelvinTest","operation":"ReadLoop"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native FORCE reading publishes L37_ForceLoop.
+    verification: Native FORCE reading publishes L37_ForceLoop.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: isolate-sense
+    action: 17
+    fromId: 
+    toId: 
+    targetId: SparkLevel37KelvinTest.source
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[8]'
+    dependsOn: read-force
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Authored gameplay controller
+    parameters: '{"target":"SparkLevel37KelvinTest.source","outputActive":false}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The verified FORCE gate remains recorded during isolation and
+      no SENSE gate is awarded.
+    verification: The verified FORCE gate remains recorded during isolation and no
+      SENSE gate is awarded.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W06
+    action: 0
+    fromId: SENSE_PLUS
+    toId: CONNECTOR_PLUS
+    targetId: 
+    evidence: Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[9]|Game-Creations/Level
+      Creations/Level-37/Level37_Kelvin_Test/Level37_Exact_Wiring.csv#W06
+    dependsOn: isolate-sense
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"SENSE_PLUS","toId":"CONNECTOR_PLUS"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The supply output is off and the native graph confirms the exact
+      link.
+    verification: The supply output is off and the native graph confirms the exact
+      link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W07
+    action: 0
+    fromId: SENSE_MINUS
+    toId: CONNECTOR_MINUS
+    targetId: 
+    evidence: Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[10]|Game-Creations/Level
+      Creations/Level-37/Level37_Kelvin_Test/Level37_Exact_Wiring.csv#W07
+    dependsOn: W06
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"SENSE_MINUS","toId":"CONNECTOR_MINUS"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The supply output is off and the native graph confirms the exact
+      link.
+    verification: The supply output is off and the native graph confirms the exact
+      link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: restore-supply
+    action: 18
+    fromId: 
+    toId: 
+    targetId: SparkLevel37KelvinTest.source
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[11]'
+    dependsOn: W07
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Authored gameplay controller
+    parameters: '{"target":"SparkLevel37KelvinTest.source","outputActive":true}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native supply output and Kelvin measurement readiness are confirmed.
+    verification: Native supply output and Kelvin measurement readiness are confirmed.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: read-kelvin
+    action: 24
+    fromId: 
+    toId: 
+    targetId: SparkLevel37KelvinTest.ReadKelvin
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[12]'
+    dependsOn: restore-supply
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Authored gameplay controller
+    parameters: '{"controller":"SparkLevel37KelvinTest","operation":"ReadKelvin"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The controller accepts the baseline and publishes L37_KelvinBaseline.
+    verification: The controller accepts the baseline and publishes L37_KelvinBaseline.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: load-lead-case
+    action: 2
+    fromId: 
+    toId: 
+    targetId: SparkLevel37KelvinTest.LoadCase
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[13]'
+    dependsOn: read-kelvin
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Authored gameplay controller
+    parameters: '{"controller":"SparkLevel37KelvinTest","operation":"LoadCase"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The controller enables diagnosis for the lead fault after the
+      native solve.
+    verification: The controller enables diagnosis for the lead fault after the native
+      solve.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: diagnose-lead
+    action: 25
+    fromId: 
+    toId: 
+    targetId: SparkLevel37KelvinTest.DiagnoseLead
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[14]'
+    dependsOn: load-lead-case
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Authored gameplay controller
+    parameters: '{"controller":"SparkLevel37KelvinTest","operation":"DiagnoseLead"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Verified readings and the correct diagnosis publish L37_LeadFault.
+    verification: Verified readings and the correct diagnosis publish L37_LeadFault.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: load-connector-case
+    action: 2
+    fromId: 
+    toId: 
+    targetId: SparkLevel37KelvinTest.LoadCase
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[15]'
+    dependsOn: diagnose-lead
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Authored gameplay controller
+    parameters: '{"controller":"SparkLevel37KelvinTest","operation":"LoadCase"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The controller enables diagnosis for the connector fault after
+      the native solve.
+    verification: The controller enables diagnosis for the connector fault after
+      the native solve.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: diagnose-connector
+    action: 25
+    fromId: 
+    toId: 
+    targetId: SparkLevel37KelvinTest.DiagnoseConnector
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[16]'
+    dependsOn: load-connector-case
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Authored gameplay controller
+    parameters: '{"controller":"SparkLevel37KelvinTest","operation":"DiagnoseConnector"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Verified readings and the correct diagnosis publish L37_ConnectorFault.
+    verification: Verified readings and the correct diagnosis publish L37_ConnectorFault.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: repair-connector
+    action: 2
+    fromId: 
+    toId: 
+    targetId: SparkLevel37KelvinTest.FitConnector
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[17]'
+    dependsOn: diagnose-connector
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Authored gameplay controller
+    parameters: '{"controller":"SparkLevel37KelvinTest","operation":"FitConnector"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The stable native repair reading publishes L37_ConnectorRepaired.
+    verification: The stable native repair reading publishes L37_ConnectorRepaired.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: restore-lead
+    action: 2
+    fromId: 
+    toId: 
+    targetId: SparkLevel37KelvinTest.ReplaceLead
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[18]'
+    dependsOn: repair-connector
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: Authored gameplay controller
+    parameters: '{"controller":"SparkLevel37KelvinTest","operation":"ReplaceLead"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The restored native measurements publish L37_FixtureRestored.
+    verification: The restored native measurements publish L37_FixtureRestored.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: evaluate
+    action: 10
+    fromId: 
+    toId: 
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_037_Kelvin_Sequence_v212.json#actions[19]'
+    dependsOn: restore-lead
+    levelNumber: 37
+    layoutRevision: 5E6E87FF190CD8E79B70572C942C2979E284963AAC1229DD07175489DCBFD27A
+    nativeTool: LevelGamePlayManager
+    parameters: '{"level":37,"objectives":6}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The current official evaluator confirms all six native gates.
+    verification: The current official evaluator confirms all six native gates.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  generatedDigest: 4061A20CE359C3E1EE65F43C59B6B93C400EF14F0F8D0F03D13BD815CCCDAE24

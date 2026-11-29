@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "approvalStatus": "UNAPPROVED SOURCE DRAFTS",
+  "validation": "Guide-derived topology matched against active prefab declarations and objective data. Resolve each startup workstation, isolate supply before construction and verify native connections and solved objectives in Unity.",
+  "levels": [
+    {
+      "level": 22,
+      "layout": "Level_22_Layout",
+      "sourceGuide": "Game-Creations/Level Creations/Level-22/Level22_Creation_Process.md",
+      "authoredLayout": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_22_Layout/Level_22_Layout.prefab",
+      "authoredDefinition": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_22_Layout/Level_22.asset",
+      "requiredStockVerification": [
+        {
+          "slotId": "Slot_01",
+          "componentId": "R_LIMIT_Component",
+          "requiredResistanceOhms": 330
+        },
+        {
+          "slotId": "Slot_02",
+          "componentId": "D_PROTECT_Component",
+          "requiredPart": "1N4007"
+        }
+      ],
+      "wires": [
+        {
+          "fromId": "Battery_positive",
+          "toId": "SwitchInput"
+        },
+        {
+          "fromId": "SwitchOutput",
+          "toId": "R_LIMIT_Input"
+        },
+        {
+          "fromId": "R_LIMIT_Output",
+          "toId": "D_PROTECT_Anode"
+        },
+        {
+          "fromId": "D_PROTECT_Cathode",
+          "toId": "LED_Anode"
+        },
+        {
+          "fromId": "LED_Cathode",
+          "toId": "Battery_negative"
+        }
+      ],
+      "officialTargetCount": 4,
+      "remainingValidation": "The active objective targets fixed LED_Anode and LED_Cathode. Check the two native stock bindings and installed values in Play Mode."
+    },
+    {
+      "level": 23,
+      "layout": "Level_23_Layout",
+      "sourceGuide": "Game-Creations/Level Creations/Level-23/Level23_Unity_Creation_Process.md",
+      "authoredLayout": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_23_Layout/Level_23_Layout.prefab",
+      "authoredDefinition": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_23_Layout/Level_23.asset",
+      "requiredStockVerification": [
+        {
+          "slotId": "Slot_01",
+          "componentId": "R_LIMIT_Component",
+          "requiredResistanceOhms": 150
+        },
+        {
+          "slotId": "Slot_02",
+          "componentId": "D_SERIES_1_Component",
+          "requiredPart": "1N4007"
+        },
+        {
+          "slotId": "Slot_03",
+          "componentId": "D_SERIES_2_Component",
+          "requiredPart": "1N4007"
+        },
+        {
+          "slotId": "Slot_04",
+          "componentId": "D_SERIES_3_Component",
+          "requiredPart": "1N4007"
+        }
+      ],
+      "wires": [
+        {
+          "fromId": "Battery_positive",
+          "toId": "SwitchInput"
+        },
+        {
+          "fromId": "SwitchOutput",
+          "toId": "R_LIMIT_Input"
+        },
+        {
+          "fromId": "R_LIMIT_Output",
+          "toId": "D_SERIES_1_Anode"
+        },
+        {
+          "fromId": "D_SERIES_1_Cathode",
+          "toId": "D_SERIES_2_Anode"
+        },
+        {
+          "fromId": "D_SERIES_2_Cathode",
+          "toId": "D_SERIES_3_Anode"
+        },
+        {
+          "fromId": "D_SERIES_3_Cathode",
+          "toId": "LED_Anode"
+        },
+        {
+          "fromId": "LED_Cathode",
+          "toId": "Battery_negative"
+        }
+      ],
+      "officialTargetCount": 6,
+      "remainingValidation": "Check all four startup stock bindings, installed values and the current through three series diodes."
+    },
+    {
+      "level": 24,
+      "layout": "Level_24_Layout",
+      "sourceGuide": "Game-Creations/Level Creations/Level-24/Level24_Creation_Guide.md",
+      "authoredLayout": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_24_Layout/Level_24_Layout.prefab",
+      "authoredDefinition": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_24_Layout/Level_24.asset",
+      "requiredStockVerification": [
+        {
+          "slotId": "Slot_01",
+          "componentId": "R_LIMIT_Component",
+          "requiredResistanceOhms": 330
+        },
+        {
+          "slotId": "Slot_02",
+          "componentId": "D_FORWARD_Component",
+          "requiredPart": "1N4007"
+        },
+        {
+          "slotId": "Slot_03",
+          "componentId": "D_REVERSE_Component",
+          "requiredPart": "1N4007"
+        }
+      ],
+      "wires": [
+        {
+          "fromId": "Battery_positive",
+          "toId": "SwitchInput"
+        },
+        {
+          "fromId": "SwitchOutput",
+          "toId": "R_LIMIT_Input"
+        },
+        {
+          "fromId": "R_LIMIT_Output",
+          "toId": "D_FORWARD_Anode"
+        },
+        {
+          "fromId": "R_LIMIT_Output",
+          "toId": "D_REVERSE_Cathode"
+        },
+        {
+          "fromId": "D_FORWARD_Cathode",
+          "toId": "LED_Anode"
+        },
+        {
+          "fromId": "D_REVERSE_Anode",
+          "toId": "LED_Anode"
+        },
+        {
+          "fromId": "LED_Cathode",
+          "toId": "Battery_negative"
+        }
+      ],
+      "officialTargetCount": 6,
+      "remainingValidation": "Verify two attachments each at R_LIMIT_Output and LED_Anode and native 0–0.05 mA reverse current. Slot_04 is still serialized but the level does not declare or require its D_SERIES_3 aliases."
+    }
+  ]
+}

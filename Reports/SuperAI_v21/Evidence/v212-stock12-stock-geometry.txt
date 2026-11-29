@@ -1,0 +1,21 @@
+Spark MainMenu verification 28-11-2026 16:46:34 +05:30
+PASS Cable geometry contract. Normal 1.185 over 1.160, peak segment 1.021. Rejected synthetic 10.540 route, short lead, stale source and backward segment.
+Stock terminal Resistor_220_Output, active=False, position=(0.500, 1.667, 3.133).
+Stock terminal Resistor_220_Input, active=False, position=(-0.167, 1.667, 3.125).
+Stock collider Resistor_220_Ω (BoxCollider), active=True, bounds=Center: (0.14, 1.70, 3.11), Extents: (0.21, 0.09, 0.14).
+Stock collider Resistor_220_Output (BoxCollider), active=False, bounds=Center: (0.50, 1.67, 3.13), Extents: (0.00, 0.00, 0.00).
+Stock collider Resistor_220_Input (BoxCollider), active=False, bounds=Center: (-0.17, 1.67, 3.13), Extents: (0.00, 0.00, 0.00).
+Stock mesh body, active=False, bounds=Center: (0.46, 1.71, 3.13), Extents: (0.13, 0.04, 0.13).
+Stock mesh indicator, active=False, bounds=Center: (0.46, 1.75, 3.13), Extents: (0.08, 0.01, 0.08).
+Stock mesh body, active=False, bounds=Center: (-0.29, 1.71, 3.13), Extents: (0.13, 0.04, 0.13).
+Stock mesh indicator, active=False, bounds=Center: (-0.29, 1.75, 3.13), Extents: (0.08, 0.01, 0.08).
+Stock mesh Body, active=True, bounds=Center: (0.07, 1.71, 3.14), Extents: (0.39, 0.05, 0.05).
+Stock mesh Strip1, active=True, bounds=Center: (0.15, 1.71, 3.14), Extents: (0.01, 0.05, 0.05).
+Stock mesh Strip2, active=True, bounds=Center: (0.10, 1.71, 3.14), Extents: (0.01, 0.04, 0.04).
+Stock mesh Strip3, active=True, bounds=Center: (0.05, 1.71, 3.14), Extents: (0.01, 0.04, 0.04).
+Stock mesh Strip4, active=True, bounds=Center: (-0.01, 1.71, 3.14), Extents: (0.01, 0.05, 0.05).
+FAIL System.InvalidOperationException: The stored resistor has no active authored lead contact.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.VerifyPhysicalStockPlacement (ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkNativeWireDirector director, ProjectSpark.SparkV5.Pro.SparkNativeWireCinematic performer, System.Action`1[T] log) [0x004c0] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:1001 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.Verify (System.Action`1[T] log, System.String cableCase) [0x00503] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:54 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x00219] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:181 
+Returned to Edit Mode.

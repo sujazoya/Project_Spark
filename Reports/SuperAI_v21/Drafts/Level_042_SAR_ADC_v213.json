@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "level": 42,
+  "layout": "Level_42_SAR_ADC_Layout",
+  "approvalStatus": "UNAPPROVED SOURCE DRAFT",
+  "validation": "Published pairs checked against serialized terminal aliases and the native ladder/comparator predicates. Live tool registration, source sequencing and the official result require Play Mode verification.",
+  "authoredSources": [
+    "Game-Creations/Level Creations/Level-42/ProjectSpark_Level42_Breadboard_Assembly.zip!Level42_Exact_Wiring.csv",
+    "Game-Creations/Level Creations/Level-42/Level42_Breadboard_Setup.md",
+    "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_42_Layout/Level_42_SAR_ADC_Layout.prefab",
+    "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel42SarAdc.cs#CheckWiring"
+  ],
+  "initialWiring": [
+    { "id": "W01", "fromId": "BIT2", "toId": "B2_R_IN" },
+    { "id": "W02", "fromId": "BIT1", "toId": "B1_R_IN" },
+    { "id": "W03", "fromId": "BIT0", "toId": "B0_R_IN" },
+    { "id": "W04", "fromId": "B2_R_OUT", "toId": "LINK21_IN" },
+    { "id": "W05", "fromId": "LINK21_OUT", "toId": "B1_R_OUT" },
+    { "id": "W06", "fromId": "B1_R_OUT", "toId": "LINK10_IN" },
+    { "id": "W07", "fromId": "LINK10_OUT", "toId": "B0_R_OUT" },
+    { "id": "W08", "fromId": "B0_R_OUT", "toId": "TERM_R_IN" },
+    { "id": "W09", "fromId": "TERM_OUT", "toId": "DAC_RETURN" },
+    { "id": "W10", "fromId": "SENSOR_OUT", "toId": "CMP_PLUS" },
+    { "id": "W11", "fromId": "B2_R_OUT", "toId": "CMP_MINUS" }
+  ],
+  "nativeSequence": [
+    { "phase": "ladder", "requires": "All 11 published links with W10 and W11 last. Native controller owns the zero-code and source checks.", "nativeGate": "L42_Wired" },
+    { "phase": "sensor A", "requires": "Use TestBit and read the comparator for every Keep or Clear, then Submit. The authored example is 100 keep, 110 clear, 101 keep.", "nativeGates": ["L42_Msb", "L42_SensorA"] },
+    { "phase": "sensor B", "requires": "Use NextSignal, test all three bits based on the live comparator and Submit. The authored example is 100 clear, 010 clear, 001 keep.", "nativeGate": "L42_SensorB" },
+    { "phase": "input fault", "requires": "Use NextSignal, remove W10–W11 through the native tool, then install the two crossed pairs. The controller must see BELOW at 100. Remove both crossed pairs, restore W10–W11, and verify ABOVE at 100 and BELOW at 110.", "nativeGate": "L42_InputFault" },
+    { "phase": "sweep", "requires": "Use RunSweep on the restored comparator topology. The native controller must verify all eight input bands.", "nativeGate": "L42_Sweep" }
+  ],
+  "crossedPairs": [
+    { "fromId": "SENSOR_OUT", "toId": "CMP_MINUS" },
+    { "fromId": "B2_R_OUT", "toId": "CMP_PLUS" }
+  ]
+}

@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee2e8d7390b3c6347b30b5346759580e, type: 3}
+  m_Name: Level_018_AutoDraw
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AutoDrawFactory.SparkAutoDrawPlan
+  levelNumber: 18
+  layoutName: Level_18_Layout
+  sourceRevision: B293E5E0891A120152203AA3ED03EB0FE2073FF8697792A88117C203D3CD8F01
+  reviewedRevision: 
+  authoredSourceGuid: e397409bc4f8d9f4f9336709258ed6df
+  state: 4
+  steps:
+  - id: wire-001
+    action: 0
+    fromId: Battery_positive
+    toId: SwitchInput
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_18_Layout/Level_18.asset#wires[0]'
+    dependsOn: 
+    levelNumber: 18
+    layoutRevision: 856D68DDE882D310ABB6D7838A69E14A6221ED113E2EAF041FF1EE6DA1E3BD60
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-002
+    action: 0
+    fromId: SwitchOutput
+    toId: R_TOP_Input
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_18_Layout/Level_18.asset#wires[1]'
+    dependsOn: wire-001
+    levelNumber: 18
+    layoutRevision: 856D68DDE882D310ABB6D7838A69E14A6221ED113E2EAF041FF1EE6DA1E3BD60
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 'Runtime terminal has no supported producer: R_TOP_Input'
+  - id: wire-003
+    action: 0
+    fromId: R_TOP_Output
+    toId: R_BOTTOM_Input
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_18_Layout/Level_18.asset#wires[2]'
+    dependsOn: wire-002
+    levelNumber: 18
+    layoutRevision: 856D68DDE882D310ABB6D7838A69E14A6221ED113E2EAF041FF1EE6DA1E3BD60
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 'Runtime terminal has no supported producer: R_TOP_Output'
+  - id: wire-004
+    action: 0
+    fromId: R_BOTTOM_Output
+    toId: Battery_negative
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_18_Layout/Level_18.asset#wires[3]'
+    dependsOn: wire-003
+    levelNumber: 18
+    layoutRevision: 856D68DDE882D310ABB6D7838A69E14A6221ED113E2EAF041FF1EE6DA1E3BD60
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 'Runtime terminal has no supported producer: R_BOTTOM_Output'
+  - id: official-evaluation
+    action: 10
+    fromId: 
+    toId: 
+    targetId: level_18
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_18_Layout/Level_18.asset#targets
+    dependsOn: wire-001,wire-002,wire-003,wire-004
+    levelNumber: 18
+    layoutRevision: 856D68DDE882D310ABB6D7838A69E14A6221ED113E2EAF041FF1EE6DA1E3BD60
+    nativeTool: LevelGamePlayManager
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Read all 5 objective results from LevelGamePlayManager.
+    verification: Read all 5 objective results from LevelGamePlayManager.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  definition: {fileID: 11400000, guid: a67073b969181e143bc30359baadb0e3, type: 2}
+  layout: {fileID: 8005332905545897398, guid: f542da7c6b49dfd44a3735bd68037eaa, type: 3}
+  graphDigest: 47EB8D698ACE12A8AC1A6F5776A292116DAC824B8EA0C5B0C1297BAA5D1CF348
+  reviewer: 
+  requiresRevalidation: 0
+  nativeExecution: {fileID: 0}

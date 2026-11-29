@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "levelNumber": 12,
+  "layoutName": "Level_12_Layout",
+  "approvalStatus": "UNAPPROVED DRAFT",
+  "reviewRevision": "C3042461E346BCD89ABDE08FA866188F0761DDAA21AF330DB1DCC9EAB3FF4ED6",
+  "schematicReference": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_12_Layout/Level_12.asset#description, powerSources, targets",
+  "replacement": {
+    "slotId": "Register_Slot_2",
+    "inputId": "R2_Input",
+    "outputId": "R2_Output",
+    "supplyId": "PowerSupply_01",
+    "switchId": "Power_Switch",
+    "graspBand": "Strip3",
+    "resistanceOhms": 220
+  },
+  "wires": [
+    {
+      "fromId": "Battery_positive",
+      "toId": "SwitchInput"
+    },
+    {
+      "fromId": "SwitchOutput",
+      "toId": "Resistor_330_Input"
+    },
+    {
+      "fromId": "SwitchOutput",
+      "toId": "R2_Input"
+    },
+    {
+      "fromId": "R2_Output",
+      "toId": "Resistor_470_Input"
+    },
+    {
+      "fromId": "Resistor_330_Output",
+      "toId": "Battery_negative"
+    },
+    {
+      "fromId": "Resistor_470_Output",
+      "toId": "Battery_negative"
+    }
+  ]
+}

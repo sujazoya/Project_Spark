@@ -1,0 +1,16 @@
+2026-11-29T17:03:59.8070002+05:30 PLAN Level_41_Analog_Output_Layout | 548083E859CF0DA255BF8B37D9396FA914D9FCE8A71BE7C798F63C02777815B0 | Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel41AnalogOutput.cs#GetAuthoredWireNets | official goals 6
+2026-11-29T17:03:59.8075167+05:30 DEPENDENCY wire-001 NativeWire BIT2 → B2_R_IN  requires []
+2026-11-29T17:03:59.8075167+05:30 DEPENDENCY wire-002 NativeWire BIT1 → B1_R_IN  requires [wire-001]
+2026-11-29T17:03:59.8075167+05:30 DEPENDENCY wire-003 NativeWire BIT0 → B0_R_IN  requires [wire-002]
+2026-11-29T17:03:59.8075167+05:30 DEPENDENCY wire-004 NativeWire B2_R_OUT → LINK21_IN  requires [wire-003]
+2026-11-29T17:03:59.8085203+05:30 DEPENDENCY wire-005 NativeWire LINK21_OUT → B1_R_OUT  requires [wire-004]
+2026-11-29T17:03:59.8085203+05:30 DEPENDENCY wire-006 NativeWire LINK21_OUT → LINK10_IN  requires [wire-005]
+2026-11-29T17:03:59.8085203+05:30 DEPENDENCY wire-007 NativeWire LINK10_OUT → B0_R_OUT  requires [wire-006]
+2026-11-29T17:03:59.8085203+05:30 DEPENDENCY wire-008 NativeWire LINK10_OUT → TERM_R_IN  requires [wire-007]
+2026-11-29T17:03:59.8090237+05:30 DEPENDENCY wire-009 NativeWire TERM_OUT → DAC_RETURN  requires [wire-008]
+2026-11-29T17:03:59.8090237+05:30 DEPENDENCY official-evaluation VerifyObjective  →  level_41 requires [wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,wire-008,wire-009]
+2026-11-29T17:04:35.0053374+05:30 STOP Load level | System.InvalidOperationException: Timed out waiting for active layout, circuit and native Wire Tool
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Wait (System.Func`1[TResult] ready, System.String phase, System.Int32 seconds) [0x00095] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:283 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.VerifyLevel (System.Int32 number, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkNativeWireCinematic performer, ProjectSpark.SparkV5.Pro.SparkAINativeSignalWirePort port, AAAUI.VFX.SignalWireBuilder builder, System.Reflection.FieldInfo seam, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawSourceDiscovery discovery, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification+Result result, System.Action`1[T] log) [0x00520] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:187 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Verify (System.Int32[] levels, System.Action`1[T] batchLog, System.String folder) [0x0042b] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:124 
+2026-11-29T17:04:35.0063398+05:30 Blocked | 0/9 original-hand registrations | 0 verified controller actions | official 0/6 | Load level | Timed out waiting for active layout, circuit and native Wire Tool | Campaign checkpoint unchanged

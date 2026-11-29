@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using ProjectSpark.Gameplay;
 using ProjectSpark.Gameplay.Shelf;
 using UnityEditor;
@@ -15,18 +16,25 @@ using UnityEngine.SceneManagement;
 namespace ProjectSpark.SparkV5.Pro.Editor
 {
     [InitializeOnLoad]
-    internal sealed class SparkUniversalConstructionEditor : IPreprocessBuildWithReport
+    internal sealed partial class SparkUniversalConstructionEditor : IPreprocessBuildWithReport
     {
         private const string Menu = "Project Spark/SUPER AI/Universal Auto Draw/";
         private const string MainMenu = "Assets/My_Assets/_Project_Spark/Scenes/MainMenu/MainMenu.unity";
         private const string Reports = "Reports/SuperAI_v19";
         private const string Request = "Logs/SuperAI_v19/editor.request";
+        private const string AuditV21Request = "Logs/SuperAI_v21/audit.request";
+        private const string AuditV21Evidence = "Reports/SuperAI_v21/Evidence";
 
         static SparkUniversalConstructionEditor() => EditorApplication.update += Poll;
         public int callbackOrder => 0;
 
         [MenuItem(Menu + "Audit v20 Construction Evidence")]
-        private static void AuditV20() => WithCampaign(manager =>
+        private static void AuditV20() => AuditEvidence("Reports/SuperAI_v20", true);
+
+        [MenuItem(Menu + "Audit v21 Construction Evidence")]
+        private static void AuditV21() => AuditEvidence(AuditV21Evidence, false);
+
+        private static void AuditEvidence(string folder, bool publishPreview) => WithCampaign(manager =>
         {
             var entries = new List<SparkConstructionEvidence.Entry>();
             var plans = Plans();
@@ -73,24 +81,24 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     entry.runtimeEndpoints = steps.SelectMany(step => new[] { step.fromId, step.toId }).Distinct()
                         .Where(id => !layout.SceneBindings.TryGetTerminal(id, out _)).OrderBy(id => id).ToArray();
                     entry.wires = steps;
-                    if (approved && (!approved.MatchesReviewedLayout(level, layout, out problem) || approved.ReviewedRevision != entry.revision))
+                    if (approved && (!approved.MatchesReviewedLayout(level, layout, out problem) ||
+                        !approved.ValidateStoredAuthoredRevision(out problem)))
                         entry.blocker = problem ?? "Approved revision differs from current authored evidence.";
                 }
                 catch (Exception failure) { entry.blocker = failure.Message; }
             }
 
             var report = new SparkConstructionEvidence.Campaign { levels = entries.OrderBy(entry => entry.level).ToArray() };
-            const string folder = "Reports/SuperAI_v20";
             Directory.CreateDirectory(folder);
             string json = JsonUtility.ToJson(report, true);
             File.WriteAllText(Path.Combine(folder, "ConstructionEvidence.json"), json);
             const string runtime = "Assets/Resources/SparkConstructionEvidenceV20.json";
-            if (!File.Exists(runtime) || File.ReadAllText(runtime) != json)
+            if (publishPreview && (!File.Exists(runtime) || File.ReadAllText(runtime) != json))
             {
                 File.WriteAllText(runtime, json);
                 AssetDatabase.ImportAsset(runtime);
             }
-            Debug.Log($"SUPER AI v20 audited {entries.Count} campaign entries; {entries.Count(entry => entry.wires?.Length > 0 && entry.blocker == null)} passed authored wiring structure checks.");
+            Debug.Log($"SUPER AI audited {entries.Count} campaign entries; {entries.Count(entry => entry.wires?.Length > 0 && string.IsNullOrEmpty(entry.blocker))} passed authored wiring structure checks. Evidence: {folder}");
         });
 
         [MenuItem(Menu + "Scan All 130 Levels")]
@@ -108,19 +116,44 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 Path.Combine(Reports, "Drafts"), "json");
             if (string.IsNullOrEmpty(path)) return;
             var draft = JsonUtility.FromJson<SparkNativeWiringPlan.RecordedDraft>(File.ReadAllText(path));
-            if (draft == null || draft.schemaVersion != 1 || draft.wires == null) return;
+            if (draft == null || draft.schemaVersion != 1 ||
+                draft.wires == null && draft.boardProcedure == SparkNativeWiringPlan.BoardProcedure.None) return;
             WithCampaign(manager =>
             {
                 if (!TryFindLevel(manager, draft.levelNumber, out var definition, out var layout) || layout.name != draft.layoutName ||
                     !layout.SceneBindings)
                 { Debug.LogWarning("The draft does not match a unique authored level layout."); return; }
-                if (!TryReadMissionWires(definition, layout, out var current, out string source, out string error))
-                { Debug.LogWarning(error); return; }
-                if (draft.wires.Length != current.Length || !current.Zip(draft.wires, (a, b) =>
-                    b != null && a.fromId == b.fromId && a.toId == b.toId).All(match => match))
-                { Debug.LogWarning("Generate the draft again using the current authored wiring requirements."); return; }
+                string source;
+                if (draft.workstationProcedure)
+                {
+                    if (!SparkWorkstationVerification.TryRead(definition, layout, out source, out string error))
+                    { Debug.LogWarning(error); return; }
+                }
+                else if (draft.boardProcedure != SparkNativeWiringPlan.BoardProcedure.None)
+                {
+                    if (!TryReadBoardProcedure(definition, layout, draft.boardProcedure, out source, out string error))
+                    { Debug.LogWarning(error); return; }
+                }
+                else
+                {
+                    if (!TryReadMissionWires(definition, layout, out var current, out source, out string error))
+                    { Debug.LogWarning(error); return; }
+                    if (draft.wires.Length != current.Length || !current.Zip(draft.wires, (a, b) =>
+                        b != null && a.fromId == b.fromId && a.toId == b.toId).All(match => match))
+                    { Debug.LogWarning("Generate the draft again using the current authored wiring requirements."); return; }
+                }
                 var plan = ScriptableObject.CreateInstance<SparkNativeWiringPlan>();
                 plan.LoadDraft(draft);
+                string problem = ValidateSteps(plan, layout);
+                if (problem != null)
+                { UnityEngine.Object.DestroyImmediate(plan); Debug.LogWarning(problem); return; }
+                if (plan.RegistrationControls.Count > 0 || plan.Replacement != null || plan.WorkstationProcedure ||
+                    plan.NativeBoardProcedure != SparkNativeWiringPlan.BoardProcedure.None || !string.IsNullOrEmpty(plan.CompletionSupplyId))
+                {
+                    var serializedPlan = new SerializedObject(plan);
+                    serializedPlan.FindProperty("schematicReference").stringValue = source;
+                    serializedPlan.ApplyModifiedPropertiesWithoutUndo();
+                }
                 const string folder = "Assets/Resources/SparkNativeWirePlans";
                 string output = AssetDatabase.GenerateUniqueAssetPath($"{folder}/Level_{draft.levelNumber:000}_MissionDraft.asset");
                 AssetDatabase.CreateAsset(plan, output);
@@ -140,7 +173,65 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 { Debug.LogWarning("The selected plan has no unique campaign level and authored layout."); return; }
                 Debug.Log($"Level {level.LevelNumber} / {layout.name}\nEvidence: {plan.SchematicReference}\n" +
                     string.Join("\n", plan.Wires.Select((s, i) => $"{i + 1}. {s?.fromId} → {s?.toId}")) +
+                    (plan.RegistrationControls.Count > 0 ? "\nMachine: " + string.Join(", ", plan.RegistrationControls) : "") +
+                    (plan.Replacement is { } part
+                        ? $"\nReplacement: isolate {part.supplyId}, seat {part.resistanceOhms} Ω at {part.slotId}, verify {part.inputId} and {part.outputId}, wire, close {part.switchId}, then energize."
+                        : "") +
+                    (!string.IsNullOrEmpty(plan.CompletionSupplyId)
+                        ? $"\nPower supply: {plan.CompletionSupplyId}. " +
+                            (plan.IsolateSupplyBeforeWiring ? "Isolate the reviewed output before wiring. " : "Require a pre-isolated bench. ") +
+                            "Activate only after the exact native connections and isolated electrical evaluation verify."
+                        : "") +
+                    (plan.NativeBoardProcedure != SparkNativeWiringPlan.BoardProcedure.None
+                        ? "\nDigital Nexus isolated assembly: 70 panel fits and solders, 20 panel vias, original-hand W001–W092 and W093." : "") +
+                    (plan.NativeBoardProcedure == SparkNativeWiringPlan.BoardProcedure.DigitalNexusCommissioning
+                        ? "\nNative powered commissioning: approved firmware, boot, bus diagnosis, three fault trials and W093 safety recovery." : "") +
                     "\n" + ValidateSteps(plan, layout));
+            });
+        }
+
+        [MenuItem(Menu + "Approve Selected Registration Procedure")]
+        private static void ApproveRegistrationProcedure()
+        {
+            if (!(Selection.activeObject is SparkNativeWiringPlan plan) || plan.RegistrationControls.Count == 0) return;
+            WithCampaign(manager =>
+            {
+                if (!TryFindLevel(manager, 48, out var definition, out var layout) || plan.LevelNumber != 48 ||
+                    plan.LayoutName != layout.name)
+                { Debug.LogWarning("Select a draft for the active authored Level 48 registration layout."); return; }
+                string problem = ValidateSteps(plan, layout);
+                if (problem != null) { Debug.LogWarning(problem); return; }
+                if (string.IsNullOrWhiteSpace(plan.Reviewer))
+                { Debug.LogWarning("Enter the accountable reviewer in the selected plan's Reviewed By field."); return; }
+                if (!TryReadMissionWires(definition, layout, out var steps, out string source, out problem) ||
+                    steps.Length != plan.Wires.Count ||
+                    !steps.Zip(plan.Wires, (a, b) => a.fromId == b.fromId && a.toId == b.toId).All(match => match))
+                { Debug.LogWarning(problem ?? "The draft's wires differ from the native registration order."); return; }
+                if (Plans().Any(other => other != plan && other.IsApproved && other.LevelNumber == 48 && other.LayoutName == layout.name))
+                { Debug.LogWarning("Resolve the existing matching production approval before adding a new one."); return; }
+
+                string revision = SparkNativeWiringPlan.AuthoredRevision(definition, layout, source);
+                string evidencePath = Path.Combine(AuditV21Evidence, "v212-level48-safe.txt");
+                if (!File.Exists(evidencePath))
+                { Debug.LogWarning("A passing autonomous Level 48 review log is required."); return; }
+                string evidence = File.ReadAllText(evidencePath);
+                if (!evidence.Contains($"PASS Level 48 autonomous native wiring and machine operation at 6/6. Review revision {revision}.", StringComparison.Ordinal) ||
+                    !evidence.Contains("PASS Level 48 wire 7 original-hand contact while grounded.", StringComparison.Ordinal) ||
+                    !evidence.Contains("PASS Level 48 safe original-hand retraction with zero table penetrations and native grip released.", StringComparison.Ordinal) ||
+                    !evidence.Contains("PASS Verification complete.", StringComparison.Ordinal) ||
+                    !evidence.Contains("Returned to Edit Mode.", StringComparison.Ordinal) ||
+                    evidence.Contains("FAIL ", StringComparison.Ordinal))
+                { Debug.LogWarning("The current authored revision has no passing autonomous registration evidence."); return; }
+                if (!EditorUtility.DisplayDialog("Approve Level 48 production automation",
+                    $"Reviewer: {plan.Reviewer}\n{plan.Wires.Count} native wires and {plan.RegistrationControls.Count} ordered machine controls.\n" +
+                    $"Evidence: {evidencePath}\nRevision: {revision}\nAuthorize this procedure for production Auto Draw?",
+                    "Approve reviewed procedure", "Cancel")) return;
+                Undo.RecordObject(plan, "Approve reviewed Level 48 registration procedure");
+                if (!plan.TryApprove(plan.Reviewer, source, out problem) ||
+                    !plan.ReviewAuthoredRevision(definition, layout, out problem))
+                { Debug.LogWarning(problem); return; }
+                EditorUtility.SetDirty(plan);
+                AssetDatabase.SaveAssetIfDirty(plan);
             });
         }
 
@@ -148,6 +239,12 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         private static void ApproveRevision()
         {
             if (!(Selection.activeObject is SparkNativeWiringPlan plan)) return;
+            if (plan.LevelNumber is >= 11 and <= 15 or 48 || plan.WorkstationProcedure ||
+                plan.NativeBoardProcedure != SparkNativeWiringPlan.BoardProcedure.None)
+            {
+                Debug.LogWarning("Use the matching production procedure approval for this level's complete native action sequence.");
+                return;
+            }
             WithCampaign(manager =>
             {
                 if (!TryFindLevel(manager, plan.LevelNumber, out var level, out var layout))
@@ -161,10 +258,63 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             });
         }
 
+        [MenuItem(Menu + "Approve Selected Resistor Procedure")]
+        private static void ApproveReplacementProcedure()
+        {
+            if (!(Selection.activeObject is SparkNativeWiringPlan plan) || plan.Replacement == null) return;
+            WithCampaign(manager =>
+            {
+                if (!TryFindLevel(manager, plan.LevelNumber, out var definition, out var layout) || plan.LayoutName != layout.name)
+                { Debug.LogWarning("Select the matching authored replacement draft."); return; }
+                string problem = ValidateSteps(plan, layout);
+                if (problem != null || string.IsNullOrWhiteSpace(plan.Reviewer))
+                { Debug.LogWarning(problem ?? "Enter the accountable reviewer in the selected plan's Reviewed By field."); return; }
+                if (!TryReadMissionWires(definition, layout, out var wires, out string source, out problem) ||
+                    wires.Length != plan.Wires.Count ||
+                    !wires.Zip(plan.Wires, (a, b) => a.fromId == b.fromId && a.toId == b.toId).All(match => match))
+                { Debug.LogWarning(problem ?? "The draft's wire order does not match the authored recipe."); return; }
+                if (Plans().Any(other => other != plan && other.IsApproved && other.LevelNumber == plan.LevelNumber))
+                { Debug.LogWarning("Resolve the existing matching production approval before adding a new one."); return; }
+                string revision = SparkNativeWiringPlan.AuthoredRevision(definition, layout, source);
+                string path = Path.Combine(AuditV21Evidence, plan.LevelNumber == 11 ? "v214-auto11.txt" : $"v212-auto{plan.LevelNumber}.txt");
+                string replay = File.Exists(path) ? File.ReadAllText(path) : "";
+                if (string.IsNullOrEmpty(revision) ||
+                    !replay.Contains($"PASS Level {plan.LevelNumber} single-command physical stock placement, {wires.Length}/{wires.Length} native wires, original-hand switch and virtual supply reached official {definition.TargetCount}/{definition.TargetCount}. Review revision {revision}.", StringComparison.Ordinal) ||
+                    !replay.Contains("PASS Verification complete.", StringComparison.Ordinal) ||
+                    !replay.Contains("Returned to Edit Mode.", StringComparison.Ordinal) ||
+                    replay.Contains("FAIL ", StringComparison.Ordinal))
+                { Debug.LogWarning("The exact draft revision needs complete single-command native construction evidence."); return; }
+                var part = plan.Replacement;
+                if (!EditorUtility.DisplayDialog("Approve production resistor procedure",
+                    $"Reviewer: {plan.Reviewer}\nStock: {part.resistanceOhms} Ω in {part.slotId}\n" +
+                    $"Wire sequence: {wires.Length} links\nNative controls: {part.switchId}, {part.supplyId}\n" +
+                    $"Evidence: {path}\nRevision: {revision}\nAuthorize this exact procedure for production Auto Draw?",
+                    "Approve reviewed procedure", "Cancel")) return;
+                Undo.RecordObject(plan, "Approve reviewed resistor procedure");
+                if (!plan.TryApprove(plan.Reviewer, source, out problem) ||
+                    !plan.ReviewAuthoredRevision(definition, layout, out problem))
+                { Debug.LogWarning(problem); return; }
+                EditorUtility.SetDirty(plan);
+                AssetDatabase.SaveAssetIfDirty(plan);
+            });
+        }
+
         private static void Poll()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling ||
-                EditorApplication.isUpdating || (!File.Exists(Request) && !File.Exists("Logs/SuperAI_v20/audit.request"))) return;
+                EditorApplication.isUpdating) return;
+            if (File.Exists(AuditV21Request))
+            {
+                File.Delete(AuditV21Request);
+                try { AuditV21(); }
+                catch (Exception problem)
+                {
+                    Directory.CreateDirectory(AuditV21Evidence);
+                    File.WriteAllText(Path.Combine(AuditV21Evidence, "ConstructionAuditFailure.txt"), problem.ToString());
+                    Debug.LogException(problem);
+                }
+                return;
+            }
             if (File.Exists("Logs/SuperAI_v20/audit.request"))
             {
                 File.Delete("Logs/SuperAI_v20/audit.request");
@@ -172,6 +322,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 catch (Exception problem) { Debug.LogException(problem); }
                 return;
             }
+            if (!File.Exists(Request)) return;
             string mode = File.ReadAllText(Request).Trim();
             File.Delete(Request);
             string proof = "Logs/SuperAI_v19/EditorValidation.txt";
@@ -191,7 +342,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     if (mode == "retain-starter-review")
                         StoreMissionReview(manager, 1, "StarterPlayMode.txt", "PASS Starter native wiring and evaluator 1/1.");
                     if (mode == "retain-level48-review")
-                        StoreMissionReview(manager, 48, "Level48PlayMode.txt", "PASS Level 48 native wiring and evaluator 6/6.");
+                        throw new InvalidOperationException("Level 48 production approval requires the explicit registration procedure review.");
                     Scan(manager, true);
                 });
                 File.WriteAllText(proof, "PASS campaign audit and evidence export completed. " + DateTimeOffset.Now.ToString("O"));
@@ -231,7 +382,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             AssetDatabase.SaveAssetIfDirty(plan);
         }
 
-        private static void WithCampaign(Action<LevelGamePlayManager> inspect)
+        internal static void WithCampaign(Action<LevelGamePlayManager> inspect)
         {
             var scene = SceneManager.GetSceneByPath(MainMenu);
             bool preview = !scene.IsValid() || !scene.isLoaded;
@@ -262,6 +413,20 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             if (!plan.ValidateStructure(out string problem)) return problem;
             var bindings = layout.SceneBindings;
             if (!bindings || !bindings.Validate(out problem)) return problem ?? "Missing authored binding owner.";
+            if (plan.WorkstationProcedure && !SparkWorkstationVerification.TryRead(layout.LevelDefinition, layout, out _, out problem))
+                return problem;
+            if (plan.NativeBoardProcedure != SparkNativeWiringPlan.BoardProcedure.None)
+                return TryReadBoardProcedure(layout.LevelDefinition, layout, plan.NativeBoardProcedure,
+                    out _, out problem) ? null : problem;
+            if (plan.Replacement is { } replacement)
+            {
+                if (!TryReadReplacementAction(layout.LevelDefinition, layout, out var expected, out problem)) return problem;
+                if (replacement.resistanceOhms != expected.resistanceOhms || replacement.slotId != expected.slotId ||
+                    replacement.inputId != expected.inputId || replacement.outputId != expected.outputId ||
+                    replacement.supplyId != expected.supplyId || replacement.switchId != expected.switchId ||
+                    replacement.graspBand != expected.graspBand)
+                    return "The resistor procedure differs from the authored workstation and live Play Mode review.";
+            }
             foreach (var wire in plan.Wires)
             {
                 if (!bindings.IsTerminalIdDeclared(wire.fromId) || !bindings.IsTerminalIdDeclared(wire.toId))
@@ -272,6 +437,126 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     return $"Invalid terminal ownership in {wire.fromId} → {wire.toId}.";
             }
             return null;
+        }
+
+        internal static bool TryReadDigitalNexusProcedure(SparkLevelDefinition definition, SparkLevelLayout layout,
+            out string evidence, out string error,
+            SparkNativeWiringPlan.BoardProcedure procedure = SparkNativeWiringPlan.BoardProcedure.DigitalNexusIsolated)
+        {
+            evidence = null;
+            error = "The isolated procedure requires the actual Digital Nexus board, parts, pads and vias.";
+            if (!definition || definition.LevelNumber != 100 || !layout || layout.LevelDefinition != definition) return false;
+            var board = layout.GetComponentInChildren<SparkLevel100Process>(true);
+            if (!board || board.layout != layout || !board.bench ||
+                board.parts?.Length != SparkLevel100Process.PartCount || board.routes?.Length != SparkLevel100Process.RouteCount ||
+                board.parts.Any(part => part == null || string.IsNullOrWhiteSpace(part.label) ||
+                    !part.footprint || !part.model || !part.contact) ||
+                board.parts.Select(part => part.label).Distinct(StringComparer.Ordinal).Count() != board.parts.Length)
+                return false;
+            var routes = board.routes.Append(board.jumper).ToArray();
+            if (routes.Any(route => route == null || !route.from || !route.to || route.from == route.to ||
+                !route.from.transform.IsChildOf(layout.transform) || !route.to.transform.IsChildOf(layout.transform) ||
+                route.layer is < 1 or > 4 || route.barrel && string.IsNullOrWhiteSpace(route.viaId)) ||
+                !routes.Select(route => route.id).SequenceEqual(Enumerable.Range(1, SparkLevel100Process.RouteCount + 1)
+                    .Select(index => $"W{index:D3}")) ||
+                routes.Where(route => route.barrel).Select(route => route.viaId).Distinct(StringComparer.Ordinal).Count()
+                    != SparkLevel100Process.ViaCount) return false;
+            string path = AssetDatabase.GetAssetPath(MonoScript.FromMonoBehaviour(board));
+            if (string.IsNullOrEmpty(path)) return false;
+            evidence = path + "#TryExecuteConstructionAction";
+            if (procedure == SparkNativeWiringPlan.BoardProcedure.DigitalNexusCommissioning)
+            {
+                string folder = path.Substring(0, path.LastIndexOf('/') + 1);
+                string hub = "Assets/ProjectSpark/SparkV5/Pro/Integration/SparkEngineeringControlHub";
+                evidence += "|" + folder + "SparkLevel100Controller.cs#TogglePower" +
+                    "|" + folder + "SparkLevel100Firmware.cs#VerifyReadback" +
+                    "|" + folder + "SparkLevel100Controls.cs#BuildControls" +
+                    "|" + hub + ".BoardAssembly.cs#RunIsolatedBoard" +
+                    "|" + hub + ".DigitalNexus.cs#RunDigitalNexusCommissioning" +
+                    "|Assets/ProjectSpark/SparkV5/Pro/Integration/SparkNativeWireCinematic.cs#RouteBoardCopper" +
+                    "|Assets/ProjectSpark/SparkV5/Pro/Integration/SparkTelescopicArms.cs#ApplyPoseNow";
+            }
+            error = null;
+            return true;
+        }
+
+        [MenuItem(Menu + "Approve Selected Digital Nexus Isolated Procedure")]
+        private static void ApproveDigitalNexusProcedure()
+        {
+            if (Selection.activeObject is not SparkNativeWiringPlan plan ||
+                plan.NativeBoardProcedure != SparkNativeWiringPlan.BoardProcedure.DigitalNexusIsolated) return;
+            ApproveDigitalNexus(plan, commissioning: false);
+        }
+
+        [MenuItem(Menu + "Approve Selected Digital Nexus Commissioning Procedure")]
+        private static void ApproveDigitalNexusCommissioning()
+        {
+            if (Selection.activeObject is not SparkNativeWiringPlan plan ||
+                plan.NativeBoardProcedure != SparkNativeWiringPlan.BoardProcedure.DigitalNexusCommissioning) return;
+            ApproveDigitalNexus(plan, commissioning: true);
+        }
+
+        private static void ApproveDigitalNexus(SparkNativeWiringPlan plan, bool commissioning)
+        {
+            WithCampaign(manager =>
+            {
+                if (!TryFindLevel(manager, 100, out var definition, out var layout) || layout.name != plan.LayoutName) return;
+                string problem = ValidateSteps(plan, layout);
+                if (problem != null || string.IsNullOrWhiteSpace(plan.Reviewer))
+                { Debug.LogWarning(problem ?? "Enter the accountable reviewer."); return; }
+                if (Plans().Any(other => other != plan && other.IsApproved && other.LevelNumber == 100))
+                { Debug.LogWarning("Resolve the existing production approval first."); return; }
+                if (!TryReadDigitalNexusProcedure(definition, layout, out string source, out problem, plan.NativeBoardProcedure))
+                { Debug.LogWarning(problem); return; }
+                string revision = SparkNativeWiringPlan.AuthoredRevision(definition, layout, source);
+                string path = Path.Combine(AuditV21Evidence,
+                    commissioning ? "v213-board100-commissioning.txt" : "v213-board100-auto.txt");
+                string success = commissioning ?
+                    $"PASS Level 100 approved test assembly and native commissioning: 93 original-hand connections and official 6/6. Review revision {revision}." :
+                    $"PASS Level 100 approved test isolated procedure: 70 panel fits and solders, 20 panel vias, 92 original-hand copper routes and W093, official 2/6. Review revision {revision}.";
+                string replay = File.Exists(path) ? File.ReadAllText(path) : "";
+                if (string.IsNullOrEmpty(revision) ||
+                    !replay.Contains(success, StringComparison.Ordinal) ||
+                    !replay.Contains("PASS Verification complete.", StringComparison.Ordinal) ||
+                    !replay.Contains("PASS Player board checkpoint presence and digest unchanged.", StringComparison.Ordinal) ||
+                    !replay.Contains("Returned to Edit Mode.", StringComparison.Ordinal) ||
+                    replay.Contains("FAIL ", StringComparison.Ordinal))
+                { Debug.LogWarning("The exact authored revision needs a passing replay for this procedure."); return; }
+                string scope = commissioning ? "isolated assembly and powered commissioning (6/6)" :
+                    "isolated assembly and continuity (2/6)";
+                if (!EditorUtility.DisplayDialog("Approve Digital Nexus automation",
+                    $"Reviewer: {plan.Reviewer}\nScope: {scope}.\nEvidence: {path}\nRevision: {revision}",
+                    "Approve reviewed procedure", "Cancel")) return;
+                Undo.RecordObject(plan, "Approve reviewed Digital Nexus procedure");
+                if (!plan.TryApprove(plan.Reviewer, source, out problem) ||
+                    !plan.ReviewAuthoredRevision(definition, layout, out problem))
+                { Debug.LogWarning(problem); return; }
+                EditorUtility.SetDirty(plan);
+                AssetDatabase.SaveAssetIfDirty(plan);
+            });
+        }
+
+        internal static bool TryReadReplacementAction(SparkLevelDefinition definition, SparkLevelLayout layout,
+            out SparkNativeWiringPlan.ResistorReplacement action, out string error)
+        {
+            action = null;
+            error = "Replacement recipe needs the authored resistor layout and native controls.";
+            if (!definition || !layout || definition.LevelNumber < 11 || definition.LevelNumber > 15 ||
+                !layout.SceneBindings ||
+                !layout.SceneBindings.TryGetComponent("PowerSupply_01", out var source) || source is not SparkPowerSupply ||
+                !layout.SceneBindings.TryGetComponent("Power_Switch", out var device) || device is not SparkSwitch control ||
+                !control.TryGetComponent<SwitchLeverController>(out var lever) || lever.Switch != control)
+                return false;
+            if (!TryReadMissionWires(definition, layout, out _, out _, out error)) return false;
+            string alias = definition.LevelNumber switch { 14 => "R_LIMIT", 15 => "R1", _ => "R2" };
+            if (!ValidateReplacementSlot(layout, alias, out error)) return false;
+            action = new SparkNativeWiringPlan.ResistorReplacement
+            {
+                slotId = "Register_Slot_2", inputId = alias + "_Input", outputId = alias + "_Output",
+                supplyId = "PowerSupply_01", switchId = "Power_Switch", graspBand = "Strip3",
+                resistanceOhms = definition.LevelNumber is 11 or 12 ? 220 : 330
+            };
+            return true;
         }
 
         private static bool TryReadReplacementNetwork(SparkLevelDefinition definition, SparkLevelLayout layout,
@@ -286,9 +571,12 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             string fixedResistor = loadedDivider ? "Resistor_220" : "Resistor_330";
             if (!definition.Description.StartsWith(expected, StringComparison.Ordinal) ||
                 definition.SourceCount != 1 || definition.TargetCount != 4 ||
+                !definition.Description.Contains(loadedDivider ? "R2 with 330 ohm" : "R2 with 220 ohm", StringComparison.Ordinal) ||
                 !definition.Targets.Any(target => target.TargetComponentId == "R2_Component" &&
                     target.RequiredPositiveTerminalId == "R2_Input" && target.RequiredNegativeTerminalId == "R2_Output"))
                 return false;
+
+            if (!ValidateReplacementSlot(layout, "R2", out error)) return false;
 
             var source = definition.PowerSources[0];
             var pairs = new List<SparkNativeWiringPlan.WireStep>();
@@ -313,6 +601,120 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 { error = $"The authored network endpoints are incomplete: {pair.fromId} → {pair.toId}."; return false; }
             steps = pairs.ToArray();
             error = null;
+            return true;
+        }
+
+        private static bool TryReadDistributionRecipe(SparkLevelDefinition definition, SparkLevelLayout layout,
+            out SparkNativeWiringPlan.WireStep[] steps, out string evidence, out string error)
+        {
+            steps = null;
+            const string guide = "Game-Creations/Level Creations/Level-11/Level_11_Complete_Creation_Canvas.md";
+            evidence = AssetDatabase.GetAssetPath(definition) + "#description, powerSources, targets|" + guide + "#Exact physical wire checklist";
+            error = "The three-branch distribution guide, live target bindings and fixed loads must agree.";
+            if (!File.Exists(guide) || definition.SourceCount != 1 || definition.TargetCount != 4 ||
+                !definition.Description.Contains("three-branch parallel power network", StringComparison.Ordinal) ||
+                !definition.Description.Contains("overloaded 100 ohm R2 with 220 ohm", StringComparison.Ordinal) ||
+                !definition.Targets.Any(target => target.TargetComponentId == "R2_Component" &&
+                    target.RequiredPositiveTerminalId == "R2_Input" && target.RequiredNegativeTerminalId == "R2_Output"))
+                return false;
+            if (!ValidateReplacementSlot(layout, "R2", out error)) return false;
+            var source = definition.PowerSources[0];
+            var points = new (string from, string to)[]
+            {
+                (source.PositiveTerminalId, "SwitchInput"), ("SwitchOutput", "Resistor_330_Input"),
+                ("SwitchOutput", "R2_Input"), ("SwitchOutput", "Resistor_470_Input"),
+                ("Resistor_330_Output", source.NegativeTerminalId), ("R2_Output", source.NegativeTerminalId),
+                ("Resistor_470_Output", source.NegativeTerminalId), ("LCD_Terminal_A", "R2_Input"),
+                ("LCD_Terminal_B", source.NegativeTerminalId)
+            };
+            var bindings = layout.SceneBindings;
+            foreach (var pair in points)
+                if (!bindings.IsTerminalIdDeclared(pair.from) || !bindings.IsTerminalIdDeclared(pair.to))
+                { error = $"The distribution guide's endpoints are incomplete for {pair.from} → {pair.to}."; return false; }
+            steps = points.Select(pair => new SparkNativeWiringPlan.WireStep { fromId = pair.from, toId = pair.to }).ToArray();
+            error = null;
+            return true;
+        }
+
+        private static bool ValidateReplacementSlot(SparkLevelLayout layout, string alias, out string error)
+        {
+            const string slotId = "Register_Slot_2";
+            var slots = layout.GetComponentsInChildren<SparkShelfSlot>(true)
+                .Where(slot => slot.Kind == SparkShelfSlotKind.Workstation && slot.SlotId == slotId).ToArray();
+            var bridges = layout.GetComponentsInChildren<SparkLevelWorkstationBindingBridge>(true);
+            error = $"{alias} needs one enabled binding bridge and a unique {slotId} workstation.";
+            if (slots.Length != 1 || !slots[0].Anchor || bridges.Length != 1 || !bridges[0].enabled) return false;
+
+            string component = alias + "_Component";
+            string input = alias + "_Input";
+            string output = alias + "_Output";
+            var slot = slots[0];
+            error = $"{slotId} must publish the resistor aliases {component}, {input}, and {output}.";
+            if (slot.EnableSmartBinding)
+            {
+                if (!slot.HasValidSmartBindingIds || slot.RuntimeComponentId != component ||
+                    slot.RuntimeTerminalAId != input || slot.RuntimeTerminalBId != output) return false;
+            }
+            else
+            {
+                var rules = new SerializedObject(bridges[0]).FindProperty("workstations");
+                int matches = 0;
+                for (int i = 0; i < rules.arraySize; i++)
+                {
+                    var rule = rules.GetArrayElementAtIndex(i);
+                    if (rule.FindPropertyRelative("slotId").stringValue != slotId) continue;
+                    if (rule.FindPropertyRelative("componentBindingId").stringValue != component ||
+                        rule.FindPropertyRelative("inputTerminalBindingId").stringValue != input ||
+                        rule.FindPropertyRelative("outputTerminalBindingId").stringValue != output ||
+                        rule.FindPropertyRelative("electricalTypeName").stringValue != nameof(SparkResistor))
+                        return false;
+                    matches++;
+                }
+                if (matches != 1) return false;
+            }
+            error = null;
+            return true;
+        }
+
+        private static bool TryReadParallelLedRecipe(SparkLevelDefinition definition, SparkLevelLayout layout,
+            out SparkNativeWiringPlan.WireStep[] steps, out string evidence, out string error)
+        {
+            steps = null;
+            evidence = AssetDatabase.GetAssetPath(definition) + "#description, powerSources, targets";
+            bool dualLed = definition.LevelNumber == 15;
+            string alias = dualLed ? "R1" : "R_LIMIT";
+            string start = dualLed ? "Build two independent LED branches in parallel from a switched 5 V supply"
+                : "Build a 5 V parallel circuit. Branch A has a replaceable resistor";
+            error = "The current definition differs from the authored switched LED branch procedure.";
+            if (definition.SourceCount != 1 || definition.TargetCount != (dualLed ? 5 : 4) ||
+                !definition.Description.StartsWith(start, StringComparison.Ordinal) ||
+                !definition.Description.Contains("330 ohm", StringComparison.Ordinal) ||
+                !definition.Description.Contains("fixed 470 ohm resistor", StringComparison.Ordinal) ||
+                !definition.Targets.Any(target => target.TargetComponentId == alias + "_Component" &&
+                    target.RequiredPositiveTerminalId == alias + "_Input" &&
+                    target.RequiredNegativeTerminalId == alias + "_Output"))
+                return false;
+
+            var red = definition.Targets.SingleOrDefault(target => target.TargetComponentId == "led");
+            var green = definition.Targets.SingleOrDefault(target => target.TargetComponentId == "led_2");
+            if (red == null || (dualLed && green == null)) return false;
+            if (!ValidateReplacementSlot(layout, alias, out error)) return false;
+
+            var power = definition.PowerSources[0];
+            var pairs = new List<SparkNativeWiringPlan.WireStep>();
+            void Add(string from, string to) => pairs.Add(new SparkNativeWiringPlan.WireStep { fromId = from, toId = to });
+            Add(power.PositiveTerminalId, "SwitchInput");
+            Add("SwitchOutput", alias + "_Input");
+            Add(alias + "_Output", red.RequiredPositiveTerminalId);
+            Add(red.RequiredNegativeTerminalId, power.NegativeTerminalId);
+            Add("SwitchOutput", "Resistor_470_Input");
+            if (dualLed)
+            {
+                Add("Resistor_470_Output", green.RequiredPositiveTerminalId);
+                Add(green.RequiredNegativeTerminalId, power.NegativeTerminalId);
+            }
+            else Add("Resistor_470_Output", power.NegativeTerminalId);
+            steps = pairs.ToArray();
             return true;
         }
 
@@ -351,6 +753,46 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 { error = $"The authored divider endpoints are incomplete: {pair.fromId} → {pair.toId}."; return false; }
             steps = pairs.ToArray();
             evidence = AssetDatabase.GetAssetPath(definition) + "#description, powerSources, targets";
+            error = null;
+            return true;
+        }
+
+        private static bool TryReadAuthoredDiodeTable(SparkLevelDefinition definition, SparkLevelLayout layout,
+            out SparkNativeWiringPlan.WireStep[] steps, out string evidence, out string error)
+        {
+            steps = null;
+            bool bridge = definition.LevelNumber == 26;
+            string file = bridge ? "Game-Creations/Level Creations/Level-26/Level26_Creation_Process.md" :
+                "Game-Creations/Level Creations/Level-27/Level27_Creation_Process.md";
+            evidence = file + "#native wire table";
+            string expected = bridge ? "Build a 5 V DC four-diode bridge rectifier." :
+                "Build a 5 V DC diode-isolated reservoir circuit.";
+            error = "The authored diode lesson definition or exact wire table is missing.";
+            if (definition.SourceCount != 1 || definition.TargetCount != 6 ||
+                !definition.Description.StartsWith(expected, StringComparison.Ordinal) || !File.Exists(file))
+                return false;
+
+            var rows = Regex.Matches(File.ReadAllText(file),
+                @"(?m)^\|\s*([0-9]+)\s*\|\s*`([A-Za-z0-9_]+)`\s*\|\s*`([A-Za-z0-9_]+)`\s*\|[^\S\r\n]*\r?$");
+            error = "The authoritative diagram does not provide a complete, uniquely ordered native wire table.";
+            if (rows.Count != (bridge ? 10 : 8)) return false;
+            var recipe = new SparkNativeWiringPlan.WireStep[rows.Count];
+            for (int i = 0; i < rows.Count; i++)
+            {
+                if (rows[i].Groups[1].Value != (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)) return false;
+                recipe[i] = new SparkNativeWiringPlan.WireStep
+                    { fromId = rows[i].Groups[2].Value, toId = rows[i].Groups[3].Value };
+            }
+            var slots = layout.GetComponentsInChildren<SparkShelfSlot>(true).Where(slot =>
+                slot.Kind == SparkShelfSlotKind.Workstation && slot.EnableSmartBinding && slot.HasValidSmartBindingIds).ToArray();
+            foreach (string id in recipe.SelectMany(wire => new[] { wire.fromId, wire.toId }).Distinct())
+            {
+                if (layout.SceneBindings.TryGetTerminal(id, out _)) continue;
+                if (!layout.SceneBindings.IsTerminalIdDeclared(id) ||
+                    slots.Count(slot => slot.RuntimeTerminalAId == id || slot.RuntimeTerminalBId == id) != 1)
+                { error = $"The native workstation identity for {id} is unavailable or ambiguous."; return false; }
+            }
+            steps = recipe;
             error = null;
             return true;
         }
@@ -397,10 +839,40 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 error = null;
                 return true;
             }
+            if (number == 2 && definition.TargetCount == 1 && definition.SourceCount == 1 &&
+                definition.Targets[0].Type == SparkLevelTarget.TargetType.LEDOn &&
+                definition.Description.Contains("POSETIVE TO LED ANODE", StringComparison.OrdinalIgnoreCase) &&
+                definition.Description.Contains("NEGATIVE TO LED CATHHODE", StringComparison.OrdinalIgnoreCase))
+            {
+                var target = definition.Targets[0];
+                var supply = definition.PowerSources[0];
+                var candidate = new SparkNativeWiringPlan.WireStep[]
+                {
+                    new() { fromId = supply.PositiveTerminalId, toId = target.RequiredPositiveTerminalId },
+                    new() { fromId = supply.NegativeTerminalId, toId = target.RequiredNegativeTerminalId }
+                };
+                if (candidate.Any(step => !layout.SceneBindings.TryGetTerminal(step.fromId, out var from) ||
+                    !layout.SceneBindings.TryGetTerminal(step.toId, out var to) || !from.Owner || !to.Owner || from.SharesElectricalOwnerWith(to)))
+                { error = "The authored Level 2 direct-supply instructions differ from the current LED terminal bindings."; return false; }
+                steps = candidate;
+                evidence = AssetDatabase.GetAssetPath(definition) + "#description, powerSources, targets";
+                error = null;
+                return true;
+            }
+            if (number == 11)
+                return TryReadDistributionRecipe(definition, layout, out steps, out evidence, out error);
             if (number is 12 or 13)
                 return TryReadReplacementNetwork(definition, layout, out steps, out evidence, out error);
+            if (number is 14 or 15)
+                return TryReadParallelLedRecipe(definition, layout, out steps, out evidence, out error);
+            if (number == 16)
+                error = "The objective reads Register_100_* on a static bound resistor while the authored replacement workstation publishes R_LIMIT_*. Reconcile which instance the evaluator and recipe should use.";
+            if (number == 17)
+                error = "Register_Slot_2 has no valid resistor terminal aliases; only the red and green branch workstations publish their authored aliases.";
             if (number is 18 or 19 && TryReadDividerRecipe(definition, layout, out steps, out evidence, out error))
                 return true;
+            if (number is 26 or 27)
+                return TryReadAuthoredDiodeTable(definition, layout, out steps, out evidence, out error);
 
             foreach (var mission in layout.GetComponentsInChildren<MonoBehaviour>(true))
             {
@@ -615,7 +1087,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                         ? "Authored engineering records contain blocked or unverified tasks and no approved native action recipe."
                         : "No reviewed terminal pair recipe for this layout.";
                 if (plan && reason == null && (!plan.MatchesReviewedLayout(definition, layout, out reason) ||
-                    plan.ReviewedRevision != revision)) reason ??= "Authored revision changed.";
+                    !plan.ValidateStoredAuthoredRevision(out reason))) reason ??= "Authored revision changed.";
                 string state = plan && reason == null ? "Approved" :
                     authorized.Length > 1 || levelPlans.Any(p => p.HasRecordedApproval && !p.IsApproved) ||
                     plan && plan.HasRevisionReview ? "Invalidated" :

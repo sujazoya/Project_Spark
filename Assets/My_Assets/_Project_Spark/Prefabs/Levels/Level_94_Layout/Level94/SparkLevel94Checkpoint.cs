@@ -19,7 +19,7 @@ namespace ProjectSpark.Gameplay
             public bool[] inspected, parts, front, back, via, repairs;
         }
 
-        private bool CanResume => stage == 0 && inspected.Count == 0 && PlayerPrefs.HasKey(CheckpointKey);
+        private bool CanResume => stage == 0 && inspected.Count == 0 && SparkBoardCheckpointStore.Exists(CheckpointKey);
 
         private void QueueCheckpoint()
         {
@@ -49,8 +49,7 @@ namespace ProjectSpark.Gameplay
         private void FlushCheckpoint()
         {
             if (pendingCheckpoint == null) return;
-            PlayerPrefs.SetString(CheckpointKey, pendingCheckpoint);
-            PlayerPrefs.Save();
+            SparkBoardCheckpointStore.Write(CheckpointKey, pendingCheckpoint);
             pendingCheckpoint = null;
             checkpointDue = float.PositiveInfinity;
         }
@@ -59,7 +58,7 @@ namespace ProjectSpark.Gameplay
         {
             if (!Active || !CanResume) return;
             Checkpoint saved;
-            try { saved = JsonUtility.FromJson<Checkpoint>(PlayerPrefs.GetString(CheckpointKey)); }
+            try { saved = JsonUtility.FromJson<Checkpoint>(SparkBoardCheckpointStore.Read(CheckpointKey)); }
             catch (ArgumentException)
             {
                 notice = "The checkpoint is unreadable.";

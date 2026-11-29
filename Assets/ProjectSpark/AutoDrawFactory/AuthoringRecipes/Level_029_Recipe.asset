@@ -1,0 +1,484 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89984e4922f96e04e9148a718ffcbab9, type: 3}
+  m_Name: Level_029_Recipe
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AutoDrawFactory.SparkAutoDrawRecipe
+  levelNumber: 29
+  layoutName: Level_29_Layout
+  layoutPrefab: {fileID: 7443414985137653888, guid: 16785f748be4ff0499dc0c0d2cf919dd, type: 3}
+  authoringEvidence: Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json
+  steps:
+  - id: isolate
+    action: 16
+    fromId: 
+    toId: 
+    targetId: Power_Switch
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[0]'
+    dependsOn: 
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Authored gameplay controller
+    parameters: '{"binding":"Power_Switch","closed":false}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native MAIN is open before construction.
+    verification: Native MAIN is open before construction.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: Slot_01
+    action: 1
+    fromId: 
+    toId: 
+    targetId: Slot_01
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[1]'
+    dependsOn: isolate
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Native workstation and shelf
+    parameters: '{"slot":"Slot_01","binding":"D_MAIN_Component","part":"Main diode","value":"1N4007
+      0.7V","nativeTerminals":["D_MAIN_Anode","D_MAIN_Cathode"]}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The installed workstation part owns both live terminal bindings
+      and matches the authored value.
+    verification: The installed workstation part owns both live terminal bindings
+      and matches the authored value.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: Slot_02
+    action: 1
+    fromId: 
+    toId: 
+    targetId: Slot_02
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[2]'
+    dependsOn: Slot_01
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Native workstation and shelf
+    parameters: '{"slot":"Slot_02","binding":"D_CHARGE_Component","part":"Charge
+      isolation diode","value":"1N4007 0.7V","nativeTerminals":["D_CHARGE_Anode","D_CHARGE_Cathode"]}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The installed workstation part owns both live terminal bindings
+      and matches the authored value.
+    verification: The installed workstation part owns both live terminal bindings
+      and matches the authored value.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: Slot_03
+    action: 1
+    fromId: 
+    toId: 
+    targetId: Slot_03
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[3]'
+    dependsOn: Slot_02
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Native workstation and shelf
+    parameters: '{"slot":"Slot_03","binding":"R_CHARGE_Component","part":"Charge
+      resistor","value":"220 ohm 0.25W","nativeTerminals":["R_CHARGE_Input","R_CHARGE_Output"]}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The installed workstation part owns both live terminal bindings
+      and matches the authored value.
+    verification: The installed workstation part owns both live terminal bindings
+      and matches the authored value.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: Slot_04
+    action: 1
+    fromId: 
+    toId: 
+    targetId: Slot_04
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[4]'
+    dependsOn: Slot_03
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Native workstation and shelf
+    parameters: '{"slot":"Slot_04","binding":"C_STORE_Component","part":"Storage
+      capacitor","value":"10000uF 16V","nativeTerminals":["C_STORE_Positive","C_STORE_Negative"]}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The installed workstation part owns both live terminal bindings
+      and matches the authored value.
+    verification: The installed workstation part owns both live terminal bindings
+      and matches the authored value.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: Slot_05
+    action: 1
+    fromId: 
+    toId: 
+    targetId: Slot_05
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[5]'
+    dependsOn: Slot_04
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Native workstation and shelf
+    parameters: '{"slot":"Slot_05","binding":"R_LED_Component","part":"LED resistor","value":"330
+      ohm 0.25W","nativeTerminals":["R_LED_Input","R_LED_Output"]}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The installed workstation part owns both live terminal bindings
+      and matches the authored value.
+    verification: The installed workstation part owns both live terminal bindings
+      and matches the authored value.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: Slot_06
+    action: 1
+    fromId: 
+    toId: 
+    targetId: Slot_06
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[6]'
+    dependsOn: Slot_05
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Native workstation and shelf
+    parameters: '{"slot":"Slot_06","binding":"D_BACKUP_Component","part":"Backup
+      diode","value":"1N4007 0.7V","nativeTerminals":["D_BACKUP_Anode","D_BACKUP_Cathode"]}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The installed workstation part owns both live terminal bindings
+      and matches the authored value.
+    verification: The installed workstation part owns both live terminal bindings
+      and matches the authored value.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: F0
+    action: 9
+    fromId: Battery_positive
+    toId: SwitchInput
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[7]'
+    dependsOn: Slot_06
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Authored gameplay controller
+    parameters: '{"fromId":"Battery_positive","toId":"SwitchInput"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The authored fixed feed is present in the native circuit while
+      MAIN is open.
+    verification: The authored fixed feed is present in the native circuit while
+      MAIN is open.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: W1
+    action: 0
+    fromId: SwitchOutput
+    toId: D_MAIN_Anode
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[8]'
+    dependsOn: F0
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"SwitchOutput","toId":"D_MAIN_Anode"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    verification: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W2
+    action: 0
+    fromId: D_MAIN_Cathode
+    toId: R_LED_Input
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[9]'
+    dependsOn: W1
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"D_MAIN_Cathode","toId":"R_LED_Input"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    verification: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W3
+    action: 0
+    fromId: SwitchOutput
+    toId: D_CHARGE_Anode
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[10]'
+    dependsOn: W2
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"SwitchOutput","toId":"D_CHARGE_Anode"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    verification: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W4
+    action: 0
+    fromId: D_CHARGE_Cathode
+    toId: R_CHARGE_Input
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[11]'
+    dependsOn: W3
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"D_CHARGE_Cathode","toId":"R_CHARGE_Input"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    verification: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W5
+    action: 0
+    fromId: R_CHARGE_Output
+    toId: C_STORE_Positive
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[12]'
+    dependsOn: W4
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"R_CHARGE_Output","toId":"C_STORE_Positive"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    verification: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W6
+    action: 0
+    fromId: C_STORE_Positive
+    toId: D_BACKUP_Anode
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[13]'
+    dependsOn: W5
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"C_STORE_Positive","toId":"D_BACKUP_Anode"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    verification: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W7
+    action: 0
+    fromId: D_BACKUP_Cathode
+    toId: R_LED_Input
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[14]'
+    dependsOn: W6
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"D_BACKUP_Cathode","toId":"R_LED_Input"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    verification: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W8
+    action: 0
+    fromId: R_LED_Output
+    toId: LED_Anode
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[15]'
+    dependsOn: W7
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"R_LED_Output","toId":"LED_Anode"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    verification: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W9
+    action: 0
+    fromId: LED_Cathode
+    toId: Battery_negative
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[16]'
+    dependsOn: W8
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"LED_Cathode","toId":"Battery_negative"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    verification: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: W10
+    action: 0
+    fromId: C_STORE_Negative
+    toId: Battery_negative
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[17]'
+    dependsOn: W9
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: '{"fromId":"C_STORE_Negative","toId":"Battery_negative"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    verification: The player Wire Tool and live native circuit confirm this exact
+      isolated link.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: validate-nets
+    action: 9
+    fromId: 
+    toId: 
+    targetId: SparkLevel29AutomaticBackup
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[18]'
+    dependsOn: W10
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Authored gameplay controller
+    parameters: '{"observer":"SparkLevel29AutomaticBackup","stage":1}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The active Level 29 observer accepted all required parts and
+      distinct nets.
+    verification: The active Level 29 observer accepted all required parts and distinct
+      nets.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: charge
+    action: 16
+    fromId: 
+    toId: 
+    targetId: Power_Switch
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[19]'
+    dependsOn: validate-nets
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Authored gameplay controller
+    parameters: '{"binding":"Power_Switch","closed":true}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: MAIN is closed and the native observer advances to stage 2 after
+      accepted charge.
+    verification: MAIN is closed and the native observer advances to stage 2 after
+      accepted charge.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: backup
+    action: 16
+    fromId: 
+    toId: 
+    targetId: Power_Switch
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[20]'
+    dependsOn: charge
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Authored gameplay controller
+    parameters: '{"binding":"Power_Switch","closed":false}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: MAIN is open and the native observer advances to stage 4 after
+      accepted isolation and sustained backup.
+    verification: MAIN is open and the native observer advances to stage 4 after
+      accepted isolation and sustained backup.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: restore
+    action: 16
+    fromId: 
+    toId: 
+    targetId: Power_Switch
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[21]'
+    dependsOn: backup
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: Authored gameplay controller
+    parameters: '{"binding":"Power_Switch","closed":true}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: MAIN is closed and the native observer advances to stage 6 after
+      recharge.
+    verification: MAIN is closed and the native observer advances to stage 6 after
+      recharge.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: evaluation
+    action: 10
+    fromId: 
+    toId: 
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_029_Automatic_Backup_v212.json#actions[22]'
+    dependsOn: restore
+    levelNumber: 29
+    layoutRevision: DCBEFC74F01F0FD19B86E6B996EF09C406A0AECBC2278AD7995E2EE265D5F349
+    nativeTool: LevelGamePlayManager
+    parameters: '{"level":29,"objectives":6}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The current official evaluator confirms all six objectives from
+      the native observer.
+    verification: The current official evaluator confirms all six objectives from
+      the native observer.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  generatedDigest: AF1DB60E64C135ABE417EC8F08A7C0C53C6939D3B7FB7AC9E54A789782743CFD

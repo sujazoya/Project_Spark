@@ -730,9 +730,7 @@ private void ResetWireState()
                 return;
             }
 
-            Ray ray =
-                targetCamera.ScreenPointToRay(
-                    SparkBenchPointer.Position);
+            if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryGetPointerRay(targetCamera, out Ray ray)) return;
 
             if (!Physics.Raycast(
                     ray,
@@ -804,9 +802,7 @@ private WirePolarity DeterminePolarity(
             if (breadboard.GridOrigin == null)
                 return;
 
-            Ray ray =
-                targetCamera.ScreenPointToRay(
-                    SparkBenchPointer.Position);
+            if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryGetPointerRay(targetCamera, out Ray ray)) return;
 
             Transform gridTransform =
                 breadboard.GridOrigin;
@@ -1073,9 +1069,7 @@ private SparkTerminal FindTerminalAtScreenPosition(
     if (targetCamera == null)
         return null;
 
-    Ray ray =
-        targetCamera.ScreenPointToRay(
-            screenPosition);
+    if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryCreate(targetCamera, screenPosition, out Ray ray)) return null;
 
     RaycastHit[] hits =
         Physics.RaycastAll(
@@ -1195,9 +1189,7 @@ private SparkTerminal FindTerminalAtScreenPosition(
     if (breadboard.GridOrigin == null)
         return;
 
-    Ray ray =
-        targetCamera.ScreenPointToRay(
-            screenPosition);
+    if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryCreate(targetCamera, screenPosition, out Ray ray)) return;
 
     Transform gridTransform =
         breadboard.GridOrigin;
@@ -1229,9 +1221,7 @@ private SparkTerminal FindTerminalAtScreenPosition(
             if (targetCamera == null)
                 return null;
 
-            Ray ray =
-                targetCamera.ScreenPointToRay(
-                    SparkBenchPointer.Position);
+            if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryGetPointerRay(targetCamera, out Ray ray)) return null;
 
             RaycastHit[] hits =
                 Physics.RaycastAll(
@@ -1477,7 +1467,7 @@ public void CancelWire()
 
             // Screen-projected plane passing through Terminal 1: does not
             // depend on any grid orientation, hole, or ground collider.
-            Ray ray = targetCamera.ScreenPointToRay(screenPosition);
+            if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryCreate(targetCamera, screenPosition, out Ray ray)) return;
             Plane plane = new Plane(targetCamera.transform.forward, startTerminal.transform.position);
             if (plane.Raycast(ray, out float distance) && distance >= 0f)
             {
@@ -1493,9 +1483,9 @@ public void CancelWire()
         {
             if (!externalInputControl || !drawing || !currentPath || !startTerminal) return false;
             if (!targetCamera) targetCamera = Camera.main;
-            if (!targetCamera) return false;
+            if (!targetCamera || !float.IsFinite(worldPosition.x) || !float.IsFinite(worldPosition.y) || !float.IsFinite(worldPosition.z)) return false;
             Vector3 screen = targetCamera.WorldToScreenPoint(worldPosition);
-            if (screen.z <= 0f) return false;
+            if (!float.IsFinite(screen.z) || screen.z <= 0f || !targetCamera.pixelRect.Contains(screen)) return false;
             UpdateWireFromScreenPosition(screen);
             return true;
         }
@@ -1661,7 +1651,7 @@ public void CancelWire()
             if (targetCamera == null) targetCamera = Camera.main;
             if (targetCamera == null) return null;
 
-            Ray ray = targetCamera.ScreenPointToRay(screenPosition);
+            if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryCreate(targetCamera, screenPosition, out Ray ray)) return null;
             int count = Physics.RaycastNonAlloc(ray, terminalRayHits, terminalHitDistance,
                 terminalLayer, QueryTriggerInteraction.Collide);
             SparkTerminal nearest = null;

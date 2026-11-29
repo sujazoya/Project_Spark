@@ -1,0 +1,7 @@
+Spark MainMenu verification 28-11-2026 16:09:13 +05:30
+PASS Cable geometry contract. Normal 1.185 over 1.160, peak segment 1.021. Rejected synthetic 10.540 route, short lead, stale source and backward segment.
+Using the saved Level 1 production review.
+FAIL System.InvalidOperationException: STOPPED: Wire 1 did not finish its physical action safely. Spark could not complete the physical wiring: Native cable attached; original-hand retraction incomplete. bread-board on layer SparkInteractable blocks retraction from (0.145, 0.770, -1.726) towards (0.096, 0.803, -1.701). Spark could not complete the physical wiring: Native cable attached; original-hand retraction incomplete. bread-board on layer SparkInteractable blocks retraction from (0.145, 0.770, -1.726) towards (0.096, 0.803, -1.701).
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.Verify (System.Action`1[T] log, System.String cableCase) [0x032d5] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:435 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x00219] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:177 
+Returned to Edit Mode.

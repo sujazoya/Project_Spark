@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee2e8d7390b3c6347b30b5346759580e, type: 3}
+  m_Name: Level_044_AutoDraw
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AutoDrawFactory.SparkAutoDrawPlan
+  levelNumber: 44
+  layoutName: Level_44_Encoder_Layout
+  sourceRevision: 3DC54DCDF0BD624791BA74C7BE457169569C1552794CB36CD4BDFD4D02AD1675
+  reviewedRevision: 
+  authoredSourceGuid: 14fc57777978c9a459e01c2ea977faa0
+  state: 1
+  steps:
+  - id: wire-001
+    action: 0
+    fromId: SUPPLY_PLUS
+    toId: DECODER_PLUS
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel44Encoder.cs#wires[0]'
+    dependsOn: 
+    levelNumber: 44
+    layoutRevision: 52CD42A1035636A11EAD7FE00C84A5B01CB065C1B09FDA376DF8DA4C78EEE598
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-002
+    action: 0
+    fromId: SUPPLY_RET
+    toId: DECODER_RET
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel44Encoder.cs#wires[1]'
+    dependsOn: wire-001
+    levelNumber: 44
+    layoutRevision: 52CD42A1035636A11EAD7FE00C84A5B01CB065C1B09FDA376DF8DA4C78EEE598
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-003
+    action: 0
+    fromId: ENC_Z
+    toId: DEC_Z
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel44Encoder.cs#wires[2]'
+    dependsOn: wire-002
+    levelNumber: 44
+    layoutRevision: 52CD42A1035636A11EAD7FE00C84A5B01CB065C1B09FDA376DF8DA4C78EEE598
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-004
+    action: 0
+    fromId: ENC_A
+    toId: DEC_A
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel44Encoder.cs#wires[3]'
+    dependsOn: wire-003
+    levelNumber: 44
+    layoutRevision: 52CD42A1035636A11EAD7FE00C84A5B01CB065C1B09FDA376DF8DA4C78EEE598
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-005
+    action: 0
+    fromId: ENC_B
+    toId: DEC_B
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel44Encoder.cs#wires[4]'
+    dependsOn: wire-004
+    levelNumber: 44
+    layoutRevision: 52CD42A1035636A11EAD7FE00C84A5B01CB065C1B09FDA376DF8DA4C78EEE598
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: official-evaluation
+    action: 10
+    fromId: 
+    toId: 
+    targetId: level_44
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_44_Layout/Level_44.asset#targets
+    dependsOn: wire-001,wire-002,wire-003,wire-004,wire-005
+    levelNumber: 44
+    layoutRevision: 52CD42A1035636A11EAD7FE00C84A5B01CB065C1B09FDA376DF8DA4C78EEE598
+    nativeTool: LevelGamePlayManager
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Read all 6 objective results from LevelGamePlayManager.
+    verification: Read all 6 objective results from LevelGamePlayManager.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  definition: {fileID: 11400000, guid: 9d60c1c26b0395141832c27fae39942b, type: 2}
+  layout: {fileID: 1824718209226073524, guid: 9725f25f49c76eb4f94ab68360dad850, type: 3}
+  graphDigest: E3E9818AB4109DC03278BB2AB8674BF7B0D2664707D96BA33A526A67EAFBD69B
+  reviewer: 
+  requiresRevalidation: 0
+  nativeExecution: {fileID: 0}

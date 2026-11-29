@@ -1,0 +1,21 @@
+2026-11-29T01:51:23.8385933+05:30 PLAN Level_30_Lift_Layout | AA1F390745B8C4210F7D79049826199EFE51C778620B33BC9DED201118D20C8C | Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel30Lift.cs#GetAuthoredWireNets | official goals 5
+2026-11-29T01:51:23.8385933+05:30 DEPENDENCY wire-001 NativeWire Battery_positive → UP_Feed_IN  requires []
+2026-11-29T01:51:23.8385933+05:30 DEPENDENCY wire-002 NativeWire Battery_positive → DOWN_Feed_IN  requires [wire-001]
+2026-11-29T01:51:23.8385933+05:30 DEPENDENCY wire-003 NativeWire Battery_positive → Top_Lamp_IN  requires [wire-002]
+2026-11-29T01:51:23.8401110+05:30 DEPENDENCY wire-004 NativeWire Battery_negative → UP_Return_OUT  requires [wire-003]
+2026-11-29T01:51:23.8401110+05:30 DEPENDENCY wire-005 NativeWire Battery_negative → DOWN_Return_OUT  requires [wire-004]
+2026-11-29T01:51:23.8401110+05:30 DEPENDENCY wire-006 NativeWire Battery_negative → Lamp_K  requires [wire-005]
+2026-11-29T01:51:23.8401110+05:30 DEPENDENCY wire-007 NativeWire UP_Feed_OUT → Upper_Limit_IN  requires [wire-006]
+2026-11-29T01:51:23.8401110+05:30 DEPENDENCY wire-008 NativeWire DOWN_Feed_OUT → Lower_Limit_IN  requires [wire-007]
+2026-11-29T01:51:23.8401110+05:30 DEPENDENCY wire-009 NativeWire Upper_Limit_OUT → Motor_A  requires [wire-008]
+2026-11-29T01:51:23.8401110+05:30 DEPENDENCY wire-010 NativeWire Upper_Limit_OUT → DOWN_Return_IN  requires [wire-009]
+2026-11-29T01:51:23.8401110+05:30 DEPENDENCY wire-011 NativeWire Lower_Limit_OUT → Motor_B  requires [wire-010]
+2026-11-29T01:51:23.8401110+05:30 DEPENDENCY wire-012 NativeWire Lower_Limit_OUT → UP_Return_IN  requires [wire-011]
+2026-11-29T01:51:23.8411158+05:30 DEPENDENCY wire-013 NativeWire Top_Lamp_OUT → R_LED_IN  requires [wire-012]
+2026-11-29T01:51:23.8411158+05:30 DEPENDENCY wire-014 NativeWire R_LED_OUT → Lamp_A  requires [wire-013]
+2026-11-29T01:51:23.8411158+05:30 DEPENDENCY official-evaluation VerifyObjective  →  level_30 requires [wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,wire-008,wire-009,wire-010,wire-011,wire-012,wire-013,wire-014]
+2026-11-29T01:51:24.6709336+05:30 SPARK Turn the virtual power output OFF before AI wiring.
+2026-11-29T01:51:24.6734524+05:30 STOP Spark Live dispatch | System.InvalidOperationException: Turn the virtual power output OFF before AI wiring.
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.VerifyLevel (System.Int32 number, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkNativeWireCinematic performer, ProjectSpark.SparkV5.Pro.SparkAINativeSignalWirePort port, AAAUI.VFX.SignalWireBuilder builder, System.Reflection.FieldInfo seam, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawSourceDiscovery discovery, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification+Result result, System.Action`1[T] log) [0x00752] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:208 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Verify (System.Int32[] levels, System.Action`1[T] batchLog) [0x00402] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:101 
+2026-11-29T01:51:24.6749557+05:30 Blocked | 0/14 original-hand registrations | 0 verified controller actions | official 0/5 | Spark Live dispatch | Turn the virtual power output OFF before AI wiring. | Campaign checkpoint unchanged

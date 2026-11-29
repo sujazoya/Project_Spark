@@ -83,6 +83,7 @@ namespace ProjectSpark.SparkV5.Pro
         public string LastAnswer {get;private set;}="";
         public LevelGamePlayManager ActiveLevelManager => levels;
         public SparkSelectionController ActiveSelectionController => selection;
+        public bool SuperAbilityWarning => warning;
         public bool ExamMode => examinationMode || (assessment && assessment.RequiresIndependentWork);
         public void BindSession(LevelGamePlayManager manager, SparkAILearningPathAssessment examiner)
         {
@@ -135,6 +136,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         public void EndLiveSession()
         {
+            if(TryGetComponent<SparkSuperAbilityDirector>(out var abilitySession)) abilitySession.ResetContext();
             CancelSemantic();
             cortex.Cancel();
             if (microphone) microphone.Stop();
@@ -159,7 +161,7 @@ namespace ProjectSpark.SparkV5.Pro
             // One presentation path for voice requests. Existing UI may still speak through its own settings.
             if(assistant){assistant.SetIndependentWorkGuard(() => ExamMode);assistant.SetExecutiveQuestionRouter(Ask);}
         }
-        void OnDisable(){CancelSemantic();if(cloud)cloud.ClearConversation();if(character)character.InterruptRequested-=Interrupt;if(microphone){microphone.Transcript-=OnTranscript;microphone.InterruptRequested-=InterruptForPushToTalk;microphone.StatusChanged-=OnMicrophoneState;microphone.CanListen=null;microphone.Stop();}if(world)world.WorldObserved-=OnWorld;if(assistant){assistant.SetExecutiveQuestionRouter(null);assistant.SetIndependentWorkGuard(null);}if(voice){voice.VoiceRequestCreated-=OnVoiceRequest;voice.VoiceStopped-=OnVoiceStopped;}StopSpeech();}
+        void OnDisable(){if(TryGetComponent<SparkSuperAbilityDirector>(out var abilityDisable)) abilityDisable.ResetContext();CancelSemantic();if(cloud)cloud.ClearConversation();if(character)character.InterruptRequested-=Interrupt;if(microphone){microphone.Transcript-=OnTranscript;microphone.InterruptRequested-=InterruptForPushToTalk;microphone.StatusChanged-=OnMicrophoneState;microphone.CanListen=null;microphone.Stop();}if(world)world.WorldObserved-=OnWorld;if(assistant){assistant.SetExecutiveQuestionRouter(null);assistant.SetIndependentWorkGuard(null);}if(voice){voice.VoiceRequestCreated-=OnVoiceRequest;voice.VoiceStopped-=OnVoiceStopped;}StopSpeech();}
         bool CanListen()=>!SemanticBusy&&!warning&&!awaitingAudio&&!PlaybackActive&&!submitting&&!(cloud&&cloud.Busy);
         public void SetExaminationMode(bool value){examinationMode=value;if(value)CancelSemantic();if(value&&cloud)cloud.Cancel();if(value&&academy&&academy.IsPracticing)academy.Cancel();}
         void OnTranscript(string text)
@@ -192,6 +194,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         private void InterruptCore(bool cancelCapture)
         {
+            if(TryGetComponent<SparkSuperAbilityDirector>(out var abilityInterrupt)) abilityInterrupt.CancelOwned();
             CancelSemantic();
             cortex.Cancel();
             if (cancelCapture && microphone) microphone.YieldForResponse();
@@ -234,12 +237,12 @@ namespace ProjectSpark.SparkV5.Pro
         static SparkMouth Map(SparkVisemeScheduler.Pose p){switch(p){case SparkVisemeScheduler.Pose.R_Sn:return SparkMouth.RSn;case SparkVisemeScheduler.Pose.Default:return SparkMouth.Rest;case SparkVisemeScheduler.Pose.Ah:return SparkMouth.Ah;case SparkVisemeScheduler.Pose.Ai:return SparkMouth.Ai;case SparkVisemeScheduler.Pose.Ee:return SparkMouth.Ee;case SparkVisemeScheduler.Pose.Eh:return SparkMouth.Eh;case SparkVisemeScheduler.Pose.FV:return SparkMouth.FV;case SparkVisemeScheduler.Pose.MBP:return SparkMouth.MBP;case SparkVisemeScheduler.Pose.Oo:return SparkMouth.Oo;case SparkVisemeScheduler.Pose.Ooh:return SparkMouth.Ooh;case SparkVisemeScheduler.Pose.S:return SparkMouth.S;default:return SparkMouth.Rest;}}
         void OnWorld(object sender,SparkAIWorldChangedEventArgs args){
             var s=world.CurrentSnapshot;if(s==null)return;bool verified=!levels||SparkAILevelContext.Capture(levels).HasEvaluation;bool danger=verified&&s.Level.HasLevel&&(s.Level.SourceShorted||s.Level.TargetShorted||s.Level.Overloaded);
-            if(danger!=warning){warning=danger;if(character)character.SetWarning(danger);if(danger){CancelSemantic();if(cloud)cloud.Cancel();if(microphone)microphone.Pause();if(assistant)assistant.CancelPendingQuestionPro();StopSpeech();string cause=s.Level.SourceShorted?"The current level reports a source short.":s.Level.TargetShorted?"The current level reports a target short.":"The current level reports an overload.";Publish(cause+" Follow the game's safety instructions before continuing.",speakObservationWarnings);}}
+            if(danger!=warning){warning=danger;if(danger && TryGetComponent<SparkSuperAbilityDirector>(out var abilityWarning)) abilityWarning.ResetContext();if(character)character.SetWarning(danger);if(danger){CancelSemantic();if(cloud)cloud.Cancel();if(microphone)microphone.Pause();if(assistant)assistant.CancelPendingQuestionPro();StopSpeech();string cause=s.Level.SourceShorted?"The current level reports a source short.":s.Level.TargetShorted?"The current level reports a target short.":"The current level reports an overload.";Publish(cause+" Follow the game's safety instructions before continuing.",speakObservationWarnings);}}
             string level=s.Level.HasLevel?s.Level.LevelId:"";
             var currentLayout = SparkAILevelContext.Capture(levels).Layout;
-            if (!string.Equals(previousLevel,level,StringComparison.Ordinal) || priorLayout != currentLayout){priorLayout = currentLayout;CancelSemantic();cortex.Reset(false);bool changedFromLevel=previousLevel!=null;previousLevel=level;previousCompleted=false;if(cloud)cloud.ClearConversation();if(assistant)assistant.CancelPendingQuestionPro();if(changedFromLevel&&academy&&academy.IsPracticing)academy.Cancel();if(!warning)StopSpeech();returnState=SparkState.Idle;if(character){character.ClearGesture();character.FocusOn(playerFocus);character.SetState(returnState);}}
+            if (!string.Equals(previousLevel,level,StringComparison.Ordinal) || priorLayout != currentLayout){priorLayout = currentLayout;if(TryGetComponent<SparkSuperAbilityDirector>(out var abilityLayout)) abilityLayout.ResetContext();CancelSemantic();cortex.Reset(false);bool changedFromLevel=previousLevel!=null;previousLevel=level;previousCompleted=false;if(cloud)cloud.ClearConversation();if(assistant)assistant.CancelPendingQuestionPro();if(changedFromLevel&&academy&&academy.IsPracticing)academy.Cancel();if(!warning)StopSpeech();returnState=SparkState.Idle;if(character){character.ClearGesture();character.FocusOn(playerFocus);character.SetState(returnState);}}
             int selectedId=s.Player.HasSelection?s.Player.SelectedObjectInstanceId:0;
-            if(selectedId!=previousSelection){previousSelection=selectedId;if(character&&selection){character.FocusOn(selection.SelectedObject?selection.SelectedObject.transform:playerFocus);if (!warning && !PlaybackActive && !IsProcessing && (!microphone || microphone.State != SparkVoiceInputState.Listening)) character.SetState(selection.SelectedObject ? SparkState.Observing : SparkState.Idle);}}
+            if(selectedId!=previousSelection){previousSelection=selectedId;if(TryGetComponent<SparkSuperAbilityDirector>(out var abilitySelection)) abilitySelection.ObserveSelection();if(character&&selection){character.FocusOn(selection.SelectedObject?selection.SelectedObject.transform:playerFocus);if (!warning && !PlaybackActive && !IsProcessing && (!microphone || microphone.State != SparkVoiceInputState.Listening)) character.SetState(selection.SelectedObject ? SparkState.Observing : SparkState.Idle);}}
             if(character&&verified&&!warning&&s.Level.Completed&&!previousCompleted){character.SetState(SparkState.Success);character.PlayGesture(SparkGesture.Celebrate,3);}
             if (verified && proactive && !warning && !ExamMode && Time.unscaledTime >= nextProactiveAt &&
                 !PlaybackActive && !IsProcessing && (!microphone || microphone.State != SparkVoiceInputState.Listening) &&
@@ -262,6 +265,10 @@ namespace ProjectSpark.SparkV5.Pro
             question = Regex.Replace(question, @"^hey spark(?:[,.:!]?\s+|[,.:!])", string.Empty, RegexOptions.IgnoreCase).Trim();
             if (question.Length == 0) return;
             q = Regex.Replace(question, @"[,;]\s*", " ").ToLowerInvariant().TrimEnd('?','.','!');
+            if ((q is "stop" or "spark stop" or "emergency stop" or "spark emergency stop" or
+                "return to idle" or "spark return to idle") &&
+                SparkEngineeringControlHub.TryHandleFrom(this, question, out string nativeStop))
+            { Interrupt(); Publish(nativeStop, false); return; }
             if(q=="stop"||q=="stop speaking"||q=="wait"||q=="wait a second"||q=="wait stop speaking"){Interrupt();return;}
             if(q=="mute microphone"){MuteMicrophone();return;}
             CancelSemantic();
@@ -303,6 +310,7 @@ if(cloud)cloud.Cancel();if(assistant)assistant.CancelPendingQuestionPro();StopSp
                         q == "spark export mission report" ? advisor.ExportLastReport() : advisor.Inspect();
                     returnState = SparkState.Observing;
                 }
+                else if (SparkSuperAbilityDirector.TryHandleFrom(this, question, out answer)) { }
                 else if (SparkV5FlightController.TryHandleFrom(this, question, out answer))
                 {
                     returnState = SparkState.Teaching;

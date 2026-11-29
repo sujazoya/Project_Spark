@@ -1,0 +1,13 @@
+2026-11-29T01:53:11.6161645+05:30 PLAN Level_35_Bridge_Balance_Layout | F58DD8C210F5E4AEB994AA423AC89DAE41379BCF7A7131FBA974532DF3BAA183 | Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel35BridgeBalance.cs#GetAuthoredWireNets | official goals 6
+2026-11-29T01:53:11.6166909+05:30 DEPENDENCY wire-001 NativeWire Battery_positive → LU_IN  requires []
+2026-11-29T01:53:11.6166909+05:30 DEPENDENCY wire-002 NativeWire Battery_positive → RU_IN  requires [wire-001]
+2026-11-29T01:53:11.6166909+05:30 DEPENDENCY wire-003 NativeWire Battery_negative → LL_OUT  requires [wire-002]
+2026-11-29T01:53:11.6176961+05:30 DEPENDENCY wire-004 NativeWire Battery_negative → RL_OUT  requires [wire-003]
+2026-11-29T01:53:11.6176961+05:30 DEPENDENCY wire-005 NativeWire LU_OUT → LL_IN  requires [wire-004]
+2026-11-29T01:53:11.6176961+05:30 DEPENDENCY wire-006 NativeWire RU_OUT → RL_IN  requires [wire-005]
+2026-11-29T01:53:11.6176961+05:30 DEPENDENCY official-evaluation VerifyObjective  →  level_35 requires [wire-001,wire-002,wire-003,wire-004,wire-005,wire-006]
+2026-11-29T01:53:11.9178662+05:30 SPARK Turn the virtual power output OFF before AI wiring.
+2026-11-29T01:53:11.9178662+05:30 STOP Spark Live dispatch | System.InvalidOperationException: Turn the virtual power output OFF before AI wiring.
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.VerifyLevel (System.Int32 number, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkNativeWireCinematic performer, ProjectSpark.SparkV5.Pro.SparkAINativeSignalWirePort port, AAAUI.VFX.SignalWireBuilder builder, System.Reflection.FieldInfo seam, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawSourceDiscovery discovery, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification+Result result, System.Action`1[T] log) [0x00752] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:208 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Verify (System.Int32[] levels, System.Action`1[T] batchLog) [0x00402] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:101 
+2026-11-29T01:53:11.9178662+05:30 Blocked | 0/6 original-hand registrations | 0 verified controller actions | official 0/6 | Spark Live dispatch | Turn the virtual power output OFF before AI wiring. | Campaign checkpoint unchanged

@@ -1,0 +1,11 @@
+# Remaining blockers
+
+- Level 1’s older production approval is tied to a different authored revision. The current prefab includes a resistor thermal-failure component, so a visual-only exception cannot account for the observed difference. The reviewed production asset and its historical identity remain available for explicit review.
+- Level 2’s definition instructs a direct LED connection while the teaching drawing illustrates a series resistor and identifies itself as illustrative. The native replay confirmed direct topology between a supply configured with a 1 A limit and an LED rated for 0.02 A. The Factory draft requires an authoritative corrected procedure before powered completion. [Safety replay](Evidence/Level_002_20261129T182516011Z.txt)
+- Level 5’s authored branch topology needs unambiguous resistor placement bindings on the current prefab. Levels 7–10 also contain role-specific resistor connections or documented prerequisites that require exact native stock and terminal resolution.
+- Levels 16 and 17 have unresolved resistor terminal aliases. Level 16’s objective and workstation identify different resistor terminals, and Level 17’s second slot lacks the required aliases. [Previous source audit](../SuperAI_v31/Remaining_Blockers.md)
+- Levels 38–40 require native powered mission sequences, including verified device results beyond the wire list. [Native power results](Power_And_Objective_Results.md)
+- Level 96 W010 back and Level 97 D1 withdrawal retain their measured physical obstructions. Level 98’s ground route remains obstructed at W050, and a stationary hover registered the native wire while preserving collision and lead checks. [Flight and Auto Draw results](Flight_AutoDraw_Results.md)
+- Advanced boards with incomplete adapter coverage require actual authored ports for fitting, solder, vias, routing, jumpers and inspection. The existing reviewer requirement still applies to eligible drafts. [Adapter status](Native_Adapter_Status.csv)
+- The verified wire and board paths use the original right hand. General left/right selection and verified arbitrary-pair removal and probe placement remain incomplete. [Adapter status](Native_Adapter_Status.csv)
+- Android touch hardware remains untested. The input changes use the installed Input System and preserve the existing UI ownership rules.

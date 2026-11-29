@@ -1,0 +1,218 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89984e4922f96e04e9148a718ffcbab9, type: 3}
+  m_Name: Level_013_Recipe
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AutoDrawFactory.SparkAutoDrawRecipe
+  levelNumber: 13
+  layoutName: Level_13_Layout
+  layoutPrefab: {fileID: 594169684395624188, guid: 11517e4b820636942b561460bc0e8ca0, type: 3}
+  authoringEvidence: Reports/SuperAI_v21/Drafts/Level_013_Resistor_Replacement_v212.json
+  steps:
+  - id: isolate-supply
+    action: 17
+    fromId: 
+    toId: 
+    targetId: PowerSupply_01
+    evidence: Reports/SuperAI_v21/Drafts/Level_013_Resistor_Replacement_v212.json#replacement.supplyId
+    dependsOn: 
+    levelNumber: 13
+    layoutRevision: CA5B05AF3409AA154E5F354F184F135741001CA22CD375A4BD398ECA6E5865FB
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native supply output is off.
+    verification: Native supply output is off.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: install-resistor
+    action: 15
+    fromId: 
+    toId: 
+    targetId: Register_Slot_2
+    evidence: Reports/SuperAI_v21/Drafts/Level_013_Resistor_Replacement_v212.json#replacement
+    dependsOn: isolate-supply
+    levelNumber: 13
+    layoutRevision: CA5B05AF3409AA154E5F354F184F135741001CA22CD375A4BD398ECA6E5865FB
+    nativeTool: Native workstation and shelf
+    parameters: '{"slotId":"Register_Slot_2","inputId":"R2_Input","outputId":"R2_Output","supplyId":"PowerSupply_01","switchId":"Power_Switch","graspBand":"Strip3","resistanceOhms":330}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The native shelf installs stock and publishes both terminal aliases.
+    verification: The native shelf installs stock and publishes both terminal aliases.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-001
+    action: 0
+    fromId: Battery_positive
+    toId: SwitchInput
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_013_Resistor_Replacement_v212.json#wires[0]'
+    dependsOn: install-resistor
+    levelNumber: 13
+    layoutRevision: CA5B05AF3409AA154E5F354F184F135741001CA22CD375A4BD398ECA6E5865FB
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-002
+    action: 0
+    fromId: SwitchOutput
+    toId: Resistor_220_Input
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_013_Resistor_Replacement_v212.json#wires[1]'
+    dependsOn: wire-001
+    levelNumber: 13
+    layoutRevision: CA5B05AF3409AA154E5F354F184F135741001CA22CD375A4BD398ECA6E5865FB
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-003
+    action: 0
+    fromId: Resistor_220_Output
+    toId: R2_Input
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_013_Resistor_Replacement_v212.json#wires[2]'
+    dependsOn: wire-002
+    levelNumber: 13
+    layoutRevision: CA5B05AF3409AA154E5F354F184F135741001CA22CD375A4BD398ECA6E5865FB
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-004
+    action: 0
+    fromId: Resistor_220_Output
+    toId: Resistor_470_Input
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_013_Resistor_Replacement_v212.json#wires[3]'
+    dependsOn: wire-003
+    levelNumber: 13
+    layoutRevision: CA5B05AF3409AA154E5F354F184F135741001CA22CD375A4BD398ECA6E5865FB
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-005
+    action: 0
+    fromId: R2_Output
+    toId: Battery_negative
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_013_Resistor_Replacement_v212.json#wires[4]'
+    dependsOn: wire-004
+    levelNumber: 13
+    layoutRevision: CA5B05AF3409AA154E5F354F184F135741001CA22CD375A4BD398ECA6E5865FB
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-006
+    action: 0
+    fromId: Resistor_470_Output
+    toId: Battery_negative
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Level_013_Resistor_Replacement_v212.json#wires[5]'
+    dependsOn: wire-005
+    levelNumber: 13
+    layoutRevision: CA5B05AF3409AA154E5F354F184F135741001CA22CD375A4BD398ECA6E5865FB
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: close-switch
+    action: 16
+    fromId: 
+    toId: 
+    targetId: Power_Switch
+    evidence: Reports/SuperAI_v21/Drafts/Level_013_Resistor_Replacement_v212.json#replacement.switchId
+    dependsOn: wire-006
+    levelNumber: 13
+    layoutRevision: CA5B05AF3409AA154E5F354F184F135741001CA22CD375A4BD398ECA6E5865FB
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The original hand closes the authored switch.
+    verification: The original hand closes the authored switch.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: enable-supply
+    action: 18
+    fromId: 
+    toId: 
+    targetId: PowerSupply_01
+    evidence: Reports/SuperAI_v21/Drafts/Level_013_Resistor_Replacement_v212.json#replacement.supplyId
+    dependsOn: close-switch
+    levelNumber: 13
+    layoutRevision: CA5B05AF3409AA154E5F354F184F135741001CA22CD375A4BD398ECA6E5865FB
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native supply and solved objectives verify the power transition.
+    verification: Native supply and solved objectives verify the power transition.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: official-evaluation
+    action: 10
+    fromId: 
+    toId: 
+    targetId: level_13
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_13_Layout/Level_13.asset#targets
+    dependsOn: isolate-supply,install-resistor,wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,close-switch,enable-supply
+    levelNumber: 13
+    layoutRevision: CA5B05AF3409AA154E5F354F184F135741001CA22CD375A4BD398ECA6E5865FB
+    nativeTool: LevelGamePlayManager
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Read all 4 objective results from LevelGamePlayManager.
+    verification: Read all 4 objective results from LevelGamePlayManager.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  generatedDigest: A5D95CE3FFD48C2CE996A1388AB6CAB49B0CFAE1EF8C8D314937BAFF931AD50B

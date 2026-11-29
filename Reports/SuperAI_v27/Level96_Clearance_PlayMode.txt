@@ -1,0 +1,24 @@
+Spark MainMenu verification 29-11-2026 10:49:57 +05:30
+W010 back pad (0.666, 0.595, -0.608); signed height from the solid tabletop -0.1018 m. Table collider enabled: True, trigger: False.
+PASS D1 repair target accepts native picking and is excluded from physical sweeps.
+PASS Production Auto rejected unreviewed Level 96 before the first native action.
+PASS Spark Live stop released the unfinished native cable, blocked restart while latched, and returned to idle after original-arm recovery.
+Native original-hand route W001 registered and grounded.
+PASS Pause waited for verified attachment and withdrawal, released native custody, and resumed after revalidation.
+Native original-hand route W002 registered and grounded.
+Native original-hand route W003 registered and grounded.
+Native original-hand route W004 registered and grounded.
+Native original-hand route W005 registered and grounded.
+Native original-hand route W006 registered and grounded.
+Native original-hand route W007 registered and grounded.
+Native original-hand route W008 registered and grounded.
+Native original-hand route W009 registered and grounded.
+Native original-hand route W010 front registered and grounded.
+W010 front grip error 0.0000 m, extension ratio 4.788, cable path 1.029 m, stretch 0.00% at registration.
+Adaptive Body observed 12 native actions. Final body state Blocked.
+Native retraction audit: 11 completed, 856 tabletop samples, 0 penetrations, minimum clearance 0.1867 m. Right arm at rest: True.
+FAIL System.InvalidOperationException: STOPPED: Route W010 back with the original hand stopped. Flight approach failed: No safe flight approach to V05.Bottom. Table CentralTable, center (0.120, 0.520, -2.064), size (15.788, 0.354, 8.539) world units. Bounds in tabletop local space (-5.117, 0.085, -2.867) to (5.117, 1.662, 2.867). Spark (1.128, 0.743, -0.829), terminal V05.Bottom (0.666, 0.595, -0.608), shoulder offset (0.224, 0.971, -0.013), sample (0.810, -0.351, -0.925), candidate world y -0.351 to 1.282, arm reach 1.750. Tested 5760, outside volume 1600, out of reach 4160, occupied 0, blocked route 0, clear routes 0. Main blocker none (0). No approach selected.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPanelBoardVerification.Verify (System.Int32 number, System.Action`1[T] log, System.Boolean adaptiveReplay) [0x01701] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPanelBoardVerification.cs:293 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x0055d] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:293 
+PASS Player board checkpoint presence and digest unchanged. Discarded isolated fixture data.
+Returned to Edit Mode.

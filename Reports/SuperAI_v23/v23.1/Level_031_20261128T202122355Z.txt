@@ -1,0 +1,17 @@
+2026-11-29T01:51:24.8946869+05:30 PLAN Level_31_SealIn_Layout | A5DEE285FBA3DFF26F7E3DB8B5AEAB61A6BC3BCFF376EE9C31FCD6A9A70D919D | Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel31SealIn.cs#GetAuthoredWireNets | official goals 6
+2026-11-29T01:51:24.8946869+05:30 DEPENDENCY wire-001 NativeWire Battery_positive → MAIN_IN  requires []
+2026-11-29T01:51:24.8946869+05:30 DEPENDENCY wire-002 NativeWire MAIN_OUT → STOP_IN  requires [wire-001]
+2026-11-29T01:51:24.8946869+05:30 DEPENDENCY wire-003 NativeWire MAIN_OUT → RUN_IN  requires [wire-002]
+2026-11-29T01:51:24.8956893+05:30 DEPENDENCY wire-004 NativeWire STOP_OUT → START_IN  requires [wire-003]
+2026-11-29T01:51:24.8956893+05:30 DEPENDENCY wire-005 NativeWire STOP_OUT → Hold_COM  requires [wire-004]
+2026-11-29T01:51:24.8956893+05:30 DEPENDENCY wire-006 NativeWire START_OUT → Coil_plus  requires [wire-005]
+2026-11-29T01:51:24.8956893+05:30 DEPENDENCY wire-007 NativeWire START_OUT → Hold_NO  requires [wire-006]
+2026-11-29T01:51:24.8956893+05:30 DEPENDENCY wire-008 NativeWire Battery_negative → Coil_minus  requires [wire-007]
+2026-11-29T01:51:24.8956893+05:30 DEPENDENCY wire-009 NativeWire Battery_negative → Motor_B  requires [wire-008]
+2026-11-29T01:51:24.8956893+05:30 DEPENDENCY wire-010 NativeWire RUN_OUT → Motor_A  requires [wire-009]
+2026-11-29T01:51:24.8956893+05:30 DEPENDENCY official-evaluation VerifyObjective  →  level_31 requires [wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,wire-008,wire-009,wire-010]
+2026-11-29T01:51:25.1792518+05:30 SPARK Turn the virtual power output OFF before AI wiring.
+2026-11-29T01:51:25.1792518+05:30 STOP Spark Live dispatch | System.InvalidOperationException: Turn the virtual power output OFF before AI wiring.
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.VerifyLevel (System.Int32 number, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkNativeWireCinematic performer, ProjectSpark.SparkV5.Pro.SparkAINativeSignalWirePort port, AAAUI.VFX.SignalWireBuilder builder, System.Reflection.FieldInfo seam, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawSourceDiscovery discovery, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification+Result result, System.Action`1[T] log) [0x00752] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:208 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Verify (System.Int32[] levels, System.Action`1[T] batchLog) [0x00402] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:101 
+2026-11-29T01:51:25.1792518+05:30 Blocked | 0/10 original-hand registrations | 0 verified controller actions | official 0/6 | Spark Live dispatch | Turn the virtual power output OFF before AI wiring. | Campaign checkpoint unchanged

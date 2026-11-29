@@ -1,0 +1,8 @@
+Spark MainMenu verification 28-11-2026 19:14:00 +05:30
+PASS Cable geometry contract. Normal 1.185 over 1.160, peak segment 1.021. Rejected synthetic 10.540 route, short lead, stale source and backward segment.
+PASS Level 100 native action executor fitted and soldered 70 parts by authored ID.
+FAIL System.InvalidOperationException: Native cable attached; original-hand retraction incomplete. 001_L100_U1 on layer UI blocks retraction from (0.142, 0.963, -2.252) towards (0.080, 1.005, -2.218). Native preview True, attached 1, board confirms 1.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.VerifyBoardConstruction (ProjectSpark.Gameplay.SparkLevel100Process board, ProjectSpark.Gameplay.LevelGamePlayManager manager, AAAUI.VFX.SignalWireBuilder builder, System.Action`1[T] log, ProjectSpark.SparkV5.Pro.SparkNativeWireDirector physicalPilot) [0x00590] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:1325 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.Verify (System.Action`1[T] log, System.String cableCase) [0x01bb2] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:191 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x00219] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:190 
+Returned to Edit Mode.

@@ -293,8 +293,7 @@ if (SparkBenchPointer.KeyDown(interactKey))
             if (targetCamera == null)
                 return;
 
-            Ray ray = targetCamera.ScreenPointToRay(
-                SparkBenchPointer.Position);
+            if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryGetPointerRay(targetCamera, out Ray ray)) return;
 
             RaycastHit[] hits = Physics.RaycastAll(
                 ray,

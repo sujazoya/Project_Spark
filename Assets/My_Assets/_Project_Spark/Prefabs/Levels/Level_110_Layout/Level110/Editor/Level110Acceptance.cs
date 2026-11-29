@@ -128,23 +128,18 @@ namespace ProjectSpark.EditorTools
         private static async Task Play()
         {
             manager = Object.FindFirstObjectByType<LevelGamePlayManager>();
-            int index = Array.FindIndex(manager.Levels, level => level && level.LevelId == "level_110");
-            if (index < 0)
-            {
-                // An already-open dirty scene can predate the saved campaign registration.
-                var definition = AssetDatabase.LoadAssetAtPath<SparkLevelDefinition>(SparkLevel110Builder.DefinitionPath);
-                string guid = AssetDatabase.AssetPathToGUID(SparkLevel110Builder.DefinitionPath);
-                Check(File.ReadAllText(SparkLevel110Builder.ScenePath).Contains("guid: " + guid),
-                    "The saved MainMenu scene already contains Level 110");
-                var campaign = new SerializedObject(manager);
-                var levels = campaign.FindProperty("levels");
-                index = levels.arraySize;
-                levels.arraySize++;
-                levels.GetArrayElementAtIndex(index).objectReferenceValue = definition;
-                campaign.ApplyModifiedPropertiesWithoutUndo();
-            }
+            Check(manager && manager.LayoutLoader, "MainMenu owns the campaign manager and level loader");
+            var fixtureSettings = new SerializedObject(manager);
+            fixtureSettings.FindProperty("enforceProgressionAccess").boolValue = false;
+            fixtureSettings.FindProperty("autoAdvanceOnCompletion").boolValue = false;
+            fixtureSettings.ApplyModifiedPropertiesWithoutUndo();
+            if (manager.LevelProgression) manager.LevelProgression.enabled = false;
+            var definition = AssetDatabase.LoadAssetAtPath<SparkLevelDefinition>(SparkLevel110Builder.DefinitionPath);
+            int index = manager.GetCampaignLevelIndices()
+                .Where(i => definition && manager.GetLevel(i) == definition).DefaultIfEmpty(-1).First();
             Check(index >= 0 && manager.StartLevel(index), "Start Level 110 through normal campaign manager");
-            await Wait(() => (board = Object.FindFirstObjectByType<SparkLevel110Process>()) && board.Model.Tick > 0, "Runtime start");
+            await Wait(() => manager.LayoutLoader.ActiveLayout &&
+                manager.LayoutLoader.ActiveLayout.TryGetComponent(out board) && board.Model.Tick > 0, "Runtime start");
             Check(board.Stage == 0 && board.Installed == 0 && board.Routed == 0 && board.Plated == 0 && !board.Powered,
                 "Empty board starts with zero credited assembly, routing, vias and power");
             var table = GameObject.Find("PS_PRO_GAME_ROOM").transform.Find("_PS_ROOM_WALKABLE_COLLIDERS/CentralTable");

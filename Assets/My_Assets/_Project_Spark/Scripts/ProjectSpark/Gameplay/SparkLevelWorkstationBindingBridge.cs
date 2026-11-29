@@ -54,6 +54,7 @@ namespace ProjectSpark.Gameplay
         {
             public SparkLevelSceneBindings bindings;
             public Rule rule;
+            public SparkShelfSlot slot;
             public SparkShelfItem item;
             public SparkElectricalComponent component;
             public SparkTerminal a, b;
@@ -430,13 +431,13 @@ private List<Rule> BuildRules(
             bool different = old == null || old.bindings != bindings ||
                 old.rule.componentId != rule.componentId || old.rule.aId != rule.aId ||
                 old.rule.bId != rule.bId || old.rule.electronicId != rule.electronicId ||
-                old.item != item || old.component != component || old.a != a ||
+                old.slot != slot || old.item != item || old.component != component || old.a != a ||
                 old.b != b || old.electronic != electronic;
             if (!different) return false;
             if (old != null) Mask(old); // mask old aliases, including when IDs change
             Apply(rule, bindings, component, a, b, electronic);
             applied[rule.slotId] = new State {
-                bindings = bindings, rule = rule, item = item, component = component,
+                bindings = bindings, rule = rule, slot = slot, item = item, component = component,
                 a = a, b = b, electronic = electronic
             };
             if (logChanges)
@@ -454,6 +455,27 @@ private List<Rule> BuildRules(
             return item != null && !item.IsMoving && item.CurrentSlot == slot &&
                    item.isActiveAndEnabled && item.gameObject.activeInHierarchy &&
                    item.IsAtWorkbench ? item : null;
+        }
+
+        internal bool TryValidateTerminalRegistration(SparkLevelLayout activeLayout, SparkLevelSceneBindings bindings,
+            string id, SparkTerminal terminal, out bool installed)
+        {
+            installed = false;
+            if (!isActiveAndEnabled || layout != activeLayout || !layoutLoader ||
+                layoutLoader.ActiveLayout != activeLayout || layoutLoader.ActiveBindings != bindings) return false;
+            foreach (State state in applied.Values)
+            {
+                if (state.bindings != bindings) continue;
+                bool input = string.Equals(state.rule.aId, id, StringComparison.Ordinal);
+                if (!input && !string.Equals(state.rule.bId, id, StringComparison.Ordinal)) continue;
+                installed = terminal && terminal == (input ? state.a : state.b) &&
+                    state.slot && state.slot.isActiveAndEnabled && state.slot.transform.IsChildOf(activeLayout.transform) &&
+                    state.item && Installed(state.slot) == state.item && terminal.Owner &&
+                    terminal.transform.IsChildOf(state.item.transform) &&
+                    terminal.Owner.transform.IsChildOf(state.item.transform);
+                return true;
+            }
+            return false;
         }
         private static T UniqueComponent<T>(SparkShelfItem item, string typeName) where T : Component
         {

@@ -1,0 +1,11 @@
+Unity Edit Mode | 2026-11-29T17:53:01.2459008Z
+PASS CitedCsvRoundTripsQuotedDependencyAndReadback
+PASS GraphDigestIncludesDependenciesBindingsAndReadback
+PASS EmptyDraftCannotBeApproved
+FAIL StaleFactoryRevisionKeepsRecordedApprovalButCannotExecute | System.InvalidOperationException: A validated nonempty draft and exact native execution are required.
+  at ProjectSpark.AutoDrawFactory.SparkAutoDrawPlan.EditorApprove (System.String approvedBy, ProjectSpark.SparkV5.Pro.SparkNativeWiringPlan execution) [0x00084] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Runtime\SparkAutoDrawPlan.cs:86 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawEditModeTests.StaleFactoryRevisionKeepsRecordedApprovalButCannotExecute () [0x000c5] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawEditModeTests.cs:77 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawEditModeTests.VerifyInOpenEditor (System.String outputFolder) [0x000a8] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawEditModeTests.cs:168 
+PASS BoardControllerRecordsWithoutAnAuthorizedAdapterRemainBlocked
+PASS NativePlanRejectsDuplicatePairWithReversedEndpoints
+5/6 Factory Edit Mode assertions passed.

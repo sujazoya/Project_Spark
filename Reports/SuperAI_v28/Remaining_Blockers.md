@@ -1,0 +1,8 @@
+# Remaining blockers
+
+- Level 96 has a prior native attachment and a later approach stop at W010 back. Its `V05.Bottom` contact measured 0.1018 m below the solid tabletop. The observed flight search selected no safe, reachable approach. The breadboard and tabletop remain part of collision validation. An accessible authored stance or layout geometry that exposes the bottom pad is required before claiming completion.
+- Level 98 has verified original-hand W029 and W034 registrations. The retained replay stopped at W050 against `Contacts`. The W034 replay retained its 1.234 m lead and 2.5% extension allowance.
+- Level 97’s v28 walking stance cleared the `Contacts1` collision at W001/01. Spark registered W001/01–W001/03, then D1 on the UI layer obstructed withdrawal after W001/03 attached. The withdrawal probe measured 0.0220 m radius and 0.0000 m starting clearance. The original hand entered recovery and the board checkpoint digest matched. [v28 Level 97 replay](Evidence/v28-board97.txt)
+- Level 2’s authored definition and teaching schematic prescribe different topologies. Level 8’s published two-branch procedure requires separate terminal identities for both resistors. Its current layout lists one resistor pair. The source records for other levels appear in [Missing Evidence](Missing_Evidence.csv).
+- Additional board layouts have engineering records and individual native systems. Adapter authorization for their authored assembly, diagnostics and powered qualification remains required wherever the coverage report shows a blocked procedure.
+- Every new Factory draft is review-required. An isolated replay uses temporary authorization and provides evidence for an accountable human review.

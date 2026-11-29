@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee2e8d7390b3c6347b30b5346759580e, type: 3}
+  m_Name: Level_001_AutoDraw
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AutoDrawFactory.SparkAutoDrawPlan
+  levelNumber: 1
+  layoutName: Level_01_Layout
+  sourceRevision: 1E1E1D4B3CF67BB352C4CE762E898886FAE633C3757F3C757415DAB11D95DD1B
+  reviewedRevision: 
+  authoredSourceGuid: 5c1a9e0ebd8b6264fa427c296964deaf
+  state: 0
+  steps:
+  - id: wire-001
+    action: 0
+    fromId: Battery_positive
+    toId: Register_Input
+    targetId: 
+    evidence: 'Assets/Resources/SparkNativeWirePlans/Level_001_NativeWiring_Reviewed.asset#wires[0]'
+    dependsOn: 
+    levelNumber: 1
+    layoutRevision: 9FCC75FD618ADBE71477FC568CCB673883AE473B527A5E3E2DEBBE7A7407DF39
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-002
+    action: 0
+    fromId: Register_Output
+    toId: LED_Anode
+    targetId: 
+    evidence: 'Assets/Resources/SparkNativeWirePlans/Level_001_NativeWiring_Reviewed.asset#wires[1]'
+    dependsOn: wire-001
+    levelNumber: 1
+    layoutRevision: 9FCC75FD618ADBE71477FC568CCB673883AE473B527A5E3E2DEBBE7A7407DF39
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-003
+    action: 0
+    fromId: Battery_negative
+    toId: LED_Cathode
+    targetId: 
+    evidence: 'Assets/Resources/SparkNativeWirePlans/Level_001_NativeWiring_Reviewed.asset#wires[2]'
+    dependsOn: wire-002
+    levelNumber: 1
+    layoutRevision: 9FCC75FD618ADBE71477FC568CCB673883AE473B527A5E3E2DEBBE7A7407DF39
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: official-evaluation
+    action: 10
+    fromId: 
+    toId: 
+    targetId: LEVEL_01
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_01/Level_01_Layout/Level_01.asset#targets
+    dependsOn: wire-001,wire-002,wire-003
+    levelNumber: 1
+    layoutRevision: 9FCC75FD618ADBE71477FC568CCB673883AE473B527A5E3E2DEBBE7A7407DF39
+    nativeTool: LevelGamePlayManager
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Read all 1 objective results from LevelGamePlayManager.
+    verification: Read all 1 objective results from LevelGamePlayManager.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  definition: {fileID: 11400000, guid: 64a97c3041cca0b4eb8e078632d99a80, type: 2}
+  layout: {fileID: 8861480467021309645, guid: a0ccfcfc9f8434f47be90ea1c3966b3d, type: 3}
+  graphDigest: 0560B753288175A84797406BECD47E0117AE6F986CC3B896F5FBB0AB14517AEC
+  reviewer: 
+  requiresRevalidation: 0
+  nativeExecution: {fileID: 0}

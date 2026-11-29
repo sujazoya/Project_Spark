@@ -281,12 +281,11 @@ private void Update()
         return;
     }
 
-    Vector2 pointer =
-        ReadPointerPosition();
-
-    Ray ray =
-        interactionCamera.ScreenPointToRay(
-            pointer);
+    if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryGetPointerRay(interactionCamera, out Ray ray))
+    {
+        SetCurrentTarget(null);
+        return;
+    }
 
     if (!Physics.Raycast(
             ray,

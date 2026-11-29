@@ -1,0 +1,17 @@
+2026-11-29T01:52:00.7626237+05:30 PLAN Level_33_Jam_Guard_Layout | 707141A358FAFAB171C23BA9F9EE10BFC1C5487C197F6268E13C529834B3C577 | Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel33JamGuard.cs#GetAuthoredWireNets | official goals 6
+2026-11-29T01:52:00.7626237+05:30 DEPENDENCY wire-001 NativeWire Battery_positive → JAM_IN  requires []
+2026-11-29T01:52:00.7626237+05:30 DEPENDENCY wire-002 NativeWire Battery_positive → RUN_IN  requires [wire-001]
+2026-11-29T01:52:00.7636273+05:30 DEPENDENCY wire-003 NativeWire JAM_OUT → R_CHARGE_IN  requires [wire-002]
+2026-11-29T01:52:00.7636273+05:30 DEPENDENCY wire-004 NativeWire Timer_Positive → R_CHARGE_OUT  requires [wire-003]
+2026-11-29T01:52:00.7636273+05:30 DEPENDENCY wire-005 NativeWire Timer_Positive → R_CLEAR_IN  requires [wire-004]
+2026-11-29T01:52:00.7641390+05:30 DEPENDENCY wire-006 NativeWire R_CLEAR_OUT → CLEAR_IN  requires [wire-005]
+2026-11-29T01:52:00.7641390+05:30 DEPENDENCY wire-007 NativeWire Battery_negative → Timer_Negative  requires [wire-006]
+2026-11-29T01:52:00.7641390+05:30 DEPENDENCY wire-008 NativeWire Battery_negative → CLEAR_OUT  requires [wire-007]
+2026-11-29T01:52:00.7641390+05:30 DEPENDENCY wire-009 NativeWire Battery_negative → Motor_B  requires [wire-008]
+2026-11-29T01:52:00.7641390+05:30 DEPENDENCY wire-010 NativeWire RUN_OUT → Motor_A  requires [wire-009]
+2026-11-29T01:52:00.7641390+05:30 DEPENDENCY official-evaluation VerifyObjective  →  level_33 requires [wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,wire-008,wire-009,wire-010]
+2026-11-29T01:52:35.8822147+05:30 STOP Load level | System.InvalidOperationException: Timed out waiting for active layout, circuit and native Wire Tool
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Wait (System.Func`1[TResult] ready, System.String phase, System.Int32 seconds) [0x00095] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:259 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.VerifyLevel (System.Int32 number, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkNativeWireCinematic performer, ProjectSpark.SparkV5.Pro.SparkAINativeSignalWirePort port, AAAUI.VFX.SignalWireBuilder builder, System.Reflection.FieldInfo seam, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawSourceDiscovery discovery, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification+Result result, System.Action`1[T] log) [0x00509] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:163 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Verify (System.Int32[] levels, System.Action`1[T] batchLog) [0x00402] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:101 
+2026-11-29T01:52:35.8832142+05:30 Blocked | 0/10 original-hand registrations | 0 verified controller actions | official 0/6 | Load level | Timed out waiting for active layout, circuit and native Wire Tool | Campaign checkpoint unchanged

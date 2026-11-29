@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using ProjectSpark.AdaptiveBody;
 using ProjectSpark.AI.Tutorial;
+using ProjectSpark.Circuit;
 using ProjectSpark.Gameplay;
 using ProjectSpark.Scanner;
 using Unity.Profiling;
@@ -57,6 +59,7 @@ namespace ProjectSpark.SparkV5.Pro
         [SerializeField, HideInInspector] private float bridgeRadius = 0.016f;
         [SerializeField, HideInInspector] private float bridgeActivationRatio = 1.12f;
         [SerializeField, HideInInspector] private bool showTelescopicSleeves;
+        [SerializeField, Min(0)] private int fullMobileVisualQualityLevel = 2;
         [SerializeField] private bool showMechanicalStages = true;
         [SerializeField, Range(3, 7)] private int stagesPerLimb = 5;
         [SerializeField, Range(0.008f, 0.045f)] private float baseSleeveRadius = 0.026f;
@@ -93,6 +96,8 @@ namespace ProjectSpark.SparkV5.Pro
             public Vector3 lastGripWorld;
             public bool hasGripSample;
             public Transform trackedTarget;
+            public Transform leadSource;
+            public float maximumLeadSpan;
             public Vector3 trackedLocalPoint, trackedWorldOffset;
             public bool useIndexTip;
             public float indexTravelSpeed;
@@ -102,9 +107,25 @@ namespace ProjectSpark.SparkV5.Pro
             public bool nativeGrip, hasWristSample;
             public Quaternion lastWrist;
             public Vector3 elbowPole, gripAim;
+            public Quaternion? heldPartRotation;
+            public bool spreadForPart;
             public float gripAperture, wristError, ikCorrection;
             public LimbMesh[] upperMeshes, lowerMeshes;
             public Transform allowedTerminalContact;
+            public Collider heldPartBody;
+            public Transform releaseContact;
+            public Collider[] colliders;
+            public Vector3 retreatWaypoint;
+            public bool hasRetreatWaypoint;
+            public Vector3 retreatContinuation;
+            public Vector3 retreatContinuationElbow;
+            public bool hasRetreatContinuation;
+            public Vector3 retreatElbowWaypoint;
+            public bool hasRetreatElbowWaypoint;
+            public bool pairedRetreat;
+            public bool checkedRetractionPlan;
+            public bool usePlannedWithdrawal;
+            public int retreatDetours;
             public bool ready;
         }
 
@@ -118,6 +139,7 @@ namespace ProjectSpark.SparkV5.Pro
         private readonly List<Arm> additionalRightRigs = new List<Arm>(5);
         private readonly List<Arm> additionalLeftRigs = new List<Arm>(5);
         private readonly RaycastHit[] collisionHits = new RaycastHit[48];
+        private readonly Collider[] restOverlaps = new Collider[48];
         // Four anatomical links: R upper/lower and L upper/lower.
         // Procedural structural parts only: never hand or finger clones.
         private sealed class MechanicalPart
@@ -131,10 +153,32 @@ namespace ProjectSpark.SparkV5.Pro
         private readonly MechanicalPart[] distalCouplers = new MechanicalPart[4];
         private Mesh sharedSleeveMesh;
         private Material materialGraphite, materialTitanium, materialAccent;
+        private bool animateJointEmission;
+        private float jointEmission;
+        private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
         private bool mechanismsReady;
         private bool rigReady;
+        private SparkAdaptiveBodyController adaptiveBody;
         private int lastAppliedFrame = -1;
+        private BoxCollider retractionTable;
+        internal int CompletedRightRetractions { get; private set; }
+        internal int TableRetractionSamples { get; private set; }
+        internal int TableRetractionPenetrations { get; private set; }
+        internal float MinimumRetractionClearance { get; private set; } = float.PositiveInfinity;
         internal const float MaximumPoseStepSeconds = .08f;
+        internal bool FasterBoardTravel { private get; set; }
+        internal bool PlanBoardWithdrawal { get; set; }
+        internal double PoseTime { get; private set; }
+        internal bool IsRightContactActive => arms[0].mode is ArmMode.Extending or ArmMode.Holding;
+        internal bool HasNativeCollisionConfiguration => checkArmCollision && obstructionLayers.value != 0 && armCollisionRadius > 0f;
+        internal void SetRightLeadEnvelope(Transform source, float maximumSpan)
+        {
+            arms[0].leadSource = source;
+            arms[0].maximumLeadSpan = maximumSpan;
+        }
+        internal bool OwnsPose(ManipulatorSide side) => isActiveAndEnabled && arms[(int)side].mode != ArmMode.Idle;
+        internal float RightContactSpeed => arms[0].indexTravelSpeed > 0f
+            ? Mathf.Min(extensionSpeed, arms[0].indexTravelSpeed) : extensionSpeed;
         public string LastError { get; private set; } = "Not initialized";
         public float MaximumReach => maximumReach;
         internal float RightNaturalLength => rigReady ? arms[0].naturalLength : 0f;
@@ -152,6 +196,7 @@ namespace ProjectSpark.SparkV5.Pro
                                 arms[1].mode == ArmMode.Extending || arms[1].mode == ArmMode.Holding;
         public bool IsBound => rigReady;
         public bool IsRightArmResting => arms[0].mode == ArmMode.Idle;
+        internal bool AreOriginalArmsResting => IsRightArmResting && arms[1].mode == ArmMode.Idle;
         internal float NativeGripTransitionSeconds => gripTransitionSeconds;
         internal bool NativeGripSettled => Mathf.Abs(arms[0].closure - arms[0].desiredClosure) < .005f;
         internal float NativeGripAimError => arms[0].wristError;
@@ -161,6 +206,7 @@ namespace ProjectSpark.SparkV5.Pro
             arms[0].gripError, arms[1].gripError, LastError);
         public float RightGripError => arms[0].gripError;
         public float LeftGripError => arms[1].gripError;
+        internal float VisualGripClosure(ManipulatorSide side) => arms[side == ManipulatorSide.Left ? 1 : 0].closure;
         public float ContactTolerance => precisionContactTolerance;
         public bool RightContactConfirmed => arms[0].mode == ArmMode.Holding && arms[0].gripError <= precisionContactTolerance;
         public bool LeftContactConfirmed => arms[1].mode == ArmMode.Holding && arms[1].gripError <= precisionContactTolerance;
@@ -187,10 +233,19 @@ namespace ProjectSpark.SparkV5.Pro
             return IsFinite(position);
         }
 
+        internal bool TrySampleRightContact(out Vector3 target, out Vector3 wrist, out Vector3 grip)
+        {
+            var arm = arms[0];
+            target = arm.goal;
+            wrist = arm.wrist ? arm.wrist.position : default;
+            return TryGetGripPosition(ManipulatorSide.Right, out grip);
+        }
+
         private void Awake()
         {
             if (!character) character = GetComponent<SparkProCharacter>();
             if (!executive) executive = GetComponent<SparkProExecutive>();
+            adaptiveBody = GetComponent<SparkAdaptiveBodyController>();
         }
         private void Start()
         {
@@ -249,6 +304,7 @@ namespace ProjectSpark.SparkV5.Pro
             a.shoulder = shoulder;
             a.elbow = elbow;
             a.wrist = wrist;
+            a.colliders = shoulder.GetComponentsInChildren<Collider>(true);
             a.elbowHomeLocal = elbow.localPosition;
             a.wristHomeLocal = wrist.localPosition;
             a.shoulderHomeRotation = shoulder.localRotation;
@@ -311,6 +367,23 @@ namespace ProjectSpark.SparkV5.Pro
             return arm.thumbTip && arm.indexTip && arm.gripJoints[0] && arm.gripJoints[8];
         }
 
+        internal void SetHeldPartRotation(Quaternion rotation)
+        {
+            if (IsRightContactActive) arms[0].heldPartRotation = rotation;
+        }
+
+        internal void SetHeldPartBody(Collider body)
+        {
+            if (IsRightContactActive) arms[0].heldPartBody = body;
+        }
+
+        internal bool SetPartGrip(float closure, float width)
+        {
+            if (!SetNativeGrip(closure, width, Vector3.zero)) return false;
+            arms[0].spreadForPart = true;
+            return true;
+        }
+
         internal void SampleNativeGrip(out float aperture, out float diameter, out float angle,
             out float extension, out float correction, out float retractionError)
         {
@@ -355,6 +428,30 @@ namespace ProjectSpark.SparkV5.Pro
             PoseGrip(arm, arm.closure);
             if (!arm.thumbTip || !arm.indexTip) return;
             float aperture = Vector3.Distance(arm.thumbTip.position, arm.indexTip.position);
+            if (arm.spreadForPart)
+            {
+                float partAperture = arm.cableDiameter + .022f * (1f - arm.closure);
+                var thumbJoint = arm.gripJoints[8];
+                var indexJoint = arm.gripJoints[0];
+                if (thumbJoint && indexJoint && aperture > .0001f)
+                {
+                    Quaternion thumbStart = thumbJoint.rotation;
+                    Quaternion indexStart = indexJoint.rotation;
+                    for (int pass = 0; pass < 4; pass++)
+                    {
+                        Vector3 axis = arm.indexTip.position - arm.thumbTip.position;
+                        float difference = partAperture - axis.magnitude;
+                        if (difference < .0005f) break;
+                        Vector3 outward = axis.normalized;
+                        SpreadFinger(thumbJoint, arm.thumbTip, thumbStart, -outward * (.65f * difference));
+                        difference = partAperture - Vector3.Distance(arm.thumbTip.position, arm.indexTip.position);
+                        if (difference > .0005f)
+                            SpreadFinger(indexJoint, arm.indexTip, indexStart, outward * difference);
+                    }
+                }
+                arm.gripAperture = Vector3.Distance(arm.thumbTip.position, arm.indexTip.position);
+                return;
+            }
             if (aperture < arm.cableDiameter && arm.closure > 0f)
             {
                 // Limit opposing distal pivots against the visible lead
@@ -371,6 +468,15 @@ namespace ProjectSpark.SparkV5.Pro
                 aperture = Vector3.Distance(arm.thumbTip.position, arm.indexTip.position);
             }
             arm.gripAperture = aperture;
+        }
+
+        private static void SpreadFinger(Transform pivot, Transform tip, Quaternion start, Vector3 adjustment)
+        {
+            if (!pivot || !tip || pivot == tip || adjustment.sqrMagnitude < .00000001f) return;
+            Vector3 span = tip.position - pivot.position;
+            if (span.sqrMagnitude < .00000001f) return;
+            Quaternion target = Quaternion.FromToRotation(span, span + adjustment) * pivot.rotation;
+            pivot.rotation = Quaternion.RotateTowards(start, target, 40f);
         }
 
         private static LimbMesh[] CaptureOriginalMeshes(Transform joint, Transform nextJoint)
@@ -426,18 +532,26 @@ namespace ProjectSpark.SparkV5.Pro
 
         private bool SafetyAllowsReach()
         {
+            if (adaptiveBody && adaptiveBody.Mode == SparkAdaptiveBodyController.BodyMode.EmergencyStop)
+            { LastError = "Spark's original arms are held by the emergency stop"; return false; }
             if (executive && executive.ExamMode) { LastError = "Independent exam mode forbids AI-assisted extending"; return false; }
             if (character && character.WarningActive) { LastError = "Spark's character safety warning is active"; return false; }
             return true;
         }
+
+        private static bool WithinLeadEnvelope(Arm arm, Vector3 grip) => !arm.leadSource ||
+            (grip - arm.leadSource.position).sqrMagnitude <= arm.maximumLeadSpan * arm.maximumLeadSpan;
         public bool CanReachFrom(Vector3 shoulderWorld, Vector3 targetWorld)
         {
             return CanReachFromInternal(shoulderWorld, targetWorld, null);
         }
 
         internal bool CanReachCinematicFrom(Vector3 shoulderWorld, Transform contact) =>
+            CanReachCinematicFrom(shoulderWorld, contact, Vector3.zero);
+
+        internal bool CanReachCinematicFrom(Vector3 shoulderWorld, Transform contact, Vector3 offset) =>
             contact && contact.gameObject.activeInHierarchy && BindRig() &&
-            CanReachFromInternal(shoulderWorld, contact.position, contact);
+            CanReachFromInternal(shoulderWorld, contact.position + offset, contact);
 
         internal bool CanPressFrom(Vector3 shoulderWorld, Transform control, Vector3 localPoint, Vector3 offset) =>
             control && control.gameObject.activeInHierarchy && BindRig() && arms[0].indexTip &&
@@ -460,7 +574,8 @@ namespace ProjectSpark.SparkV5.Pro
             return true;
         }
 
-        private bool CanReachFromInternal(Vector3 shoulderWorld, Vector3 targetWorld, Transform contact)
+        private bool CanReachFromInternal(Vector3 shoulderWorld, Vector3 targetWorld, Transform contact,
+            Collider heldBody = null)
         {
             if (!IsFinite(shoulderWorld) || !IsFinite(targetWorld)) { LastError = "Non-finite target position"; return false; }
             Vector3 delta = targetWorld - shoulderWorld;
@@ -479,7 +594,7 @@ namespace ProjectSpark.SparkV5.Pro
             for (int i = 0; i < hits; i++)
             {
                 Collider c = collisionHits[i].collider;
-                if (!c || c.transform.IsChildOf(transform)) continue;
+                if (!c || c == heldBody || c.transform.IsChildOf(transform)) continue;
                 // Some resistor sockets have a separate, oversized scanner
                 // selection box over a disabled mesh. Keep it pickable without
                 // treating the invisible envelope as solid arm geometry.
@@ -572,6 +687,21 @@ namespace ProjectSpark.SparkV5.Pro
             return true;
         }
 
+        internal bool TryReachCinematicGrip(Transform contact, Vector3 offset)
+        {
+            if (!contact || !contact.gameObject.activeInHierarchy || !BindRig() || !IsRightArmResting) return false;
+            var arm = arms[0];
+            Vector3 point = contact.position + offset;
+            if (!CanReachFromInternal(arm.shoulder.position, point, contact)) return false;
+            arm.trackedTarget = arm.allowedTerminalContact = contact;
+            arm.trackedWorldOffset = offset;
+            arm.goal = point;
+            arm.gripError = Vector3.Distance(GripWorld(arm), point);
+            arm.mode = ArmMode.Extending;
+            lastAppliedFrame = -1;
+            return true;
+        }
+
         public bool TryReachTerminal(string id, ManipulatorSide side = ManipulatorSide.Right)
         {
             if (!executive || !executive.ActiveLevelManager)
@@ -620,7 +750,13 @@ namespace ProjectSpark.SparkV5.Pro
                 (arms[0].mode != ArmMode.Extending && arms[0].mode != ArmMode.Holding))
             { LastError = "Right original hand is not holding a native wire"; return false; }
             Arm a = arms[0];
-            if (!CanReachFromInternal(a.shoulder.position, contact.position + offset, contact)) return false;
+            if (!WithinLeadEnvelope(a, contact.position + offset))
+            {
+                LastError = $"Grip target needs {Vector3.Distance(a.leadSource.position, contact.position + offset):F3} m; " +
+                    $"the selected lead allows {a.maximumLeadSpan:F3} m including extension.";
+                return false;
+            }
+            if (!CanReachFromInternal(a.shoulder.position, contact.position + offset, contact, a.heldPartBody)) return false;
             a.trackedTarget = contact;
             a.allowedTerminalContact = contact;
             a.trackedWorldOffset = offset;
@@ -658,6 +794,7 @@ namespace ProjectSpark.SparkV5.Pro
             using var profile = PoseMarker.Auto();
             lastAppliedFrame = Time.frameCount;
             float dt = Mathf.Clamp(Time.unscaledDeltaTime, 0f, MaximumPoseStepSeconds);
+            PoseTime += dt;
             Apply(arms[0], dt, "R");
             Apply(arms[1], dt, "L");
             if (synchronizeAllRigCopies)
@@ -667,7 +804,7 @@ namespace ProjectSpark.SparkV5.Pro
                 for (int i = 0; i < additionalLeftRigs.Count; i++)
                     ApplySiblingRig(additionalLeftRigs[i], arms[1], dt, "L");
             }
-            RefreshMechanicalStages();
+            RefreshMechanicalStages(dt);
         }
 
         private void ApplySiblingRig(Arm sibling, Arm source, float dt, string side)
@@ -687,6 +824,9 @@ namespace ProjectSpark.SparkV5.Pro
             sibling.desiredClosure = source.desiredClosure;
             sibling.cableDiameter = source.cableDiameter;
             sibling.gripAim = source.gripAim;
+            sibling.heldPartRotation = source.heldPartRotation;
+            sibling.spreadForPart = source.spreadForPart;
+            sibling.heldPartBody = source.heldPartBody;
             sibling.allowedTerminalContact = source.allowedTerminalContact;
             // Use each LOD's actual original wrist/mesh, never spawn a replacement hand.
             if (source.mode == ArmMode.Retracting) sibling.mode = ArmMode.Retracting;
@@ -700,58 +840,52 @@ namespace ProjectSpark.SparkV5.Pro
 
         private void Apply(Arm a, float dt, string side)
         {
-            if (!a.ready || a.mode == ArmMode.Idle) return;
+            if (!a.ready || !a.shoulder || !a.elbow || !a.wrist || a.mode == ArmMode.Idle) return;
             if (a.mode == ArmMode.Retracting)
             {
-                a.elbow.localPosition = Vector3.MoveTowards(a.elbow.localPosition,
-                    a.elbowHomeLocal, retractionSpeed * dt);
-                a.wrist.localPosition = Vector3.MoveTowards(a.wrist.localPosition,
-                    a.wristHomeLocal, retractionSpeed * dt);
-                float rotationStep = Mathf.Clamp01(4f * dt);
-                a.shoulder.localRotation = Quaternion.Slerp(a.shoulder.localRotation,
-                    a.shoulderHomeRotation, rotationStep);
-                a.elbow.localRotation = Quaternion.Slerp(a.elbow.localRotation,
-                    a.elbowHomeRotation, rotationStep);
-                a.wrist.localRotation = Quaternion.Slerp(a.wrist.localRotation,
-                    a.wristHomeRotation, rotationStep);
-                if ((a.elbow.localPosition - a.elbowHomeLocal).sqrMagnitude < 0.00001f &&
-                    (a.wrist.localPosition - a.wristHomeLocal).sqrMagnitude < 0.00001f)
-                {
-                    a.elbow.localPosition = a.elbowHomeLocal;
-                    a.wrist.localPosition = a.wristHomeLocal;
-                    a.shoulder.localRotation = a.shoulderHomeRotation;
-                    a.elbow.localRotation = a.elbowHomeRotation;
-                    a.wrist.localRotation = a.wristHomeRotation;
-                    a.mode = ArmMode.Idle;
-                    a.gripError = 0f;
-                    RestoreOriginalLimbMeshes(a);
-                    return;
-                }
-                UpdateOriginalLimbMeshes(a);
+                ApplyRetraction(a, dt);
                 return;
             }
             if (a.trackedTarget)
             {
                 a.goal = a.trackedTarget.TransformPoint(a.trackedLocalPoint) + a.trackedWorldOffset;
-                if (!CanReachFromInternal(a.shoulder.position, a.goal, a.allowedTerminalContact))
+                if (!CanReachFromInternal(a.shoulder.position, a.goal, a.allowedTerminalContact, a.heldPartBody))
                 { Retract(a, false); return; }
             }
             if (!SafetyAllowsReach() || (checkArmCollision &&
-                !CanReachFromInternal(a.shoulder.position, a.goal, a.allowedTerminalContact)))
+                !CanReachFromInternal(a.shoulder.position, a.goal, a.allowedTerminalContact, a.heldPartBody)))
             { Retract(a, false); return; }
             if (a.nativeGrip) ApplyNativeGrip(a, dt);
             // The original hand/finger contact drives the end effector; the wrist
             // is translated by the difference between grip and target. This fixes
             // the v18.2 false success where the wrist was close but fingers were not.
             float speed = a.indexTravelSpeed > 0f ? Mathf.Min(extensionSpeed, a.indexTravelSpeed) : extensionSpeed;
-            float step = Mathf.Max(0f, speed * dt);
+            // Keep the original maximum distance per pose sample. Explicit
+            // contact strokes and the existing retraction use their own pace.
+            float travelTime = FasterBoardTravel && side == "R" && a.indexTravelSpeed <= 0f
+                ? Mathf.Min(MaximumPoseStepSeconds, dt * 1.25f)
+                : dt;
+            float step = Mathf.Max(0f, speed * travelTime);
             Vector3 previousGrip = a.hasGripSample ? a.lastGripWorld : GripWorld(a);
-            Vector3 nextGrip = Vector3.MoveTowards(previousGrip, a.goal, step);
+            Vector3 target = a.nativeGrip && a.trackedTarget ? ContactTargetAroundShoulder(a, previousGrip) : a.goal;
+            Vector3 nextGrip = Vector3.MoveTowards(previousGrip, target, step);
+            if (!WithinLeadEnvelope(a, nextGrip))
+            {
+                LastError = $"The original grip needs {Vector3.Distance(a.leadSource.position, nextGrip):F3} m; " +
+                    $"the selected lead allows {a.maximumLeadSpan:F3} m including extension.";
+                Retract(a, false);
+                return;
+            }
             Vector3 desiredWrist = a.wrist.position + (nextGrip - GripWorld(a));
             Vector3 displacement = desiredWrist - a.shoulder.position;
             float distance = displacement.magnitude;
             if (distance < 0.04f || !IsFinite(a.goal) || !IsFinite(desiredWrist))
-            { Retract(a, false); return; }
+            {
+                LastError = distance < .04f ? "Wrist motion entered the original shoulder joint clearance." :
+                    "The original hand pose became non-finite.";
+                Retract(a, false);
+                return;
+            }
             Vector3 dir = displacement / distance;
             float bend = Mathf.Min(elbowBend, distance * 0.08f);
             Vector3 pole = Vector3.ProjectOnPlane(-transform.up, dir).normalized;
@@ -794,14 +928,14 @@ namespace ProjectSpark.SparkV5.Pro
                 Vector3 aim = a.gripAim.sqrMagnitude > .001f ? a.gripAim : nextGrip - a.shoulder.position;
                 if (palm.sqrMagnitude > .000001f && aim.sqrMagnitude > .000001f)
                 {
-                    Quaternion desired = Quaternion.FromToRotation(basis * palm, aim) * basis;
+                    Quaternion desired = a.heldPartRotation ?? Quaternion.FromToRotation(basis * palm, aim) * basis;
                     a.wrist.rotation = Quaternion.RotateTowards(basis, desired, gripWristSpeed * dt);
                     a.wristError = Vector3.Angle(a.wrist.rotation * palm, aim);
                     a.lastWrist = a.wrist.rotation;
                     a.hasWristSample = true;
                 }
             }
-            if ((alignWristTowardContact || a.useIndexTip) && a.trackedTarget)
+            if (!a.heldPartRotation.HasValue && (alignWristTowardContact || a.useIndexTip) && a.trackedTarget)
             {
                 Vector3 handDirection = GripWorld(a) - a.wrist.position;
                 Vector3 targetDirection = a.useIndexTip ? -transform.up : a.goal - a.wrist.position;
@@ -815,6 +949,31 @@ namespace ProjectSpark.SparkV5.Pro
             Vector3 correction = nextGrip - GripWorld(a);
             a.ikCorrection = correction.magnitude;
             a.wrist.position += correction;
+            if (a.nativeGrip)
+            {
+                // Wrist rotation changes the finger offset after the trajectory
+                // check. Keep that correction outside the physical shoulder.
+                Vector3 clearanceOffset = a.wrist.position - a.shoulder.position;
+                const float correctedClearance = .05f;
+                if (clearanceOffset.sqrMagnitude < correctedClearance * correctedClearance)
+                {
+                    Vector3 safeWrist = a.shoulder.position +
+                        (clearanceOffset.sqrMagnitude > .000001f ? clearanceOffset.normalized : dir) * correctedClearance;
+                    Vector3 safeGrip = GripWorld(a) + safeWrist - a.wrist.position;
+                    if (!WithinLeadEnvelope(a, safeGrip))
+                    {
+                        // Retain the previously verified fingertip sample when this
+                        // correction would take the attached lead beyond its reach.
+                        a.wrist.position += previousGrip - GripWorld(a);
+                        LastError = "No wrist correction fits both the shoulder clearance and the attached lead.";
+                        Retract(a, false);
+                        return;
+                    }
+                    if (!CanReachFromInternal(a.shoulder.position, safeGrip, a.allowedTerminalContact, a.heldPartBody))
+                    { Retract(a, false); return; }
+                    a.wrist.position = safeWrist;
+                }
+            }
             Vector3 measuredGrip = GripWorld(a);
             a.lastGripWorld = measuredGrip;
             a.hasGripSample = true;
@@ -824,15 +983,591 @@ namespace ProjectSpark.SparkV5.Pro
                 ? ArmMode.Holding : ArmMode.Extending;
             UpdateOriginalLimbMeshes(a);
         }
+
+        private Vector3 ContactTargetAroundShoulder(Arm arm, Vector3 grip)
+        {
+            Vector3 target = arm.goal;
+            Vector3 shoulder = arm.shoulder.position;
+            Vector3 offset = GripWorld(arm) - arm.wrist.position;
+            Vector3 from = grip - offset;
+            Vector3 to = arm.goal - offset;
+            const float clearance = .065f;
+            if (DistanceToSegmentSquared(shoulder, from, to) >= clearance * clearance) return target;
+
+            Vector3 direction = (to - from).normalized;
+            if (direction.sqrMagnitude < .5f || (to - shoulder).sqrMagnitude < clearance * clearance)
+                return target;
+            Vector3 startRadius = from - shoulder;
+            if (startRadius.sqrMagnitude < clearance * clearance && startRadius.sqrMagnitude > .000001f)
+            {
+                // A changing finger offset can put the current commanded wrist
+                // inside the preferred margin. Retreat radially before the turn.
+                Vector3 retreat = shoulder + startRadius.normalized * .14f + offset;
+                if (WithinLeadEnvelope(arm, retreat) &&
+                    CanReachFromInternal(shoulder, retreat, arm.allowedTerminalContact, arm.heldPartBody)) return retreat;
+            }
+            Vector3 side = Vector3.ProjectOnPlane(transform.up, direction).normalized;
+            if (side.sqrMagnitude < .5f) side = Vector3.ProjectOnPlane(transform.right, direction).normalized;
+            float best = float.PositiveInfinity;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 radial = Quaternion.AngleAxis(i * 45f, direction) * side;
+                Vector3 wrist = shoulder + radial * .16f;
+                if (DistanceToSegmentSquared(shoulder, from, wrist) < clearance * clearance ||
+                    DistanceToSegmentSquared(shoulder, wrist, to) < clearance * clearance) continue;
+                Vector3 hand = wrist + offset;
+                float route = Vector3.Distance(from, wrist) + Vector3.Distance(wrist, to);
+                if (route >= best || !WithinLeadEnvelope(arm, hand) ||
+                    !CanReachFromInternal(shoulder, hand, arm.allowedTerminalContact, arm.heldPartBody)) continue;
+                best = route;
+                target = hand;
+            }
+            // A tight proposed detour may be unsuitable. The ordinary native
+            // target and per-pose shoulder clearance still apply in that case.
+            return target;
+        }
+
+        private static float DistanceToSegmentSquared(Vector3 point, Vector3 from, Vector3 to)
+        {
+            Vector3 direction = to - from;
+            float length = direction.sqrMagnitude;
+            float t = length > .000001f ? Mathf.Clamp01(Vector3.Dot(point - from, direction) / length) : 0f;
+            return (point - (from + direction * t)).sqrMagnitude;
+        }
+
+        internal void BindRetractionTable(SparkWorkbenchNavigation workbench)
+        {
+            if (workbench && workbench.TryGetTabletop(out var table)) retractionTable = table;
+        }
+
+        internal void ResetRetractionAudit()
+        {
+            CompletedRightRetractions = TableRetractionSamples = TableRetractionPenetrations = 0;
+            MinimumRetractionClearance = float.PositiveInfinity;
+        }
+
+        internal bool RetractAfterFixedReach(Transform contact)
+        {
+            if (!BindRig() || !IsRightArmResting || !contact) return false;
+            var arm = arms[0];
+            arm.mode = ArmMode.Holding;
+            arm.allowedTerminalContact = contact;
+            RetractRight();
+            return arm.mode == ArmMode.Retracting;
+        }
+
+        private void ApplyRetraction(Arm arm, float dt)
+        {
+            // World-space joint translations are independent of parent rotation.
+            // Rotating a still-extended local link can swing its wrist metres.
+            var parent = arm.shoulder.parent;
+            Matrix4x4 elbowHome = ElbowRestMatrix(arm);
+            Vector3 elbowGoal = elbowHome.GetColumn(3);
+            Vector3 wristGoal = elbowHome.MultiplyPoint3x4(arm.wristHomeLocal);
+            Vector3 elbowStart = arm.elbow.position;
+            Vector3 wristStart = arm.wrist.position;
+            Vector3 shoulder = arm.shoulder.position;
+            Quaternion shoulderStart = arm.shoulder.rotation;
+            Quaternion elbowRotationStart = arm.elbow.rotation;
+            Quaternion wristRotationStart = arm.wrist.rotation;
+            Quaternion shoulderGoal = parent.rotation * arm.shoulderHomeRotation;
+            Quaternion elbowRotationGoal = shoulderGoal * arm.elbowHomeRotation;
+            Quaternion wristRotationGoal = elbowRotationGoal * arm.wristHomeRotation;
+            float step = retractionSpeed * dt;
+            float angularStep = 240f * dt;
+            Quaternion wristRotation = Quaternion.RotateTowards(wristRotationStart, wristRotationGoal, angularStep);
+            Vector3 thumbStart = arm.thumbTip ? arm.thumbTip.position : wristStart;
+            Vector3 indexStart = arm.indexTip ? arm.indexTip.position : wristStart;
+            Quaternion wristDelta = wristRotation * Quaternion.Inverse(wristRotationStart);
+            Vector3 obstructionNormal = Vector3.zero;
+            Vector3 up = retractionTable ? retractionTable.transform.up : Vector3.up;
+            bool audit = arm == arms[0] && retractionTable;
+            if (audit) RecordRetractionClearance(arm, arm.shoulder.position, elbowStart, wristStart, thumbStart, indexStart);
+
+            bool TryStep(Vector3 elbow, Vector3 wrist, Quaternion rotation)
+            {
+                Quaternion delta = rotation == wristRotation ? wristDelta :
+                    rotation * Quaternion.Inverse(wristRotationStart);
+                Vector3 thumb = wrist + delta * (thumbStart - wristStart);
+                Vector3 index = wrist + delta * (indexStart - wristStart);
+                // Joint axes sweep inside the convex hull of the old and new
+                // segment endpoints. The tip margin also bounds the rotation arc.
+                float tipMargin = Mathf.Max((thumbStart - wristStart).magnitude, (indexStart - wristStart).magnitude) *
+                    (1f - Mathf.Cos(Quaternion.Angle(wristRotationStart, rotation) * Mathf.Deg2Rad * .5f));
+                if (TableClearance(shoulder, elbow, wrist, thumb, index) < tipMargin)
+                { LastError = $"Retraction candidate crosses tabletop clearance at wrist {wrist:F3}."; return false; }
+                if (!RetreatPointClear(elbowStart, elbow, arm.releaseContact, out obstructionNormal) ||
+                    !RetreatPointClear(wristStart, wrist, arm.releaseContact, out obstructionNormal) ||
+                    !RetreatPointClear(thumbStart, thumb, arm.releaseContact, out obstructionNormal) ||
+                    !RetreatPointClear(indexStart, index, arm.releaseContact, out obstructionNormal)) return false;
+                arm.shoulder.rotation = Quaternion.RotateTowards(shoulderStart, shoulderGoal, angularStep);
+                arm.elbow.SetPositionAndRotation(elbow, Quaternion.RotateTowards(elbowRotationStart, elbowRotationGoal, angularStep));
+                arm.wrist.SetPositionAndRotation(wrist, rotation);
+                if (HasArmTableOverlap(arm))
+                {
+                    arm.shoulder.rotation = shoulderStart;
+                    arm.elbow.SetPositionAndRotation(elbowStart, elbowRotationStart);
+                    arm.wrist.SetPositionAndRotation(wristStart, wristRotationStart);
+                    LastError = "An original arm collider overlaps the live tabletop.";
+                    return false;
+                }
+                return true;
+            }
+
+            if (arm.usePlannedWithdrawal && !arm.checkedRetractionPlan)
+            {
+                arm.checkedRetractionPlan = true;
+                if (Sweep(elbowStart, wristStart, elbowGoal, wristGoal, true)) arm.pairedRetreat = true;
+                else if (TryPlanWithdrawal(up, out var first, out var firstElbow, out var second, out var secondElbow))
+                    SetPairedDetour(first, firstElbow, second, secondElbow);
+            }
+
+            var nextElbow = arm.hasRetreatElbowWaypoint
+                ? Vector3.MoveTowards(elbowStart, arm.retreatElbowWaypoint, step)
+                : arm.hasRetreatWaypoint ? elbowStart : Vector3.MoveTowards(elbowStart, elbowGoal, step);
+            var nextWrist = Vector3.MoveTowards(wristStart, arm.hasRetreatWaypoint ? arm.retreatWaypoint : wristGoal, step);
+            if (arm.pairedRetreat)
+            {
+                Vector3 elbowEnd = arm.hasRetreatWaypoint ? arm.retreatElbowWaypoint : elbowGoal;
+                Vector3 wristEnd = arm.hasRetreatWaypoint ? arm.retreatWaypoint : wristGoal;
+                float rotationFraction = 1f;
+                float angle = Quaternion.Angle(wristRotationStart, wristRotationGoal);
+                if (!arm.hasRetreatWaypoint && angle > angularStep) rotationFraction = angularStep / angle;
+                float progress = PairStep(elbowEnd, wristEnd, out nextElbow, out nextWrist, rotationFraction);
+                if (!arm.hasRetreatWaypoint)
+                {
+                    wristRotation = Quaternion.Slerp(wristRotationStart, wristRotationGoal, progress);
+                    wristDelta = wristRotation * Quaternion.Inverse(wristRotationStart);
+                }
+            }
+            bool advanced = TryStep(nextElbow, nextWrist, arm.hasRetreatWaypoint ? wristRotationStart : wristRotation);
+            if (!advanced && !arm.hasRetreatWaypoint && (nextWrist - wristStart).sqrMagnitude > .000001f &&
+                Quaternion.Angle(wristRotation, wristRotationStart) > .1f)
+            {
+                // Withdraw the fingers without turning into the side of a
+                // pin. The rest rotation can follow outside the fixture.
+                advanced = TryStep(nextElbow, nextWrist, wristRotationStart);
+            }
+            if (!advanced && !arm.hasRetreatWaypoint && obstructionNormal.sqrMagnitude > .5f)
+            {
+                // Preserve motion towards rest along the obstacle face while
+                // the hand clears its edge. All four probes still sweep.
+                Vector3 tangent = Vector3.ProjectOnPlane(nextWrist - wristStart, obstructionNormal);
+                if (tangent.sqrMagnitude > .000001f)
+                    advanced = TryStep(elbowStart, wristStart + tangent, wristRotationStart);
+            }
+            if (!advanced)
+            {
+                arm.hasRetreatWaypoint = false;
+                arm.hasRetreatContinuation = false;
+                arm.hasRetreatElbowWaypoint = false;
+                arm.pairedRetreat = false;
+                Vector3 side = Vector3.ProjectOnPlane(wristGoal - wristStart, up).normalized;
+                if (side.sqrMagnitude < .5f) side = Vector3.ProjectOnPlane(transform.right, up).normalized;
+                Vector3 away = obstructionNormal.normalized;
+                if (arm.retreatDetours >= 4)
+                {
+                    LastError += $" The bounded detour search reached its limit at wrist {wristStart:F3}.";
+                    return;
+                }
+                if (arm.usePlannedWithdrawal &&
+                    TryPlanWithdrawal(up, out var first, out var firstElbow, out var second, out var secondElbow))
+                {
+                    PairStep(firstElbow, first, out var elbow, out var wrist);
+                    if (TryStep(elbow, wrist, wristRotationStart))
+                        SetPairedDetour(first, firstElbow, second, secondElbow);
+                }
+                if (!arm.hasRetreatWaypoint && arm.usePlannedWithdrawal && Vector3.Dot(obstructionNormal, up) > .5f)
+                {
+                    // The bent elbow may meet the board before the already-raised wrist.
+                    // Lift it independently and hold the fingers fixed while clearing the face.
+                    Vector3 raised = elbowStart + up * .16f;
+                    if (RetreatPointClear(elbowStart, raised, arm.releaseContact, out _) &&
+                        TryStep(Vector3.MoveTowards(elbowStart, raised, step), wristStart, wristRotationStart))
+                    {
+                        arm.retreatElbowWaypoint = raised;
+                        arm.hasRetreatElbowWaypoint = true;
+                        arm.retreatWaypoint = wristStart;
+                        arm.hasRetreatWaypoint = true;
+                        arm.retreatDetours++;
+                        Debug.Log($"[Spark board motion] Raising the original elbow to {raised:F3} before folding.", this);
+                    }
+                }
+                // Prefer lifting above the fixture. A horizontal retreat can
+                // leave a housing between the hand and its resting pose.
+                // An overhanging pin may instead require a shallow descent
+                // while clearing its edge. The tabletop sweep still applies.
+                int candidateCount = Vector3.Dot(away, up) < -.5f ? 27 : 19;
+                for (int candidate = 0; !arm.hasRetreatWaypoint && candidate < candidateCount; candidate++)
+                {
+                    Vector3 direction = candidate switch
+                    {
+                        0 => up,
+                        1 => (away + up).normalized,
+                        2 => away,
+                        _ => (Quaternion.AngleAxis(((candidate - 3) % 8) * 45f, up) * side +
+                            (candidate >= 19 ? -.12f : candidate >= 11 ? .6f : 0f) * up).normalized
+                    };
+                    if (direction.sqrMagnitude < .5f) continue;
+                    Vector3 end = wristStart + direction * .22f;
+                    if (!ClearWithdrawal(end))
+                    {
+                        // A shallow exit can fit between a pin and the table
+                        // when a normal clearance step cannot.
+                        end = wristStart + direction * .085f;
+                        if (!ClearWithdrawal(end)) continue;
+                    }
+                    if (!TryStep(elbowStart, Vector3.MoveTowards(wristStart, end, step), wristRotationStart)) continue;
+                    arm.retreatWaypoint = end;
+                    arm.hasRetreatWaypoint = true;
+                    arm.retreatDetours++;
+                    break;
+                }
+                if (!arm.hasRetreatWaypoint)
+                    return;
+            }
+            if (arm.hasRetreatElbowWaypoint && (arm.elbow.position - arm.retreatElbowWaypoint).sqrMagnitude < .000004f)
+                arm.hasRetreatElbowWaypoint = false;
+            if (arm.hasRetreatWaypoint && !arm.hasRetreatElbowWaypoint &&
+                (!arm.pairedRetreat || (arm.elbow.position - arm.retreatElbowWaypoint).sqrMagnitude < .000004f) &&
+                (arm.wrist.position - arm.retreatWaypoint).sqrMagnitude < .000004f)
+            {
+                arm.hasRetreatWaypoint = arm.hasRetreatContinuation;
+                arm.retreatWaypoint = arm.retreatContinuation;
+                arm.retreatElbowWaypoint = arm.retreatContinuationElbow;
+                arm.hasRetreatContinuation = false;
+            }
+            if (audit) RecordRetractionClearance(arm, arm.shoulder.position, arm.elbow.position,
+                arm.wrist.position, arm.thumbTip ? arm.thumbTip.position : arm.wrist.position,
+                arm.indexTip ? arm.indexTip.position : arm.wrist.position);
+            if ((arm.elbow.position - elbowGoal).sqrMagnitude < .000001f &&
+                (arm.wrist.position - wristGoal).sqrMagnitude < .000001f &&
+                Quaternion.Angle(arm.shoulder.rotation, shoulderGoal) < .1f &&
+                Quaternion.Angle(arm.elbow.rotation, elbowRotationGoal) < .1f &&
+                Quaternion.Angle(arm.wrist.rotation, wristRotationGoal) < .1f)
+            {
+                arm.shoulder.localRotation = arm.shoulderHomeRotation;
+                arm.elbow.SetLocalPositionAndRotation(arm.elbowHomeLocal, arm.elbowHomeRotation);
+                arm.wrist.SetLocalPositionAndRotation(arm.wristHomeLocal, arm.wristHomeRotation);
+                arm.mode = ArmMode.Idle;
+                arm.gripError = 0f;
+                arm.releaseContact = null;
+                if (audit) CompletedRightRetractions++;
+                RestoreOriginalLimbMeshes(arm);
+            }
+            else UpdateOriginalLimbMeshes(arm);
+
+            void SetPairedDetour(Vector3 first, Vector3 firstElbow, Vector3 second, Vector3 secondElbow)
+            {
+                arm.retreatWaypoint = first;
+                arm.retreatElbowWaypoint = firstElbow;
+                arm.retreatContinuation = second;
+                arm.retreatContinuationElbow = secondElbow;
+                arm.pairedRetreat = arm.hasRetreatContinuation = arm.hasRetreatWaypoint = true;
+                arm.retreatDetours++;
+                Debug.Log($"[Spark board motion] Planned original-arm withdrawal via wrist {first:F3}, {second:F3}; elbow {firstElbow:F3}, {secondElbow:F3}.", this);
+            }
+
+            float PairStep(Vector3 elbowEnd, Vector3 wristEnd, out Vector3 elbow, out Vector3 wrist, float maxFraction = 1f)
+            {
+                float distance = Mathf.Max(Vector3.Distance(elbowStart, elbowEnd), Vector3.Distance(wristStart, wristEnd));
+                float fraction = Mathf.Min(maxFraction, distance > step ? step / distance : 1f);
+                elbow = Vector3.Lerp(elbowStart, elbowEnd, fraction);
+                wrist = Vector3.Lerp(wristStart, wristEnd, fraction);
+                return fraction;
+            }
+
+            bool TryPlanWithdrawal(Vector3 up, out Vector3 first, out Vector3 firstElbow,
+                out Vector3 second, out Vector3 secondElbow)
+            {
+                first = firstElbow = second = secondElbow = default;
+                Vector3 travel = Vector3.ProjectOnPlane(wristGoal - wristStart, up);
+                Vector3 side = Vector3.Cross(up, travel.sqrMagnitude > .001f ? travel.normalized : transform.forward).normalized;
+                float best = float.PositiveInfinity;
+                for (int i = 0; i < 50; i++)
+                {
+                    float rise = .14f + (i % 25 / 5) * .15f;
+                    float offset = (i % 5) switch { 1 => .15f, 2 => -.15f, 3 => .30f, 4 => -.30f, _ => 0f };
+                    Vector3 lift = wristStart + up * rise + side * offset;
+                    float bridgeHeight = Mathf.Max(Vector3.Dot(wristStart, up), Vector3.Dot(wristGoal, up)) + rise;
+                    Vector3 overHome = wristGoal + up * (bridgeHeight - Vector3.Dot(wristGoal, up)) + side * offset;
+                    float elbowLift = i < 25 ? 0f : rise * .65f;
+                    Vector3 liftedElbow = elbowStart + up * elbowLift;
+                    Vector3 elbowBridge = i < 25 ? liftedElbow : elbowGoal + up * elbowLift;
+                    float cost = Vector3.Distance(wristStart, lift) + Vector3.Distance(lift, overHome) +
+                        Vector3.Distance(overHome, wristGoal) + elbowLift;
+                    if (cost >= best || !Sweep(elbowStart, wristStart, liftedElbow, lift, false) ||
+                        !Sweep(liftedElbow, lift, elbowBridge, overHome, false) ||
+                        !Sweep(elbowBridge, overHome, elbowGoal, wristGoal, true)) continue;
+                    first = lift;
+                    firstElbow = liftedElbow;
+                    second = overHome;
+                    secondElbow = elbowBridge;
+                    best = cost;
+                }
+                return !float.IsPositiveInfinity(best);
+            }
+
+            bool Sweep(Vector3 fromElbow, Vector3 fromWrist, Vector3 toElbow, Vector3 toWrist, bool returnHome)
+            {
+                Vector3 thumbOffset = thumbStart - wristStart, indexOffset = indexStart - wristStart;
+                Vector3 priorElbow = fromElbow, priorWrist = fromWrist;
+                Vector3 priorThumb = fromWrist + thumbOffset, priorIndex = fromWrist + indexOffset;
+                int samples = returnHome ? 8 : 1;
+                for (int i = 1; i <= samples; i++)
+                {
+                    float progress = (float)i / samples;
+                    Vector3 elbow = Vector3.Lerp(fromElbow, toElbow, progress);
+                    Vector3 wrist = Vector3.Lerp(fromWrist, toWrist, progress);
+                    Quaternion delta = returnHome ? Quaternion.Slerp(Quaternion.identity,
+                        wristRotationGoal * Quaternion.Inverse(wristRotationStart), progress) : Quaternion.identity;
+                    Vector3 thumb = wrist + delta * thumbOffset, index = wrist + delta * indexOffset;
+                    if (Vector3.Distance(shoulder, elbow) + Vector3.Distance(elbow, wrist) >
+                        Mathf.Max(maximumReach, Vector3.Distance(shoulder, elbowStart) + Vector3.Distance(elbowStart, wristStart)) ||
+                        TableClearance(shoulder, elbow, wrist, thumb, index) < 0f ||
+                        !RetreatPointClear(priorElbow, elbow, arm.releaseContact, out _) ||
+                        !RetreatPointClear(priorWrist, wrist, arm.releaseContact, out _) ||
+                        !RetreatPointClear(priorThumb, thumb, arm.releaseContact, out _) ||
+                        !RetreatPointClear(priorIndex, index, arm.releaseContact, out _)) return false;
+                    priorElbow = elbow;
+                    priorWrist = wrist;
+                    priorThumb = thumb;
+                    priorIndex = index;
+                }
+                return true;
+            }
+
+            bool ClearWithdrawal(Vector3 end)
+            {
+                Vector3 translation = end - wristStart;
+                Vector3 thumb = thumbStart + translation;
+                Vector3 index = indexStart + translation;
+                return TableClearance(shoulder, elbowStart, end, thumb, index) >= 0f &&
+                    RetreatPointClear(wristStart, end, arm.releaseContact, out _) &&
+                    RetreatPointClear(thumbStart, thumb, arm.releaseContact, out _) &&
+                    RetreatPointClear(indexStart, index, arm.releaseContact, out _);
+            }
+        }
+
+        private static Matrix4x4 ElbowRestMatrix(Arm arm) =>
+            arm.shoulder.parent.localToWorldMatrix * Matrix4x4.TRS(
+                arm.shoulder.localPosition, arm.shoulderHomeRotation, arm.shoulder.localScale) * Matrix4x4.TRS(
+                arm.elbowHomeLocal, arm.elbowHomeRotation, arm.elbow.localScale);
+
+        internal bool CanRestRightAt(Vector3 stance, Quaternion facing)
+        {
+            if (!BindRig()) return false;
+            if (!HasNativeCollisionConfiguration)
+            { LastError = "Native collision is required to check the original arm's resting pose."; return false; }
+            Arm arm = arms[0];
+            Matrix4x4 elbow = ElbowRestMatrix(arm);
+            Matrix4x4 wrist = elbow * Matrix4x4.TRS(arm.wristHomeLocal, arm.wristHomeRotation, arm.wrist.localScale);
+            Quaternion delta = facing * Quaternion.Inverse(transform.rotation);
+            Vector3 Predict(Vector3 point) => stance + delta * (point - transform.position);
+            Vector3 wristPoint = Predict(wrist.GetColumn(3));
+            Vector3 elbowPoint = Predict(elbow.GetColumn(3));
+            Vector3 thumb = arm.thumbTip ? Predict(wrist.MultiplyPoint3x4(arm.wrist.InverseTransformPoint(arm.thumbTip.position))) : wristPoint;
+            Vector3 index = arm.indexTip ? Predict(wrist.MultiplyPoint3x4(arm.wrist.InverseTransformPoint(arm.indexTip.position))) : wristPoint;
+            float clearance = TableClearance(Predict(arm.shoulder.position), elbowPoint, wristPoint, thumb, index);
+            if (clearance < 0f)
+            {
+                LastError = $"The original resting arm would cross the tabletop by {-clearance:F4} m at stance {stance:F3}.";
+                return false;
+            }
+            return Clear(elbowPoint) && Clear(wristPoint) && Clear(thumb) && Clear(index);
+
+            bool Clear(Vector3 point)
+            {
+                int count = Physics.OverlapSphereNonAlloc(point, armCollisionRadius, restOverlaps, obstructionLayers,
+                    QueryTriggerInteraction.Ignore);
+                if (count == restOverlaps.Length)
+                { LastError = "Too many colliders to verify the original arm's resting pose."; return false; }
+                for (int i = 0; i < count; i++)
+                {
+                    var collider = restOverlaps[i];
+                    if (!collider || collider.transform.IsChildOf(transform)) continue;
+                    LastError = $"{collider.name} blocks the original arm's resting pose at {point:F3} for stance {stance:F3}.";
+                    return false;
+                }
+                return true;
+            }
+        }
+
+        private bool RetreatPointClear(Vector3 start, Vector3 end, Transform releaseContact, out Vector3 normal)
+        {
+            normal = Vector3.zero;
+            Vector3 movement = end - start;
+            float distance = movement.magnitude;
+            if (distance < .00001f || !checkArmCollision) return true;
+            int hits = Physics.SphereCastNonAlloc(start, armCollisionRadius, movement / distance, collisionHits,
+                distance, obstructionLayers, QueryTriggerInteraction.Ignore);
+            if (hits == collisionHits.Length)
+            { LastError = "Too many colliders to verify retraction clearance."; return false; }
+            for (int i = 0; i < hits; i++)
+            {
+                var collider = collisionHits[i].collider;
+                if (!collider || collider.transform.IsChildOf(transform)) continue;
+                if (releaseContact && (collider.transform == releaseContact || collider.transform.IsChildOf(releaseContact)) &&
+                    (end - releaseContact.position).sqrMagnitude > (start - releaseContact.position).sqrMagnitude) continue;
+                if (collider is BoxCollider && collider.TryGetComponent<SparkTerminal>(out _) &&
+                    collider.TryGetComponent<Scanner3DHoverTarget>(out _) &&
+                    collider.TryGetComponent<MeshRenderer>(out var mesh) && !mesh.enabled) continue;
+                bool terminalCollider = collider.TryGetComponent<SparkTerminal>(out _);
+                bool hasClosestSurface = collider is BoxCollider or SphereCollider or CapsuleCollider ||
+                    collider is MeshCollider { convex: true };
+                float clearanceFromSurface = -1f;
+                // The clearance sphere can already touch a pin or its housing.
+                // The closest convex surface gives a separating normal for
+                // the entire outward translation.
+                if (hasClosestSurface)
+                {
+                    Vector3 fromSurface = start - collider.ClosestPoint(start);
+                    float startDistance = fromSurface.sqrMagnitude;
+                    clearanceFromSurface = Mathf.Sqrt(startDistance);
+                    // An outward or tangent sweep stays on the same side of
+                    // the convex support plane and cannot deepen contact.
+                    if (startDistance >= .00000001f && Vector3.Dot(movement, fromSurface) >= 0f)
+                        continue;
+                    if (terminalCollider && startDistance < .00000001f &&
+                        (end - collider.ClosestPoint(end)).sqrMagnitude > .00000001f)
+                        continue;
+                    if (startDistance >= .00000001f && startDistance <= armCollisionRadius * armCollisionRadius)
+                        normal = fromSurface.normalized;
+                    else if (startDistance < .00000001f && collider is BoxCollider housing &&
+                        (housing.TryGetComponent<SparkElectronicObject>(out _) ||
+                         housing.TryGetComponent<SparkLevel100Footprint>(out _)) &&
+                        TryGetHousingExitNormal(housing, start, out var exitNormal))
+                    {
+                        // The nearest housing face bounds an existing shallow
+                        // overlap while the hand lifts past the edge.
+                        if (Vector3.Dot(movement, exitNormal) >= 0f) continue;
+                        normal = exitNormal;
+                    }
+                    else if (startDistance < .00000001f && collider is SphereCollider sphere)
+                    {
+                        Vector3 radius = start - sphere.transform.TransformPoint(sphere.center);
+                        float distanceFromCenter = radius.magnitude;
+                        float worldRadius = Mathf.Max(sphere.bounds.extents.x,
+                            Mathf.Max(sphere.bounds.extents.y, sphere.bounds.extents.z));
+                        if (distanceFromCenter > .0001f && worldRadius - distanceFromCenter <= armCollisionRadius)
+                        {
+                            if (Vector3.Dot(movement, radius) > 0f) continue;
+                            normal = radius / distanceFromCenter;
+                        }
+                    }
+                }
+                if (collider is MeshCollider board && !board.convex && board.TryGetComponent<BreadboardGrid>(out _) &&
+                    LiftsAwayFromBoard(board, start, end)) continue;
+                if (normal == Vector3.zero) normal = collisionHits[i].normal;
+                LastError = $"{collider.name} on layer {LayerMask.LayerToName(collider.gameObject.layer)} blocks retraction " +
+                    $"from {start:F3} towards {end:F3}. Probe radius {armCollisionRadius:F4} m, " +
+                    $"start clearance {clearanceFromSurface:F4} m, surface normal {normal:F3}.";
+                return false;
+            }
+            return true;
+        }
+
+        private bool TryGetHousingExitNormal(BoxCollider housing, Vector3 point, out Vector3 normal)
+        {
+            normal = Vector3.zero;
+            Vector3 local = housing.transform.InverseTransformPoint(point) - housing.center;
+            Vector3 remaining = housing.size * .5f - new Vector3(Mathf.Abs(local.x), Mathf.Abs(local.y), Mathf.Abs(local.z));
+            if (remaining.x < 0f || remaining.y < 0f || remaining.z < 0f) return false;
+            var localToWorldNormals = housing.transform.worldToLocalMatrix.transpose;
+            float nearest = float.PositiveInfinity;
+            for (int axis = 0; axis < 3; axis++)
+            {
+                Vector3 direction = Vector3.zero;
+                direction[axis] = Mathf.Sign(local[axis]);
+                Vector3 world = localToWorldNormals.MultiplyVector(direction);
+                float scale = world.magnitude;
+                if (scale <= .00001f || remaining[axis] / scale >= nearest) continue;
+                nearest = remaining[axis] / scale;
+                normal = world / scale;
+            }
+            return nearest <= armCollisionRadius;
+        }
+
+        private bool LiftsAwayFromBoard(MeshCollider board, Vector3 start, Vector3 end)
+        {
+            Vector3 up = retractionTable ? retractionTable.transform.up : Vector3.up;
+            float castHeight = board.bounds.size.magnitude + armCollisionRadius;
+            bool TrySurface(Vector3 point, out RaycastHit top, out float clearance)
+            {
+                bool found = board.Raycast(new Ray(point + up * castHeight, -up), out top, 2f * castHeight);
+                clearance = found ? Vector3.Dot(point - top.point, up) : float.PositiveInfinity;
+                return found;
+            }
+
+            // A probe may already touch the mesh face when the fingertip is
+            // above a native socket. Allow an outward lift from that face.
+            // The center stays above the surface and both swept checkpoints
+            // must increase clearance. Sideways entry remains a blocker.
+            if (!TrySurface(start, out var surface, out float from) ||
+                from < 0f || from > armCollisionRadius ||
+                Vector3.Dot(surface.normal, up) < .65f ||
+                Vector3.Dot(end - start, surface.normal) <= 0f) return false;
+            Vector3 movement = end - start;
+            if (board.Raycast(new Ray(start, movement.normalized), out _, movement.magnitude)) return false;
+            TrySurface(Vector3.Lerp(start, end, .5f), out _, out float middle);
+            TrySurface(end, out _, out float to);
+            return middle > from && to >= middle;
+        }
+
+        private float TableClearance(Vector3 shoulder, Vector3 elbow, Vector3 wrist, Vector3 thumb, Vector3 index)
+        {
+            if (!retractionTable) return float.PositiveInfinity;
+            var table = retractionTable.transform;
+            float top = retractionTable.center.y + retractionTable.size.y * .5f;
+            float y = Mathf.Min(table.InverseTransformPoint(shoulder).y, table.InverseTransformPoint(elbow).y);
+            y = Mathf.Min(y, table.InverseTransformPoint(wrist).y);
+            y = Mathf.Min(y, table.InverseTransformPoint(thumb).y, table.InverseTransformPoint(index).y);
+            return (y - top) * table.TransformVector(Vector3.up).magnitude -
+                Mathf.Max(armCollisionRadius, baseSleeveRadius * mechanicalThicknessMultiplier);
+        }
+
+        private bool HasArmTableOverlap(Arm arm)
+        {
+            if (!retractionTable) return false;
+            foreach (var part in arm.colliders)
+                if (part && part.enabled && part.gameObject.activeInHierarchy && !part.isTrigger &&
+                    Physics.ComputePenetration(part, part.transform.position, part.transform.rotation,
+                        retractionTable, retractionTable.transform.position, retractionTable.transform.rotation, out _, out _))
+                    return true;
+            return false;
+        }
+
+        private void RecordRetractionClearance(Arm arm, Vector3 shoulder, Vector3 elbow, Vector3 wrist, Vector3 thumb, Vector3 index)
+        {
+            float clearance = TableClearance(shoulder, elbow, wrist, thumb, index);
+            MinimumRetractionClearance = Mathf.Min(MinimumRetractionClearance, clearance);
+            TableRetractionSamples++;
+            if (clearance < 0f || HasArmTableOverlap(arm)) TableRetractionPenetrations++;
+        }
+
         private void Retract(Arm a, bool instant)
         {
             if (!a.ready) return;
+            if (!instant && (a.mode == ArmMode.Idle || a.mode == ArmMode.Retracting)) return;
+            a.releaseContact = a.allowedTerminalContact;
+            a.hasRetreatWaypoint = false;
+            a.hasRetreatContinuation = false;
+            a.hasRetreatElbowWaypoint = false;
+            a.pairedRetreat = false;
+            a.checkedRetractionPlan = false;
+            a.usePlannedWithdrawal = a == arms[0] && PlanBoardWithdrawal;
+            a.retreatDetours = 0;
             a.hasGripSample = false;
             a.trackedTarget = null;
+            a.leadSource = null;
+            a.maximumLeadSpan = 0f;
             a.trackedLocalPoint = a.trackedWorldOffset = Vector3.zero;
             a.useIndexTip = false;
             a.indexTravelSpeed = 0f;
             a.nativeGrip = a.hasWristSample = false;
+            a.heldPartRotation = null;
+            a.spreadForPart = false;
+            a.heldPartBody = null;
             a.closure = a.desiredClosure = a.cableDiameter = 0f;
             a.elbowPole = a.gripAim = Vector3.zero;
             a.allowedTerminalContact = null;
@@ -889,13 +1624,15 @@ namespace ProjectSpark.SparkV5.Pro
             materialGraphite = CreateStageMaterial(shader, "Graphite", new Color(0.055f, 0.075f, 0.105f), 0.74f);
             materialTitanium = CreateStageMaterial(shader, "Titanium", new Color(0.31f, 0.37f, 0.43f), 0.85f);
             materialAccent = CreateStageMaterial(shader, "Cyan Joint Rings", new Color(0.025f, 0.49f, 0.57f), 0.62f);
-            if (materialAccent.HasProperty("_EmissionColor"))
+            bool reducedMobile = Application.isMobilePlatform && QualitySettings.GetQualityLevel() < fullMobileVisualQualityLevel;
+            if (materialAccent.HasProperty(EmissionColor))
             {
                 materialAccent.EnableKeyword("_EMISSION");
-                materialAccent.SetColor("_EmissionColor", new Color(0.0f, 0.13f, 0.17f));
+                materialAccent.SetColor(EmissionColor, new Color(0f, .13f, .17f));
+                animateJointEmission = !reducedMobile;
             }
-            sharedSleeveMesh = CreateUnitTube(Application.isMobilePlatform ? 8 : 12);
-            int count = Application.isMobilePlatform ? Mathf.Min(stagesPerLimb, 3) : stagesPerLimb;
+            sharedSleeveMesh = CreateUnitTube(reducedMobile ? 6 : Application.isMobilePlatform ? 8 : 12);
+            int count = Application.isMobilePlatform ? Mathf.Min(stagesPerLimb, reducedMobile ? 2 : 3) : stagesPerLimb;
             for (int link = 0; link < 4; link++)
             {
                 stages[link] = new MechanicalPart[count];
@@ -1014,7 +1751,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         private static void TogglePart(MechanicalPart part, bool active)
         {
-            if (part != null && part.transform)
+            if (part != null && part.transform && part.transform.gameObject.activeSelf != active)
                 part.transform.gameObject.SetActive(active);
         }
         private static void DestroyPart(MechanicalPart part)
@@ -1026,8 +1763,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             if (parts == null) return;
             for (int i = 0; i < parts.Length; i++)
-                if (parts[i] != null && parts[i].transform)
-                    parts[i].transform.gameObject.SetActive(active);
+                TogglePart(parts[i], active);
         }
 
         private static void DestroyParts(MechanicalPart[] parts)
@@ -1038,7 +1774,7 @@ namespace ProjectSpark.SparkV5.Pro
                     UnityEngine.Object.Destroy(parts[i].transform.gameObject);
         }
 
-        private void RefreshMechanicalStages()
+        private void RefreshMechanicalStages(float dt)
         {
             if (!showMechanicalStages || !Application.isPlaying || !rigReady)
             {
@@ -1047,16 +1783,33 @@ namespace ProjectSpark.SparkV5.Pro
             }
             if (!mechanismsReady) CreateMechanicalStages();
             if (!mechanismsReady) return;
+            if (animateJointEmission)
+            {
+                float target = arms[0].mode is ArmMode.Extending or ArmMode.Holding ||
+                    arms[1].mode is ArmMode.Extending or ArmMode.Holding ? 1f : 0f;
+                float emission = Mathf.MoveTowards(jointEmission, target, dt * 4f);
+                if (emission != jointEmission)
+                {
+                    jointEmission = emission;
+                    materialAccent.SetColor(EmissionColor, Color.Lerp(new Color(0f, .13f, .17f),
+                        new Color(.02f, .48f, .60f), emission));
+                }
+            }
             for (int side = 0; side < 2; side++)
             {
                 Arm a = arms[side];
-                bool active = a.ready && a.mode != ArmMode.Idle;
                 int first = side * 2;
+                if (!a.ready || !a.shoulder || !a.elbow || !a.wrist || a.mode == ArmMode.Idle)
+                {
+                    UpdateLink(first, false, Vector3.zero, Vector3.zero, 0f);
+                    UpdateLink(first + 1, false, Vector3.zero, Vector3.zero, 0f);
+                    continue;
+                }
                 float upperLength = Vector3.Distance(a.shoulder.position, a.elbow.position);
                 float lowerLength = Vector3.Distance(a.elbow.position, a.wrist.position);
-                UpdateLink(first, active && upperLength > extensionVisualThreshold * a.upperRestWorld,
+                UpdateLink(first, upperLength > extensionVisualThreshold * a.upperRestWorld,
                     a.shoulder.position, a.elbow.position, a.upperRestWorld);
-                UpdateLink(first + 1, active && lowerLength > extensionVisualThreshold * a.lowerRestWorld,
+                UpdateLink(first + 1, lowerLength > extensionVisualThreshold * a.lowerRestWorld,
                     a.elbow.position, a.wrist.position, a.lowerRestWorld);
             }
         }

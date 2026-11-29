@@ -24,7 +24,7 @@ namespace ProjectSpark.SparkV5.Pro
         private static readonly Color Green = new Color32(129, 239, 181, 255);
         private static readonly Color Violet = new Color32(206, 179, 251, 255);
         private static readonly Color BlueGlass = new Color32(22, 64, 78, 255);
-        private static readonly string[] Domains = { "Construction", "Workbench", "Robot", "Teaching", "Session" };
+        private static readonly string[] Domains = { "Construction", "Workbench", "Robot", "Teaching", "Session", "OMEGA" };
 
         [SerializeField] private bool reducedMotion;
         [SerializeField] private Material glass;
@@ -61,6 +61,96 @@ namespace ProjectSpark.SparkV5.Pro
         private Vector2 displaySize;
         private bool compact;
         private bool lastApprovalVisible;
+        private TMP_Text omegaStatus, omegaNote;
+        private float nextOmegaSample;
+        private GridLayoutGroup titanGrid;
+        private TMP_Text titanDetail;
+        private Image titanFill;
+        private GameObject titanBar;
+        private string titanFilter="SCIENCE";
+        private RectTransform titanFilters;
+        private string TitanGroup(string id){
+            if(id is "omega.scan" or "omega.swarm" or "omega.blueprint" or "omega.echo" or "omega.combo")return "SCIENCE";
+            if(id is "omega.reach" or "omega.retract" or "omega.takeoff" or "omega.fly" or "omega.hover" or "omega.land")return "MOTION";
+            if(id is "omega.ascension" or "omega.barrier" or "omega.library" or "omega.zoom" or "omega.isolate" or "omega.reset_view" or "omega.clear_hologram")return "HOLO";
+            return "CORE";
+        }
+        private readonly Dictionary<string, Button> titanTabs = new();
+        private readonly Dictionary<Button, SparkTitanCardArt> titanArt = new();
+        private void TitanLayout()
+        {
+            if (!titanGrid) return;
+            bool on = domain == "OMEGA";
+            float w = Mathf.Max(100, content.rect.width);
+            int columns = on && w >= 340 ? 2 : 1;
+            titanGrid.constraintCount = columns;
+            titanGrid.cellSize = new Vector2((w - 5 * (columns - 1)) / columns, on ? 68 : 42);
+        }
+        private void PaintTitanTabs()
+        {
+            foreach (var pair in titanTabs)
+                pair.Value.image.color = pair.Key == titanFilter ? BlueGlass : Surface;
+        }
+        private void StyleTitanCard(Button button, NexusCommand command, string blocker)
+        {
+            var label = button.GetComponentInChildren<TMP_Text>(true);
+            bool on = domain == "OMEGA";
+            if (!titanArt.TryGetValue(button, out var art))
+            {
+                var r = Rect(button.transform, "Titan vector art");
+                Stretch(r);
+                art = r.gameObject.AddComponent<SparkTitanCardArt>();
+                art.raycastTarget = false;
+                r.SetAsFirstSibling();
+                titanArt.Add(button, art);
+            }
+            art.gameObject.SetActive(on);
+            label.alignment = on ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.Midline;
+            label.rectTransform.offsetMin = new Vector2(on ? 52 : 5, 2);
+            label.rectTransform.offsetMax = new Vector2(-7, -2);
+            label.fontSize = on ? 13 : 14;
+            label.enableWordWrapping = on;
+            label.overflowMode = TextOverflowModes.Ellipsis;
+            label.richText = on;
+            bool active = omega && omega.OmegaVisualActive && command.Phrase == "spark ability " + omega.TitanActive;
+            bool chosen = command == selected;
+            bool blocked = !string.IsNullOrEmpty(blocker);
+            Color accent = active ? Cyan : blocked ? Amber : Green;
+            button.image.color = chosen ? BlueGlass : on ? new Color32(10, 31, 44, 242) : Surface;
+            if (!on) { button.image.color = chosen ? BlueGlass : Surface; return; }
+            string title = command.Title.Replace("<", "‹").Replace(">", "›");
+            string reason = blocker.Replace("<", "‹").Replace(">", "›");
+            label.color = Ink;
+            label.text = "<b>" + title + "</b>\n<size=10><color=#" + ColorUtility.ToHtmlStringRGB(accent) + ">" +
+                (active ? "ACTIVE" : blocked ? "BLOCKED" : "READY") + "</color>  /  " + TitanGroup(command.Id) + "</size>" +
+                (blocked && !active ? "\n<size=10><color=#A1C1CE>" + reason + "</color></size>" : "");
+            art.Configure(command.Id, accent, chosen, active);
+        }
+
+        private readonly Dictionary<string, List<Button>> domainButtons = new();
+        private SparkSuperAbilityDirector omega;
+        private void RefreshOmega()
+        {
+            if (!omegaStatus || !executive || !titanDetail || !stop) return;
+            if (!omega) omega = SparkSuperAbilityDirector.Ensure(executive);
+            if (!omega) return;
+            omegaStatus.gameObject.SetActive(domain == "OMEGA");
+            if (omegaNote) omegaNote.gameObject.SetActive(domain == "OMEGA");
+            bool show=domain=="OMEGA";
+            titanDetail.gameObject.SetActive(show);titanBar.SetActive(show);titanFilters.gameObject.SetActive(show);PaintTitanTabs();TitanLayout();
+            if (!show) return;
+            titanDetail.text="TITAN / "+omega.TitanStage+"  "+Mathf.RoundToInt(omega.TitanProgress*100)+"%\nTarget: "+omega.TitanTarget+"\n"+omega.TitanRecommendation;
+            titanFill.rectTransform.anchorMax=new Vector2(omega.TitanProgress,1);
+            stop.interactable=omega.TitanCanCancel || workflow.Busy || (hub && hub.IsExecuting) || (executive.TryGetComponent<SparkEngineeringDeviceOperator>(out var op) && op.IsBusy);
+            string state = "OMEGA  /  " + omega.OmegaMode + "  /  " + (omega.OmegaVisualActive ? "VISUAL ACTIVE" : "STANDBY") + "\n" + omega.Status;
+            if (omegaStatus.text != state) omegaStatus.text = state;
+        }
+        private void PaintDomains()
+        {
+            foreach (var entry in domainButtons)
+                foreach (var button in entry.Value)
+                    button.image.color = entry.Key == domain ? BlueGlass : Surface;
+        }
 
         public bool Visible => window && window.activeInHierarchy;
         public SparkProExecutive BoundExecutive => executive;
@@ -130,7 +220,13 @@ namespace ProjectSpark.SparkV5.Pro
             if (!Visible) return;
             Resize();
             UpdateVoice();
-            if (!reducedMotion && dial) dial.Rotate(0f, 0f, Time.unscaledDeltaTime * 7f);
+            if (Time.unscaledTime >= nextOmegaSample)
+            {
+                nextOmegaSample = Time.unscaledTime + .25f;
+                RefreshOmega();
+                if (domain == "OMEGA") { RefreshRows(); UpdatePreview(); run.interactable = !workflow.Busy && (selected == null || string.IsNullOrEmpty(workflow.Blocker(selected, context.Snapshot))); }
+            }
+            if (!reducedMotion && dial) dial.Rotate(0f, 0f, Time.unscaledDeltaTime * (omega && omega.OmegaVisualActive ? 24f : 7f));
         }
 
         private void Resize()
@@ -142,7 +238,7 @@ namespace ProjectSpark.SparkV5.Pro
             leftTitle.text = domain.ToUpperInvariant();
             radial.gameObject.SetActive(!compact);
             domainGrid.gameObject.SetActive(compact);
-            navigationSize.preferredHeight = compact ? 42 : 126;
+            navigationSize.preferredHeight = compact ? 92 : 152;TitanLayout();
         }
 
         private void UpdateVoice()
@@ -161,6 +257,7 @@ namespace ProjectSpark.SparkV5.Pro
             var snapshot = context.Snapshot;
             header.text = $"NEXUS    /    {(snapshot.Level ? $"Level {snapshot.Level.LevelNumber}" : "Workshop")}    ·    {(hub ? hub.Mode.ToString() : "Mode unavailable")}    ·    {snapshot.Objectives}";
             instrument.text = snapshot.Telemetry;
+            RefreshOmega();
             fault.gameObject.SetActive(!string.IsNullOrEmpty(snapshot.Fault));
             fault.text = snapshot.Fault;
             UpdatePreview();
@@ -212,15 +309,18 @@ namespace ProjectSpark.SparkV5.Pro
         {
             if (!Visible || content == null) return;
             var snapshot = context.Snapshot;
-            var entries = catalog.Commands.Where(command => command.Category == domain).ToArray();
+            var entries = catalog.Commands.Where(command => command.Category == domain && (domain!="OMEGA" || titanFilter=="ALL" || TitanGroup(command.Id)==titanFilter || command.Id=="omega.cancel")).ToArray();
             var blockers = entries.Select(command => workflow.Blocker(command, snapshot)).ToArray();
-            string current = domain + "|" + string.Join("|", entries.Select(entry => entry.Id)) + "|" + string.Join("|", blockers);
+            string current = domain + (omega ? omega.TitanActive + omega.OmegaVisualActive : "") + titanFilter + (selected?.Id ?? "") + "|" + string.Join("|", entries.Select(entry => entry.Id)) + "|" + string.Join("|", blockers);
             if (rowStamp != current)
             {
                 rowStamp = current;
                 FillRows(rows, content, entries.Select((command, index) =>
-                    (command.Title + (blockers[index].Length == 0 ? "" : "  ·  " + blockers[index]),
+                    (command.Title + (domain=="OMEGA"?(omega && omega.OmegaVisualActive && command.Phrase=="spark ability "+omega.TitanActive?"\nACTIVE":blockers[index].Length==0?"\nREADY":"\nBLOCKED: "+blockers[index]):(blockers[index].Length == 0 ? "" : "  ·  " + blockers[index])),
                     blockers[index].Length == 0 ? Ink : Muted, (Action)(() => Choose(command)))));
+                for(int i=0;i<entries.Length;i++){
+                    StyleTitanCard(rows[i], entries[i], blockers[i]);
+                }
             }
             var suggestions = catalog.Commands
                 .Select(command => (command, score: Score(command, snapshot)))
@@ -240,6 +340,13 @@ namespace ProjectSpark.SparkV5.Pro
         private int Score(NexusCommand command, NexusSnapshot snapshot)
         {
             if (command == selected) return 0;
+            if (domain == "OMEGA" && command.Id.StartsWith("omega.", StringComparison.Ordinal))
+            {
+                if (command.Id == "omega.report") return 34;
+                if (command.Id == "omega.cancel" && omega && omega.OmegaVisualActive) return 40;
+                if (snapshot?.Selected && command.Id is "omega.scan" or "omega.blueprint") return 32;
+                if (command.Id == "omega.status") return 28;
+            }
             if (selected != null && selected.Related.Contains(command.Id)) return 30;
             if (hub && hub.IsExecuting && command.Id is "wire.status" or "wire.pause" or "wire.cancel") return 26;
             if (hub && hub.PendingStep != "None" && command.Id is "wire.source" or "wire.approve") return 24;
@@ -325,44 +432,61 @@ namespace ProjectSpark.SparkV5.Pro
             header.overflowMode = TextOverflowModes.Ellipsis;
             var motionButton = ButtonFor(title, "Motion", () => reducedMotion = !reducedMotion, 62);
             motionButton.GetComponent<LayoutElement>().minHeight = 30;
-            var navigation = Row(safe, 126);
+            var navigation = Row(safe, 152);
             navigationSize = navigation.GetComponent<LayoutElement>();
             var navigationControls = Rect(navigation, "Domain controls");
             navigationControls.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             radial = Rect(navigationControls, "Radial navigation");
             Stretch(radial);
             dial = Rect(radial, "Holographic dial");
-            dial.sizeDelta = new Vector2(132, 132);
+            dial.sizeDelta = new Vector2(150, 150);
             var segments = dial.gameObject.AddComponent<SparkNexusDial>();
             segments.color = Cyan;
             segments.raycastTarget = false;
             domainGrid = Rect(navigationControls, "Compact navigation");
             Stretch(domainGrid);
+            Vertical(domainGrid, 5, 0);
             var compactRow = Row(domainGrid, 42);
-            Stretch(compactRow);
+            var compactRow2 = Row(domainGrid, 42);
             for (int i = 0; i < Domains.Length; i++)
             {
                 string item = Domains[i];
                 void Browse()
                 {
                     domain = item;
+                    if (!workflow.Busy) Choose(null);
+                    PaintDomains();
+                    RefreshOmega();
                     leftTitle.text = domain.ToUpperInvariant();
                     RefreshRows();
                     scroll.verticalNormalizedPosition = 1;
                 }
-                ButtonFor(compactRow, item, Browse);
-                var card = (RectTransform)ButtonFor(radial, item, Browse).transform;
-                float angle = (90f - i * 72f) * Mathf.Deg2Rad;
+                var compactButton = ButtonFor(i < 3 ? compactRow : compactRow2, item, Browse);
+                var radialButton = ButtonFor(radial, item, Browse);
+                domainButtons[item] = new List<Button> { compactButton, radialButton };
+                var card = (RectTransform)radialButton.transform;
+                float angle = (90f - i * (360f / Domains.Length)) * Mathf.Deg2Rad;
                 card.anchorMin = card.anchorMax = new Vector2(0.5f, 0.5f);
-                card.anchoredPosition = new Vector2(192f * Mathf.Cos(angle), 49f * Mathf.Sin(angle));
+                card.anchoredPosition = new Vector2(192f * Mathf.Cos(angle), 54f * Mathf.Sin(angle));
                 card.sizeDelta = new Vector2(112, 42);
             }
+            PaintDomains();
             voiceSignal = Label(radial, "Voice idle", 13, Muted);
             voiceSignal.alignment = TextAlignmentOptions.Midline;
             voiceSignal.rectTransform.anchorMin = voiceSignal.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             voiceSignal.rectTransform.sizeDelta = new Vector2(122, 32);
 
             // One scroll surface keeps the command and component cards reachable on narrow touch screens.
+            titanFilters=Row(safe,36);
+            foreach(string filter in new[]{"ALL","CORE","SCIENCE","MOTION","HOLO"})
+            {
+                string f=filter;
+                var button=ButtonFor(titanFilters,f,()=>{titanFilter=f;rowStamp=null;PaintTitanTabs();RefreshRows();scroll.verticalNormalizedPosition=1;});
+                button.GetComponentInChildren<TMP_Text>().fontSize=11;
+                button.GetComponent<LayoutElement>().minHeight=36;
+                titanTabs.Add(f,button);
+            }
+            titanFilters.gameObject.SetActive(false);
             var scrollRoot = Rect(safe, "Command browser");
             var flex = scrollRoot.gameObject.AddComponent<LayoutElement>();
             flex.flexibleHeight = 1f; flex.minHeight = 30;
@@ -380,8 +504,17 @@ namespace ProjectSpark.SparkV5.Pro
             scroll.viewport = view; scroll.content = stack;
             leftTitle = Label(stack, "COMMANDS", 12, Muted);
             instrument = Label(stack, "", 14, Cyan);
+            omegaStatus = Label(stack, "OMEGA", 14, Cyan);
+            omegaStatus.gameObject.SetActive(false);
+            omegaNote = Label(stack, "OMEGA actions use Spark Live. Native requests are not contact verification; visual effects are not electrical evidence.", 12, Muted);
+            omegaNote.gameObject.SetActive(false);
             fault = Label(stack, "", 14, Red);
-            content = Rect(stack, "Command cards"); Vertical(content, 3, 0);
+            titanDetail=Label(stack,"TITAN",14,Cyan);titanDetail.enableWordWrapping=true;titanDetail.gameObject.SetActive(false);
+            var bar=Row(stack,8);titanBar=bar.gameObject;bar.gameObject.AddComponent<Image>().color=Surface;
+            var barFill=Rect(bar,"Execution progress");barFill.gameObject.AddComponent<LayoutElement>().ignoreLayout=true;Stretch(barFill);titanFill=barFill.gameObject.AddComponent<Image>();titanFill.color=Cyan;titanFill.rectTransform.anchorMax=new Vector2(0,1);titanBar.SetActive(false);
+
+            content = Rect(stack, "Command cards"); titanGrid=content.gameObject.AddComponent<GridLayoutGroup>();titanGrid.spacing=new Vector2(5,5);titanGrid.constraint=GridLayoutGroup.Constraint.FixedColumnCount;titanGrid.constraintCount=1;
+            omegaStatus.enableWordWrapping=true;omegaNote.enableWordWrapping=true;
             Label(stack, "RELATED COMMANDS", 12, Violet);
             related = Rect(stack, "Related commands"); Vertical(related, 3, 0);
             Label(stack, "LIVE COMPONENTS AND TERMINALS", 12, Cyan);
@@ -391,7 +524,7 @@ namespace ProjectSpark.SparkV5.Pro
             preview = Label(safe, "Ask Spark", 15, Ink);
             preview.maxVisibleLines = 2;
             preview.overflowMode = TextOverflowModes.Ellipsis;
-            preview.gameObject.AddComponent<LayoutElement>().preferredHeight = 22;
+            preview.enableWordWrapping=true;preview.gameObject.AddComponent<LayoutElement>().preferredHeight = 42;
             input = MakeInput(safe);
             input.onValueChanged.AddListener(_ => UpdatePreview());
             input.onSubmit.AddListener(_ => Execute());
@@ -399,12 +532,12 @@ namespace ProjectSpark.SparkV5.Pro
             ButtonFor(actions, "Ask", () => Choose(null));
             run = ButtonFor(actions, "Send", Execute);
             pause = ButtonFor(actions, "Pause / Resume", () => workflow.TogglePause());
-            stop = ButtonFor(actions, "Cancel", () => workflow.Cancel());
+            stop = ButtonFor(actions, "Cancel", () => { if(domain=="OMEGA" && !workflow.Busy && omega && omega.TitanCanCancel) omega.CancelOwned(); else workflow.Cancel(); });
             timeline = Label(safe, "", 13, Muted);
             timeline.maxVisibleLines = 3;
             timeline.overflowMode = TextOverflowModes.Ellipsis;
             var timelineSize = timeline.gameObject.AddComponent<LayoutElement>();
-            timelineSize.preferredHeight = 36;
+            timeline.enableWordWrapping=true;timelineSize.preferredHeight = 56;
             timelineSize.flexibleHeight = 0;
 
             approval = Rect(window.transform, "Confirm native action").gameObject;
@@ -532,4 +665,69 @@ namespace ProjectSpark.SparkV5.Pro
             for (; index < pool.Count; index++) pool[index].gameObject.SetActive(false);
         }
     }
+    // Runtime vector artwork. No texture import, font glyph dependency, or per-frame allocation.
+    internal sealed class SparkTitanCardArt : MaskableGraphic
+    {
+        private string iconId;
+        private Color accent;
+        private bool selected, active;
+        public void Configure(string id, Color tint, bool chosen, bool running)
+        { iconId=id; accent=tint; selected=chosen; active=running; SetVerticesDirty(); }
+        private void Line(VertexHelper vh, Vector2 a, Vector2 b, float width, Color c)
+        {
+            Vector2 d=b-a; if(d.sqrMagnitude<0.0001f)return;
+            Vector2 n=new Vector2(-d.y,d.x).normalized*width*.5f;
+            int i=vh.currentVertCount;
+            vh.AddVert(a-n,c,Vector2.zero); vh.AddVert(a+n,c,Vector2.zero);
+            vh.AddVert(b+n,c,Vector2.zero); vh.AddVert(b-n,c,Vector2.zero);
+            vh.AddTriangle(i,i+1,i+2); vh.AddTriangle(i,i+2,i+3);
+        }
+        private Vector2 origin;
+        private void P(VertexHelper v,float ax,float ay,float bx,float by)
+        { Line(v,origin+new Vector2(ax,ay),origin+new Vector2(bx,by),1.65f,accent); }
+        private void Ring(VertexHelper v,float x,float y,float r,int segments=24)
+        { for(int i=0;i<segments;i++){float a=i*Mathf.PI*2/segments,b=(i+1)*Mathf.PI*2/segments;P(v,x+r*Mathf.Cos(a),y+r*Mathf.Sin(a),x+r*Mathf.Cos(b),y+r*Mathf.Sin(b));} }
+        private void Box(VertexHelper v,float x,float y,float w,float h)
+        { P(v,x,y,x+w,y);P(v,x+w,y,x+w,y+h);P(v,x+w,y+h,x,y+h);P(v,x,y+h,x,y); }
+        private void Arrow(VertexHelper v,float x,float y,float dx,float dy)
+        { P(v,x-dx,y-dy,x+dx,y+dy);P(v,x+dx,y+dy,x+dx*.2f-dy*.6f,y+dy*.2f+dx*.6f);P(v,x+dx,y+dy,x+dx*.2f+dy*.6f,y+dy*.2f-dx*.6f); }
+        protected override void OnPopulateMesh(VertexHelper vh)
+        {
+            vh.Clear(); Rect r=rectTransform.rect;
+            if(r.width<20 || r.height<20)return;
+            Color edge=accent;edge.a=(selected || active) ? .95f : .30f;
+            float l=r.xMin+2, t=r.yMax-2, b=r.yMin+2, q=r.xMax-2;
+            Line(vh,new Vector2(l,b),new Vector2(l,t),2,edge);
+            Line(vh,new Vector2(l,t),new Vector2(q-9,t),1,edge);
+            Line(vh,new Vector2(q-9,t),new Vector2(q,t-9),1,edge);
+            Line(vh,new Vector2(q,t-9),new Vector2(q,b),1,edge);
+            Line(vh,new Vector2(q,b),new Vector2(l,b),1,edge);
+            origin=new Vector2(r.xMin+26,r.center.y);
+            switch(iconId)
+            {
+                case "omega.scan": Ring(vh,0,0,15);Ring(vh,0,0,8);P(vh,0,0,11,10);Ring(vh,0,0,2,8);break;
+                case "omega.swarm": Ring(vh,0,9,5);Ring(vh,-10,-7,5);Ring(vh,10,-7,5);P(vh,-3,4,-7,-2);P(vh,3,4,7,-2);P(vh,-5,-7,5,-7);break;
+                case "omega.combo": Ring(vh,-6,0,9);Ring(vh,6,0,9);P(vh,-3,0,3,0);break;
+                case "omega.blueprint": Box(vh,-12,-12,17,17);Box(vh,-5,-5,17,17);P(vh,-12,-12,-5,-5);P(vh,-12,5,-5,12);P(vh,5,-12,12,-5);P(vh,5,5,12,12);break;
+                case "omega.echo": Ring(vh,0,0,14);P(vh,0,0,0,10);P(vh,0,0,8,-4);break;
+                case "omega.reach": case "omega.retract": Ring(vh,-11,-10,4);P(vh,-8,-7,0,6);Ring(vh,0,6,3);P(vh,3,6,12,11);P(vh,12,11,15,7);P(vh,12,11,9,15);if(iconId=="omega.retract")Arrow(vh,4,-7,-7,0);break;
+                case "omega.takeoff": Arrow(vh,0,0,0,12);P(vh,-10,-13,10,-13);break;
+                case "omega.land": Arrow(vh,0,0,0,-12);P(vh,-10,-15,10,-15);break;
+                case "omega.fly": Arrow(vh,0,0,13,0);P(vh,-14,7,-6,7);P(vh,-14,-7,-6,-7);break;
+                case "omega.hover": Ring(vh,0,4,9);P(vh,-14,-8,14,-8);P(vh,-8,-13,8,-13);break;
+                case "omega.ascension": P(vh,3,15,-9,0);P(vh,-9,0,0,0);P(vh,0,0,-3,-15);P(vh,-3,-15,10,4);P(vh,10,4,2,4);P(vh,2,4,3,15);break;
+                case "omega.barrier": P(vh,0,15,13,9);P(vh,13,9,10,-6);P(vh,10,-6,0,-14);P(vh,0,-14,-10,-6);P(vh,-10,-6,-13,9);P(vh,-13,9,0,15);break;
+                case "omega.library": Box(vh,-13,-12,10,24);Box(vh,1,-12,11,24);break;
+                case "omega.zoom": Ring(vh,-3,3,9);P(vh,4,-4,13,-13);P(vh,-8,3,2,3);P(vh,-3,-2,-3,8);break;
+                case "omega.isolate": Box(vh,-7,-7,14,14);P(vh,-14,-8,-14,-14);P(vh,-14,-14,-8,-14);P(vh,14,8,14,14);P(vh,14,14,8,14);break;
+                case "omega.cancel": case "omega.clear_hologram": Ring(vh,0,0,14);P(vh,-8,-8,8,8);P(vh,-8,8,8,-8);break;
+                case "omega.auto_on": case "omega.auto_off": case "omega.assisted": Ring(vh,0,0,13);P(vh,0,14,0,3);if(iconId=="omega.assisted")P(vh,-6,-3,6,-3);else P(vh,-5,-2,0,-7);break;
+                case "omega.report": case "omega.inspect_mission": Box(vh,-10,-14,20,28);P(vh,-5,7,5,7);P(vh,-5,0,5,0);P(vh,-5,-7,3,-7);break;
+                case "omega.preview_wiring": Ring(vh,-10,-8,4);Ring(vh,10,8,4);P(vh,-6,-8,0,-8);P(vh,0,-8,0,8);P(vh,0,8,6,8);break;
+                case "omega.reset_view": Ring(vh,0,0,13);Arrow(vh,-9,8,4,4);break;
+                default: Ring(vh,0,0,14);P(vh,-10,0,-4,0);P(vh,-4,0,0,7);P(vh,0,7,4,-6);P(vh,4,-6,10,0);break;
+            }
+        }
+    }
+
 }

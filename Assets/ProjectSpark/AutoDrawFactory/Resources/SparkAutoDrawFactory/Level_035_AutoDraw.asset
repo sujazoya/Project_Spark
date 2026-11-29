@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee2e8d7390b3c6347b30b5346759580e, type: 3}
+  m_Name: Level_035_AutoDraw
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AutoDrawFactory.SparkAutoDrawPlan
+  levelNumber: 35
+  layoutName: Level_35_Bridge_Balance_Layout
+  sourceRevision: F58DD8C210F5E4AEB994AA423AC89DAE41379BCF7A7131FBA974532DF3BAA183
+  reviewedRevision: 
+  authoredSourceGuid: f97e3a6c68c2e7b4799db1a084735081
+  state: 1
+  steps:
+  - id: wire-001
+    action: 0
+    fromId: Battery_positive
+    toId: LU_IN
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel35BridgeBalance.cs#wires[0]'
+    dependsOn: 
+    levelNumber: 35
+    layoutRevision: DE82E3E292957CEBC18AAC0740FA16E3B7CC10D5295ACAC86164E99567497D7D
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-002
+    action: 0
+    fromId: Battery_positive
+    toId: RU_IN
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel35BridgeBalance.cs#wires[1]'
+    dependsOn: wire-001
+    levelNumber: 35
+    layoutRevision: DE82E3E292957CEBC18AAC0740FA16E3B7CC10D5295ACAC86164E99567497D7D
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-003
+    action: 0
+    fromId: Battery_negative
+    toId: LL_OUT
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel35BridgeBalance.cs#wires[2]'
+    dependsOn: wire-002
+    levelNumber: 35
+    layoutRevision: DE82E3E292957CEBC18AAC0740FA16E3B7CC10D5295ACAC86164E99567497D7D
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-004
+    action: 0
+    fromId: Battery_negative
+    toId: RL_OUT
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel35BridgeBalance.cs#wires[3]'
+    dependsOn: wire-003
+    levelNumber: 35
+    layoutRevision: DE82E3E292957CEBC18AAC0740FA16E3B7CC10D5295ACAC86164E99567497D7D
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-005
+    action: 0
+    fromId: LU_OUT
+    toId: LL_IN
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel35BridgeBalance.cs#wires[4]'
+    dependsOn: wire-004
+    levelNumber: 35
+    layoutRevision: DE82E3E292957CEBC18AAC0740FA16E3B7CC10D5295ACAC86164E99567497D7D
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-006
+    action: 0
+    fromId: RU_OUT
+    toId: RL_IN
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel35BridgeBalance.cs#wires[5]'
+    dependsOn: wire-005
+    levelNumber: 35
+    layoutRevision: DE82E3E292957CEBC18AAC0740FA16E3B7CC10D5295ACAC86164E99567497D7D
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: official-evaluation
+    action: 10
+    fromId: 
+    toId: 
+    targetId: level_35
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_35_Layout/Level_35.asset#targets
+    dependsOn: wire-001,wire-002,wire-003,wire-004,wire-005,wire-006
+    levelNumber: 35
+    layoutRevision: DE82E3E292957CEBC18AAC0740FA16E3B7CC10D5295ACAC86164E99567497D7D
+    nativeTool: LevelGamePlayManager
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Read all 6 objective results from LevelGamePlayManager.
+    verification: Read all 6 objective results from LevelGamePlayManager.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  definition: {fileID: 11400000, guid: 2b8b159b9b72ff749b829c519d0c3a84, type: 2}
+  layout: {fileID: 6503925540799001374, guid: 1a64dd7595939bc4296c927eeeec1bad, type: 3}
+  graphDigest: 18F9EBEC2AB1752D542FDC7356B96F76A3559F40C2CB2A77C372D788B86921AA
+  reviewer: 
+  requiresRevalidation: 0
+  nativeExecution: {fileID: 0}

@@ -227,16 +227,8 @@ namespace ProjectSpark.Gameplay
             Camera = camera;
             InteractionContext = interactionContext;
 
-            if (camera != null)
-            {
-                PointerRay =
-                    camera.ScreenPointToRay(
-                        screenPosition);
-            }
-            else
-            {
-                PointerRay = default;
-            }
+            global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryCreate(camera, screenPosition, out var pointerRay);
+            PointerRay = pointerRay;
         }
     }
 }

@@ -1,8 +1,11 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using AAAUI.VFX;
 using ProjectSpark.AI.Tutorial;
+using ProjectSpark.Circuit;
 using ProjectSpark.Gameplay;
 using ProjectSpark.Gameplay.Shelf;
 using ProjectSpark.UIManagement;
@@ -12,12 +15,79 @@ using UnityEngine.AI;
 using UnityEngine.EventSystems;
 using Unity.Profiling;
 using Object = UnityEngine.Object;
+using BoardAction = ProjectSpark.Gameplay.SparkLevel100Process.ConstructionAction;
 
 namespace ProjectSpark.SparkV5.Pro.Editor
 {
     internal static class SparkFlightLevel20Verification
     {
         private const string Preview = "draw real wire from SwitchOutput to R_LTOP_Input";
+
+        private static async Task VerifyReviewedCommissioning(int slot, LevelGamePlayManager manager, SparkProExecutive executive,
+            SparkEngineeringControlHub hub, SparkAINativeSignalWirePort port, Action<string> log)
+        {
+            foreach (var reward in Object.FindObjectsByType<SparkLevelRewardBridge>(FindObjectsSortMode.None)) reward.enabled = false;
+            using var progression = new SerializedObject(manager.LevelProgression);
+            string key = progression.FindProperty("saveKey").stringValue;
+            Require(!string.IsNullOrEmpty(key), "The campaign checkpoint key could not be resolved.");
+            string Checkpoint() => PlayerPrefs.HasKey(key) ? PlayerPrefs.GetString(key) : null;
+            string before = Checkpoint();
+            Require(manager.StartLevel(slot), "The authored starter scene did not load.");
+            await Wait(() => manager.ActiveLevel && manager.ActiveLevel.LevelNumber == 1 && port.IsConfigured &&
+                manager.HasCurrentElectricalEvaluation, "authored starter level and native tools");
+            var level = manager.ActiveLevel;
+            var prefab = manager.LayoutLoader.ActiveSourcePrefab;
+            Require(level.Description.Contains("Turn the supply on after wiring to light the LED.", StringComparison.Ordinal),
+                "The authored instruction to activate power after wiring could not be verified.");
+            Require(SparkUniversalConstructionEditor.TryReadMissionWires(level, prefab, out var wires, out string evidence, out string issue), issue);
+            Require(port.TryFindPlayerBuilder(out var builder, out issue), issue);
+            string supplyId = level.PowerSources.Single().SourceName;
+            Require(manager.LayoutLoader.ActiveLayout.SceneBindings.TryGetComponent(supplyId, out var component) && component is SparkPowerSupply,
+                "The authored supply does not resolve to the native controller.");
+            var supply = (SparkPowerSupply)component;
+            var cache = typeof(SparkEngineeringControlHub).GetField("loadedPlans", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            Require(cache != null, "The native plan cache could not be isolated.");
+            var old = cache.GetValue(hub);
+            var trial = ScriptableObject.CreateInstance<SparkNativeWiringPlan>();
+            int registrations = 0;
+            bool wiredWhilePowered = false;
+            void Observe(SparkTerminal from, SparkTerminal to, SignalPath path)
+            {
+                if (!path || !manager.CircuitSystem.HasConnectionBetween(from, to)) return;
+                registrations++;
+                wiredWhilePowered |= supply.IsOutputActive;
+            }
+            builder.TerminalWireConnected += Observe;
+            try
+            {
+                trial.LoadDraft(new SparkNativeWiringPlan.RecordedDraft
+                {
+                    levelNumber = 1, layoutName = prefab.name, wires = wires,
+                    completionSupplyId = supplyId, isolateSupplyBeforeWiring = true
+                });
+                Require(trial.TryApprove("Isolated v32 Play Mode review", evidence, out issue) &&
+                    trial.ReviewAuthoredRevision(level, prefab, out issue), issue);
+                cache.SetValue(hub, new[] { trial });
+                log($"Isolated authored review for {supplyId}. Starting output {(supply.IsOutputActive ? "ON" : "OFF")}. No fixture device action.");
+                executive.Ask("spark auto mode");
+                executive.Ask("hey Spark draw current level");
+                Require(hub.IsExecuting, executive.LastAnswer);
+                await Wait(() => !hub.IsExecuting, "reviewed native commissioning", 165f);
+                log($"Observed {registrations}/{wires.Length} native wires. Output {(supply.IsOutputActive ? "ON" : "OFF")}. Official {manager.SatisfiedTargetCount}/{manager.ActiveTargetCount}. " + hub.LastMessage);
+                Require(hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Completed && hub.CompletedSteps == wires.Length + 2 &&
+                    registrations == wires.Length && !wiredWhilePowered && supply.IsOutputActive && manager.HasCurrentElectricalEvaluation &&
+                    manager.IsCompleted && manager.SatisfiedTargetCount == manager.ActiveTargetCount && !builder.IsDrawing && Checkpoint() == before,
+                    "The native commissioning actions, evaluator or checkpoint did not verify. " + hub.LastMessage);
+                log("PASS Hub verified native isolation, original-hand wiring and native output activation. Official 1/1. Campaign checkpoint unchanged. Production review was not written.");
+            }
+            finally
+            {
+                builder.TerminalWireConnected -= Observe;
+                if (hub.IsExecuting) hub.CancelAutomation();
+                cache.SetValue(hub, old);
+                Object.DestroyImmediate(trial);
+            }
+        }
 
         internal static async Task Verify(Action<string> log, string cableCase = "")
         {
@@ -45,11 +115,185 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             settings.FindProperty("autoAdvanceOnCompletion").boolValue = false;
             settings.ApplyModifiedPropertiesWithoutUndo();
             int Slot(int number) => manager.GetCampaignLevelIndices().Single(index => manager.GetLevel(index).LevelNumber == number);
-            if (cableCase == "v191-board100")
+            if (cableCase == "v32-power1")
             {
-                const string key = SparkLevel100Process.CheckpointKey;
-                bool hadCheckpoint = PlayerPrefs.HasKey(key);
-                string checkpoint = PlayerPrefs.GetString(key, "");
+                await VerifyReviewedCommissioning(Slot(1), manager, executive, hub, port, log);
+                return;
+            }
+            if (cableCase is "v213-board100-auto" or "v213-board100-commissioning")
+            {
+                Require(manager.StartLevel(Slot(100)), "Native Level 100 did not load.");
+                await VerifyDigitalNexusAuto(manager, executive, hub, performer, port, builder, log,
+                    commissioning: cableCase == "v213-board100-commissioning");
+                return;
+            }
+            if (cableCase == "v212-level29-backup")
+            {
+                Require(manager.StartLevel(Slot(29)), "Native Level 29 did not load.");
+                await VerifyBackupRecipe(manager, executive, builder, log);
+                return;
+            }
+            if (cableCase == "v23-level37-factory")
+            {
+                Require(manager.StartLevel(Slot(37)), "Native Level 37 did not load.");
+                await ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawKelvinVerification.Verify(
+                    manager, executive, hub, performer, builder, log);
+                return;
+            }
+            if (cableCase == "v212-level37-kelvin")
+            {
+                Require(manager.StartLevel(Slot(37)), "Native Level 37 did not load.");
+                await VerifyKelvinRecipe(manager, executive, builder, log);
+                return;
+            }
+            if (cableCase is "v214-auto11" or "v212-auto12" or "v212-auto13" or "v212-auto14" or "v212-auto15")
+            {
+                int number = int.Parse(cableCase.Substring(cableCase.Length - 2), System.Globalization.CultureInfo.InvariantCulture);
+                Require(manager.StartLevel(Slot(number)), $"Native Level {number} did not load.");
+                await VerifyAutoReplacement(number, manager, executive, hub, director, builder, log);
+                return;
+            }
+            if (cableCase is "v212-stock12" or "v212-stock-cancel12")
+            {
+                Require(manager.StartLevel(Slot(12)), "Native Level 12 did not load.");
+                await VerifyPhysicalStockPlacement(12, manager, executive, director, performer, log,
+                    cancelWhileHeld: cableCase == "v212-stock-cancel12");
+                return;
+            }
+            bool physicalReplacement = cableCase is "v212-physical12" or "v212-physical13" or "v212-physical14" or "v212-physical15";
+            if (physicalReplacement || cableCase is "v211-powered12" or "v211-powered13" or "v211-powered14" or "v211-powered15" or
+                "v212-power-ready12" or "v212-power-ready13" or "v212-power-ready14" or "v212-power-ready15")
+            {
+                bool verifyPowerTopology = physicalReplacement || cableCase.StartsWith("v212-power-ready", StringComparison.Ordinal);
+                int number = int.Parse(cableCase.Substring(cableCase.Length - 2),
+                    System.Globalization.CultureInfo.InvariantCulture);
+                Require(manager.StartLevel(Slot(number)), $"Native Level {number} did not load.");
+                await Wait(() => SparkAILevelContext.Capture(manager).HasEvaluation && port.IsConfigured,
+                    "active replacement level and native Wire Tool");
+                if (verifyPowerTopology)
+                {
+                    var inventory = Object.FindFirstObjectByType<SparkLevelShelfController>();
+                    await Wait(() => inventory && inventory.InventoryReady, "active replacement inventory");
+                }
+                await VerifyPoweredReplacement(number, manager, executive, hub, director, builder, log, verifyPowerTopology,
+                    physicalReplacement ? performer : null);
+                return;
+            }
+            if (cableCase == "v21-draft-dependencies")
+            {
+                foreach (var (number, ohms, alias, pairCount) in new[]
+                    { (12, 220, "R2", 6), (13, 330, "R2", 6), (14, 330, "R_LIMIT", 6), (15, 330, "R1", 7) })
+                {
+                    Require(manager.StartLevel(Slot(number)), $"Native Level {number} did not load.");
+                    await Wait(() => SparkAILevelContext.Capture(manager).HasEvaluation &&
+                        manager.ActiveLevel.LevelNumber == number, "draft mission native evaluator");
+                    var context = SparkAILevelContext.Capture(manager);
+                    Require(SparkUniversalConstructionEditor.TryReadMissionWires(context.Definition,
+                        manager.LayoutLoader.ActiveSourcePrefab, out var wires, out _, out string reason) &&
+                        wires.Length == pairCount, reason ?? $"Expected {pairCount} ordered draft pairs.");
+                    if (number is 14 or 15)
+                    {
+                        executive.Ask("spark preview construction");
+                        Require(executive.LastAnswer.Contains($"{pairCount} authored connection candidates", StringComparison.Ordinal) &&
+                            executive.LastAnswer.Contains(alias + "_Input", StringComparison.Ordinal) &&
+                            !hub.IsExecuting && !builder.IsDrawing,
+                            "Spark Live did not show the read-only draft preview. " + executive.LastAnswer);
+                    }
+                    executive.Ask("spark auto mode");
+                    executive.Ask("hey Spark draw current level");
+                    Require(!hub.IsExecuting && !director.IsBusy && !builder.IsDrawing &&
+                        executive.LastAnswer.Contains("Construction blocked", StringComparison.Ordinal), executive.LastAnswer);
+                    var draftBindings = context.Layout.SceneBindings;
+                    Require(draftBindings.TryGetComponent("PowerSupply_01", out var powerPart) && powerPart is SparkPowerSupply,
+                        "The authored replacement circuit needs its bound supply.");
+                    var draftSupply = (SparkPowerSupply)powerPart;
+                    var powerContext = new SparkInteractionContext(executive, draftSupply, SparkInteractionType.Toggle,
+                        SparkToolType.Select, draftSupply.transform.position, Vector3.up, default, draftSupply.gameObject);
+                    Require(draftSupply.SetOutput(false, powerContext).Succeeded && !draftSupply.IsOutputActive,
+                        "The native supply could not isolate the component workstation.");
+                    var slot = context.Layout.GetComponentsInChildren<SparkShelfSlot>(true)
+                        .Single(candidate => candidate.SlotId == "Register_Slot_2" && candidate.Kind == SparkShelfSlotKind.Workstation);
+                    var shelf = Object.FindFirstObjectByType<SparkObjectShelf>();
+                    var resistor = await PlaceVerificationResistor(shelf, slot, context.Layout.transform, ohms);
+                    await Wait(() => draftBindings.TryGetTerminal(alias + "_Input", out var a) &&
+                        draftBindings.TryGetTerminal(alias + "_Output", out var b) && a.Owner == resistor && b.Owner == resistor,
+                        "real workstation publishes both replacement resistor terminal IDs");
+                    foreach (var step in wires)
+                        Require(draftBindings.TryResolveLivePair(context.Layout, step.fromId, step.toId, out _, out _, out reason),
+                            reason);
+                    var placed = slot.InstalledItem;
+                    Require(placed && shelf.TryReturnToShelf(placed), "The native shelf could not withdraw the installed resistor.");
+                    Require(draftBindings.ResolveLiveTerminal(context.Layout, alias + "_Input", out _) !=
+                        SparkLevelSceneBindings.TerminalResolution.Resolved,
+                        "Moving the resistor away did not immediately invalidate its native binding.");
+                    await Wait(() => !placed.IsMoving, "draft resistor returned to storage");
+                    Require(!manager.IsCompleted && !director.IsBusy && !builder.IsDrawing,
+                        "The draft dependency fixture completed a mission or created a preview.");
+                    log($"PASS Level {number}: native shelf installed {ohms} ohms in {slot.SlotId}; all {pairCount} draft pairs resolve, removing the part revokes its binding, and Auto rejects the unapproved plan.");
+                    if (number is 14 or 15)
+                    {
+                        resistor = await PlaceVerificationResistor(shelf, slot, context.Layout.transform, ohms);
+                        await Wait(() => draftBindings.TryGetTerminal(alias + "_Input", out var input) && input.Owner == resistor,
+                            "real workstation publishes the reinstalled resistor");
+                        executive.Ask("spark manual mode");
+                        var added = new List<ulong>();
+                        var links = new List<SparkCircuitConnection>();
+                        foreach (var step in wires)
+                        {
+                            Require(!draftSupply.IsOutputActive, "The supply became active during the player wiring fixture.");
+                            Require(draftBindings.TryResolveLivePair(context.Layout, step.fromId, step.toId,
+                                out var from, out var to, out reason), reason);
+                            if (!manager.CircuitSystem.HasConnectionBetween(from, to))
+                            {
+                                Require(builder.BeginWire(from, WirePolarity.Positive) && builder.TryFinishTerminalWire(to),
+                                    $"The native player Wire Tool rejected {step.fromId} → {step.toId}.");
+                                manager.CircuitSystem.GetConnections(from, links);
+                                added.Add(links.Single(link => link.Connects(from, to)).Id);
+                            }
+                            Require(manager.CircuitSystem.HasConnectionBetween(from, to),
+                                $"The native circuit graph did not confirm {step.fromId} → {step.toId}.");
+                        }
+                        Require(!manager.IsCompleted, "The isolated topology fixture unexpectedly completed the level.");
+                        log($"PASS Level {number}: all {pairCount} candidate connections verified in the native player circuit graph with power off.");
+                        foreach (ulong connection in added)
+                            Require(builder.RemoveConnectedWire(connection) && !manager.CircuitSystem.HasConnection(connection),
+                                "The player Wire Tool could not remove a fixture connection.");
+                        placed = slot.InstalledItem;
+                        Require(placed && shelf.TryReturnToShelf(placed), "The native shelf could not return the test resistor.");
+                        await Wait(() => !placed.IsMoving, "test resistor returned before changing levels");
+                    }
+                }
+                return;
+            }
+            if (cableCase is "v212-board99-physical" or "v212-board99-physical-copper")
+            {
+                SparkLevel99Process board = null;
+                try
+                {
+                    Require(manager.StartLevel(Slot(99)), "Native Level 99 did not load.");
+                    await Wait(() => manager.ActiveLevel.LevelNumber == 99 && manager.LayoutLoader.ActiveLayout &&
+                        manager.LayoutLoader.ActiveLayout.GetComponentInChildren<SparkLevel99Process>(), "live Level 99 board");
+                    board = manager.LayoutLoader.ActiveLayout.GetComponentInChildren<SparkLevel99Process>();
+                    await VerifyBoard99Copper(board, manager, executive, director, port, builder, log,
+                        cableCase == "v212-board99-physical-copper");
+                }
+                finally
+                {
+                    if (board) board.enabled = false;
+                }
+                return;
+            }
+            if (cableCase is "v191-board100" or "v211-board100-native" or "v212-board100-physical" or
+                "v212-board100-physical-batch" or "v212-board100-physical-copper")
+            {
+                int physicalRouteCount = cableCase switch
+                {
+                    "v212-board100-physical" => 1,
+                    "v212-board100-physical-batch" => 4,
+                    "v212-board100-physical-copper" => SparkLevel100Process.RouteCount + 1,
+                    _ => 0
+                };
+                bool fullAssembly = cableCase == "v211-board100-native" || physicalRouteCount > 0;
                 SparkLevel100Process board = null;
                 try
                 {
@@ -61,6 +305,13 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     Require(board.Stage == 0 && !board.Powered && board.parts.Length > 1 &&
                         board.parts[0].contact && !board.parts[0].contact.IsClosed,
                         "The test needs an empty, isolated native board.");
+                    if (fullAssembly)
+                    {
+                        await Wait(() => board.IsConstructionReady, "initialized native board controls");
+                        await VerifyBoardConstruction(board, manager, builder, log,
+                            physicalRouteCount > 0 ? director : null, physicalRouteCount);
+                        return;
+                    }
                     int installed = board.Installed;
                     board.SelectFootprint(0);
                     board.SelectPart(1);
@@ -71,19 +322,48 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                         "The native board did not register the soldered component.");
                     Require(!manager.IsCompleted, "A single board operation unexpectedly completed the level.");
                     log("PASS Level 100 board rejected the wrong part and registered the correctly fitted and soldered part.");
+
+                    for (int i = 1; i < board.parts.Length; i++)
+                    {
+                        board.SelectFootprint(i);
+                        board.SelectPart(i);
+                        Require(board.FitPart() && board.Solder(), $"Native assembly stopped at {board.parts[i].label}.");
+                    }
+                    await Wait(() => board.Stage == 1 && manager.SatisfiedTargetCount >= 1, "native board assembly objective");
+                    var route = board.routes.First(item => item.barrel);
+                    Require(!board.TryPrepareConstructionRoute(route.id, false, out _, out _, out string reason) &&
+                        reason.Contains("via", StringComparison.OrdinalIgnoreCase), "Copper was allowed before its via.");
+                    Require(board.TryPrepareConstructionRoute(route.id, true, out _, out _, out reason), reason);
+                    Require(board.Plated == 1 && route.barrel.IsConducting, "The native via is missing from board state.");
+                    Require(board.TryPrepareConstructionRoute(route.id, false, out var from, out var to, out reason), reason);
+                    Require(from == route.from && to == route.to, "Board port resolved a different route.");
+                    // Board pads share the native board owner. This fixture
+                    // exercises the board's guarded player path. The general AI
+                    // cable port retains its same-component short protection.
+                    Require(builder.BeginWire(from, WirePolarity.Positive), "The current player Wire Tool refused the board source.");
+                    Require(!board.TryPrepareConstructionRoute(board.routes.Last().id, false, out _, out _, out reason) &&
+                        reason.Contains("current player wire", StringComparison.OrdinalIgnoreCase),
+                        "A second route changed ownership during active drawing.");
+                    Require(builder.TryFinishTerminalWire(to), "The current player Wire Tool refused the board destination.");
+                    await Wait(() => board.Routed == 1 && manager.CircuitSystem.HasConnectionBetween(from, to),
+                        "native board copper readback");
+                    Require(!manager.IsCompleted, "The fixture only completed the component placement objective.");
+                    log($"PASS Level 100 placed and soldered {board.Installed} parts, verified the native assembly objective, " +
+                        $"plated {route.viaId} and registered {route.id} through the native Wire Tool and board readback.");
                 }
                 finally
                 {
+                    if (builder.IsDrawing) builder.CancelWire();
                     // Flush this fixture's board checkpoint before restoring the player's previous value.
                     if (board) board.enabled = false;
-                    if (hadCheckpoint) PlayerPrefs.SetString(key, checkpoint);
-                    else PlayerPrefs.DeleteKey(key);
-                    PlayerPrefs.Save();
                 }
                 return;
             }
-            if (cableCase is "v19-starter" or "v19-level48" or "v20-level48" or "v20-level48-wire10" or "v201-level1" or "v201-level48")
+            if (cableCase is "v19-starter" or "v19-level48" or "v20-level48" or "v20-level48-wire10" or
+                "v201-level1" or "v201-level48" or "v211-level48-auto" or "v212-level48-safe")
             {
+                bool safeRetraction = cableCase == "v212-level48-safe";
+                bool autoMachine = cableCase == "v211-level48-auto" || safeRetraction;
                 int mission = cableCase is "v19-starter" or "v201-level1" ? 1 : 48;
                 Require(manager.StartLevel(Slot(mission)), $"Native Level {mission} did not start.");
                 await Wait(() => executive.ActiveLevelManager == manager &&
@@ -100,45 +380,83 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     wires = new[] { wires[9] };
                     log("Isolated native wire-10 test from a fresh Level 48. The preceding nine wires are outside this fixture.");
                 }
-                var trial = ScriptableObject.CreateInstance<SparkNativeWiringPlan>();
+                bool testSavedPlan = cableCase == "v201-level1";
+                var trial = testSavedPlan
+                    ? Resources.LoadAll<SparkNativeWiringPlan>("SparkNativeWirePlans").Single(p => p.LevelNumber == 1 && p.IsApproved)
+                    : ScriptableObject.CreateInstance<SparkNativeWiringPlan>();
                 try
                 {
-                    trial.LoadDraft(new SparkNativeWiringPlan.RecordedDraft
-                    { levelNumber = mission, layoutName = prefab.name, wires = wires });
-                    Require(trial.TryApprove("In-memory verification fixture", source, out error), error);
-                    Require(trial.ReviewAuthoredRevision(starter.Definition, prefab, out error), error);
-                    var cache = typeof(SparkEngineeringControlHub).GetField("loadedPlans",
-                        System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
-                    Require(cache != null, "The approved-plan cache is missing.");
-                    cache.SetValue(hub, new[] { trial });
+                    if (testSavedPlan)
+                    {
+                        Require(trial.ValidateStoredAuthoredRevision(out error), error);
+                        log("Using the saved Level 1 production review.");
+                    }
+                    else
+                    {
+                        if (autoMachine)
+                        {
+                            executive.Ask("spark auto mode");
+                            executive.Ask("hey Spark draw current level");
+                            Require(!hub.IsExecuting && executive.LastAnswer.Contains("Construction blocked", StringComparison.Ordinal),
+                                "Production Auto Draw accepted Level 48 before temporary review.");
+                            log("PASS Production Auto Draw rejected the unapproved Level 48 procedure.");
+                        }
+                        trial.LoadDraft(new SparkNativeWiringPlan.RecordedDraft
+                        {
+                            levelNumber = mission, layoutName = prefab.name, wires = wires,
+                            registrationControls = autoMachine ? SparkLevel48Registration.ConstructionProcedure.ToArray() : null
+                        });
+                        Require(trial.TryApprove("In-memory verification fixture", source, out error), error);
+                        Require(trial.ReviewAuthoredRevision(starter.Definition, prefab, out error), error);
+                        var cache = typeof(SparkEngineeringControlHub).GetField("loadedPlans",
+                            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                        Require(cache != null, "The approved-plan cache is missing.");
+                        cache.SetValue(hub, new[] { trial });
+                    }
                     var registration = starter.Layout.GetComponentInChildren<SparkLevel48Registration>(true);
                     if (registration)
                         await Wait(() => registration.statusText &&
-                            registration.statusText.text != "Build the registration circuit.", "Level 48 native controller initialization");
+                            registration.CanBeginConstruction, "Level 48 native controller initialization");
                     var starterSupply = registration ? registration.source :
                         starter.Layout.GetComponentsInChildren<SparkPowerSupply>(true).Single();
                     var interaction = new SparkInteractionContext(executive, starterSupply, SparkInteractionType.Toggle,
                         SparkToolType.Select, starterSupply.transform.position, Vector3.up, default, starterSupply.gameObject);
-                    if (starterSupply.IsOutputActive)
+                    if (!autoMachine && starterSupply.IsOutputActive)
                     {
                         if (registration) registration.MainPower();
                         else Require(starterSupply.SetOutput(false, interaction).Succeeded, "The starter supply did not turn off.");
                     }
                     var activeSupplies = starter.Layout.GetComponentsInChildren<SparkPowerSupply>(true)
                         .Where(supply => supply.IsOutputActive).Select(supply => supply.ObjectId).ToArray();
-                    Require(activeSupplies.Length == 0, "Mission supplies still active after isolation: " +
+                    Require(autoMachine ? activeSupplies.Length > 0 : activeSupplies.Length == 0,
+                        "Unexpected initial supply state for the chosen verification path: " +
                         string.Join(", ", activeSupplies));
                     executive.Ask("spark auto mode");
                     executive.Ask("hey Spark draw current level");
                     Require(hub.IsExecuting, executive.LastAnswer);
-                    if (cableCase == "v201-level48")
+                    if (cableCase == "v201-level48" || autoMachine)
                     {
                         var seen = new System.Collections.Generic.HashSet<(int, SparkNativeWireCinematic.CableStage, bool)>();
                         int verified = 0;
-                        var originalArms = character.GetComponent<SparkTelescopicArms>();
-                        await Wait(() =>
+                        int observedGoals = 0;
+                        bool wireSevenGroundContact = false;
+                        int isolationSteps = autoMachine ? 1 : 0;
+                        var confirmedControls = new HashSet<string>(StringComparer.Ordinal);
+                        void ObserveHub()
                         {
-                            while (verified < hub.CompletedSteps)
+                            const string prefix = "Native registration confirmed ";
+                            string status = hub.LastMessage;
+                            if (status.StartsWith(prefix, StringComparison.Ordinal) && confirmedControls.Add(status))
+                                log(status);
+                        }
+                        var originalArms = character.GetComponent<SparkTelescopicArms>();
+                        var gripBridge = character.GetComponent<SparkTelescopicNativeWireBridge>();
+                        if (safeRetraction) originalArms.ResetRetractionAudit();
+                        hub.StateChanged += ObserveHub;
+                        try { await Wait(() =>
+                        {
+                            int cableCount = Mathf.Clamp(hub.CompletedSteps - isolationSteps, 0, wires.Length);
+                            while (verified < cableCount)
                             {
                                 var previous = wires[verified++];
                                 bool found = starter.Layout.SceneBindings.TryResolveLivePair(starter.Layout, previous.fromId,
@@ -147,24 +465,69 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                                 Require(found, $"Wire {verified} had no authoritative topology evidence.");
                                 log($"Wire {verified} {previous.fromId} → {previous.toId}: native registration verified. {director.LastStatus}");
                             }
-                            int index = hub.CompletedSteps;
-                            if (index < wires.Length && performer.IsPerforming && seen.Add((index, performer.Stage, flight.IsFlying)))
+                            int index = hub.CompletedSteps - isolationSteps;
+                            if (index >= 0 && index < wires.Length && performer.IsPerforming &&
+                                seen.Add((index, performer.Stage, flight.IsFlying)))
                             {
                                 var step = wires[index];
-                                bool cable = performer.TryMeasureHeldCable(out _, out float rest, out float route, out float extension);
+                                bool cable = performer.TryMeasureHeldCable(out var connector, out float rest, out float route, out float extension);
                                 var target = starter.Layout.SceneBindings.TryGetTerminal(step.toId, out var destination)
                                     ? destination.transform.position.ToString("F3") : "unresolved";
+                                bool hand = originalArms.TrySampleRightContact(out var gripTarget, out var wrist, out var fingertip);
+                                if (safeRetraction && index == 6 && !flight.IsFlying && agent.isOnNavMesh &&
+                                    (performer.Stage is SparkNativeWireCinematic.CableStage.Attached or SparkNativeWireCinematic.CableStage.Release) &&
+                                    hand && gripBridge.IsContactActive && destination &&
+                                    Vector3.Distance(fingertip, destination.transform.position) <= originalArms.ContactTolerance)
+                                    wireSevenGroundContact = true;
                                 log($"Wire {index + 1} {step.fromId} → {step.toId}: {performer.Stage}; " +
                                     $"{(flight.IsFlying ? "flight" : agent.isActiveAndEnabled && agent.isOnNavMesh ? "ground" : "stationary")}; " +
                                     $"root {character.transform.position:F3}, facing {character.transform.rotation.eulerAngles:F1}, " +
                                     $"shoulder {character.GetAnchor("Shoulder_R").position:F3}, elbow {character.GetAnchor("Elbow_R").position:F3}, " +
                                     $"wrist {character.GetAnchor("Wrist_R").position:F3}, destination {target}, reach {originalArms.MaximumReach:F3} m" +
-                                    (cable ? $"; cable {route:F3}/{rest:F3} m, extension {extension:F3}." : "."));
+                                    (hand && gripBridge && gripBridge.IsContactActive
+                                        ? $"; contact {gripBridge.ContactState}, goal {gripTarget:F4}, wrist {wrist:F4}, fingertip {fingertip:F4}, gap {Vector3.Distance(gripTarget, fingertip):F4} m"
+                                        : "") +
+                                    (cable ? $"; connector {connector:F4}, cable {route:F3}/{rest:F3} m, extension {extension:F3}" : "") +
+                                    $"; native preview {builder.IsDrawing}, frame {Time.unscaledDeltaTime * 1000f:F1} ms.");
+                            }
+                            if (autoMachine && manager.SatisfiedTargetCount > observedGoals)
+                            {
+                                observedGoals = manager.SatisfiedTargetCount;
+                                log($"PASS Level 48 official evaluator {observedGoals}/6 during AI device operation.");
                             }
                             return !hub.IsExecuting;
-                        }, "complete Level 48 sequence", 540f);
+                        }, "complete Level 48 sequence", 540f); }
+                        finally { hub.StateChanged -= ObserveHub; }
+                        if (safeRetraction)
+                        {
+                            var table = director.Workbench;
+                            Require(table && table.TryGetTabletop(out _), "The original physical tabletop is unavailable.");
+                            log($"Retraction swept-envelope audit: {originalArms.CompletedRightRetractions} completed, " +
+                                $"{originalArms.TableRetractionSamples} samples, {originalArms.TableRetractionPenetrations} penetrations, " +
+                                $"minimum signed clearance {originalArms.MinimumRetractionClearance:F4} m.");
+                        }
                         log("Final motion: " + flight.LastApproachReport);
                         Require(verified == wires.Length, $"Level 48 stopped after {verified}/{wires.Length}: {hub.LastMessage} {director.LastStatus}");
+                        if (autoMachine)
+                        {
+                            Require(hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Completed &&
+                                hub.CompletedSteps == hub.TotalSteps && confirmedControls.Count == trial.RegistrationControls.Count &&
+                                manager.IsCompleted && manager.SatisfiedTargetCount == 6 && manager.HasCurrentElectricalEvaluation,
+                                $"Reviewed autonomous procedure did not complete: {hub.LastMessage}");
+                            log($"PASS Level 48 all {confirmedControls.Count} native control steps confirmed by the reviewed Auto plan.");
+                            if (safeRetraction)
+                            {
+                                Require(originalArms.CompletedRightRetractions == wires.Length &&
+                                    originalArms.TableRetractionSamples > 0 &&
+                                    originalArms.TableRetractionPenetrations == 0 &&
+                                    originalArms.MinimumRetractionClearance > 0f &&
+                                    originalArms.IsRightArmResting && !gripBridge.IsContactActive && !builder.IsDrawing &&
+                                    wireSevenGroundContact,
+                                    "Clearance, rest, grip release or grounded original-hand wire 7 failed.");
+                                log("PASS Level 48 wire 7 original-hand contact while grounded.");
+                                log("PASS Level 48 safe original-hand retraction with zero table penetrations and native grip released.");
+                            }
+                        }
                     }
                     else if (mission == 48 && !wire10Only)
                     {
@@ -235,14 +598,16 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     else
                     {
                         Require(registration, "The Level 48 registration controller is missing.");
-                        await VerifyRegistrationMission(registration, manager, log);
-                        log($"PASS Level 48 native wiring and evaluator 6/6. Review revision {trial.ReviewedRevision}.");
+                        if (!autoMachine) await VerifyRegistrationMission(registration, manager, log);
+                        log(autoMachine
+                            ? $"PASS Level 48 autonomous native wiring and machine operation at 6/6. Review revision {trial.ReviewedRevision}."
+                            : $"PASS Level 48 native wiring and evaluator 6/6. Review revision {trial.ReviewedRevision}.");
                     }
                 }
                 finally
                 {
                     hub.Reload();
-                    Object.Destroy(trial);
+                    if (!testSavedPlan) Object.Destroy(trial);
                 }
                 return;
             }
@@ -615,6 +980,13 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             var walkingLayout = SparkAILevelContext.Capture(manager).Layout;
             await InstallBridgeResistors(walkingLayout.transform, log);
             await Wait(() => walkingLayout.SceneBindings.TryGetTerminal("R_LTOP_Input", out _), "ground-first terminal bindings");
+            var arms = director.GetComponent<SparkTelescopicArms>();
+            Require(arms, "Original telescopic arms are required for the controlled walking fixture.");
+            float retractDeadline = Time.realtimeSinceStartup + 4f;
+            while (!arms.IsRightArmResting && Time.realtimeSinceStartup < retractDeadline)
+                await Task.Delay(35);
+            Require(arms.IsRightArmResting, "Level 20 original arm recovery: " + arms.LastError);
+            log("PASS Original arm returned to rest on the reloaded authored Level 20.");
             var tabletop = Object.FindFirstObjectByType<SparkWorkbenchNavigation>().GetComponent<BoxCollider>().bounds;
             walkingLayout.SceneBindings.TryGetTerminal("SwitchOutput", out var highA);
             walkingLayout.SceneBindings.TryGetTerminal("R_LTOP_Input", out var highB);
@@ -631,8 +1003,6 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             bool sawWalk = false, carriedCableWhileWalking = false;
             int gripSamples = 0;
             float largestGripGap = 0f;
-            var arms = director.GetComponent<SparkTelescopicArms>();
-            Require(arms, "Original telescopic arms are required for the controlled walking fixture.");
             float originalReach = arms.MaximumReach;
             // The sockets are 2.4 units apart. Force two stances rather than
             // expecting the production planner to walk with both in reach.
@@ -685,7 +1055,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 await Wait(() => SparkAILevelContext.Capture(manager).HasEvaluation &&
                     manager.ActiveLevel == definition && manager.TargetResults.Count > 0, "chapter evaluator");
                 log($"PASS Chapter {chapter.ChapterNumber} Level {definition.LevelNumber} loaded with {manager.TargetResults.Count} evaluator rows.");
-                if (v19 && definition.LevelNumber != plan.LevelNumber)
+                if (v19 && !hub.GetNexusConstructionPlan(out _))
                 {
                     executive.Ask("spark auto mode");
                     executive.Ask("hey spark wire current level");
@@ -736,6 +1106,796 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             Require(manager.IsCompleted, "The official evaluator did not report Level 48 completed.");
         }
 
+        private static async Task VerifyDigitalNexusAuto(LevelGamePlayManager manager, SparkProExecutive executive,
+            SparkEngineeringControlHub hub, SparkNativeWireCinematic performer, SparkAINativeSignalWirePort port,
+            SignalWireBuilder builder, Action<string> log, bool commissioning)
+        {
+            const string command = "hey Spark draw current level";
+            var layout = manager.LayoutLoader.ActiveLayout;
+            var board = layout.GetComponentInChildren<SparkLevel100Process>();
+            await Wait(() => board && board.IsConstructionReady && manager.HasCurrentElectricalEvaluation,
+                "native Digital Nexus board and current evaluator");
+            Require(board.Stage == 0 && board.Installed == 0 && !board.Powered,
+                "The approved workflow must start on the empty isolated board.");
+            executive.Ask("spark auto mode");
+            executive.Ask(command);
+            Require(!hub.IsExecuting && !builder.IsDrawing && board.Installed == 0 &&
+                executive.LastAnswer.Contains("Construction blocked", StringComparison.Ordinal),
+                "Unreviewed Level 100 construction acquired a tool.");
+            log("PASS Unapproved production Level 100 board procedure was rejected before native action.");
+
+            var plan = ScriptableObject.CreateInstance<SparkNativeWiringPlan>();
+            var prefab = manager.LayoutLoader.ActiveSourcePrefab;
+            var definition = manager.ActiveLevel;
+            var procedure = commissioning ? SparkNativeWiringPlan.BoardProcedure.DigitalNexusCommissioning
+                : SparkNativeWiringPlan.BoardProcedure.DigitalNexusIsolated;
+            Require(SparkUniversalConstructionEditor.TryReadDigitalNexusProcedure(definition, prefab,
+                out string source, out string authoringError, procedure), authoringError);
+            var counts = new Dictionary<SparkTerminal, int>();
+            bool foreignAttachment = false;
+            float routeElapsed = 0f;
+            var timer = new System.Diagnostics.Stopwatch();
+            var arms = performer.GetComponent<SparkTelescopicArms>();
+            var flight = performer.GetComponent<SparkV5FlightController>();
+            Require(arms && flight, "No original-hand safety sampling or navigation owner.");
+            int initialRetractions = arms.CompletedRightRetractions;
+            int initialPenetrations = arms.TableRetractionPenetrations;
+            int initialSamples = arms.TableRetractionSamples;
+            bool observedOfficialCompletion = false;
+            void ObserveCompletion(SparkLevelDefinition completed)
+            {
+                if (completed != definition || !manager.HasCurrentElectricalEvaluation ||
+                    manager.SatisfiedTargetCount != 6) return;
+                observedOfficialCompletion = true;
+                log($"Official evaluator committed all 6 objectives at solved revision {manager.LastEvaluatedSolveRevision}.");
+            }
+            void Observe(SparkTerminal from, SparkTerminal to, SignalPath cable)
+            {
+                if (!from || !to || !cable || !performer.IsPerforming || !port.HasBoardRoute || board.Powered || flight.IsFlying)
+                { foreignAttachment = true; return; }
+                counts.TryGetValue(from, out int count);
+                counts[from] = count + 1;
+                routeElapsed = (float)timer.Elapsed.TotalSeconds;
+                log($"Original-hand native registration: {from.name} → {to.name}.");
+            }
+            builder.TerminalWireConnected += Observe;
+            manager.LevelCompleted += ObserveCompletion;
+            try
+            {
+                plan.LoadDraft(new SparkNativeWiringPlan.RecordedDraft
+                {
+                    levelNumber = definition.LevelNumber, layoutName = prefab.name,
+                    boardProcedure = procedure
+                });
+                Require(plan.TryApprove("In-memory isolated board verification", source, out string reason), reason);
+                Require(plan.ReviewAuthoredRevision(definition, prefab, out reason), reason);
+                var cache = typeof(SparkEngineeringControlHub).GetField("loadedPlans",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                Require(cache != null, "The native plan cache is missing.");
+                cache.SetValue(hub, new[] { plan });
+                timer.Start();
+                executive.Ask(command);
+                Require(hub.IsExecuting, executive.LastAnswer);
+                await Wait(() => counts.Count >= 1 || !hub.IsExecuting, "first original-hand copper registration", 100f);
+                Require(hub.IsExecuting && counts.Count == 1, hub.LastMessage);
+                hub.Pause();
+                await Wait(() => hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Paused || !hub.IsExecuting,
+                    "approved board pause after connector release");
+                Require(hub.IsExecuting && !builder.IsDrawing && !performer.IsPerforming && !port.HasBoardRoute,
+                    "Paused construction retained the arm or player Wire Tool.");
+                Require(hub.Resume().Contains("Resumed", StringComparison.Ordinal), hub.LastMessage);
+                log("PASS Board pause released the hand and tool before resuming the reviewed procedure.");
+                int observed = 0;
+                var measuredRepairs = new HashSet<int>();
+                bool measuredInterruption = false;
+                bool auditedRelease = false;
+                void AuditRelease()
+                {
+                    if (auditedRelease) return;
+                    int retractions = arms.CompletedRightRetractions - initialRetractions;
+                    int samples = arms.TableRetractionSamples - initialSamples;
+                    int penetrations = arms.TableRetractionPenetrations - initialPenetrations;
+                    Require(retractions >= 93 && samples > 0 && penetrations == 0 && arms.IsRightArmResting,
+                        $"Board withdrawal audit found {retractions} releases, {penetrations} penetrations across {samples} samples.");
+                    log($"PASS 93 grounded original-hand connections by {routeElapsed:F1} seconds from the command. {retractions} complete retractions, {penetrations} tabletop penetrations across {samples} samples.");
+                    auditedRelease = true;
+                }
+                await Wait(() =>
+                {
+                    if (board.Powered)
+                    {
+                        Require(!builder.IsDrawing && !port.HasBoardRoute && !performer.IsPerforming,
+                            "Powered commissioning began before the native player tool and original hand released.");
+                        AuditRelease();
+                        measuredInterruption |= board.Stage == 5 && !board.JumperPresent && board.Inhibited &&
+                            board.Running && board.Voltage(board.protectedFeed) < .25f;
+                    }
+                    if (manager.HasCurrentElectricalEvaluation && manager.SatisfiedTargetCount > observed)
+                    {
+                        observed = manager.SatisfiedTargetCount;
+                        log($"Official evaluator {observed}/6. Rail {board.Voltage(board.vdd):F3} V. Native evidence: {board.Evidence}.");
+                    }
+                    if (board.Repaired > 0 && measuredRepairs.Add(board.Repaired))
+                        log($"Native repair {board.Repaired} qualified in epoch {board.Epoch}. {board.Traffic}.");
+                    return !hub.IsExecuting;
+                }, "reviewed Digital Nexus construction", 1100f);
+                Require(hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Completed &&
+                    hub.CompletedSteps == (commissioning ? 257 : 253) && board.Installed == 70 && board.Plated == 20 && board.Routed == 92 &&
+                    (commissioning ? observedOfficialCompletion : manager.HasCurrentElectricalEvaluation) &&
+                    manager.SatisfiedTargetCount == (commissioning ? 6 : 2) &&
+                    manager.IsCompleted == commissioning && !foreignAttachment &&
+                    counts.Count == 93 && counts.Values.All(count => count == 1) && !builder.IsDrawing && !port.HasBoardRoute,
+                    hub.LastMessage + $" Native registrations {counts.Count}.");
+                foreach (var route in board.routes.Append(board.jumper))
+                    Require(counts.ContainsKey(route.from) && manager.CircuitSystem.HasConnectionBetween(route.from, route.to),
+                        "The native tool and board did not agree on " + route.id);
+                AuditRelease();
+                if (commissioning)
+                {
+                    Require(measuredRepairs.SetEquals(new[] { 1, 2, 3 }) && measuredInterruption &&
+                        board.Powered && board.ProgramVerified && board.Running && board.DiagnosticsPassed == 3 &&
+                        board.JumperPresent && !board.Inhibited && board.Voltage(board.protectedFeed) > 3f,
+                        "The native electrical observations did not verify all commissioning stages.");
+                    log($"PASS Level 100 approved test assembly and native commissioning: 93 original-hand connections and official 6/6. Review revision {plan.ReviewedRevision}.");
+                    return;
+                }
+                Require(board.IsIsolatedConstructionVerified, "The native isolated assembly and continuity state were not verified.");
+
+                int topology = manager.CircuitSystem.TopologyVersion;
+                executive.Ask(command);
+                Require(hub.IsExecuting, executive.LastAnswer);
+                await Wait(() => !hub.IsExecuting, "native reconciliation of the already-built board");
+                Require(hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Completed && hub.CompletedSteps == 253 &&
+                    manager.CircuitSystem.TopologyVersion == topology && counts.Count == 93 && counts.Values.All(count => count == 1),
+                    "Resuming the reviewed board rewrote native copper or failed reconciliation.");
+                log("PASS Reconciled all 253 native actions on a second command without duplicate joints, vias or connections.");
+                log($"PASS Level 100 approved test isolated procedure: 70 panel fits and solders, 20 panel vias, 92 original-hand copper routes and W093, official 2/6. Review revision {plan.ReviewedRevision}.");
+            }
+            finally
+            {
+                builder.TerminalWireConnected -= Observe;
+                manager.LevelCompleted -= ObserveCompletion;
+                if (hub.IsExecuting) hub.CancelAutomation();
+                hub.Reload();
+                Object.Destroy(plan);
+            }
+        }
+
+        private static async Task VerifyAutoReplacement(int number, LevelGamePlayManager manager, SparkProExecutive executive,
+            SparkEngineeringControlHub hub, SparkNativeWireDirector director, SignalWireBuilder builder, Action<string> log)
+        {
+            var inventory = Object.FindFirstObjectByType<SparkLevelShelfController>();
+            await Wait(() => inventory && inventory.InventoryReady && SparkAILevelContext.Capture(manager).HasEvaluation,
+                $"authored Level {number} stock, layout and evaluator");
+            var context = SparkAILevelContext.Capture(manager);
+            var prefab = manager.LayoutLoader.ActiveSourcePrefab;
+            Require(SparkUniversalConstructionEditor.TryReadMissionWires(context.Definition, prefab,
+                out var wires, out string evidence, out string reason), reason);
+            Require(SparkUniversalConstructionEditor.TryReadReplacementAction(context.Definition, prefab, out var replacement, out reason), reason);
+            var slot = context.Layout.GetComponentsInChildren<SparkShelfSlot>().Single(value => value.SlotId == replacement.slotId);
+            var shelf = Object.FindFirstObjectByType<SparkObjectShelf>();
+            Require(shelf && !slot.Occupant, "The independent replay requires unchanged stock and an empty workstation.");
+            Require(context.Layout.SceneBindings.TryGetComponent(replacement.supplyId, out var source) && source is SparkPowerSupply, "Native source missing.");
+            var supply = (SparkPowerSupply)source;
+            var plan = ScriptableObject.CreateInstance<SparkNativeWiringPlan>();
+            int placements = 0;
+            bool isolatedWhileCarried = false;
+            bool sawPowered = false;
+            void OnPlaced(SparkShelfItem item, SparkShelfSlot destination)
+            {
+                if (destination == slot) placements++;
+            }
+            shelf.ItemPlaced += OnPlaced;
+            try
+            {
+                executive.Ask("spark auto mode");
+                executive.Ask("hey Spark draw current level");
+                Require(!hub.IsExecuting && !builder.IsDrawing && !slot.Occupant &&
+                    executive.LastAnswer.Contains("Construction blocked", StringComparison.Ordinal),
+                    "Production accepted an unreviewed resistor procedure.");
+                log($"PASS Production Auto rejected unapproved Level {number}.");
+                plan.LoadDraft(new SparkNativeWiringPlan.RecordedDraft
+                    { levelNumber = number, layoutName = prefab.name, wires = wires, replacement = replacement });
+                Require(plan.TryApprove("In-memory single-command verification", evidence, out reason), reason);
+                Require(plan.ReviewAuthoredRevision(context.Definition, prefab, out reason), reason);
+                var cache = typeof(SparkEngineeringControlHub).GetField("loadedPlans",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                Require(cache != null, "The reviewed practice-plan cache is missing.");
+                cache.SetValue(hub, new[] { plan });
+                executive.Ask("hey Spark draw current level");
+                Require(hub.IsExecuting, executive.LastAnswer);
+                await Wait(() =>
+                {
+                    if (slot.Occupant && slot.Occupant.IsMoving)
+                        isolatedWhileCarried |= !supply.IsOutputActive && slot.InstalledItem == null && slot.Occupant.IsInStorage;
+                    if (builder.IsDrawing) Require(!supply.IsOutputActive, "The supply energized during wire drawing.");
+                    sawPowered |= supply.IsOutputActive && hub.CompletedSteps >= wires.Length + 3;
+                    return !hub.IsExecuting;
+                }, "single-command stock, original-hand wiring, switch and evaluator", 420f);
+                Require(hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Completed &&
+                    hub.CompletedSteps == wires.Length + 4 && placements == 1 && slot.InstalledItem &&
+                    isolatedWhileCarried && sawPowered && !builder.IsDrawing && !director.IsBusy &&
+                    manager.IsCompleted && manager.HasCurrentElectricalEvaluation &&
+                    manager.SatisfiedTargetCount == context.Definition.TargetCount,
+                    hub.LastMessage + $" Placement count {placements}, observed isolated stock carry {isolatedWhileCarried}, power {sawPowered}.");
+                foreach (var wire in wires)
+                    Require(context.Layout.SceneBindings.TryResolveLivePair(context.Layout, wire.fromId, wire.toId,
+                        out var a, out var b, out reason) && manager.CircuitSystem.HasConnectionBetween(a, b), reason);
+                log($"PASS Level {number} single-command physical stock placement, {wires.Length}/{wires.Length} native wires, original-hand switch and virtual supply reached official {manager.SatisfiedTargetCount}/{context.Definition.TargetCount}. Review revision {plan.ReviewedRevision}.");
+            }
+            finally
+            {
+                shelf.ItemPlaced -= OnPlaced;
+                if (hub.IsExecuting) hub.CancelAutomation();
+                hub.Reload();
+                Object.Destroy(plan);
+            }
+        }
+
+        private static async Task<SparkResistor> VerifyPhysicalStockPlacement(int number, LevelGamePlayManager manager, SparkProExecutive executive,
+            SparkNativeWireDirector director, SparkNativeWireCinematic performer, Action<string> log, bool cancelWhileHeld = false)
+        {
+            var inventory = Object.FindFirstObjectByType<SparkLevelShelfController>();
+            await Wait(() => inventory && inventory.InventoryReady && SparkAILevelContext.Capture(manager).HasEvaluation,
+                "authored Level 12 inventory and evaluator");
+            var context = SparkAILevelContext.Capture(manager);
+            var shelf = Object.FindFirstObjectByType<SparkObjectShelf>();
+            var placement = Object.FindFirstObjectByType<SparkManualShelfPlacement>();
+            Require(shelf && placement, "Missing native shelf or placement.");
+            Require(context.Layout.SceneBindings.TryGetComponent("PowerSupply_01", out var boundPower) &&
+                boundPower is SparkPowerSupply, "Missing native supply.");
+            var supply = (SparkPowerSupply)boundPower;
+            var powerUse = new SparkInteractionContext(executive, supply, SparkInteractionType.Toggle,
+                SparkToolType.Select, supply.transform.position, Vector3.up, default, supply.gameObject);
+            Require(supply.SetOutput(false, powerUse).Succeeded && !supply.IsOutputActive,
+                "The pickup fixture needs an isolated virtual supply.");
+            int ohms = number == 12 ? 220 : 330;
+            string alias = number == 14 ? "R_LIMIT" : number == 15 ? "R1" : "R2";
+            var item = shelf.RegisteredItems.FirstOrDefault(candidate => candidate && candidate.IsInStorage &&
+                candidate.CanBeSelected && !candidate.transform.IsChildOf(context.Layout.transform) &&
+                candidate.CurrentSlot == candidate.PreferredStorageSlot &&
+                candidate.TryGetComponent<SparkResistor>(out var part) &&
+                Mathf.Approximately(part.ResistanceOhms, ohms));
+            Require(item, $"The native shelf has no active {ohms} ohm stock in its authored storage slot.");
+            var source = item.CurrentSlot;
+            var slot = context.Layout.GetComponentsInChildren<SparkShelfSlot>(true)
+                .Single(candidate => candidate.SlotId == "Register_Slot_2" && candidate.Kind == SparkShelfSlotKind.Workstation);
+            Require(!slot.Occupant && source.InstalledItem == item, "Need original stock and an empty authored slot.");
+            var pickup = item.GetComponentsInChildren<MeshRenderer>()
+                .SingleOrDefault(renderer => renderer.enabled && renderer.name == "Strip3");
+            Require(pickup, "The stored resistor has no active authored grip band.");
+            log($"Stock {item.ItemId} at {item.transform.position:F3}, grip {pickup.name} at {pickup.bounds.center:F3}, workstation {slot.Anchor.position:F3}.");
+            bool authorized = true;
+            bool Valid() => authorized && !supply.IsOutputActive && !executive.ExamMode && manager.LayoutLoader.ActiveLayout == context.Layout;
+            int nativePlacements = 0;
+            bool observedHeldStock = false;
+            Vector3 originalPosition = item.transform.position;
+            void OnPlaced(SparkShelfItem placed, SparkShelfSlot target)
+            {
+                if (placed == item && target == slot) nativePlacements++;
+            }
+            shelf.ItemPlaced += OnPlaced;
+            try
+            {
+                performer.StartCoroutine(performer.PlaceShelfPart(placement, item, slot, pickup,
+                    director.Workbench, context.Layout.transform, Valid));
+                await Wait(() =>
+                {
+                    observedHeldStock |= item.IsMoving && source.Occupant == item && slot.Occupant == item &&
+                        !slot.InstalledItem && Vector3.Distance(originalPosition, item.transform.position) > .025f;
+                    if (cancelWhileHeld && observedHeldStock) authorized = false;
+                    return !performer.IsPerforming;
+                }, "original-hand shelf transfer", 75f);
+                if (cancelWhileHeld)
+                {
+                    var arms = performer.GetComponent<SparkTelescopicArms>();
+                    await Wait(() => !item.IsMoving && arms.IsRightArmResting, "stock and arm recovery after cancellation");
+                    Require(!performer.Succeeded && observedHeldStock && nativePlacements == 0 &&
+                        !slot.Occupant && source.InstalledItem == item && !supply.IsOutputActive &&
+                        Vector3.Distance(originalPosition, item.transform.position) < .001f &&
+                        !context.Layout.SceneBindings.TryGetTerminal(alias + "_Input", out _),
+                        "Cancelled stock transfer did not return custody or masked terminals.");
+                    log("PASS Held-stock cancellation returned the resistor to storage, cleared the destination, and released the original arm.");
+                    return null;
+                }
+                Require(performer.Succeeded && observedHeldStock && nativePlacements == 1 && !supply.IsOutputActive &&
+                    slot.InstalledItem == item && source.Occupant != item && !manager.IsCompleted,
+                    $"Placement stopped: {performer.LastError} Held stock observed={observedHeldStock}, native commits={nativePlacements}.");
+                await Wait(() => context.Layout.SceneBindings.TryResolveLivePair(context.Layout, "SwitchOutput", alias + "_Input",
+                    out _, out var input, out _) && input.Owner == item.GetComponent<SparkResistor>() &&
+                    context.Layout.SceneBindings.TryGetTerminal(alias + "_Output", out var output) && output.Owner == input.Owner,
+                    "real runtime aliases for the installed part");
+                log($"PASS Level {number} original hand carried existing {ohms} Ω stock and installed it through the native shelf. Both live terminals belong to that part.");
+                return item.GetComponent<SparkResistor>();
+            }
+            finally { shelf.ItemPlaced -= OnPlaced; }
+        }
+
+        private static async Task VerifyPoweredReplacement(int number, LevelGamePlayManager manager,
+            SparkProExecutive executive, SparkEngineeringControlHub hub, SparkNativeWireDirector director,
+            SignalWireBuilder builder, Action<string> log, bool verifyPowerTopology, SparkNativeWireCinematic physicalPlacement)
+        {
+            var context = SparkAILevelContext.Capture(manager);
+            var prefab = manager.LayoutLoader.ActiveSourcePrefab;
+            var bindings = context.Layout.SceneBindings;
+            Require(SparkUniversalConstructionEditor.TryReadMissionWires(context.Definition, prefab,
+                out var wires, out string evidence, out string reason), reason);
+            Require(bindings.TryGetComponent("PowerSupply_01", out var supplyComponent) &&
+                supplyComponent is SparkPowerSupply, "The authored replacement level has no bound power supply.");
+            Require(bindings.TryGetComponent("Power_Switch", out var switchComponent) &&
+                switchComponent is SparkSwitch, "The authored replacement level has no bound bench switch.");
+            var supply = (SparkPowerSupply)supplyComponent;
+            var powerSwitch = (SparkSwitch)switchComponent;
+            SparkInteractionContext Use(SparkElectronicObject device) => new(executive, device,
+                SparkInteractionType.Toggle, SparkToolType.Select, device.transform.position, Vector3.up,
+                default, device.gameObject);
+            var supplyUse = Use(supply);
+            var switchUse = Use(powerSwitch);
+            var isolated = supply.SetOutput(false, supplyUse);
+            Require(isolated.Succeeded && !supply.IsOutputActive, "The native supply failed to isolate.");
+            Require(!powerSwitch.IsClosed || powerSwitch.Toggle(switchUse).Succeeded && !powerSwitch.IsClosed,
+                "The native switch failed to open before construction.");
+
+            var slot = context.Layout.GetComponentsInChildren<SparkShelfSlot>(true)
+                .Single(candidate => candidate.SlotId == "Register_Slot_2" && candidate.Kind == SparkShelfSlotKind.Workstation);
+            var shelf = Object.FindFirstObjectByType<SparkObjectShelf>();
+            string alias = number == 14 ? "R_LIMIT" : number == 15 ? "R1" : "R2";
+            int ohms = number == 12 ? 220 : 330;
+            var registeredStock = verifyPowerTopology ? shelf.RegisteredItems
+                .Where(item => item && item.IsInStorage && item.CanBeSelected &&
+                    item.TryGetComponent<SparkResistor>(out var part) && Mathf.Approximately(part.ResistanceOhms, ohms))
+                .ToArray() : null;
+            var device = verifyPowerTopology ? director.GetComponent<SparkEngineeringDeviceOperator>() : null;
+            if (verifyPowerTopology)
+                Require(device && registeredStock.Length > 0, "The replacement must come from registered stock.");
+            var plan = ScriptableObject.CreateInstance<SparkNativeWiringPlan>();
+            try
+            {
+                executive.Ask("spark auto mode");
+                executive.Ask("hey Spark draw current level");
+                Require(!hub.IsExecuting && !director.IsBusy, "Production permitted an unreviewed replacement plan.");
+                var resistor = physicalPlacement
+                    ? await VerifyPhysicalStockPlacement(number, manager, executive, director, physicalPlacement, log)
+                    : await PlaceVerificationResistor(shelf, slot, context.Layout.transform, ohms);
+                if (verifyPowerTopology)
+                    Require(slot.InstalledItem && registeredStock.Contains(slot.InstalledItem) &&
+                        !resistor.transform.IsChildOf(context.Layout.transform),
+                        "The preflight fixture requires a real stock resistor outside the level hierarchy.");
+                await Wait(() => bindings.TryResolveLivePair(context.Layout,
+                    "SwitchOutput", alias + "_Input", out _, out var input, out _) && input.Owner == resistor,
+                    "native shelf installed the authored resistor");
+                log($"Native shelf installed {ohms} Ω in {slot.SlotId}. " +
+                    (physicalPlacement ? "Spark carried the live stock with its original hand." : "Shelf movement used its normal player API."));
+
+                plan.LoadDraft(new SparkNativeWiringPlan.RecordedDraft
+                    { levelNumber = number, layoutName = prefab.name, wires = wires });
+                Require(plan.TryApprove("In-memory physical construction fixture", evidence, out reason), reason);
+                Require(plan.ReviewAuthoredRevision(context.Definition, prefab, out reason), reason);
+                var cache = typeof(SparkEngineeringControlHub).GetField("loadedPlans",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                Require(cache != null, "The reviewed practice-plan cache is missing.");
+                cache.SetValue(hub, new[] { plan });
+                if (verifyPowerTopology)
+                {
+                    Require(!device.WiringReadyForPowerOn(manager, context, out reason) &&
+                        reason.Contains("missing", StringComparison.OrdinalIgnoreCase) && !supply.IsOutputActive, reason);
+                    log("PASS The Device Operator rejected power before native construction links were installed.");
+                }
+
+                executive.Ask("hey Spark draw current level");
+                Require(hub.IsExecuting, executive.LastAnswer);
+                int count = 0;
+                await Wait(() =>
+                {
+                    Require(!supply.IsOutputActive, "The source energized while physical wiring was active.");
+                    while (count < hub.CompletedSteps)
+                    {
+                        var step = wires[count++];
+                        Require(bindings.TryResolveLivePair(context.Layout, step.fromId, step.toId,
+                            out var from, out var to, out _) && manager.CircuitSystem.HasConnectionBetween(from, to),
+                            $"Native circuit did not confirm {step.fromId} → {step.toId}.");
+                        log($"Physical cable {count}/{wires.Length}: {step.fromId} → {step.toId} registered.");
+                    }
+                    return !hub.IsExecuting;
+                }, "all physical replacement wires", 350f);
+                Require(count == wires.Length && hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Completed,
+                    hub.LastMessage + " " + director.LastStatus);
+                log($"PASS Level {number} {count}/{wires.Length} original-hand cables with native circuit registration.");
+
+                await Wait(() => manager.HasCurrentElectricalEvaluation, "fresh isolated topology evaluation");
+                Require(!manager.SourceShorted && !manager.TargetShorted && !manager.Overloaded &&
+                    !builder.IsDrawing && !powerSwitch.IsClosed, "Native power preflight rejected the built circuit.");
+                if (verifyPowerTopology)
+                {
+                    Require(device.WiringReadyForPowerOn(manager, context, out reason) && !supply.IsOutputActive, reason);
+                    log("PASS Device Operator accepts the installed stock resistor via its native workstation bindings.");
+                    var switchPort = powerSwitch.GetComponent<SparkEngineeringDevicePort>();
+                    if (!switchPort) switchPort = powerSwitch.gameObject.AddComponent<SparkEngineeringDevicePort>();
+                    switchPort.EditorInitializeSwitch(powerSwitch);
+                    var supplyPort = supply.GetComponent<SparkEngineeringDevicePort>();
+                    if (!supplyPort) supplyPort = supply.gameObject.AddComponent<SparkEngineeringDevicePort>();
+                    supplyPort.EditorInitializePower(supply);
+                    executive.Ask("spark assisted mode");
+                    Require(switchPort.PhysicalLever, "The verification needs the authored Level 12 lever.");
+                    await Operate(executive, device, switchPort.DeviceId, true);
+                    Require(powerSwitch.IsClosed && !supply.IsOutputActive &&
+                        director.GetComponent<SparkTelescopicArms>().IsRightArmResting,
+                        "The original hand did not finish closing the isolated switch.");
+                    await Wait(() => manager.HasCurrentElectricalEvaluation, "fresh solver after the physical press");
+                    await Operate(executive, device, supplyPort.DeviceId, true);
+                    Require(supply.IsOutputActive, "The Device Operator did not confirm native virtual power.");
+                    log("PASS Temporary Assisted approval operated the original-hand switch and the native virtual supply.");
+                }
+                else
+                {
+                    Require(supply.SetOutput(true, supplyUse).Succeeded && supply.IsOutputActive,
+                        "The fixture could not energize the isolated supply.");
+                    Require(powerSwitch.Toggle(switchUse).Succeeded && powerSwitch.IsClosed,
+                        "The fixture could not close the authored switch.");
+                }
+                await Wait(() => manager.HasCurrentElectricalEvaluation && (manager.IsCompleted || manager.IsFailed),
+                    "fresh powered replacement objectives; current evaluator " +
+                    manager.SatisfiedTargetCount + "/" + context.Definition.TargetCount, 12f);
+                Require(manager.IsCompleted && manager.SatisfiedTargetCount == context.Definition.TargetCount,
+                    $"Official evaluator {manager.SatisfiedTargetCount}/{context.Definition.TargetCount}. {manager.LastFailureReason}");
+                log($"PASS Level {number} official evaluator {manager.SatisfiedTargetCount}/{context.Definition.TargetCount}. " +
+                    (verifyPowerTopology ? "The fixture authorized Assisted native device operations after isolated original-hand wiring."
+                        : "The fixture operated native power after isolated original-hand wiring."));
+            }
+            finally
+            {
+                if (hub.IsExecuting) hub.CancelAutomation();
+                if (supply && supply.IsOutputActive) supply.SetOutput(false, supplyUse);
+                hub.Reload();
+                Object.Destroy(plan);
+            }
+        }
+
+        private static async Task VerifyBackupRecipe(LevelGamePlayManager manager, SparkProExecutive executive,
+            SignalWireBuilder builder, Action<string> log)
+        {
+            const string source = "Game-Creations/Level Creations/Level-29/Level29_Exact_Wiring.csv";
+            await Wait(() => manager.ActiveLevel && manager.ActiveLevel.LevelNumber == 29 &&
+                manager.LayoutLoader.ActiveLayout && manager.LayoutLoader.ActiveBindings, "active Level 29 layout");
+            var layout = manager.LayoutLoader.ActiveLayout;
+            var bindings = manager.LayoutLoader.ActiveBindings;
+            var observer = layout.GetComponentsInChildren<SparkLevel29AutomaticBackup>().Single();
+            var rows = File.ReadAllLines(source).Skip(1).Select(line => line.Split(',')).ToArray();
+            Require(rows.Length == 11 && rows.All(row => row.Length == 3) && rows[0][0] == "F0" &&
+                rows.Skip(1).Select(row => row[0]).SequenceEqual(Enumerable.Range(1, 10).Select(index => $"W{index}")),
+                "The exact authored table no longer describes F0 and W1 through W10.");
+
+            Require(bindings.TryGetComponent("Power_Switch", out var switchPart) && switchPart is SparkSwitch,
+                "The main switch needs its authored binding.");
+            var main = (SparkSwitch)switchPart;
+            var use = new SparkInteractionContext(executive, main, SparkInteractionType.Toggle, SparkToolType.Select,
+                main.transform.position, Vector3.up, default, main.gameObject);
+            void SetMain(bool closed)
+            {
+                if (main.IsClosed != closed)
+                    Require(main.Toggle(use).Succeeded && main.IsClosed == closed, "The native main switch did not change state.");
+            }
+            SetMain(false);
+            executive.Ask("spark manual mode");
+            foreach (string[] row in rows)
+                await Wait(() => bindings.TryResolveLivePair(layout, row[1], row[2], out _, out _, out _),
+                    $"live endpoints for {row[0]} {row[1]} → {row[2]}; {observer.Status}", 8f);
+            log("PASS Level 29 resolved all authored terminal IDs against the live layout and workstation parts.");
+
+            var connections = new List<SparkCircuitConnection>();
+            foreach (string[] row in rows)
+            {
+                Require(bindings.TryResolveLivePair(layout, row[1], row[2], out var from, out var to, out string error), error);
+                if (manager.CircuitSystem.HasConnectionBetween(from, to))
+                {
+                    log($"Existing native wire: {row[0]} {row[1]} → {row[2]}.");
+                    continue;
+                }
+                if (row[0] == "F0")
+                {
+                    // Fixed conductors may use an installed wire component with separate contact edges.
+                    manager.CircuitSystem.GetConnections(from, connections);
+                    var opposite = new List<SparkCircuitConnection>();
+                    manager.CircuitSystem.GetConnections(to, opposite);
+                    bool fixedFeed = connections.Select(edge => edge.GetOther(from)).Any(contact =>
+                        contact && contact.Owner is SparkSingleWire wire && wire.IsConducting &&
+                        opposite.Any(link => link.GetOther(to) && link.GetOther(to).Owner == wire));
+                    if (fixedFeed)
+                    {
+                        log("Existing native fixed conductor links the battery to MAIN.");
+                        continue;
+                    }
+                    log("Level 29 authoring gap: fixed feed F0 is absent. The fixture will install its exact published pair with the player Wire Tool.");
+                }
+                Require(!main.IsClosed && builder.BeginWire(from, WirePolarity.Positive) &&
+                    builder.TryFinishTerminalWire(to) && manager.CircuitSystem.HasConnectionBetween(from, to),
+                    $"The isolated native Wire Tool rejected {row[0]} {row[1]} → {row[2]}.");
+                log($"Native tool registered {row[0]} {row[1]} → {row[2]}.");
+            }
+            try
+            {
+                await Wait(() => observer.Stage == 1, "native observer accepts the isolated topology");
+                log("PASS Level 29 native solver observer accepted the exact isolated topology.");
+                SetMain(true);
+                await Wait(() => observer.Stage == 2, "accepted capacitor charge", 45f);
+                log("PASS Level 29 native observer qualified capacitor charge.");
+                SetMain(false);
+                await Wait(() => observer.Stage == 4, "accepted automatic isolation and sustained backup");
+                log("PASS Level 29 native observer qualified isolation and sustained automatic backup.");
+                SetMain(true);
+                await Wait(() => observer.Stage == 6 && manager.HasCurrentElectricalEvaluation &&
+                    manager.IsCompleted && manager.SatisfiedTargetCount == manager.ActiveLevel.TargetCount,
+                    "native recharge and official evaluation", 45f);
+                Require(manager.SatisfiedTargetCount == 6, "The authored backup lesson expects six official objectives.");
+                log("PASS Level 29 native player-tool replay reached official 6/6 through charge, isolation, backup and recharge.");
+            }
+            catch (Exception exception)
+            {
+                throw new InvalidOperationException($"Level 29 observer stage {observer.Stage}. {observer.Status}", exception);
+            }
+            finally { SetMain(false); }
+        }
+
+        private static async Task VerifyKelvinRecipe(LevelGamePlayManager manager, SparkProExecutive executive,
+            SignalWireBuilder builder, Action<string> log)
+        {
+            const string source = "Game-Creations/Level Creations/Level-37/Level37_Kelvin_Test/Level37_Exact_Wiring.csv";
+            await Wait(() => manager.ActiveLevel && manager.ActiveLevel.LevelNumber == 37 &&
+                manager.LayoutLoader.ActiveLayout && manager.LayoutLoader.ActiveBindings, "active Level 37 layout");
+            var layout = manager.LayoutLoader.ActiveLayout;
+            var bindings = manager.LayoutLoader.ActiveBindings;
+            var fixture = layout.GetComponentsInChildren<SparkLevel37KelvinTest>().Single();
+            var supply = fixture.source;
+            var rows = File.ReadAllLines(source).Skip(1).Select(line => line.Split(',')).ToArray();
+            Require(supply && rows.Length == 7 && rows.All(row => row.Length == 3) &&
+                rows.Select(row => row[0]).SequenceEqual(Enumerable.Range(1, 7).Select(index => $"W{index:D2}")),
+                "Expected the native supply and published Level 37 fixture links.");
+            executive.Ask("spark manual mode");
+            var use = new SparkInteractionContext(executive, supply, SparkInteractionType.Toggle, SparkToolType.Select,
+                supply.transform.position, Vector3.up, default, supply.gameObject);
+
+            void Power(bool enabled)
+            {
+                if (supply.IsOutputActive != enabled)
+                    Require(supply.SetOutput(enabled, use).Succeeded && supply.IsOutputActive == enabled,
+                        "The native Kelvin bench supply did not confirm its output state.");
+            }
+            void Wire(string[] row)
+            {
+                Require(!supply.IsOutputActive, $"{row[0]} requires the isolated Kelvin bench supply.");
+                Require(bindings.TryResolveLivePair(layout, row[1], row[2], out var from, out var to, out string error), error);
+                if (!manager.CircuitSystem.HasConnectionBetween(from, to))
+                    Require(builder.BeginWire(from, WirePolarity.Positive) && builder.TryFinishTerminalWire(to) &&
+                        manager.CircuitSystem.HasConnectionBetween(from, to), $"Native Wire Tool rejected {row[0]}.");
+                log($"Native Kelvin link {row[0]} {row[1]} → {row[2]}.");
+            }
+            bool Recorded(int gate) => bindings.TryGetComponent(SparkLevel37KelvinTest.Gates[gate], out var part) &&
+                part == supply;
+
+            try
+            {
+                Power(false);
+                foreach (string[] row in rows.Take(5)) Wire(row);
+                Power(true);
+                await Wait(() => fixture.readLoop && fixture.readLoop.interactable, "native FORCE measurement");
+                fixture.ReadLoop();
+                await Wait(() => Recorded(0), "recorded two-wire loop result");
+                Power(false);
+                await Wait(() => manager.HasCurrentElectricalEvaluation && !fixture.readLoop.interactable,
+                    "fresh isolated electrical state before SENSE");
+                Require(Recorded(0) && !Recorded(1), "Isolation cleared the FORCE evidence or exposed an unmeasured SENSE gate.");
+                foreach (string[] row in rows.Skip(5)) Wire(row);
+                await Wait(() => manager.HasCurrentElectricalEvaluation, "fresh isolated SENSE topology");
+                Require(Recorded(0) && !Recorded(1), "Adding the isolated SENSE links invalidated the FORCE reading.");
+                log("PASS Level 37 retained the native FORCE reading through isolation and two exact SENSE connections.");
+
+                Power(true);
+                await Wait(() => fixture.readKelvin && fixture.readKelvin.interactable, "native Kelvin baseline");
+                fixture.ReadKelvin();
+                await Wait(() => Recorded(1) && fixture.loadCase.interactable, "verified baseline and first fault case");
+                fixture.LoadCase();
+                await Wait(() => fixture.diagnoseLead.interactable, "native lead fault readings");
+                fixture.DiagnoseLead();
+                await Wait(() => Recorded(2) && fixture.loadCase.interactable, "first native diagnosis");
+                fixture.LoadCase();
+                await Wait(() => fixture.diagnoseConnector.interactable, "native connector fault readings");
+                fixture.DiagnoseConnector();
+                await Wait(() => Recorded(3) && fixture.fitConnector.interactable, "second native diagnosis");
+                fixture.FitConnector();
+                await Wait(() => Recorded(4) && fixture.replaceLead.interactable, "verified connector repair");
+                fixture.ReplaceLead();
+                await Wait(() => Recorded(5) && manager.HasCurrentElectricalEvaluation && manager.IsCompleted &&
+                    manager.SatisfiedTargetCount == 6, "restored fixture and six official objectives");
+                log("PASS Level 37 native player-tool replay reached official 6/6 through the FORCE reading, isolated SENSE wiring, diagnoses and repair.");
+            }
+            finally { if (builder.IsDrawing) builder.CancelWire(); Power(false); }
+        }
+
+        private static async Task VerifyBoard99Copper(SparkLevel99Process board, LevelGamePlayManager manager,
+            SparkProExecutive executive, SparkNativeWireDirector director, SparkAINativeSignalWirePort port,
+            SignalWireBuilder builder, Action<string> log, bool allRoutes)
+        {
+            await Wait(() => builder.Circuit == manager.CircuitSystem, "native Level 99 Wire Tool");
+            Require(board.Stage == 0 && !board.Powered && board.Installed == 0, "The replay needs an empty isolated board.");
+            for (int index = 0; index < board.parts.Length; index++)
+            {
+                board.SelectFootprint(index);
+                board.SelectPart(index);
+                Require(board.FitPart() && board.Solder() && board.parts[index].contact.IsClosed,
+                    "The native fixture could not fit and solder " + board.parts[index].label);
+            }
+            await Wait(() => board.Stage == 1 && manager.HasCurrentElectricalEvaluation &&
+                manager.SatisfiedTargetCount == 1, "official Level 99 assembly objective");
+            var copper = (ISparkBoardCopperRoute)board;
+            Require(!copper.TryPreparePhysicalRoute(board.jumper.id, out _, out _, out _),
+                "A protected jumper bypassed the isolated assembly prerequisites.");
+            var firstViaRoute = board.routes.First(row => row.barrel);
+            Require(!copper.TryPreparePhysicalRoute(firstViaRoute.id, out _, out _, out _),
+                "The physical route bypassed its open via.");
+            log($"Level 99 native fixture fitted and soldered {board.Installed} parts.");
+            bool Authorized() => board && board.layout == manager.LayoutLoader.ActiveLayout && !board.Powered &&
+                !executive.ExamMode && !manager.IsFailed;
+            var performer = director.GetComponent<SparkNativeWireCinematic>();
+            int routed = 0;
+            var routeBatch = allRoutes ? board.routes.Append(board.jumper) : new[] { firstViaRoute };
+            foreach (var route in routeBatch)
+            {
+                bool jumper = route == board.jumper;
+                if (route.barrel && !route.barrel.IsConducting)
+                {
+                    board.SelectRoute(Array.IndexOf(board.routes, route));
+                    Require(board.PlateVia() && route.barrel.IsConducting, "The native fixture could not plate " + route.viaId);
+                    log($"Level 99 native fixture plated {route.viaId} for {route.id}.");
+                }
+                Require(copper.TryPreparePhysicalRoute(route.id, out var from, out var to, out string error) &&
+                    from == route.from && to == route.to && !copper.OwnsPhysicalRoute(route.id, to, from, builder, false),
+                    error ?? "The board accepted reversed endpoints.");
+                bool sawNativePreview = false;
+                int attached = 0;
+                void Observe(SparkTerminal a, SparkTerminal b, SignalPath cable)
+                {
+                    if (a == from && b == to && cable) attached++;
+                }
+                builder.TerminalWireConnected += Observe;
+                try
+                {
+                    performer.StartCoroutine(performer.RouteBoardCopper(copper, route.id, port, director.Workbench, Authorized));
+                    await Wait(() =>
+                    {
+                        sawNativePreview |= builder.IsDrawing && performer.IsPhysicalCable && performer.TryGetHeldCableGrip(out _);
+                        return !performer.IsPerforming;
+                    }, $"original-hand Level 99 route {route.id}", 115f);
+                    if (!jumper) routed++;
+                    Require(performer.Succeeded && sawNativePreview && attached == 1 &&
+                        manager.CircuitSystem.HasConnectionBetween(from, to) && board.Routed == routed &&
+                        (!jumper || board.JumperPresent) && !port.HasBoardRoute && !builder.IsDrawing && !board.Powered,
+                        $"{route.id}: {performer.LastError} Native preview {sawNativePreview}, attached {attached}, board confirms {board.Routed}.");
+                    log($"PASS Level 99 {route.id} original-hand copper and retraction verified with native circuit and board readback.");
+                }
+                finally { builder.TerminalWireConnected -= Observe; }
+            }
+            if (allRoutes)
+            {
+                await Wait(() => board.Stage == 2 && board.Plated == SparkLevel99Process.ViaCount &&
+                    manager.HasCurrentElectricalEvaluation && manager.SatisfiedTargetCount == 2,
+                    "official Level 99 copper and jumper objective");
+                log($"PASS Level 99 original-hand isolated copper {board.Routed}/82 and jumper {board.jumper.id}. " +
+                    $"Native fixture plated {board.Plated}/18 vias. Official evaluator 2/6.");
+            }
+        }
+
+        private static async Task VerifyBoardConstruction(SparkLevel100Process board, LevelGamePlayManager manager,
+            SignalWireBuilder builder, Action<string> log, SparkNativeWireDirector physicalPilot, int physicalRouteCount)
+        {
+            bool Apply(BoardAction action, string target, string route, out SparkTerminal from,
+                out SparkTerminal to, out string reason) =>
+                board.TryExecuteConstructionAction(action, target, route, out from, out to, out reason);
+
+            Require(!Apply(BoardAction.SolderPart, board.parts[0].label, null, out _, out _, out string error) &&
+                error.Contains("fitted", StringComparison.Ordinal), "Unexpected result from solder before fitting: " + error);
+            foreach (var part in board.parts)
+            {
+                Require(Apply(BoardAction.FitPart, part.label, null, out _, out _, out error) &&
+                    !part.contact.IsClosed, $"{part.label} fit: {error}");
+                Require(Apply(BoardAction.SolderPart, part.label, null, out _, out _, out error) &&
+                    part.contact.IsClosed, $"{part.label} solder: {error}");
+            }
+            await Wait(() => board.Stage == 1 && manager.SatisfiedTargetCount == 1, "isolated board assembly objective");
+            log($"PASS Level 100 native action executor fitted and soldered {board.Installed} parts by authored ID.");
+            if (physicalPilot)
+            {
+                var firstRoute = board.routes.Single(value => value.id == "W001");
+                var performer = physicalPilot.GetComponent<SparkNativeWireCinematic>();
+                var port = physicalPilot.GetComponent<SparkAINativeSignalWirePort>();
+                var executive = physicalPilot.GetComponent<SparkProExecutive>();
+                Require(performer && port && executive, "The native board needs the original-hand performer and player Wire Tool.");
+                Require(firstRoute.from.SharesElectricalOwnerWith(firstRoute.to) &&
+                    !port.Begin(firstRoute.from, firstRoute.to, out error) && error.Contains("same component"),
+                    "The ordinary cable guard did not reject the same-owner board route.");
+                bool Valid() => board && board.layout == manager.LayoutLoader.ActiveLayout && !board.Powered &&
+                    !executive.ExamMode && !manager.IsFailed;
+                Require(!Apply(BoardAction.PrepareCopper, board.jumper.id, null, out _, out _, out error),
+                    "The protected jumper was available before the physical copper batch.");
+                for (int index = 0; index < physicalRouteCount; index++)
+                {
+                    bool jumper = index == board.routes.Length;
+                    var route = jumper ? board.jumper : board.routes[index];
+                    if (route.barrel && !route.barrel.IsConducting)
+                    {
+                        Require(Apply(BoardAction.PlateVia, route.viaId, route.id, out _, out _, out error) &&
+                            route.barrel.IsConducting, error);
+                        log($"Native fixture closed {route.viaId} before original-hand route {route.id}.");
+                    }
+                    bool sawNativePreview = false;
+                    int attached = 0;
+                    void Observe(SparkTerminal from, SparkTerminal to, SignalPath cable)
+                    {
+                        if (from == route.from && to == route.to && cable) attached++;
+                    }
+                    builder.TerminalWireConnected += Observe;
+                    try
+                    {
+                        performer.StartCoroutine(performer.RouteBoardCopper(board, route.id, port, physicalPilot.Workbench, Valid));
+                        await Wait(() =>
+                        {
+                            sawNativePreview |= builder.IsDrawing && performer.IsPhysicalCable &&
+                                performer.TryGetHeldCableGrip(out _);
+                            return !performer.IsPerforming;
+                        }, $"original-hand native copper route {route.id}", 115f);
+                        Require(performer.Succeeded && sawNativePreview && attached == 1 &&
+                            manager.CircuitSystem.HasConnectionBetween(route.from, route.to) &&
+                            (jumper ? board.JumperPresent && board.Routed == index : board.Routed == index + 1) &&
+                            !port.IsWiring && !port.HasBoardRoute && !builder.IsDrawing && !board.Powered,
+                            $"{route.id}: {performer.LastError} Native preview {sawNativePreview}, attached {attached}, board confirms {board.Routed}.");
+                        log($"PASS Level 100 {route.id} used an exact isolated board route and the physical original hand. Native tool, graph and board readback agree.");
+                    }
+                    finally { builder.TerminalWireConnected -= Observe; }
+                }
+                if (physicalRouteCount == board.routes.Length + 1)
+                {
+                    await Wait(() => board.Stage == 2 && board.Plated == SparkLevel100Process.ViaCount &&
+                        manager.SatisfiedTargetCount == 2 && manager.HasCurrentElectricalEvaluation,
+                        "native evaluator for completed original-hand copper and protected jumper");
+                    log($"PASS Level 100 original-hand copper completed {board.Routed}/92 routes and {board.jumper.id}. " +
+                        $"Native fixture plate count {board.Plated}/20; isolated official evaluator 2/6.");
+                }
+                return;
+            }
+
+            Require(!Apply(BoardAction.PrepareCopper, board.jumper.id, null, out _, out _, out error),
+                "The protected jumper was available before the board copper was ready.");
+            var viaRoute = board.routes.First(route => route.barrel);
+            Require(!Apply(BoardAction.PlateVia, "UNKNOWN_VIA", viaRoute.id, out _, out _, out error),
+                "A mismatched via ID was accepted.");
+            Require(!Apply(BoardAction.PrepareCopper, viaRoute.id, null, out _, out _, out error) &&
+                error.Contains("via", StringComparison.OrdinalIgnoreCase), "Copper was available before its native via.");
+
+            void VerifyCopper(SparkLevel100Process.Route route)
+            {
+                if (route.barrel)
+                    Require(Apply(BoardAction.PlateVia, route.viaId, route.id, out _, out _, out error) &&
+                        route.barrel.IsConducting, $"{route.id} via {route.viaId}: {error}");
+                Require(Apply(BoardAction.PrepareCopper, route.id, null, out var from, out var to, out error) &&
+                    from == route.from && to == route.to, $"{route.id} route ownership: {error}");
+                Require(builder.BeginWire(from, WirePolarity.Positive), $"Player Wire Tool refused {route.id} source.");
+                Require(!Apply(BoardAction.PrepareCopper, route.id, null, out _, out _, out error) &&
+                    error.Contains("current player wire", StringComparison.OrdinalIgnoreCase),
+                    $"{route.id} attempted to replace an active native cable.");
+                Require(builder.TryFinishTerminalWire(to) && manager.CircuitSystem.HasConnectionBetween(from, to),
+                    $"Player Wire Tool did not register {route.id}.");
+                log($"Native board readback: {route.id}" + (route.barrel ? $" via {route.viaId} conducting." : "."));
+            }
+
+            foreach (var route in board.routes) VerifyCopper(route);
+            VerifyCopper(board.jumper);
+            await Wait(() => board.Stage == 2 && manager.SatisfiedTargetCount == 2 && manager.HasCurrentElectricalEvaluation,
+                "native board copper and protected jumper objectives");
+            Require(board.Plated == SparkLevel100Process.ViaCount && board.Routed == SparkLevel100Process.RouteCount &&
+                board.JumperPresent && !board.Powered && !manager.IsCompleted, "The isolated board readback is incomplete.");
+            log($"PASS Level 100 native isolated assembly: {board.Installed}/70 parts, {board.Plated}/20 vias, " +
+                $"{board.Routed}/92 routes, {board.jumper.id}, official evaluator 2/6.");
+        }
+
         private static async Task Begin(SparkProExecutive executive, SparkNativeWireDirector director, SparkEngineeringControlHub hub)
         {
             executive.Ask("spark suggest next wire");
@@ -745,6 +1905,36 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             Require(hub.IsExecuting, executive.LastAnswer);
             await Wait(() => director.IsBusy || !hub.IsExecuting, "v14 handoff to native Wire Tool");
             Require(director.IsBusy, hub.LastMessage);
+        }
+
+        private static async Task<SparkResistor> PlaceVerificationResistor(SparkObjectShelf shelf,
+            SparkShelfSlot slot, Transform layout, int ohms)
+        {
+            Require(shelf, "The authored level needs a native component shelf.");
+            bool Matches(SparkShelfItem item)
+            {
+                var resistor = item ? item.GetComponentInChildren<SparkResistor>() : null;
+                return resistor && Mathf.Approximately(resistor.ResistanceOhms, ohms);
+            }
+            if (Matches(slot.InstalledItem)) return slot.InstalledItem.GetComponentInChildren<SparkResistor>();
+            if (slot.Occupant)
+            {
+                var previous = slot.Occupant;
+                Require(shelf.TryReturnToShelf(previous), $"Could not return {previous.name} through the native shelf.");
+                await Wait(() => !previous.IsMoving && !slot.Occupant, "previous resistor returned to storage");
+            }
+            var item = shelf.RegisteredItems.FirstOrDefault(candidate => candidate && !candidate.IsAtWorkbench && Matches(candidate));
+            if (!item)
+            {
+                string path = $"Assets/My_Assets/_Project_Spark/Prefabs/Electronic Components/Registers/Resistor_{ohms} Ω.prefab";
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                Require(prefab, $"Missing authored {ohms} ohm inventory item.");
+                item = Object.Instantiate(prefab, layout).GetComponent<SparkShelfItem>();
+                shelf.RegisterLevelItems(layout);
+            }
+            Require(item && shelf.MoveToSlot(item, slot), $"Native shelf refused {ohms} ohms in {slot.SlotId}.");
+            await Wait(() => !item.IsMoving && slot.InstalledItem == item, "native resistor placement completed");
+            return item.GetComponentInChildren<SparkResistor>();
         }
 
         private static void VerifyCableGeometry(Action<string> log)
@@ -831,30 +2021,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             foreach (var slot in slots)
             {
                 int ohms = slot.SlotId.EndsWith("_TOP", StringComparison.Ordinal) ? 330 : 470;
-                bool Matches(SparkShelfItem item)
-                {
-                    var resistor = item ? item.GetComponentInChildren<SparkResistor>() : null;
-                    return resistor && Mathf.Approximately(resistor.ResistanceOhms, ohms);
-                }
-                if (Matches(slot.InstalledItem)) continue;
-                if (slot.Occupant)
-                {
-                    var occupant = slot.Occupant;
-                    Require(shelf.TryReturnToShelf(occupant), $"Could not return {occupant.name} through the shelf.");
-                    await Wait(() => !occupant.IsMoving && !slot.Occupant, "resistor returned to storage");
-                }
-                var item = shelf.RegisteredItems.FirstOrDefault(candidate => candidate && !candidate.IsAtWorkbench && Matches(candidate));
-                if (!item)
-                {
-                    string path = $"Assets/My_Assets/_Project_Spark/Prefabs/Electronic Components/Registers/Resistor_{ohms} Ω.prefab";
-                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-                    Require(prefab, $"Missing authorized {ohms} ohm inventory prefab.");
-                    var placed = Object.Instantiate(prefab, layout);
-                    item = placed.GetComponent<SparkShelfItem>();
-                    shelf.RegisterLevelItems(layout);
-                }
-                Require(item && shelf.MoveToSlot(item, slot), $"Native shelf refused {ohms} ohm in {slot.SlotId}.");
-                await Wait(() => !item.IsMoving && slot.InstalledItem == item, "authored resistor slot binding");
+                await PlaceVerificationResistor(shelf, slot, layout, ohms);
             }
             log("PASS Four authored bridge workstations populated via the native shelf with 330/470 ohm parts.");
         }

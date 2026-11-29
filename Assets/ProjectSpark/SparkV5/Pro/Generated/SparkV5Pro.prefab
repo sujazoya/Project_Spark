@@ -10400,6 +10400,16 @@ GameObject:
   - component: {fileID: 7208809013741093937}
   - component: {fileID: 7929432604626806747}
   - component: {fileID: 7977396677291486086}
+  - component: {fileID: 7041650621549183633}
+  - component: {fileID: 8145978508391792201}
+  - component: {fileID: 7676728291349593599}
+  - component: {fileID: 2929829988989104496}
+  - component: {fileID: 210787810410930498}
+  - component: {fileID: 8973094328294198225}
+  - component: {fileID: 7095318424781099838}
+  - component: {fileID: 1134474450075969125}
+  - component: {fileID: 3761686760129594102}
+  - component: {fileID: 7577003707874776117}
   m_Layer: 0
   m_Name: SparkV5Pro
   m_TagString: Untagged
@@ -11143,6 +11153,7 @@ MonoBehaviour:
   navigation: {fileID: 0}
   flight: {fileID: 0}
   autoFlyWhenWalkingCannotReach: 1
+  allowReviewedPointerFallback: 0
   enableExistingAgentWhenNavMeshValid: 1
   maximumAgentStartOffset: 0.25
   desiredWorkbenchReach: 0.52
@@ -11355,6 +11366,8 @@ MonoBehaviour:
   handAlignmentSpeed: 8
   allowEditorDebugPanel: 0
   debugTerminalId: SwitchOutput
+  gripTransitionSeconds: 0.22
+  gripWristSpeed: 200
 --- !u!114 &7977396677291486086
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11371,6 +11384,199 @@ MonoBehaviour:
   enableCinematicExtension: 1
   maximumContactWait: 5
   maximumNativeGripMismatch: 0.012
+--- !u!114 &7041650621549183633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2760260586610461342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 028fc3e29ead47e47b006a5833efaf27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AdaptiveBody.SparkAdaptiveBodyRig
+  animator: {fileID: 0}
+  rightShoulder: {fileID: 157606222058030268}
+  rightElbow: {fileID: 1186208964228927171}
+  rightWrist: {fileID: 49518181163709954}
+  rightHand: {fileID: 49518181163709954}
+  leftShoulder: {fileID: 4453730336767528334}
+  leftElbow: {fileID: 956388561672906597}
+  leftWrist: {fileID: 316360375997532132}
+  leftHand: {fileID: 316360375997532132}
+  hips: {fileID: 1351951289407635020}
+  spine: {fileID: 2737431660226945434}
+  chest: {fileID: 2737431660226945434}
+  head: {fileID: 3290427668028466649}
+--- !u!114 &8145978508391792201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2760260586610461342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c259adc46837a4a89e9f0c32e7b772, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AdaptiveBody.SparkBodyMotionPlanner
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  forearmRadius: 0.025
+  wristRadius: 0.035
+  pathSamples: 8
+  liftHeight: 0.18
+  candidateCount: 12
+  collisionOwnerRoot: {fileID: 4963328444787658043}
+--- !u!114 &7676728291349593599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2760260586610461342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1785d2442c39a3542935e0bb65cf0ae4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AdaptiveBody.SparkAdaptiveSpine
+  rig: {fileID: 0}
+  enableFlexibility: 0
+  maxLeanDegrees: 12
+  smoothing: 5
+  lookTarget: {fileID: 0}
+  lockWhileNativeArmActive: 1
+  controller: {fileID: 0}
+--- !u!114 &2929829988989104496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2760260586610461342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80e5c67835041384986d81387154580e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AdaptiveBody.SparkBodyFullCycleSolver
+  rig: {fileID: 0}
+  sweeps: {fileID: 0}
+  maximumHandReach: 3.5
+  leadSlack: 0.025
+  includeLeadLimits: 1
+--- !u!114 &210787810410930498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2760260586610461342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49dd66dd5087e2848b5433410a54dd51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AdaptiveBody.SparkAdaptiveBodyOrchestrator
+  body: {fileID: 0}
+  solver: {fileID: 0}
+  enablePreflight: 1
+  requireExternalAuthorization: 1
+  state: 0
+  lastActionId: 
+--- !u!114 &8973094328294198225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2760260586610461342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6de0f6fa684888c4a9512c79ffd7d718, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AdaptiveBody.SparkAdaptiveStancePlanner
+  walkingObstacles:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  agentRadius: 0.22
+  agentHeight: 1.4
+  candidates: 12
+  searchRadius: 0.85
+  collisionOwner: {fileID: 0}
+--- !u!114 &7095318424781099838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2760260586610461342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 702a8001da3b39240b3f0d7a6f2915fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AdaptiveBody.SparkAdaptiveGripDriver
+  leftFingers: []
+  rightFingers: []
+  enableProceduralGrip: 0
+  response: 9
+  orchestrator: {fileID: 0}
+--- !u!114 &1134474450075969125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2760260586610461342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0998359148e4919448f091b4695d1c9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AdaptiveBody.SparkAdaptiveBodyVisuals
+  enableVisuals: 0
+  orchestrator: {fileID: 0}
+  originalArmRenderers: []
+  shaderProperty: _SelectedAmount
+  activeValue: 0.35
+  response: 7
+--- !u!114 &3761686760129594102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2760260586610461342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbd6eb060836bd7448991ba15c446e8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AdaptiveBody.SparkAdaptiveBodyTelemetry
+  controller: {fileID: 0}
+  orchestrator: {fileID: 0}
+  solver: {fileID: 0}
+  logFailures: 1
+  currentLevelMarker: 
+--- !u!114 &7577003707874776117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2760260586610461342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ba3ffbbc8764a41bd5fe0bf9912ef1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AdaptiveBody.SparkAdaptiveBodyController
+  rig: {fileID: 7041650621549183633}
+  planner: {fileID: 8145978508391792201}
+  originalTelescopicArms: {fileID: 7929432604626806747}
+  autoFindNativeArms: 1
+  enableAdaptiveBody: 1
+  originalRigOnly: 1
+  reachCap: 6
+  recoveryTimeout: 7
+  mode: 0
 --- !u!1 &2779743260599996315
 GameObject:
   m_ObjectHideFlags: 0

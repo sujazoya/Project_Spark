@@ -1,0 +1,18 @@
+Spark MainMenu verification 28-11-2026 16:31:31 +05:30
+PASS Cable geometry contract. Normal 1.185 over 1.160, peak segment 1.021. Rejected synthetic 10.540 route, short lead, stale source and backward segment.
+Native shelf installed 330 Ω in Register_Slot_2. Shelf movement used its normal player API.
+PASS The Device Operator rejected power before native construction links were installed.
+Physical cable 1/6: Battery_positive → SwitchInput registered.
+Physical cable 2/6: SwitchOutput → Resistor_220_Input registered.
+Physical cable 3/6: Resistor_220_Output → R2_Input registered.
+Physical cable 4/6: Resistor_220_Output → Resistor_470_Input registered.
+Physical cable 5/6: R2_Output → Battery_negative registered.
+Physical cable 6/6: Resistor_470_Output → Battery_negative registered.
+PASS Level 13 6/6 original-hand cables with native circuit registration.
+PASS Device Operator accepts the installed stock resistor via its native workstation bindings.
+FAIL System.InvalidOperationException: Native operation was rejected before confirmation. No clear standing position beside the switch. Reach available
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.Operate (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringDeviceOperator device, System.String id, System.Boolean on) [0x00133] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:1262 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.VerifyPoweredReplacement (System.Int32 number, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkNativeWireDirector director, AAAUI.VFX.SignalWireBuilder builder, System.Action`1[T] log, System.Boolean verifyPowerTopology) [0x00ae0] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:1064 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.Verify (System.Action`1[T] log, System.String cableCase) [0x006ef] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:65 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x00219] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:181 
+Returned to Edit Mode.

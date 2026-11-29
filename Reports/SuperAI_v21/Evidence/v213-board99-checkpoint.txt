@@ -1,0 +1,88 @@
+SILICON BRAIN / SBC7-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign and native Wire tool resolve.
+PASS MainMenu loads Silicon Brain.
+PASS Campaign starts at 0/6 with the board empty and W083 open.
+PASS Serialized board has 164 route endpoints, four layers and 18 native via barrels.
+PASS W083 maps to the intended U1 and U8 terminals.
+PASS Board art fits 10.40 × 6.93 on the 15.79 × 8.54 table.
+PASS Wrong component is rejected.
+PASS Wrong orientation and incomplete placement cannot be soldered.
+PASS Fit part is available.
+PASS Solder is available.
+PASS Assembly controls close a real contact.
+PASS Reload Silicon Brain for checkpoint verification.
+PASS Resume is available.
+PASS Resume restores the solder contact with power isolated and blank firmware.
+PASS Manager objective 1/6.
+PASS Wrong-layer copper and via actions are blocked.
+PASS An open barrel blocks its required copper.
+PASS Native Wire tool connects the exact pair of highlighted pads.
+PASS An assembled 82-route network still requires W083.
+PASS W083 connected through the native circuit graph.
+PASS Manager objective 2/6.
+PASS All six training continuity branches conduct.
+PASS Enable the isolated 5 V bench.
+PASS Bench startup begins with the regulator gate open.
+PASS Blank internal firmware cannot boot.
+PASS SWD rejects an incompatible image.
+PASS SWD rejects a corrupt digest.
+PASS SWD accepts the approved curated image.
+PASS SWD readback names the verified image and digest.
+PASS Start an application boot.
+PASS Manager objective 3/6.
+PASS Native clock envelope and reset are solved before the virtual 48 MHz application starts.
+PASS Start peripheral diagnostics.
+Epoch 1 · GPIO, timer, SPI, I²C and watchdog passed
+PASS Manager objective 4/6.
+PASS Begin circuit fault 1.
+PASS Run the faulted boot.
+PASS Clock or reset fault blocks completion of a new boot.
+C1/Y1 failed to reach the 8 MHz startup threshold
+PASS Live repair is blocked and the bench can be safely isolated.
+PASS Only the identified component or barrel can be repaired.
+PASS Enable the isolated 5 V bench.
+PASS Bench startup begins with the regulator gate open.
+PASS Start an application boot.
+PASS Start peripheral diagnostics.
+Epoch 2 · GPIO, timer, SPI, I²C and watchdog passed
+PASS Fresh boot and all five diagnostics qualify the repair.
+PASS Begin circuit fault 2.
+PASS V11 opens actual external data while the same U1 epoch continues.
+PASS U2 SPI fails independently of the booted internal image.
+E02 · U2 DATA OPEN AT V11 / U1 STILL RUNNING
+PASS Live repair is blocked and the bench can be safely isolated.
+PASS Only the identified component or barrel can be repaired.
+PASS Enable the isolated 5 V bench.
+PASS Bench startup begins with the regulator gate open.
+PASS Start an application boot.
+PASS Start peripheral diagnostics.
+Epoch 3 · GPIO, timer, SPI, I²C and watchdog passed
+PASS Fresh boot and all five diagnostics qualify the repair.
+PASS Begin circuit fault 3.
+PASS Run the faulted boot.
+PASS Clock or reset fault blocks completion of a new boot.
+Reset failed to rise · R18 pull-up open
+PASS Live repair is blocked and the bench can be safely isolated.
+PASS Only the identified component or barrel can be repaired.
+PASS Enable the isolated 5 V bench.
+PASS Bench startup begins with the regulator gate open.
+PASS Start an application boot.
+PASS Start peripheral diagnostics.
+Epoch 4 · GPIO, timer, SPI, I²C and watchdog passed
+PASS Fresh boot and all five diagnostics qualify the repair.
+PASS Manager objective 5/6.
+PASS Open W083 is available.
+PASS W083 removes actual continuity and protected output while U1 stays powered and running.
+PASS Restore W083 is available.
+PASS Reconnecting W083 alone cannot release the load.
+PASS Explicit reset requires a newer boot and diagnostic epoch before enabling the output.
+PASS Start an application boot.
+PASS Fresh boot alone cannot authorize the protected output.
+PASS Start peripheral diagnostics.
+Epoch 5 · GPIO, timer, SPI, I²C and watchdog passed
+PASS Manager objective 6/6.
+PASS Fresh protected output and the campaign manager both confirm all six objectives.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+PASS Player checkpoint presence and digest unchanged. Discarded isolated fixture data.
+Returned to Edit Mode.

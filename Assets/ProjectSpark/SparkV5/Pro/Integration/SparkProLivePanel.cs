@@ -109,6 +109,24 @@ namespace ProjectSpark.SparkV5.Pro
             toggleSpeech.onClick.AddListener(() => executive.SetSpeakAnswers(!executive.SpeakAnswers));
             sensitivity.onValueChanged.AddListener(value => microphone?.SetSensitivity(value));
             silence.onValueChanged.AddListener(value => microphone?.SetEndSilence(value));
+            InstallSuperAbilityControls();
+        }
+
+        private void InstallSuperAbilityControls()
+        {
+            if (!settings || !executive) return;
+            var abilityScroll = settings.GetComponentInChildren<ScrollRect>(true);
+            if (!abilityScroll || !abilityScroll.content) return;
+            var rows = abilityScroll.content;
+            if (rows.Find("Super Ability heading")) return;
+            SparkAAAUIFactory.Text("Super Ability heading", rows, "SPARK // SUPER ABILITIES", 20, Cyan, 32, true);
+            SparkAAAUIFactory.Text("Ability guide", rows, "OMEGA V3 | Select a level object. Manual, Assisted and Auto modes. Inspection reports use scene geometry, not electrical measurements.", 15, Muted).overflowMode = TextOverflowModes.Overflow;
+            foreach (string command in new[] { "auto off", "assisted", "auto on", "scan", "swarm", "ascension", "barrier", "blueprint", "echo", "report", "reach", "retract", "takeoff", "fly", "hover", "land", "inspect mission", "preview wiring", "library", "zoom", "isolate", "reset view", "clear hologram", "status", "cancel" })
+            {
+                string captured = command;
+                var button = MakeButton(rows, "Ability " + captured, captured.ToUpperInvariant(), out _, () => executive.Ask("spark ability " + captured));
+                SparkAAAUIFactory.Size((RectTransform)button.transform, -1, 44);
+            }
         }
 
         private void InstallNexusTabs()

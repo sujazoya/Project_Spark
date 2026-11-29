@@ -4,6 +4,12 @@ using UnityEngine;
 
 namespace ProjectSpark.SparkV5.Pro
 {
+    public enum SparkHandContactState
+    {
+        Idle, Moving, Settling, SlowFrame, Blocked, IKStalled, CableTensionExceeded,
+        TargetMoved, ContactReached, TimedOut, ContextChanged
+    }
+
     /// <summary>
     /// Optional adapter between the original telescopic hand and the existing
     /// cinematic native-wire route. Never connects wires or edits the circuit.
@@ -20,7 +26,8 @@ namespace ProjectSpark.SparkV5.Pro
         private bool ownsRightArm;
         public bool LastContactSucceeded { get; private set; }
         public string LastError { get; private set; } = "No cinematic contact requested";
-        public bool IsContactActive => ownsRightArm && arms && arms.IsActive;
+        public SparkHandContactState ContactState { get; private set; }
+        public bool IsContactActive => ownsRightArm && arms && arms.IsRightContactActive;
         public bool CinematicExtensionEnabled => enableCinematicExtension;
         public bool IsConfigured => arms && arms.IsBound;
         public float ContactWaitSeconds => maximumContactWait;
@@ -70,36 +77,22 @@ namespace ProjectSpark.SparkV5.Pro
 
         /// <summary>Contact is verified against ORIGINAL fingertip grip, not wrist.</summary>
         public IEnumerator ReachTerminal(Transform terminal, Func<bool> stillValid, bool prepareGrip = false)
+            => ReachContact(terminal, stillValid, prepareGrip, Vector3.zero);
+
+        internal IEnumerator ReachContact(Transform terminal, Func<bool> stillValid, bool prepareGrip, Vector3 offset)
         {
             LastContactSucceeded = false;
             LastError = "Reach was not started";
             if (!enabled || !enableCinematicExtension || !arms || !terminal || stillValid == null)
             { LastError = "Telescopic bridge is not configured"; yield break; }
             if (!stillValid()) { LastError = "Native wiring context changed"; yield break; }
-            if (!arms.TryReachCinematicContact(terminal, requireExtension: false))
-            { LastError = arms.LastError; yield break; }
+            if (!(offset == Vector3.zero ? arms.TryReachCinematicContact(terminal, requireExtension: false) :
+                arms.TryReachCinematicGrip(terminal, offset)))
+            { ContactState = SparkHandContactState.Blocked; LastError = arms.LastError; yield break; }
             ownsRightArm = true;
             if (prepareGrip && !SetGrip(0f, 0f))
             { LastError = "Original thumb and index pivots are unavailable."; ReleaseArm(); yield break; }
-            float deadline = Time.realtimeSinceStartup + maximumContactWait;
-            while (Time.realtimeSinceStartup < deadline)
-            {
-                if (!stillValid() || !terminal || !terminal.gameObject.activeInHierarchy)
-                { LastError = "Native wiring context changed during hand extension"; ReleaseArm(); yield break; }
-                if (!arms || !arms.isActiveAndEnabled)
-                { LastError = "Original arm controller disabled during extension"; ReleaseArm(); yield break; }
-                if (arms.IsAtTarget())
-                {
-                    LastContactSucceeded = true;
-                    LastError = "Original fingertip contact verified";
-                    yield break;
-                }
-                yield return null;
-            }
-            LastError = "Original fingertips did not reach target within " +
-                maximumContactWait.ToString("F2") + "s (gap=" +
-                (arms ? arms.RightGripError.ToString("F4") : "unavailable") + "m)";
-            ReleaseArm();
+            yield return WaitForContact(terminal, stillValid, null, null);
         }
 
         /// <summary>
@@ -130,35 +123,90 @@ namespace ProjectSpark.SparkV5.Pro
         public IEnumerator DrawHeldWireTo(Transform destination, Func<bool> stillValid) =>
             DrawHeldWireTo(destination, stillValid, Vector3.zero, 0f);
 
-        internal IEnumerator DrawHeldWireTo(Transform destination, Func<bool> stillValid, Vector3 offset, float travelSpeed)
+        internal IEnumerator DrawHeldWireTo(Transform destination, Func<bool> stillValid, Vector3 offset,
+            float travelSpeed, Func<string> cableFailure = null)
         {
             LastContactSucceeded = false;
             if (!IsContactActive || !destination || stillValid == null || !stillValid())
             { LastError = "No active original-hand wire grip or invalid destination"; yield break; }
-            if (!arms.MoveCinematicGripToContact(destination, offset, travelSpeed))
-            { LastError = arms.LastError; yield break; }
-            // The arm intentionally caps each pose step. Count the same pose
-            // time here so a slow frame does not consume contact time the arm
-            // could not use. Keep a hard wall-clock deadline as well.
-            float simulated = 0f;
-            float deadline = Time.realtimeSinceStartup + maximumContactWait * 3f;
-            while (simulated < maximumContactWait && Time.realtimeSinceStartup < deadline)
+            bool Retarget() => arms.MoveCinematicGripToContact(destination, offset, travelSpeed);
+            if (!Retarget())
+            { ContactState = SparkHandContactState.Blocked; LastError = arms.LastError; yield break; }
+            yield return WaitForContact(destination, stillValid, Retarget, cableFailure);
+        }
+
+        private IEnumerator WaitForContact(Transform terminal, Func<bool> stillValid,
+            Func<bool> retarget, Func<string> cableFailure)
+        {
+            Vector3 originalTerminal = terminal.position;
+            arms.TrySampleRightContact(out var target, out var wrist, out var grip);
+            float initialGap = Vector3.Distance(target, grip);
+            float bestGap = initialGap;
+            double startPose = arms.PoseTime;
+            double lastProgress = startPose;
+            float started = Time.realtimeSinceStartup;
+            float poseBudget = Mathf.Clamp(initialGap / Mathf.Max(.1f, arms.RightContactSpeed) + 1.15f,
+                1.15f, maximumContactWait + 1.15f);
+            float wallBudget = maximumContactWait * 3f;
+            float peakFrame = 0f;
+            bool retried = false;
+            ContactState = SparkHandContactState.Moving;
+            while (true)
             {
-                if (!stillValid() || !destination || !destination.gameObject.activeInHierarchy)
-                { LastError = "Native wire context changed during drawing"; ReleaseArm(); yield break; }
-                if (!arms || !arms.isActiveAndEnabled || !IsContactActive)
-                { LastError = "Original hand stopped while drawing"; ReleaseArm(); yield break; }
+                string cableError = cableFailure?.Invoke();
+                if (!string.IsNullOrEmpty(cableError))
+                {
+                    ContactState = cableError.Contains("stretch", StringComparison.OrdinalIgnoreCase) ||
+                        cableError.Contains("tension", StringComparison.OrdinalIgnoreCase)
+                        ? SparkHandContactState.CableTensionExceeded : SparkHandContactState.Blocked;
+                    break;
+                }
+                if (!stillValid() || !terminal || !terminal.gameObject.activeInHierarchy)
+                { ContactState = SparkHandContactState.ContextChanged; break; }
+                if ((terminal.position - originalTerminal).sqrMagnitude > .015f * .015f)
+                { ContactState = SparkHandContactState.TargetMoved; break; }
+                if (!arms || !arms.isActiveAndEnabled || !IsContactActive ||
+                    !arms.TrySampleRightContact(out target, out wrist, out grip))
+                { ContactState = SparkHandContactState.Blocked; break; }
+
+                float gap = Vector3.Distance(target, grip);
+                peakFrame = Mathf.Max(peakFrame, Time.unscaledDeltaTime);
                 if (arms.IsAtTarget())
                 {
                     LastContactSucceeded = true;
-                    LastError = "Native wire destination reached by original fingertips";
+                    ContactState = SparkHandContactState.ContactReached;
+                    LastError = $"Original fingertip contact verified at {terminal.name}, gap {gap:F4} m.";
                     yield break;
                 }
+                double elapsedPose = arms.PoseTime - startPose;
+                if (gap < bestGap - .001f)
+                {
+                    bestGap = gap;
+                    lastProgress = arms.PoseTime;
+                }
+                if (elapsedPose >= poseBudget || Time.realtimeSinceStartup - started >= wallBudget)
+                { ContactState = SparkHandContactState.TimedOut; break; }
+                if (arms.PoseTime - lastProgress >= .85f)
+                {
+                    // The same held connector may be retargeted once. This
+                    // rechecks clearance through the original arm controller.
+                    if (retried || retarget == null)
+                    { ContactState = SparkHandContactState.IKStalled; break; }
+                    if (!retarget())
+                    { ContactState = SparkHandContactState.Blocked; break; }
+                    retried = true;
+                    lastProgress = arms.PoseTime;
+                }
+                ContactState = Time.unscaledDeltaTime > SparkTelescopicArms.MaximumPoseStepSeconds
+                    ? SparkHandContactState.SlowFrame : gap <= arms.ContactTolerance * 3f
+                        ? SparkHandContactState.Settling : SparkHandContactState.Moving;
                 yield return null;
-                simulated += Mathf.Clamp(Time.unscaledDeltaTime, 0f, SparkTelescopicArms.MaximumPoseStepSeconds);
             }
-            LastError = $"Original fingertips did not reach {destination.name}. Gap {arms.RightGripError:F4} m, " +
-                $"pose time {simulated:F2}/{maximumContactWait:F2}s. {arms.LastError}";
+            LastError = $"{ContactState} at {(terminal ? terminal.name : "missing terminal")}. " +
+                $"Fingertip {grip:F4}, wrist {wrist:F4}, target {target:F4}, gap {Vector3.Distance(target, grip):F4} m " +
+                $"(started {initialGap:F4}, best {bestGap:F4}), pose {(arms ? arms.PoseTime - startPose : 0):F2}/{poseBudget:F2}s, " +
+                $"wall {Time.realtimeSinceStartup - started:F2}/{wallBudget:F2}s, peak frame {peakFrame * 1000f:F0} ms. " +
+                (arms ? arms.LastError : "Original arm unavailable.");
             ReleaseArm();
         }
 

@@ -1,0 +1,11 @@
+Spark MainMenu verification 29-11-2026 23:50:58 +05:30
+PASS MainMenu unified control, advanced control and Factory facade use the live Hub, original rig and native player tool. Both modes selected and unapproved dispatch refused.
+PASS Production Auto rejected unreviewed Level 98 before the first native action.
+Factory fixture reviewed 235 authored actions at revision 03568ED6D11D4E0BF0DF3D1E0165AD4E60B5B448FFC21F8460E57FC796EA96D7. No production review was written.
+Adaptive Body observed 1 native actions. Final body state Recovering.
+Native retraction audit: 0 completed, 0 tabletop samples, 0 penetrations, minimum clearance Infinity m. Right arm at rest: False.
+FAIL System.InvalidOperationException: STOPPED: Route W001 with the original hand stopped. The original hand lost its grip during the walking carry.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPanelBoardVerification.Verify (System.Int32 number, System.Action`1[T] log, System.Boolean adaptiveReplay, System.Boolean reliabilityReplay) [0x01932] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPanelBoardVerification.cs:316 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x007b4] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:411 
+PASS Player board checkpoint presence and digest unchanged. Discarded isolated fixture data.
+Returned to Edit Mode.

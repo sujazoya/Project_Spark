@@ -1,4 +1,5 @@
 using UnityEngine;
+using ProjectSpark.ScreenRaySafety;
 #if UNITY_ANDROID && !UNITY_EDITOR
 using System.Collections.Generic;
 using UnityEngine.EventSystems;
@@ -21,11 +22,18 @@ namespace ProjectSpark.Gameplay
         private static bool cameraPairTracking, cameraPairBlocked;
         private static bool pressed, held, released, cancelled;
         private static bool pointerHitsUi;
+        private static bool hasPosition;
         private static Vector2 position;
         private static Vector2Int viewport;
         private static TouchControl first, second;
 
         internal static Vector3 Position { get { Sample(); return position; } }
+        internal static bool TryGetPosition(out Vector2 point)
+        {
+            Sample();
+            point = position;
+            return hasPosition;
+        }
         internal static bool Pressed { get { Sample(); return pressed; } }
         internal static bool Held { get { Sample(); return held; } }
         internal static bool Released { get { Sample(); return released; } }
@@ -73,7 +81,7 @@ namespace ProjectSpark.Gameplay
             if (first == null || second == null || cameraPairBlocked) return false;
             a = first.position.ReadValue();
             b = second.position.ReadValue();
-            if (HitsUi(a) || HitsUi(b)) return false;
+            if (!IsTouchWithinDisplay(a) || !IsTouchWithinDisplay(b) || HitsUi(a) || HitsUi(b)) return false;
             firstId = first.touchId.ReadValue();
             secondId = second.touchId.ReadValue();
             return true;
@@ -81,6 +89,7 @@ namespace ProjectSpark.Gameplay
 
         private static bool HitsUi(Vector2 screenPoint)
         {
+            if (!IsTouchWithinDisplay(screenPoint)) return false;
             var camera = Camera.main;
             if (camera && camera.TryGetComponent<ProjectSpark.Cameras.SparkGameCameraRig>(out var rig) &&
                 rig.IsPointerOverViewControls(screenPoint)) return true;
@@ -106,6 +115,7 @@ namespace ProjectSpark.Gameplay
             if (sampledFrame == Time.frameCount) return;
             sampledFrame = Time.frameCount;
             pressed = held = released = cancelled = pointerHitsUi = false;
+            hasPosition = false;
             first = second = null;
             TouchControl owned = null;
             int count = 0;
@@ -134,8 +144,8 @@ namespace ProjectSpark.Gameplay
             {
                 if (tracking)
                 {
-                    if (owned != null) position = owned.position.ReadValue();
-                    released = !suppress && !startedOverUi &&
+                    hasPosition = owned != null && TrySamplePosition(owned);
+                    released = hasPosition && !suppress && !startedOverUi &&
                         owned?.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Ended;
                     cancelled |= !released && !suppress && !startedOverUi;
                 }
@@ -148,7 +158,11 @@ namespace ProjectSpark.Gameplay
             if (!tracking && !suppress)
             {
                 fingerId = first.touchId.ReadValue();
-                position = first.position.ReadValue();
+                if (!TrySamplePosition(first))
+                {
+                    suppress = true;
+                    return;
+                }
                 startedOverUi = HitsUi(position);
                 tracking = true;
                 owned = first;
@@ -168,12 +182,46 @@ namespace ProjectSpark.Gameplay
                 suppress = true;
                 return;
             }
-            position = owned.position.ReadValue();
+            hasPosition = TrySamplePosition(owned) && !suppress;
+            if (!hasPosition)
+            {
+                cancelled |= !suppress && !startedOverUi;
+                suppress = true;
+                return;
+            }
             held = !suppress && !startedOverUi;
             if (held) pointerHitsUi = HitsUi(position);
         }
+
+        private static bool TrySamplePosition(TouchControl touch)
+        {
+            var sample = touch.position.ReadValue();
+            if (!IsTouchWithinDisplay(sample)) return false;
+            position = sample;
+            return true;
+        }
+
+        private static bool IsTouchWithinDisplay(Vector2 point) => SparkSafeScreenRay.IsFinite(point) &&
+            point.x >= 0f && point.y >= 0f && point.x < Screen.width && point.y < Screen.height;
 #else
         internal static Vector3 Position => Input.mousePosition;
+        internal static bool IsOverUI() => UnityEngine.EventSystems.EventSystem.current &&
+            UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
+
+        internal static bool TryGetPosition(out Vector2 point)
+        {
+            point = default;
+#if ENABLE_LEGACY_INPUT_MANAGER
+            point = Input.mousePosition;
+#elif ENABLE_INPUT_SYSTEM
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            if (mouse == null) return false;
+            point = mouse.position.ReadValue();
+#else
+            return false;
+#endif
+            return SparkSafeScreenRay.IsFinite(point);
+        }
         internal static bool Pressed => Input.GetMouseButtonDown(0);
         internal static bool Held => Input.GetMouseButton(0);
         internal static bool Released => Input.GetMouseButtonUp(0);

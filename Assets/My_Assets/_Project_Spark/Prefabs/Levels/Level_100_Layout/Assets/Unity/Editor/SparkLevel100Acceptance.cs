@@ -39,10 +39,19 @@ namespace ProjectSpark.EditorTools
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<SparkLevelLayout>(SparkLevel100Builder.Prefab);
                 Check(prefab && prefab.LevelDefinition && prefab.SceneBindings, "Serialized campaign prefab resolves.");
+                SparkBoardCheckpointStore.BeginFixture(SparkLevel100Process.CheckpointKey);
                 SessionState.SetBool(Session, true);
                 EditorApplication.EnterPlaymode();
             }
-            catch (Exception error) { Log("FAIL " + error); }
+            catch (Exception error)
+            {
+                if (SessionState.GetBool(Session, false))
+                {
+                    SparkBoardCheckpointStore.EndFixture(SparkLevel100Process.CheckpointKey);
+                    SessionState.EraseBool(Session);
+                }
+                Log("FAIL " + error);
+            }
         }
 
         private static async void Play(PlayModeStateChange state)
@@ -51,16 +60,9 @@ namespace ProjectSpark.EditorTools
             if (state == PlayModeStateChange.EnteredEditMode)
             {
                 SessionState.EraseBool(Session);
-                if (SessionState.GetBool(Session + ".checkpointCaptured", false))
-                {
-                    if (SessionState.GetBool(Session + ".hadCheckpoint", false))
-                        PlayerPrefs.SetString(SparkLevel100Process.CheckpointKey, SessionState.GetString(Session + ".checkpoint", ""));
-                    else PlayerPrefs.DeleteKey(SparkLevel100Process.CheckpointKey);
-                    PlayerPrefs.Save();
-                    SessionState.EraseBool(Session + ".checkpointCaptured");
-                    SessionState.EraseBool(Session + ".hadCheckpoint");
-                    SessionState.EraseString(Session + ".checkpoint");
-                }
+                Log(SparkBoardCheckpointStore.EndFixture(SparkLevel100Process.CheckpointKey)
+                    ? "PASS Player checkpoint presence and digest unchanged. Discarded isolated fixture data."
+                    : "FAIL Player checkpoint changed during the fixture. No persistent value was overwritten by cleanup.");
                 Log("Returned to Edit Mode.");
             }
             if (state != PlayModeStateChange.EnteredPlayMode) return;
@@ -68,10 +70,6 @@ namespace ProjectSpark.EditorTools
             var filter = Debug.unityLogger.filterLogType;
             Application.runInBackground = true;
             Debug.unityLogger.filterLogType = LogType.Error;
-            SessionState.SetBool(Session + ".hadCheckpoint", PlayerPrefs.HasKey(SparkLevel100Process.CheckpointKey));
-            SessionState.SetString(Session + ".checkpoint", PlayerPrefs.GetString(SparkLevel100Process.CheckpointKey));
-            SessionState.SetBool(Session + ".checkpointCaptured", true);
-            PlayerPrefs.DeleteKey(SparkLevel100Process.CheckpointKey);
             try
             {
                 await Run();
@@ -136,7 +134,7 @@ namespace ProjectSpark.EditorTools
             Click("Solder");
             Check(board.Installed == 1 && board.parts[0].contact.IsClosed && board.parts[0].model.activeSelf,
                 "Assembly controls close a real contact.");
-            await Wait(() => PlayerPrefs.HasKey(SparkLevel100Process.CheckpointKey), "saved assembly");
+            await Wait(() => SparkBoardCheckpointStore.Exists(SparkLevel100Process.CheckpointKey), "saved assembly");
             var initial = board;
             loader.UnloadLevel();
             Check(manager.StartLevel(index), "Reload Digital Nexus for checkpoint verification.");

@@ -1,0 +1,231 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee2e8d7390b3c6347b30b5346759580e, type: 3}
+  m_Name: Level_024_AutoDraw
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AutoDrawFactory.SparkAutoDrawPlan
+  levelNumber: 24
+  layoutName: Level_24_Layout
+  sourceRevision: 23061CAF45B22A2B8AF8AF37DE159D0F8661879555F3D84A154B624AD2FF594D
+  reviewedRevision: 
+  authoredSourceGuid: c4f852de66e1cd4419cbf9f74ac56958
+  state: 4
+  steps:
+  - id: stock-1
+    action: 1
+    fromId: 
+    toId: 
+    targetId: Slot_01
+    evidence: 'Reports/SuperAI_v21/Drafts/Levels_022_024_Diode_Source_v213.json#stockRequirements[0]'
+    dependsOn: 
+    levelNumber: 24
+    layoutRevision: D7EA78CF5BE5CB9730D087687F2C8478BF99343D41F1CEDAE24B89EE0A7BEEE4
+    nativeTool: Native workstation and shelf
+    parameters: '{"slotId":"Slot_01","componentId":"R_LIMIT_Component","requiredResistanceOhms":330}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native workstation and installed component must both match the
+      authored requirement.
+    verification: Native workstation and installed component must both match the
+      authored requirement.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: stock-2
+    action: 1
+    fromId: 
+    toId: 
+    targetId: Slot_02
+    evidence: 'Reports/SuperAI_v21/Drafts/Levels_022_024_Diode_Source_v213.json#stockRequirements[1]'
+    dependsOn: stock-1
+    levelNumber: 24
+    layoutRevision: D7EA78CF5BE5CB9730D087687F2C8478BF99343D41F1CEDAE24B89EE0A7BEEE4
+    nativeTool: Native workstation and shelf
+    parameters: '{"slotId":"Slot_02","componentId":"D_FORWARD_Component","requiredPart":"1N4007"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native workstation and installed component must both match the
+      authored requirement.
+    verification: Native workstation and installed component must both match the
+      authored requirement.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: stock-3
+    action: 1
+    fromId: 
+    toId: 
+    targetId: Slot_03
+    evidence: 'Reports/SuperAI_v21/Drafts/Levels_022_024_Diode_Source_v213.json#stockRequirements[2]'
+    dependsOn: stock-2
+    levelNumber: 24
+    layoutRevision: D7EA78CF5BE5CB9730D087687F2C8478BF99343D41F1CEDAE24B89EE0A7BEEE4
+    nativeTool: Native workstation and shelf
+    parameters: '{"slotId":"Slot_03","componentId":"D_REVERSE_Component","requiredPart":"1N4007"}'
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native workstation and installed component must both match the
+      authored requirement.
+    verification: Native workstation and installed component must both match the
+      authored requirement.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: No autonomous native binding for this authored action.
+  - id: wire-001
+    action: 0
+    fromId: Battery_positive
+    toId: SwitchInput
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Levels_022_024_Diode_Source_v213.json#wires[0]'
+    dependsOn: stock-3
+    levelNumber: 24
+    layoutRevision: D7EA78CF5BE5CB9730D087687F2C8478BF99343D41F1CEDAE24B89EE0A7BEEE4
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-002
+    action: 0
+    fromId: SwitchOutput
+    toId: R_LIMIT_Input
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Levels_022_024_Diode_Source_v213.json#wires[1]'
+    dependsOn: wire-001
+    levelNumber: 24
+    layoutRevision: D7EA78CF5BE5CB9730D087687F2C8478BF99343D41F1CEDAE24B89EE0A7BEEE4
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-003
+    action: 0
+    fromId: R_LIMIT_Output
+    toId: D_FORWARD_Anode
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Levels_022_024_Diode_Source_v213.json#wires[2]'
+    dependsOn: wire-002
+    levelNumber: 24
+    layoutRevision: D7EA78CF5BE5CB9730D087687F2C8478BF99343D41F1CEDAE24B89EE0A7BEEE4
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-004
+    action: 0
+    fromId: R_LIMIT_Output
+    toId: D_REVERSE_Cathode
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Levels_022_024_Diode_Source_v213.json#wires[3]'
+    dependsOn: wire-003
+    levelNumber: 24
+    layoutRevision: D7EA78CF5BE5CB9730D087687F2C8478BF99343D41F1CEDAE24B89EE0A7BEEE4
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-005
+    action: 0
+    fromId: D_FORWARD_Cathode
+    toId: LED_Anode
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Levels_022_024_Diode_Source_v213.json#wires[4]'
+    dependsOn: wire-004
+    levelNumber: 24
+    layoutRevision: D7EA78CF5BE5CB9730D087687F2C8478BF99343D41F1CEDAE24B89EE0A7BEEE4
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-006
+    action: 0
+    fromId: D_REVERSE_Anode
+    toId: LED_Anode
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Levels_022_024_Diode_Source_v213.json#wires[5]'
+    dependsOn: wire-005
+    levelNumber: 24
+    layoutRevision: D7EA78CF5BE5CB9730D087687F2C8478BF99343D41F1CEDAE24B89EE0A7BEEE4
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-007
+    action: 0
+    fromId: LED_Cathode
+    toId: Battery_negative
+    targetId: 
+    evidence: 'Reports/SuperAI_v21/Drafts/Levels_022_024_Diode_Source_v213.json#wires[6]'
+    dependsOn: wire-006
+    levelNumber: 24
+    layoutRevision: D7EA78CF5BE5CB9730D087687F2C8478BF99343D41F1CEDAE24B89EE0A7BEEE4
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: official-evaluation
+    action: 10
+    fromId: 
+    toId: 
+    targetId: level_24
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_24_Layout/Level_24.asset#targets
+    dependsOn: stock-1,stock-2,stock-3,wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007
+    levelNumber: 24
+    layoutRevision: D7EA78CF5BE5CB9730D087687F2C8478BF99343D41F1CEDAE24B89EE0A7BEEE4
+    nativeTool: LevelGamePlayManager
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Read all 6 objective results from LevelGamePlayManager.
+    verification: Read all 6 objective results from LevelGamePlayManager.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  definition: {fileID: 11400000, guid: 269fbcb35223f9248865f22ee4775375, type: 2}
+  layout: {fileID: 8005332905545897398, guid: 74afb9165dc77664b9e31f897c8ed4c5, type: 3}
+  graphDigest: 5B4B8201B8398D9E4122A0FF42900B190C70F294984F0B73A02A7267A70BBBD5
+  reviewer: 
+  requiresRevalidation: 0
+  nativeExecution: {fileID: 0}

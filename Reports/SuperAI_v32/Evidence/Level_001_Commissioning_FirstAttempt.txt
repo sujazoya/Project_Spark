@@ -1,0 +1,8 @@
+Spark MainMenu verification 29-11-2026 23:43:51 +05:30
+PASS Cable geometry contract. Normal 1.185 over 1.160, peak segment 1.021. Rejected synthetic 10.540 route, short lead, stale source and backward segment.
+Isolated authored review for PowerSupply_01. Starting output OFF. No fixture device action.
+FAIL System.InvalidOperationException: Reviewed commissioning requires one exact, active native supply and its authored terminal pair.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.VerifyReviewedCommissioning (System.Int32 slot, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkAINativeSignalWirePort port, System.Action`1[T] log) [0x003f1] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:74 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.Verify (System.Action`1[T] log, System.String cableCase) [0x0050c] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:120 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x0051c] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:393 
+Returned to Edit Mode.

@@ -1,0 +1,70 @@
+FIRST BOOT / SFX14-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign and native Wire tool resolve.
+PASS MainMenu loads First Boot.
+PASS Empty board starts at 0/6 with W141 open and power isolated.
+PASS 280 unique service contacts, ten layers and 42 native via barrels are serialized.
+PASS SFX-14 fits 10.13 × 7.51 on the 15.79 × 8.54 tabletop.
+PASS Wrong component is rejected.
+PASS Rotated or unseated placements cannot be soldered.
+PASS Fit part is available.
+PASS Solder is available.
+PASS Player controls close a real solder contact.
+PASS Restart First Boot for checkpoint verification.
+PASS Resume is available.
+PASS Resume restores the physical contact and leaves power off.
+PASS Manager objective 1/6.
+PASS The authored CPU package is seated flat on its source footprint.
+PASS Wrong-layer copper and vias are rejected.
+PASS Via must be plated before adding copper.
+PASS The native Wire gesture connects the exact highlighted pair.
+PASS Copper alone cannot substitute for W141.
+PASS Removing a route retracts its native continuity.
+PASS Connect U14 to U15 through the native W141 edge.
+PASS Manager objective 2/6.
+PASS All seven independently routed branches conduct.
+PASS Standby is separate from the disabled CPU rail.
+PASS Start fresh POST.
+PASS Manager objective 3/6.
+PASS A0 · OS handoff / SFX-14 READY
+PASS Manager objective 4/6.
+PASS Power/reset, four DDR lanes, firmware, PCIe and eMMC passed the first POST.
+PASS Seed fault trial F1.
+PASS E1 · Reset rose before the stable-rail window
+PASS Solver sees the premature reset edge.
+PASS Live repair is rejected and the bench can be isolated.
+PASS Only the diagnosed footprint can be repaired.
+PASS The repair requires new POST evidence.
+PASS Start fresh POST.
+PASS A0 · OS handoff / SFX-14 READY
+PASS Fresh POST verifies the repair.
+PASS Seed fault trial F2.
+PASS E2 · SPI firmware checksum mismatch
+PASS Solder bridge corrupts the SPI contact while CPU reset remains released.
+PASS Live repair is rejected and the bench can be isolated.
+PASS Only the diagnosed footprint can be repaired.
+PASS The repair requires new POST evidence.
+PASS Start fresh POST.
+PASS A0 · OS handoff / SFX-14 READY
+PASS Fresh POST verifies the repair.
+PASS Seed fault trial F3.
+PASS E3 · eMMC image read failed
+PASS The eMMC open blocks BDS after memory and PCIe pass.
+PASS Live repair is rejected and the bench can be isolated.
+PASS Only the diagnosed footprint can be repaired.
+PASS The repair requires new POST evidence.
+PASS Start fresh POST.
+PASS A0 · OS handoff / SFX-14 READY
+PASS Fresh POST verifies the repair.
+PASS Manager objective 5/6.
+PASS Open W141 is available.
+PASS Physical W141 loss isolates the protected rail while standby survives.
+PASS Restore W141 is available.
+PASS Reconnection alone cannot release the workload.
+PASS Start fresh POST.
+PASS A0 · OS handoff / SFX-14 READY
+PASS Fresh POST and U14 pulses allow explicit U15 reset.
+PASS Manager objective 6/6.
+PASS Native protected output and campaign completion agree.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

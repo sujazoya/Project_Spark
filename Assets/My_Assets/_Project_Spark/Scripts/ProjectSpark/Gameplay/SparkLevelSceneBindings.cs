@@ -196,7 +196,13 @@ namespace ProjectSpark.Gameplay
             }
             var owner = candidate.Owner;
             if (!owner) return TerminalResolution.STALE_REGISTRATION;
-            if (!candidate.transform.IsChildOf(activeLayout.transform) || !owner.transform.IsChildOf(activeLayout.transform))
+            bool installedAtWorkstation = false;
+            if (overridden && activeLayout.TryGetComponent<SparkLevelWorkstationBindingBridge>(out var workstation) &&
+                workstation.TryValidateTerminalRegistration(activeLayout, this, id, candidate, out installedAtWorkstation) &&
+                !installedAtWorkstation)
+                return TerminalResolution.STALE_REGISTRATION;
+            if (!installedAtWorkstation &&
+                (!candidate.transform.IsChildOf(activeLayout.transform) || !owner.transform.IsChildOf(activeLayout.transform)))
                 return TerminalResolution.WRONG_ACTIVE_LAYOUT;
             if (!candidate.isActiveAndEnabled || !candidate.IsOwnerActive)
                 return TerminalResolution.TERMINAL_INACTIVE;

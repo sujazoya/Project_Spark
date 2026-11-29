@@ -1,0 +1,19 @@
+2026-11-29T23:49:45.6449072+05:30 PLAN Level_02_Layout | DCBA64AA65D9679DC613858CD4F26D4A383EFB5E82599448DC0C1E06CF3D5FE4 | Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_01/Level_02_Layout/Level_02.asset#description, powerSources, targets | official goals 1
+2026-11-29T23:49:45.6459163+05:30 DEPENDENCY isolate-reviewed-output IsolatePower  →  PowerSupply_01 requires []
+2026-11-29T23:49:45.6469226+05:30 DEPENDENCY wire-001 NativeWire Battery_positive → LED_Anode  requires [isolate-reviewed-output]
+2026-11-29T23:49:45.6479203+05:30 DEPENDENCY wire-002 NativeWire Battery_negative → LED_Cathode  requires [wire-001]
+2026-11-29T23:49:45.6494264+05:30 DEPENDENCY activate-reviewed-output ActivatePower  →  PowerSupply_01 requires [wire-002]
+2026-11-29T23:49:45.6499535+05:30 DEPENDENCY official-evaluation VerifyObjective  →  LEVEL_02 requires [isolate-reviewed-output,wire-001,wire-002,activate-reviewed-output]
+2026-11-29T23:49:45.9880888+05:30 LIVE native player tool CircuitWire , initial electrical evaluation current=False
+2026-11-29T23:49:45.9891167+05:30 NATIVE DEVICE PowerSupply_01 initial output ON.
+2026-11-29T23:49:47.4481430+05:30 SPARK AUTO started: 2 reviewed wires using the real PLAYER Wire Tool and reviewed native supply commissioning. Pause operates between actions.
+2026-11-29T23:49:47.4481430+05:30 ACTION Preparing approved plan: 
+2026-11-29T23:49:47.9015596+05:30 ACTION 1/2: Battery_positive -> LED_Anode
+2026-11-29T23:49:50.9426693+05:30 WIRE 1/2 Battery_positive → LED_Anode via original hand and native circuit, grounded. Solver 0/1.
+2026-11-29T23:49:52.9702273+05:30 ACTION 2/2: Battery_negative -> LED_Cathode
+2026-11-29T23:49:56.0174816+05:30 WIRE 2/2 Battery_negative → LED_Cathode via original hand and native circuit, grounded. Solver 0/1.
+2026-11-29T23:49:58.2011384+05:30 ACTION Activate reviewed supply: PowerSupply_01
+2026-11-29T23:49:58.3526557+05:30 STOP Native construction | System.InvalidOperationException: Activate reviewed supply: PowerSupply_01 | STOPPED: Powered evaluation lost its reviewed context. The official evaluator reports level failure.
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.VerifyLevel (System.Int32 number, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkNativeWireCinematic performer, ProjectSpark.SparkV5.Pro.SparkAINativeSignalWirePort port, System.Reflection.FieldInfo seam, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawSourceDiscovery discovery, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification+Result result, System.Action`1[T] log, System.Boolean airborneSmoke) [0x00dda] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:304 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Verify (System.Int32[] levels, System.Action`1[T] batchLog, System.String folder, System.Boolean airborneSmoke) [0x003f9] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:127 
+2026-11-29T23:49:58.3526557+05:30 Blocked | 2/2 original-hand registrations | 3 verified controller actions | official 1/1 | Native construction | Activate reviewed supply: PowerSupply_01 | STOPPED: Powered evaluation lost its reviewed context. The official evaluator reports level failure. | Campaign checkpoint unchanged

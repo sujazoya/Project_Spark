@@ -50,6 +50,11 @@ namespace ProjectSpark.SparkV5.Pro
         public string Blocker(NexusCommand entry, NexusSnapshot snapshot)
         {
             if (!Available(entry.Capability)) return "Native handler unavailable in this session.";
+            if (entry.Capability == NexusCapability.Ability)
+            {
+                var director = SparkSuperAbilityDirector.Ensure(executive);
+                return director.OmegaBlocker(entry.Phrase.Substring("spark ability ".Length));
+            }
             if (executive.ExamMode && entry.Category != "Session") return "Independent examination is active.";
             if (entry.Mode != NexusMode.Retain && !hub) return "Engineering mode owner unavailable.";
             if (entry.Id.StartsWith("work.") && snapshot?.Level == null) return "Load a campaign level.";
@@ -72,6 +77,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         private bool Available(NexusCapability capability) => capability switch
         {
+            NexusCapability.Ability => executive && executive.isActiveAndEnabled,
             NexusCapability.Engineering => hub && hub.isActiveAndEnabled,
             NexusCapability.Devices => devices && devices.isActiveAndEnabled,
             NexusCapability.NativeRecorder => executive.TryGetComponent<SparkNativeWireAutoEngineer>(out var recorder) && recorder.isActiveAndEnabled,
@@ -145,6 +151,11 @@ namespace ProjectSpark.SparkV5.Pro
                 { reason = "The exact native target is absent, ambiguous, or replaced."; return false; }
             }
 
+            if (command?.Capability == NexusCapability.Ability &&
+                (command.Id is "omega.combo" or "omega.reach" or "omega.fly" or "omega.scan" or "omega.swarm" or "omega.barrier" or "omega.blueprint" or "omega.echo") &&
+                current.Selected != initial.Selected)
+            { reason = "Selected target changed. Review the new target."; return false; }
+
             if (command?.Evidence is NexusEvidence.Plan or NexusEvidence.Suggestion)
             {
                 var candidate = hub.GetNexusConstructionPlan(out reason);
@@ -172,6 +183,7 @@ namespace ProjectSpark.SparkV5.Pro
             context.Tick();
             if (!Validate(out string reason)) { Set(NexusStage.Failed, reason); return; }
             bool control = command?.Evidence is NexusEvidence.Pause or NexusEvidence.Resume or NexusEvidence.CancelPlan or NexusEvidence.CancelDevice;
+            control |= command?.Id is "omega.cancel" or "omega.status" or "omega.report" or "omega.auto_off";
             if (!control && ((hub && hub.IsExecuting) || (devices && devices.IsBusy)))
             { Set(NexusStage.Failed, "Finish or cancel the current native operation."); return; }
 

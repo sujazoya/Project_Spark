@@ -145,6 +145,20 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         private void OnGUI()
         {
             if (!targetPlan) { EditorGUILayout.HelpBox("Select a plan asset.", MessageType.Warning); return; }
+            if (targetPlan.LevelNumber is >= 11 and <= 15 or 48 ||
+                targetPlan.NativeBoardProcedure != SparkNativeWiringPlan.BoardProcedure.None)
+            {
+                string menu = targetPlan.LevelNumber switch
+                {
+                    48 => "Approve Selected Registration Procedure",
+                    95 or 98 or 99 => "Approve Selected Panel Board Procedure",
+                    100 => targetPlan.NativeBoardProcedure == SparkNativeWiringPlan.BoardProcedure.DigitalNexusCommissioning
+                        ? "Approve Selected Digital Nexus Commissioning Procedure" : "Approve Selected Digital Nexus Isolated Procedure",
+                    _ => "Approve Selected Resistor Procedure"
+                };
+                EditorGUILayout.HelpBox($"Use Universal Auto Draw > {menu} for the exact replay and authored revision.", MessageType.Info);
+                return;
+            }
             EditorGUILayout.LabelField("Plan", targetPlan.name);
             EditorGUILayout.LabelField("Level", targetPlan.LevelNumber.ToString());
             EditorGUILayout.LabelField("Wire steps", targetPlan.Wires.Count.ToString());

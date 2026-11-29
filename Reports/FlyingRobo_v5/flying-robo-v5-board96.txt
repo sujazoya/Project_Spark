@@ -1,0 +1,28 @@
+Spark MainMenu verification 29-11-2026 21:21:55 +05:30
+PASS Fresh MainMenu Play Mode loaded the promoted Flying Robo, with one Executive and the original model renderers hidden.
+PASS Existing synthesized speech drove the Flying Robo mouth during playback.
+PASS MainMenu unified control, advanced control and Factory facade use the live Hub, original rig and native player tool. Both modes selected and unapproved dispatch refused.
+Live source prefab Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_96_Layout/Level96/Prefabs/Level_103_Layout.prefab
+W010 back pad (0.666, 0.595, -0.608); signed height from the solid tabletop -0.1018 m. Table collider enabled: True, trigger: False.
+PASS D1 repair target accepts native picking and is excluded from physical sweeps.
+PASS Production Auto rejected unreviewed Level 96 before the first native action.
+PASS Spark Live stop released the unfinished native cable, blocked restart while latched, and returned to idle after original-arm recovery.
+Native original-hand route W001 registered and grounded.
+PASS Pause waited for verified attachment and withdrawal, released native custody, and resumed after revalidation.
+Native original-hand route W002 registered and grounded.
+Native original-hand route W003 registered and grounded.
+Native original-hand route W004 registered and grounded.
+Native original-hand route W005 registered and grounded.
+Native original-hand route W006 registered and grounded.
+Native original-hand route W007 registered and grounded.
+Native original-hand route W008 registered and grounded.
+Native original-hand route W009 registered and grounded.
+Native original-hand route W010 front registered and grounded.
+W010 front grip error 0.0000 m, extension ratio 4.786, cable path 1.020 m, stretch 0.00% at registration.
+Adaptive Body observed 12 native actions. Final body state Blocked.
+Native retraction audit: 11 completed, 1552 tabletop samples, 0 penetrations, minimum clearance 0.1885 m. Right arm at rest: True.
+FAIL System.InvalidOperationException: STOPPED: Route W010 back with the original hand stopped. Flight approach failed: No safe flight approach to V05.Bottom. Table CentralTable, center (0.120, 0.520, -2.064), size (15.788, 0.354, 8.539) world units. Bounds in tabletop local space (-5.117, 0.085, -2.867) to (5.117, 1.662, 2.867). Spark (1.130, 0.743, -0.830), terminal V05.Bottom (0.666, 0.595, -0.608), shoulder offset (0.222, 0.973, -0.013), sample (0.811, -0.352, -0.924), candidate world y -0.352 to 1.280, arm reach 1.750. Tested 5760, outside volume 1600, out of reach 4160, occupied 0, blocked route 0, clear routes 0. Main blocker none (0). No approach selected.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPanelBoardVerification.Verify (System.Int32 number, System.Action`1[T] log, System.Boolean adaptiveReplay, System.Boolean reliabilityReplay) [0x01931] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPanelBoardVerification.cs:316 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x0078c] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:355 
+PASS Player board checkpoint presence and digest unchanged. Discarded isolated fixture data.
+Returned to Edit Mode.

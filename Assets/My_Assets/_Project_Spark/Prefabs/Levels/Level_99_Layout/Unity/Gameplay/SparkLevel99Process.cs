@@ -2,11 +2,12 @@ using System;
 using System.Collections.Generic;
 using AAAUI.VFX;
 using ProjectSpark.Circuit;
+using ProjectSpark.SparkV5.Pro;
 using UnityEngine;
 
 namespace ProjectSpark.Gameplay
 {
-    public sealed partial class SparkLevel99Process : MonoBehaviour
+    public sealed partial class SparkLevel99Process : MonoBehaviour, ISparkBoardCopperRoute
     {
         public const string Design = "SBC7-EDU-1";
         public const int PartCount = 62, RouteCount = 82, ViaCount = 18;
@@ -283,6 +284,54 @@ namespace ProjectSpark.Gameplay
 
         private bool MayConnect(Route route) => stage >= 1 && (stage <= 5 && !powered || stage >= 5 && route == jumper) &&
             layer == route.layer && (!route.barrel || route.barrel.IsConducting) && !HasWire(route);
+
+        private bool IsPhysicalCopperContext(SignalWireBuilder builder) => this && isActiveAndEnabled &&
+            manager && manager.LayoutLoader && layout && manager.LayoutLoader.ActiveLayout == layout &&
+            wire && wire == builder && !powered && bench && !bench.IsClosed && !bench.IsConducting;
+
+        private Route FindPhysicalCopperRoute(string routeId)
+        {
+            if (string.IsNullOrWhiteSpace(routeId) || routes == null) return null;
+            Route match = jumper != null && jumper.id == routeId ? jumper : null;
+            foreach (var route in routes)
+            {
+                if (route == null || route.id != routeId) continue;
+                if (match != null) return null;
+                match = route;
+            }
+            return match;
+        }
+
+        bool ISparkBoardCopperRoute.TryPreparePhysicalRoute(string routeId, out SparkTerminal from,
+            out SparkTerminal to, out string reason)
+        {
+            from = to = null;
+            if (!IsPhysicalCopperContext(wire) || stage != 1 || wire.IsDrawing || SignalWireBuilder.AnyWireDrawing)
+            { reason = "Use an idle native Wire Tool in the active isolated copper phase."; return false; }
+            var route = FindPhysicalCopperRoute(routeId);
+            if (!ValidPhysicalCopperRoute(route) || HasWire(route))
+            { reason = "The requested board route is unavailable, already connected or missing its native via."; return false; }
+            SelectRoute(route == jumper ? routes.Length : Array.IndexOf(routes, route));
+            from = route.from;
+            to = route.to;
+            reason = null;
+            return true;
+        }
+
+        bool ISparkBoardCopperRoute.OwnsPhysicalRoute(string routeId, SparkTerminal from, SparkTerminal to,
+            SignalWireBuilder builder, bool routeMayBeConnected)
+        {
+            if (!IsPhysicalCopperContext(builder) || (stage != 1 && !(routeMayBeConnected && stage == 2)))
+                return false;
+            var route = routeMayBeConnected ? FindPhysicalCopperRoute(routeId) : Selected;
+            return route != null && route.id == routeId && route.from == from && route.to == to &&
+                ValidPhysicalCopperRoute(route) && (routeMayBeConnected ? HasWire(route) : MayConnect(route));
+        }
+
+        private bool ValidPhysicalCopperRoute(Route route) => route != null && route.from && route.to &&
+            route.from.isActiveAndEnabled && route.to.isActiveAndEnabled &&
+            route.from.transform.IsChildOf(layout.transform) && route.to.transform.IsChildOf(layout.transform) &&
+            (route == jumper ? Construction : !route.barrel || route.barrel.IsConducting);
 
         public bool ConnectPads()
         {

@@ -116,6 +116,18 @@ namespace ProjectSpark.Gameplay
 
         public void CycleImage() => selectedImage = (SparkLevel100Firmware.Image)(((int)selectedImage + 1) % 3);
 
+        internal bool CanBeginCommissioning => IsIsolatedConstructionVerified &&
+            !Programming && !Diagnosing && activeFault == -1 && repaired == 0 && !interrupted;
+
+        internal bool IsCommissioningBenchValid => IsConstructionReady && stage is >= 2 and <= 6 &&
+            !unauthorized && bench && bench.IsClosed == Powered && bench.IsConducting == Powered;
+
+        internal bool ProgramConstructionImage()
+        {
+            for (int i = 0; i < 2 && selectedImage != SparkLevel100Firmware.Image.Diagnostic; i++) CycleImage();
+            return selectedImage == SparkLevel100Firmware.Image.Diagnostic && Program();
+        }
+
         public bool Program()
         {
             if (stage < 2 || !HasPower || Voltage(swdSense) < 2.7f || Voltage(resetSense) > .25f || firmware.Busy)

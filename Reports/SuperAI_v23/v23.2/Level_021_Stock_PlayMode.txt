@@ -1,0 +1,15 @@
+Spark MainMenu verification 29-11-2026 03:29:37 +05:30
+Native stock Register_Slot_L_TOP: 1 matching stored items, 1 original-hand surfaces. Opening occupant Capacitor_1_kΩ, installed Capacitor_1_kΩ.
+Native stock Capacitor_Slot_01: 0 matching stored items, 0 original-hand surfaces. Opening occupant Capacitor_1000uF_16V, installed Capacitor_1000uF_16V.
+PASS Production Auto rejected the unapproved Level 21 procedure.
+Native original-hand wire Battery_positive to SwitchInput registered while isolated.
+Native original-hand wire SwitchOutput to R_CHARGE_Input registered while isolated.
+Native original-hand wire R_CHARGE_Output to C_STORE_Input registered while isolated.
+Native original-hand wire C_STORE_Output to Battery_negative registered while isolated.
+Native original-hand wire LCD_Terminal_A to C_STORE_Input registered while isolated.
+Native original-hand wire LCD_Terminal_B to C_STORE_Output registered while isolated.
+Official evaluator committed 3/3 at solve 77.
+FAIL System.InvalidOperationException: Control hub disabled; unfinished AI work cancelled. Verified stock events 0/2, grounded wires 6/6.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkstationVerification.Verify (System.Int32 number, System.Action`1[T] log) [0x00967] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkstationVerification.cs:159 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x00701] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:279 
+Returned to Edit Mode.

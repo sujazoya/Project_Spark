@@ -1,0 +1,252 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89984e4922f96e04e9148a718ffcbab9, type: 3}
+  m_Name: Level_021_Recipe
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.AutoDrawFactory.SparkAutoDrawRecipe
+  levelNumber: 21
+  layoutName: Level_21_Layout
+  layoutPrefab: {fileID: 7443414985137653888, guid: 6386011849d1ed1409f5a564f6e3f30e, type: 3}
+  authoringEvidence: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level
+    Draw System/Levels/Level_21_Drawing.asset
+  steps:
+  - id: isolate-supply
+    action: 17
+    fromId: 
+    toId: 
+    targetId: PowerSupply_01
+    evidence: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level
+      Draw System/Levels/Level_21_Drawing.asset#supply
+    dependsOn: 
+    levelNumber: 21
+    layoutRevision: EBFC653FB07610ECA5785AAE7F52A5839ADD04A15AF0B3E62299594935AC67B7
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native bench output is off.
+    verification: Native bench output is off.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: stock-R_CHARGE_Component
+    action: 15
+    fromId: R_CHARGE_Input
+    toId: R_CHARGE_Output
+    targetId: Register_Slot_L_TOP
+    evidence: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level
+      Draw System/Levels/Level_21_Drawing.asset#stock
+    dependsOn: isolate-supply
+    levelNumber: 21
+    layoutRevision: EBFC653FB07610ECA5785AAE7F52A5839ADD04A15AF0B3E62299594935AC67B7
+    nativeTool: Native workstation and shelf
+    parameters: ChargingResistor
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Verify the authored item and terminal owners. Install through
+      the native shelf if the slot is empty.
+    verification: Verify the authored item and terminal owners. Install through the
+      native shelf if the slot is empty.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: stock-C_STORE_Component
+    action: 1
+    fromId: C_STORE_Input
+    toId: C_STORE_Output
+    targetId: Capacitor_Slot_01
+    evidence: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level
+      Draw System/Levels/Level_21_Drawing.asset#stock
+    dependsOn: stock-R_CHARGE_Component
+    levelNumber: 21
+    layoutRevision: EBFC653FB07610ECA5785AAE7F52A5839ADD04A15AF0B3E62299594935AC67B7
+    nativeTool: Native workstation and shelf
+    parameters: ReservoirCapacitor
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Verify the authored item and terminal owners. Install through
+      the native shelf if the slot is empty.
+    verification: Verify the authored item and terminal owners. Install through the
+      native shelf if the slot is empty.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-001
+    action: 0
+    fromId: Battery_positive
+    toId: SwitchInput
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level
+      Draw System/Levels/Level_21_Drawing.asset#wires[0]'
+    dependsOn: stock-C_STORE_Component
+    levelNumber: 21
+    layoutRevision: EBFC653FB07610ECA5785AAE7F52A5839ADD04A15AF0B3E62299594935AC67B7
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-002
+    action: 0
+    fromId: SwitchOutput
+    toId: R_CHARGE_Input
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level
+      Draw System/Levels/Level_21_Drawing.asset#wires[1]'
+    dependsOn: wire-001
+    levelNumber: 21
+    layoutRevision: EBFC653FB07610ECA5785AAE7F52A5839ADD04A15AF0B3E62299594935AC67B7
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-003
+    action: 0
+    fromId: R_CHARGE_Output
+    toId: C_STORE_Input
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level
+      Draw System/Levels/Level_21_Drawing.asset#wires[2]'
+    dependsOn: wire-002
+    levelNumber: 21
+    layoutRevision: EBFC653FB07610ECA5785AAE7F52A5839ADD04A15AF0B3E62299594935AC67B7
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-004
+    action: 0
+    fromId: C_STORE_Output
+    toId: Battery_negative
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level
+      Draw System/Levels/Level_21_Drawing.asset#wires[3]'
+    dependsOn: wire-003
+    levelNumber: 21
+    layoutRevision: EBFC653FB07610ECA5785AAE7F52A5839ADD04A15AF0B3E62299594935AC67B7
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-005
+    action: 0
+    fromId: LCD_Terminal_A
+    toId: C_STORE_Input
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level
+      Draw System/Levels/Level_21_Drawing.asset#wires[4]'
+    dependsOn: wire-004
+    levelNumber: 21
+    layoutRevision: EBFC653FB07610ECA5785AAE7F52A5839ADD04A15AF0B3E62299594935AC67B7
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: wire-006
+    action: 0
+    fromId: LCD_Terminal_B
+    toId: C_STORE_Output
+    targetId: 
+    evidence: 'Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level
+      Draw System/Levels/Level_21_Drawing.asset#wires[5]'
+    dependsOn: wire-005
+    levelNumber: 21
+    layoutRevision: EBFC653FB07610ECA5785AAE7F52A5839ADD04A15AF0B3E62299594935AC67B7
+    nativeTool: Player Wire Tool and Spark original hand
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Isolate electrical power before using the player Wire Tool.
+    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
+    verification: SparkCircuitSystem confirms the exact live terminal pair.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: close-primary-switch
+    action: 16
+    fromId: 
+    toId: 
+    targetId: Power_Switch
+    evidence: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level
+      Draw System/Levels/Level_21_Drawing.asset#switch
+    dependsOn: wire-006
+    levelNumber: 21
+    layoutRevision: EBFC653FB07610ECA5785AAE7F52A5839ADD04A15AF0B3E62299594935AC67B7
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: The native primary switch is closed.
+    verification: The native primary switch is closed.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: activate-supply
+    action: 18
+    fromId: 
+    toId: 
+    targetId: PowerSupply_01
+    evidence: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level
+      Draw System/Levels/Level_21_Drawing.asset#supply
+    dependsOn: close-primary-switch
+    levelNumber: 21
+    layoutRevision: EBFC653FB07610ECA5785AAE7F52A5839ADD04A15AF0B3E62299594935AC67B7
+    nativeTool: Authored gameplay controller
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Native power on followed by fresh official electrical evaluation.
+    verification: Native power on followed by fresh official electrical evaluation.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  - id: official-evaluation
+    action: 10
+    fromId: 
+    toId: 
+    targetId: level_21
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_21_Layout/Level_21.asset#targets
+    dependsOn: isolate-supply,stock-R_CHARGE_Component,stock-C_STORE_Component,wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,close-primary-switch,activate-supply
+    levelNumber: 21
+    layoutRevision: EBFC653FB07610ECA5785AAE7F52A5839ADD04A15AF0B3E62299594935AC67B7
+    nativeTool: LevelGamePlayManager
+    parameters: 
+    preconditions: Exact active authored layout and verified action dependencies.
+    safety: Follow the native tool's authorization and interlocks.
+    postconditions: Read all 3 objective results from LevelGamePlayManager.
+    verification: Read all 3 objective results from LevelGamePlayManager.
+    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
+    failureDiagnostics: Report the action ID and native rejection or readback.
+    blockedReason: 
+  generatedDigest: B479BC24D8318D176E22C7B0C72BD0C0697E4561EC90BD6AD9E6CE2C5199E4FE

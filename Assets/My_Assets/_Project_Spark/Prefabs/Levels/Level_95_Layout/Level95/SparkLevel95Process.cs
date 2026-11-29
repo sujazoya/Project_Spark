@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using AAAUI.VFX;
 using ProjectSpark.Circuit;
@@ -217,7 +218,7 @@ namespace ProjectSpark.Gameplay
         private void OnManualWire(SparkTerminal from, SparkTerminal to, SignalPath path)
         {
             if (!CanRoute) return;
-            if (path) path.gameObject.SetActive(false);
+            if (path) StartCoroutine(ShowBoardTraceAfterCommit(path));
             ReadGraph();
             if (RouteConnected(routes[route]))
                 FinishRoute(to);
@@ -227,6 +228,13 @@ namespace ProjectSpark.Gameplay
                 notice = "Front segment complete. Select Back copper for the next pair.";
                 QueueCheckpoint();
             }
+        }
+
+        private static IEnumerator ShowBoardTraceAfterCommit(SignalPath path)
+        {
+            // The native tool verifies the registered SignalPath synchronously before the board takes over its display.
+            yield return null;
+            if (path) path.gameObject.SetActive(false);
         }
 
         private static void Output(SparkPowerSupply device,bool enable)

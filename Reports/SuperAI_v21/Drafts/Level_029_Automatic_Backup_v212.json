@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "level": 29,
+  "layout": "Level_29_Layout",
+  "approvalStatus": "UNAPPROVED DRAFT",
+  "validation": "Unity player-tool fixture reached 6/6 after supplying the exact published F0 pair. Original-hand and Auto replay pending.",
+  "promotionBlocker": "Restore the authored fixed feed in the native layout before attempting the approved procedure.",
+  "evidence": {
+    "Game-Creations/Level Creations/Level-29/Level29_Exact_Wiring.csv": "92F0F9BAE1B5DDA72C45C8F6F9E40C73410BD21B9D7C5EAE5EB050228847CC01",
+    "Game-Creations/Level Creations/Level-29/Level29_Slot_Bindings.csv": "079A3BC261D64F2FF3D89726047F800C1DADE985ED51900DBA3AD3A62D91F863",
+    "Game-Creations/Level Creations/Level-29/Level29_Creation_Process.md": "1394D75B5113E3B371AA2D5FD371FC9B706483FB83816437430559A8DB28A386",
+    "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_29_Layout/Level_29.asset": "3E2E5C0FDA087FF8EA2F701DC09DE77FF8818732BE18B3F8BE437C8023314ABC",
+    "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_29_Layout/Level_29_Layout.prefab": "96CF392D3CB6C2A245F033D0250CBD699217FBAD093670D6255E814309A358D4",
+    "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel29AutomaticBackup.cs": "55A112C283C1D961ADF6065186E0E79F9B7B57560E171CCB257BF47ADA611367"
+  },
+  "playModeEvidence": [
+    "Reports/SuperAI_v21/Evidence/v212-level29-missing-fixed-feed.txt",
+    "Reports/SuperAI_v21/Evidence/v212-level29-backup.txt"
+  ],
+  "actions": [
+    {
+      "id": "isolate",
+      "kind": "SwitchOperation",
+      "dependsOn": [],
+      "target": {
+        "binding": "Power_Switch",
+        "closed": false
+      },
+      "requiredReadback": "Native MAIN is open before construction."
+    },
+    {
+      "id": "Slot_01",
+      "kind": "ValidateInstalledComponent",
+      "dependsOn": [
+        "isolate"
+      ],
+      "target": {
+        "slot": "Slot_01",
+        "binding": "D_MAIN_Component",
+        "part": "Main diode",
+        "value": "1N4007 0.7V",
+        "nativeTerminals": [
+          "D_MAIN_Anode",
+          "D_MAIN_Cathode"
+        ]
+      },
+      "requiredReadback": "The installed workstation part owns both live terminal bindings and matches the authored value."
+    },
+    {
+      "id": "Slot_02",
+      "kind": "ValidateInstalledComponent",
+      "dependsOn": [
+        "Slot_01"
+      ],
+      "target": {
+        "slot": "Slot_02",
+        "binding": "D_CHARGE_Component",
+        "part": "Charge isolation diode",
+        "value": "1N4007 0.7V",
+        "nativeTerminals": [
+          "D_CHARGE_Anode",
+          "D_CHARGE_Cathode"
+        ]
+      },
+      "requiredReadback": "The installed workstation part owns both live terminal bindings and matches the authored value."
+    },
+    {
+      "id": "Slot_03",
+      "kind": "ValidateInstalledComponent",
+      "dependsOn": [
+        "Slot_02"
+      ],
+      "target": {
+        "slot": "Slot_03",
+        "binding": "R_CHARGE_Component",
+        "part": "Charge resistor",
+        "value": "220 ohm 0.25W",
+        "nativeTerminals": [
+          "R_CHARGE_Input",
+          "R_CHARGE_Output"
+        ]
+      },
+      "requiredReadback": "The installed workstation part owns both live terminal bindings and matches the authored value."
+    },
+    {
+      "id": "Slot_04",
+      "kind": "ValidateInstalledComponent",
+      "dependsOn": [
+        "Slot_03"
+      ],
+      "target": {
+        "slot": "Slot_04",
+        "binding": "C_STORE_Component",
+        "part": "Storage capacitor",
+        "value": "10000uF 16V",
+        "nativeTerminals": [
+          "C_STORE_Positive",
+          "C_STORE_Negative"
+        ]
+      },
+      "requiredReadback": "The installed workstation part owns both live terminal bindings and matches the authored value."
+    },
+    {
+      "id": "Slot_05",
+      "kind": "ValidateInstalledComponent",
+      "dependsOn": [
+        "Slot_04"
+      ],
+      "target": {
+        "slot": "Slot_05",
+        "binding": "R_LED_Component",
+        "part": "LED resistor",
+        "value": "330 ohm 0.25W",
+        "nativeTerminals": [
+          "R_LED_Input",
+          "R_LED_Output"
+        ]
+      },
+      "requiredReadback": "The installed workstation part owns both live terminal bindings and matches the authored value."
+    },
+    {
+      "id": "Slot_06",
+      "kind": "ValidateInstalledComponent",
+      "dependsOn": [
+        "Slot_05"
+      ],
+      "target": {
+        "slot": "Slot_06",
+        "binding": "D_BACKUP_Component",
+        "part": "Backup diode",
+        "value": "1N4007 0.7V",
+        "nativeTerminals": [
+          "D_BACKUP_Anode",
+          "D_BACKUP_Cathode"
+        ]
+      },
+      "requiredReadback": "The installed workstation part owns both live terminal bindings and matches the authored value."
+    },
+    {
+      "id": "F0",
+      "kind": "VerifyFixedFeed",
+      "dependsOn": [
+        "Slot_06"
+      ],
+      "target": {
+        "fromId": "Battery_positive",
+        "toId": "SwitchInput"
+      },
+      "requiredReadback": "The authored fixed feed is present in the native circuit while MAIN is open."
+    },
+    {
+      "id": "W1",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "F0"
+      ],
+      "target": {
+        "fromId": "SwitchOutput",
+        "toId": "D_MAIN_Anode"
+      },
+      "requiredReadback": "The player Wire Tool and live native circuit confirm this exact isolated link."
+    },
+    {
+      "id": "W2",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W1"
+      ],
+      "target": {
+        "fromId": "D_MAIN_Cathode",
+        "toId": "R_LED_Input"
+      },
+      "requiredReadback": "The player Wire Tool and live native circuit confirm this exact isolated link."
+    },
+    {
+      "id": "W3",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W2"
+      ],
+      "target": {
+        "fromId": "SwitchOutput",
+        "toId": "D_CHARGE_Anode"
+      },
+      "requiredReadback": "The player Wire Tool and live native circuit confirm this exact isolated link."
+    },
+    {
+      "id": "W4",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W3"
+      ],
+      "target": {
+        "fromId": "D_CHARGE_Cathode",
+        "toId": "R_CHARGE_Input"
+      },
+      "requiredReadback": "The player Wire Tool and live native circuit confirm this exact isolated link."
+    },
+    {
+      "id": "W5",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W4"
+      ],
+      "target": {
+        "fromId": "R_CHARGE_Output",
+        "toId": "C_STORE_Positive"
+      },
+      "requiredReadback": "The player Wire Tool and live native circuit confirm this exact isolated link."
+    },
+    {
+      "id": "W6",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W5"
+      ],
+      "target": {
+        "fromId": "C_STORE_Positive",
+        "toId": "D_BACKUP_Anode"
+      },
+      "requiredReadback": "The player Wire Tool and live native circuit confirm this exact isolated link."
+    },
+    {
+      "id": "W7",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W6"
+      ],
+      "target": {
+        "fromId": "D_BACKUP_Cathode",
+        "toId": "R_LED_Input"
+      },
+      "requiredReadback": "The player Wire Tool and live native circuit confirm this exact isolated link."
+    },
+    {
+      "id": "W8",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W7"
+      ],
+      "target": {
+        "fromId": "R_LED_Output",
+        "toId": "LED_Anode"
+      },
+      "requiredReadback": "The player Wire Tool and live native circuit confirm this exact isolated link."
+    },
+    {
+      "id": "W9",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W8"
+      ],
+      "target": {
+        "fromId": "LED_Cathode",
+        "toId": "Battery_negative"
+      },
+      "requiredReadback": "The player Wire Tool and live native circuit confirm this exact isolated link."
+    },
+    {
+      "id": "W10",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W9"
+      ],
+      "target": {
+        "fromId": "C_STORE_Negative",
+        "toId": "Battery_negative"
+      },
+      "requiredReadback": "The player Wire Tool and live native circuit confirm this exact isolated link."
+    },
+    {
+      "id": "validate-nets",
+      "kind": "ElectricalValidation",
+      "dependsOn": [
+        "W10"
+      ],
+      "target": {
+        "observer": "SparkLevel29AutomaticBackup",
+        "stage": 1
+      },
+      "requiredReadback": "The active Level 29 observer accepted all required parts and distinct nets."
+    },
+    {
+      "id": "charge",
+      "kind": "SwitchOperation",
+      "dependsOn": [
+        "validate-nets"
+      ],
+      "target": {
+        "binding": "Power_Switch",
+        "closed": true
+      },
+      "requiredReadback": "MAIN is closed and the native observer advances to stage 2 after accepted charge."
+    },
+    {
+      "id": "backup",
+      "kind": "SwitchOperation",
+      "dependsOn": [
+        "charge"
+      ],
+      "target": {
+        "binding": "Power_Switch",
+        "closed": false
+      },
+      "requiredReadback": "MAIN is open and the native observer advances to stage 4 after accepted isolation and sustained backup."
+    },
+    {
+      "id": "restore",
+      "kind": "SwitchOperation",
+      "dependsOn": [
+        "backup"
+      ],
+      "target": {
+        "binding": "Power_Switch",
+        "closed": true
+      },
+      "requiredReadback": "MAIN is closed and the native observer advances to stage 6 after recharge."
+    },
+    {
+      "id": "evaluation",
+      "kind": "ObjectiveVerification",
+      "dependsOn": [
+        "restore"
+      ],
+      "target": {
+        "level": 29,
+        "objectives": 6
+      },
+      "requiredReadback": "The current official evaluator confirms all six objectives from the native observer."
+    }
+  ]
+}

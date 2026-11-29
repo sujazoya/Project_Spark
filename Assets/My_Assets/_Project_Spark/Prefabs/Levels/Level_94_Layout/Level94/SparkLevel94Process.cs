@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using AAAUI.VFX;
 using ProjectSpark.UI.VisualTeaching;
@@ -222,9 +223,7 @@ namespace ProjectSpark.Gameplay
         private void OnManualWire(SparkTerminal from, SparkTerminal to, SignalPath path)
         {
             if (!CanRoute) return;
-            // The gesture creates native topology. Its final visual is the authored
-            // PCB trace at the terminal anchors rather than a raised cable mesh.
-            if (path) path.gameObject.SetActive(false);
+            if (path) StartCoroutine(ShowBoardTraceAfterCommit(path));
             ReadGraph();
             if (RouteConnected(routes[route]))
                 FinishRoute(to);
@@ -234,6 +233,13 @@ namespace ProjectSpark.Gameplay
                 notice = "Front trace confirmed. Select Back copper to route the second segment.";
                 QueueCheckpoint();
             }
+        }
+
+        private static IEnumerator ShowBoardTraceAfterCommit(SignalPath path)
+        {
+            // Keep the native SignalPath through the commit check before displaying the authored PCB trace.
+            yield return null;
+            if (path) path.gameObject.SetActive(false);
         }
 
         private void FinishRoute(SparkTerminal end)

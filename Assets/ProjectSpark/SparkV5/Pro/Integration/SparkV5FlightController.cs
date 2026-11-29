@@ -77,6 +77,7 @@ namespace ProjectSpark.SparkV5.Pro
         private void SceneChanged(Scene previous, Scene next)
         {
             StopMotionAndHover();
+            fastHoverCache.Clear();
             // Object is often destroyed/reloaded here; never warp it onto a NavMesh.
             if (airborne) lastError = "Scene changed during flight; motion stopped safely.";
         }
@@ -211,7 +212,21 @@ namespace ProjectSpark.SparkV5.Pro
         private readonly FlightPose[] trialRoute = new FlightPose[CruiseWaypoints];
         private readonly FlightPose[] selectedRoute = new FlightPose[CruiseWaypoints];
         private readonly FlightPose[] diagnosticRoute = new FlightPose[CruiseWaypoints];
+        private FlightPose approachDeparture;
+        private Collider approachedContact;
         private readonly List<Candidate> candidates = new List<Candidate>(5760);
+        // SPARK_FAST_AUTODRAW_V6_CACHE_BEGIN
+        private struct FastCachedHover
+        {
+            public Vector3 Contact;
+            public Vector3 ShoulderLocal;
+            public float Reach;
+            public FlightPose Pose;
+        }
+        // Cache only verified destinations; never cached executable routes.
+        private readonly Dictionary<int, FastCachedHover> fastHoverCache =
+            new Dictionary<int, FastCachedHover>(32);
+        // SPARK_FAST_AUTODRAW_V6_CACHE_END
         private Workspace workspace;
         private FlightPose approach;
         private Vector3 diagnosticTarget, diagnosticStart;
@@ -358,7 +373,8 @@ namespace ProjectSpark.SparkV5.Pro
         private static string Obstruction(Collider collider) =>
             collider.name + " on layer " + LayerMask.LayerToName(collider.gameObject.layer) + $" ({collider.gameObject.layer})";
 
-        private bool CanOccupy(FlightPose pose, out string obstruction)
+        private bool CanOccupy(FlightPose pose, out string obstruction, Collider carriedPart = null,
+            FlightPose? separationFrom = null)
         {
             obstruction = null;
             for (int i = 0; i < bodyProbes.Length; i++)
@@ -370,7 +386,13 @@ namespace ProjectSpark.SparkV5.Pro
                 for (int c = 0; c < count; c++)
                 {
                     var collider = overlaps[c];
-                    if (!collider || IsOwn(collider)) continue;
+                    if (!collider || collider == carriedPart || IsOwn(collider)) continue;
+                    if (separationFrom.HasValue && collider == approachedContact)
+                    {
+                        var previous = separationFrom.Value;
+                        Vector3 from = previous.Position + previous.Rotation * probe.Offset;
+                        if (SeparatesFromContact(collider, from, center, probe.Radius)) continue;
+                    }
                     obstruction = Obstruction(collider);
                     return false;
                 }
@@ -383,7 +405,20 @@ namespace ProjectSpark.SparkV5.Pro
             return true;
         }
 
-        private bool CanTravel(FlightPose from, FlightPose to, out string obstruction)
+        private static bool SeparatesFromContact(Collider contact, Vector3 from, Vector3 to, float probeRadius)
+        {
+            if (!(contact is BoxCollider or SphereCollider or CapsuleCollider or MeshCollider { convex: true })) return false;
+            Vector3 outward = from - contact.ClosestPoint(from);
+            float distance = outward.sqrMagnitude;
+            // Only permit the clearance sphere to move outward from an
+            // existing overlap. The body probe center stays outside the pin.
+            return distance > .00000001f && distance < probeRadius * probeRadius &&
+                Vector3.Dot(to - from, outward) > 0f &&
+                (to - contact.ClosestPoint(to)).sqrMagnitude > distance;
+        }
+
+        private bool CanTravel(FlightPose from, FlightPose to, out string obstruction, Collider carriedPart = null,
+            bool separatingFromContact = false)
         {
             if (!workspace.Contains(to.Position))
             {
@@ -396,7 +431,7 @@ namespace ProjectSpark.SparkV5.Pro
             for (int s = 1; s <= samples; s++)
             {
                 FlightPose next = FlightPose.Lerp(from, to, (float)s / samples);
-                if (!CanOccupy(next, out obstruction)) return false;
+                if (!CanOccupy(next, out obstruction, carriedPart, separatingFromContact ? previous : null)) return false;
                 for (int i = 0; i < bodyProbes.Length; i++)
                 {
                     var probe = bodyProbes[i];
@@ -410,7 +445,9 @@ namespace ProjectSpark.SparkV5.Pro
                     for (int h = 0; h < count; h++)
                     {
                         var collider = sweeps[h].collider;
-                        if (!collider || IsOwn(collider)) continue;
+                        if (!collider || collider == carriedPart || IsOwn(collider)) continue;
+                        if (separatingFromContact && collider == approachedContact &&
+                            SeparatesFromContact(collider, start, end, probe.Radius)) continue;
                         obstruction = Obstruction(collider);
                         return false;
                     }
@@ -468,21 +505,27 @@ namespace ProjectSpark.SparkV5.Pro
             return CanTravel(from, target, out obstruction);
         }
 
-        internal bool IsGroundRouteClear(Vector3[] corners, float lateralPadding = 0f)
+        internal bool IsGroundRouteClear(Vector3[] corners, int count, float lateralPadding = 0f, bool checkCornerTurns = false)
         {
-            if (corners.Length == 0 || !RefreshWorkspace(true)) return false;
+            if (count == 0 || !RefreshWorkspace(true)) return false;
             CaptureBody();
-            Vector3 initialHeading = corners.Length > 1 ? corners[1] - corners[0] : transform.forward;
+            Vector3 initialHeading = count > 1 ? corners[1] - corners[0] : transform.forward;
             initialHeading = Vector3.ProjectOnPlane(initialHeading, workspace.Up);
             if (initialHeading.sqrMagnitude < .001f)
                 initialHeading = workspace.LocalToWorld.MultiplyVector(Vector3.forward);
             var previous = new FlightPose(corners[0], Quaternion.LookRotation(initialHeading, workspace.Up));
             if (!CanOccupy(previous, out _)) return false;
-            for (int i = 1; i < corners.Length; i++)
+            for (int i = 1; i < count; i++)
             {
                 Vector3 heading = Vector3.ProjectOnPlane(corners[i] - previous.Position, workspace.Up);
                 Quaternion rotation = heading.sqrMagnitude > .001f
                     ? Quaternion.LookRotation(heading, workspace.Up) : previous.Rotation;
+                if (checkCornerTurns)
+                {
+                    var turned = new FlightPose(previous.Position, rotation);
+                    if (!CanTravel(previous, turned, out _)) return false;
+                    previous = turned;
+                }
                 var next = new FlightPose(corners[i], rotation);
                 if (!CanTravel(previous, next, out _)) return false;
                 // Check both sides of a carry route for the difference between
@@ -501,7 +544,7 @@ namespace ProjectSpark.SparkV5.Pro
             return true;
         }
 
-        internal bool IsNextGroundStepClear(Vector3 position, out string obstruction)
+        internal bool IsNextGroundStepClear(Vector3 position, out string obstruction, Collider carriedPart = null)
         {
             if (!workspace.IsCurrent)
             {
@@ -509,10 +552,11 @@ namespace ProjectSpark.SparkV5.Pro
                 return false;
             }
             CaptureBody();
-            return CanTravel(CurrentPose, new FlightPose(position, transform.rotation), out obstruction);
+            return CanTravel(CurrentPose, new FlightPose(position, transform.rotation), out obstruction, carriedPart);
         }
 
-        private IEnumerator Follow(FlightPose[] route, int count, Func<bool> valid, Transform target = null, float? approachStarted = null)
+        private IEnumerator Follow(FlightPose[] route, int count, Func<bool> valid, Transform target = null,
+            float? approachStarted = null, bool separatingFromContact = false)
         {
             float started = approachStarted ?? Time.realtimeSinceStartup;
             lastLiveCorridorBlock = null;
@@ -541,7 +585,7 @@ namespace ProjectSpark.SparkV5.Pro
                     // Use the same pose interpolation that CanTravel samples for the planned corridor.
                     progress = Mathf.Min(1f, progress + dt / duration);
                     var next = FlightPose.Lerp(origin, destination, progress);
-                    if (!CanTravel(CurrentPose, next, out string obstruction))
+                    if (!CanTravel(CurrentPose, next, out string obstruction, separatingFromContact: separatingFromContact))
                     {
                         lastLiveCorridorBlock = target ? obstruction : null;
                         Fail("Physical flight corridor blocked by " + obstruction + ".");
@@ -555,7 +599,8 @@ namespace ProjectSpark.SparkV5.Pro
         }
 
         public IEnumerator FlyToArmReach(Transform terminal, Transform shoulder, float usableArmReach, Func<bool> valid,
-            Func<Vector3, bool> canReachWithOriginalHand = null, float alternateReach = 0f)
+            Func<Vector3, bool> canReachWithOriginalHand = null, float alternateReach = 0f,
+            Func<Vector3, Quaternion, string> recoveryBlocker = null)
         {
             lastSucceeded = false;
             lastError = null;
@@ -588,12 +633,12 @@ namespace ProjectSpark.SparkV5.Pro
                 Physics.SyncTransforms();
                 float selectedReach = usableArmReach;
                 bool near = TrySelectArmApproach(terminal, shoulder, usableArmReach, failedPoses,
-                    canReachWithOriginalHand, out int waypointCount);
+                    canReachWithOriginalHand, recoveryBlocker, out int waypointCount);
                 if (!near && canReachWithOriginalHand != null && alternateReach > usableArmReach + .10f)
                 {
                     selectedReach = alternateReach;
                     near = TrySelectArmApproach(terminal, shoulder, alternateReach, failedPoses,
-                        canReachWithOriginalHand, out waypointCount);
+                        canReachWithOriginalHand, recoveryBlocker, out waypointCount);
                     if (near) recovery += " Used the original hand's larger collision-checked working radius.";
                 }
                 if (!near)
@@ -604,6 +649,8 @@ namespace ProjectSpark.SparkV5.Pro
                 }
                 diagnosticWaypointCount = waypointCount;
                 Array.Copy(selectedRoute, diagnosticRoute, waypointCount);
+                approachDeparture = CurrentPose;
+                approachedContact = terminal.GetComponent<Collider>();
                 if (!BeginFlight()) yield break;
                 lastError = null;
                 lastApproachReport += recovery;
@@ -617,8 +664,26 @@ namespace ProjectSpark.SparkV5.Pro
                         Fail("Actual shoulder-to-terminal distance exceeds the measured reach at the final flight pose.");
                         yield break;
                     }
+                    string restBlock = recoveryBlocker?.Invoke(transform.position, transform.rotation);
+                    if (restBlock != null)
+                    {
+                        Fail("The actual hover pose leaves no clear original-arm recovery. " + restBlock);
+                        yield break;
+                    }
                     lastSucceeded = true;
                     SuccessfulApproaches++;
+                    // SPARK_FAST_AUTODRAW_V6_SAVE_BEGIN
+                    // The operation has passed actual reach and recovery checks.
+                    if (fastHoverCache.Count > 128) fastHoverCache.Clear();
+                    fastHoverCache[terminal.GetInstanceID()] = new FastCachedHover
+                    {
+                        Contact = terminal.position,
+                        ShoulderLocal = Quaternion.Inverse(transform.rotation) *
+                            (shoulder.position - transform.position),
+                        Reach = selectedReach,
+                        Pose = approach
+                    };
+                    // SPARK_FAST_AUTODRAW_V6_SAVE_END
                     yield break;
                 }
 
@@ -631,10 +696,38 @@ namespace ProjectSpark.SparkV5.Pro
         }
 
         private bool TrySelectArmApproach(Transform terminal, Transform shoulder, float usableArmReach,
-            List<FlightPose> failedPoses, Func<Vector3, bool> canReach, out int selectedWaypoints)
+            List<FlightPose> failedPoses, Func<Vector3, bool> canReach,
+            Func<Vector3, Quaternion, string> recoveryBlocker, out int selectedWaypoints)
         {
             candidates.Clear();
             selectedApproach = false;
+            // SPARK_FAST_AUTODRAW_V6_RECHECK_BEGIN
+            if (fastHoverCache.TryGetValue(terminal.GetInstanceID(), out var saved))
+            {
+                Vector3 currentShoulderLocal = Quaternion.Inverse(transform.rotation) *
+                    (shoulder.position - transform.position);
+                Vector3 predictedShoulder = saved.Pose.Position + saved.Pose.Rotation * currentShoulderLocal;
+                if ((saved.Contact - terminal.position).sqrMagnitude < .0001f &&
+                    Mathf.Abs(saved.Reach - usableArmReach) < .045f &&
+                    (saved.ShoulderLocal - currentShoulderLocal).sqrMagnitude < .0036f &&
+                    workspace.Contains(saved.Pose.Position) &&
+                    Vector3.Distance(predictedShoulder, terminal.position) <= usableArmReach - .018f &&
+                    (canReach == null || canReach(predictedShoulder)) &&
+                    CanOccupy(saved.Pose, out _) &&
+                    (recoveryBlocker == null ||
+                     recoveryBlocker(saved.Pose.Position, saved.Pose.Rotation) == null) &&
+                    TryApproachRoute(CurrentPose, saved.Pose, out int cachedRouteCount, out _))
+                {
+                    approach = saved.Pose;
+                    selectedWaypoints = cachedRouteCount;
+                    Array.Copy(trialRoute, selectedRoute, cachedRouteCount);
+                    selectedApproach = true;
+                    lastApproachReport = "Revalidated previously successful hover destination with LIVE sweeps.";
+                    return true;
+                }
+                fastHoverCache.Remove(terminal.GetInstanceID());
+            }
+            // SPARK_FAST_AUTODRAW_V6_RECHECK_END
             diagnosticTarget = terminal.position;
             diagnosticStart = transform.position;
             Vector3 shoulderOffset = Quaternion.Inverse(transform.rotation) * (shoulder.position - transform.position);
@@ -674,6 +767,8 @@ namespace ProjectSpark.SparkV5.Pro
                 else if (canReach != null && !canReach(shoulderPosition))
                     result = Rejection.Reach;
                 else if (!CanOccupy(pose, out obstacle))
+                    result = Rejection.Occupied;
+                else if (recoveryBlocker != null && (obstacle = recoveryBlocker(pose.Position, pose.Rotation)) != null)
                     result = Rejection.Occupied;
                 else if (!TryApproachRoute(CurrentPose, pose, out int routeCount, out obstacle))
                     result = Rejection.Corridor;
@@ -746,7 +841,41 @@ namespace ProjectSpark.SparkV5.Pro
             selectedRoute[1] = new FlightPose(raised, Quaternion.LookRotation(heading, workspace.Up));
             if (CanTravel(CurrentPose, selectedRoute[0], out _) &&
                 CanTravel(selectedRoute[0], selectedRoute[1], out _))
+            {
                 yield return Follow(selectedRoute, 2, valid);
+                yield break;
+            }
+
+            // A banked pickup may have no straight-up escape. Recheck a short
+            // outward move along the recent arrival before considering other
+            // nearby headings. Follow sweeps the live movement again.
+            FlightPose start = CurrentPose;
+            bool atApproach = diagnosticWaypointCount > 0 && Vector3.Distance(start.Position, approach.Position) < .18f;
+            Vector3 previous = diagnosticWaypointCount > 1
+                ? diagnosticRoute[diagnosticWaypointCount - 2].Position : approachDeparture.Position;
+            Vector3 reverse = atApproach ? previous - start.Position : -heading;
+            Vector3 planarReverse = Vector3.ProjectOnPlane(reverse, workspace.Up);
+            if (planarReverse.sqrMagnitude < .001f) planarReverse = -heading;
+            for (int option = 0; option < 10; option++)
+            {
+                Vector3 offset;
+                if (option == 0) offset = Vector3.ClampMagnitude(reverse, .60f);
+                else if (option == 1) offset = workspace.Up * .12f;
+                else
+                {
+                    float angle = (option - 2) * 45f;
+                    Vector3 outward = Quaternion.AngleAxis(angle, workspace.Up) * planarReverse.normalized;
+                    offset = outward * .45f + workspace.Up * .15f;
+                }
+                if (offset.sqrMagnitude < .0025f) continue;
+                var exit = new FlightPose(start.Position + offset, start.Rotation);
+                if (!CanTravel(start, FlightPose.Lerp(start, exit, .02f), out _, separatingFromContact: atApproach) ||
+                    !CanTravel(start, exit, out _, separatingFromContact: atApproach)) continue;
+                selectedRoute[0] = exit;
+                lastError = null;
+                yield return Follow(selectedRoute, 1, valid, separatingFromContact: atApproach);
+                yield break;
+            }
         }
 
         internal IEnumerator LandForWalking(Vector3 position, Vector3 terminal, Func<bool> valid)
@@ -765,7 +894,8 @@ namespace ProjectSpark.SparkV5.Pro
             if (!CanTravel(CurrentPose, landing, out string obstruction))
             {
                 waypointCount = CruiseWaypoints;
-                if (!TryCruiseRoute(CurrentPose, landing, selectedRoute, out obstruction))
+                if (!TryCruiseRoute(CurrentPose, landing, selectedRoute, out obstruction) &&
+                    !TryCruiseRoute(CurrentPose, landing, selectedRoute, out obstruction, .45f))
                 {
                     lastError = "Landing route blocked by " + obstruction + ".";
                     yield break;

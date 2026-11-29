@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "level": 37,
+  "layout": "Level_37_Kelvin_Test_Layout",
+  "approvalStatus": "UNAPPROVED DRAFT",
+  "validation": "Unity native player-tool and device fixture reached official 6/6. Original-hand wiring and approved command replay pending.",
+  "evidence": {
+    "Game-Creations/Level Creations/Level-37/Level37_Kelvin_Test/Level37_Exact_Wiring.csv": "67654F83B689DE8534278B79029FB13942DF9042F725801862D3F8A7907C9E31",
+    "Game-Creations/Level Creations/Level-37/Level37_Kelvin_Test/Level37_Creation_Process.md": "7C8B965C3CAD8A9932A3A394E9B28F683220A56A22E8A8B70C1D0DE081C1BBA2",
+    "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_37_Layout/Level_37.asset": "B46A8F9F615A6634FBCEE0305B657557B3EFEDE80E9A575AA2304FA37646D944",
+    "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_37_Layout/Level_37_Kelvin_Test_Layout.prefab": "BB8621D74B38D34CEA41B0567F2D1B449D5B7EDB00743B9F800750F90274F681",
+    "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel37KelvinTest.cs": "A4B8C0E3BBEFBFF7044F741B09F16A977C803323F62BA751337A0BD7013DFB36"
+  },
+  "playModeEvidence": [
+    "Reports/SuperAI_v21/Evidence/v212-level37-kelvin.txt"
+  ],
+  "actions": [
+    {
+      "id": "isolate-force",
+      "kind": "PowerControl",
+      "dependsOn": [],
+      "target": {
+        "target": "SparkLevel37KelvinTest.source",
+        "outputActive": false
+      },
+      "requiredReadback": "Native supply output is isolated."
+    },
+    {
+      "id": "W01",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "isolate-force"
+      ],
+      "target": {
+        "fromId": "Battery_positive",
+        "toId": "LIMIT_IN"
+      },
+      "requiredReadback": "The supply output is off and the native graph confirms the exact link."
+    },
+    {
+      "id": "W02",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W01"
+      ],
+      "target": {
+        "fromId": "LIMIT_OUT",
+        "toId": "LEAD_PLUS_IN"
+      },
+      "requiredReadback": "The supply output is off and the native graph confirms the exact link."
+    },
+    {
+      "id": "W03",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W02"
+      ],
+      "target": {
+        "fromId": "LEAD_PLUS_OUT",
+        "toId": "CONNECTOR_PLUS"
+      },
+      "requiredReadback": "The supply output is off and the native graph confirms the exact link."
+    },
+    {
+      "id": "W04",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W03"
+      ],
+      "target": {
+        "fromId": "CONNECTOR_MINUS",
+        "toId": "LEAD_RETURN_IN"
+      },
+      "requiredReadback": "The supply output is off and the native graph confirms the exact link."
+    },
+    {
+      "id": "W05",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W04"
+      ],
+      "target": {
+        "fromId": "LEAD_RETURN_OUT",
+        "toId": "Battery_negative"
+      },
+      "requiredReadback": "The supply output is off and the native graph confirms the exact link."
+    },
+    {
+      "id": "power-force",
+      "kind": "PowerControl",
+      "dependsOn": [
+        "W05"
+      ],
+      "target": {
+        "target": "SparkLevel37KelvinTest.source",
+        "outputActive": true
+      },
+      "requiredReadback": "The native supply and solved FORCE circuit are ready for measurement."
+    },
+    {
+      "id": "read-force",
+      "kind": "NativeKelvinControl",
+      "dependsOn": [
+        "power-force"
+      ],
+      "target": {
+        "controller": "SparkLevel37KelvinTest",
+        "operation": "ReadLoop"
+      },
+      "requiredReadback": "Native FORCE reading publishes L37_ForceLoop."
+    },
+    {
+      "id": "isolate-sense",
+      "kind": "PowerControl",
+      "dependsOn": [
+        "read-force"
+      ],
+      "target": {
+        "target": "SparkLevel37KelvinTest.source",
+        "outputActive": false
+      },
+      "requiredReadback": "The verified FORCE gate remains recorded during isolation and no SENSE gate is awarded."
+    },
+    {
+      "id": "W06",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "isolate-sense"
+      ],
+      "target": {
+        "fromId": "SENSE_PLUS",
+        "toId": "CONNECTOR_PLUS"
+      },
+      "requiredReadback": "The supply output is off and the native graph confirms the exact link."
+    },
+    {
+      "id": "W07",
+      "kind": "NativeWire",
+      "dependsOn": [
+        "W06"
+      ],
+      "target": {
+        "fromId": "SENSE_MINUS",
+        "toId": "CONNECTOR_MINUS"
+      },
+      "requiredReadback": "The supply output is off and the native graph confirms the exact link."
+    },
+    {
+      "id": "restore-supply",
+      "kind": "PowerControl",
+      "dependsOn": [
+        "W07"
+      ],
+      "target": {
+        "target": "SparkLevel37KelvinTest.source",
+        "outputActive": true
+      },
+      "requiredReadback": "Native supply output and Kelvin measurement readiness are confirmed."
+    },
+    {
+      "id": "read-kelvin",
+      "kind": "NativeKelvinControl",
+      "dependsOn": [
+        "restore-supply"
+      ],
+      "target": {
+        "controller": "SparkLevel37KelvinTest",
+        "operation": "ReadKelvin"
+      },
+      "requiredReadback": "The controller accepts the baseline and publishes L37_KelvinBaseline."
+    },
+    {
+      "id": "load-lead-case",
+      "kind": "NativeKelvinControl",
+      "dependsOn": [
+        "read-kelvin"
+      ],
+      "target": {
+        "controller": "SparkLevel37KelvinTest",
+        "operation": "LoadCase"
+      },
+      "requiredReadback": "The controller enables diagnosis for the lead fault after the native solve."
+    },
+    {
+      "id": "diagnose-lead",
+      "kind": "NativeKelvinControl",
+      "dependsOn": [
+        "load-lead-case"
+      ],
+      "target": {
+        "controller": "SparkLevel37KelvinTest",
+        "operation": "DiagnoseLead"
+      },
+      "requiredReadback": "Verified readings and the correct diagnosis publish L37_LeadFault."
+    },
+    {
+      "id": "load-connector-case",
+      "kind": "NativeKelvinControl",
+      "dependsOn": [
+        "diagnose-lead"
+      ],
+      "target": {
+        "controller": "SparkLevel37KelvinTest",
+        "operation": "LoadCase"
+      },
+      "requiredReadback": "The controller enables diagnosis for the connector fault after the native solve."
+    },
+    {
+      "id": "diagnose-connector",
+      "kind": "NativeKelvinControl",
+      "dependsOn": [
+        "load-connector-case"
+      ],
+      "target": {
+        "controller": "SparkLevel37KelvinTest",
+        "operation": "DiagnoseConnector"
+      },
+      "requiredReadback": "Verified readings and the correct diagnosis publish L37_ConnectorFault."
+    },
+    {
+      "id": "repair-connector",
+      "kind": "NativeKelvinControl",
+      "dependsOn": [
+        "diagnose-connector"
+      ],
+      "target": {
+        "controller": "SparkLevel37KelvinTest",
+        "operation": "FitConnector"
+      },
+      "requiredReadback": "The stable native repair reading publishes L37_ConnectorRepaired."
+    },
+    {
+      "id": "restore-lead",
+      "kind": "NativeKelvinControl",
+      "dependsOn": [
+        "repair-connector"
+      ],
+      "target": {
+        "controller": "SparkLevel37KelvinTest",
+        "operation": "ReplaceLead"
+      },
+      "requiredReadback": "The restored native measurements publish L37_FixtureRestored."
+    },
+    {
+      "id": "evaluate",
+      "kind": "ObjectiveVerification",
+      "dependsOn": [
+        "restore-lead"
+      ],
+      "target": {
+        "level": 37,
+        "objectives": 6
+      },
+      "requiredReadback": "The current official evaluator confirms all six native gates."
+    }
+  ]
+}

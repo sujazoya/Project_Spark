@@ -1,0 +1,38 @@
+2026-11-29T17:17:55.5760544+05:30 PLAN Level_56_Layout | 840664F49CF5874E75F511ED5FE501F31CDDC356CD19F57B2697E682429BFF83 | Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel56Harvest.cs#Wires | official goals 6
+2026-11-29T17:17:55.5770536+05:30 DEPENDENCY wire-001 NativeWire SUPPLY_POS → CTRL_POS  requires []
+2026-11-29T17:17:55.5770536+05:30 DEPENDENCY wire-002 NativeWire SUPPLY_RET → CTRL_GND  requires [wire-001]
+2026-11-29T17:17:55.5770536+05:30 DEPENDENCY wire-003 NativeWire SUPPLY_POS → CONV_POS  requires [wire-002]
+2026-11-29T17:17:55.5785579+05:30 DEPENDENCY wire-004 NativeWire SUPPLY_RET → CONV_GND  requires [wire-003]
+2026-11-29T17:17:55.5790759+05:30 DEPENDENCY wire-005 NativeWire SUPPLY_POS → SENSE_POS  requires [wire-004]
+2026-11-29T17:17:55.5790759+05:30 DEPENDENCY wire-006 NativeWire SUPPLY_RET → SENSE_GND  requires [wire-005]
+2026-11-29T17:17:55.5800804+05:30 DEPENDENCY wire-007 NativeWire SUPPLY_POS → CHOP_POS  requires [wire-006]
+2026-11-29T17:17:55.5800804+05:30 DEPENDENCY wire-008 NativeWire SUPPLY_RET → CHOP_GND  requires [wire-007]
+2026-11-29T17:17:55.5815860+05:30 DEPENDENCY wire-009 NativeWire CONV_MPLUS → MOTOR_PLUS  requires [wire-008]
+2026-11-29T17:17:55.5820995+05:30 DEPENDENCY wire-010 NativeWire CONV_GND → MOTOR_MINUS  requires [wire-009]
+2026-11-29T17:17:55.5831041+05:30 DEPENDENCY wire-011 NativeWire ENC_A → CTRL_ENC_A  requires [wire-010]
+2026-11-29T17:17:55.5831041+05:30 DEPENDENCY wire-012 NativeWire ENC_B → CTRL_ENC_B  requires [wire-011]
+2026-11-29T17:17:55.5843663+05:30 DEPENDENCY wire-013 NativeWire ENC_Z → CTRL_ENC_Z  requires [wire-012]
+2026-11-29T17:17:55.5843663+05:30 DEPENDENCY wire-014 NativeWire CURRENT_OUT → CTRL_CURRENT  requires [wire-013]
+2026-11-29T17:17:55.5853651+05:30 DEPENDENCY wire-015 NativeWire CONV_POS → CTRL_BUS_V  requires [wire-014]
+2026-11-29T17:17:55.5853651+05:30 DEPENDENCY wire-016 NativeWire CAP_VSENSE → CTRL_CAP_V  requires [wire-015]
+2026-11-29T17:17:55.5863685+05:30 DEPENDENCY wire-017 NativeWire CONV_STORE_PLUS → PROT_IN_PLUS  requires [wire-016]
+2026-11-29T17:17:55.5863685+05:30 DEPENDENCY wire-018 NativeWire SUPPLY_RET → PROT_IN_MINUS  requires [wire-017]
+2026-11-29T17:17:55.5863685+05:30 DEPENDENCY wire-019 NativeWire PROT_OUT_PLUS → CAP_PLUS  requires [wire-018]
+2026-11-29T17:17:55.5878723+05:30 DEPENDENCY wire-020 NativeWire PROT_IN_MINUS → CAP_MINUS  requires [wire-019]
+2026-11-29T17:17:55.5878723+05:30 DEPENDENCY wire-021 NativeWire CTRL_REGEN → CONV_REGEN  requires [wire-020]
+2026-11-29T17:17:55.5878723+05:30 DEPENDENCY wire-022 NativeWire CTRL_PWM → CONV_PWM  requires [wire-021]
+2026-11-29T17:17:55.5878723+05:30 DEPENDENCY wire-023 NativeWire CTRL_CHOP → CHOP_CMD  requires [wire-022]
+2026-11-29T17:17:55.5888766+05:30 DEPENDENCY wire-024 NativeWire CHOP_RPLUS → BRAKE_PLUS  requires [wire-023]
+2026-11-29T17:17:55.5888766+05:30 DEPENDENCY wire-025 NativeWire CHOP_GND → BRAKE_MINUS  requires [wire-024]
+2026-11-29T17:17:55.5888766+05:30 DEPENDENCY wire-026 NativeWire GUARD_OUT → CTRL_SAFE  requires [wire-025]
+2026-11-29T17:17:55.5888766+05:30 DEPENDENCY wire-027 NativeWire CTRL_REUSE → LOAD_ENABLE  requires [wire-026]
+2026-11-29T17:17:55.5900353+05:30 DEPENDENCY wire-028 NativeWire METER_OUT → CTRL_METER  requires [wire-027]
+2026-11-29T17:17:55.5900353+05:30 DEPENDENCY wire-029 NativeWire PROT_IN_PLUS → CTRL_PROTECTION  requires [wire-028]
+2026-11-29T17:17:55.5900353+05:30 DEPENDENCY wire-030 NativeWire LOAD_OUT → CONV_LOAD  requires [wire-029]
+2026-11-29T17:17:55.5900353+05:30 DEPENDENCY official-evaluation VerifyObjective  →  level_56 requires [wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,wire-008,wire-009,wire-010,wire-011,wire-012,wire-013,wire-014,wire-015,wire-016,wire-017,wire-018,wire-019,wire-020,wire-021,wire-022,wire-023,wire-024,wire-025,wire-026,wire-027,wire-028,wire-029,wire-030]
+2026-11-29T17:17:55.9759134+05:30 LIVE native player tool CircuitWire , initial electrical evaluation current=False
+2026-11-29T17:17:56.0896672+05:30 SPARK Turn the virtual power output OFF before AI wiring.
+2026-11-29T17:17:56.0906704+05:30 STOP Spark Live dispatch | System.InvalidOperationException: Turn the virtual power output OFF before AI wiring.
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.VerifyLevel (System.Int32 number, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkNativeWireCinematic performer, ProjectSpark.SparkV5.Pro.SparkAINativeSignalWirePort port, System.Reflection.FieldInfo seam, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawSourceDiscovery discovery, ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification+Result result, System.Action`1[T] log) [0x008ea] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:242 
+  at ProjectSpark.AutoDrawFactory.Editor.SparkAutoDrawCampaignVerification.Verify (System.Int32[] levels, System.Action`1[T] batchLog, System.String folder) [0x003f3] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\AutoDrawFactory\Editor\SparkAutoDrawCampaignVerification.cs:123 
+2026-11-29T17:17:56.0906704+05:30 Blocked | 0/30 original-hand registrations | 0 verified controller actions | official 0/6 | Spark Live dispatch | Turn the virtual power output OFF before AI wiring. | Campaign checkpoint unchanged

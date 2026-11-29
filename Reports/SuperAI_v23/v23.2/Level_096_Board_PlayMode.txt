@@ -1,0 +1,18 @@
+Spark MainMenu verification 29-11-2026 02:43:35 +05:30
+PASS D1 repair target accepts native picking and is excluded from physical sweeps.
+PASS Production Auto rejected unreviewed Level 96 before the first native action.
+Native original-hand route W001 registered and grounded.
+Native original-hand route W002 registered and grounded.
+Native original-hand route W003 registered and grounded.
+Native original-hand route W004 registered and grounded.
+Native original-hand route W005 registered and grounded.
+Native original-hand route W006 registered and grounded.
+Native original-hand route W007 registered and grounded.
+Native original-hand route W008 registered and grounded.
+Native original-hand route W009 registered and grounded.
+Native original-hand route W010 front registered and grounded.
+FAIL System.InvalidOperationException: STOPPED: Route W010 back with the original hand stopped. Native cable attached; original-hand retraction incomplete. bread-board on layer SparkInteractable blocks retraction from (0.826, 0.803, -0.856) towards (0.846, 0.778, -0.801). Probe radius 0.0220 m, start clearance -1.0000 m, surface normal (0.000, 1.000, 0.000). The bounded detour search reached its limit at wrist (1.048, 1.736, -0.746).
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPanelBoardVerification.Verify (System.Int32 number, System.Action`1[T] log) [0x00d51] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPanelBoardVerification.cs:204 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x0052e] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:261 
+PASS Player board checkpoint presence and digest unchanged. Discarded isolated fixture data.
+Returned to Edit Mode.

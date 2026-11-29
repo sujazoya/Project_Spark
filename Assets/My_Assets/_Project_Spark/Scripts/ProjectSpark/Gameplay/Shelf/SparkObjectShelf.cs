@@ -789,13 +789,68 @@ Debug.Log(
                 yield return null;
             }
 
+            CompleteMove(item, previous, target);
+        }
+
+        internal bool MoveHeldToSlot(SparkShelfItem item, SparkShelfSlot target, Func<Pose?> handPose)
+        {
+            Initialize();
+            if (handPose == null || !CanMoveSafely(item) || !IsElectricallyDisconnected(item) ||
+                !item.CurrentSlot || item.CurrentSlot.InstalledItem != item ||
+                !IsKnownSlot(target) || !target.isActiveAndEnabled || item.CurrentSlot == target ||
+                !target.TryReserve(item)) return false;
+
+            item.IsMoving = true;
+            destinations[item] = target;
+            motions[item] = StartCoroutine(FollowHeldTransfer(item, item.CurrentSlot, target, handPose));
+            return true;
+        }
+
+        private IEnumerator FollowHeldTransfer(SparkShelfItem item, SparkShelfSlot previous,
+            SparkShelfSlot target, Func<Pose?> handPose)
+        {
+            Freeze(item);
+            Transform part = item.transform;
+            Pose source = new Pose(part.position, part.rotation);
+            float deadline = Time.realtimeSinceStartup + 55f;
+            yield return null;
+            while (item && previous && previous.Occupant == item && target && target.isActiveAndEnabled && IsKnownSlot(target) &&
+                target.Occupant == item && IsElectricallyDisconnected(item) && Time.realtimeSinceStartup < deadline)
+            {
+                Pose? sample = handPose();
+                if (!sample.HasValue) break;
+                Pose pose = sample.Value;
+                part.SetPositionAndRotation(pose.position, pose.rotation);
+                if (Vector3.Distance(pose.position, target.Anchor.position) <= .007f &&
+                    Quaternion.Angle(pose.rotation, target.Anchor.rotation) <= 2f)
+                {
+                    CompleteMove(item, previous, target);
+                    yield break;
+                }
+                yield return null;
+            }
+
+            destinations.Remove(item);
+            motions.Remove(item);
+            if (!item) yield break;
+            if (target) target.Release(item);
+            item.IsMoving = false;
+            if (previous && previous.Occupant == item)
+            {
+                part.SetPositionAndRotation(source.position, source.rotation);
+                previous.RefreshSmartBinding();
+            }
+        }
+
+        private void CompleteMove(SparkShelfItem item, SparkShelfSlot previous, SparkShelfSlot target)
+        {
             Snap(item, target);
             previous?.Release(item);
             item.CurrentSlot = target;
-            target.RefreshSmartBinding();
             item.IsMoving = false;
             destinations.Remove(item);
             motions.Remove(item);
+            target.RefreshSmartBinding();
             item.NotifyPlaced(target);
             ItemPlaced?.Invoke(item, target);
             if (logTransitions)

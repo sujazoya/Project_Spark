@@ -118,34 +118,20 @@ namespace ProjectSpark.SparkV5.Pro
                 if (supplies[i] && supplies[i].IsOutputActive) return false;
             return true;
         }
-        private bool WiringReadyForPowerOn(LevelGamePlayManager manager, SparkAILevelContext context, out string reason)
+        internal bool WiringReadyForPowerOn(LevelGamePlayManager manager, SparkAILevelContext context, out string reason)
         {
-            reason = null;
-            var plans = Resources.LoadAll<SparkNativeWiringPlan>("SparkNativeWirePlans");
-            SparkNativeWiringPlan selected = null;
-            int matches = 0;
-            string layoutName = context.Layout.name.Replace("(Clone)", "").Trim();
-            for (int i = 0; i < plans.Length; i++)
-            {
-                var plan = plans[i];
-                if (!plan || !plan.IsApproved || plan.LevelNumber != context.Definition.LevelNumber ||
-                    !string.Equals(plan.LayoutName, layoutName, StringComparison.Ordinal)) continue;
-                matches++; selected = plan;
-            }
-            if (matches != 1 || !selected.Validate(out reason))
-            { reason = "Cannot energize without one valid, uniquely approved wiring plan for the active level."; return false; }
+            var selected = hub.GetNexusConstructionPlan(out reason);
+            if (!selected) return false;
             if (selected.Wires.Count == 0)
             { reason = "Approved plan contains no reviewed electrical connections; cannot authorize power ON."; return false; }
             for (int i = 0; i < selected.Wires.Count; i++)
             {
                 var wire = selected.Wires[i];
-                SparkTerminal a, b;
-                if (wire == null || !context.Layout.SceneBindings.TryGetTerminal(wire.fromId, out a) ||
-                    !context.Layout.SceneBindings.TryGetTerminal(wire.toId, out b) || !a || !b ||
-                    !a.gameObject.activeInHierarchy || !b.gameObject.activeInHierarchy ||
-                    !a.transform.IsChildOf(context.Layout.transform) || !b.transform.IsChildOf(context.Layout.transform) ||
-                    !manager.CircuitSystem.HasConnectionBetween(a, b))
-                { reason = "Reviewed connection " + (i + 1) + " is missing or invalid. Power ON refused."; return false; }
+                if (!context.Layout.SceneBindings.TryResolveLivePair(context.Layout, wire.fromId, wire.toId,
+                    out var from, out var to, out var issue))
+                { reason = $"Reviewed connection {i + 1} has an invalid live endpoint. Power ON refused. {issue}"; return false; }
+                if (!manager.CircuitSystem.HasConnectionBetween(from, to))
+                { reason = $"Reviewed connection {i + 1} is missing. Power ON refused."; return false; }
             }
             return true;
         }
@@ -159,15 +145,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (!port.CanOperate(desired, this, out why)) return false;
             if (port.Kind == SparkEngineeringDevicePort.DeviceType.VirtualPowerSupply && desired)
             {
-                if (!WiringReadyForPowerOn(manager, context, out why)) return false;
-                if (!manager.HasCurrentElectricalEvaluation)
-                { why = "Await a fresh electrical evaluation before energizing."; return false; }
-                var graph = manager.ElectricalSolver.CurrentGraph;
-                var supply = port.Supply;
-                if (graph == null || !graph.TryGetNode(supply.PositiveTerminal, out int positive) ||
-                    !graph.TryGetNode(supply.NegativeTerminal, out int negative) || positive == negative ||
-                    manager.SourceShorted || manager.TargetShorted || manager.Overloaded)
-                { why = "The authoritative solver does not verify separate, safe supply terminals."; return false; }
+                if (!CanEnergize(port.Supply, manager, context, out why)) return false;
             }
             if (requirePowerOffForNonPowerActions &&
                 port.Kind != SparkEngineeringDevicePort.DeviceType.VirtualPowerSupply &&
@@ -175,6 +153,108 @@ namespace ProjectSpark.SparkV5.Pro
             { why = "Virtual power must be off before operating this device."; return false; }
             return true;
         }
+        private bool CanEnergize(SparkPowerSupply supply, LevelGamePlayManager manager,
+            SparkAILevelContext context, out string error)
+        {
+            if (!WiringReadyForPowerOn(manager, context, out error)) return false;
+            if (!manager.HasCurrentElectricalEvaluation)
+            { error = "Await a fresh electrical evaluation before energizing."; return false; }
+            var graph = manager.ElectricalSolver.CurrentGraph;
+            if (graph == null || !graph.TryGetNode(supply.PositiveTerminal, out int positive) ||
+                !graph.TryGetNode(supply.NegativeTerminal, out int negative) || positive == negative ||
+                manager.SourceShorted || manager.TargetShorted || manager.Overloaded)
+            { error = "The authoritative solver does not verify separate, safe supply terminals."; return false; }
+            return true;
+        }
+
+        internal bool TrySetReplacementSupply(SparkNativeWiringPlan plan, SparkPowerSupply supply, bool desired,
+            out string error)
+        {
+            error = "No reviewed resistor procedure owns this virtual supply.";
+            if (!isActiveAndEnabled || operation != null || !hub ||
+                !hub.OwnsReplacementDevice(plan, supply, desired)) return false;
+            var manager = executive.ActiveLevelManager;
+            if (desired && !CanEnergize(supply, manager, SparkAILevelContext.Capture(manager), out error)) return false;
+            return SetSupplyOutput(supply, desired, out error);
+        }
+
+        internal bool TrySetConstructionSupply(SparkNativeWiringPlan plan, SparkPowerSupply supply, bool desired, out string error)
+        {
+            error = "The active reviewed construction does not own this virtual power transition.";
+            if (!isActiveAndEnabled || operation != null || !hub || !hub.OwnsConstructionSupply(plan, supply, desired)) return false;
+            var manager = executive.ActiveLevelManager;
+            if (desired)
+            {
+                var context = SparkAILevelContext.Capture(manager);
+                if (!CanEnergize(supply, manager, context, out error) ||
+                    !DirectLedProtection(supply, manager, context, out error)) return false;
+            }
+            if (supply.IsOutputActive != desired) return SetSupplyOutput(supply, desired, out error);
+            error = null;
+            return true;
+        }
+
+        private static bool DirectLedProtection(SparkPowerSupply supply, LevelGamePlayManager manager, SparkAILevelContext context, out string error)
+        {
+            error = null;
+            var graph = manager.ElectricalSolver.CurrentGraph;
+            if (!graph.TryGetNode(supply.PositiveTerminal, out int positive) || !graph.TryGetNode(supply.NegativeTerminal, out int negative))
+            { error = "The existing solver could not resolve the native supply nodes."; return false; }
+            foreach (var led in context.Layout.GetComponentsInChildren<SparkLED>(false))
+            {
+                if (!graph.TryGetNode(led.AnodeTerminal, out int anode) || !graph.TryGetNode(led.CathodeTerminal, out int cathode)) continue;
+                if (anode == positive && cathode == negative && supply.OutputVoltage > led.ForwardVoltage &&
+                    supply.CurrentLimit > led.MaximumForwardCurrent)
+                {
+                    error = $"The solver topology places {led.ObjectId} directly across {supply.ObjectId}. " +
+                        $"The configured current limit {supply.CurrentLimit:G4} A exceeds its {led.MaximumForwardCurrent:G4} A rating.";
+                    return false;
+                }
+                if (anode == negative && cathode == positive && supply.OutputVoltage > led.ReverseVoltageLimit)
+                {
+                    error = $"The solver topology places {led.ObjectId} in reverse across {supply.ObjectId}, above its {led.ReverseVoltageLimit:G4} V rating.";
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        internal bool TrySetKelvinSupply(SparkNativeWiringPlan plan, SparkPowerSupply supply, bool desired,
+            out string error)
+        {
+            error = "The active reviewed Kelvin procedure does not own this virtual power transition.";
+            if (!isActiveAndEnabled || operation != null || !hub ||
+                !hub.OwnsKelvinPowerDispatch(plan, supply, desired)) return false;
+            return supply.IsOutputActive == desired || SetSupplyOutput(supply, desired, out error);
+        }
+
+        internal bool IsolateInterruptedReplacement(SparkPowerSupply supply, Transform layout)
+        {
+            return supply && layout && supply.transform.IsChildOf(layout) && SetSupplyOutput(supply, false, out _);
+        }
+
+        private bool SetSupplyOutput(SparkPowerSupply supply, bool desired, out string error)
+        {
+            var result = supply.SetOutput(desired, new SparkInteractionContext(this, supply, SparkInteractionType.Toggle,
+                SparkToolType.Select, supply.transform.position, Vector3.up, default, supply.gameObject));
+            error = result.Message;
+            return result.Succeeded && supply.IsOutputActive == desired;
+        }
+
+        internal bool TrySetReplacementSwitch(SparkNativeWiringPlan plan, SparkSwitch control, bool desired,
+            out string error)
+        {
+            error = "No reviewed resistor procedure owns this isolated switch.";
+            if (!isActiveAndEnabled || operation != null || !hub ||
+                !hub.OwnsReplacementDevice(plan, control, desired) ||
+                !AllVirtualPowerOff(SparkAILevelContext.Capture(executive.ActiveLevelManager))) return false;
+            if (control.IsClosed == desired) { error = null; return true; }
+            var result = control.Toggle(new SparkInteractionContext(this, control, SparkInteractionType.Toggle,
+                SparkToolType.Select, control.transform.position, Vector3.up, default, control.gameObject));
+            error = result.Message;
+            return result.Succeeded && control.IsClosed == desired;
+        }
+
         public string Inspect()
         {
             if (!executive || !executive.ActiveLevelManager)
@@ -311,6 +391,28 @@ namespace ProjectSpark.SparkV5.Pro
             proposedRoot = null;
             Publish(outcome);
             if (executive) executive.PublishWirePerformanceNarration(outcome);
+        }
+
+        internal bool TryDispatchRegistrationControl(SparkNativeWiringPlan plan, SparkLevel48Registration machine,
+            SparkLevel48Registration.ConstructionControl control, out string error)
+        {
+            error = "The native registration control has no active reviewed device lease.";
+            if (!isActiveAndEnabled || operation != null || !hub || !hub.OwnsRegistrationDispatch(plan, machine, control))
+                return false;
+            var manager = executive.ActiveLevelManager;
+            if (control == SparkLevel48Registration.ConstructionControl.Energize)
+            {
+                var solver = manager.ElectricalSolver;
+                var graph = solver ? solver.CurrentGraph : null;
+                if (!manager.HasCurrentElectricalEvaluation || graph == null || manager.SourceShorted ||
+                    manager.TargetShorted || manager.Overloaded ||
+                    !graph.TryGetNode(machine.source.PositiveTerminal, out int positive) ||
+                    !graph.TryGetNode(machine.source.NegativeTerminal, out int negative) || positive == negative)
+                { error = "The current solver/evaluator has not verified safe registration supply terminals."; return false; }
+            }
+            if (!machine.TryApplyConstructionControl(control, out error)) return false;
+            Publish("Dispatched native registration control " + control + ". Awaiting native readback.");
+            return true;
         }
         public string Cancel()
         {

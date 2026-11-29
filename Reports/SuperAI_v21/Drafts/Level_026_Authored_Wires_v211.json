@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "level": 26,
+  "layout": "Level_26_Layout",
+  "approvalStatus": "UNAPPROVED DRAFT",
+  "layoutRevision": "579FF67ACE076A1AA02B75641CB371D8F0E87A5B1EABF2F3537DA8203677AB62",
+  "validation": "Unity structural audit; live placement and powered gameplay unverified",
+  "evidence": [
+    "Game-Creations/Level Creations/Level-26/Level26_Creation_Process.md#native wire table",
+    "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_26_Layout/Level_26_Layout.prefab#binding table and native workstations"
+  ],
+  "actions": [
+    {
+      "id": "step-01",
+      "kind": "ConfigurePowerSupply",
+      "dependsOn": [],
+      "target": {
+        "binding": "PowerSupply_01",
+        "outputActive": false
+      },
+      "requiredReadback": "Native supply isolated and bench switch open before placement or wiring"
+    },
+    {
+      "id": "step-02",
+      "kind": "InstallComponent",
+      "dependsOn": [
+        "step-01"
+      ],
+      "target": {
+        "slot": "Slot_01",
+        "binding": "R_LIMIT_Component",
+        "part": "220 ohm",
+        "nativeTerminals": [
+          "R_LIMIT_Input",
+          "R_LIMIT_Output"
+        ]
+      },
+      "requiredReadback": "Exact component and both terminals registered by the active native workstation"
+    },
+    {
+      "id": "step-03",
+      "kind": "InstallComponent",
+      "dependsOn": [
+        "step-02"
+      ],
+      "target": {
+        "slot": "Slot_02",
+        "binding": "D_BRIDGE_1_Component",
+        "part": "1N4007",
+        "nativeTerminals": [
+          "D_BRIDGE_1_Anode",
+          "D_BRIDGE_1_Cathode"
+        ]
+      },
+      "requiredReadback": "Exact component and both terminals registered by the active native workstation"
+    },
+    {
+      "id": "step-04",
+      "kind": "InstallComponent",
+      "dependsOn": [
+        "step-03"
+      ],
+      "target": {
+        "slot": "Slot_04",
+        "binding": "D_BRIDGE_2_Component",
+        "part": "1N4007",
+        "nativeTerminals": [
+          "D_BRIDGE_2_Anode",
+          "D_BRIDGE_2_Cathode"
+        ]
+      },
+      "requiredReadback": "Exact component and both terminals registered by the active native workstation"
+    },
+    {
+      "id": "step-05",
+      "kind": "InstallComponent",
+      "dependsOn": [
+        "step-04"
+      ],
+      "target": {
+        "slot": "Slot_03",
+        "binding": "D_BRIDGE_3_Component",
+        "part": "1N4007",
+        "nativeTerminals": [
+          "D_BRIDGE_3_Anode",
+          "D_BRIDGE_3_Cathode"
+        ]
+      },
+      "requiredReadback": "Exact component and both terminals registered by the active native workstation"
+    },
+    {
+      "id": "step-06",
+      "kind": "InstallComponent",
+      "dependsOn": [
+        "step-05"
+      ],
+      "target": {
+        "slot": "Slot_05",
+        "binding": "D_BRIDGE_4_Component",
+        "part": "1N4007",
+        "nativeTerminals": [
+          "D_BRIDGE_4_Anode",
+          "D_BRIDGE_4_Cathode"
+        ]
+      },
+      "requiredReadback": "Exact component and both terminals registered by the active native workstation"
+    },
+    {
+      "id": "step-07",
+      "kind": "ConnectNativeWire",
+      "dependsOn": [
+        "step-06"
+      ],
+      "target": {
+        "from": "Battery_positive",
+        "to": "SwitchInput"
+      },
+      "requiredReadback": "Native circuit contains the approved link while output remains isolated"
+    },
+    {
+      "id": "step-08",
+      "kind": "ConnectNativeWire",
+      "dependsOn": [
+        "step-07"
+      ],
+      "target": {
+        "from": "SwitchOutput",
+        "to": "D_BRIDGE_1_Anode"
+      },
+      "requiredReadback": "Native circuit contains the approved link while output remains isolated"
+    },
+    {
+      "id": "step-09",
+      "kind": "ConnectNativeWire",
+      "dependsOn": [
+        "step-08"
+      ],
+      "target": {
+        "from": "SwitchOutput",
+        "to": "D_BRIDGE_3_Cathode"
+      },
+      "requiredReadback": "Native circuit contains the approved link while output remains isolated"
+    },
+    {
+      "id": "step-10",
+      "kind": "ConnectNativeWire",
+      "dependsOn": [
+        "step-09"
+      ],
+      "target": {
+        "from": "Battery_negative",
+        "to": "D_BRIDGE_2_Anode"
+      },
+      "requiredReadback": "Native circuit contains the approved link while output remains isolated"
+    },
+    {
+      "id": "step-11",
+      "kind": "ConnectNativeWire",
+      "dependsOn": [
+        "step-10"
+      ],
+      "target": {
+        "from": "Battery_negative",
+        "to": "D_BRIDGE_4_Cathode"
+      },
+      "requiredReadback": "Native circuit contains the approved link while output remains isolated"
+    },
+    {
+      "id": "step-12",
+      "kind": "ConnectNativeWire",
+      "dependsOn": [
+        "step-11"
+      ],
+      "target": {
+        "from": "D_BRIDGE_1_Cathode",
+        "to": "R_LIMIT_Input"
+      },
+      "requiredReadback": "Native circuit contains the approved link while output remains isolated"
+    },
+    {
+      "id": "step-13",
+      "kind": "ConnectNativeWire",
+      "dependsOn": [
+        "step-12"
+      ],
+      "target": {
+        "from": "D_BRIDGE_2_Cathode",
+        "to": "R_LIMIT_Input"
+      },
+      "requiredReadback": "Native circuit contains the approved link while output remains isolated"
+    },
+    {
+      "id": "step-14",
+      "kind": "ConnectNativeWire",
+      "dependsOn": [
+        "step-13"
+      ],
+      "target": {
+        "from": "R_LIMIT_Output",
+        "to": "LED_Anode"
+      },
+      "requiredReadback": "Native circuit contains the approved link while output remains isolated"
+    },
+    {
+      "id": "step-15",
+      "kind": "ConnectNativeWire",
+      "dependsOn": [
+        "step-14"
+      ],
+      "target": {
+        "from": "LED_Cathode",
+        "to": "D_BRIDGE_3_Anode"
+      },
+      "requiredReadback": "Native circuit contains the approved link while output remains isolated"
+    },
+    {
+      "id": "step-16",
+      "kind": "ConnectNativeWire",
+      "dependsOn": [
+        "step-15"
+      ],
+      "target": {
+        "from": "LED_Cathode",
+        "to": "D_BRIDGE_4_Anode"
+      },
+      "requiredReadback": "Native circuit contains the approved link while output remains isolated"
+    },
+    {
+      "id": "step-17",
+      "kind": "VerifyObjective",
+      "dependsOn": [
+        "step-16"
+      ],
+      "target": {
+        "requiredObjectives": 6,
+        "poweredInspection": "native 5 V power and bench switch workflow"
+      },
+      "requiredReadback": "Fresh official evaluator after the authored powered circuit has settled"
+    }
+  ]
+}

@@ -91,6 +91,9 @@ namespace ProjectSpark.Gameplay.Shelf
         public int AllowedSlotCount =>
             allowedSlots.Count;
 
+        internal bool AllowsPlacement(SparkShelfItem item, SparkShelfSlot slot) =>
+            item && slot && allowedItems.Contains(item) && allowedSlots.Contains(slot);
+
         // =====================================================
         // EVENTS
         // =====================================================
@@ -380,7 +383,9 @@ namespace ProjectSpark.Gameplay.Shelf
         // WORKSTATION PLACEMENT
         // =====================================================
 
-        public bool TryPlaceAt(SparkShelfSlot slot)
+        public bool TryPlaceAt(SparkShelfSlot slot) => TryPlaceAt(slot, null);
+
+        internal bool TryPlaceAt(SparkShelfSlot slot, Func<Pose?> heldPose)
         {
             ResolveReferences();
 
@@ -611,7 +616,10 @@ namespace ProjectSpark.Gameplay.Shelf
             // PERFORM MOVEMENT
             // ---------------------------------------------
 
-            if (!shelf.MoveToSlot(item, slot))
+            bool accepted = heldPose == null
+                ? shelf.MoveToSlot(item, slot)
+                : shelf.MoveHeldToSlot(item, slot, heldPose);
+            if (!accepted)
             {
                 return RejectPlacement(
                     item,
