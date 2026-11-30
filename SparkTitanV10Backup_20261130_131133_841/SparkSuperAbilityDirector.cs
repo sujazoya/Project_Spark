@@ -1,0 +1,828 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using ProjectSpark.Electrical;
+using ProjectSpark.Circuit;
+using ProjectSpark.Measurement;
+using UnityEngine;
+using ProjectSpark.Gameplay;
+using ProjectSpark.AI;
+using ProjectSpark.AI.Tutorial;
+
+namespace ProjectSpark.SparkV5.Pro
+{
+    [DisallowMultipleComponent]
+    public sealed class SparkSuperAbilityDirector : MonoBehaviour
+    {
+        public static readonly string[] Commands = { "inspect mission", "preview wiring", "scan", "barrier", "swarm", "ascension", "reach", "retract", "takeoff", "fly", "land", "hover", "blueprint", "echo", "library", "zoom", "isolate", "reset view", "clear hologram", "auto on", "auto off", "assisted", "report", "status", "cancel", "inspect combo", "plan", "investigate", "history", "repeat", "electrical", "queue scan", "queue swarm", "queue investigate", "queue run", "queue status", "queue clear", "patrol", "deconstruct", "telekinesis preview", "manifest tool", "guardian", "memory", "memory save", "memory clear", "observe capture", "observe compare", "observe timeline", "observe watch", "observe clear", "mission audit", "predict resistor", "genesis series", "genesis parallel", "genesis divider", "genesis bridge", "genesis design", "genesis sweep", "genesis graph", "genesis audit", "genesis history", "genesis clear", "genesis self test" };
+        [SerializeField] bool automatic;
+        [SerializeField, Range(1,30)] float effectSeconds = 8;
+        [SerializeField] Material effectMaterial;
+        SparkProExecutive executive;
+        SparkTelescopicArms arms;
+        SparkV5FlightController flight;
+        SparkProCharacter character;
+        SparkEngineeringControlHub hub;
+        SparkEngineeringDeviceOperator device;
+        SparkNativeWireCinematic cinematic;
+        SparkNativeWireDirector wire;
+        SparkNativeWireAutoEngineer autoWire;
+        SparkLabAutonomyAgent agent;
+        SparkLabDemonstrationDirector demo;
+        Coroutine effect;
+        string activeMode="", stage="IDLE";
+        float progress;
+        Transform activeTarget;
+        Material shellMaterial, sensorMaterial;
+        public string TitanStage => stage;
+        public float TitanProgress => progress;
+        public string TitanActive => activeMode;
+        public string TitanTarget => activeTarget ? activeTarget.name : queueTarget ? queueTarget.name : "None";
+        public bool TitanCanCancel => effect != null || pending != null || ownsArm || jobs.Count > 0 || queueRunner != null;
+        static bool VisualCommand(string c) => c=="scan" || c=="swarm" || c=="ascension" || c=="barrier" || c=="blueprint" || c=="echo" || c=="inspect combo";
+        readonly Queue<string> cognitiveHistory = new Queue<string>(16);
+        string lastInspection="";
+        Transform lastInspectionTarget;
+        string missionEvidence="No mission evidence captured.";
+        bool investigating;
+        public string CognitiveTimeline => cognitiveHistory.Count==0 ? "No events" : string.Join(" > ", cognitiveHistory.ToArray());
+        public string CognitiveLatest { get; private set; } = "Standby";
+        void Trace(string message) {
+            CognitiveLatest=message;
+            if(cognitiveHistory.Count>=16)cognitiveHistory.Dequeue();
+            cognitiveHistory.Enqueue(Time.unscaledTime.ToString("0.0")+"s "+message);
+        }
+        // SINGULARITY: bounded, read-only inspection jobs pinned to one layout and topology.
+        const int QueueCapacity = 3;
+        readonly Queue<string> jobs = new Queue<string>(QueueCapacity);
+        Coroutine queueRunner;
+        Transform queueTarget, queueLayout;
+        LevelGamePlayManager queueManager;
+        int queueTopology, queueTotal, queueDone;
+        string electricalEvidence = "No electrical snapshot captured.";
+        public string SingularityQueue => queueRunner != null ? "QUEUE " + (queueDone+1) + "/" + queueTotal : "QUEUE " + jobs.Count + "/" + QueueCapacity;
+        public float SingularityProgress => queueRunner != null && queueTotal > 0 ? Mathf.Clamp01((queueDone + (effect != null || stage=="COMPLETED" ? progress : 0f)) / queueTotal) : jobs.Count>0 ? 0f : progress;
+        bool QueueContextValid() {
+            if(!Allowed || (arms && arms.IsActive) || (flight && flight.IsMoving) || !queueTarget || !queueLayout || !queueManager || executive.ActiveLevelManager != queueManager || Selected()!=queueTarget) return false;
+            var loader=queueManager.LayoutLoader;
+            return loader && loader.ActiveLayout && loader.ActiveLayout.transform==queueLayout &&
+                queueTarget.IsChildOf(queueLayout) && queueManager.CircuitSystem && queueManager.CircuitSystem.TopologyVersion==queueTopology;
+        }
+        void ClearJobs() {
+            jobs.Clear(); queueTarget=null; queueLayout=null; queueManager=null; queueTotal=0; queueDone=0;
+        }
+        void StopQueue() {
+            if(queueRunner!=null){StopCoroutine(queueRunner);queueRunner=null;}
+            ClearJobs();
+        }
+        string QueueBlocker(string command) {
+            if(!Allowed || !isActiveAndEnabled)return "Safety / exam / native operation lock.";
+            if((arms && arms.IsActive) || (flight && flight.IsMoving))return "Native arm or flight motion active.";
+            if(automatic)return "Use Manual or Assisted mode for explicit queued jobs.";
+            if(queueRunner!=null || effect!=null)return "Inspection running; finish or cancel first.";
+            if(command=="queue run")return jobs.Count==0?"Queue is empty.":!QueueContextValid()?"Queue context changed; clear and rebuild.":"";
+            if(jobs.Count>=QueueCapacity)return "Queue full (3 distinct jobs).";
+            var t=Selected(); if(!t)return "Select an active level object.";
+            if(jobs.Count>0 && !QueueContextValid())return "Queue context changed; clear and rebuild.";
+            if(command=="queue scan" && jobs.Contains("scan") || command=="queue swarm" && jobs.Contains("swarm"))return "That inspection is already queued.";
+            if(command=="queue investigate" && jobs.Count>0 && jobs.Contains(Plan(t)))return "That smart inspection is already queued.";
+            var m=executive.ActiveLevelManager;
+            return m && m.CircuitSystem && m.LayoutLoader && m.LayoutLoader.ActiveLayout ? "" : "Active circuit / layout unavailable.";
+        }
+        string AddJob(string command) {
+            string reason=QueueBlocker(command);if(reason.Length>0)return status=reason;
+            var t=Selected(); string job=command=="queue investigate"?Plan(t):command.Substring(6);
+            if(jobs.Contains(job))return status="That inspection is already queued.";
+            if(jobs.Count==0){queueTarget=t;queueManager=executive.ActiveLevelManager;queueLayout=queueManager.LayoutLoader.ActiveLayout.transform;queueTopology=queueManager.CircuitSystem.TopologyVersion;}
+            StopPending();jobs.Enqueue(job);stage="QUEUED";progress=0;Trace("Queued "+job+" for "+t.name);
+            return status=SingularityQueue+" | "+string.Join(" > ",jobs.ToArray())+". Run queue to execute.";
+        }
+        IEnumerator RunJobs() {
+            yield return null;
+            bool ok=true;
+            while(jobs.Count>0){
+                if(!QueueContextValid()){ok=false;break;}
+                string job=jobs.Dequeue();investigating=true;missionEvidence=MissionEvidence();
+                StartVisual(queueTarget,job);
+                if(effect==null){ok=false;break;}
+                while(effect!=null)yield return null;
+                if(stage!="COMPLETED" || !QueueContextValid()){ok=false;break;}
+                queueDone++;
+            }
+            int finished=queueDone;int total=queueTotal;
+            queueRunner=null;ClearJobs();
+            if(!ok){stage="STOPPED";progress=0;}
+            Trace(ok?"Queue completed "+finished+"/"+total:"Queue stopped "+finished+"/"+total+": context / execution guard");status=CognitiveLatest;
+        }
+        string ElectricalEvidence(Transform target) {
+            if(!Allowed || !target || !target.gameObject.activeInHierarchy || !executive.ActiveLevelManager)return "Electrical evidence unavailable or restricted.";
+            var m=executive.ActiveLevelManager;var loader=m.LayoutLoader;
+            if(!loader || !loader.ActiveLayout || !target.IsChildOf(loader.ActiveLayout.transform))return "Target outside active layout.";
+            var snapshot=new NexusSnapshot(0,0,m,loader.ActiveLayout.transform,Array.Empty<NexusTarget>(),target);
+            if(!snapshot.Level)return "No authored level loaded.";
+            return "Snapshot | Level "+snapshot.Level.LevelNumber+" | "+target.name+" | topology "+snapshot.Topology+
+                " | "+(snapshot.SolveRevision<0?"No current solve revision":"Solve revision "+snapshot.SolveRevision)+"\n"+
+                snapshot.Telemetry+"\nEvaluator: "+snapshot.Objectives+(string.IsNullOrEmpty(snapshot.Fault)?"":" | Warning: "+snapshot.Fault)+
+                "\nRead-only native telemetry; not a new measurement. Values can change after this snapshot.";
+        }
+        string NamedElectrical(string name) {
+            if(!Allowed || !executive.ActiveLevelManager)return "Electrical evidence unavailable or restricted.";
+            var loader=executive.ActiveLevelManager.LayoutLoader;
+            if(!loader || !loader.ActiveLayout)return "Load a campaign level.";
+            Transform match=null;
+            foreach(var item in loader.ActiveLayout.GetComponentsInChildren<SparkSelectable>(false)){
+                if(!item || !string.Equals(item.name,name,StringComparison.OrdinalIgnoreCase))continue;
+                if(match && match!=item.transform)return "Ambiguous exact object name; select the intended component.";
+                match=item.transform;
+            }
+            return match?ElectricalEvidence(match):"No exact selectable object name found. Select a component or use its exact scene name.";
+        }
+        string MissionEvidence() {
+            if(!Allowed || !executive.ActiveLevelManager)return "Mission evidence unavailable or restricted.";
+            var context=SparkAILevelContext.Capture(executive.ActiveLevelManager);
+            if(!context.Definition || !context.Layout)return "No authored mission loaded.";
+            int passed=0,pendingCount=0,unknown=0; string next="None";
+            foreach(var objective in context.Definition.Targets){
+                if(objective==null)continue;
+                bool? state=context.Status(objective);
+                if(state==true)passed++;
+                else if(state==false){pendingCount++;if(next=="None")next=SparkAILevelContext.TargetName(objective);}
+                else unknown++;
+            }
+            return "Level "+context.Definition.LevelNumber+" | evaluator passed "+passed+", pending "+pendingCount+", unverified "+unknown+" | next pending: "+next+". Evaluator status only; not a new measurement.";
+        }
+        string Plan(Transform target) {
+            if(!target)return "Select an active level object.";
+            int count=0;
+            foreach(var r in target.GetComponentsInChildren<Renderer>(false))if(r && r.enabled && !(r is LineRenderer) && !(r is ParticleSystemRenderer))count++;
+            return count>4 ? "inspect combo" : "scan";
+        }
+        string PlanText() {
+            if(!Allowed)return "Planning restricted by safety / exam / native operation.";
+            var t=Selected();return MissionEvidence()+"\n"+(t?"Target: "+t.name+" | proposed: "+Plan(t)+" | geometry inspection + available native telemetry; no circuit changes.":"Select a component to plan an inspection.");
+        }
+        public string TitanRecommendation => !Allowed ? "Safety / native operation lock." : jobs.Count>0 && queueRunner==null ? "Queue ready; review and run." : Selected() ? "Inspect geometry + read native telemetry." : "Select an active level component.";
+        GameObject visual;
+        Material ownedMaterial;
+        [SerializeField, Range(1,6)] int swarmCount=3;
+        [SerializeField] bool assisted;
+        string report="No inspection completed.";
+        Transform pendingTarget;
+        Coroutine pending;
+        bool ownsArm;
+        float nextAuto;
+        string status = "Idle";
+        readonly List<Vector3> history = new List<Vector3>(16);
+        public string Status => status;
+        public bool Automatic => automatic;
+        public string OmegaMode => automatic ? "AUTO AI" : assisted ? "ASSISTED" : "MANUAL";
+        public bool OmegaVisualActive => effect != null;
+        public bool OmniscienceWatching => effect != null && activeMode == "observe watch";
+        public string OmniscienceSelection { get { var t = Selected(); return t ? t.name : "None"; } }
+        public int OmniscienceCount => executive && !executive.ExamMode && ObservationContext(out var m,out var layout) && ObservationScope(m,layout) ? observations.Count : 0;
+        public string OmegaBlocker(string command) {
+            if (command == "cancel" || command == "auto off" || command=="queue clear") return "";
+            if(GenesisCommand(command))return GenesisBlocker(command);
+            if(OmniCommandName(command))return OmniBlocker(command);
+            if(OmniscienceWatching && command!="hover" && command!="land" && command!="status" && command!="report" && command!="history" && command!="queue status" && command!="electrical" && command!="plan")return "Observation active; finish or cancel first.";
+            if(QuantumVisual(command) || QuantumControl(command))return QuantumBlocker(command);
+            if(QuantumActive && command!="status" && command!="report" && command!="history" && command!="queue status" && command!="electrical" && command!="plan")return "Quantum operation active; finish or cancel first.";
+            if(command=="history" || command=="report" || command=="queue status")return executive && executive.ExamMode?"Restricted during examination.":"";
+            if(command=="status")return "";
+            if (!executive || !isActiveAndEnabled) return "Ability director unavailable.";
+            if (command == "assisted") return "";
+            if (!Allowed) return "Safety / exam / native operation lock.";
+            if(command.StartsWith("queue ",StringComparison.Ordinal))return QueueBlocker(command);
+            if(command=="auto on" && (jobs.Count>0 || queueRunner!=null))return "Clear or complete the queue first.";
+            if(queueRunner!=null && command!="electrical" && command!="plan")return "Queued inspection running; finish or cancel first.";
+            if ((VisualCommand(command) || command=="investigate" || command=="repeat") && effect != null) return "Visual operation active; finish or cancel first.";
+            bool needsTarget = command == "electrical" || command == "investigate" || command == "repeat" || command == "inspect combo" || command == "scan" || command == "swarm" || command == "barrier" || command == "blueprint" || command == "echo" || command == "reach" || command == "fly";
+            if (needsTarget && !Selected()) return "Select an active level object.";
+            if(command=="repeat" && (lastInspectionTarget!=Selected() || string.IsNullOrEmpty(lastInspection)))return "No completed inspection for this selected target.";
+            if (command == "echo" && history.Count < 2) return "Need two recorded positions.";
+            if (effect!=null && (command=="reach" || command=="takeoff" || command=="fly"))return "Inspection active; finish or cancel first.";
+            if (command == "reach" && (!arms || !arms.IsBound || arms.IsActive || (flight && flight.IsMoving))) return "Native arm unavailable or busy.";
+            if (command == "retract" && (!arms || !ownsArm)) return "No ability-owned arm.";
+            if ((command == "takeoff" || command == "fly" || command == "hover" || command == "land") && (!flight || (arms && arms.IsActive))) return "Flight unavailable or arms active.";
+            if ((command == "library" || command == "zoom" || command == "isolate" || command == "reset view" || command == "clear hologram") && !executive.Hologram) return "Hologram unavailable.";
+            return "";
+        }
+        // QUANTUM: isolated geometry powers and read-only multi-target survey.
+        const string QuantumMemoryKey = "ProjectSpark.TitanV7.Observation";
+        string quantumLast = "No completed Quantum operation.";
+        bool quantumHasResult;
+        static bool QuantumVisual(string c) => c=="patrol" || c=="deconstruct" || c=="telekinesis preview" || c=="manifest tool";
+        static bool QuantumControl(string c) => c=="guardian" || c=="memory" || c=="memory save" || c=="memory clear";
+        bool QuantumActive => effect!=null && QuantumVisual(activeMode);
+        string QuantumBlocker(string c) {
+            if(c=="memory clear")return "";
+            if(!executive || !isActiveAndEnabled || executive.ExamMode)return "Unavailable during examination or inactive AI.";
+            if(c=="guardian" || c=="memory")return "";
+            if(c=="memory save")return QuantumActive || !quantumHasResult ? "Complete a Quantum observation first." : "";
+            if(!Allowed || (arms && arms.IsActive) || (flight && flight.IsMoving))return "Safety / native motion lock.";
+            if(effect!=null || queueRunner!=null || jobs.Count>0)return "Finish or cancel current operation / queue first.";
+            var m=executive.ActiveLevelManager;
+            if(!m || !m.CircuitSystem || !m.LayoutLoader || !m.LayoutLoader.ActiveLayout)return "Load an active circuit layout.";
+            if(c!="patrol" && !Selected())return "Select an active level object.";
+            return "";
+        }
+        string QuantumCommand(string c) {
+            string blocker=QuantumBlocker(c);if(blocker.Length>0)return status=blocker;
+            if(c=="guardian")return "Guardian snapshot | warning: "+(executive.SuperAbilityWarning?"ACTIVE":"not reported")+" | native operation: "+(NativeBusy?"busy":"not reported busy")+" | own visual: "+(effect!=null?activeMode:"idle")+". Read-only status; not a physical shield.";
+            if(c=="memory clear") { PlayerPrefs.DeleteKey(QuantumMemoryKey);PlayerPrefs.Save();return status="Saved Quantum observation cleared."; }
+            if(c=="memory")return "Current session: "+quantumLast+"\nSaved historical observation: "+PlayerPrefs.GetString(QuantumMemoryKey,"None")+". Not current electrical evidence.";
+            if(c=="memory save") { PlayerPrefs.SetString(QuantumMemoryKey,quantumLast);PlayerPrefs.Save();return status="Latest completed Quantum observation saved locally."; }
+            if(!LineMaterial())return status="No effect shader available; assign a URP material.";
+            var m=executive.ActiveLevelManager;var layout=m.LayoutLoader.ActiveLayout.transform;var target=Selected();
+            var targets=new List<Transform>();
+            var sources=new List<MeshFilter>();
+            if(c=="patrol"){
+                int limit=Application.isMobilePlatform?3:6;
+                foreach(var item in layout.GetComponentsInChildren<SparkSelectable>(false)){
+                    if(!item || targets.Contains(item.transform))continue;
+                    var r=item.GetComponentInChildren<MeshRenderer>(false);
+                    if(!r || !r.enabled)continue;
+                    targets.Add(item.transform);if(targets.Count>=limit)break;
+                }
+                if(targets.Count==0)return status="No active selectable mesh targets for survey.";
+            }else if(c!="manifest tool"){
+                int limit=Application.isMobilePlatform?6:12;
+                foreach(var mf in target.GetComponentsInChildren<MeshFilter>(false)){
+                    if(!mf || !mf.sharedMesh)continue;
+                    var r=mf.GetComponent<MeshRenderer>();if(!r || !r.enabled)continue;
+                    sources.Add(mf);if(sources.Count>=limit)break;
+                }
+                if(sources.Count==0)return status="No static mesh available for isolated projection.";
+            }
+            StopPending();ClearVisual();activeMode=c;activeTarget=target;stage="QUANTUM PREPARE";progress=0;
+            Trace("Quantum start: "+c);
+            effect=StartCoroutine(QuantumRun(c,m,layout,m.CircuitSystem.TopologyVersion,target,targets,sources));
+            return status=c+" started; geometry only. No live component movement or circuit edits.";
+        }
+        bool QuantumContext(LevelGamePlayManager m,Transform layout,int topology,Transform selection){
+            return Allowed && m && executive.ActiveLevelManager==m && layout && m.LayoutLoader && m.LayoutLoader.ActiveLayout &&
+                m.LayoutLoader.ActiveLayout.transform==layout && m.CircuitSystem && m.CircuitSystem.TopologyVersion==topology &&
+                Selected()==selection && !(arms && arms.IsActive) && !(flight && flight.IsMoving);
+        }
+        IEnumerator QuantumRun(string mode,LevelGamePlayManager m,Transform layout,int topology,Transform selection,List<Transform> targets,List<MeshFilter> sources){
+            yield return null;
+            if(!QuantumContext(m,layout,topology,selection) || (mode!="patrol" && !selection)){
+                effect=null;activeMode="";activeTarget=null;progress=0;stage="STOPPED";status="Quantum context changed before launch.";Trace(status);yield break;
+            }
+            visual=new GameObject("Spark QUANTUM - "+mode);visual.transform.SetParent(transform,false);
+            int visited=0;bool completed=false;float elapsed=0;
+            if(mode=="patrol"){
+                var drone=Drone(0).transform;drone.position=transform.position+Vector3.up*.2f;
+                var beam=Line(2,.025f);beam.sharedMaterial=Sensor();beam.enabled=false;
+                float leg=4f;float total=targets.Count*leg+3f;
+                var visitedTargets=new bool[targets.Count];
+                while(elapsed<total && QuantumContext(m,layout,topology,selection)){
+                    int i=Mathf.Min(targets.Count-1,(int)(elapsed/leg));bool recall=elapsed>=targets.Count*leg;
+                    var t=targets[i];if(!recall && (!t || !t.gameObject.activeInHierarchy || !t.IsChildOf(layout)))break;
+                    Vector3 point=recall?transform.position+Vector3.up*.2f:t.position;
+                    Vector3 desired=recall?point:point+Vector3.up*.65f+Vector3.right*.35f;
+                    drone.position=Vector3.MoveTowards(drone.position,desired,4f*Time.unscaledDeltaTime);
+                    Vector3 facing=point-drone.position;if(facing.sqrMagnitude>.001f)drone.rotation=Quaternion.LookRotation(facing);
+                    beam.enabled=!recall;if(!recall){beam.SetPosition(0,drone.position);beam.SetPosition(1,point);
+                        if(Vector3.Distance(drone.position,desired)<.15f && !visitedTargets[i]){visitedTargets[i]=true;visited++;}}
+                    stage=recall?"PATROL RECALL":"PATROL "+(i+1)+"/"+targets.Count;
+                    progress=Mathf.Clamp01(elapsed/total);elapsed+=Time.unscaledDeltaTime;yield return null;
+                }
+                completed=elapsed>=total && QuantumContext(m,layout,topology,selection);
+                if(completed){quantumLast="Drone survey visited "+visited+"/"+targets.Count+" selectable geometry targets; recall reached: "+(Vector3.Distance(drone.position,transform.position+Vector3.up*.2f)<.15f?"yes":"no")+"; layout "+layout.name+". No physical patrol or electrical measurements.";}
+            }else if(mode=="manifest tool"){
+                var beam=Line(2,.035f);beam.sharedMaterial=Sensor();var ring=Line(33,.025f);ring.sharedMaterial=Sensor();
+                float total=Mathf.Clamp(effectSeconds,4,12);
+                while(elapsed<total && selection && QuantumContext(m,layout,topology,selection)){
+                    Vector3 p=selection.position;beam.SetPosition(0,transform.position);beam.SetPosition(1,p);
+                    float radius=.3f+.08f*Mathf.Sin(elapsed*5);
+                    for(int i=0;i<33;i++){float a=i*Mathf.PI*2/32;ring.SetPosition(i,p+new Vector3(Mathf.Cos(a)*radius,.08f,Mathf.Sin(a)*radius));}
+                    stage="TOOL / POINTER";progress=Mathf.Clamp01(elapsed/total);elapsed+=Time.unscaledDeltaTime;yield return null;
+                }
+                completed=elapsed>=total && selection && QuantumContext(m,layout,topology,selection);
+                if(completed)quantumLast="Projected optical pointer on "+selection.name+". Visual instrument only.";
+            }else{
+                var proxies=new List<Transform>();var positions=new List<Vector3>();var rotations=new List<Quaternion>();var offsets=new List<Vector3>();
+                // Reuse meshes only: no cloning gameplay behaviours, colliders, materials or terminals.
+                foreach(var mf in sources){if(!mf || !mf.sharedMesh)continue;
+                    var go=new GameObject("Quantum mesh projection",typeof(MeshFilter),typeof(MeshRenderer));go.layer=2;
+                    // Root-level world scale is preserved while parenting to the effect root.
+                    go.transform.position=mf.transform.position;go.transform.rotation=mf.transform.rotation;go.transform.localScale=mf.transform.lossyScale;
+                    go.transform.SetParent(visual.transform,true);go.GetComponent<MeshFilter>().sharedMesh=mf.sharedMesh;
+                    var renderer=go.GetComponent<MeshRenderer>();var mats=new Material[Mathf.Max(1,mf.sharedMesh.subMeshCount)];for(int j=0;j<mats.Length;j++)mats[j]=Sensor();renderer.sharedMaterials=mats;
+                    renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;
+                    proxies.Add(go.transform);positions.Add(go.transform.position);rotations.Add(go.transform.rotation);
+                    Vector3 dir=go.transform.position-selection.position;
+                    if(dir.sqrMagnitude<.001f){float angle=proxies.Count*2.39996f;dir=new Vector3(Mathf.Cos(angle),.3f,Mathf.Sin(angle));}
+                    offsets.Add(dir.normalized*.45f);
+                }
+                var beam=Line(2,.025f);beam.sharedMaterial=Sensor();float total=Mathf.Clamp(effectSeconds,4,12);
+                while(elapsed<total && proxies.Count>0 && selection && QuantumContext(m,layout,topology,selection)){
+                    float p=Mathf.Clamp01(elapsed/total),amount=Mathf.Sin(p*Mathf.PI);Vector3 lift=Vector3.up*(.07f+amount*.7f);
+                    for(int i=0;i<proxies.Count;i++){
+                        proxies[i].position=positions[i]+lift+(mode=="deconstruct"?offsets[i]*amount:Vector3.zero);
+                        proxies[i].rotation=mode=="telekinesis preview"?Quaternion.AngleAxis(amount*50f,Vector3.up)*rotations[i]:rotations[i];
+                        if(mode=="telekinesis preview")proxies[i].position=selection.position+lift+Quaternion.AngleAxis(amount*50f,Vector3.up)*(positions[i]-selection.position);
+                    }
+                    beam.SetPosition(0,transform.position);beam.SetPosition(1,selection.position+lift);
+                    stage=mode=="deconstruct"?"PROJECTION / EXPLODE":"PROJECTION / LIFT";progress=p;elapsed+=Time.unscaledDeltaTime;yield return null;
+                }
+                completed=elapsed>=total && selection && QuantumContext(m,layout,topology,selection);
+                if(completed)quantumLast=mode+": "+proxies.Count+" static mesh projections of "+selection.name+"; original geometry and circuit unchanged.";
+            }
+            if(completed){quantumHasResult=true;report=quantumLast;missionEvidence=MissionEvidence();electricalEvidence="No electrical snapshot captured by this Quantum operation.";}
+            Trace(completed?"Quantum completed: "+mode:"Quantum stopped by context guard");
+            ClearVisual();effect=null;activeMode="";activeTarget=null;progress=completed?1:0;stage=completed?"COMPLETED":"STOPPED";status=completed?quantumLast:"Quantum operation stopped; context changed.";
+        }
+        // OMNISCIENCE: bounded session observations, not a circuit simulator or replay engine.
+        const int ObservationCapacity = 12;
+        sealed class Observation {
+            public Transform Target;
+            public SparkElectricalComponent Electrical;
+            public string Name, Telemetry, Objectives, Fault;
+            public int Topology, Solve;
+            public float Time, Voltage, Current, Power;
+            public bool HasNumbers;
+        }
+        readonly List<Observation> observations = new List<Observation>(ObservationCapacity);
+        Transform observationLayout;
+        LevelGamePlayManager observationManager;
+        static bool OmniCommandName(string c) => c=="observe capture" || c=="observe compare" || c=="observe timeline" || c=="observe watch" || c=="observe clear" || c=="mission audit" || c=="predict resistor" || c.StartsWith("what if ",StringComparison.Ordinal);
+        bool ObservationContext(out LevelGamePlayManager m,out Transform layout) {
+            m=executive?executive.ActiveLevelManager:null;layout=null;
+            if(!m || !m.ActiveLevel || !m.CircuitSystem || !m.LayoutLoader || !m.LayoutLoader.ActiveLayout)return false;
+            layout=m.LayoutLoader.ActiveLayout.transform;return layout;
+        }
+        bool ObservationScope(LevelGamePlayManager m,Transform layout) => observationManager==m && observationLayout==layout;
+        string OmniBlocker(string c) {
+            if(!executive || !isActiveAndEnabled || executive.ExamMode)return "Observation unavailable during examination or inactive AI.";
+            if(c=="observe clear")return OmniscienceWatching?"Finish or cancel observation first.":"";
+            if(!Allowed)return "Safety / native operation lock.";
+            if(!ObservationContext(out var m,out var layout))return "Load an active campaign circuit.";
+            if(c=="observe timeline")return ObservationScope(m,layout) && observations.Count>0?"":"No observations for this layout.";
+            if(c=="observe compare") {
+                var selected=Selected();int count=0;
+                if(selected && ObservationScope(m,layout))foreach(var o in observations)if(o.Target==selected)count++;
+                return count>=2?"":"Capture two observations of this selected target first.";
+            }
+            if(c=="mission audit")return "";
+            if(!Selected())return "Select an active level object.";
+            if(c=="predict resistor" || c.StartsWith("what if ",StringComparison.Ordinal))return Selected().GetComponentInParent<SparkResistor>()?"":"Select a resistor for the ideal-resistor calculation.";
+            if(c=="observe watch" && (effect!=null || queueRunner!=null || jobs.Count>0 || (arms && arms.IsActive) || (flight && flight.IsMoving)))return "Finish or cancel active inspection, queue or motion first.";
+            return "";
+        }
+        static bool OmniFinite(float v) => !float.IsNaN(v) && !float.IsInfinity(v);
+        Observation CaptureObservation(LevelGamePlayManager m,Transform layout,Transform target) {
+            if(!Allowed || !m || !layout || !target || !target.gameObject.activeInHierarchy || !target.IsChildOf(layout))return null;
+            var snap=new NexusSnapshot(0,0,m,layout,Array.Empty<NexusTarget>(),target);
+            if(!snap.Level)return null;
+            var o=new Observation { Target=target,Name=target.name,Time=UnityEngine.Time.unscaledTime,Topology=snap.Topology,Solve=snap.SolveRevision,Telemetry=snap.Telemetry,Objectives=snap.Objectives,Fault=snap.Fault };
+            // Use structured native fields only for component readings, not meter/terminal text.
+            var e=target.GetComponentInParent<SparkElectricalComponent>();var solver=m.ElectricalSolver;
+            if(e && e.ElectricalEnabled && !target.GetComponent<SparkTerminal>() && !target.GetComponentInParent<SparkMultimeter>() && snap.SolveRevision>=0 && solver && !solver.IsDirty && !solver.IsSolving && solver.LatestSolveResult!=null && solver.CompletedSolveRevision==snap.SolveRevision && solver.ElectricalComponents.Contains(e)) {
+                var state=e.ElectricalState;
+                if(state.Conduction!=SparkConductionState.Unknown && OmniFinite(state.Voltage) && OmniFinite(state.Current) && OmniFinite(state.Power)) {
+                    o.HasNumbers=true;o.Electrical=e;o.Voltage=state.Voltage;o.Current=state.Current;o.Power=state.Power;
+                }
+            }
+            if(!ObservationScope(m,layout)){observations.Clear();observationManager=m;observationLayout=layout;}
+            if(observations.Count>=ObservationCapacity)observations.RemoveAt(0);
+            observations.Add(o);return o;
+        }
+        static string ObservationText(Observation o) => o.Time.ToString("0.0",CultureInfo.InvariantCulture)+"s | "+o.Name+" | topology "+o.Topology+" | "+(o.Solve<0?"solve unavailable":"solve "+o.Solve)+" | "+o.Telemetry+" | "+o.Objectives+(string.IsNullOrEmpty(o.Fault)?"":" | Warning: "+o.Fault);
+        string CompareObservations(Transform t) {
+            Observation a=null,b=null;
+            for(int i=observations.Count-1;i>=0;i--){var o=observations[i];if(o.Target!=t)continue;if(b==null)b=o;else{a=o;break;}}
+            if(a==null || b==null)return "Capture two observations of the selected target first.";
+            string result="Historical comparison (not a new measurement):\nBefore: "+ObservationText(a)+"\nAfter: "+ObservationText(b);
+            if(a.Topology!=b.Topology)result+="\nTopology changed; differences are descriptive, not causal proof.";
+            if(a.Solve==b.Solve && a.Solve>=0)result+="\nSame solve revision; these are not independent solves.";
+            if(a.HasNumbers && b.HasNumbers && a.Electrical && a.Electrical==b.Electrical)result+=$"\nDelta of signed native fields: V {(double)b.Voltage-a.Voltage:G5} V | I {(double)b.Current-a.Current:G5} A | P {(double)b.Power-a.Power:G5} W.";
+            else result+="\nComparable numerical component values unavailable; no delta inferred.";
+            return result;
+        }
+        string ResistorPreview(string c,Transform target) {
+            var resistor=target.GetComponentInParent<SparkResistor>();double r=resistor.ResistanceOhms;
+            if(double.IsNaN(r) || double.IsInfinity(r) || r<=0)return "Invalid rated resistance; calculation unavailable.";
+            double v=5;
+            if(c.StartsWith("what if ",StringComparison.Ordinal) && (!double.TryParse(c.Substring(8),NumberStyles.Float,CultureInfo.InvariantCulture,out v) || double.IsNaN(v) || double.IsInfinity(v) || Math.Abs(v)>1000))return "Enter a hypothetical voltage between -1000 and 1000 V, e.g. spark ability what if 3.3";
+            double i=v/r,p=v*i;
+            return FormattableString.Invariant($"Ideal resistor preview | {target.name} | rated R={r:G5} ohms | hypothetical fixed voltage across resistor={v:G5} V | I=V/R={i:G5} A | P=V*I={p:G5} W.")+" Isolated analytical calculation, not a native solve, full circuit prediction, power-rating check or live modification.";
+        }
+        string OmniExecute(string c) {
+            string reason=OmniBlocker(c);if(reason.Length>0)return reason;
+            if(c=="observe clear"){observations.Clear();observationManager=null;observationLayout=null;Trace("Observation history cleared");return "Session observations cleared.";}
+            if(!ObservationContext(out var m,out var layout))return "Active context unavailable.";
+            var target=Selected();
+            if(c=="observe timeline")return "Historical observations (latest last):\n"+string.Join("\n",observations.Select(ObservationText));
+            if(c=="observe compare")return CompareObservations(target);
+            if(c=="mission audit"){
+                var snap=new NexusSnapshot(0,0,m,layout,Array.Empty<NexusTarget>(),target);
+                return MissionEvidence()+"\nTopology "+snap.Topology+" | "+(snap.SolveRevision<0?"Native solve unavailable / dirty / busy.":"Current native solve revision "+snap.SolveRevision)+" | "+snap.Objectives+(string.IsNullOrEmpty(snap.Fault)?" | No evaluator warning reported.":" | Evaluator warning: "+snap.Fault)+"\n"+(target?snap.Telemetry:"Select a component for telemetry.")+"\nEvidence review only; no root cause inferred.";
+            }
+            if(c=="predict resistor" || c.StartsWith("what if ",StringComparison.Ordinal))return ResistorPreview(c,target);
+            if(c=="observe capture"){
+                var o=CaptureObservation(m,layout,target);if(o==null)return "Observation unavailable.";
+                Trace("Captured observation for "+target.name);return "Captured historical snapshot "+observations.Count+"/"+ObservationCapacity+" | "+ObservationText(o);
+            }
+            StopPending();activeMode=c;activeTarget=target;stage="OBSERVE";progress=0;Trace("Observation started for "+target.name);
+            effect=StartCoroutine(WatchObservations(m,layout,target,m.CircuitSystem.TopologyVersion));
+            return status="Observation started: up to 10 one-second snapshots; use observe timeline for results.";
+        }
+        IEnumerator WatchObservations(LevelGamePlayManager m,Transform layout,Transform t,int topology){
+            yield return null;int count=0;float started=Time.unscaledTime,next=started;
+            while(count<10 && Time.unscaledTime-started<15f){
+                if(!QuantumContext(m,layout,topology,t) || !t || !t.gameObject.activeInHierarchy)break;
+                if(Time.unscaledTime>=next){if(CaptureObservation(m,layout,t)==null)break;count++;next=Time.unscaledTime+1f;progress=count/10f;stage="OBSERVE "+count+"/10";}
+                yield return null;
+            }
+            bool ok=count==10;effect=null;activeMode="";activeTarget=null;stage=ok?"COMPLETED":"STOPPED";progress=ok?1f:0f;
+            status="Observation "+(ok?"completed":"stopped")+": "+count+"/10 snapshots. Historical evidence only; use observe timeline or compare.";Trace(status);
+        }
+        // GENESIS: isolated numerical experiments. No scene, circuit, solver or gameplay mutation.
+        readonly Queue<string> genesisJournal = new Queue<string>(6);
+        GenesisNetwork genesisLast;
+        public int GenesisCount => executive && !executive.ExamMode ? genesisJournal.Count : 0;
+        static bool GenesisCommand(string c) => c == "genesis" || c.StartsWith("genesis ", StringComparison.Ordinal);
+        string GenesisBlocker(string c) {
+            if (!Allowed || !isActiveAndEnabled) return "Experiment unavailable: safety, examination or native operation lock.";
+            if (c=="genesis history" || c=="genesis clear") return genesisJournal.Count>0 || genesisLast!=null ? "" : "No experiments recorded.";
+            if (c=="genesis sweep") return genesisLast!=null ? "" : "Run an isolated network experiment first.";
+            if (c=="genesis audit" || c=="genesis graph") {
+                if (!ObservationContext(out var m,out var layout) || !Selected()) return "Select an active level object.";
+                if(c=="genesis graph" && (!ObservationScope(m,layout) || !observations.Any(o=>o.Target==Selected() && o.HasNumbers && o.Electrical && o.Electrical==Selected().GetComponentInParent<SparkElectricalComponent>()))) return "Capture a numerical observation of this target first.";
+                if(c=="genesis audit" && !Selected().GetComponentInParent<SparkResistor>())return "Select a resistor for the consistency check.";
+            }
+            return "";
+        }
+        string GenesisExecute(string c) {
+            var reason=GenesisBlocker(c); if(reason.Length>0)return reason;
+            if(c=="genesis" || c=="genesis help") return "GENESIS isolated ideal DC resistor lab. Commands: genesis series [V R1 R2], genesis parallel [V R1 R2], genesis divider [V R1 R2], genesis bridge [V R1 R2 R3 R4], genesis design [Vin Vout], genesis sweep, genesis graph, genesis audit, genesis history, genesis clear, genesis self test. Custom numbers are space separated with a decimal point. No live circuit changes.";
+            if(c=="genesis clear"){genesisJournal.Clear();genesisLast=null;return "GENESIS experiment memory cleared.";}
+            if(c=="genesis history")return "Session experiment summaries (oldest first):\n"+string.Join("\n",genesisJournal.ToArray());
+            if(c=="genesis graph")return GenesisGraph();
+            if(c=="genesis audit")return GenesisAudit();
+            if(c=="genesis self test")return GenesisNetwork.SelfTest();
+            if(c=="genesis sweep"){
+                var text=new System.Text.StringBuilder("Isolated voltage sweep (same resistor network; no live solver):\nVsource | Vout | Isource | Ptotal\n");
+                for(int k=0;k<=5;k++){
+                    double v=genesisLast.Voltage*k/5.0;
+                    var sample=genesisLast.WithVoltage(v);
+                    if(!sample.Solve(out var result))return "Sweep stopped: numerical validation failed.";
+                    text.AppendLine(FormattableString.Invariant($"{v:G5} V | {result.Output:G5} V | {result.SourceCurrent:G5} A | {result.Power:G5} W"));
+                }
+                return text.ToString();
+            }
+            string[] parts=c.Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries);
+            if(parts.Length<2)return "Use genesis help.";
+            string kind=parts[1];double[] values;
+            switch(kind){
+                case "series":case "parallel":case "divider":values=new[]{5.0,330.0,470.0};break;
+                case "bridge":values=new[]{5.0,330.0,470.0,330.0,470.0};break;
+                case "design":values=new[]{5.0,3.3};break;
+                default:return "Unknown GENESIS experiment. Use genesis help.";
+            }
+            if(parts.Length!=2){
+                if(parts.Length!=2+values.Length)return "Wrong number of parameters. Use genesis help.";
+                for(int n=0;n<values.Length;n++)if(!double.TryParse(parts[n+2],NumberStyles.Float,CultureInfo.InvariantCulture,out values[n]) || !GenesisNetwork.Finite(values[n]))return "Invalid numerical parameter.";
+            }
+            if(Math.Abs(values[0])>1000)return "Source voltage must be within +/-1000 V.";
+            string prefix="";
+            if(kind=="design"){
+                if(values[0]<=0 || values[1]<=0 || values[1]>=values[0])return "Design requires 0 < Vout < Vin <= 1000 V.";
+                // Search a fixed preferred-value set; prefer total resistance near 10k among equally accurate results.
+                double[] e12={100,120,150,180,220,270,330,390,470,560,680,820,1000,1200,1500,1800,2200,2700,3300,3900,4700,5600,6800,8200,10000,12000,15000,18000,22000,27000,33000,39000,47000,56000,68000,82000,100000};
+                double vin=values[0],want=values[1],best=double.PositiveInfinity,balance=double.PositiveInfinity,top=0,bottom=0;
+                foreach(double a in e12)foreach(double b in e12){double err=Math.Abs(vin*b/(a+b)-want),tie=Math.Abs(a+b-10000);if(err<best-1e-10 || (Math.Abs(err-best)<=1e-10 && tie<balance)){best=err;balance=tie;top=a;bottom=b;}}
+                values=new[]{vin,top,bottom};kind="divider";prefix=FormattableString.Invariant($"Preferred-value design | requested {want:G5} V | no load, ideal components | Rtop={top:G5} ohm Rbottom={bottom:G5} ohm | absolute error {best:G5} V\n");
+            }
+            for(int n=1;n<values.Length;n++)if(values[n]<0.01 || values[n]>1e9)return "Resistances must be between 0.01 and 1e9 ohms.";
+            var model=GenesisNetwork.Create(kind,values);
+            if(!model.Solve(out var solved))return "Experiment rejected: matrix or conservation check failed. No result recorded.";
+            genesisLast=model;
+            string summary=FormattableString.Invariant($"{Time.unscaledTime:0.0}s | {kind} | source {model.Voltage:G5} V | output {solved.Output:G5} V | source I {solved.SourceCurrent:G5} A | total P {solved.Power:G5} W");
+            if(genesisJournal.Count>=6)genesisJournal.Dequeue();genesisJournal.Enqueue(summary);Trace("GENESIS solved "+kind+" (isolated)");
+            return prefix+"GENESIS isolated ideal DC network (not live telemetry)\n"+summary+"\n"+solved.Detail+"\nKCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.";
+        }
+        string GenesisGraph(){
+            if(!ObservationContext(out var m,out var layout) || !ObservationScope(m,layout))return "No observations for this layout.";
+            var t=Selected();var e=t?t.GetComponentInParent<SparkElectricalComponent>():null;var samples=observations.Where(o=>o.Target==t && o.HasNumbers && e && o.Electrical==e).ToArray();
+            if(samples.Length==0)return "No numeric snapshots.";
+            var text=new System.Text.StringBuilder("Historical signed values for "+t.name+" (sampled, not a waveform or new measurement).\n");
+            text.AppendLine(GenesisBars("Voltage V",samples.Select(o=>(double)o.Voltage).ToArray()));
+            text.AppendLine(GenesisBars("Current A",samples.Select(o=>(double)o.Current).ToArray()));
+            text.AppendLine(GenesisBars("Power W",samples.Select(o=>(double)o.Power).ToArray()));
+            foreach(var o in samples)text.AppendLine(FormattableString.Invariant($"{o.Time:0.0}s | {o.Voltage:G5} V | {o.Current:G5} A | {o.Power:G5} W | topology {o.Topology} / solve {o.Solve}"));
+            if(samples.Any(o=>o.Topology!=samples[0].Topology))text.AppendLine("Topology changed during this history; comparison is descriptive.");
+            return text.ToString();
+        }
+        static string GenesisBars(string title,double[] x){
+            const string levels="▁▂▃▄▅▆▇█";double lo=x.Min(),hi=x.Max();var b=new System.Text.StringBuilder();
+            foreach(double v in x)b.Append(levels[hi==lo?3:Math.Max(0,Math.Min(7,(int)Math.Round(7*(v-lo)/(hi-lo))))]);
+            return FormattableString.Invariant($"{title}: {b} | min {lo:G5}, max {hi:G5}");
+        }
+        string GenesisAudit(){
+            var t=Selected();if(!ObservationContext(out var m,out var layout))return "No active circuit.";
+            var r=t.GetComponentInParent<SparkResistor>();var o=CaptureObservation(m,layout,t);
+            if(o==null || !o.HasNumbers || o.Electrical!=r)return "Fresh comparable native resistor values unavailable; no diagnosis inferred.";
+            double resistance=r.ResistanceOhms;
+            if(!GenesisNetwork.Finite(resistance) || resistance<=0)return "Invalid resistance.";
+            double expected=Math.Abs((double)o.Voltage)/resistance,actual=Math.Abs((double)o.Current),delta=Math.Abs(actual-expected);
+            bool consistent=delta<=Math.Max(1e-6,0.02*Math.Max(actual,expected));
+            return FormattableString.Invariant($"Resistor consistency check | {t.name} | topology {o.Topology}, solve {o.Solve}\nRated R={resistance:G5} ohm | |V|={Math.Abs(o.Voltage):G5} V | native |I|={actual:G5} A | ideal |V|/R={expected:G5} A | absolute deviation={delta:G5} A\n")+(consistent?"Within illustrative tolerance (2% or 1 uA). This does not prove the circuit is healthy.":"Discrepancy exceeds illustrative tolerance. Check component model, solver freshness, connectivity and rating; no root cause proven.");
+        }
+        sealed class GenesisNetwork {
+            readonly string kind;readonly int count;readonly int[] a,b;readonly double[] resistance;
+            public readonly double Voltage;
+            public sealed class Result{public double Output,SourceCurrent,Power;public string Detail;}
+            GenesisNetwork(string kind,int count,int[] a,int[] b,double[] r,double voltage){this.kind=kind;this.count=count;this.a=a;this.b=b;resistance=r;Voltage=voltage;}
+            public GenesisNetwork WithVoltage(double v)=>new GenesisNetwork(kind,count,a,b,resistance,v);
+            public static bool Finite(double x)=>!double.IsNaN(x)&&!double.IsInfinity(x);
+            public static GenesisNetwork Create(string k,double[] p){
+                if(k=="parallel")return new GenesisNetwork(k,2,new[]{1,1},new[]{0,0},new[]{p[1],p[2]},p[0]);
+                if(k=="bridge")return new GenesisNetwork(k,4,new[]{1,2,1,3},new[]{2,0,3,0},new[]{p[1],p[2],p[3],p[4]},p[0]);
+                return new GenesisNetwork(k,3,new[]{1,2},new[]{2,0},new[]{p[1],p[2]},p[0]);
+            }
+            public bool Solve(out Result result){
+                result=null;int n=count-2;double[,] matrix=new double[n,n+1];double[] v=new double[count];v[1]=Voltage;
+                for(int e=0;e<a.Length;e++){
+                    double g=1.0/resistance[e];int x=a[e],y=b[e];
+                    if(x>=2){matrix[x-2,x-2]+=g;if(y>=2)matrix[x-2,y-2]-=g;else matrix[x-2,n]+=g*v[y];}
+                    if(y>=2){matrix[y-2,y-2]+=g;if(x>=2)matrix[y-2,x-2]-=g;else matrix[y-2,n]+=g*v[x];}
+                }
+                for(int k=0;k<n;k++){
+                    int p=k;for(int i=k+1;i<n;i++)if(Math.Abs(matrix[i,k])>Math.Abs(matrix[p,k]))p=i;
+                    if(!Finite(matrix[p,k]) || Math.Abs(matrix[p,k])<1e-15)return false;
+                    for(int j=k;j<=n;j++){double temp=matrix[k,j];matrix[k,j]=matrix[p,j];matrix[p,j]=temp;}
+                    double pivot=matrix[k,k];for(int j=k;j<=n;j++)matrix[k,j]/=pivot;
+                    for(int i=0;i<n;i++)if(i!=k){double factor=matrix[i,k];for(int j=k;j<=n;j++)matrix[i,j]-=factor*matrix[k,j];}
+                }
+                for(int i=0;i<n;i++){v[i+2]=matrix[i,n];if(!Finite(v[i+2]))return false;}
+                double[] net=new double[count];double power=0,scale=0;var text=new System.Text.StringBuilder();
+                for(int e=0;e<a.Length;e++){
+                    double dv=v[a[e]]-v[b[e]],current=dv/resistance[e],p=dv*current;
+                    if(!Finite(current)||!Finite(p))return false;
+                    net[a[e]]+=current;net[b[e]]-=current;power+=p;scale+=Math.Abs(current);
+                    text.AppendLine(FormattableString.Invariant($"R{e+1}: {resistance[e]:G5} ohm | V={dv:G5} V | I={current:G5} A | P={p:G5} W"));
+                }
+                for(int i=2;i<count;i++)if(Math.Abs(net[i])>1e-12+scale*1e-9)return false;
+                if(!Finite(power)||Math.Abs(Voltage*net[1]-power)>1e-10+Math.Abs(power)*1e-9)return false;
+                double output=kind=="bridge"?v[2]-v[3]:kind=="parallel"?v[1]:v[2];
+                if(count>=3)text.AppendLine(FormattableString.Invariant($"Node A={v[2]:G5} V relative to ground"));
+                if(count==4)text.AppendLine(FormattableString.Invariant($"Node B={v[3]:G5} V; output=A-B (unloaded bridge)"));
+                result=new Result{Output=output,SourceCurrent=net[1],Power=power,Detail=text.ToString()};return true;
+            }
+            public static string SelfTest(){
+                bool a=Create("series",new[]{5.0,330.0,470.0}).Solve(out var s)&&Math.Abs(s.Output-2.9375)<1e-10&&Math.Abs(s.SourceCurrent-0.00625)<1e-10;
+                bool b=Create("parallel",new[]{5.0,100.0,100.0}).Solve(out var p)&&Math.Abs(p.SourceCurrent-0.1)<1e-10&&Math.Abs(p.Power-0.5)<1e-10;
+                bool c=Create("bridge",new[]{5.0,330.0,470.0,330.0,470.0}).Solve(out var w)&&Math.Abs(w.Output)<1e-10;
+                bool d=Create("bridge",new[]{5.0,330.0,470.0,470.0,330.0}).Solve(out var u)&&Math.Abs(u.Output-0.875)<1e-10;
+                bool e=Create("divider",new[]{0.0,330.0,470.0}).Solve(out var z)&&z.Power==0&&z.Output==0;
+                bool f=Create("divider",new[]{-5.0,330.0,470.0}).Solve(out var neg)&&Math.Abs(neg.Output+2.9375)<1e-10&&neg.Power>0;
+                int passed=(a?1:0)+(b?1:0)+(c?1:0)+(d?1:0)+(e?1:0)+(f?1:0);
+                return "GENESIS numerical self-test "+passed+"/6 | series "+a+" | parallel "+b+" | balanced bridge "+c+" | unbalanced bridge "+d+" | zero source "+e+" | negative source "+f+". No native circuit modified.";
+            }
+        }
+        void Awake() { Bind(); }
+        void Bind() {
+            executive=GetComponent<SparkProExecutive>(); arms=GetComponent<SparkTelescopicArms>(); flight=GetComponent<SparkV5FlightController>(); character=GetComponent<SparkProCharacter>();
+            hub=GetComponent<SparkEngineeringControlHub>(); device=GetComponent<SparkEngineeringDeviceOperator>(); cinematic=GetComponent<SparkNativeWireCinematic>(); wire=GetComponent<SparkNativeWireDirector>(); autoWire=GetComponent<SparkNativeWireAutoEngineer>(); agent=GetComponent<SparkLabAutonomyAgent>(); demo=GetComponent<SparkLabDemonstrationDirector>();
+        }
+        bool NativeBusy => (hub && hub.IsExecuting) || (device && device.IsBusy) || (cinematic && cinematic.IsPerforming) || (wire && wire.IsBusy) || (autoWire && (autoWire.IsExecuting || autoWire.IsRecording)) || (agent && agent.IsExecuting) || (demo && demo.HasDemonstration);
+        bool Allowed => executive && executive.isActiveAndEnabled && !executive.ExamMode && !executive.SuperAbilityWarning && !NativeBusy;
+        Transform Selected() {
+            if (!executive || !executive.ActiveSelectionController || !executive.ActiveSelectionController.SelectedObject || !executive.ActiveLevelManager) return null;
+            var loader=executive.ActiveLevelManager.LayoutLoader;
+            var layout=loader?loader.ActiveLayout:null;
+            var t=executive.ActiveSelectionController.SelectedObject.transform;
+            return layout && t && t.gameObject.activeInHierarchy && t.IsChildOf(layout.transform) ? t : null;
+        }
+        public static SparkSuperAbilityDirector Ensure(SparkProExecutive source) {
+            if (!source) return null; var d=source.GetComponent<SparkSuperAbilityDirector>(); return d ? d : source.gameObject.AddComponent<SparkSuperAbilityDirector>();
+        }
+        public static bool TryHandleFrom(SparkProExecutive source,string command,out string answer) {
+            answer=null; if (!source || string.IsNullOrWhiteSpace(command)) return false;
+            string q=command.Trim().TrimEnd('.', '!', '?').ToLowerInvariant();
+            if(q.StartsWith("spark ",StringComparison.Ordinal)) q=q.Substring(6);
+            if(!q.StartsWith("ability ",StringComparison.Ordinal) && q!="abilities") return false;
+            answer=Ensure(source).Execute(q=="abilities" ? "status" : q.Substring(8)); return true;
+        }
+        public void Submit(string command) { if(executive) executive.Ask("spark ability "+command); }
+        public void SetAutomatic(bool value) { if(value && (jobs.Count>0 || queueRunner!=null))return; automatic=value; if(value)assisted=false;else StopPending(); }
+        public string Execute(string command) {
+            if(command=="cancel") { CancelOwned(); return status="Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls."; }
+            if(GenesisCommand(command))return GenesisExecute(command);
+            if(OmniCommandName(command))return OmniExecute(command);
+            if(OmniscienceWatching && OmegaBlocker(command).Length>0)return status=OmegaBlocker(command);
+            if(QuantumVisual(command) || QuantumControl(command))return QuantumCommand(command);
+            if(QuantumActive && OmegaBlocker(command).Length>0)return status=OmegaBlocker(command);
+            if(command=="report" && executive && executive.ExamMode)return "Inspection evidence restricted during examination.";
+            if(command=="report") return report+"\n"+missionEvidence+"\nLast captured electrical evidence (historical): "+electricalEvidence;
+            if(command=="queue status")return executive && executive.ExamMode?"Queue restricted during examination.":SingularityQueue+" | waiting: "+string.Join(" > ",jobs.ToArray());
+            if(command=="queue clear"){
+                if(queueRunner!=null){CancelOwned();return status="Queue cancelled and visual effects cleared.";}
+                ClearJobs();if(effect==null && pending==null){stage="IDLE";progress=0;}return status="Queue cleared.";
+            }
+            if(command=="electrical")return ElectricalEvidence(Selected());
+            if(command.StartsWith("electrical ",StringComparison.Ordinal))return NamedElectrical(command.Substring(11).Trim());
+            if(command=="history") return executive && executive.ExamMode ? "History restricted during examination." : CognitiveTimeline;
+            if(command=="plan") return PlanText();
+            if(command=="assisted") { automatic=false; assisted=true; StopPending(); return status="Assisted mode: select an object, then choose an ability manually."; }
+            if(command=="status") return "Ability Core | "+status+" | Mode "+OmegaMode+" | Commands: "+string.Join(", ",Commands)+", show <model ID>";
+            if(command=="auto off") { automatic=false; assisted=false; StopPending(); return status="Manual mode enabled."; }
+            if(!Allowed || !isActiveAndEnabled) return status="Denied: active safety warning, exam, inactive AI or native operation.";
+            if(command.StartsWith("queue ",StringComparison.Ordinal)){
+                if(command=="queue scan" || command=="queue swarm" || command=="queue investigate")return AddJob(command);
+                if(command=="queue run"){
+                    string reason=QueueBlocker(command);if(reason.Length>0)return status=reason;
+                    StopPending();queueTotal=jobs.Count;queueDone=0;stage="QUEUED";progress=0;queueRunner=StartCoroutine(RunJobs());return status="Inspection queue started.";
+                }
+                return status="Unknown queue action.";
+            }
+            if(queueRunner!=null)return status="Queued inspection running; finish or cancel first.";
+            if(command=="auto on" && jobs.Count>0)return status="Clear or complete the queue first.";
+            if(command=="auto on") { automatic=true; assisted=false; ObserveSelection(); return status="Automatic selection inspection enabled."; }
+            var t=Selected();
+            if(command=="investigate" || command=="repeat") {
+                string blocker=OmegaBlocker(command);if(blocker.Length>0){Trace("Blocked: "+blocker);return status=blocker;}
+                string chosen=command=="repeat"?lastInspection:Plan(t);
+                Trace("Planning "+chosen+" for "+t.name);missionEvidence=MissionEvidence();
+                investigating=true;return StartVisual(t,chosen);
+            }
+            if(VisualCommand(command) && effect!=null) return "Visual operation active; finish or cancel first.";
+            switch(command) {
+                case "inspect combo": case "scan": case "barrier": case "swarm": case "ascension": case "blueprint": case "echo":
+                    if(command=="ascension") t=transform;
+                    if(!t) return status="Select an object inside the active level.";
+                    if(command=="echo" && history.Count<2) return status="Scan at least two selected positions in this level first.";
+                    return StartVisual(t,command);
+                case "reach":
+                    if(effect!=null)return status="Inspection active; finish or cancel first.";
+                    if(!t || !arms || !arms.IsBound || arms.IsActive || (flight && flight.IsMoving)) return status="Reach denied: select a level target and ensure native arms are bound and idle.";
+                    if(!arms.TryReachTransform(t)) return status=arms.LastError;
+                    ownsArm=true; return status="Native original-hand reach requested; contact not yet verified.";
+                case "retract": if(!arms || !ownsArm) return status="No ability-owned arm to retract."; arms.RetractAll(); ownsArm=false; return status="Retraction requested.";
+                case "takeoff": case "fly": case "land": case "hover":
+                    if((command=="takeoff" || command=="fly") && effect!=null)return status="Inspection active; finish or cancel first.";
+                    if(!flight || (arms && arms.IsActive)) return status="Native flight unavailable or arms active.";
+                    string response;
+                    if(command=="takeoff") flight.RequestTakeoff(out response);
+                    else if(command=="fly") flight.RequestFlyToSelected(out response);
+                    else if(command=="land") flight.RequestLanding(out response);
+                    else { flight.StopMotionAndHover(); response=flight.FlightStatus; }
+                    return status=response;
+                case "inspect mission":
+                    var advisor=GetComponent<SparkEngineeringMissionAdvisor>(); return status=advisor?advisor.Inspect():"Native mission advisor unavailable.";
+                case "preview wiring":
+                    string preview; return status=SparkNativeWireAutoEngineer.TryHandleFrom(executive,"preview approved wiring plan",out preview)?preview:"Native wiring preview unavailable.";
+                case "library": return status=executive.Hologram ? executive.Hologram.DescribeLibrary() : "Hologram library unavailable.";
+                case "zoom": case "isolate": case "reset view": case "clear hologram":
+                    var h=executive.Hologram; if(!h) return status="Hologram unavailable.";
+                    if(command=="zoom") h.Zoom(1.25f); else if(command=="isolate") h.ToggleIsolation(); else if(command=="reset view") h.ResetView(); else h.Clear();
+                    return status="Native teaching hologram command sent.";
+                default:
+                    if(command.StartsWith("show ",StringComparison.Ordinal) && executive.Hologram) { string description; return status=executive.Hologram.Show(command.Substring(5),out description) ? description : "Unknown authored model."; }
+                    return status="Unsupported ability. No action performed. Use spark ability status.";
+            }
+        }
+        public void ObserveSelection() {
+            var current=Selected();
+            if((jobs.Count>0 || queueRunner!=null) && current!=queueTarget){CancelOwned();status="Queue cleared: selection changed.";}
+            if(queueRunner!=null || jobs.Count>0)return;
+            if((effect!=null && activeTarget==current) || (pending!=null && pendingTarget==current))return;
+            StopPending();
+            if(effect!=null && activeMode!="ascension"){investigating=false;Trace("Stopped: selection changed");StopCoroutine(effect);effect=null;ClearVisual();stage="CANCELLED";activeMode="";activeTarget=null;progress=0;}
+            if(!Allowed)return;
+            var t=Selected(); if(!t)return;
+            if(assisted){status="Suggested: "+Plan(t)+" for "+t.name;return;}
+            if(!automatic || effect!=null)return;
+            pendingTarget=t;activeTarget=t;progress=0;stage="QUEUED";Trace("Queued inspection for "+t.name);pending=StartCoroutine(AutoInspect());
+        }
+        IEnumerator AutoInspect(){
+            yield return null;
+            float deadline=Time.unscaledTime+8;
+            while(automatic && Allowed && pendingTarget && Selected()==pendingTarget && Time.unscaledTime<deadline){
+                if(!executive.IsProcessing && !executive.PlaybackActive && effect==null && Time.unscaledTime>=nextAuto){
+                    var t=pendingTarget;pending=null;pendingTarget=null;nextAuto=Time.unscaledTime+4;Trace("Auto plan validated");missionEvidence=MissionEvidence();investigating=true;StartVisual(t,Plan(t));yield break;
+                }
+                yield return null;
+            }
+            pending=null;pendingTarget=null;if(effect==null){stage="SKIPPED";activeTarget=null;Trace("Queue expired or context changed");}
+        }
+        void StopPending(){if(pending!=null){StopCoroutine(pending);pending=null;if(effect==null){stage="CANCELLED";activeTarget=null;}}pendingTarget=null;}
+        public void ResetContext() { CancelOwned(); genesisJournal.Clear(); genesisLast=null; observations.Clear(); observationLayout=null; observationManager=null; quantumLast="No completed Quantum operation.";quantumHasResult=false; history.Clear(); cognitiveHistory.Clear(); CognitiveLatest="Context reset"; lastInspection=""; lastInspectionTarget=null; missionEvidence="No mission evidence captured."; electricalEvidence="No electrical snapshot captured."; report="No inspection completed."; }
+        public void CancelOwned() {
+            StopQueue(); StopPending(); investigating=false;Trace("Cancellation requested");
+            if(effect!=null) { StopCoroutine(effect); effect=null; } ClearVisual();stage="CANCELLED";activeMode="";activeTarget=null;progress=0;
+            if(ownsArm && arms && !NativeBusy) arms.RetractAll(true); ownsArm=false;
+        }
+        void OnDisable(){ResetContext();}
+        void OnDestroy(){if(ownedMaterial) Destroy(ownedMaterial);if(shellMaterial) Destroy(shellMaterial);if(sensorMaterial)Destroy(sensorMaterial);}
+        void ClearVisual(){if(visual){visual.SetActive(false);Destroy(visual);visual=null;}}
+        Material LineMaterial(){ if(effectMaterial)return effectMaterial; if(ownedMaterial)return ownedMaterial; var shader=Shader.Find("Universal Render Pipeline/Unlit"); if(!shader)shader=Shader.Find("Sprites/Default"); if(!shader)return null; ownedMaterial=new Material(shader); if(ownedMaterial.HasProperty("_BaseColor"))ownedMaterial.SetColor("_BaseColor",new Color(.1f,.8f,1)); return ownedMaterial; }
+        string StartVisual(Transform target,string mode) {
+            if(!LineMaterial()){investigating=false;Trace("Blocked: missing effect shader");stage="BLOCKED";return status="No line shader available; assign a URP material.";}
+            if(effect!=null){StopCoroutine(effect);effect=null;} ClearVisual();
+            if(history.Count==16)history.RemoveAt(0); if(mode!="echo")history.Add(target.position);
+            StopPending();activeMode=mode;activeTarget=target;progress=0;stage="RUNNING";Trace("Executing "+mode+" for "+target.name);effect=StartCoroutine(Animate(target,mode)); return status=mode+" started. Use ability report for completed inspection evidence.";
+        }
+        LineRenderer Line(int count,float width){var go=new GameObject("Ability line");go.transform.SetParent(visual.transform,false);var l=go.AddComponent<LineRenderer>();l.sharedMaterial=LineMaterial();l.useWorldSpace=true;l.positionCount=count;l.widthMultiplier=width;l.numCapVertices=2;l.startColor=l.endColor=new Color(.12f,.85f,1,1);return l;}
+        GameObject Part(Transform parent, PrimitiveType type, Vector3 pos, Vector3 scale, Material mat){
+            var go=GameObject.CreatePrimitive(type);go.layer=2;go.transform.SetParent(parent,false);go.transform.localPosition=pos;go.transform.localScale=scale;
+            var c=go.GetComponent<Collider>();if(c){c.enabled=false;Destroy(c);}var r=go.GetComponent<Renderer>();r.sharedMaterial=mat;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;r.receiveShadows=false;return go;
+        }
+        Material Shell(){if(shellMaterial)return shellMaterial;var shader=Shader.Find("Universal Render Pipeline/Unlit");if(!shader)return LineMaterial();shellMaterial=new Material(shader);if(shellMaterial.HasProperty("_BaseColor"))shellMaterial.SetColor("_BaseColor",new Color(.16f,.25f,.32f));return shellMaterial;}
+        Material Sensor(){
+            if(sensorMaterial)return sensorMaterial;
+            sensorMaterial=new Material(LineMaterial());
+            Color tint=new Color(.10f,.90f,1f,1f);
+            if(sensorMaterial.HasProperty("_BaseColor"))sensorMaterial.SetColor("_BaseColor",tint);
+            if(sensorMaterial.HasProperty("_Color"))sensorMaterial.SetColor("_Color",tint);
+            if(sensorMaterial.HasProperty("_EmissionColor"))sensorMaterial.SetColor("_EmissionColor",tint*1.5f);
+            return sensorMaterial;
+        }
+        Renderer[] InspectableRenderers(Transform t){
+            var list=new List<Renderer>();
+            foreach(var r in t.GetComponentsInChildren<Renderer>(false))if(r && r.enabled && !(r is LineRenderer) && !(r is ParticleSystemRenderer))list.Add(r);
+            return list.ToArray();
+        }
+        GameObject Drone(int index){
+            var root=new GameObject("Titan inspection drone "+index);root.layer=2;root.transform.SetParent(visual.transform,false);
+            Part(root.transform,PrimitiveType.Sphere,Vector3.zero,Vector3.one*.25f,Shell());
+            Part(root.transform,PrimitiveType.Sphere,new Vector3(0,0,.118f),new Vector3(.16f,.09f,.08f),Sensor());
+            Part(root.transform,PrimitiveType.Cylinder,new Vector3(-.145f,0,0),new Vector3(.055f,.025f,.055f),Sensor());
+            Part(root.transform,PrimitiveType.Cylinder,new Vector3(.145f,0,0),new Vector3(.055f,.025f,.055f),Sensor());
+            Part(root.transform,PrimitiveType.Sphere,new Vector3(0,-.108f,0),new Vector3(.10f,.055f,.10f),Sensor());
+            Part(root.transform,PrimitiveType.Cube,new Vector3(-.14f,0,0),new Vector3(.09f,.05f,.15f),Shell());
+            Part(root.transform,PrimitiveType.Cube,new Vector3(.14f,0,0),new Vector3(.09f,.05f,.15f),Shell());
+            var ring=Line(33,.018f);ring.sharedMaterial=Sensor();ring.transform.SetParent(root.transform,false);ring.useWorldSpace=false;
+            for(int j=0;j<33;j++){float a=j*Mathf.PI*2/32;ring.SetPosition(j,new Vector3(Mathf.Cos(a)*.19f,-.035f,Mathf.Sin(a)*.19f));}
+            return root;
+        }
+        IEnumerator Animate(Transform target,string mode){
+            yield return null;
+            visual=new GameObject("Spark OMEGA - "+mode);visual.transform.SetParent(transform,false);
+            bool combo=mode=="inspect combo";
+            bool self=mode=="ascension" && target==transform;
+            int rings=mode=="ascension"?6:mode=="barrier"?4:(mode=="scan" || combo)?3:1;
+            int samples=Application.isMobilePlatform?32:64;
+            var lines=new LineRenderer[rings];for(int i=0;i<rings;i++)lines[i]=Line(mode=="blueprint"?16:mode=="echo"?history.Count:samples+1,.025f);
+            var renderers=InspectableRenderers(target);
+            var drones=new GameObject[(mode=="swarm" || combo)?Mathf.Clamp(swarmCount,1,Application.isMobilePlatform?3:6):0];
+            var beams=new LineRenderer[drones.Length];for(int i=0;i<drones.Length;i++){drones[i]=Drone(i);drones[i].transform.position=transform.position+Vector3.up*.15f;beams[i]=Line(2,.025f);beams[i].sharedMaterial=Sensor();drones[i].SetActive(!combo);beams[i].enabled=!combo;}
+            var inspected=new HashSet<Renderer>();
+            int[] path={0,1,3,2,0,4,5,1,5,7,3,7,6,2,6,4};
+            float elapsed=0;bool completed=false;
+            float duration=Mathf.Max(effectSeconds,mode=="swarm"?8:5)*(combo?2:1);
+            while(elapsed<duration && target && target.gameObject.activeInHierarchy && Allowed && (self || Selected()==target) && (queueRunner==null || QueueContextValid())){
+                progress=Mathf.Clamp01(elapsed/duration);bool scanning=mode=="scan" || (combo && progress<.5f);stage=combo?(scanning?"SCAN 1/2":"SWARM 2/2"):"RUNNING";
+                Bounds b=new Bounds(target.position,Vector3.one*.3f);bool found=false;
+                foreach(var r in renderers){if(!r || !r.enabled || r is LineRenderer || r is ParticleSystemRenderer)continue;if(!found){b=r.bounds;found=true;}else b.Encapsulate(r.bounds);}
+                Vector3 center=b.center;float radius=Mathf.Clamp(b.extents.magnitude,.25f,5f);
+                for(int i=0;i<rings;i++){
+                    var l=lines[i];l.widthMultiplier=Mathf.Clamp(radius*.035f,.018f,.075f);
+                    if(mode=="echo"){for(int j=0;j<history.Count;j++)l.SetPosition(j,history[j]);continue;}
+                    if(mode=="blueprint"){Vector3 e=b.extents;for(int j=0;j<16;j++){int k=path[j];l.SetPosition(j,center+new Vector3((k&1)==0?-e.x:e.x,(k&2)==0?-e.y:e.y,(k&4)==0?-e.z:e.z));}continue;}
+                    float phase=elapsed*1.8f+i*2.094f;float size=radius*(1.15f+.13f*Mathf.Sin(phase));
+                    for(int j=0;j<=samples;j++){float a=j*Mathf.PI*2/samples;Vector3 p=new Vector3(Mathf.Cos(a)*size,0,Mathf.Sin(a)*size);if(scanning)p.y=Mathf.Lerp(-radius,radius,Mathf.Repeat(elapsed*.55f+i*.33f,1));else p=Quaternion.Euler(i*43,phase*35,i*28)*p;l.SetPosition(j,center+p);}
+                }
+                bool recalling=drones.Length>0 && !scanning && progress>.86f;
+                if(recalling)stage=combo?"RECALL 2/2":"RECALL";
+                for(int i=0;i<drones.Length;i++){
+                    if(combo && scanning)continue;
+                    if(recalling && !drones[i].activeSelf)continue;
+                    if(!drones[i].activeSelf){drones[i].SetActive(true);beams[i].enabled=true;drones[i].transform.position=transform.position+Vector3.up*.15f;}
+                    float angle=elapsed*.85f+i*Mathf.PI*2/drones.Length;
+                    int index=renderers.Length==0?0:((int)(elapsed*2)*drones.Length+i)%renderers.Length;
+                    Renderer item=renderers.Length>0?renderers[index]:null;
+                    Vector3 point=item?item.bounds.center:center;
+                    Vector3 desired=point+new Vector3(Mathf.Cos(angle),.65f,Mathf.Sin(angle))*Mathf.Max(radius*.65f,.35f);
+                    var drone=drones[i].transform;
+                    if(recalling){
+                        beams[i].enabled=false;
+                        Vector3 dock=transform.position+Vector3.up*.15f;
+                        drone.position=Vector3.MoveTowards(drone.position,dock,Mathf.Max(4f,Vector3.Distance(drone.position,dock)/Mathf.Max(.05f,duration-elapsed))*Time.unscaledDeltaTime);
+                        if(Vector3.Distance(drone.position,dock)<.08f)drones[i].SetActive(false);
+                        continue;
+                    }
+                    drone.position=Vector3.MoveTowards(drone.position,desired,4*Time.unscaledDeltaTime);
+                    if((point-drone.position).sqrMagnitude>.0001f)drone.rotation=Quaternion.LookRotation(point-drone.position);
+                    beams[i].SetPosition(0,drone.position);beams[i].SetPosition(1,point);
+                    if(item && item.enabled && item.gameObject.activeInHierarchy && Vector3.Distance(drone.position,desired)<.15f)inspected.Add(item);
+                }
+                elapsed+=Time.unscaledDeltaTime;yield return null;
+            }
+            completed=elapsed>=duration && target && Allowed && (self || Selected()==target) && (queueRunner==null || QueueContextValid());
+            if(completed && (mode=="scan" || mode=="swarm" || mode=="blueprint" || combo))report=mode+" completed for "+target.name+"; eligible renderers: "+renderers.Length+"; swarm inspected renderers: "+inspected.Count+". Geometry observation only; no electrical measurements inferred.";
+            if(completed && (mode=="scan" || mode=="swarm" || mode=="blueprint" || combo)){
+                lastInspection=mode;lastInspectionTarget=target;
+                missionEvidence=MissionEvidence();electricalEvidence=ElectricalEvidence(target);
+                if(ObservationContext(out var observedManager,out var observedLayout) && CaptureObservation(observedManager,observedLayout,target)!=null) Trace("Recorded native snapshot for "+target.name);
+            }
+            investigating=false;Trace(completed?"Completed "+mode:"Stopped by context guard");
+            ClearVisual();effect=null;stage=completed?"COMPLETED":"STOPPED";progress=completed?1:0;activeMode="";activeTarget=null;status=completed?mode+" finished.":mode+" stopped by context guard.";
+        }
+    }
+}

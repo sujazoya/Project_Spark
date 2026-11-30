@@ -1003,6 +1003,8 @@ namespace ProjectSpark.SparkV5.Pro
             trackedSelected = target;
             Func<bool> stillValid = () => IsSafeToFly() && executive.ActiveLevelManager == manager &&
                 target && target.gameObject.activeInHierarchy &&
+                executive.ActiveSelectionController && executive.ActiveSelectionController.SelectedObject &&
+                executive.ActiveSelectionController.SelectedObject.transform == target &&
                 SparkAILevelContext.Capture(manager).Layout == level.Layout;
             manualAction = StartCoroutine(ManualFlyToSelected(target, shoulder, reach, stillValid));
             response = "Spark is flying toward the selected active-level object. No circuit edits.";
@@ -1011,7 +1013,18 @@ namespace ProjectSpark.SparkV5.Pro
         private IEnumerator ManualFlyToSelected(Transform target, Transform shoulder, float reach, Func<bool> valid)
         {
             yield return null;
-            yield return FlyToArmReach(target, shoulder, reach, valid);
+            var origin = airborne ? new FlightPose(home, homeRotation) : CurrentPose;
+            string ReturnBlocker(Vector3 position, Quaternion rotation)
+            {
+                // A manual hover uses the animated idle rig. Keep it upright rather than
+                // accepting a banked contact pose intended for a native wiring action.
+                if (Vector3.Dot(rotation * Vector3.up, workspace.Up) < .94f)
+                    return "Manual hover requires an upright body pose.";
+                var candidate = new FlightPose(position, rotation);
+                return TryApproachRoute(candidate, origin, out _, out string obstacle)
+                    ? null : "Return corridor: " + obstacle;
+            }
+            yield return FlyToArmReach(target, shoulder, reach, valid, recoveryBlocker: ReturnBlocker);
             manualAction = null;
         }
 
@@ -1033,13 +1046,21 @@ namespace ProjectSpark.SparkV5.Pro
             if (!RefreshWorkspace(false)) { manualAction = null; yield break; }
             CaptureBody();
             var landing = new FlightPose(home, homeRotation);
-            if (!TryCruiseRoute(CurrentPose, landing, selectedRoute, out string obstacle))
+            float started = Time.realtimeSinceStartup;
+            bool routeReady = TryApproachRoute(CurrentPose, landing, out int count, out string obstacle);
+            if (!routeReady)
+            {
+                yield return RiseToSafeHover(IsSafeToFly);
+                routeReady = TryApproachRoute(CurrentPose, landing, out count, out obstacle);
+            }
+            if (!routeReady)
             {
                 Fail("Landing corridor is blocked by " + obstacle + ". Spark remains hovering.");
                 manualAction = null;
                 yield break;
             }
-            yield return Follow(selectedRoute, selectedRoute.Length, IsSafeToFly);
+            Array.Copy(trialRoute, selectedRoute, count);
+            yield return Follow(selectedRoute, count, IsSafeToFly, approachStarted: started);
             if (string.IsNullOrEmpty(lastError) && groundAgent && agentWasEnabled)
             {
                 var filter = new NavMeshQueryFilter { agentTypeID = groundAgent.agentTypeID, areaMask = groundAgent.areaMask };

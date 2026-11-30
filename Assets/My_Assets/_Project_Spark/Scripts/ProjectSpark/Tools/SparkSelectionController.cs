@@ -138,6 +138,37 @@ namespace ProjectSpark.Gameplay
             ClearSelection();
         }
 
+        internal static void RegisterLayoutTargets(SparkLevelLayout layout)
+        {
+            if (!layout || !layout.gameObject.activeInHierarchy) return;
+
+            foreach (var item in layout.GetComponentsInChildren<SparkElectronicObject>(true))
+            {
+                if (!item || item.GetComponentInParent<SparkLevelLayout>(true) != layout ||
+                    item.GetComponentInChildren<SparkSelectable>(true)) continue;
+                item.gameObject.AddComponent<SparkSelectable>();
+            }
+        }
+
+        public bool SelectLayoutTarget(SparkLevelLayout layout, Component target)
+        {
+            if (!isActiveAndEnabled || !layout || !target || !target.gameObject.activeInHierarchy ||
+                target.GetComponentInParent<SparkLevelLayout>() != layout) return false;
+
+            if (target is SparkTerminal terminal)
+            {
+                bool owned = terminal.Owner && terminal.Owner.GetComponentInParent<SparkLevelLayout>() == layout;
+                if (!owned && !(layout.SceneBindings && layout.SceneBindings.TryGetTerminalId(terminal, out _))) return false;
+            }
+            else if (!(target is SparkElectronicObject)) return false;
+
+            var selectable = target.GetComponent<SparkSelectable>();
+            if (!selectable) selectable = target.gameObject.AddComponent<SparkSelectable>();
+            if (!selectable.isActiveAndEnabled) return false;
+            Select(selectable);
+            return true;
+        }
+
 
         // ============================================================
         // CAMERA
@@ -319,6 +350,7 @@ namespace ProjectSpark.Gameplay
 
             if (previous != null)
             {
+                previous.Disabled -= ClearDisabledSelection;
                 previous.SetSelected(false);
             }
 
@@ -331,6 +363,7 @@ namespace ProjectSpark.Gameplay
                 selectable;
 
             selectedObject.SetSelected(true);
+            selectedObject.Disabled += ClearDisabledSelection;
 
 
             // --------------------------------------------------------
@@ -363,11 +396,17 @@ namespace ProjectSpark.Gameplay
             selectedObject =
                 null;
 
+            previous.Disabled -= ClearDisabledSelection;
             previous.SetSelected(false);
 
             SelectionChanged?.Invoke(
                 previous,
                 null);
+        }
+
+        private void ClearDisabledSelection(SparkSelectable item)
+        {
+            if (ReferenceEquals(item, selectedObject)) ClearSelection();
         }
 
 

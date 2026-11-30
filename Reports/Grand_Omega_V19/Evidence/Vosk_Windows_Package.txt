@@ -1,0 +1,120 @@
+Requirement already satisfied: vosk==0.3.45 in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from -r Python/SpeechServer/requirements-windows.txt (line 1)) (0.3.45)
+Collecting PyInstaller<7,>=6
+  Downloading pyinstaller-6.22.3-py3-none-win_amd64.whl (1.5 MB)
+     ---------------------------------------- 1.5/1.5 MB 2.8 MB/s eta 0:00:00
+Requirement already satisfied: requests in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from vosk==0.3.45->-r Python/SpeechServer/requirements-windows.txt (line 1)) (2.34.2)
+Requirement already satisfied: srt in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from vosk==0.3.45->-r Python/SpeechServer/requirements-windows.txt (line 1)) (3.5.3)
+Requirement already satisfied: tqdm in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from vosk==0.3.45->-r Python/SpeechServer/requirements-windows.txt (line 1)) (4.70.1)
+Requirement already satisfied: cffi>=1.0 in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from vosk==0.3.45->-r Python/SpeechServer/requirements-windows.txt (line 1)) (2.1.1)
+Requirement already satisfied: websockets in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from vosk==0.3.45->-r Python/SpeechServer/requirements-windows.txt (line 1)) (16.1.1)
+Collecting pywin32-ctypes>=0.2.1
+  Downloading pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
+Requirement already satisfied: setuptools>=42.0.0 in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from PyInstaller<7,>=6->-r Python/SpeechServer/requirements-windows.txt (line 2)) (65.5.0)
+Collecting packaging>=22.0
+  Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Collecting altgraph
+  Downloading altgraph-0.17.5-py2.py3-none-any.whl (21 kB)
+Collecting pyinstaller-hooks-contrib>=2026.7
+  Downloading pyinstaller_hooks_contrib-2026.10-py3-none-any.whl (463 kB)
+     -------------------------------------- 463.7/463.7 kB 4.9 MB/s eta 0:00:00
+Collecting pefile>=2022.5.30
+  Downloading pefile-2024.8.26-py3-none-any.whl (74 kB)
+     ---------------------------------------- 74.8/74.8 kB 4.0 MB/s eta 0:00:00
+Requirement already satisfied: pycparser in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from cffi>=1.0->vosk==0.3.45->-r Python/SpeechServer/requirements-windows.txt (line 1)) (3.11)
+Requirement already satisfied: certifi>=2023.5.7 in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from requests->vosk==0.3.45->-r Python/SpeechServer/requirements-windows.txt (line 1)) (2026.11.20)
+Requirement already satisfied: charset_normalizer<4,>=2 in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from requests->vosk==0.3.45->-r Python/SpeechServer/requirements-windows.txt (line 1)) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from requests->vosk==0.3.45->-r Python/SpeechServer/requirements-windows.txt (line 1)) (3.20)
+Requirement already satisfied: urllib3<3,>=1.26 in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from requests->vosk==0.3.45->-r Python/SpeechServer/requirements-windows.txt (line 1)) (2.8.0)
+Requirement already satisfied: colorama in d:\project_spark_master_project\ai\speechserver\.venv\lib\site-packages (from tqdm->vosk==0.3.45->-r Python/SpeechServer/requirements-windows.txt (line 1)) (0.4.6)
+Installing collected packages: altgraph, pywin32-ctypes, pefile, packaging, pyinstaller-hooks-contrib, PyInstaller
+Successfully installed PyInstaller-6.22.3 altgraph-0.17.5 packaging-26.4 pefile-2024.8.26 pyinstaller-hooks-contrib-2026.10 pywin32-ctypes-0.2.3
+297 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+298 INFO: Python: 3.10.11
+313 INFO: Platform: Windows-10-10.0.26300-SP0
+314 INFO: Python environment: D:\Project_Spark_Master_Project\AI\SpeechServer\.venv
+314 INFO: wrote C:\Users\sujau\AppData\Local\Temp\spark-speech-package-btz4igqx\spark-stt.spec
+1199 INFO: Module search paths (PYTHONPATH):
+['D:\\Project_Spark_Master_Project\\Project_Spark',
+ 'C:\\Users\\sujau\\AppData\\Local\\Programs\\Python\\Python310\\python310.zip',
+ 'C:\\Users\\sujau\\AppData\\Local\\Programs\\Python\\Python310\\DLLs',
+ 'C:\\Users\\sujau\\AppData\\Local\\Programs\\Python\\Python310\\lib',
+ 'C:\\Users\\sujau\\AppData\\Local\\Programs\\Python\\Python310',
+ 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv',
+ 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages',
+ 'D:\\Project_Spark_Master_Project\\Project_Spark\\Python\\SpeechServer']
+1699 INFO: Appending 'binaries' from .spec
+1700 INFO: Appending 'datas' from .spec
+1702 INFO: checking Analysis
+1702 INFO: Building Analysis because Analysis-00.toc is non existent
+1702 INFO: Looking for Python shared library...
+1703 INFO: Using Python shared library: C:\Users\sujau\AppData\Local\Programs\Python\Python310\python310.dll
+1703 INFO: Running Analysis Analysis-00.toc
+1703 INFO: Target bytecode optimization level: 0
+1703 INFO: Initializing module dependency graph...
+1706 INFO: Initializing module graph hook caches...
+1740 INFO: Analyzing modules for base_library.zip ...
+2825 INFO: Processing standard module hook 'hook-heapq.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks'
+3029 INFO: Processing standard module hook 'hook-encodings.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks'
+4894 INFO: Processing standard module hook 'hook-math.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks'
+5181 INFO: Processing standard module hook 'hook-pickle.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks'
+8923 INFO: Caching module dependency graph...
+9001 INFO: Analyzing D:\Project_Spark_Master_Project\Project_Spark\Python\SpeechServer\spark_stt.py
+9699 INFO: Processing standard module hook 'hook-urllib3.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+9935 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+9938 INFO: SetuptoolsInfo: initializing cached setuptools info...
+11433 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+13269 INFO: Processing standard module hook 'hook-certifi.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+13453 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+14134 INFO: Processing standard module hook 'hook-_ctypes.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks'
+14297 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks'
+14493 INFO: Processing standard module hook 'hook-xml.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks'
+15183 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15229 INFO: Analyzing hidden import 'vosk.transcriber'
+15230 INFO: Analyzing hidden import 'vosk.transcriber.cli'
+15985 INFO: Processing standard module hook 'hook-websockets.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+17208 INFO: Processing standard module hook 'hook-platform.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks'
+17504 INFO: Processing module hooks (post-graph stage)...
+18138 INFO: Performing binary vs. data reclassification (19 entries)
+18204 INFO: Looking for ctypes DLLs
+18214 INFO: Analyzing run-time hooks ...
+18219 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18222 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18227 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+18247 INFO: Creating base_library.zip...
+18278 INFO: Looking for dynamic libraries
+19447 INFO: Extra DLL search directories (AddDllDirectory): ['D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\vosk']
+19448 INFO: Extra DLL search directories (PATH): ['D:\\Project_Spark_Master_Project\\AI\\SpeechServer\\.venv\\lib\\site-packages\\vosk']
+20586 INFO: Warnings written to C:\Users\sujau\AppData\Local\Temp\spark-speech-package-btz4igqx\build\spark-stt\warn-spark-stt.txt
+20674 INFO: Graph cross-reference written to C:\Users\sujau\AppData\Local\Temp\spark-speech-package-btz4igqx\build\spark-stt\xref-spark-stt.html
+20704 INFO: checking PYZ
+20704 INFO: Building PYZ because PYZ-00.toc is non existent
+20704 INFO: Building PYZ (ZlibArchive) C:\Users\sujau\AppData\Local\Temp\spark-speech-package-btz4igqx\build\spark-stt\PYZ-00.pyz
+20937 INFO: Building PYZ (ZlibArchive) C:\Users\sujau\AppData\Local\Temp\spark-speech-package-btz4igqx\build\spark-stt\PYZ-00.pyz completed successfully.
+20977 INFO: checking PKG
+20977 INFO: Building PKG because PKG-00.toc is non existent
+20977 INFO: Building PKG (CArchive) spark-stt.pkg
+21004 INFO: Building PKG (CArchive) spark-stt.pkg completed successfully.
+21006 INFO: Bootloader D:\Project_Spark_Master_Project\AI\SpeechServer\.venv\lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+21006 INFO: checking EXE
+21006 INFO: Building EXE because EXE-00.toc is non existent
+21006 INFO: Building EXE from EXE-00.toc
+21006 INFO: Copying bootloader EXE to C:\Users\sujau\AppData\Local\Temp\spark-speech-package-btz4igqx\build\spark-stt\spark-stt.exe
+21130 INFO: Copying icon to EXE
+21180 INFO: Copying 0 resources to EXE
+21181 INFO: Embedding manifest in EXE
+21231 INFO: Appending PKG archive to EXE
+21306 INFO: Fixing EXE headers
+21698 INFO: Building EXE from EXE-00.toc completed successfully.
+21700 INFO: checking COLLECT
+21701 INFO: Building COLLECT because COLLECT-00.toc is non existent
+21701 INFO: Building COLLECT COLLECT-00.toc
+22235 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+22237 INFO: Build complete! The results are available in: C:\Users\sujau\AppData\Local\Temp\spark-speech-package-btz4igqx\dist
+Windows voice sidecar written to D:\Project_Spark_Master_Project\AI\SpeechServer\WindowsPackage
+[2026-11-30 17:25:27.735] [piper] [info] Loaded voice in 0.5091114 second(s)
+[2026-11-30 17:25:27.755] [piper] [info] Initialized piper
+C:\Users\sujau\AppData\Local\Temp\spark-speech-test-n5gtcne2\fixture.wav
+[2026-11-30 17:25:28.154] [piper] [info] Real-time factor: 0.11341875633445944 (infer=0.3410484 sec, audio=3.0069841269841273 sec)
+[2026-11-30 17:25:28.154] [piper] [info] Terminated piper
+PASS packaged Windows sidecar: 'hello spark please show me the voltage across the resistor'; confidence 1.00
+PASS owned sidecar shut down.

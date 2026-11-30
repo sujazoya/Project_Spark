@@ -258,6 +258,7 @@ namespace ProjectSpark.Gameplay
                         return false;
                     }
 
+                    if (Application.isPlaying) SparkSelectionController.RegisterLayoutTargets(candidate);
                     LayoutLoaded?.Invoke(candidate);
 
                     if (debugLogging)

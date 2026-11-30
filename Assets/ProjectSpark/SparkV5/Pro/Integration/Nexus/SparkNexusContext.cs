@@ -164,7 +164,17 @@ namespace ProjectSpark.SparkV5.Pro
 
         public void Focus(Component target)
         {
+            Tick();
+            if (!target || !target.gameObject.activeInHierarchy || !layout || !target.transform.IsChildOf(layout)) return;
+            if (loader && selection && selection.SelectLayoutTarget(loader.ActiveLayout, target))
+            {
+                focus = null;
+                Mark();
+                Tick();
+                return;
+            }
             if (focus == target) return;
+            if (selection) selection.ClearSelection();
             focus = target; dirty = true;
         }
 

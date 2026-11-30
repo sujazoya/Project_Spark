@@ -21,8 +21,9 @@ MonoBehaviour:
     chapterOpen: 1
     id: LEVEL_01
     title: LIGHT THE BULB
-    description: POWER SSUPPLY POSETIVE TO LED ANODE. AND POWER SUPPLY NEGATIVE TO
-      LED CATHHODE. LIGHT SHOULD BE ON
+    description: Connect supply positive to the fixed 150 ohm resistor input, the
+      resistor output to the LED anode, and the LED cathode to supply negative. Turn
+      the supply on after wiring to light the LED.
     conditions: Complete all configured objectives. A closed return path is required.
       Level minimum 0.01 V. Source shorts block completion. Target shorts block completion.
       Failure mode ShortCircuit.
@@ -35,6 +36,7 @@ MonoBehaviour:
     - "LED. LED BULB\n Connection pair LED_Anode and LED_Cathode."
     equipment: []
     concepts:
+    - Ohm law
     - Polarity
     teachingResources: []
     targets:
@@ -109,7 +111,8 @@ MonoBehaviour:
     concepts:
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
     targets:
     - id: led
       title: LED operates
@@ -159,7 +162,9 @@ MonoBehaviour:
     concepts:
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: led_operates
       title: LED operates
@@ -304,7 +309,8 @@ MonoBehaviour:
     concepts:
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
     targets:
     - id: led_1_on
       title: LED 1 On
@@ -381,7 +387,8 @@ MonoBehaviour:
     equipment: []
     concepts:
     - Ohm law
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
     targets:
     - id: complete_voltage_civider_circuit
       title: Complete Voltage Divider Circuit
@@ -450,7 +457,8 @@ MonoBehaviour:
     equipment: []
     concepts:
     - Ohm law
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
     targets:
     - id: complete_voltage_civider_circuit
       title: Complete Voltage Divider Circuit
@@ -520,7 +528,8 @@ MonoBehaviour:
     equipment: []
     concepts:
     - Ohm law
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
     targets:
     - id: stable_binding_for_fixed_R1
       title: stable binding for fixed R1
@@ -590,7 +599,8 @@ MonoBehaviour:
     concepts:
     - Ohm law
     - Measurement
-    teachingResources: []
+    teachingResources:
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: bridge_r1_conducting
       title: R1 Conducting
@@ -658,7 +668,9 @@ MonoBehaviour:
     concepts:
     - Closed path
     - Ohm law
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: distribution_r1_conducting
       title: R1 Branch Conducting
@@ -731,7 +743,8 @@ MonoBehaviour:
     - Closed path
     - Ohm law
     - Measurement
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
     targets:
     - id: series_parallel_r1_conducting
       title: R1 Parallel Branch Conducting
@@ -804,7 +817,9 @@ MonoBehaviour:
     - Closed path
     - Ohm law
     - Measurement
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: loaded_divider_r1_conducting
       title: R1 Series Resistor Conducting
@@ -878,7 +893,9 @@ MonoBehaviour:
     - Ohm law
     - Polarity
     - Measurement
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: led14_led_conducting
       title: LED Conducting
@@ -960,7 +977,10 @@ MonoBehaviour:
     - Closed path
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - e4a5486ad172a074cbb983eabba7b2c3
+    - 3ff4d28986d0c9746ae6028627eaeac9
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: level15_red_led_conducting
       title: Red LED Conducting
@@ -1050,7 +1070,8 @@ MonoBehaviour:
     concepts:
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: level16_red_led_conducting
       title: Red LED Conducting
@@ -1134,7 +1155,8 @@ MonoBehaviour:
     concepts:
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: level17_red_led_conducting
       title: Red LED Conducting
@@ -1218,7 +1240,8 @@ MonoBehaviour:
     - Closed path
     - Ohm law
     - Measurement
-    teachingResources: []
+    teachingResources:
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: level18_output_voltage
       title: Output Voltage ~2.94 V
@@ -1304,7 +1327,8 @@ MonoBehaviour:
     - Closed path
     - Ohm law
     - Measurement
-    teachingResources: []
+    teachingResources:
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: level19_loaded_output_voltage
       title: Loaded Output Voltage ~2.46 V
@@ -1393,7 +1417,8 @@ MonoBehaviour:
     concepts:
     - Ohm law
     - Measurement
-    teachingResources: []
+    teachingResources:
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: level20_bridge_balance
       title: Bridge Balance (MID A - MID B)
@@ -1528,7 +1553,8 @@ MonoBehaviour:
     concepts:
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
     targets:
     - id: level22_supply
       title: 5 V Supply
@@ -1604,7 +1630,9 @@ MonoBehaviour:
     concepts:
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - e4a5486ad172a074cbb983eabba7b2c3
+    - 3ff4d28986d0c9746ae6028627eaeac9
     targets:
     - id: level23_supply
       title: 5 V Supply
@@ -1694,7 +1722,8 @@ MonoBehaviour:
     concepts:
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
     targets:
     - id: level24_supply
       title: 5 V Supply
@@ -1784,7 +1813,10 @@ MonoBehaviour:
     - Closed path
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - 69cae2ebf6a4c8844b822ee2f1277b20
+    - 3ff4d28986d0c9746ae6028627eaeac9
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: level25_supply
       title: 5 V Supply
@@ -1867,7 +1899,9 @@ MonoBehaviour:
     - Closed path
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - e4a5486ad172a074cbb983eabba7b2c3
+    - 3ff4d28986d0c9746ae6028627eaeac9
     targets:
     - id: level26_supply
       title: 5 V Bridge Supply
@@ -1958,7 +1992,8 @@ MonoBehaviour:
     - Ohm law
     - Polarity
     - Rail qualification
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
     targets:
     - id: level27_supply
       title: Stable 5 V Supply
@@ -2055,7 +2090,9 @@ MonoBehaviour:
     - Closed path
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - 3ff4d28986d0c9746ae6028627eaeac9
+    - 0de2525cbe650c24184cea5c866ce729
     targets:
     - id: level28_supply
       title: 5 V Supply Available
@@ -2151,7 +2188,8 @@ MonoBehaviour:
     - Closed path
     - Ohm law
     - Polarity
-    teachingResources: []
+    teachingResources:
+    - 69cae2ebf6a4c8844b822ee2f1277b20
     targets:
     - id: level29_auto_0
       title: Correct automatic-backup circuit
@@ -10205,7 +10243,8 @@ MonoBehaviour:
     - Closed path
     - Measurement
     - Timing and interlocks
-    teachingResources: []
+    teachingResources:
+    - 69cae2ebf6a4c8844b822ee2f1277b20
     targets:
     - id: l118_1
       title: Assemble 236 TSX-26 footprints
@@ -10295,7 +10334,8 @@ MonoBehaviour:
     concepts:
     - Closed path
     - Measurement
-    teachingResources: []
+    teachingResources:
+    - 69cae2ebf6a4c8844b822ee2f1277b20
     targets:
     - id: l119_1
       title: Assemble 248 motion-drive footprints
@@ -10386,7 +10426,8 @@ MonoBehaviour:
     concepts:
     - Closed path
     - Measurement
-    teachingResources: []
+    teachingResources:
+    - 69cae2ebf6a4c8844b822ee2f1277b20
     targets:
     - id: l120_1
       title: Assemble 264 robotics footprints
@@ -10474,7 +10515,8 @@ MonoBehaviour:
     equipment: []
     concepts:
     - Measurement
-    teachingResources: []
+    teachingResources:
+    - 69cae2ebf6a4c8844b822ee2f1277b20
     targets:
     - id: l121_1
       title: Assemble 280 perception footprints
@@ -10561,7 +10603,8 @@ MonoBehaviour:
       reconnect, requalify and explicitly reset U4.
     equipment: []
     concepts: []
-    teachingResources: []
+    teachingResources:
+    - 69cae2ebf6a4c8844b822ee2f1277b20
     targets:
     - id: l122_1
       title: Assemble 296 autonomy footprints
@@ -10651,7 +10694,8 @@ MonoBehaviour:
     - Closed path
     - Measurement
     - Timing and interlocks
-    teachingResources: []
+    teachingResources:
+    - 69cae2ebf6a4c8844b822ee2f1277b20
     targets:
     - id: l123_1
       title: Assemble 312 avionics footprints
@@ -10740,7 +10784,8 @@ MonoBehaviour:
     concepts:
     - Closed path
     - Timing and interlocks
-    teachingResources: []
+    teachingResources:
+    - 69cae2ebf6a4c8844b822ee2f1277b20
     targets:
     - id: l124_1
       title: Assemble 328 orbital avionics footprints
@@ -10829,7 +10874,8 @@ MonoBehaviour:
     - Closed path
     - Redundancy
     - Timing and interlocks
-    teachingResources: []
+    teachingResources:
+    - 69cae2ebf6a4c8844b822ee2f1277b20
     targets:
     - id: l125_1
       title: Assemble 344 deep-space communications footprints
@@ -10917,7 +10963,8 @@ MonoBehaviour:
     equipment: []
     concepts:
     - Redundancy
-    teachingResources: []
+    teachingResources:
+    - 69cae2ebf6a4c8844b822ee2f1277b20
     targets:
     - id: l126_1
       title: Assemble 360 orbital power footprints
@@ -11005,7 +11052,8 @@ MonoBehaviour:
     concepts:
     - Ohm law
     - Redundancy
-    teachingResources: []
+    teachingResources:
+    - 69cae2ebf6a4c8844b822ee2f1277b20
     targets:
     - id: l127_1
       title: Assemble 376 thermal-control footprints
@@ -11332,8 +11380,9 @@ MonoBehaviour:
     name: LIGHT THE BULB
     guid: 64a97c3041cca0b4eb8e078632d99a80
     path: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_01/Level_01_Layout/Level_01.asset
-    summary: POWER SSUPPLY POSETIVE TO LED ANODE. AND POWER SUPPLY NEGATIVE TO LED
-      CATHHODE. LIGHT SHOULD BE ON
+    summary: Connect supply positive to the fixed 150 ohm resistor input, the resistor
+      output to the LED anode, and the LED cathode to supply negative. Turn the supply
+      on after wiring to light the LED.
   - kind: SparkLevelDefinition
     name: LIGHT THE BULB
     guid: a3bff753f4100dc44a5bf10b3b9fa418
@@ -12215,6 +12264,51 @@ MonoBehaviour:
     path: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/LearningPathAssessments/assessment_03_safety.asset
     summary: Test resistance heating, power, short-circuit concepts, solver reference
       signs and verified safe operation.
+  - kind: SparkVisualLesson
+    name: Circuit Fundamentals
+    guid: b39d802adf475bb4d8ec150a8418288c
+    path: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/LessonLibraryLessons/01_circuit_basics.asset
+    summary: 
+  - kind: SparkVisualLesson
+    name: Ohm's Law
+    guid: 65a1002b01c4bc447850901434bf7624
+    path: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/LessonLibraryLessons/02_ohms_law.asset
+    summary: 
+  - kind: SparkVisualLesson
+    name: LED Polarity
+    guid: e4a5486ad172a074cbb983eabba7b2c3
+    path: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/LessonLibraryLessons/03_led_polarity.asset
+    summary: 
+  - kind: SparkVisualLesson
+    name: Switches & Open Circuits
+    guid: 69cae2ebf6a4c8844b822ee2f1277b20
+    path: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/LessonLibraryLessons/04_switches.asset
+    summary: 
+  - kind: SparkVisualLesson
+    name: Resistor Color Bands
+    guid: 54133fbd892966748b0079d264fd90f3
+    path: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/LessonLibraryLessons/05_resistor_bands.asset
+    summary: 
+  - kind: SparkVisualLesson
+    name: Designing for Safe Current
+    guid: 3ff4d28986d0c9746ae6028627eaeac9
+    path: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/LessonLibraryLessons/06_current_limits.asset
+    summary: 
+  - kind: SparkVisualLesson
+    name: Resistor Power & Heating
+    guid: 0de2525cbe650c24184cea5c866ce729
+    path: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/LessonLibraryLessons/07_power_heat.asset
+    summary: 
+  - kind: SparkVisualLesson
+    name: Short Circuit Diagnosis
+    guid: f823516699b03d842b40bffed0f5d396
+    path: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/LessonLibraryLessons/08_short_circuits.asset
+    summary: 
+  - kind: SparkVisualLesson
+    name: Systematic Circuit Troubleshooting
+    guid: 6709ae36d53fa3a4eb056192b8cab1a3
+    path: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/LessonLibraryLessons/09_systematic_diagnosis.asset
+    summary: 
   - kind: SparkCampaignDefinition
     name: Basic Circuits
     guid: 4eb6fbeffe2b0824289148d1f6e33494
@@ -12319,5 +12413,5 @@ MonoBehaviour:
     path: Assets/ProjectSpark/SparkV5/Pro/Resources/SparkProTeachingLibrary.asset
     summary: 
   gaps: []
-  generatedUtc: 2026-11-27T05:23:45.1247107Z
+  generatedUtc: 2026-11-30T07:09:02.8661560Z
   motherboardQualificationSource: {fileID: 4900000, guid: a6af02c80c2a08f4cbf66b341107f05e, type: 3}

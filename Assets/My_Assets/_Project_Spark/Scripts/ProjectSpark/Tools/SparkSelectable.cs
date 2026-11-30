@@ -11,6 +11,7 @@ namespace ProjectSpark.Gameplay
     {
         [SerializeField]
         private HolographicObjectVisualState visualState;
+        internal event System.Action<SparkSelectable> Disabled;
 
         public Transform ObjectTransform
         {
@@ -25,6 +26,8 @@ namespace ProjectSpark.Gameplay
                     GetComponent<HolographicObjectVisualState>();
             }
         }
+
+        private void OnDisable() => Disabled?.Invoke(this);
 
         public void SetSelected(bool selected)
         {

@@ -11,7 +11,7 @@ using UnityEngine.UI;
 namespace ProjectSpark.SparkV5.Pro
 {
     [DisallowMultipleComponent]
-    public sealed class SparkNexusPanel : MonoBehaviour
+    public sealed partial class SparkNexusPanel : MonoBehaviour
     {
         private const float FullNavigationWidth = 620f;
         private static readonly Color Cyan = new Color32(111, 236, 255, 255);
@@ -64,27 +64,48 @@ namespace ProjectSpark.SparkV5.Pro
         private TMP_Text omegaStatus, omegaNote;
         private float nextOmegaSample;
         private GridLayoutGroup titanGrid;
-        private TMP_Text titanDetail;
+        private TMP_Text titanDetail, omniRibbon;
         private Image titanFill;
         private GameObject titanBar;
         private string titanFilter="SCIENCE";
         private RectTransform titanFilters;
+        private const int OmegaPageSize = 18;
+        private static readonly string[] OmegaReleases = { "All", "V2–V12", "V14", "V15", "V16", "V17", "V18" };
+        private TMP_InputField omegaSearch;
+        private RectTransform omegaBrowserControls;
+        private Button omegaPrevious, omegaNext, omegaFavorite;
+        private TMP_Text omegaPageLabel, omegaReleaseLabel, omegaViewLabel;
+        private int omegaPage, omegaRelease, omegaView;
+        private readonly HashSet<string> omegaFavorites = new(StringComparer.Ordinal);
+        private readonly List<string> omegaRecent = new();
         private string TitanGroup(string id){
-            if(id is "omega.scan" or "omega.swarm" or "omega.blueprint" or "omega.echo" or "omega.combo")return "SCIENCE";
+            if(id.StartsWith("omega.fusion_",StringComparison.Ordinal))return "CORE";
+            if(id.StartsWith("omega.creator_",StringComparison.Ordinal))return "SCIENCE";
+            if(id.StartsWith("omega.phoenix_",StringComparison.Ordinal))return "SCIENCE";
+            if(id.StartsWith("omega.overlord_",StringComparison.Ordinal))return "SCIENCE";
+            if(id.StartsWith("omega.motion_",StringComparison.Ordinal))return "MOTION";
+            if(id is "omega.observe_capture" or "omega.observe_compare" or "omega.observe_timeline" or "omega.observe_watch" or "omega.mission_audit" or "omega.predict_resistor" or "omega.patrol" or "omega.electrical" or "omega.scan" or "omega.swarm" or "omega.blueprint" or "omega.echo" or "omega.combo" or "omega.investigate" or "omega.repeat")return "SCIENCE";
+            if(id.StartsWith("omega.genesis_",StringComparison.Ordinal)||id.StartsWith("omega.infinity_",StringComparison.Ordinal)||id.StartsWith("omega.trans_",StringComparison.Ordinal))return "SCIENCE";
+            if(id.StartsWith("omega.queue_",StringComparison.Ordinal))return "CORE";
             if(id is "omega.reach" or "omega.retract" or "omega.takeoff" or "omega.fly" or "omega.hover" or "omega.land")return "MOTION";
-            if(id is "omega.ascension" or "omega.barrier" or "omega.library" or "omega.zoom" or "omega.isolate" or "omega.reset_view" or "omega.clear_hologram")return "HOLO";
+            if(id is "omega.deconstruct" or "omega.telekinesis_preview" or "omega.manifest_tool" or "omega.ascension" or "omega.barrier" or "omega.library" or "omega.zoom" or "omega.isolate" or "omega.reset_view" or "omega.clear_hologram")return "HOLO";
             return "CORE";
         }
         private readonly Dictionary<string, Button> titanTabs = new();
         private readonly Dictionary<Button, SparkTitanCardArt> titanArt = new();
         private void TitanLayout()
         {
-            if (!titanGrid) return;
+            if (!titanGrid || !scroll || !scroll.viewport) return;
+            // The viewport, not the grid's preferred width, is the authority.
+            float width = scroll.viewport.rect.width;
+            if (width <= 1f) return; // First layout pass has not resolved yet.
             bool on = domain == "OMEGA";
-            float w = Mathf.Max(100, content.rect.width);
-            int columns = on && w >= 340 ? 2 : 1;
-            titanGrid.constraintCount = columns;
-            titanGrid.cellSize = new Vector2((w - 5 * (columns - 1)) / columns, on ? 68 : 42);
+            float usable = Mathf.Max(1f, width - titanGrid.padding.horizontal - 1f);
+            int columns = on && usable >= 720f ? 2 : 1;
+            float cellWidth = Mathf.Max(1f, Mathf.Floor((usable - titanGrid.spacing.x * (columns - 1)) / columns));
+            Vector2 cell = new Vector2(cellWidth, on ? (columns == 1 ? 76f : 68f) : 42f);
+            if (titanGrid.constraintCount != columns) titanGrid.constraintCount = columns;
+            if ((titanGrid.cellSize - cell).sqrMagnitude > 0.01f) titanGrid.cellSize = cell;
         }
         private void PaintTitanTabs()
         {
@@ -99,6 +120,8 @@ namespace ProjectSpark.SparkV5.Pro
             {
                 var r = Rect(button.transform, "Titan vector art");
                 Stretch(r);
+                if (!r.GetComponent<CanvasRenderer>())
+                    r.gameObject.AddComponent<CanvasRenderer>();
                 art = r.gameObject.AddComponent<SparkTitanCardArt>();
                 art.raycastTarget = false;
                 r.SetAsFirstSibling();
@@ -134,17 +157,305 @@ namespace ProjectSpark.SparkV5.Pro
             if (!omegaStatus || !executive || !titanDetail || !stop) return;
             if (!omega) omega = SparkSuperAbilityDirector.Ensure(executive);
             if (!omega) return;
-            omegaStatus.gameObject.SetActive(domain == "OMEGA");
-            if (omegaNote) omegaNote.gameObject.SetActive(domain == "OMEGA");
             bool show=domain=="OMEGA";
-            titanDetail.gameObject.SetActive(show);titanBar.SetActive(show);titanFilters.gameObject.SetActive(show);PaintTitanTabs();TitanLayout();
+            if (omegaBrowserControls) omegaBrowserControls.gameObject.SetActive(show);
+            // Single persistent compact ribbon; avoid repeating status in scrolling content.
+            omegaStatus.gameObject.SetActive(false);
+            if (omegaNote) omegaNote.gameObject.SetActive(false);
+            titanDetail.gameObject.SetActive(false);titanBar.SetActive(show && omega.OmegaVisualActive);
+            if(leftTitle)leftTitle.gameObject.SetActive(!show);
+            if(instrument)instrument.gameObject.SetActive(true);
+            titanFilters.gameObject.SetActive(show);PaintTitanTabs();TitanLayout();
+            if (omniRibbon) omniRibbon.gameObject.SetActive(show);
+            LabVisibility();
             if (!show) return;
-            titanDetail.text="TITAN / "+omega.TitanStage+"  "+Mathf.RoundToInt(omega.TitanProgress*100)+"%\nTarget: "+omega.TitanTarget+"\n"+omega.TitanRecommendation;
-            titanFill.rectTransform.anchorMax=new Vector2(omega.TitanProgress,1);
+            if(omniRibbon) {
+                string line="GRAND OMEGA V19 / "+omega.OmegaMode+" / "+omega.TitanStage+" "+Mathf.RoundToInt(omega.SingularityProgress*100)+"% | "+omega.SingularityQueue+
+                    "\nSelected: "+omega.OmniscienceSelection+" | Observations "+omega.OmniscienceCount+"/12 | Experiments "+omega.GenesisCount+"/6"+
+                    "\nOperation target: "+omega.TitanTarget;
+                if(omniRibbon.text!=line)omniRibbon.text=line;
+            }
+            titanFill.rectTransform.anchorMax=new Vector2(omega.SingularityProgress,1);
             stop.interactable=omega.TitanCanCancel || workflow.Busy || (hub && hub.IsExecuting) || (executive.TryGetComponent<SparkEngineeringDeviceOperator>(out var op) && op.IsBusy);
-            string state = "OMEGA  /  " + omega.OmegaMode + "  /  " + (omega.OmegaVisualActive ? "VISUAL ACTIVE" : "STANDBY") + "\n" + omega.Status;
-            if (omegaStatus.text != state) omegaStatus.text = state;
         }
+        // Dedicated experimental lab. Existing NEXUS workflow remains the command owner.
+        private RectTransform commandBrowser, labBrowser, labStack;
+        private ScrollRect labScroll;
+        private readonly TMP_InputField[] labFields=new TMP_InputField[5];
+        private readonly RectTransform[] labParameterRows=new RectTransform[5];
+        private readonly Dictionary<string,Button> labTopologyButtons=new();
+        private readonly Dictionary<string,Button> labMetricButtons=new();
+        private string labKind="divider", labMetric="V", labSource="DRAFT", labPaintStamp="";
+        private TMP_Text labReadout,labDetail,labPlotCaption,labCommitted,labLock;
+        private Button labSolve,labPresent,labDemo,labMultiverse,labUseLast,labSave,labLoad,labForget,labHistory,labDraft;
+        private SparkGenesisPlot labPlot;
+        private SparkGenesisSchematic labSchematic;
+        private string labDraftStamp="",labDraftError="";
+        private SparkSuperAbilityDirector.GenesisView labDraftView;
+        private bool LabVisible => domain=="OMEGA" && titanFilter=="LAB";
+        private void LabVisibility(){
+            if(!labBrowser || !commandBrowser)return;
+            bool show=LabVisible;
+            if(commandBrowser.gameObject.activeSelf==show)commandBrowser.gameObject.SetActive(!show);
+            if(labBrowser.gameObject.activeSelf!=show){labBrowser.gameObject.SetActive(show);labPaintStamp="";labDraftStamp="";labDraftView=null;if(show)labScroll.verticalNormalizedPosition=1;}
+            if(show)RefreshLab();
+        }
+        private TMP_Text LabLabel(Transform parent,string text,float font,Color tint,float height){
+            var label=Label(parent,text,font,tint);label.enableWordWrapping=true;label.overflowMode=TextOverflowModes.Ellipsis;
+            var sizing=label.gameObject.AddComponent<LayoutElement>();sizing.minHeight=height;sizing.preferredHeight=height;sizing.flexibleHeight=0;return label;
+        }
+        // Third LAB view. Two synchronized plots with sampled cursor readout.
+        private bool transTab;
+        private Button transTabButton,transSolve;
+        private GameObject[] transChildren;
+        private TMP_InputField transInput;
+        private TMP_Text transStatus,transReadout,transCursor,transDetail,transAxes;
+        private SparkGenesisPlot transPlotA,transPlotB;
+        private SparkTranscendenceModels.Model transView;
+        private string transStamp="",transError="";
+        private int transIndex;
+        private void SwitchTrans(){
+            HideArchitect();
+            transTab=true;infinityTab=false;dcTabButton.image.color=Surface;infinityTabButton.image.color=Surface;transTabButton.image.color=BlueGlass;
+            foreach(var c in dcLabChildren)c.SetActive(false);foreach(var c in infinityChildren)c.SetActive(false);foreach(var c in transChildren)c.SetActive(true);
+            transStamp="";if(labScroll)labScroll.verticalNormalizedPosition=1;RefreshLab();
+        }
+        private void TransDraft(string s){transInput.SetTextWithoutNotify(s);transStamp="";transIndex=0;RefreshTrans();}
+        private string TransDraftCommand()=>string.Join(" ",transInput.text.ToLowerInvariant().Split((char[])null,StringSplitOptions.RemoveEmptyEntries));
+        private void TransSubmit(string command){if(!omega||workflow.Busy)return;string why=omega.OmegaBlocker(command);if(why.Length>0){transStatus.text=why;return;}LabSubmit(command);}
+        private SparkGenesisPlot TransGraph(string name){var p=Rect(labStack,name);var s=p.gameObject.AddComponent<LayoutElement>();s.minHeight=120;s.preferredHeight=150;p.gameObject.AddComponent<CanvasRenderer>();var plot=p.gameObject.AddComponent<SparkGenesisPlot>();plot.raycastTarget=false;return plot;}
+        private void BuildTransLab(){
+            var title=LabLabel(labStack,"TRANSCENDENCE // ENGINEERING LAB",20,Cyan,38);title.fontStyle=FontStyles.Bold;
+            LabLabel(labStack,"RLC / AC / TRANSIENT / DIODE DC  •  ISOLATED MODEL",12,Muted,36);
+            var presets=Row(labStack,46);ButtonFor(presets,"RC filter",()=>TransDraft("trans ac 1 10 100000 2 r,1,2,1000 c,2,0,1"));ButtonFor(presets,"RLC step",()=>TransDraft("trans step 5 30 2 r,1,3,100 l,3,2,100 c,2,0,10"));ButtonFor(presets,"Diode DC",()=>TransDraft("trans dc 5 2 r,1,2,330 d,2,0,0.7,1"));
+            var edit=Row(labStack,100);transInput=MakeInput(edit);transInput.GetComponent<LayoutElement>().flexibleWidth=1;transInput.characterLimit=850;transInput.lineType=TMP_InputField.LineType.MultiLineNewline;transInput.SetTextWithoutNotify("trans ac 1 10 100000 2 r,1,2,1000 c,2,0,1");transInput.onValueChanged.AddListener(_=>RefreshTrans());
+            LabLabel(labStack,"0=ground, 1=source, 2–7=internal nodes. R ohm, C uF, L mH, D forward V and dynamic ohm. Up to 16 branches. AC: V fmin fmax output; step: V duration_ms output; DC: V output. Separate branches with spaces.",12,Muted,104);
+            transStatus=LabLabel(labStack,"",12,Amber,42);
+            var actions=Row(labStack,46);transSolve=ButtonFor(actions,"Solve / record",()=>TransSubmit(TransDraftCommand()));ButtonFor(actions,"Use last",()=>{if(omega&&omega.TransLastCommand.Length>0)TransDraft(omega.TransLastCommand);});ButtonFor(actions,"Design 1 kHz",()=>TransSubmit("trans design"));
+            transReadout=LabLabel(labStack,"",15,Ink,78);transAxes=LabLabel(labStack,"",12,Cyan,70);
+            transPlotA=TransGraph("Gain or voltage");transPlotB=TransGraph("Phase or current");
+            var cursors=Row(labStack,44);ButtonFor(cursors,"Cursor −",()=>{transIndex=Math.Max(0,transIndex-1);TransCursorRead();});ButtonFor(cursors,"Cursor +",()=>{if(transView!=null)transIndex=Math.Min(transView.X.Length-1,transIndex+1);TransCursorRead();});ButtonFor(cursors,"End",()=>{if(transView!=null)transIndex=transView.X.Length-1;TransCursorRead();});transCursor=LabLabel(labStack,"",13,Cyan,66);
+            transDetail=LabLabel(labStack,"",13,Muted,180);
+            var experiments=Row(labStack,44);ButtonFor(experiments,"Research",()=>TransSubmit("trans research"));ButtonFor(experiments,"Open R1",()=>TransSubmit("trans fault open 1"));ButtonFor(experiments,"Short R1",()=>TransSubmit("trans fault short 1"));
+            var storage=Row(labStack,44);ButtonFor(storage,"Save last",()=>TransSubmit("trans save"));ButtonFor(storage,"Load",()=>TransSubmit("trans load"));ButtonFor(storage,"Report",()=>TransSubmit("trans report"));
+            var tools=Row(labStack,44);ButtonFor(tools,"Mission",()=>TransSubmit("trans mission"));ButtonFor(tools,"Self test",()=>TransSubmit("trans self test"));ButtonFor(tools,"Help",()=>TransSubmit("trans help"));
+            LabLabel(labStack,"Draft graphs are predictions. Research and finite open/short faults use the last recorded model and do not change it. The cursor reports a sampled point, not an interpolated measurement. Save replaces one local slot. No native circuit writes.",12,Muted,90);
+        }
+        private void TransCursorRead(){if(transView==null){transCursor.text="No valid sample";return;}var v=transView;int i=Math.Max(0,Math.Min(transIndex,v.X.Length-1));transIndex=i;double x=v.Kind=="ac"?Math.Pow(10,v.X[i]):v.X[i];transCursor.text=FormattableString.Invariant($"SAMPLE {i+1}/{v.X.Length} | {x:G5} {(v.Kind=="ac"?"Hz":v.Kind=="step"?"ms":"point")}\n{v.First}: {v.A[i]:G6}\n{v.Second}: {v.B[i]:G6}");transPlotA.SetCursor(i);transPlotB.SetCursor(i);}
+        private void RefreshTrans(){
+            if(!LabVisible||!transTab||!omega||!transInput)return;
+            string command=TransDraftCommand(),lockReason=omega.GenesisLabLock,key=command+"|"+lockReason;
+            string blocker=omega.OmegaBlocker(command);transStatus.text=blocker.Length>0?blocker:"READY / Isolated engineering draft";
+            if(transStamp!=key){transStamp=key;omega.TransPreview(command,out transView,out transError);var v=transView;
+                if(v==null){transPlotA.SetData(null,null,false);transPlotB.SetData(null,null,false);transReadout.text=transError;transAxes.text="";transDetail.text="";}
+                else{transReadout.text="DRAFT / "+v.Summary;transAxes.text=v.Axis+"\nA: "+v.First+"\nB: "+v.Second;transPlotA.SetData(v.X,v.A,true);transPlotB.SetData(v.X,v.B,true);transDetail.text=v.Detail;}
+                TransCursorRead();
+            }
+            if(transView==null&&lockReason.Length==0)transStatus.text=transError;
+            transSolve.interactable=!workflow.Busy&&blocker.Length==0&&transView!=null;
+        }
+
+        // INFINITY is a second view in the existing scrollable LAB, not a separate window.
+        private bool infinityTab;
+        private GameObject[] dcLabChildren,infinityChildren;
+        private Button infinityTabButton,dcTabButton,infinitySolve,infinityResearch,infinitySave,infinityLoad,infinityLibrary,infinityClear;
+        private readonly Dictionary<string,Button> infinityKinds=new();
+        private readonly Dictionary<string,Button> infinityMetrics=new();
+        private readonly TMP_InputField[] infinityFields=new TMP_InputField[5];
+        private readonly TMP_Text[] infinityLabels=new TMP_Text[5];
+        private readonly RectTransform[] infinityRows=new RectTransform[5];
+        private TMP_InputField infinityNet,infinitySlot;
+        private RectTransform infinityNetRow;
+        private TMP_Text infinityStatus,infinityReadout,infinityCaption,infinityDetail,infinityCommitted;
+        private SparkGenesisPlot infinityPlot;
+        private string infinityKind="rc",infinityMetric="V",infinityStamp="",infinityError="";
+        private SparkInfinityModels.View infinityView;
+        private void SwitchInfinity(bool on){
+            HideArchitect();
+            transTab=false;if(transTabButton)transTabButton.image.color=Surface;if(transChildren!=null)foreach(var c in transChildren)c.SetActive(false);
+            infinityTab=on;dcTabButton.image.color=on?Surface:BlueGlass;infinityTabButton.image.color=on?BlueGlass:Surface;
+            if(dcLabChildren!=null)foreach(var c in dcLabChildren)c.SetActive(!on);
+            if(infinityChildren!=null)foreach(var c in infinityChildren)c.SetActive(on);
+            if(on)InfinityInputs();else UpdateLabTopology();
+            if(labScroll)labScroll.verticalNormalizedPosition=1;
+            RefreshLab();
+        }
+        private GameObject[] LabChildren(int from){var result=new List<GameObject>();for(int i=from;i<labStack.childCount;i++)result.Add(labStack.GetChild(i).gameObject);return result.ToArray();}
+        private void BuildInfinityLab(){
+            var title=LabLabel(labStack,"INFINITY // RESEARCH LAB",20,Cyan,32);title.fontStyle=FontStyles.Bold;
+            LabLabel(labStack,"Analytical models / Isolated DC and transients. Not live measurements.",12,Muted,34);
+            foreach(var group in new[]{new[]{"rc","rcdecay","rl","rldecay"},new[]{"diode","led","bjt","network"}}){var row=Row(labStack,44);foreach(string kind in group){string k=kind;string name=k=="rcdecay"?"RC decay":k=="rldecay"?"RL decay":k=="network"?"Network":k.ToUpperInvariant();infinityKinds.Add(k,ButtonFor(row,name,()=>{infinityKind=k;InfinityDefaults();InfinityInputs();RefreshInfinity();}));}}
+            for(int i=0;i<5;i++){var row=Row(labStack,42);infinityRows[i]=row;var label=LabLabel(row,"",13,Muted,38);label.GetComponent<LayoutElement>().preferredWidth=122;infinityLabels[i]=label;var field=MakeInput(row);field.GetComponent<LayoutElement>().flexibleWidth=1;field.characterLimit=24;field.SetTextWithoutNotify("0");field.onValueChanged.AddListener(_=>RefreshInfinity());infinityFields[i]=field;}
+            infinityNetRow=Row(labStack,76);var net=MakeInput(infinityNetRow);net.GetComponent<LayoutElement>().flexibleWidth=1;net.characterLimit=500;net.lineType=TMP_InputField.LineType.MultiLineNewline;net.SetTextWithoutNotify("1,2,330 2,0,470");((TMP_Text)net.placeholder).text="A,B,ohm per branch";net.onValueChanged.AddListener(_=>RefreshInfinity());infinityNet=net;
+            infinityStatus=LabLabel(labStack,"",12,Amber,38);
+            var action=Row(labStack,46);infinitySolve=ButtonFor(action,"Solve / record",()=>InfinitySubmit(InfinityDraft()));infinityResearch=ButtonFor(action,"Auto research",()=>InfinitySubmit("infinity research"));
+            infinityReadout=LabLabel(labStack,"",15,Ink,68);
+            infinityCommitted=LabLabel(labStack,"",12,Cyan,46);
+            var metric=Row(labStack,44);foreach(string m in new[]{"V","I","P"}){string key=m;infinityMetrics.Add(key,ButtonFor(metric,key=="V"?"Voltage":key=="I"?"Current":"Power",()=>{infinityMetric=key;infinityStamp="";RefreshInfinity();}));}
+            infinityCaption=LabLabel(labStack,"",12,Cyan,54);
+            var plot=Rect(labStack,"INFINITY analytical plot");var size=plot.gameObject.AddComponent<LayoutElement>();size.minHeight=150;size.preferredHeight=200;plot.gameObject.AddComponent<CanvasRenderer>();infinityPlot=plot.gameObject.AddComponent<SparkGenesisPlot>();infinityPlot.raycastTarget=false;
+            infinityDetail=LabLabel(labStack,"",13,Muted,245);
+            var storage=Row(labStack,46);infinitySave=ButtonFor(storage,"Save last",()=>InfinitySubmit("infinity save"));infinityLibrary=ButtonFor(storage,"Library",()=>InfinitySubmit("infinity library"));infinityClear=ButtonFor(storage,"Clear saved",()=>InfinitySubmit("infinity clear"));
+            var load=Row(labStack,42);infinitySlot=MakeInput(load);infinitySlot.characterLimit=1;infinitySlot.contentType=TMP_InputField.ContentType.IntegerNumber;infinitySlot.SetTextWithoutNotify("1");infinitySlot.GetComponent<LayoutElement>().flexibleWidth=1;infinityLoad=ButtonFor(load,"Load slot 1–8",()=>{if(int.TryParse(infinitySlot.text,out int n)&&n>=1&&n<=8)InfinitySubmit(n==1?"infinity load":"infinity load "+n);});
+            var tools=Row(labStack,44);ButtonFor(tools,"Use last",InfinityUseLast);ButtonFor(tools,"Self test",()=>InfinitySubmit("infinity self test"));ButtonFor(tools,"Help",()=>InfinitySubmit("infinity help"));
+            LabLabel(labStack,"Library: 8 local models, newest first; no automatic overwrite. Load re-solves the model. Auto research compares three parameter cases and reports them via Spark Live. For freeform: 0=ground, 1=source, 2–7=unknown nodes, max 16 resistors.",12,Muted,95);
+            InfinityDefaults();InfinityInputs();
+        }
+        private void InfinityUseLast(){
+            if(!omega)return;var tokens=omega.InfinityLastCommand.Split(' ');if(tokens.Length<3||!infinityKinds.ContainsKey(tokens[1]))return;
+            infinityKind=tokens[1];InfinityDefaults();
+            if(infinityKind=="network"){infinityFields[0].SetTextWithoutNotify(tokens[2]);infinityNet.SetTextWithoutNotify(string.Join(" ",tokens.Skip(3)));}
+            else for(int i=0;i<tokens.Length-2&&i<5;i++)infinityFields[i].SetTextWithoutNotify(tokens[i+2]);
+            InfinityInputs();RefreshInfinity();
+        }
+        private void InfinityDefaults(){
+            string[] p=infinityKind.StartsWith("rc")?new[]{"5","1000","100","500"}:infinityKind.StartsWith("rl")?new[]{"5","100","100","5"}:infinityKind=="bjt"?new[]{"5","1000","10000","100","5"}:infinityKind=="network"?new[]{"5"}:new[]{"5","330",infinityKind=="led"?"2":"0.7","1"};
+            for(int i=0;i<5;i++)infinityFields[i].SetTextWithoutNotify(i<p.Length?p[i]:"");infinityMetric="V";infinityStamp="";
+        }
+        private void InfinityInputs(){
+            string[] labels=infinityKind.StartsWith("rc")?new[]{"Step / initial V","R (ohm)","C (uF)","Duration (ms)"}:infinityKind.StartsWith("rl")?new[]{"Step / initial V","R (ohm)","L (mH)","Duration (ms)"}:infinityKind=="bjt"?new[]{"Vcc (V)","Rc (ohm)","Rb (ohm)","Beta","Drive (V)"}:infinityKind=="network"?new[]{"Source (V)"}:new[]{"Max source V","R (ohm)","Forward V","Dynamic R (ohm)"};
+            for(int i=0;i<5;i++){infinityRows[i].gameObject.SetActive(i<labels.Length);if(i<labels.Length)infinityLabels[i].text=labels[i];}
+            infinityNetRow.gameObject.SetActive(infinityKind=="network");if(infinityKind=="network")infinityMetric="V";
+            foreach(var pair in infinityKinds)pair.Value.image.color=pair.Key==infinityKind?BlueGlass:Surface;infinityStamp="";
+        }
+        private string InfinityDraft(){
+            int n=infinityKind=="network"?1:infinityKind=="bjt"?5:4;
+            var p=infinityFields.Take(n).Select(f=>f.text.Trim()).ToArray();
+            if(p.Any(t=>t.Length==0||t.Any(char.IsWhiteSpace)))return "infinity invalid";
+            return "infinity "+infinityKind+" "+string.Join(" ",p)+(infinityKind=="network"?" "+string.Join(" ",infinityNet.text.Split((char[])null,StringSplitOptions.RemoveEmptyEntries)):"");
+        }
+        private void InfinitySubmit(string c){
+            if(!omega||workflow.Busy)return;string why=omega.OmegaBlocker(c);if(why.Length>0){infinityStatus.text=why;return;}
+            LabSubmit(c);
+        }
+        private void RefreshInfinity(){
+            if(!LabVisible||!infinityTab||!omega||!infinityPlot)return;
+            string cmd=InfinityDraft(),locked=omega.GenesisLabLock,last=omega.InfinityLastCommand;
+            string key=cmd+"|"+locked+"|"+infinityMetric;
+            bool idle=!workflow.Busy;
+            infinitySolve.interactable=idle&&omega.OmegaBlocker(cmd).Length==0;
+            infinityResearch.interactable=idle&&omega.OmegaBlocker("infinity research").Length==0;
+            infinitySave.interactable=idle&&omega.OmegaBlocker("infinity save").Length==0;
+            infinityLibrary.interactable=idle&&omega.OmegaBlocker("infinity library").Length==0;
+            infinityLoad.interactable=idle&&omega.OmegaBlocker("infinity load").Length==0;
+            infinityClear.interactable=idle&&omega.OmegaBlocker("infinity clear").Length==0;
+            infinityStatus.text=locked.Length>0?locked:omega.OmegaBlocker(cmd).Length>0?omega.OmegaBlocker(cmd):"READY / Isolated analytical research";
+            infinityCommitted.text=last.Length==0?"Last recorded: none":"Last recorded: "+last;
+            foreach(var pair in infinityMetrics){pair.Value.interactable=infinityKind!="network"||pair.Key=="V";pair.Value.image.color=pair.Key==infinityMetric?BlueGlass:Surface;}
+            if(key==infinityStamp){infinitySolve.interactable&=infinityView!=null;if(infinityView==null)infinityStatus.text=infinityError;return;}infinityStamp=key;
+            omega.InfinityPreview(cmd,out infinityView,out infinityError);var v=infinityView;infinitySolve.interactable&=v!=null;
+            if(v==null){infinityStatus.text=infinityError;infinityReadout.text=infinityError;infinityCaption.text="No valid graph";infinityDetail.text="";infinityPlot.SetData(null,null,false);return;}
+            double[] y=infinityMetric=="V"?v.V:infinityMetric=="I"?v.I:v.P;
+            string series=infinityMetric=="V"?v.VoltageLabel:infinityMetric=="I"?v.CurrentLabel:v.PowerLabel;
+            infinityPlot.SetData(v.X,y,v.Connect);
+            infinityReadout.text="DRAFT / "+v.Summary;
+            infinityCaption.text=FormattableString.Invariant($"{v.Axis}: {v.X[0]:G5} to {v.X[v.X.Length-1]:G5}\n{series}: {y.Min():G5} to {y.Max():G5} {infinityMetric.Replace("I","A").Replace("P","W")} | {y.Length} samples");
+            infinityDetail.text=v.Detail;
+            float height=v.Kind=="network"?Mathf.Max(245,90+24*v.Detail.Split('\n').Length):245;
+            var detailSize=infinityDetail.GetComponent<LayoutElement>();detailSize.minHeight=height;detailSize.preferredHeight=height;
+        }
+
+        private void BuildGenesisLab(){
+            labBrowser=Rect(safe,"GENESIS experimental lab");
+            var flex=labBrowser.gameObject.AddComponent<LayoutElement>();flex.flexibleHeight=1;flex.minHeight=30;
+            labScroll=labBrowser.gameObject.AddComponent<ScrollRect>();labScroll.horizontal=false;labScroll.scrollSensitivity=35;
+            var view=Rect(labBrowser,"Lab viewport");Stretch(view);view.gameObject.AddComponent<RectMask2D>();view.gameObject.AddComponent<Image>().color=new Color(0,0,0,.01f);
+            labStack=Rect(view,"Lab content");labStack.anchorMin=new Vector2(0,1);labStack.anchorMax=Vector2.one;labStack.pivot=new Vector2(.5f,1);labStack.anchoredPosition=Vector2.zero;labStack.sizeDelta=Vector2.zero;
+            Vertical(labStack,5,3);labStack.gameObject.AddComponent<ContentSizeFitter>().verticalFit=ContentSizeFitter.FitMode.PreferredSize;
+            labScroll.viewport=view;labScroll.content=labStack;
+            var switchRow=Row(labStack,46);dcTabButton=ButtonFor(switchRow,"GENESIS / DC",()=>SwitchInfinity(false));infinityTabButton=ButtonFor(switchRow,"INFINITY / Research",()=>SwitchInfinity(true));transTabButton=ButtonFor(switchRow,"TRANS / Engineering",SwitchTrans);
+            var architectRow=Row(labStack,46);architectTabButton=ButtonFor(architectRow,"ARCHITECT / Visual circuit",SwitchArchitect);int dcStart=labStack.childCount;
+            var title=LabLabel(labStack,"GENESIS // HOLO LAB",20,Cyan,30);title.fontStyle=FontStyles.Bold;
+            LabLabel(labStack,"ISOLATED IDEAL DC  /  No live circuit changes",12,Muted,30);
+            labLock=LabLabel(labStack,"",12,Amber,30);
+            var topology=Row(labStack,44);
+            foreach(string k in new[]{"series","parallel","divider","bridge"}){string key=k;labTopologyButtons.Add(key,ButtonFor(topology,char.ToUpperInvariant(key[0])+key.Substring(1),()=>{labKind=key;labSource="DRAFT";UpdateLabTopology();RefreshLab();}));}
+            string[] labels={"Source V","R1 (ohm)","R2 (ohm)","R3 (ohm)","R4 (ohm)"};string[] defaults={"5","330","470","330","470"};
+            for(int i=0;i<5;i++){
+                var row=Row(labStack,40);labParameterRows[i]=row;
+                var name=LabLabel(row,labels[i],14,Muted,36);name.gameObject.GetComponent<LayoutElement>().preferredWidth=100;
+                var field=MakeInput(row);field.gameObject.GetComponent<LayoutElement>().flexibleWidth=1;field.characterLimit=24;field.contentType=TMP_InputField.ContentType.Standard;
+                field.SetTextWithoutNotify(defaults[i]);field.onValueChanged.AddListener(_=>{labSource="DRAFT";RefreshLab();});labFields[i]=field;
+            }
+            var diagram=Rect(labStack,"Circuit schematic");var diagramSize=diagram.gameObject.AddComponent<LayoutElement>();diagramSize.minHeight=112;diagramSize.preferredHeight=136;
+            diagram.gameObject.AddComponent<CanvasRenderer>();labSchematic=diagram.gameObject.AddComponent<SparkGenesisSchematic>();labSchematic.raycastTarget=false;
+            LabLabel(labStack,"Schematic: ideal source, resistors and unloaded output nodes. See calculated values below.",11,Muted,32);
+            var voltage=Row(labStack,42);
+            ButtonFor(voltage,"-0.5 V",()=>LabVoltageStep(-.5));ButtonFor(voltage,"+0.5 V",()=>LabVoltageStep(.5));
+            labUseLast=ButtonFor(voltage,"Use last",LabLoadDraft);
+            var actions=Row(labStack,46);labSolve=ButtonFor(actions,"Solve / record",()=>LabSubmit(LabCommand()));labPresent=ButtonFor(actions,"3D last",()=>LabSubmit("genesis holo"));
+            var automatic=Row(labStack,46);labDemo=ButtonFor(automatic,"Auto demo",()=>LabSubmit("genesis demo"));labMultiverse=ButtonFor(automatic,"3 scenarios",()=>LabSubmit("genesis multiverse"));
+            labReadout=LabLabel(labStack,"DRAFT / No calculation",15,Ink,58);labCommitted=LabLabel(labStack,"Last solved model: none",12,Cyan,36);
+            var sources=Row(labStack,42);labDraft=ButtonFor(sources,"Draft sweep",()=>{labSource="DRAFT";RefreshLab();});labHistory=ButtonFor(sources,"Native history",()=>{labSource="HISTORY";RefreshLab();});
+            var metrics=Row(labStack,42);foreach(string key in new[]{"V","I","P"}){string metric=key;labMetricButtons.Add(key,ButtonFor(metrics,key=="V"?"Voltage":key=="I"?"Current":"Power",()=>{labMetric=metric;RefreshLab();}));}
+            labPlotCaption=LabLabel(labStack,"",12,Cyan,42);
+            var plot=Rect(labStack,"Scientific plot");var plotSize=plot.gameObject.AddComponent<LayoutElement>();plotSize.minHeight=150;plotSize.preferredHeight=180;plotSize.flexibleHeight=0;
+            plot.gameObject.AddComponent<CanvasRenderer>();labPlot=plot.gameObject.AddComponent<SparkGenesisPlot>();labPlot.raycastTarget=false;
+            labDetail=LabLabel(labStack,"",13,Muted,164);
+            var storage=Row(labStack,44);labSave=ButtonFor(storage,"Save last",()=>LabSubmit("genesis save"));labLoad=ButtonFor(storage,"Load saved",()=>LabSubmit("genesis load"));labForget=ButtonFor(storage,"Forget saved",()=>LabSubmit("genesis forget"));
+            LabLabel(labStack,"Save stores one last solved model on this device. Auto demo runs three voltage conditions of the last solved model; it never changes live wiring. Graphs are ideal sweeps or historical native samples, not oscilloscope waveforms.",12,Muted,78);
+            dcLabChildren=LabChildren(dcStart);int infStart=labStack.childCount;BuildInfinityLab();infinityChildren=LabChildren(infStart);int transStart=labStack.childCount;BuildTransLab();transChildren=LabChildren(transStart);int archStart=labStack.childCount;BuildArchitectLab();architectChildren=LabChildren(archStart);SwitchInfinity(false);labBrowser.gameObject.SetActive(false);
+        }
+        private string LabCommand(){
+            var tokens=labFields.Take(labKind=="bridge"?5:3).Select(f=>f.text.Trim()).ToArray();
+            if(tokens.Any(t=>t.Length==0 || t.Any(char.IsWhiteSpace)))return "genesis "+labKind+" invalid";
+            return "genesis "+labKind+" "+string.Join(" ",tokens);
+        }
+        private void UpdateLabTopology(){
+            for(int i=3;i<5;i++)if(labParameterRows[i])labParameterRows[i].gameObject.SetActive(labKind=="bridge");
+            foreach(var pair in labTopologyButtons)pair.Value.image.color=pair.Key==labKind?BlueGlass:Surface;
+            labPaintStamp="";
+        }
+        private void LabVoltageStep(double step){
+            if(!double.TryParse(labFields[0].text,System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,out var v)||double.IsNaN(v)||double.IsInfinity(v))v=0;
+            labFields[0].text=Math.Max(-1000,Math.Min(1000,v+step)).ToString("G6",System.Globalization.CultureInfo.InvariantCulture);
+        }
+        private void LabLoadDraft(){
+            if(!omega)return;var parts=omega.GenesisModelCommand.Split(' ');if(parts.Length<5)return;
+            labKind=parts[1];for(int i=0;i<parts.Length-2 && i<5;i++)labFields[i].SetTextWithoutNotify(parts[i+2]);labSource="DRAFT";UpdateLabTopology();RefreshLab();
+        }
+        private void LabSubmit(string command){
+            if(!omega || workflow.Busy)return;
+            string reason=omega.OmegaBlocker(command);if(reason.Length>0){labLock.text=reason;return;}
+            var entry=catalog.Commands.FirstOrDefault(x=>x.Phrase=="spark ability "+command);
+            Choose(entry);if(entry==null)input.SetTextWithoutNotify("spark ability "+command);
+            UpdatePreview();stageHistory.Clear();workflow.Start(entry,entry==null?input.text:"");
+        }
+        private void RefreshLab(){
+            if(!LabVisible || !labBrowser || !omega || labFields[0]==null)return;
+            if(architectTab){RefreshArchitect();return;}
+            if(transTab){RefreshTrans();return;}
+            if(infinityTab){RefreshInfinity();return;}
+            string command=LabCommand();string lockReason=omega.GenesisLabLock;
+            string draftKey=command+"|"+lockReason;
+            if(labDraftStamp!=draftKey){labDraftStamp=draftKey;omega.GenesisPreview(command,out labDraftView,out labDraftError);}
+            var draft=labDraftView;string reason=labDraftError;bool valid=draft!=null;
+            string presentation=omega.GenesisPresentationLock;bool idle=!workflow.Busy;
+            labLock.text=lockReason.Length>0?lockReason:omega.OmegaVisualActive?"ACTIVE / "+omega.TitanStage:presentation.Length>0?"3D: "+presentation:"READY / Read-only experiment";
+            labSolve.interactable=idle && valid && omega.OmegaBlocker(command).Length==0;
+            labPresent.interactable=labDemo.interactable=labMultiverse.interactable=idle && presentation.Length==0;
+            string last=omega.GenesisModelCommand;labUseLast.interactable=last.Length>0;
+            labSave.interactable=idle && omega.OmegaBlocker("genesis save").Length==0;
+            labLoad.interactable=idle && omega.OmegaBlocker("genesis load").Length==0;
+            labForget.interactable=idle && omega.OmegaBlocker("genesis forget").Length==0;
+            labDraft.image.color=labSource=="DRAFT"?BlueGlass:Surface;labHistory.image.color=labSource=="HISTORY"?BlueGlass:Surface;
+            foreach(var pair in labMetricButtons)pair.Value.image.color=pair.Key==labMetric?BlueGlass:Surface;
+            SparkSuperAbilityDirector.GenesisView graph=draft;string graphError=reason;
+            if(labSource=="HISTORY")omega.GenesisHistorical(out graph,out graphError);
+            var x=graph?.X;var y=graph==null?null:labMetric=="V"?graph.V:labMetric=="I"?graph.I:graph.P;
+            string stamp=command+"|"+last+"|"+reason+"|"+labSource+"|"+labMetric+"|"+graphError+"|"+graph?.Summary+"|"+graph?.Detail+"|"+(x==null?"":string.Join(",",x.Select(n=>n.ToString("R",System.Globalization.CultureInfo.InvariantCulture))))+"|"+(y==null?"":string.Join(",",y.Select(n=>n.ToString("R",System.Globalization.CultureInfo.InvariantCulture))));
+            if(stamp==labPaintStamp)return;labPaintStamp=stamp;
+            labSchematic.SetModel(labKind,valid);
+            labReadout.text=valid?"DRAFT / Validated numerical preview\n"+draft.Summary:"DRAFT / "+reason;
+            labCommitted.text=last.Length==0?"Last solved model: none":"Last solved: "+last.Substring(8);
+            labPlot.SetData(x,y,labSource!="HISTORY");
+            string unit=labMetric=="V"?"V":labMetric=="I"?"A":"W";
+            string axis=labSource=="HISTORY"?"Session time (s)":"Source voltage (V)";
+            string series=labSource=="HISTORY"?"Native "+labMetric:labMetric=="V"?"Output V":labMetric=="I"?"Source I":"Total P";
+            labPlotCaption.text=x==null||x.Length==0?graphError:FormattableString.Invariant($"{axis}: {x[0]:G4} to {x[x.Length-1]:G4}\n{series} range: {y.Min():G5} to {y.Max():G5} {unit} | {x.Length} samples");
+            labDetail.text=graph==null?"No data available.":graph.Detail;
+        }
+
         private void PaintDomains()
         {
             foreach (var entry in domainButtons)
@@ -219,6 +530,7 @@ namespace ProjectSpark.SparkV5.Pro
             workflow.Tick();
             if (!Visible) return;
             Resize();
+            TitanLayout(); // Also handles dock/reparent and late viewport layout changes.
             UpdateVoice();
             if (Time.unscaledTime >= nextOmegaSample)
             {
@@ -245,6 +557,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             if (Time.unscaledTime < nextVoiceSample) return;
             nextVoiceSample = Time.unscaledTime + 0.1f;
+            if(domain=="OMEGA" && omega && omega.OmegaVisualActive){voiceSignal.text=omega.TitanStage+"\n"+Mathf.RoundToInt(omega.SingularityProgress*100)+"%";return;}
             if (!executive.SpeechOutputAvailable) { voiceSignal.text = "Voice offline"; return; }
             if (!executive.PlaybackActive) { voiceSignal.text = "Voice idle"; return; }
             float level = executive.SampleVoice(voiceSamples);
@@ -255,7 +568,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             if (!Visible || context.Snapshot == null) return;
             var snapshot = context.Snapshot;
-            header.text = $"NEXUS    /    {(snapshot.Level ? $"Level {snapshot.Level.LevelNumber}" : "Workshop")}    ·    {(hub ? hub.Mode.ToString() : "Mode unavailable")}    ·    {snapshot.Objectives}";
+            header.text = $"NEXUS    /    {(snapshot.Level ? $"Level {snapshot.Level.LevelNumber}" : "Workshop")}    ·    {(hub ? hub.Mode.ToString() : "Mode unavailable")}    ·    Evaluator: {snapshot.Objectives}";
             instrument.text = snapshot.Telemetry;
             RefreshOmega();
             fault.gameObject.SetActive(!string.IsNullOrEmpty(snapshot.Fault));
@@ -293,6 +606,12 @@ namespace ProjectSpark.SparkV5.Pro
                 NexusStage.Failed or NexusStage.TimedOut => Red, _ => Muted
             };
             bool awaiting = workflow.Stage == NexusStage.AwaitingApproval;
+            if (workflow.Stage is NexusStage.Answered or NexusStage.Succeeded && workflow.LastCommandId?.StartsWith("omega.", StringComparison.Ordinal) == true)
+            {
+                omegaRecent.Remove(workflow.LastCommandId);
+                omegaRecent.Insert(0, workflow.LastCommandId);
+                if (omegaRecent.Count > OmegaPageSize) omegaRecent.RemoveAt(OmegaPageSize);
+            }
             approval.SetActive(awaiting);
             approvalText.text = workflow.Detail;
             if (awaiting && !lastApprovalVisible) dismiss.Select();
@@ -307,9 +626,20 @@ namespace ProjectSpark.SparkV5.Pro
 
         private void RefreshRows()
         {
-            if (!Visible || content == null) return;
+            if (!Visible || content == null || LabVisible) return;
             var snapshot = context.Snapshot;
-            var entries = catalog.Commands.Where(command => command.Category == domain && (domain!="OMEGA" || titanFilter=="ALL" || TitanGroup(command.Id)==titanFilter || command.Id=="omega.cancel")).ToArray();
+            bool isOmega = domain == "OMEGA";
+            var entries = catalog.Commands.Where(command => command.Category == domain && (!isOmega || OmegaMatches(command))).ToArray();
+            if (isOmega)
+            {
+                if (omegaView == 2) entries = entries.OrderBy(command => omegaRecent.IndexOf(command.Id)).ToArray();
+                int pages = Mathf.Max(1, (entries.Length + OmegaPageSize - 1) / OmegaPageSize);
+                omegaPage = Mathf.Clamp(omegaPage, 0, pages - 1);
+                omegaPageLabel.text = entries.Length == 0 ? "No matching abilities" : $"Page {omegaPage + 1}/{pages} · {entries.Length} abilities";
+                omegaPrevious.interactable = omegaPage > 0;
+                omegaNext.interactable = omegaPage + 1 < pages;
+                entries = entries.Skip(omegaPage * OmegaPageSize).Take(OmegaPageSize).ToArray();
+            }
             var blockers = entries.Select(command => workflow.Blocker(command, snapshot)).ToArray();
             string current = domain + (omega ? omega.TitanActive + omega.OmegaVisualActive : "") + titanFilter + (selected?.Id ?? "") + "|" + string.Join("|", entries.Select(entry => entry.Id)) + "|" + string.Join("|", blockers);
             if (rowStamp != current)
@@ -335,6 +665,33 @@ namespace ProjectSpark.SparkV5.Pro
                 FillRows(relatedRows, related, suggestions.Select(command =>
                     (command.Title, Cyan, (Action)(() => Choose(command)))));
             }
+        }
+
+        private bool OmegaMatches(NexusCommand command)
+        {
+            if (titanFilter != "ALL" && TitanGroup(command.Id) != titanFilter && command.Id != "omega.cancel") return false;
+            if (omegaView == 1 && !omegaFavorites.Contains(command.Id) || omegaView == 2 && !omegaRecent.Contains(command.Id)) return false;
+            string release = command.Id switch
+            {
+                var id when id.StartsWith("omega.motion_", StringComparison.Ordinal) => "V14",
+                var id when id.StartsWith("omega.overlord_", StringComparison.Ordinal) => "V15",
+                var id when id.StartsWith("omega.phoenix_", StringComparison.Ordinal) => "V16",
+                var id when id.StartsWith("omega.creator_", StringComparison.Ordinal) => "V17",
+                var id when id.StartsWith("omega.fusion_", StringComparison.Ordinal) => "V18",
+                _ => "V2–V12"
+            };
+            if (omegaRelease != 0 && release != OmegaReleases[omegaRelease]) return false;
+            string query = omegaSearch.text.Trim();
+            return query.Length == 0 || command.Title.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                command.Phrase.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                command.Aliases.Any(alias => alias.Contains(query, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private void ChangeOmegaPage(int page)
+        {
+            omegaPage = page;
+            RefreshRows();
+            scroll.verticalNormalizedPosition = 1;
         }
 
         private int Score(NexusCommand command, NexusSnapshot snapshot)
@@ -375,6 +732,11 @@ namespace ProjectSpark.SparkV5.Pro
         private void Choose(NexusCommand command)
         {
             selected = command;
+            if (omegaFavorite)
+            {
+                omegaFavorite.interactable = command?.Category == "OMEGA";
+                omegaFavorite.GetComponentInChildren<TMP_Text>().text = command != null && omegaFavorites.Contains(command.Id) ? "Unfavorite" : "Favorite";
+            }
             input.SetTextWithoutNotify("");
             var snapshot = context.Snapshot;
             if (command?.Parameter == NexusParameter.Level && snapshot?.Level)
@@ -454,6 +816,7 @@ namespace ProjectSpark.SparkV5.Pro
                 void Browse()
                 {
                     domain = item;
+                    omegaPage = 0;
                     if (!workflow.Busy) Choose(null);
                     PaintDomains();
                     RefreshOmega();
@@ -478,16 +841,18 @@ namespace ProjectSpark.SparkV5.Pro
 
             // One scroll surface keeps the command and component cards reachable on narrow touch screens.
             titanFilters=Row(safe,36);
-            foreach(string filter in new[]{"ALL","CORE","SCIENCE","MOTION","HOLO"})
+            foreach(string filter in new[]{"ALL","CORE","SCIENCE","MOTION","HOLO","LAB"})
             {
                 string f=filter;
-                var button=ButtonFor(titanFilters,f,()=>{titanFilter=f;rowStamp=null;PaintTitanTabs();RefreshRows();scroll.verticalNormalizedPosition=1;});
+                var button=ButtonFor(titanFilters,f,()=>{titanFilter=f;rowStamp=null;PaintTitanTabs();LabVisibility();ChangeOmegaPage(0);});
                 button.GetComponentInChildren<TMP_Text>().fontSize=11;
                 button.GetComponent<LayoutElement>().minHeight=36;
                 titanTabs.Add(f,button);
             }
             titanFilters.gameObject.SetActive(false);
-            var scrollRoot = Rect(safe, "Command browser");
+            omniRibbon=Label(safe,"GENESIS / STANDBY",12,Cyan);omniRibbon.enableWordWrapping=false;omniRibbon.overflowMode=TextOverflowModes.Ellipsis;
+            var ribbonSize=omniRibbon.gameObject.AddComponent<LayoutElement>();ribbonSize.minHeight=54;ribbonSize.preferredHeight=54;ribbonSize.flexibleHeight=0;omniRibbon.gameObject.SetActive(false);
+            var scrollRoot = Rect(safe, "Command browser");commandBrowser=scrollRoot;
             var flex = scrollRoot.gameObject.AddComponent<LayoutElement>();
             flex.flexibleHeight = 1f; flex.minHeight = 30;
             scroll = scrollRoot.gameObject.AddComponent<ScrollRect>();
@@ -503,6 +868,39 @@ namespace ProjectSpark.SparkV5.Pro
             stack.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             scroll.viewport = view; scroll.content = stack;
             leftTitle = Label(stack, "COMMANDS", 12, Muted);
+            omegaBrowserControls = Rect(stack, "OMEGA ability browser controls");
+            Vertical(omegaBrowserControls, 4, 0);
+            omegaSearch = MakeInput(omegaBrowserControls);
+            omegaSearch.name = "Find an OMEGA ability";
+            if (omegaSearch.placeholder is TMP_Text placeholder) placeholder.text = "Search abilities";
+            omegaSearch.onValueChanged.AddListener(_ => ChangeOmegaPage(0));
+            var abilityFilters = Row(omegaBrowserControls, 44);
+            omegaReleaseLabel = ButtonFor(abilityFilters, "Release: All", () =>
+            {
+                omegaRelease = (omegaRelease + 1) % OmegaReleases.Length;
+                omegaReleaseLabel.text = "Release: " + OmegaReleases[omegaRelease];
+                ChangeOmegaPage(0);
+            }).GetComponentInChildren<TMP_Text>();
+            omegaViewLabel = ButtonFor(abilityFilters, "All abilities", () =>
+            {
+                omegaView = (omegaView + 1) % 3;
+                omegaViewLabel.text = omegaView == 1 ? "Favorites" : omegaView == 2 ? "Recent" : "All abilities";
+                ChangeOmegaPage(0);
+            }).GetComponentInChildren<TMP_Text>();
+            omegaFavorite = ButtonFor(abilityFilters, "Favorite", () =>
+            {
+                if (selected?.Category != "OMEGA") return;
+                if (!omegaFavorites.Remove(selected.Id)) omegaFavorites.Add(selected.Id);
+                omegaFavorite.GetComponentInChildren<TMP_Text>().text = omegaFavorites.Contains(selected.Id) ? "Unfavorite" : "Favorite";
+                RefreshRows();
+            });
+            omegaFavorite.interactable = false;
+            var pages = Row(omegaBrowserControls, 44);
+            omegaPrevious = ButtonFor(pages, "Previous", () => ChangeOmegaPage(omegaPage - 1));
+            omegaPageLabel = Label(pages, "", 12, Cyan, true);
+            omegaPageLabel.alignment = TextAlignmentOptions.Midline;
+            omegaNext = ButtonFor(pages, "Next", () => ChangeOmegaPage(omegaPage + 1));
+            omegaBrowserControls.gameObject.SetActive(false);
             instrument = Label(stack, "", 14, Cyan);
             omegaStatus = Label(stack, "OMEGA", 14, Cyan);
             omegaStatus.gameObject.SetActive(false);
@@ -514,6 +912,14 @@ namespace ProjectSpark.SparkV5.Pro
             var barFill=Rect(bar,"Execution progress");barFill.gameObject.AddComponent<LayoutElement>().ignoreLayout=true;Stretch(barFill);titanFill=barFill.gameObject.AddComponent<Image>();titanFill.color=Cyan;titanFill.rectTransform.anchorMax=new Vector2(0,1);titanBar.SetActive(false);
 
             content = Rect(stack, "Command cards"); titanGrid=content.gameObject.AddComponent<GridLayoutGroup>();titanGrid.spacing=new Vector2(5,5);titanGrid.constraint=GridLayoutGroup.Constraint.FixedColumnCount;titanGrid.constraintCount=1;
+            titanGrid.childAlignment = TextAnchor.UpperLeft;
+            titanGrid.cellSize = new Vector2(1f, 76f);
+            // Override only width contributions; GridLayoutGroup still supplies height.
+            var cardWidthPolicy = content.gameObject.AddComponent<LayoutElement>();
+            cardWidthPolicy.layoutPriority = 2;
+            cardWidthPolicy.minWidth = 0f;
+            cardWidthPolicy.preferredWidth = 0f;
+            cardWidthPolicy.flexibleWidth = 1f;
             omegaStatus.enableWordWrapping=true;omegaNote.enableWordWrapping=true;
             Label(stack, "RELATED COMMANDS", 12, Violet);
             related = Rect(stack, "Related commands"); Vertical(related, 3, 0);
@@ -521,6 +927,7 @@ namespace ProjectSpark.SparkV5.Pro
             targets = Rect(stack, "Component cards"); Vertical(targets, 3, 0);
             transcript = Label(stack, "", 15, Muted);
 
+            BuildGenesisLab();
             preview = Label(safe, "Ask Spark", 15, Ink);
             preview.maxVisibleLines = 2;
             preview.overflowMode = TextOverflowModes.Ellipsis;
@@ -666,6 +1073,7 @@ namespace ProjectSpark.SparkV5.Pro
         }
     }
     // Runtime vector artwork. No texture import, font glyph dependency, or per-frame allocation.
+    [RequireComponent(typeof(CanvasRenderer))]
     internal sealed class SparkTitanCardArt : MaskableGraphic
     {
         private string iconId;
@@ -705,11 +1113,91 @@ namespace ProjectSpark.SparkV5.Pro
             origin=new Vector2(r.xMin+26,r.center.y);
             switch(iconId)
             {
+                case "omega.trans_ac": case "omega.trans_step": case "omega.trans_research": P(vh,-14,-10,14,-10);P(vh,-14,-10,-14,13);P(vh,-12,0,-6,9);P(vh,-6,9,2,-8);P(vh,2,-8,8,9);P(vh,8,9,14,0);break;
+                case "omega.trans_dc": case "omega.trans_design": Box(vh,-12,-10,24,20);P(vh,-8,0,8,0);P(vh,0,-7,0,7);break;
+                case "omega.trans_fault_open": case "omega.trans_fault_short": P(vh,-14,0,-4,0);P(vh,4,0,14,0);P(vh,-4,0,6,8);break;
+                case "omega.trans_save": case "omega.trans_load": case "omega.trans_forget": Box(vh,-11,-12,22,24);Box(vh,-6,3,12,7);break;
+                case "omega.trans_report": case "omega.trans_mission": case "omega.trans_self_test": Ring(vh,0,0,14);P(vh,-7,0,-2,-5);P(vh,-2,-5,8,7);break;
+                case "omega.infinity_rc": case "omega.infinity_rcdecay": P(vh,-14,0,-4,0);P(vh,-4,-11,-4,11);P(vh,4,-11,4,11);P(vh,4,0,14,0);break;
+                case "omega.infinity_rl": case "omega.infinity_rldecay": P(vh,-14,0,-10,0);Ring(vh,-6,0,4);Ring(vh,2,0,4);Ring(vh,10,0,4);break;
+                case "omega.infinity_diode": case "omega.infinity_led": P(vh,-14,0,-9,0);P(vh,-9,-9,-9,9);P(vh,-9,9,6,0);P(vh,6,0,-9,-9);P(vh,6,-10,6,10);P(vh,6,0,14,0);break;
+                case "omega.infinity_bjt": Ring(vh,0,0,14);P(vh,-5,-8,-5,8);P(vh,-14,0,-5,0);P(vh,-5,4,8,11);P(vh,-5,-4,8,-11);P(vh,8,-11,1,-10);P(vh,8,-11,7,-4);break;
+                case "omega.infinity_network": P(vh,-11,-9,0,10);P(vh,0,10,11,-9);P(vh,-11,-9,11,-9);Ring(vh,-11,-9,3);Ring(vh,0,10,3);Ring(vh,11,-9,3);break;
+                case "omega.infinity_research": P(vh,-14,-10,14,-10);P(vh,-14,-10,-14,13);P(vh,-12,-8,-3,2);P(vh,-3,2,4,-2);P(vh,4,-2,13,12);break;
+                case "omega.infinity_library": case "omega.infinity_save": case "omega.infinity_load": Box(vh,-11,-12,22,24);Box(vh,-6,3,12,7);Box(vh,-6,-8,12,7);break;
+                case "omega.infinity_clear": Box(vh,-8,-10,16,18);P(vh,-11,11,11,11);P(vh,-4,7,-4,-7);P(vh,4,7,4,-7);break;
+                case "omega.infinity_self_test": Ring(vh,0,0,14);P(vh,-7,0,-2,-5);P(vh,-2,-5,8,7);break;
+                case "omega.genesis_holo": case "omega.genesis_multiverse": case "omega.genesis_demo": Box(vh,-13,-10,26,20);P(vh,-9,-6,0,7);P(vh,0,7,9,-6);P(vh,-9,-6,9,-6);break;
+                case "omega.genesis_save": case "omega.genesis_load": Box(vh,-11,-12,22,24);Box(vh,-6,3,12,7);Box(vh,-6,-8,12,7);break;
+                case "omega.genesis_forget":
+                case "omega.genesis_clear": Box(vh,-8,-10,16,18);P(vh,-11,11,11,11);P(vh,-4,7,-4,-7);P(vh,4,7,4,-7);break;
+                case "omega.genesis_series": case "omega.genesis_divider": P(vh,-14,0,-8,0);Box(vh,-8,-4,7,8);P(vh,-1,0,1,0);Box(vh,1,-4,7,8);P(vh,8,0,14,0);break;
+                case "omega.genesis_parallel": P(vh,-12,-9,-12,9);P(vh,12,-9,12,9);P(vh,-12,-9,12,-9);P(vh,-12,9,12,9);Box(vh,-4,-13,8,8);Box(vh,-4,5,8,8);break;
+                case "omega.genesis_bridge": P(vh,0,14,14,0);P(vh,14,0,0,-14);P(vh,0,-14,-14,0);P(vh,-14,0,0,14);P(vh,-14,0,14,0);break;
+                case "omega.genesis_design": Box(vh,-12,-12,24,24);P(vh,-8,0,0,8);P(vh,0,8,8,-5);break;
+                case "omega.genesis_sweep": case "omega.genesis_graph": P(vh,-14,-10,14,-10);P(vh,-14,-10,-14,13);P(vh,-12,-8,-3,2);P(vh,-3,2,4,-2);P(vh,4,-2,13,12);break;
+                case "omega.genesis_audit": case "omega.genesis_self_test": Ring(vh,0,0,14);P(vh,-7,0,-2,-5);P(vh,-2,-5,8,7);break;
+                case "omega.genesis_history": Ring(vh,0,0,14);P(vh,0,0,0,9);P(vh,0,0,8,0);break;
+
+                case "omega.observe_capture": Box(vh,-13,-10,26,20);Ring(vh,0,0,6);P(vh,-5,12,5,12);break;
+                case "omega.observe_compare": P(vh,-14,-9,-14,12);P(vh,-14,-9,14,-9);P(vh,-9,-4,-2,7);P(vh,-2,7,6,1);P(vh,6,1,13,12);break;
+                case "omega.observe_timeline": P(vh,-12,0,12,0);Ring(vh,-10,0,3);Ring(vh,0,0,3);Ring(vh,10,0,3);break;
+                case "omega.observe_watch": Ring(vh,0,0,14);P(vh,0,0,0,10);P(vh,0,0,9,0);break;
+                case "omega.observe_clear": Ring(vh,0,0,14);P(vh,-7,-7,7,7);P(vh,-7,7,7,-7);break;
+                case "omega.mission_audit": Box(vh,-11,-14,22,28);P(vh,-6,1,-1,-5);P(vh,-1,-5,7,7);break;
+                case "omega.predict_resistor": P(vh,-15,0,-9,0);P(vh,-9,0,-6,7);P(vh,-6,7,-2,-7);P(vh,-2,-7,2,7);P(vh,2,7,6,-7);P(vh,6,-7,9,0);P(vh,9,0,15,0);break;
+                case "omega.overlord_plan": case "omega.overlord_status": Ring(vh,0,0,14);Ring(vh,0,0,6);P(vh,-12,0,12,0);P(vh,0,-12,0,12);break;
+                case "omega.overlord_add": Ring(vh,0,0,13);P(vh,-7,0,7,0);P(vh,0,-7,0,7);break;
+                case "omega.overlord_remove": Ring(vh,0,0,13);P(vh,-7,0,7,0);break;
+                case "omega.overlord_clear": Ring(vh,0,0,13);P(vh,-8,-8,8,8);P(vh,-8,8,8,-8);break;
+                case "omega.overlord_run": case "omega.overlord_auto": Ring(vh,0,9,5);Ring(vh,-10,-7,5);Ring(vh,10,-7,5);P(vh,-3,4,-7,-2);P(vh,3,4,7,-2);P(vh,-5,-7,5,-7);break;
+                case "omega.overlord_recall": Ring(vh,0,0,5);Arrow(vh,-14,0,-5,0);Arrow(vh,14,0,5,0);Arrow(vh,0,14,0,5);break;
+                case "omega.overlord_report": Box(vh,-11,-13,22,26);P(vh,-6,6,6,6);P(vh,-6,0,6,0);P(vh,-6,-6,6,-6);break;
+                case "omega.phoenix_selected": Ring(vh,-3,3,9);P(vh,4,-4,13,-13);P(vh,-7,3,1,3);P(vh,-3,-1,-3,7);break;
+                case "omega.phoenix_auto": Ring(vh,0,0,13);Ring(vh,0,0,5);P(vh,-13,0,13,0);P(vh,0,-13,0,13);break;
+                case "omega.phoenix_graph": Ring(vh,-10,9,4);Ring(vh,10,9,4);Ring(vh,0,-10,4);P(vh,-6,9,6,9);P(vh,-8,5,-2,-6);P(vh,8,5,2,-6);break;
+                case "omega.phoenix_report": case "omega.phoenix_plan": Box(vh,-11,-13,22,26);P(vh,-6,6,6,6);P(vh,-6,0,6,0);P(vh,-6,-6,6,-6);break;
+                case "omega.phoenix_verify": P(vh,-12,0,-4,-7);P(vh,-4,-7,12,10);Ring(vh,0,0,14);break;
+                case "omega.phoenix_history": Ring(vh,0,0,13);P(vh,0,0,0,9);P(vh,0,0,7,-4);break;
+                case "omega.phoenix_clear": Ring(vh,0,0,13);P(vh,-8,-8,8,8);P(vh,-8,8,8,-8);break;
+                case "omega.phoenix_repair": Ring(vh,-7,7,5);P(vh,-3,3,12,-12);P(vh,9,-12,12,-9);break;
+                case "omega.phoenix_test": Box(vh,-13,-9,26,18);P(vh,-10,0,-5,0);P(vh,-5,0,-2,6);P(vh,-2,6,3,-6);P(vh,3,-6,6,0);P(vh,6,0,10,0);break;
+                case "omega.phoenix_guardian": P(vh,-11,10,11,10);P(vh,11,10,9,-4);P(vh,9,-4,0,-13);P(vh,0,-13,-9,-4);P(vh,-9,-4,-11,10);P(vh,-5,0,-1,-4);P(vh,-1,-4,6,5);break;
+                case "omega.creator_divider": case "omega.creator_led": case "omega.creator_lowpass": case "omega.creator_highpass": Box(vh,-13,-9,26,18);P(vh,-10,0,-4,0);P(vh,-4,0,0,5);P(vh,0,5,4,-5);P(vh,4,-5,10,0);break;
+                case "omega.creator_auto": Ring(vh,0,0,13);Ring(vh,0,0,5);P(vh,-13,0,13,0);P(vh,0,-13,0,13);break;
+                case "omega.creator_compare": case "omega.creator_report": case "omega.creator_inventory": Box(vh,-11,-13,22,26);P(vh,-6,6,6,6);P(vh,-6,0,6,0);P(vh,-6,-6,6,-6);break;
+                case "omega.creator_pick1": case "omega.creator_pick2": case "omega.creator_pick3": case "omega.creator_verify": case "omega.creator_test": Ring(vh,0,0,13);P(vh,-8,0,-3,-5);P(vh,-3,-5,9,8);break;
+                case "omega.creator_transfer": case "omega.creator_load": Box(vh,-12,-11,24,22);Arrow(vh,-9,0,9,0);break;
+                case "omega.creator_save": Box(vh,-11,-13,22,26);Box(vh,-6,3,12,7);Box(vh,-6,-9,12,8);break;
+                case "omega.creator_forget": case "omega.creator_clear": Ring(vh,0,0,13);P(vh,-8,-8,8,8);P(vh,-8,8,8,-8);break;
+                case "omega.fusion_phantom": case "omega.fusion_auto_survey": Ring(vh,0,0,14);Ring(vh,0,0,6);Arrow(vh,0,0,11,9);break;
+                case "omega.fusion_apollo": case "omega.fusion_auto_diagnose": case "omega.fusion_phoenix": case "omega.fusion_auto_recover": Box(vh,-12,-10,24,20);P(vh,-10,0,-4,0);P(vh,-4,0,0,6);P(vh,0,6,4,-6);P(vh,4,-6,10,0);break;
+                case "omega.fusion_atlas": case "omega.fusion_auto_reach": Ring(vh,0,0,5);Arrow(vh,-5,0,-13,10);Arrow(vh,5,0,13,10);break;
+                case "omega.fusion_prometheus": case "omega.fusion_auto_design": Box(vh,-11,-11,22,22);P(vh,-11,-11,11,11);P(vh,-11,11,11,-11);break;
+                case "omega.fusion_aegis": case "omega.fusion_auto_safety": case "omega.fusion_test": Ring(vh,0,0,13);P(vh,-8,0,-3,-5);P(vh,-3,-5,9,8);break;
+                case "omega.fusion_plan": case "omega.fusion_status": case "omega.fusion_history": Box(vh,-11,-13,22,26);P(vh,-6,6,6,6);P(vh,-6,0,6,0);P(vh,-6,-6,6,-6);break;
+                case "omega.fusion_cancel": Ring(vh,0,0,13);P(vh,-8,-8,8,8);P(vh,-8,8,8,-8);break;
+                case "omega.patrol": Ring(vh,0,0,14);Ring(vh,0,0,7);Arrow(vh,0,0,11,9);break;
+                case "omega.deconstruct": Box(vh,-13,-13,10,10);Box(vh,3,3,10,10);Arrow(vh,-2,-2,8,8);break;
+                case "omega.telekinesis_preview": Ring(vh,0,6,7);Arrow(vh,0,-14,0,-3);P(vh,-12,-13,12,-13);break;
+                case "omega.manifest_tool": Ring(vh,0,0,10);P(vh,-15,0,15,0);P(vh,0,-15,0,15);break;
+                case "omega.guardian": Ring(vh,0,0,14);P(vh,-8,0,-2,-6);P(vh,-2,-6,9,7);break;
+                case "omega.memory": case "omega.memory_save": case "omega.memory_clear": Box(vh,-12,-12,24,24);Box(vh,-6,2,12,8);P(vh,-6,-5,6,-5);break;
+                case "omega.electrical": P(vh,-14,0,-8,0);P(vh,-8,0,-4,10);P(vh,-4,10,2,-10);P(vh,2,-10,7,0);P(vh,7,0,14,0);break;
+                case "omega.queue_scan": case "omega.queue_swarm": case "omega.queue_investigate": case "omega.queue_status": Box(vh,-12,-12,24,24);P(vh,-7,7,7,7);P(vh,-7,0,7,0);P(vh,-7,-7,7,-7);break;
+                case "omega.queue_run": Arrow(vh,-11,0,13,0);break;
+                case "omega.queue_clear": Ring(vh,0,0,14);P(vh,-8,-8,8,8);P(vh,-8,8,8,-8);break;
                 case "omega.scan": Ring(vh,0,0,15);Ring(vh,0,0,8);P(vh,0,0,11,10);Ring(vh,0,0,2,8);break;
                 case "omega.swarm": Ring(vh,0,9,5);Ring(vh,-10,-7,5);Ring(vh,10,-7,5);P(vh,-3,4,-7,-2);P(vh,3,4,7,-2);P(vh,-5,-7,5,-7);break;
-                case "omega.combo": Ring(vh,-6,0,9);Ring(vh,6,0,9);P(vh,-3,0,3,0);break;
+                case "omega.investigate": case "omega.repeat": case "omega.combo": Ring(vh,-6,0,9);Ring(vh,6,0,9);P(vh,-3,0,3,0);break;
                 case "omega.blueprint": Box(vh,-12,-12,17,17);Box(vh,-5,-5,17,17);P(vh,-12,-12,-5,-5);P(vh,-12,5,-5,12);P(vh,5,-12,12,-5);P(vh,5,5,12,12);break;
                 case "omega.echo": Ring(vh,0,0,14);P(vh,0,0,0,10);P(vh,0,0,8,-4);break;
+                case "omega.motion_plan": case "omega.motion_status": case "omega.motion_history": Box(vh,-11,-13,22,26);P(vh,-6,6,6,6);P(vh,-6,0,6,0);P(vh,-6,-6,6,-6);break;
+                case "omega.motion_right": Arrow(vh,-13,-9,12,9);Ring(vh,-12,-9,4);break;
+                case "omega.motion_left": Arrow(vh,13,-9,-12,9);Ring(vh,12,-9,4);break;
+                case "omega.motion_auto": case "omega.motion_dual": Ring(vh,0,0,5);Arrow(vh,-12,-12,-3,-3);Arrow(vh,12,-12,3,-3);Ring(vh,0,0,14);break;
+                case "omega.motion_cancel": Ring(vh,0,0,14);P(vh,-8,-8,8,8);P(vh,-8,8,8,-8);break;
+                case "omega.motion_assembly_preview": case "omega.motion_assembly_start": Box(vh,-12,-12,24,24);P(vh,-7,-1,0,-7);P(vh,0,-7,8,7);break;
                 case "omega.reach": case "omega.retract": Ring(vh,-11,-10,4);P(vh,-8,-7,0,6);Ring(vh,0,6,3);P(vh,3,6,12,11);P(vh,12,11,15,7);P(vh,12,11,9,15);if(iconId=="omega.retract")Arrow(vh,4,-7,-7,0);break;
                 case "omega.takeoff": Arrow(vh,0,0,0,12);P(vh,-10,-13,10,-13);break;
                 case "omega.land": Arrow(vh,0,0,0,-12);P(vh,-10,-15,10,-15);break;
@@ -722,11 +1210,66 @@ namespace ProjectSpark.SparkV5.Pro
                 case "omega.isolate": Box(vh,-7,-7,14,14);P(vh,-14,-8,-14,-14);P(vh,-14,-14,-8,-14);P(vh,14,8,14,14);P(vh,14,14,8,14);break;
                 case "omega.cancel": case "omega.clear_hologram": Ring(vh,0,0,14);P(vh,-8,-8,8,8);P(vh,-8,8,8,-8);break;
                 case "omega.auto_on": case "omega.auto_off": case "omega.assisted": Ring(vh,0,0,13);P(vh,0,14,0,3);if(iconId=="omega.assisted")P(vh,-6,-3,6,-3);else P(vh,-5,-2,0,-7);break;
-                case "omega.report": case "omega.inspect_mission": Box(vh,-10,-14,20,28);P(vh,-5,7,5,7);P(vh,-5,0,5,0);P(vh,-5,-7,3,-7);break;
+                case "omega.plan": case "omega.history": case "omega.report": case "omega.inspect_mission": Box(vh,-10,-14,20,28);P(vh,-5,7,5,7);P(vh,-5,0,5,0);P(vh,-5,-7,3,-7);break;
                 case "omega.preview_wiring": Ring(vh,-10,-8,4);Ring(vh,10,8,4);P(vh,-6,-8,0,-8);P(vh,0,-8,0,8);P(vh,0,8,6,8);break;
                 case "omega.reset_view": Ring(vh,0,0,13);Arrow(vh,-9,8,4,4);break;
                 default: Ring(vh,0,0,14);P(vh,-10,0,-4,0);P(vh,-4,0,0,7);P(vh,0,7,4,-6);P(vh,4,-6,10,0);break;
             }
+        }
+    }
+
+    // Maskable uGUI graph, explicit renderer dependency. No textures, materials or scene writes.
+    [RequireComponent(typeof(CanvasRenderer))]
+    internal sealed class SparkGenesisPlot : MaskableGraphic {
+        private double[] xs,ys;private bool connect;private int cursor=-1;
+        public void SetCursor(int index){if(cursor==index)return;cursor=index;SetVerticesDirty();}
+        public void SetData(double[] x,double[] y,bool lines){xs=x;ys=y;connect=lines;cursor=-1;SetVerticesDirty();}
+        internal static void Quad(VertexHelper vh,Vector2 a,Vector2 b,Vector2 c,Vector2 d,Color32 color){int n=vh.currentVertCount;vh.AddVert(a,color,Vector2.zero);vh.AddVert(b,color,Vector2.zero);vh.AddVert(c,color,Vector2.zero);vh.AddVert(d,color,Vector2.zero);vh.AddTriangle(n,n+1,n+2);vh.AddTriangle(n,n+2,n+3);}
+        internal static void Stroke(VertexHelper vh,Vector2 a,Vector2 b,float width,Color32 color){Vector2 delta=b-a;if(delta.sqrMagnitude<.0001f)return;Vector2 p=new Vector2(-delta.y,delta.x).normalized*width*.5f;Quad(vh,a+p,b+p,b-p,a-p,color);}
+        protected override void OnPopulateMesh(VertexHelper vh){
+            vh.Clear();Rect r=GetPixelAdjustedRect();if(r.width<12||r.height<12)return;
+            Quad(vh,new Vector2(r.xMin,r.yMin),new Vector2(r.xMin,r.yMax),new Vector2(r.xMax,r.yMax),new Vector2(r.xMax,r.yMin),new Color32(7,22,32,246));
+            float l=r.xMin+9,b=r.yMin+9,w=r.width-18,h=r.height-18;if(w<=0||h<=0)return;
+            var grid=new Color32(38,83,101,190);var accent=new Color32(114,235,255,255);
+            for(int i=0;i<=5;i++){float t=i/5f;Stroke(vh,new Vector2(l+w*t,b),new Vector2(l+w*t,b+h),1,grid);Stroke(vh,new Vector2(l,b+h*t),new Vector2(l+w,b+h*t),1,grid);}
+            if(xs==null||ys==null||xs.Length==0||xs.Length!=ys.Length)return;
+            double xmin=xs.Min(),xmax=xs.Max(),ymin=ys.Min(),ymax=ys.Max();
+            // Include zero in vertical scale; show signed native values, not absolute magnitudes.
+            ymin=Math.Min(0,ymin);ymax=Math.Max(0,ymax);double xr=xmax-xmin,yr=ymax-ymin;
+            Vector2 previous=Vector2.zero;
+            float zero=b+h*(yr==0 ? .5f : (float)(-ymin/yr));Stroke(vh,new Vector2(l,zero),new Vector2(l+w,zero),1.5f,new Color32(100,147,160,220));
+            for(int i=0;i<xs.Length;i++){
+                var p=new Vector2(l+w*(xr==0?(xs.Length==1 ? .5f : (float)i/(xs.Length-1)):(float)((xs[i]-xmin)/xr)),b+h*(yr==0 ? .5f : (float)((ys[i]-ymin)/yr)));
+                if(i>0&&connect)Stroke(vh,previous,p,2.5f,accent);
+                if(i==cursor)Stroke(vh,new Vector2(p.x,b),new Vector2(p.x,b+h),1.5f,new Color32(255,190,96,255));
+                Quad(vh,p+new Vector2(-3,-3),p+new Vector2(-3,3),p+new Vector2(3,3),p+new Vector2(3,-3),accent);previous=p;
+            }
+        }
+    }
+
+    [RequireComponent(typeof(CanvasRenderer))]
+    internal sealed class SparkGenesisSchematic : MaskableGraphic {
+        private string kind="divider";private bool valid;
+        public void SetModel(string topology,bool usable){if(kind==topology&&valid==usable)return;kind=topology;valid=usable;SetVerticesDirty();}
+        protected override void OnPopulateMesh(VertexHelper vh){
+            vh.Clear();Rect r=GetPixelAdjustedRect();if(r.width<20||r.height<20)return;
+            float l=r.xMin+8,b=r.yMin+8,w=r.width-16,h=r.height-16;
+            Vector2 P(float x,float y)=>new Vector2(l+w*x,b+h*y);
+            Color32 line=valid?new Color32(113,235,255,255):new Color32(112,145,157,215);
+            Color32 grid=new Color32(31,67,83,170);
+            SparkGenesisPlot.Quad(vh,P(0,0),P(0,1),P(1,1),P(1,0),new Color32(7,22,32,246));
+            for(int j=1;j<8;j++){float f=j/8f;SparkGenesisPlot.Stroke(vh,P(f,0),P(f,1),1,grid);SparkGenesisPlot.Stroke(vh,P(0,f),P(1,f),1,grid);}
+            void Wire(float x,float y,float x2,float y2,float thickness=2)=>SparkGenesisPlot.Stroke(vh,P(x,y),P(x2,y2),thickness,line);
+            void Resistor(float x,float top,float bottom){float mid=(top+bottom)*.5f;float half=Mathf.Min(.1f,(top-bottom)*.32f);float width=Mathf.Min(.045f,9f/w);Wire(x,top,x,mid+half);Wire(x,mid-half,x,bottom);var a=P(x-width,mid-half);var c=P(x+width,mid+half);SparkGenesisPlot.Quad(vh,a,new Vector2(a.x,c.y),c,new Vector2(c.x,a.y),new Color32(20,59,76,255));Wire(x-width,mid-half,x+width,mid-half);Wire(x-width,mid+half,x+width,mid+half);Wire(x-width,mid-half,x-width,mid+half);Wire(x+width,mid-half,x+width,mid+half);}
+            void Node(float x,float y){var p=P(x,y);SparkGenesisPlot.Quad(vh,p+new Vector2(-3,-3),p+new Vector2(-3,3),p+new Vector2(3,3),p+new Vector2(3,-3),line);}
+            bool parallel=kind=="parallel",bridge=kind=="bridge";
+            float last=bridge||parallel ? .83f : .76f;
+            Wire(.14f,.85f,last,.85f);Wire(.14f,.15f,last,.15f);Wire(.14f,.85f,.14f,.55f);Wire(.14f,.45f,.14f,.15f);
+            Wire(.075f,.55f,.205f,.55f,3);Wire(.105f,.45f,.175f,.45f,3);
+            if(parallel||bridge){foreach(float x in new[]{.48f,.83f}){if(parallel)Resistor(x,.85f,.15f);else{Resistor(x,.85f,.5f);Resistor(x,.5f,.15f);Node(x,.5f);}}}
+            else{Resistor(last,.85f,.5f);Resistor(last,.5f,.15f);Node(last,.5f);Wire(last,.5f,.91f,.5f);Node(.91f,.5f);}
+            // Bridge output is unloaded: two separate open output markers, no connecting conductive branch.
+            if(bridge){Wire(.48f,.5f,.58f,.5f);Wire(.73f,.5f,.83f,.5f);Node(.58f,.5f);Node(.73f,.5f);}
         }
     }
 

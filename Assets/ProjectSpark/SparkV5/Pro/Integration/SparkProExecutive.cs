@@ -265,6 +265,20 @@ namespace ProjectSpark.SparkV5.Pro
             question = Regex.Replace(question, @"^hey spark(?:[,.:!]?\s+|[,.:!])", string.Empty, RegexOptions.IgnoreCase).Trim();
             if (question.Length == 0) return;
             q = Regex.Replace(question, @"[,;]\s*", " ").ToLowerInvariant().TrimEnd('?','.','!');
+            string existingRoute = q switch
+            {
+                "explain the current objective" => "which objective is pending",
+                "demonstrate the current lesson" => "show next objective in 3d",
+                "stop all active spark operations" => "emergency stop",
+                _ => null
+            };
+            if (existingRoute != null) q = question = existingRoute;
+            SparkSuperAbilityDirector.OverlordObserveNativeStop(this, q);
+            SparkSuperAbilityDirector.FusionObserveNativeStop(this, q);
+            if (SparkSuperAbilityDirector.FusionGuardAsk(this, q, out string fusionResponse))
+            { Append("You", question); Publish(fusionResponse, false); return; }
+            if (SparkSuperAbilityDirector.MotionGuardAsk(this, q, out string motionResponse))
+            { Append("You", question); Publish(motionResponse, false); return; }
             if ((q is "stop" or "spark stop" or "emergency stop" or "spark emergency stop" or
                 "return to idle" or "spark return to idle") &&
                 SparkEngineeringControlHub.TryHandleFrom(this, question, out string nativeStop))

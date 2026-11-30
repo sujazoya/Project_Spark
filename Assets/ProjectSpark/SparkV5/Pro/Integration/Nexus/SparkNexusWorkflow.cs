@@ -152,7 +152,12 @@ namespace ProjectSpark.SparkV5.Pro
             }
 
             if (command?.Capability == NexusCapability.Ability &&
-                (command.Id is "omega.combo" or "omega.reach" or "omega.fly" or "omega.scan" or "omega.swarm" or "omega.barrier" or "omega.blueprint" or "omega.echo") &&
+                (command.Id is "omega.motion_right" or "omega.motion_left" or "omega.motion_auto" or "omega.motion_dual" or
+                    "omega.fusion_atlas" or "omega.fusion_auto_reach") && current.Selected != initial.Selected)
+            { reason = "Selection changed. Review and confirm the new target."; return false; }
+
+            if (command?.Capability == NexusCapability.Ability &&
+                (command.Id is "omega.genesis_graph" or "omega.genesis_audit" or "omega.observe_capture" or "omega.observe_compare" or "omega.observe_watch" or "omega.predict_resistor" or "omega.patrol" or "omega.deconstruct" or "omega.telekinesis_preview" or "omega.manifest_tool" or "omega.electrical" or "omega.queue_scan" or "omega.queue_swarm" or "omega.queue_investigate" or "omega.queue_run" or "omega.investigate" or "omega.repeat" or "omega.combo" or "omega.reach" or "omega.fly" or "omega.scan" or "omega.swarm" or "omega.barrier" or "omega.blueprint" or "omega.echo") &&
                 current.Selected != initial.Selected)
             { reason = "Selected target changed. Review the new target."; return false; }
 
@@ -183,7 +188,7 @@ namespace ProjectSpark.SparkV5.Pro
             context.Tick();
             if (!Validate(out string reason)) { Set(NexusStage.Failed, reason); return; }
             bool control = command?.Evidence is NexusEvidence.Pause or NexusEvidence.Resume or NexusEvidence.CancelPlan or NexusEvidence.CancelDevice;
-            control |= command?.Id is "omega.cancel" or "omega.status" or "omega.report" or "omega.auto_off";
+            control |= command?.Id is "omega.cancel" or "omega.status" or "omega.report" or "omega.auto_off" or "omega.queue_status" or "omega.queue_clear";
             if (!control && ((hub && hub.IsExecuting) || (devices && devices.IsBusy)))
             { Set(NexusStage.Failed, "Finish or cancel the current native operation."); return; }
 

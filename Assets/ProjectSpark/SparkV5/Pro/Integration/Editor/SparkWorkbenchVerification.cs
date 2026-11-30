@@ -126,6 +126,28 @@ private static void QueueFlight()
                 SparkAutoDrawEditModeTests.VerifyInOpenEditor(SparkAutoDrawCampaign.ReliabilityReplays);
                 return;
             }
+            if (request == "omega-v12-level-audit")
+            {
+                File.Delete(Request);
+                try { SparkOmegaAuditVerification.ExportLevels(); }
+                catch (Exception error)
+                {
+                    File.WriteAllText(SparkOmegaAuditVerification.Folder + "/Evidence/LevelAuditFailure.txt", error.ToString());
+                    Debug.LogException(error);
+                }
+                return;
+            }
+            if (request == "omega-v19-audit")
+            {
+                File.Delete(Request);
+                try { SparkGrandOmegaVerification.Audit(); }
+                catch (Exception error)
+                {
+                    File.WriteAllText(SparkGrandOmegaVerification.Folder + "/Evidence/Structural_Audit_Failure.txt", error.ToString());
+                    Debug.LogException(error);
+                }
+                return;
+            }
             if (request is "v32-audit" or "v32-recover" or "v32-reconcile" or "v32-refresh" or "v32-resume")
             {
                 File.Delete(Request);
@@ -177,6 +199,8 @@ private static void QueueFlight()
                 return;
             string factoryReport = request switch
             {
+                "omega-v12-audit" => SparkOmegaAuditVerification.Report,
+                "omega-v19-play" => SparkGrandOmegaVerification.Report,
                 "flying-robo-v5" => ProjectSpark.FlyingRoboReplacement.Editor.SparkFlyingRoboV5Migration.Replay,
                 "v32-power1" => SparkV32CampaignAudit.Evidence + "/Level_001_Commissioning.txt",
                 "v32-board98" => SparkV32CampaignAudit.Evidence + "/Level_098_Board.txt",
@@ -406,6 +430,10 @@ private static void QueueFlight()
                     await ProjectSpark.FlyingRoboReplacement.Editor.SparkFlyingRoboV5Migration.VerifyRuntime(Log);
                 else if (fixture == "v32-power1")
                     await SparkFlightLevel20Verification.Verify(Log, fixture);
+                else if (fixture == "omega-v12-audit")
+                    await SparkOmegaAuditVerification.Verify(Log);
+                else if (fixture == "omega-v19-play")
+                    await SparkGrandOmegaVerification.Verify(Log);
                 else if (flyingRoboAirborne)
                     await SparkAutoDrawCampaignVerification.Verify(new[] { 91 }, Log,
                         ProjectSpark.FlyingRoboReplacement.Editor.SparkFlyingRoboV5Migration.Reports, airborneSmoke: true);

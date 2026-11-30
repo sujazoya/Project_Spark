@@ -1,0 +1,181 @@
+Spark MainMenu verification 30-11-2026 15:08:34 +05:30
+PASS MainMenu has one executive, one serialized OMEGA director, original arms=True, native flight=True.
+Spark Live panels=1, NEXUS panels bound to the same Executive=1.
+PASS Catalogue registration: 200 total IDs, 96 OMEGA cards, 96 director command entries.
+LIVE genesis self test | GENESIS numerical self-test 6/6 | series True | parallel True | balanced bridge True | unbalanced bridge True | zero source True | negative source True. No native circuit modified.
+NEXUS omega.genesis_self_test | Answered | GENESIS numerical self-test 6/6 | series True | parallel True | balanced bridge True | unbalanced bridge True | zero source True | negative source True. No native circuit modified.
+PASS Numerical genesis self test
+LIVE infinity self test | INFINITY numerical self-test: 10/10 PASS
+NEXUS omega.infinity_self_test | Answered | INFINITY numerical self-test: 10/10 PASS
+PASS Numerical infinity self test
+LIVE trans self test | TRANSCENDENCE numerical self-test 11/11 PASS
+NEXUS omega.trans_self_test | Answered | TRANSCENDENCE numerical self-test 11/11 PASS
+PASS Numerical trans self test
+LIVE genesis series | GENESIS isolated ideal DC network (not live telemetry) / 16.7s | series | source 5 V | output 2.9375 V | source I 0.00625 A | total P 0.03125 W / R1: 330 ohm | V=2.0625 V | I=0.00625 A | P=0.012891 W / R2: 470 ohm | V=2.9375 V | I=0.00625 A | P=0.018359 W / Node A=2.9375 V relative to ground /  / KCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.
+NEXUS omega.genesis_series | Answered | GENESIS isolated ideal DC network (not live telemetry) / 16.7s | series | source 5 V | output 2.9375 V | source I 0.00625 A | total P 0.03125 W / R1: 330 ohm | V=2.0625 V | I=0.00625 A | P=0.012891 W / R2: 470 ohm | V=2.9375 V | I=0.00625 A | P=0.018359 W / Node A=2.9375 V relative to ground /  / KCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.
+LIVE genesis parallel | GENESIS isolated ideal DC network (not live telemetry) / 16.7s | parallel | source 5 V | output 5 V | source I 0.02579 A | total P 0.12895 W / R1: 330 ohm | V=5 V | I=0.015152 A | P=0.075758 W / R2: 470 ohm | V=5 V | I=0.010638 A | P=0.053191 W /  / KCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.
+NEXUS omega.genesis_parallel | Answered | GENESIS isolated ideal DC network (not live telemetry) / 16.7s | parallel | source 5 V | output 5 V | source I 0.02579 A | total P 0.12895 W / R1: 330 ohm | V=5 V | I=0.015152 A | P=0.075758 W / R2: 470 ohm | V=5 V | I=0.010638 A | P=0.053191 W /  / KCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.
+LIVE genesis divider | GENESIS isolated ideal DC network (not live telemetry) / 16.7s | divider | source 5 V | output 2.9375 V | source I 0.00625 A | total P 0.03125 W / R1: 330 ohm | V=2.0625 V | I=0.00625 A | P=0.012891 W / R2: 470 ohm | V=2.9375 V | I=0.00625 A | P=0.018359 W / Node A=2.9375 V relative to ground /  / KCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.
+NEXUS omega.genesis_divider | Answered | GENESIS isolated ideal DC network (not live telemetry) / 16.7s | divider | source 5 V | output 2.9375 V | source I 0.00625 A | total P 0.03125 W / R1: 330 ohm | V=2.0625 V | I=0.00625 A | P=0.012891 W / R2: 470 ohm | V=2.9375 V | I=0.00625 A | P=0.018359 W / Node A=2.9375 V relative to ground /  / KCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.
+LIVE genesis bridge | GENESIS isolated ideal DC network (not live telemetry) / 16.7s | bridge | source 5 V | output 0 V | source I 0.0125 A | total P 0.0625 W / R1: 330 ohm | V=2.0625 V | I=0.00625 A | P=0.012891 W / R2: 470 ohm | V=2.9375 V | I=0.00625 A | P=0.018359 W / R3: 330 ohm | V=2.0625 V | I=0.00625 A | P=0.012891 W / R4: 470 ohm | V=2.9375 V | I=0.00625 A | P=0.018359 W / Node A=2.9375 V relative to ground / Node B=2.9375 V; output=A-B (unloaded bridge) /  / KCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.
+NEXUS omega.genesis_bridge | Answered | GENESIS isolated ideal DC network (not live telemetry) / 16.7s | bridge | source 5 V | output 0 V | source I 0.0125 A | total P 0.0625 W / R1: 330 ohm | V=2.0625 V | I=0.00625 A | P=0.012891 W / R2: 470 ohm | V=2.9375 V | I=0.00625 A | P=0.018359 W / R3: 330 ohm | V=2.0625 V | I=0.00625 A | P=0.012891 W / R4: 470 ohm | V=2.9375 V | I=0.00625 A | P=0.018359 W / Node A=2.9375 V relative to ground / Node B=2.9375 V; output=A-B (unloaded bridge) /  / KCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.
+LIVE genesis design | Preferred-value design | requested 3.3 V | no load, ideal components | Rtop=1800 ohm Rbottom=3300 ohm | absolute error 0.064706 V / GENESIS isolated ideal DC network (not live telemetry) / 16.7s | divider | source 5 V | output 3.2353 V | source I 0.00098039 A | total P 0.004902 W / R1: 1800 ohm | V=1.7647 V | I=0.00098039 A | P=0.0017301 W / R2: 3300 ohm | V=3.2353 V | I=0.00098039 A | P=0.0031719 W / Node A=3.2353 V relative to ground /  / KCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.
+NEXUS omega.genesis_design | Answered | Preferred-value design | requested 3.3 V | no load, ideal components | Rtop=1800 ohm Rbottom=3300 ohm | absolute error 0.064706 V / GENESIS isolated ideal DC network (not live telemetry) / 16.7s | divider | source 5 V | output 3.2353 V | source I 0.00098039 A | total P 0.004902 W / R1: 1800 ohm | V=1.7647 V | I=0.00098039 A | P=0.0017301 W / R2: 3300 ohm | V=3.2353 V | I=0.00098039 A | P=0.0031719 W / Node A=3.2353 V relative to ground /  / KCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.
+LIVE genesis sweep | Isolated voltage sweep (same resistor network; no live solver): / Vsource | Vout | Isource | Ptotal / 0 V | 0 V | 0 A | 0 W / 1 V | 0.64706 V | 0.00019608 A | 0.00019608 W / 2 V | 1.2941 V | 0.00039216 A | 0.00078431 W / 3 V | 1.9412 V | 0.00058824 A | 0.0017647 W / 4 V | 2.5882 V | 0.00078431 A | 0.0031373 W / 5 V | 3.2353 V | 0.00098039 A | 0.004902 W / 
+NEXUS omega.genesis_sweep | Answered | Isolated voltage sweep (same resistor network; no live solver): / Vsource | Vout | Isource | Ptotal / 0 V | 0 V | 0 A | 0 W / 1 V | 0.64706 V | 0.00019608 A | 0.00019608 W / 2 V | 1.2941 V | 0.00039216 A | 0.00078431 W / 3 V | 1.9412 V | 0.00058824 A | 0.0017647 W / 4 V | 2.5882 V | 0.00078431 A | 0.0031373 W / 5 V | 3.2353 V | 0.00098039 A | 0.004902 W / 
+LIVE genesis history | Session experiment summaries (oldest first): / 16.7s | divider | source 5 V | output 2.9375 V | source I 0.00625 A | total P 0.03125 W / 16.7s | divider | source 5 V | output 2.9375 V | source I 0.00625 A | total P 0.03125 W / 16.7s | bridge | source 5 V | output 0 V | source I 0.0125 A | total P 0.0625 W / 16.7s | bridge | source 5 V | output 0 V | source I 0.0125 A | total P 0.0625 W / 16.7s | divider | source 5 V | output 3.2353 V | source I 0.00098039 A | total P 0.004902 W / 16.7s | divider | source 5 V | output 3.2353 V | source I 0.00098039 A | total P 0.004902 W
+NEXUS omega.genesis_history | Answered | Session experiment summaries (oldest first): / 16.7s | divider | source 5 V | output 2.9375 V | source I 0.00625 A | total P 0.03125 W / 16.7s | divider | source 5 V | output 2.9375 V | source I 0.00625 A | total P 0.03125 W / 16.7s | bridge | source 5 V | output 0 V | source I 0.0125 A | total P 0.0625 W / 16.7s | bridge | source 5 V | output 0 V | source I 0.0125 A | total P 0.0625 W / 16.7s | divider | source 5 V | output 3.2353 V | source I 0.00098039 A | total P 0.004902 W / 16.7s | divider | source 5 V | output 3.2353 V | source I 0.00098039 A | total P 0.004902 W
+LIVE infinity rc | RC / isolated teaching model / End: 4.96631 V | 3.36897E-05 A | resistor 1.135E-06 W / Ideal first-order step from zero initial energy. Time constant 0.1 s. Samples are analytical predictions, not measured waveforms. Capacitor V / Capacitor current (signed) / Series/load resistor power.
+NEXUS omega.infinity_rc | Answered | RC / isolated teaching model / End: 4.96631 V | 3.36897E-05 A | resistor 1.135E-06 W / Ideal first-order step from zero initial energy. Time constant 0.1 s. Samples are analytical predictions, not measured waveforms. Capacitor V / Capacitor current (signed) / Series/load resistor power.
+LIVE infinity rcdecay | RCDECAY / isolated teaching model / End: 0.0336897 V | -3.36897E-05 A | resistor 1.135E-06 W / Ideal first-order source-disconnected decay with initial stored energy. Time constant 0.1 s. Samples are analytical predictions, not measured waveforms. Capacitor V / Capacitor current (signed) / Series/load resistor power.
+NEXUS omega.infinity_rcdecay | Answered | RCDECAY / isolated teaching model / End: 0.0336897 V | -3.36897E-05 A | resistor 1.135E-06 W / Ideal first-order source-disconnected decay with initial stored energy. Time constant 0.1 s. Samples are analytical predictions, not measured waveforms. Capacitor V / Capacitor current (signed) / Series/load resistor power.
+LIVE infinity rl | RL / isolated teaching model / End: 0.0336897 V | 0.0496631 A | resistor 0.246642 W / Ideal first-order step from zero initial energy. Time constant 0.001 s. Samples are analytical predictions, not measured waveforms. Inductor V / Inductor current / Series/load resistor power.
+NEXUS omega.infinity_rl | Answered | RL / isolated teaching model / End: 0.0336897 V | 0.0496631 A | resistor 0.246642 W / Ideal first-order step from zero initial energy. Time constant 0.001 s. Samples are analytical predictions, not measured waveforms. Inductor V / Inductor current / Series/load resistor power.
+LIVE infinity rldecay | RLDECAY / isolated teaching model / End: -0.0336897 V | 0.000336897 A | resistor 1.135E-05 W / Ideal first-order source-disconnected decay with initial stored energy. Time constant 0.001 s. Samples are analytical predictions, not measured waveforms. Inductor V / Inductor current / Series/load resistor power.
+NEXUS omega.infinity_rldecay | Answered | RLDECAY / isolated teaching model / End: -0.0336897 V | 0.000336897 A | resistor 1.135E-05 W / Ideal first-order source-disconnected decay with initial stored energy. Time constant 0.001 s. Samples are analytical predictions, not measured waveforms. Inductor V / Inductor current / Series/load resistor power.
+LIVE infinity diode | DIODE / isolated teaching model / End: 0.712991 V | 0.0129909 A | resistor 0.0556923 W / Piecewise-linear forward model, no reverse breakdown, capacitance, temperature or light output. Samples are analytical predictions, not measured waveforms. Diode V / Diode current / Series/load resistor power.
+NEXUS omega.infinity_diode | Answered | DIODE / isolated teaching model / End: 0.712991 V | 0.0129909 A | resistor 0.0556923 W / Piecewise-linear forward model, no reverse breakdown, capacitance, temperature or light output. Samples are analytical predictions, not measured waveforms. Diode V / Diode current / Series/load resistor power.
+LIVE infinity led | LED / isolated teaching model / End: 2.00906 V | 0.00906344 A | resistor 0.0271082 W / Piecewise-linear forward model, no reverse breakdown, capacitance, temperature or light output. Samples are analytical predictions, not measured waveforms. Diode V / Diode current / Series/load resistor power.
+NEXUS omega.infinity_led | Answered | LED / isolated teaching model / End: 2.00906 V | 0.00906344 A | resistor 0.0271082 W / Piecewise-linear forward model, no reverse breakdown, capacitance, temperature or light output. Samples are analytical predictions, not measured waveforms. Diode V / Diode current / Series/load resistor power.
+LIVE infinity bjt | BJT / isolated teaching model / End: 0.2 V | 0.0048 A | resistor 0.02304 W / Simplified NPN low-side switch: fixed Vbe 0.7 V, Vce saturation floor 0.2 V; no transistor dynamics or breakdown. Samples are analytical predictions, not measured waveforms. Collector-emitter V / Collector current / Series/load resistor power.
+NEXUS omega.infinity_bjt | Answered | BJT / isolated teaching model / End: 0.2 V | 0.0048 A | resistor 0.02304 W / Simplified NPN low-side switch: fixed Vbe 0.7 V, Vce saturation floor 0.2 V; no transistor dynamics or breakdown. Samples are analytical predictions, not measured waveforms. Collector-emitter V / Collector current / Series/load resistor power.
+LIVE infinity network | FREEFORM DC / 2 resistors / Source 0.00625 A | total 0.03125 W / Node voltages: 0: 0 V | 1: 5 V | 2: 2.9375 V / Isolated ideal DC. Branches (A to B): / 1→2: 0.00625 A / 2→0: 0.00625 A / KCL and power balance passed. Node graph is voltage only.
+NEXUS omega.infinity_network | Answered | FREEFORM DC / 2 resistors / Source 0.00625 A | total 0.03125 W / Node voltages: 0: 0 V | 1: 5 V | 2: 2.9375 V / Isolated ideal DC. Branches (A to B): / 1→2: 0.00625 A / 2→0: 0.00625 A / KCL and power balance passed. Node graph is voltage only.
+LIVE infinity library | Research library empty.
+NEXUS omega.infinity_library | Answered | Research library empty.
+LIVE trans ac | TRANSCENDENCE / AC / node 2 / Output gain (dB; floor -240): -55.9636 | Output phase (deg; wrapped): -89.9088 / ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed. / RMS phasor source; 49 log-spaced points. Phase at negligible gain shown as 0 (undefined). No nonlinear AC devices. / Final node voltages: 0: 0 + j0 V | 1: 1 + j0 V | 2: 2.53302E-06 + j-0.00159155 V
+NEXUS omega.trans_ac | Answered | TRANSCENDENCE / AC / node 2 / Output gain (dB; floor -240): -55.9636 | Output phase (deg; wrapped): -89.9088 / ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed. / RMS phasor source; 49 log-spaced points. Phase at negligible gain shown as 0 (undefined). No nonlinear AC devices. / Final node voltages: 0: 0 + j0 V | 1: 1 + j0 V | 2: 2.53302E-06 + j-0.00159155 V
+LIVE trans step | TRANSCENDENCE / STEP / node 2 / Output voltage (V): 4.99966 | Source current (A): 3.35871E-07 / ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed. / 121 backward-Euler steps from zero stored energy; dt=0.0826446 ms. Approximate: compare shorter duration or analytical INFINITY. / Final node voltages: 0: 0 V | 1: 5 V | 2: 4.99966 V
+NEXUS omega.trans_step | Answered | TRANSCENDENCE / STEP / node 2 / Output voltage (V): 4.99966 | Source current (A): 3.35871E-07 / ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed. / 121 backward-Euler steps from zero stored energy; dt=0.0826446 ms. Approximate: compare shorter duration or analytical INFINITY. / Final node voltages: 0: 0 V | 1: 5 V | 2: 4.99966 V
+LIVE trans dc | TRANSCENDENCE / DC / node 2 / Output voltage (V): 0.712991 | Source current (A): 0.0129909 / ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed. / Piecewise-linear diode DC; zero reverse leakage/breakdown. / Final node voltages: 0: 0 V | 1: 5 V | 2: 0.712991 V
+NEXUS omega.trans_dc | Answered | TRANSCENDENCE / DC / node 2 / Output voltage (V): 0.712991 | Source current (A): 0.0129909 / ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed. / Piecewise-linear diode DC; zero reverse leakage/breakdown. / Final node voltages: 0: 0 V | 1: 5 V | 2: 0.712991 V
+LIVE trans design | RC LOW-PASS DESIGN / desired 1000 Hz / R=3300 ohm | C=0.047 uF | actual fc=1026.14 Hz / ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed. / RMS phasor source; 49 log-spaced points. Phase at negligible gain shown as 0 (undefined). No nonlinear AC devices. / Final node voltages: 0: 0 + j0 V | 1: 1 + j0 V | 2: 0.000105286 + j-0.0102604 V
+NEXUS omega.trans_design | Answered | RC LOW-PASS DESIGN / desired 1000 Hz / R=3300 ohm | C=0.047 uF | actual fc=1026.14 Hz / ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed. / RMS phasor source; 49 log-spaced points. Phase at negligible gain shown as 0 (undefined). No nonlinear AC devices. / Final node voltages: 0: 0 + j0 V | 1: 1 + j0 V | 2: 0.000105286 + j-0.0102604 V
+LIVE trans fault open 1 | ISOLATED FAULT / branch 1 / open approximated by 1E+08 ohm / Output gain (dB; floor -240): -39.7763 -> -129.406 / Output phase (deg; wrapped): -89.4121 -> -90 / Not a live fault or root-cause diagnosis.
+NEXUS omega.trans_fault_open | Answered | ISOLATED FAULT / branch 1 / open approximated by 1E+08 ohm / Output gain (dB; floor -240): -39.7763 -> -129.406 / Output phase (deg; wrapped): -89.4121 -> -90 / Not a live fault or root-cause diagnosis.
+LIVE trans fault short 1 | ISOLATED FAULT / branch 1 / short approximated by 0.01 ohm / Output gain (dB; floor -240): -39.7763 -> -3.78739E-07 / Output phase (deg; wrapped): -89.4121 -> -0.01692 / Not a live fault or root-cause diagnosis.
+NEXUS omega.trans_fault_short | Answered | ISOLATED FAULT / branch 1 / short approximated by 0.01 ohm / Output gain (dB; floor -240): -39.7763 -> -3.78739E-07 / Output phase (deg; wrapped): -89.4121 -> -0.01692 / Not a live fault or root-cause diagnosis.
+LIVE trans research | ISOLATED RESEARCH / first resistor variation / 0.5x: Output gain (dB; floor -240) -33.7571 | Output phase (deg; wrapped) -88.8243 / 1x: Output gain (dB; floor -240) -39.7763 | Output phase (deg; wrapped) -89.4121 / 2x: Output gain (dB; floor -240) -45.7965 | Output phase (deg; wrapped) -89.706 / 
+NEXUS omega.trans_research | Answered | ISOLATED RESEARCH / first resistor variation / 0.5x: Output gain (dB; floor -240) -33.7571 | Output phase (deg; wrapped) -88.8243 / 1x: Output gain (dB; floor -240) -39.7763 | Output phase (deg; wrapped) -89.4121 / 2x: Output gain (dB; floor -240) -45.7965 | Output phase (deg; wrapped) -89.706 / 
+LIVE trans report | RC LOW-PASS DESIGN / desired 1000 Hz / R=3300 ohm | C=0.047 uF | actual fc=1026.14 Hz / ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed. / RMS phasor source; 49 log-spaced points. Phase at negligible gain shown as 0 (undefined). No nonlinear AC devices. / Final node voltages: 0: 0 + j0 V | 1: 1 + j0 V | 2: 0.000105286 + j-0.0102604 V
+NEXUS omega.trans_report | Answered | RC LOW-PASS DESIGN / desired 1000 Hz / R=3300 ohm | C=0.047 uF | actual fc=1026.14 Hz / ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed. / RMS phasor source; 49 log-spaced points. Phase at negligible gain shown as 0 (undefined). No nonlinear AC devices. / Final node voltages: 0: 0 + j0 V | 1: 1 + j0 V | 2: 0.000105286 + j-0.0102604 V
+PASS Numerical edge KCL and power conservation
+PASS Numerical edge zero source
+PASS Numerical edge replaceable storage command recalculation
+PASS Numerical edge floating and singular network rejected
+PASS Numerical edge invalid component rejected
+PASS Numerical edge overflow source rejected
+LIVE genesis divider | GENESIS isolated ideal DC network (not live telemetry) / 16.7s | divider | source 5 V | output 2.9375 V | source I 0.00625 A | total P 0.03125 W / R1: 330 ohm | V=2.0625 V | I=0.00625 A | P=0.012891 W / R2: 470 ohm | V=2.9375 V | I=0.00625 A | P=0.018359 W / Node A=2.9375 V relative to ground /  / KCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.
+LIVE genesis save | Saved one isolated experiment locally. Replaces previous saved model.
+LIVE genesis load | Restored local model and solved again. / GENESIS isolated ideal DC network (not live telemetry) / 16.7s | divider | source 5 V | output 2.9375 V | source I 0.00625 A | total P 0.03125 W / R1: 330 ohm | V=2.0625 V | I=0.00625 A | P=0.012891 W / R2: 470 ohm | V=2.9375 V | I=0.00625 A | P=0.018359 W / Node A=2.9375 V relative to ground /  / KCL and power conservation checks passed. Ideal source and resistors only; no load, tolerance, thermal or component rating analysis.
+PASS Persisted experiment round trip genesis
+LIVE infinity rc | RC / isolated teaching model / End: 4.96631 V | 3.36897E-05 A | resistor 1.135E-06 W / Ideal first-order step from zero initial energy. Time constant 0.1 s. Samples are analytical predictions, not measured waveforms. Capacitor V / Capacitor current (signed) / Series/load resistor power.
+LIVE infinity save | Saved isolated research model. Library 1/8.
+LIVE infinity load | Restored and recalculated. / RC / isolated teaching model / End: 4.96631 V | 3.36897E-05 A | resistor 1.135E-06 W / Ideal first-order step from zero initial energy. Time constant 0.1 s. Samples are analytical predictions, not measured waveforms. Capacitor V / Capacitor current (signed) / Series/load resistor power.
+PASS Persisted experiment round trip infinity
+LIVE trans design | RC LOW-PASS DESIGN / desired 1000 Hz / R=3300 ohm | C=0.047 uF | actual fc=1026.14 Hz / ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed. / RMS phasor source; 49 log-spaced points. Phase at negligible gain shown as 0 (undefined). No nonlinear AC devices. / Final node voltages: 0: 0 + j0 V | 1: 1 + j0 V | 2: 0.000105286 + j-0.0102604 V
+LIVE trans save | Saved one isolated model (replaces previous TRANSCENDENCE slot).
+LIVE trans load | Restored and recalculated. / TRANSCENDENCE / AC / node 2 / Output gain (dB; floor -240): -39.7763 | Output phase (deg; wrapped): -89.4121
+PASS Persisted experiment round trip trans
+PASS NEXUS command viewport 560 | actual=546.0 | columns=1 | required=545.0 | tabs=ALL,CORE,SCIENCE,MOTION,HOLO,LAB
+PASS NEXUS command viewport 1050 | actual=1036.0 | columns=2 | required=1035.0 | tabs=ALL,CORE,SCIENCE,MOTION,HOLO,LAB
+PASS NEXUS GENESIS LAB tab and solve control | viewport=546.0×276.0 | content=1399.0 | revealed plot vertices=100 | workflow=Answered
+PASS NEXUS INFINITY LAB tab and solve control | viewport=546.0×276.0 | content=1442.0 | revealed plot vertices=1020 | workflow=Answered
+PASS NEXUS TRANSCENDENCE LAB tab and solve control | viewport=546.0×276.0 | content=1514.0 | revealed plot vertices=448 | workflow=Answered
+PASS NEXUS TRANSCENDENCE dual plots and cursor | SAMPLE 2/49 | 12.115 Hz/Output gain (dB; floor -240): -0.0250932/Output phase (deg; wrapped): -4.3531
+PASS NEXUS detach and re-dock retained the same panel.
+Speech health (no capture): Local speech runtime is not installed. You can still type.
+LEVEL 2 | bound=True | native targets=12 | solve=1 | 0/1 objectives
+LIVE auto off | Manual mode enabled.
+LIVE status | Ability Core | Manual mode enabled. | Mode MANUAL | Commands: inspect mission, preview wiring, scan, barrier, swarm, ascension, reach, retract, takeoff, fly, land, hover, blueprint, echo, library, zoom, isolate, reset view, clear hologram, auto on, auto off, assisted, report, status, cancel, inspect combo, plan, investigate, history, repeat, electrical, queue scan, queue swarm, queue investigate, queue run, queue status, queue clear, patrol, deconstruct, telekinesis preview, manifest tool, guardian, memory, memory save, memory clear, observe capture, observe compare, observe timeline, observe watch, observe clear, mission audit, predict resistor, genesis series, genesis parallel, genesis divider, genesis bridge, genesis design, genesis sweep, genesis graph, genesis audit, genesis history, genesis clear, genesis self test, genesis holo, genesis demo, genesis multiverse, genesis save, genesis load, genesis forget, infinity rc, infinity rcdecay, infinity rl, infinity rldecay, infinity diode, infinity led, infinity bjt, infinity network, infinity research, infinity library, infinity save, infinity load, infinity clear, infinity self test, trans ac, trans step, trans dc, trans design, trans fault open 1, trans fault short 1, trans research, trans report, trans mission, trans save, trans load, trans forget, trans self test, show <model ID>
+LIVE electrical | Snapshot | Level 2 | Resistor_1K | topology 0 | Solve revision 1 / Rated 150 Ω  ·  Δ 0 V  ·  0 A  ·  0 W / Evaluator: 0/1 objectives / Read-only native telemetry; not a new measurement. Values can change after this snapshot.
+LIVE plan | Level 2 | evaluator passed 0, pending 1, unverified 0 | next pending: LED. Evaluator status only; not a new measurement. / Target: Resistor_1K | proposed: inspect combo | geometry inspection + available native telemetry; no circuit changes.
+LIVE mission audit | Level 2 | evaluator passed 0, pending 1, unverified 0 | next pending: LED. Evaluator status only; not a new measurement. / Topology 0 | Current native solve revision 1 | 0/1 objectives | No evaluator warning reported. / Rated 150 Ω  ·  Δ 0 V  ·  0 A  ·  0 W / Evidence review only; no root cause inferred.
+LIVE predict resistor | Ideal resistor preview | Resistor_1K | rated R=150 ohms | hypothetical fixed voltage across resistor=5 V | I=V/R=0.033333 A | P=V*I=0.16667 W. Isolated analytical calculation, not a native solve, full circuit prediction, power-rating check or live modification.
+LIVE observe capture | Captured historical snapshot 1/12 | 20.5s | Resistor_1K | topology 0 | solve 1 | Rated 150 Ω  ·  Δ 0 V  ·  0 A  ·  0 W | 0/1 objectives
+LIVE observe timeline | Historical observations (latest last): / 20.5s | Resistor_1K | topology 0 | solve 1 | Rated 150 Ω  ·  Δ 0 V  ·  0 A  ·  0 W | 0/1 objectives
+LIVE library | resistor, capacitor, led, diode, transistor, mosfet, switch, multimeter, power supply, integrated circuit, pcb, motherboard, rdx-21 board, rdx-21 heartbeat controller, axis forge dc link, axis forge encoder reference, axis forge sto guard zone
+LIVE preview wiring | No reviewed plan for this active layout. Record a working PLAYER circuit first.
+LIVE queue scan | QUEUE 1/3 | scan. Run queue to execute.
+LIVE queue status | QUEUE 1/3 | waiting: scan
+LIVE queue clear | Queue cleared.
+LIVE memory | Current session: No completed Quantum operation. / Saved historical observation: None. Not current electrical evidence.
+NEXUS omega.scan | Answered | scan started. Use ability report for completed inspection evidence. | active=True
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Visual start/cancel scan
+NEXUS omega.swarm | Answered | swarm started. Use ability report for completed inspection evidence. | active=True
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Visual start/cancel swarm
+NEXUS omega.barrier | Answered | barrier started. Use ability report for completed inspection evidence. | active=True
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Visual start/cancel barrier
+NEXUS omega.ascension | Answered | ascension started. Use ability report for completed inspection evidence. | active=True
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Visual start/cancel ascension
+NEXUS omega.blueprint | Answered | blueprint started. Use ability report for completed inspection evidence. | active=True
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Visual start/cancel blueprint
+NEXUS omega.patrol | Answered | patrol started; geometry only. No live component movement or circuit edits. | active=True
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Visual start/cancel patrol
+NEXUS omega.deconstruct | Answered | deconstruct started; geometry only. No live component movement or circuit edits. | active=True
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Visual start/cancel deconstruct
+NEXUS omega.telekinesis_preview | Answered | telekinesis preview started; geometry only. No live component movement or circuit edits. | active=True
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Visual start/cancel telekinesis preview
+NEXUS omega.manifest_tool | Answered | manifest tool started; geometry only. No live component movement or circuit edits. | active=True
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Visual start/cancel manifest tool
+NEXUS omega.combo | Answered | inspect combo started. Use ability report for completed inspection evidence. | active=True
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Visual start/cancel inspect combo
+NEXUS omega.investigate | Answered | inspect combo started. Use ability report for completed inspection evidence. | active=True
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Visual start/cancel investigate
+LIVE assisted | Assisted mode: select an object, then choose an ability manually.
+ASSISTED Suggested: inspect combo for Resistor_1K
+APPROVAL omega.auto_on | AwaitingApproval | mode before confirmation=ASSISTED
+AUTOMATIC AUTO AI | active=True | stage=SCAN 1/2
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+LIVE auto off | Manual mode enabled.
+LIVE scan | scan started. Use ability report for completed inspection evidence.
+LIVE report | scan completed for Resistor_1K; eligible renderers: 5; swarm inspected renderers: 0. Geometry observation only; no electrical measurements inferred. / Level 2 | evaluator passed 0, pending 1, unverified 0 | next pending: LED. Evaluator status only; not a new measurement. / Last captured electrical evidence (historical): Snapshot | Level 2 | Resistor_1K | topology 0 | Solve revision 1 / Rated 150 Ω  ·  Δ 0 V  ·  0 A  ·  0 W / Evaluator: 0/1 objectives / Read-only native telemetry; not a new measurement. Values can change after this snapshot.
+PASS Natural scan completion and evidence preserved topology | stage=COMPLETED
+LIVE repeat | scan started. Use ability report for completed inspection evidence.
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+LIVE echo | echo started. Use ability report for completed inspection evidence.
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+LIVE zoom | Native teaching hologram command sent.
+LIVE isolate | Native teaching hologram command sent.
+LIVE reset view | Native teaching hologram command sent.
+LIVE clear hologram | Native teaching hologram command sent.
+LIVE takeoff | Spark is taking off and will hover above the workstation. No circuit changes.
+LIVE hover | Flight hovering; autonomous wire flight=True; last=completed
+NATIVE HOVER | airborne=True | moving=False | Flight hovering; autonomous wire flight=True; last=completed
+LIVE fly | Spark is flying toward the selected active-level object. No circuit edits.
+NATIVE SELECTED FLIGHT | airborne=True | moving=False | Flight hovering; autonomous wire flight=True; last=Actual shoulder-to-terminal distance exceeds the measured reach at the final flight pose.
+LIVE hover | Flight hovering; autonomous wire flight=True; last=Actual shoulder-to-terminal distance exceeds the measured reach at the final flight pose.
+LIVE land | Spark is returning to his previous safe ground position.
+NATIVE LAND | airborne=True | moving=False | Flight hovering; autonomous wire flight=True; last=Landing corridor is blocked by bread-board on layer SparkInteractable (15). Spark remains hovering.
+PASS OMEGA mode changes preserved the Engineering Hub mode.
+LIVE scan | Independent examination mode is active. Spark will not provide solutions or hints. Use the official examiner to submit work.
+PASS Exam guard prevented OMEGA scan.
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Level 2 cleanup | visual=False | ownership pending=False.
+LEVEL 40 | bound=True | native targets=15 | solve=-1 | Objectives awaiting evaluation
+Level 40 active selectables=0 | SCAN gate=Select an active level object.
+LIVE mission audit | Level 40 | 6 authored objectives await a current official evaluation. / Topology 0 | Native solve unavailable / dirty / busy. | Objectives awaiting evaluation | No evaluator warning reported. / Select a component for telemetry. / Evidence review only; no root cause inferred.
+PASS Mission audit uses current official evaluation evidence.
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Level 40 cleanup | visual=False | ownership pending=False.
+LEVEL 91 | bound=True | native targets=396 | solve=2 | 0/6 objectives
+Level 91 active selectables=0 | SCAN gate=Select an active level object.
+LIVE inspect mission | SPARK ENGINEERING MISSION ADVISOR v15 / Read-only inspection. No circuit, component, plan or mission changes. / Mode: Manual | Native director: bound | Player-native port: MISSING / unconfigured / Movement: NavMesh=not currently on mesh | Flight=Flight hovering; autonomous wire flight=True; last=Landing corridor is blocked by bread-board on layer SparkInteractable (15). Spark remains hovering. / Level 91 | Layout: Level_91_Layout | Active: True / Evaluator: in progress | Independent exam: no / Playing · 0/6 objectives /  • Build the Cosmic Navigation Network [pending] /  • Calibrate the Precision Time Observatory [pending] /  • Acquire the Four Celestial Clocks [pending] /  • Solve the Deep-Space Position and Correct Course [pending] /  • Recover Three Deep-Space Navigation Failures [pending] /  • Restore Critical Atomic Clock Feedback [pending] / Virtual output: OFF / PLAN: No matching approved plan; no autonomous wiring should begin. / 
+LIVE trans mission | Level 91 | evaluator passed 0, pending 6, unverified 0 | next pending: Build the Cosmic Navigation Network. Evaluator status only; not a new measurement. / Suggested isolated research (not a diagnosis): AC low-pass design for frequency behavior, RLC step for stored energy, or diode DC for forward conduction. Choose according to the lesson.
+LIVE cancel | Ability queue and visuals cancelled; owned arm retract requested if permitted. Native flight uses its own hover/land controls.
+PASS Level 91 cleanup | visual=False | ownership pending=False.
+PASS Campaign checkpoint matched.
+Speech provider status: Local speech runtime is not installed. You can still type.
+PASS Verification complete.
+Returned to Edit Mode.
