@@ -84,6 +84,15 @@ namespace ProjectSpark.Electrical
         private SparkElectricalSolveResult latestSolveResult;
         public int CompletedSolveRevision { get; private set; }
 
+        // V30.3: runtime-only diagnostic evidence. No serialized state or mission changes.
+        public string LastSolveDiagnostic { get; private set; } = "No solve attempted.";
+        private string matrixFailureDetail = string.Empty;
+        private string auxiliaryExclusionDiagnostic = string.Empty;
+        // V30.3.3: evidence from the current graph build, not authored data.
+        private string externalSourceTerminalDiagnostic = string.Empty;
+        private static bool IsFiniteMatrixNumber(double value) =>
+            !double.IsNaN(value) && !double.IsInfinity(value);
+
         /// <summary>
         /// Latest successfully created electrical solve result.
         /// </summary>
@@ -568,6 +577,9 @@ public void MarkDirty()
                     circuit != null &&
                     circuit.TopologyVersion == topologyVersion)
                 {
+                    LastSolveDiagnostic = "Cached current result; revision=" + CompletedSolveRevision +
+                        (string.IsNullOrEmpty(auxiliaryExclusionDiagnostic) ? "" : "; " + auxiliaryExclusionDiagnostic) +
+                    (string.IsNullOrEmpty(externalSourceTerminalDiagnostic) ? "" : "; " + externalSourceTerminalDiagnostic);
                     return true;
                 }
 
@@ -575,6 +587,9 @@ public void MarkDirty()
                 hasLiveCircuitSignature = true;
 
                 solving = true;
+                LastSolveDiagnostic = "Solve in progress; attempt=" + callId;
+                matrixFailureDetail = string.Empty;
+                auxiliaryExclusionDiagnostic = string.Empty;
 
                 bool solved = false;
 
@@ -593,6 +608,7 @@ public void MarkDirty()
                         this);
 
                     Debug.LogException(exception, this);
+                    LastSolveDiagnostic = "Solve exception: " + exception.GetType().Name + ": " + exception.Message;
 
                     // Invalidate results if the solve failed unexpectedly.
                     try
@@ -632,6 +648,11 @@ public void MarkDirty()
 
             if (solved)
             {
+                LastSolveDiagnostic = (dirty ? "Solve finished; another change is pending" : "Solve finished; result current") +
+                    "; revision=" + CompletedSolveRevision + "; result=" + (latestSolveResult != null) +
+                    "; nodes=" + (currentGraph != null ? currentGraph.NodeCount : 0) +
+                    (string.IsNullOrEmpty(auxiliaryExclusionDiagnostic) ? "" : "; " + auxiliaryExclusionDiagnostic) +
+                    (string.IsNullOrEmpty(externalSourceTerminalDiagnostic) ? "" : "; " + externalSourceTerminalDiagnostic);
                 Trace(
                     $"[SPARK SOLVER #{callId}] COMPLETED EVENT.",
                     this);
@@ -710,6 +731,7 @@ public void MarkDirty()
                 "[ELECTRICAL SOLVER] Solver registry is missing.",
                 this);
 
+            LastSolveDiagnostic = "Missing electrical solver registry.";
             ZeroStates();
             dirty = true;
 
@@ -722,6 +744,7 @@ public void MarkDirty()
                 "[ELECTRICAL SOLVER] Circuit reference is missing.",
                 this);
 
+            LastSolveDiagnostic = "Missing circuit reference.";
             ZeroStates();
             dirty = true;
 
@@ -735,6 +758,7 @@ public void MarkDirty()
 
            if (currentGraph == null)
             {
+                LastSolveDiagnostic = "Graph construction returned no graph.";
                 ZeroStates();
                 dirty = true;
 
@@ -769,6 +793,14 @@ public void MarkDirty()
 
             RegisterDeviceTopology(
                 context);
+            auxiliaryExclusionDiagnostic = context.ExcludedSourceDiagnostic;
+            if (!string.IsNullOrEmpty(context.InvalidAuxiliarySource))
+            {
+                LastSolveDiagnostic = context.InvalidAuxiliarySource + "; " + context.DescribeAuxiliaryAllocations() +
+                    (string.IsNullOrEmpty(externalSourceTerminalDiagnostic) ? "" : "; " + externalSourceTerminalDiagnostic);
+                ZeroStates();
+                return false;
+            }
 
             // -------------------------------------------------------------
             // CREATE MNA MATRIX
@@ -817,12 +849,16 @@ public void MarkDirty()
             double[] finalSolution = null;
             bool solved = false;
             bool converged = false;
+            int attemptedIterations = 0;
+            float lastVoltageDelta = float.PositiveInfinity;
+            bool lastNonlinearChange = false;
 
             for (int iteration = 0;
                  iteration < maxIterations;
                  iteration++)
             {
                
+                attemptedIterations = iteration + 1;
                 context.SetIterationVoltages(
                     iterationVoltages);
 
@@ -837,6 +873,11 @@ public void MarkDirty()
                 context.AddFloatingNodeLeaks();
 
                 StampAllDevices(context);
+                if (!context.ValidateAuxiliaryStamps(out string auxiliaryFailure))
+                {
+                    matrixFailureDetail = auxiliaryFailure;
+                    break;
+                }
 
                 
 #if UNITY_EDITOR
@@ -912,6 +953,7 @@ if (currentGraph != null)
                 }
 
 
+                lastNonlinearChange = nonlinearStateChanged;
                 if (!SolveMatrix(
                         context.Matrix,
                         context.RightHandSide,
@@ -929,6 +971,7 @@ if (currentGraph != null)
                         iterationVoltages,
                         nodeVoltages);
 
+                lastVoltageDelta = maximumDelta;
                 finalSolution =
                     solution;
 
@@ -954,6 +997,13 @@ if (currentGraph != null)
                 !converged ||
                 finalSolution == null)
             {
+                LastSolveDiagnostic = (string.IsNullOrEmpty(matrixFailureDetail)
+                    ? "Nonlinear/voltage convergence not reached" : matrixFailureDetail) +
+                    "; iterations=" + attemptedIterations + "/" + maxIterations +
+                    "; matrix=" + context.MatrixSize + "; nodes=" + currentGraph.NodeCount +
+                    "; lastDelta=" + lastVoltageDelta.ToString("G9") +
+                    "; tolerance=" + convergenceTolerance.ToString("G9") +
+                    "; nonlinearChanged=" + lastNonlinearChange + "; " + context.DescribeAuxiliaryAllocations();
                 ZeroStates();
                 dirty = true;
 
@@ -1321,6 +1371,12 @@ for (int i = 0; i < discovered.Length; i++)
                 }
             }
 
+            // Explicitly owned power terminals may be mounted on a separate
+            // fitted model (e.g. DAC_RETURN). Complete only partially mapped
+            // sources, after collecting real connection endpoints but before
+            // assigning graph nodes. Never create a wire or assume ground.
+            IncludeExternalPowerSupplyTerminals(terminalSet, componentTerminals);
+
             // -------------------------------------------------------------
             // FINAL TERMINAL LIST
             // -------------------------------------------------------------
@@ -1449,6 +1505,129 @@ for (int i = 0; i < discovered.Length; i++)
                 componentTerminals);
         }
 
+        /// <summary>
+        /// Restores the missing graph endpoint of a participating power supply
+        /// whose serialized terminal references are valid but not both children.
+        /// Fully unmapped sources remain subject to V30.3.1 exclusion diagnostics.
+        /// </summary>
+        private void IncludeExternalPowerSupplyTerminals(
+            HashSet<SparkTerminal> terminalSet,
+            Dictionary<SparkElectricalComponent, SparkTerminal[]> componentTerminals)
+        {
+            externalSourceTerminalDiagnostic = string.Empty;
+            if (electricalComponents == null)
+                return;
+
+            // Match the auto-discovery boundary. Explicit manual component lists
+            // have no hierarchy boundary, but still require same-scene ownership.
+            Transform searchRoot = autoDiscoverElectricalComponents
+                ? (componentSearchRoot != null ? componentSearchRoot :
+                    (circuit != null ? circuit.transform : transform))
+                : null;
+
+            int recovered = 0;
+            int sharedReturns = 0;
+            var examples = new System.Text.StringBuilder();
+            var supplies = new List<SparkPowerSupply>();
+            var eligible = new HashSet<SparkPowerSupply>();
+            foreach (SparkElectricalComponent component in electricalComponents)
+            {
+                if (component is SparkPowerSupply supply && supply &&
+                    supply.isActiveAndEnabled && supply.ElectricalEnabled &&
+                    !ShouldIgnoreComponent(supply) && eligible.Add(supply))
+                    supplies.Add(supply);
+            }
+
+            // A recovered return can expose another explicitly authored source.
+            // Iterate to closure, irrespective of component discovery order.
+            // Each successful step adds one previously absent terminal; each
+            // supply can recover at most once, so this loop is bounded.
+            bool changed;
+            do
+            {
+                changed = false;
+                foreach (SparkPowerSupply supply in supplies)
+                {
+                    SparkTerminal positive = supply.PositiveTerminal;
+                    SparkTerminal negative = supply.NegativeTerminal;
+                    if (!positive || !negative || positive == negative)
+                        continue;
+
+                    bool positiveMapped = terminalSet.Contains(positive);
+                    bool negativeMapped = terminalSet.Contains(negative);
+                    // Keep fully unmapped sources outside the graph. Never
+                    // manufacture endpoints, nodes, or connection records.
+                    if (positiveMapped == negativeMapped)
+                        continue;
+
+                    if (!IsValidExplicitSupplyTerminal(supply, positive, searchRoot))
+                        continue;
+
+                    bool sharedReturn = false;
+                    if (!IsValidExplicitSupplyTerminal(supply, negative, searchRoot))
+                    {
+                        // Support an authored shared negative reference only
+                        // when its actual owning supply is already mapped.
+                        // The missing positive must still be owned by this supply.
+                        if (positiveMapped || !negativeMapped ||
+                            !(negative.Owner is SparkPowerSupply owner) ||
+                            !owner || owner == supply || !eligible.Contains(owner) ||
+                            owner.gameObject.scene != supply.gameObject.scene ||
+                            owner.NegativeTerminal != negative ||
+                            !IsValidExplicitSupplyTerminal(owner, negative, searchRoot) ||
+                            !IsValidExplicitSupplyTerminal(owner, owner.PositiveTerminal, searchRoot) ||
+                            owner.PositiveTerminal == negative ||
+                            !terminalSet.Contains(owner.PositiveTerminal))
+                            continue;
+
+                        sharedReturn = true;
+                    }
+
+                    SparkTerminal missing = positiveMapped ? negative : positive;
+                    if (!terminalSet.Add(missing))
+                        continue;
+
+                    componentTerminals.TryGetValue(supply, out SparkTerminal[] existing);
+                    var endpoints = existing == null
+                        ? new List<SparkTerminal>(2)
+                        : new List<SparkTerminal>(existing);
+                    // Preserve existing order; add actual explicit references.
+                    // A shared return remains owned by its original component.
+                    if (!endpoints.Contains(positive)) endpoints.Add(positive);
+                    if (!endpoints.Contains(negative)) endpoints.Add(negative);
+                    componentTerminals[supply] = endpoints.ToArray();
+
+                    changed = true;
+                    recovered++;
+                    if (sharedReturn) sharedReturns++;
+                    if (recovered <= 8)
+                    {
+                        examples.Append(" | ").Append(GetHierarchyPath(supply.transform))
+                            .Append(" -> ").Append(GetHierarchyPath(missing.transform));
+                        if (sharedReturn)
+                            examples.Append(" (shared return: ")
+                                .Append(GetHierarchyPath(negative.transform)).Append(")");
+                    }
+                }
+            } while (changed);
+
+            if (recovered > 0)
+                externalSourceTerminalDiagnostic = "external supply terminals included=" + recovered +
+                    "; shared returns recovered=" + sharedReturns + examples;
+        }
+
+        private static bool IsValidExplicitSupplyTerminal(
+            SparkPowerSupply supply, SparkTerminal terminal, Transform searchRoot)
+        {
+            if (!terminal || !terminal.isActiveAndEnabled || terminal.Owner != supply)
+                return false;
+            var scene = supply.gameObject.scene;
+            if (!scene.IsValid() || !scene.isLoaded || terminal.gameObject.scene != scene)
+                return false;
+            return searchRoot == null || terminal.transform == searchRoot ||
+                terminal.transform.IsChildOf(searchRoot);
+        }
+
         // ---------------------------------------------------------------------
         // DEFINITION LOOKUP
         // ---------------------------------------------------------------------
@@ -1538,6 +1717,8 @@ for (int i = 0; i < discovered.Length; i++)
             public void NotifyLevelLayoutChanged()
             {
                 // Invalidate the previous electrical solution.
+                LastSolveDiagnostic = "Layout changed; awaiting native solve.";
+                matrixFailureDetail = string.Empty;
                 dirty = true;
                 topologyVersion = -1;
                 currentGraph = null;
@@ -1962,10 +2143,12 @@ public bool TryCalculateComponentCurrent(
         {
             solution =
                 null;
+            matrixFailureDetail = string.Empty;
 
             if (matrix == null ||
                 rhs == null)
             {
+                matrixFailureDetail = "Matrix or RHS missing";
                 return false;
             }
 
@@ -1975,6 +2158,7 @@ public bool TryCalculateComponentCurrent(
             if (matrix.GetLength(0) != size ||
                 matrix.GetLength(1) != size)
             {
+                matrixFailureDetail = "Matrix/RHS dimensions mismatch";
                 return false;
             }
 
@@ -1984,6 +2168,25 @@ public bool TryCalculateComponentCurrent(
                     Array.Empty<double>();
 
                 return true;
+            }
+
+            // A NaN pivot or solution otherwise bypasses ordinary comparisons.
+            // Reject invalid numerical evidence rather than publish it as solved.
+            for (int row = 0; row < size; row++)
+            {
+                if (!IsFiniteMatrixNumber(rhs[row]))
+                {
+                    matrixFailureDetail = "Nonfinite RHS; row=" + row;
+                    return false;
+                }
+                for (int column = 0; column < size; column++)
+                {
+                    if (!IsFiniteMatrixNumber(matrix[row, column]))
+                    {
+                        matrixFailureDetail = "Nonfinite matrix coefficient; row=" + row + "; column=" + column;
+                        return false;
+                    }
+                }
             }
 
             double[,] a =
@@ -2037,9 +2240,10 @@ public bool TryCalculateComponentCurrent(
                     }
                 }
 
-                if (pivotMagnitude <
-                    pivotEpsilon)
+                if (!IsFiniteMatrixNumber(pivotMagnitude) || pivotMagnitude < pivotEpsilon)
                 {
+                    matrixFailureDetail = "Singular or nonfinite pivot; column=" + column +
+                        "; magnitude=" + pivotMagnitude.ToString("G17") + "; threshold=" + pivotEpsilon.ToString("G17");
                     return false;
                 }
 
@@ -2126,15 +2330,22 @@ public bool TryCalculateComponentCurrent(
                 double diagonal =
                     a[row, row];
 
-                if (Math.Abs(diagonal) <
-                    pivotEpsilon)
+                if (!IsFiniteMatrixNumber(diagonal) || Math.Abs(diagonal) < pivotEpsilon)
                 {
+                    matrixFailureDetail = "Singular or nonfinite back-substitution diagonal; row=" + row +
+                        "; diagonal=" + diagonal.ToString("G17");
                     return false;
                 }
 
                 solution[row] =
                     value /
                     diagonal;
+                if (!IsFiniteMatrixNumber(solution[row]) || Math.Abs(solution[row]) > float.MaxValue)
+                {
+                    matrixFailureDetail = "Nonfinite or out-of-float-range solution; row=" + row;
+                    solution = null;
+                    return false;
+                }
             }
 
             return true;

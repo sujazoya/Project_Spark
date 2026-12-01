@@ -59,8 +59,8 @@ namespace ProjectSpark.Electrical
             if (indexedSwitch.IsOff)
                 return;
 
-            context.RegisterIndexedSource(
-                indexedSwitch);
+            context.RegisterMappedVoltageSource(indexedSwitch,
+                indexedSwitch.InputTerminal, indexedSwitch.OutputTerminal);
         }
 
         // ---------------------------------------------------------------------
@@ -119,6 +119,9 @@ namespace ProjectSpark.Electrical
              * No connection between input and output.
              */
             if (indexedSwitch.IsOff)
+                return;
+
+            if (context.IsExcludedUnmappedSource(indexedSwitch))
                 return;
 
             if (!TryGetTerminals(
@@ -187,7 +190,8 @@ namespace ProjectSpark.Electrical
      * voltage/current/power cannot remain visible.
      */
     if (!indexedSwitch.ElectricalEnabled ||
-        indexedSwitch.IsOff)
+        indexedSwitch.IsOff ||
+        result.Context.IsExcludedUnmappedSource(indexedSwitch))
     {
         indexedSwitch.ApplyElectricalState(
             new SparkElectricalState());

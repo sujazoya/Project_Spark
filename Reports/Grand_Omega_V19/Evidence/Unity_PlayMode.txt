@@ -1,4 +1,4 @@
-Spark MainMenu verification 30-11-2026 17:34:15 +05:30
+Spark MainMenu verification 30-11-2026 20:08:50 +05:30
 PASS One live Executive, its attached director, original arms and native flight.
 PASS 265 unique NEXUS IDs and 161 OMEGA routes.
 LIVE spark ability genesis self test | GENESIS numerical self-test 6/6 | series True | parallel True | balanced bridge True | unbalanced bridge True | zero source True | negative source True. No native circuit modified.
@@ -33,6 +33,8 @@ PASS Installed C# numerical and routing assertions 71/71.
 PASS Spark Live speech health | Speech server ready
 PASS Level 2 native target selection | Resistor_1K | 12 context targets | 4 active selectors | solve 1 | 0/1 objectives
 LIVE spark ability mission audit | Level 2 | evaluator passed 0, pending 1, unverified 0 | next pending: LED. Evaluator status only; not a new measurement. / Topology 0 | Current native solve revision 1 | 0/1 objectives | No evaluator warning reported. / Rated 150 Ω  ·  Δ 0 V  ·  0 A  ·  0 W / Evidence review only; no root cause inferred.
+LIVE inspect this resistor | Select a resistor in the active layout.
+PASS Typed resistor goal rejected a non-resistor selection.
 LIVE goal preview design a 1 kHz low-pass filter | Goal: design a 1 khz low-pass filter / Action: fusion prometheus lowpass 1000 / Required: Solve and independently verify an isolated RC design. Transfer to the lab requires no construction approval. / Status: Ready for an explicit request.
 PASS Natural-language plan parameter extraction.
 LIVE design a 1 kHz low-pass filter | COMPLETED: PROMETHEUS: verified isolated candidate transferred to TRANS / ARCHITECT. LOWPASS | R1 33000 ohm; C1 0.0047 uF; 1 V RMS ideal source | target 1000 Hz, predicted 1026.14 Hz, error 2.61441% | WITHIN 5% nominal goal | source current 0.030303 mA; max design resistor dissipation 0.030303 mW (AC upper bounds). Ideal components only. / TRANSCENDENCE / AC / node 2 / Output gain (dB; floor -240): -20.0432 | Output phase (deg; wrapped): -84.2894
@@ -73,8 +75,8 @@ NEXUS omega.motion_auto | AwaitingApproval | spark ability motion auto
 PASS Native motion approval rejected swapped target.
 LIVE spark ability takeoff | Spark is taking off and will hover above the workstation. No circuit changes.
 LIVE spark ability fly | Spark is flying toward the selected active-level object. No circuit edits.
-SELECTED FLIGHT | Flight hovering; autonomous wire flight=True; last=No safe flight approach to Resistor_1K. Table CentralTable, center (0.120, 0.520, -2.064), size (15.788, 0.354, 8.539) world units. Bounds in tabletop local space (-5.117, 0.085, -2.867) to (5.117, 1.662, 2.867). Spark (-0.446, 1.118, 1.340), terminal Resistor_1K (0.624, 0.762, -1.980), shoulder offset (0.172, 1.012, -0.026), sample (0.779, -0.225, -1.901), candidate world y -0.225 to 1.403, arm reach 0.334. Tested 5760, outside volume 864, out of reach 1536, occupied 3360, blocked route 0, clear routes 0. Main blocker Resistor_1K on layer SparkInteractable (15) (1213). No approach selected.
-LIVE spark ability hover | Flight hovering; autonomous wire flight=True; last=No safe flight approach to Resistor_1K. Table CentralTable, center (0.120, 0.520, -2.064), size (15.788, 0.354, 8.539) world units. Bounds in tabletop local space (-5.117, 0.085, -2.867) to (5.117, 1.662, 2.867). Spark (-0.446, 1.118, 1.340), terminal Resistor_1K (0.624, 0.762, -1.980), shoulder offset (0.172, 1.012, -0.026), sample (0.779, -0.225, -1.901), candidate world y -0.225 to 1.403, arm reach 0.334. Tested 5760, outside volume 864, out of reach 1536, occupied 3360, blocked route 0, clear routes 0. Main blocker Resistor_1K on layer SparkInteractable (15) (1213). No approach selected.
+SELECTED FLIGHT | Flight hovering; autonomous wire flight=True; last=No safe flight approach to Resistor_1K. Table CentralTable, center (0.120, 0.520, -2.064), size (15.788, 0.354, 8.539) world units. Bounds in tabletop local space (-5.117, 0.085, -2.867) to (5.117, 1.662, 2.867). Spark (-0.446, 1.118, 1.340), terminal Resistor_1K (0.624, 0.762, -1.980), shoulder offset (0.167, 1.015, -0.026), sample (0.774, -0.228, -1.902), candidate world y -0.228 to 1.399, arm reach 0.334. Tested 5760, outside volume 864, out of reach 1536, occupied 3360, blocked route 0, clear routes 0. Main blocker Resistor_1K on layer SparkInteractable (15) (1170). No approach selected.
+LIVE spark ability hover | Flight hovering; autonomous wire flight=True; last=No safe flight approach to Resistor_1K. Table CentralTable, center (0.120, 0.520, -2.064), size (15.788, 0.354, 8.539) world units. Bounds in tabletop local space (-5.117, 0.085, -2.867) to (5.117, 1.662, 2.867). Spark (-0.446, 1.118, 1.340), terminal Resistor_1K (0.624, 0.762, -1.980), shoulder offset (0.167, 1.015, -0.026), sample (0.774, -0.228, -1.902), candidate world y -0.228 to 1.399, arm reach 0.334. Tested 5760, outside volume 864, out of reach 1536, occupied 3360, blocked route 0, clear routes 0. Main blocker Resistor_1K on layer SparkInteractable (15) (1170). No approach selected.
 LIVE spark ability land | Spark is returning to his previous safe ground position.
 PASS Native landing after selected flight | Flight landed; autonomous wire flight=True; last=completed
 LIVE hey Spark draw current level | Level 2 is in Manual mode. Select Assisted or Auto to authorize Spark construction.
@@ -107,9 +109,10 @@ LIVE spark ability fusion status | ATLAS | ORIGINAL HAND | child: REACH Right | 
 PASS ATLAS parent status accessible during owned original-hand work.
 LIVE spark ability fusion cancel | CANCELLED: child cleanup delegated to OMEGA; physical rest/recall not certified.
 PASS ATLAS parent cancellation routed while child owned motion.
-LIVE spark ability fusion status | QUANTUM MOTION owns the original hand. Finish or cancel the sequence before another Spark command.
-ATLAS RESULT | QUANTUM MOTION owns the original hand. Finish or cancel the sequence before another Spark command. | arms resting=False | Resistor_1K on layer SparkInteractable blocks retraction from (0.635, 0.779, -2.008) towards (0.567, 0.823, -1.980). Probe radius 0.0220 m, start clearance 0.0000 m, surface normal (0.796, -0.514, -0.319).
-BLOCKED Original-hand rest was not independently verified after bounded recovery | bread-board on layer SparkInteractable blocks retraction from (0.516, 0.719, -1.923) towards (0.449, 0.763, -1.895). Probe radius 0.0220 m, start clearance -1.0000 m, surface normal (0.795, -0.514, -0.321).
+LIVE spark ability fusion status | CANCELLED: child cleanup delegated to OMEGA; physical rest/recall not certified. / RECOVERING: Original-hand rest remains unverified. bread-board on layer SparkInteractable blocks retraction from (0.507, 0.691, -1.916) towards (0.440, 0.735, -1.889). Probe radius 0.0220 m, start clearance -1.0000 m, surface normal (0.795, -0.514, -0.322).
+PASS ATLAS preserved the cancellation result and reported original-hand recovery status.
+ATLAS RESULT | CANCELLED: child cleanup delegated to OMEGA; physical rest/recall not certified./RECOVERING: Original-hand rest remains unverified. bread-board on layer SparkInteractable blocks retraction from (0.507, 0.691, -1.916) towards (0.440, 0.735, -1.889). Probe radius 0.0220 m, start clearance -1.0000 m, surface normal (0.795, -0.514, -0.322). | arms resting=False | bread-board on layer SparkInteractable blocks retraction from (0.507, 0.691, -1.916) towards (0.440, 0.735, -1.889). Probe radius 0.0220 m, start clearance -1.0000 m, surface normal (0.795, -0.514, -0.322).
+BLOCKED Original-hand rest was not independently verified after bounded recovery | bread-board on layer SparkInteractable blocks retraction from (0.523, 0.711, -1.916) towards (0.455, 0.755, -1.889). Probe radius 0.0220 m, start clearance -1.0000 m, surface normal (0.796, -0.514, -0.319).
 PASS Player progression checkpoint unchanged.
 PASS Level 130 recovery checkpoint unchanged.
 PASS Verification complete.

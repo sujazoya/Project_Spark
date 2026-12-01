@@ -125,6 +125,7 @@ namespace ProjectSpark.SparkV5.Pro
             public bool pairedRetreat;
             public bool checkedRetractionPlan;
             public bool usePlannedWithdrawal;
+            public bool inspectionWithdrawal;
             public int retreatDetours;
             public bool ready;
         }
@@ -644,6 +645,48 @@ namespace ProjectSpark.SparkV5.Pro
             if (!target) { LastError = "No target assigned"; return false; }
             if (!TryReach(target.position, side)) return false;
             arms[(int)side].trackedTarget = target;
+            return true;
+        }
+
+        internal bool TryGetInspectionPoint(Transform target, ManipulatorSide side, out Vector3 point)
+        {
+            point = default;
+            if (!target || !HasNativeCollisionConfiguration || !BindRig()) return false;
+            var arm = arms[(int)side];
+            if (arm.mode != ArmMode.Idle || (side == ManipulatorSide.Left && !allowLeftArm)) return false;
+            Vector3 up = retractionTable ? retractionTable.transform.up : Vector3.up;
+            float top = Vector3.Dot(target.position, up);
+            foreach (var part in target.GetComponentsInChildren<Collider>())
+            {
+                if (!part.enabled || part.isTrigger || (obstructionLayers.value & (1 << part.gameObject.layer)) == 0) continue;
+                Bounds bounds = part.bounds;
+                float extent = Vector3.Dot(bounds.extents, new Vector3(Mathf.Abs(up.x), Mathf.Abs(up.y), Mathf.Abs(up.z)));
+                top = Mathf.Max(top, Vector3.Dot(bounds.center, up) + extent);
+            }
+            Vector3 toShoulder = Vector3.ProjectOnPlane(arm.shoulder.position - target.position, up).normalized;
+            float handMargin = Mathf.Max(.08f, Vector3.Distance(GripWorld(arm), arm.wrist.position)) + 2f * armCollisionRadius;
+            Vector3 clear = target.position + up * (top - Vector3.Dot(target.position, up) + handMargin);
+            for (int i = 0; i < 6; i++)
+            {
+                Vector3 candidate = clear + up * (.09f * (i / 2)) + toShoulder * (i % 2 == 0 ? 0f : .08f);
+                if (!CanReachFromInternal(arm.shoulder.position, candidate, null)) continue;
+                int count = Physics.OverlapSphereNonAlloc(candidate, handMargin, restOverlaps, obstructionLayers, QueryTriggerInteraction.Ignore);
+                if (count == restOverlaps.Length) continue;
+                bool blocked = false;
+                for (int j = 0; j < count; j++)
+                    if (restOverlaps[j] && !restOverlaps[j].transform.IsChildOf(transform)) { blocked = true; break; }
+                if (blocked) continue;
+                point = candidate;
+                return true;
+            }
+            LastError = "No clear original-hand inspection approach above the selected component.";
+            return false;
+        }
+
+        internal bool TryReachInspection(Transform target, ManipulatorSide side, out Vector3 point)
+        {
+            if (!TryGetInspectionPoint(target, side, out point) || !TryReach(point, side)) return false;
+            arms[(int)side].inspectionWithdrawal = true;
             return true;
         }
         /// <summary>
@@ -1555,7 +1598,8 @@ namespace ProjectSpark.SparkV5.Pro
             a.hasRetreatElbowWaypoint = false;
             a.pairedRetreat = false;
             a.checkedRetractionPlan = false;
-            a.usePlannedWithdrawal = a == arms[0] && PlanBoardWithdrawal;
+            a.usePlannedWithdrawal = a.inspectionWithdrawal || (a == arms[0] && PlanBoardWithdrawal);
+            a.inspectionWithdrawal = false;
             a.retreatDetours = 0;
             a.hasGripSample = false;
             a.trackedTarget = null;

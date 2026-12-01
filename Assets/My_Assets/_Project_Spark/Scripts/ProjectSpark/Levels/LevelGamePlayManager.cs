@@ -300,6 +300,38 @@ namespace ProjectSpark.Gameplay
             electricalSolver && !electricalSolver.IsDirty && !electricalSolver.IsSolving &&
             electricalSolver.LatestSolveResult != null && electricalSolver.CompletedSolveRevision == LastEvaluatedSolveRevision;
 
+        /// <summary>Read-only evidence for an unavailable current electrical evaluation.</summary>
+        public string DescribeElectricalEvaluationReadiness()
+        {
+            if (HasCurrentElectricalEvaluation) return "Current electrical evaluation available.";
+            var details = new System.Text.StringBuilder();
+            details.Append("state=").Append(runtimeState)
+                .Append("; autoEvaluate=").Append(autoEvaluate)
+                .Append("; evaluationQueued=").Append(evaluationQueued)
+                .Append("; evaluating=").Append(evaluating)
+                .Append("; evaluatorPresent=").Append(evaluator != null)
+                .Append("; activeLevel=").Append(ActiveLevel ? ActiveLevel.LevelId : "none")
+                .Append("; evaluatedLevelMatches=").Append(ActiveLevel && ActiveLevel == evaluatedLevel)
+                .Append("; bindingsPresent=").Append(sceneBindings != null)
+                .Append("; evaluatedBindingsMatch=").Append(sceneBindings && sceneBindings == evaluatedBindings)
+                .Append("; topology=").Append(circuitSystem ? circuitSystem.TopologyVersion : -1)
+                .Append("; evaluatedTopology=").Append(evaluatedTopology)
+                .Append("; evaluatedSolveRevision=").Append(LastEvaluatedSolveRevision);
+            if (electricalSolver)
+            {
+                details.Append("; solverEnabled=").Append(electricalSolver.isActiveAndEnabled)
+                    .Append("; solverDirty=").Append(electricalSolver.IsDirty)
+                    .Append("; solverBusy=").Append(electricalSolver.IsSolving)
+                    .Append("; solverRevision=").Append(electricalSolver.CompletedSolveRevision)
+                    .Append("; solverResultPresent=").Append(electricalSolver.LatestSolveResult != null);
+                if (electricalSolver.LatestSolveResult != null)
+                    details.Append("; nodes=").Append(electricalSolver.LatestSolveResult.NodeCount);
+            }
+            else details.Append("; solverMissing=true");
+            details.Append("; lastMessage=").Append(lastEvaluationMessage ?? string.Empty);
+            return details.ToString().Replace("\r", " ").Replace("\n", " ");
+        }
+
         public event Action<SparkLevelDefinition> LevelStarted;
 
         public event Action<SparkLevelDefinition> LevelCompleted;

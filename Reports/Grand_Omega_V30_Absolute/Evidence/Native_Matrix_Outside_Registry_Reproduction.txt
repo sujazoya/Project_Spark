@@ -1,0 +1,12 @@
+Spark MainMenu verification 01-12-2026 12:02:18 +05:30
+PASS Cable geometry contract. Normal 1.185 over 1.160, peak segment 1.021. Rejected synthetic 10.540 route, short lead, stale source and backward segment.
+Isolated authored review for PowerSupply_01. Starting output OFF. No fixture device action.
+Observed 3/3 native wires. Output ON. Official 1/1. Reviewed wiring and native power passed all 1/1 official objectives.
+PASS Hub verified native isolation, original-hand wiring and native output activation. Official 1/1. Campaign checkpoint unchanged. Production review was not written.
+MATRIX CAPTURE | Enabled solver device outside active layout; cannot capture complete scope.
+MATRIX REPORT | Choose or create a MATRIX world first.
+FAIL System.InvalidOperationException: Native MATRIX capture or isolation could not be verified.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.VerifyReviewedCommissioning (System.Int32 slot, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.SparkV5.Pro.SparkAINativeSignalWirePort port, System.Action`1[T] log, System.Boolean verifyMatrix) [0x006c8] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:89 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkFlightLevel20Verification.Verify (System.Action`1[T] log, System.String cableCase) [0x0052e] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkFlightLevel20Verification.cs:131 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x00587] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:473 
+Returned to Edit Mode.

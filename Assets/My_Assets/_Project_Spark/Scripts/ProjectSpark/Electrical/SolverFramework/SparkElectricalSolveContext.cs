@@ -44,6 +44,120 @@ namespace ProjectSpark.Electrical
             SparkElectricalComponent,
             int>();
 
+        // V30.3.1: allocation and stamping must agree on graph membership.
+        // A missing terminal is NOT the reference node.
+        private readonly HashSet<SparkElectricalComponent> excludedUnmappedSources =
+            new HashSet<SparkElectricalComponent>();
+        private string invalidAuxiliarySource;
+        private string excludedSourceDetails;
+        public string InvalidAuxiliarySource => invalidAuxiliarySource;
+        public string ExcludedSourceDiagnostic => excludedUnmappedSources.Count == 0
+            ? string.Empty : "unmapped nonparticipating sources=" + excludedUnmappedSources.Count +
+                "; " + excludedSourceDetails;
+
+        public bool IsExcludedUnmappedSource(SparkElectricalComponent component) =>
+            component != null && excludedUnmappedSources.Contains(component);
+
+        private static string SourcePath(SparkElectricalComponent component)
+        {
+            if (component == null) return "<missing component>";
+            string path = component.name;
+            for (Transform p = component.transform.parent; p != null; p = p.parent)
+                path = p.name + "/" + path;
+            return component.GetType().Name + " " + path;
+        }
+
+        private void RejectAuxiliarySource(string reason)
+        {
+            if (string.IsNullOrEmpty(invalidAuxiliarySource)) invalidAuxiliarySource = reason;
+        }
+
+        public int RegisterMappedVoltageSource(SparkElectricalComponent component,
+            SparkTerminal terminalA, SparkTerminal terminalB)
+        {
+            if (component == null) return -1;
+            bool a = graph.TryGetNode(terminalA, out int nodeA);
+            bool b = graph.TryGetNode(terminalB, out int nodeB);
+            bool hasOwnedTerminals = graph.TryGetComponentTerminals(component, out SparkTerminal[] owned) &&
+                owned != null && owned.Length > 0;
+
+            // An active-looking stock/helper device with no graph endpoints and no
+            // registered child terminals cannot contribute an electrical equation.
+            // Never allocate an orphan current unknown for it. Record the exclusion.
+            if (!a && !b && !hasOwnedTerminals)
+            {
+                if (excludedUnmappedSources.Add(component) && excludedUnmappedSources.Count <= 8)
+                    excludedSourceDetails += (excludedSourceDetails == null ? "" : " | ") + SourcePath(component);
+                return -1;
+            }
+
+            // A partially bound or malformed in-graph source is a real error.
+            // A same-node ideal source is contradictory or has undefined current;
+            // do not hide either case by adding fictitious resistance/current.
+            if (!a || !b || nodeA == nodeB)
+            {
+                RejectAuxiliarySource("Invalid auxiliary source binding: " + SourcePath(component) +
+                    "; A=" + (a ? nodeA.ToString() : "unmapped") +
+                    "; B=" + (b ? nodeB.ToString() : "unmapped") +
+                    "; owned terminals=" + (hasOwnedTerminals ? owned.Length : 0) +
+                    (a && b ? "; same-node ideal source; inspect short/redundant constraint" : ""));
+                return -1;
+            }
+            return RegisterVoltageSource(component);
+        }
+
+        private bool ValidateAuxiliaryEndpoints(SparkTerminal a, SparkTerminal b, int sourceIndex)
+        {
+            if (graph.TryGetNode(a, out int nodeA) && graph.TryGetNode(b, out int nodeB) && nodeA != nodeB)
+                return true;
+            RejectAuxiliarySource("Auxiliary source endpoints invalid at stamp; index=" + sourceIndex);
+            return false;
+        }
+
+        // Diagnose empty source equations without making a singular system solvable
+        // by changing its equations. Report owner paths only on failures.
+        public bool ValidateAuxiliaryStamps(out string failure)
+        {
+            failure = invalidAuxiliarySource;
+            if (!string.IsNullOrEmpty(failure)) return false;
+            foreach (var item in voltageSourceIndices)
+            {
+                int index = item.Value;
+                if (index < reducedNodeCount || !IsValidMatrixIndex(index))
+                {
+                    failure = "Invalid auxiliary allocation: " + SourcePath(item.Key) + "; index=" + index;
+                    return false;
+                }
+                bool rowPresent = false, columnPresent = false;
+                for (int i = 0; i < MatrixSize; i++)
+                {
+                    rowPresent |= matrix[index, i] != 0d;
+                    columnPresent |= matrix[i, index] != 0d;
+                }
+                if (!rowPresent || !columnPresent)
+                {
+                    failure = "Empty auxiliary stamp: " + SourcePath(item.Key) + "; index=" + index +
+                        "; rowPresent=" + rowPresent + "; columnPresent=" + columnPresent;
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        public string DescribeAuxiliaryAllocations()
+        {
+            var text = new System.Text.StringBuilder();
+            text.Append("auxiliary allocations=").Append(voltageSourceIndices.Count);
+            int count = 0;
+            foreach (var item in voltageSourceIndices)
+            {
+                if (count++ >= 12) { text.Append(" | additional allocations omitted"); break; }
+                text.Append(" | index=").Append(item.Value).Append(" ").Append(SourcePath(item.Key));
+            }
+            if (excludedUnmappedSources.Count > 0) text.Append(" | ").Append(ExcludedSourceDiagnostic);
+            return text.ToString();
+        }
+
         private float[] iterationVoltages;
 
         private double[,] matrix;
@@ -480,7 +594,8 @@ public void AddFixedVoltageSource(
     int sourceIndex,
     float voltage)
 {
-    if (!IsValidMatrixIndex(sourceIndex))
+    if (!IsValidMatrixIndex(sourceIndex) ||
+        !ValidateAuxiliaryEndpoints(positiveTerminal, negativeTerminal, sourceIndex))
         return;
 
     int positive =
@@ -790,7 +905,8 @@ public void AddFixedVoltageSource(
             int sourceIndex,
             float ratio)
         {
-            if (!IsValidMatrixIndex(sourceIndex))
+            if (!IsValidMatrixIndex(sourceIndex) ||
+                !ValidateAuxiliaryEndpoints(inputTerminal, outputTerminal, sourceIndex))
                 return;
 
             int input =
@@ -911,7 +1027,8 @@ public void AddFixedVoltageSource(
             components[i];
 
         if (component == null ||
-            !component.ElectricalEnabled)
+            !component.ElectricalEnabled ||
+            IsExcludedUnmappedSource(component))
         {
             continue;
         }

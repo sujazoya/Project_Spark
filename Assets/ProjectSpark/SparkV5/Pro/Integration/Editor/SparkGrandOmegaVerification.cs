@@ -22,14 +22,16 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         private const string Queue = "Logs/SparkWorkbench/run.request";
 
         [MenuItem("Project Spark/Grand OMEGA/01 Audit Campaign and Registry (Read Only)")]
-        internal static void Audit()
+        internal static void Audit() => Audit(Folder);
+
+        internal static void Audit(string folder)
         {
-            Directory.CreateDirectory(Folder + "/Evidence");
+            Directory.CreateDirectory(folder + "/Evidence");
             var catalog = Catalog();
             var entries = catalog.Commands.ToArray();
             var installed = SparkSuperAbilityDirector.Commands.ToHashSet(StringComparer.Ordinal);
             var omega = entries.Where(entry => entry.Category == "OMEGA").ToArray();
-            using (var writer = File.CreateText(Folder + "/Evidence/Installed_Registry.csv"))
+            using (var writer = File.CreateText(folder + "/Evidence/Installed_Registry.csv"))
             {
                 writer.WriteLine("ID,Category,Title,Phrase,Aliases,Capability,Parameter,Approval,Director registration");
                 foreach (var entry in entries)
@@ -37,12 +39,26 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                         entry.Capability.ToString(), entry.Parameter.ToString(), entry.Approval.ToString(),
                         entry.Capability == NexusCapability.Ability ? installed.Contains(entry.Phrase.Substring(14)).ToString() : "Other native handler"));
             }
-            File.WriteAllText(Folder + "/Evidence/Registry_Assertions.txt", $"NEXUS {entries.Length}; OMEGA {omega.Length}; director {installed.Count}.\n" +
+            File.WriteAllText(folder + "/Evidence/Registry_Assertions.txt", $"NEXUS {entries.Length}; OMEGA {omega.Length}; director {installed.Count}.\n" +
                 $"Bijection: {installed.SetEquals(omega.Select(entry => entry.Phrase.Substring(14)))}.\n");
 
-            var plans = Resources.LoadAll<SparkNativeWiringPlan>("SparkNativeWirePlans").Where(plan => plan && plan.IsApproved).ToLookup(plan => plan.LevelNumber);
-            using var levels = File.CreateText(Folder + "/ALL_130_LEVELS_CERTIFICATION.csv");
-            using var targets = File.CreateText(Folder + "/UNIVERSAL_SELECTION_BINDINGS.csv");
+            var nativePlans = Resources.LoadAll<SparkNativeWiringPlan>("SparkNativeWirePlans");
+            var plans = nativePlans.Where(plan => plan && plan.IsApproved).ToLookup(plan => plan.LevelNumber);
+            using (var reviews = File.CreateText(folder + "/Evidence/Native_Stored_Review_Status.csv"))
+            {
+                reviews.WriteLine("Level,Plan,Recorded approval,Stored authored revision valid,Recorded revision,Current revision,Reason");
+                foreach (var plan in nativePlans.Where(plan => plan && plan.HasRevisionReview))
+                {
+                    using var asset = new SerializedObject(plan);
+                    var definition = asset.FindProperty("reviewedDefinition").objectReferenceValue as SparkLevelDefinition;
+                    var source = asset.FindProperty("reviewedLayout").objectReferenceValue as SparkLevelLayout;
+                    bool valid = plan.ValidateStoredAuthoredRevision(out string issue);
+                    reviews.WriteLine(Csv(plan.LevelNumber.ToString(), AssetDatabase.GetAssetPath(plan), plan.IsApproved.ToString(),
+                        valid.ToString(), plan.ReviewedRevision, SparkNativeWiringPlan.AuthoredRevision(definition, source, plan.SchematicReference), issue));
+                }
+            }
+            using var levels = File.CreateText(folder + "/ALL_130_LEVELS_CERTIFICATION.csv");
+            using var targets = File.CreateText(folder + "/UNIVERSAL_SELECTION_BINDINGS.csv");
             levels.WriteLine("Level,Title,Definition,Prefab,Definition valid,Layout valid,Bindings valid,Native components,Native terminals,Authored objectives,Reviewed construction,Issues,Live objective telemetry");
             targets.WriteLine("Level,Native objects,Authored selectors,Eligible root registrations,Native terminal objects,Selectability basis,Runtime evidence");
             try
@@ -69,11 +85,14 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                         string review = "No matched current reviewed plan";
                         if (layout && level)
                         {
-                            var matchesNative = plans[number].Where(plan => plan.MatchesReviewedLayout(level, layout, out _)).ToArray();
+                            var recorded = plans[number].Where(plan => plan.MatchesReviewedLayout(level, layout, out _)).ToArray();
+                            var matchesNative = recorded.Where(plan => plan.ValidateStoredAuthoredRevision(out _)).ToArray();
                             if (matchesNative.Length == 1) review = "Reviewed native plan " + matchesNative[0].name;
                             else if (matchesNative.Length > 1) review = "Ambiguous reviewed native plans";
                             else if (ProjectSpark.AutoDrawFactory.SparkAutoDrawRuntime.Resolve(level, layout, out string reason) is SparkNativeWiringPlan plan && plan)
                                 review = "Reviewed Factory plan " + plan.name;
+                            else if (recorded.Length == 1 && !recorded[0].ValidateStoredAuthoredRevision(out string revisionIssue))
+                                review = "Recorded native approval is stale: " + revisionIssue;
                             else if (!string.IsNullOrEmpty(reason)) review = reason;
                             if (number == 20) review += " | protected historical baseline";
                         }
@@ -197,6 +216,14 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 Ability("mission audit");
                 if (levelNumber == 2)
                 {
+                    var nonResistor = targets.FirstOrDefault(item => !(item is SparkResistor));
+                    if (nonResistor)
+                    {
+                        context.Focus(nonResistor);
+                        Check(Ask("inspect this resistor") == "Select a resistor in the active layout." && !director.OmegaVisualActive,
+                            "Typed resistor goal rejected a non-resistor selection.");
+                        context.Focus(target);
+                    }
                     Check(Ask("goal preview design a 1 kHz low-pass filter").Contains("lowpass 1000", StringComparison.Ordinal), "Natural-language plan parameter extraction.");
                     Check(Ask("design a 1 kHz low-pass filter").StartsWith("COMPLETED: PROMETHEUS", StringComparison.Ordinal), "PROMETHEUS verified the intended isolated model through Spark Live.");
                     Check(Ability("fusion aegis").Contains("AEGIS | Native warning", StringComparison.Ordinal), "AEGIS read native safety and ownership.");
@@ -281,7 +308,11 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                         string cancelled = Ability("fusion cancel");
                         Check(cancelled.StartsWith("CANCELLED:", StringComparison.Ordinal), "ATLAS parent cancellation routed while child owned motion.");
                     }
-                    log("ATLAS RESULT | " + Ability("fusion status") + " | arms resting=" + arms.AreOriginalArmsResting + " | " + arms.LastError);
+                    string outcome = Ability("fusion status");
+                    if (!done)
+                        Check(outcome.StartsWith("CANCELLED:", StringComparison.Ordinal) && (arms.AreOriginalArmsResting || outcome.Contains("RECOVERING:", StringComparison.Ordinal)),
+                            "ATLAS preserved the cancellation result and reported original-hand recovery status.");
+                    log("ATLAS RESULT | " + outcome.Replace('\n', '/') + " | arms resting=" + arms.AreOriginalArmsResting + " | " + arms.LastError);
                     if (!await Wait(() => arms.AreOriginalArmsResting, 8))
                         log("BLOCKED Original-hand rest was not independently verified after bounded recovery | " + arms.LastError);
                 }

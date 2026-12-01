@@ -125,6 +125,26 @@ namespace ProjectSpark.SparkV5.Pro
         private string failure;
         private bool succeeded;
 
+        private string workstationGroundAudit = string.Empty;
+        public string WorkstationGroundAudit => workstationGroundAudit;
+
+        private void RecordWorkstationGround(string message)
+        {
+            if (!workstationWithdrawalArm) return;
+            if (workstationGroundAudit.Length < 6000)
+                workstationGroundAudit += (workstationGroundAudit.Length == 0 ? "" : " | ") + message;
+            Debug.Log("[Spark V30.4.3] " + message, this);
+        }
+
+        private string GroundRouteEvidence(Vector3 destination)
+        {
+            if (!HasNavMesh) return $"root={transform.position:F3}; goal={destination:F3}; NavMesh unavailable";
+            return $"root={transform.position:F3}; agent={navigation.nextPosition:F3}; goal={destination:F3}; " +
+                $"remaining={navigation.remainingDistance:F3}; speed={navigation.speed:F3}; velocity={navigation.velocity.magnitude:F3}; " +
+                $"baseOffset={navigation.baseOffset:F3}; stopped={navigation.isStopped}; hasPath={navigation.hasPath}; " +
+                $"pending={navigation.pathPending}; path={navigation.pathStatus}; updatePosition={navigation.updatePosition}";
+        }
+
         public string LastError => failure;
         public bool Succeeded => succeeded;
         public bool IsPerforming => stageActive;
@@ -218,6 +238,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (character) { character.StopNavigation(); character.ClearGesture(); }
             RestoreAgent();
             EndBoardTravel();
+            EndWorkstationWithdrawal();
         }
 
         private SparkAdaptiveBodyOrchestrator adaptiveBody;
@@ -431,6 +452,7 @@ namespace ProjectSpark.SparkV5.Pro
                     for (int p = 1; p < path.corners.Length; p++)
                         length += Vector3.Distance(path.corners[p - 1], path.corners[p]);
                     float cost = length + Vector3.Distance(hit.position, requested) * 3f;
+                    if (workstationWithdrawalArm && length > WireWalkingSpeed * (walkTimeoutSeconds - 2f)) continue;
                     if (cost >= bestCost || !GroundRouteIsClear(path)) continue;
                     bestCost = cost;
                     spot = hit.position;
@@ -596,7 +618,8 @@ namespace ProjectSpark.SparkV5.Pro
                     string obstruction = null;
                     yield return FollowGroundRoute(destination, stillValid, reason => obstruction = reason);
                     if (failure != null || !stillValid()) yield break;
-                    if (obstruction != null && !CanUseOriginalHand())
+                    if (obstruction != null && (!CanUseOriginalHand() ||
+                        (workstationWithdrawalArm && !BoardRestFits(transform.position, GroundFacing(target, transform.position)))))
                     {
                         Vector3 blockedStance = destination;
                         if (!TryFindHandStance(terminal, out destination,
@@ -718,7 +741,9 @@ namespace ProjectSpark.SparkV5.Pro
                     if (count == stanceCorners.Length) continue;
                     float travel = 0f;
                     for (int c = 1; c < count; c++) travel += Vector3.Distance(stanceCorners[c - 1], stanceCorners[c]);
-                    float score = Vector3.Distance(sample.position, target) + travel * .35f;
+                    float score = workstationWithdrawalArm
+                        ? travel + Vector3.Distance(sample.position, target) * .15f
+                        : Vector3.Distance(sample.position, target) + travel * .35f;
                     if (score >= best || travel > WireWalkingSpeed * (walkTimeoutSeconds - 2f) ||
                         (acceptStance != null && !acceptStance(sample.position)) ||
                         (surfaceNavigation && flight && !flight.IsGroundRouteClear(stanceCorners, count, lateralPadding))) continue;
@@ -849,9 +874,21 @@ namespace ProjectSpark.SparkV5.Pro
         private IEnumerator FollowGroundRoute(Vector3 destination, Func<bool> stillValid,
             Action<string> onGroundObstruction = null, Collider carriedPart = null)
         {
+            // Only Level 21's reviewed workstation uses the additional route recovery.
+            // Do not alter the NavMesh agent, transform or arrival tolerances of other levels.
+            bool workstationRoute = workstationWithdrawalArm && HasNavMesh;
+            Vector3 rootOffset = workstationRoute ? transform.position - navigation.nextPosition : Vector3.zero;
+            if (workstationRoute) RecordWorkstationGround("Ground route start: " + GroundRouteEvidence(destination));
             if (!character.WalkTo(destination, .015f))
             {
-                Fail("Spark could not follow the validated walking path.");
+                const string reason = "Spark could not follow the validated walking path.";
+                if (workstationRoute && HasNavMesh && stillValid() && !character.WarningActive)
+                {
+                    character.StopNavigation();
+                    RecordWorkstationGround(reason + " " + GroundRouteEvidence(destination));
+                    if (onGroundObstruction != null) { onGroundObstruction(reason); yield break; }
+                }
+                Fail(reason);
                 yield break;
             }
             float started = Time.realtimeSinceStartup;
@@ -870,10 +907,34 @@ namespace ProjectSpark.SparkV5.Pro
                     yield break;
                 }
                 if (!navigation.isOnNavMesh) { Fail("Spark left the navigation mesh."); yield break; }
-                if (!navigation.pathPending &&
-                    Vector3.Distance(transform.position, destination) <= navigation.stoppingDistance + .025f)
+                float arrivalTolerance = navigation.stoppingDistance + .025f;
+                bool arrived = Vector3.Distance(transform.position, destination) <= arrivalTolerance;
+                if (workstationRoute)
                 {
+                    // A calibrated vertical root offset is not extra travel distance.
+                    // Require both the live agent and the actual root to reach their goals.
+                    // Horizontal separation between agent and body must not be hidden.
+                    arrived = Vector3.Distance(navigation.nextPosition, destination) <= arrivalTolerance &&
+                        Vector3.Distance(transform.position, destination + Vector3.up * rootOffset.y) <= arrivalTolerance &&
+                        Vector3.ProjectOnPlane(transform.position - navigation.nextPosition, Vector3.up).magnitude <= arrivalTolerance;
+                }
+                if (!navigation.pathPending && arrived)
+                {
+                    if (workstationRoute) RecordWorkstationGround("Ground route arrived: " + GroundRouteEvidence(destination));
                     character.StopNavigation();
+                    yield break;
+                }
+                // SparkProCharacter can clear its route when navigation stops. If the
+                // actual arrival checks disagree, return a blocked stance rather than
+                // waiting on a stopped agent or treating an empty path as success.
+                if (workstationRoute && !navigation.pathPending && Time.realtimeSinceStartup - started > .25f &&
+                    (navigation.isStopped || !navigation.hasPath || navigation.pathStatus != NavMeshPathStatus.PathComplete))
+                {
+                    string reason = "Agent stopped before verified arrival: " + GroundRouteEvidence(destination);
+                    RecordWorkstationGround(reason);
+                    character.StopNavigation();
+                    if (onGroundObstruction != null) onGroundObstruction(reason);
+                    else Fail(reason);
                     yield break;
                 }
                 if (surfaceNavigation && flight && !navigation.pathPending && Time.realtimeSinceStartup >= nextClearanceCheck)
@@ -889,6 +950,18 @@ namespace ProjectSpark.SparkV5.Pro
                     }
                 }
                 yield return null;
+            }
+            if (workstationRoute)
+            {
+                string reason = "Ground route timed out: " + GroundRouteEvidence(destination);
+                RecordWorkstationGround(reason);
+                character.StopNavigation();
+                // Permit only the caller's existing collision-checked alternate-stance
+                // recovery. Authorization, warnings and cable custody remain mandatory.
+                if (onGroundObstruction != null && stillValid() && !character.WarningActive && HasNavMesh)
+                    onGroundObstruction(reason);
+                else Fail(reason);
+                yield break;
             }
             character.StopNavigation();
             Fail("The walking route timed out before Spark reached its work position.");
@@ -947,8 +1020,9 @@ namespace ProjectSpark.SparkV5.Pro
                 ? shoulder => telescopicBridge.CanReachFrom(shoulder, terminal) &&
                     (!secondContact || telescopicBridge.CanReachFrom(shoulder, secondContact))
                 : null;
-            Func<Vector3, Quaternion, string> recoveryBlocker = originalHand && boardTravelArm && boardTravelArm.PlanBoardWithdrawal
-                ? (position, rotation) => BoardRestFits(position, rotation) ? null : boardTravelArm.LastError
+            var recoveryArm = WithdrawalRecoveryArm;
+            Func<Vector3, Quaternion, string> recoveryBlocker = originalHand && recoveryArm && recoveryArm.PlanBoardWithdrawal
+                ? (position, rotation) => BoardRestFits(position, rotation) ? null : recoveryArm.LastError
                 : null;
             // A folded or telescoped arm can temporarily move the live elbow and
             // wrist. Use calibrated limb length while the original rig owns the hand.
@@ -1114,7 +1188,7 @@ namespace ProjectSpark.SparkV5.Pro
             // Prefer one bounded flight approach to repeated floor stance searches.
             // Native cable creation, lead limits and approvals are NOT changed here.
             // Short PCB leads use the board's authored stance and withdrawal checks before carrying.
-            if (preferFlightForOriginalHand && !port.HasBoardRoute && autoFlyWhenWalkingCannotReach && flight &&
+            if (!workstationWithdrawalArm && preferFlightForOriginalHand && !port.HasBoardRoute && autoFlyWhenWalkingCannotReach && flight &&
                 flight.AllowAutoWiringFlight && !flight.ManualFlightIsBusy &&
                 telescopicBridge && telescopicBridge.IsRightArmResting &&
                 (!telescopicBridge.CanReachWithOriginalHand(a.transform) ||
@@ -1149,11 +1223,11 @@ namespace ProjectSpark.SparkV5.Pro
             bool needsRecoveryStance = !BoardRestFits(transform.position, transform.rotation);
             if (needsRecoveryStance)
                 Debug.Log($"[Spark board motion] Checking a stance with room to recover for {b.name}. {nativeArms.LastError}", this);
-            if (planShortBoardLead || planBoardPickup || needsRecoveryStance)
+            if (planShortBoardLead || planBoardPickup || needsRecoveryStance || workstationWithdrawalArm)
             {
                 const float MinimumStanceSeparation = .30f;
                 var rejected = new List<Vector3>();
-                int attempts = planBoardPickup ? 3 : 1;
+                int attempts = planBoardPickup || workstationWithdrawalArm ? 3 : 1;
                 for (int attempt = 0; attempt < attempts; attempt++)
                 {
                     Physics.SyncTransforms();
@@ -1164,7 +1238,8 @@ namespace ProjectSpark.SparkV5.Pro
                     yield return FollowGroundRoute(shortLeadStance, stillValid, reason => obstruction = reason);
                     if (failure != null || !stillValid()) yield break;
                     FaceWorkingTerminal(a.transform);
-                    if (BoardRestFits(transform.position, transform.rotation) &&
+                    if ((!workstationWithdrawalArm || (!flight || !flight.IsFlying)) &&
+                        BoardRestFits(transform.position, transform.rotation) &&
                         telescopicBridge.CanReachWithOriginalHand(a.transform) && telescopicBridge.CanDrawTo(b.transform))
                     {
                         Debug.Log($"[Spark board motion] Two-contact stance {transform.position:F3} for {a.name} and {b.name}. " +
@@ -1173,6 +1248,9 @@ namespace ProjectSpark.SparkV5.Pro
                         yield break;
                     }
                     rejected.Add(shortLeadStance);
+                    if (workstationWithdrawalArm)
+                        RecordWorkstationGround($"Two-contact candidate {attempt + 1} rejected at {shortLeadStance:F3}: " +
+                            (obstruction ?? "live reach or resting pose did not pass"));
                     if (obstruction != null)
                         Debug.Log($"[Spark board motion] Stance attempt {attempt + 1} at {shortLeadStance:F3} was blocked by " +
                             $"{obstruction} along the live ground route at {transform.position:F3}.", this);
@@ -1204,7 +1282,7 @@ namespace ProjectSpark.SparkV5.Pro
             }
             else
                 yield return ApproachWireTerminal(a.transform, surfaceNavigation, layout, belowFixedReach, stillValid,
-                    allowOriginalHand: true, allowPreferredFlight: !preferredFlightRejected);
+                    allowOriginalHand: true, allowPreferredFlight: !workstationWithdrawalArm && !preferredFlightRejected);
             if (failure != null || !stillValid()) yield break;
 
             if (telescopicBridge && BoardRestFits(transform.position, transform.rotation) &&
@@ -1295,6 +1373,10 @@ namespace ProjectSpark.SparkV5.Pro
                     yield break;
                 }
             }
+            // Level 21 is a reviewed grounded physical-hand procedure. Do not
+            // substitute a pointer or fixed-range fallback for its original-hand proof.
+            if (workstationWithdrawalArm)
+            { Fail("Level 21: no verified telescopic pickup/delivery stance with a clear resting pose. " + workstationWithdrawalArm.LastError); yield break; }
             bool pointer = belowFixedReach && allowReviewedPointerFallback && !port.HasBoardRoute;
             if (belowFixedReach && !pointer)
             {
@@ -1485,6 +1567,8 @@ namespace ProjectSpark.SparkV5.Pro
         {
             if (!telescopicBridge || !telescopicBridge.IsConfigured)
             { Fail("Original-hand telescopic bridge is not bound"); yield break; }
+            if (workstationWithdrawalArm && flight && flight.IsFlying)
+            { Fail("Level 21: original-hand pickup requires a grounded working stance."); yield break; }
             if (!BoardRestFits(transform.position, transform.rotation))
             { Fail("The working stance has no clear original-arm recovery pose. " + nativeArms.LastError); yield break; }
             var contact = b.GetComponent<SparkNativeConnectorContact>();
@@ -1609,6 +1693,8 @@ namespace ProjectSpark.SparkV5.Pro
                 yield return null;
             }
             character.FocusOn(b.transform);
+            if (workstationWithdrawalArm && flight && flight.IsFlying)
+            { Fail("Level 21: destination contact requires a grounded working stance."); yield break; }
             if (!BoardRestFits(transform.position, transform.rotation))
             { Fail("The destination stance has no clear original-arm recovery pose. " + nativeArms.LastError); yield break; }
             if (profile)
@@ -1674,6 +1760,8 @@ namespace ProjectSpark.SparkV5.Pro
             { Fail("The seated native lead would exceed its physical length."); yield break; }
             if (!port.ShowCableShape(cable, maximumCableExtension))
             { Fail(port.LastError); yield break; }
+            if (workstationWithdrawalArm && flight && flight.IsFlying)
+            { Fail("Level 21: airborne attachment is not authorized by this grounded workstation procedure."); yield break; }
             if (!port.AttachDestination(b, out error))
             { Fail("Native Wire Tool refused destination: " + error); yield break; }
             if (nativeArms) nativeArms.SetRightLeadEnvelope(null, 0f);
@@ -1802,6 +1890,19 @@ namespace ProjectSpark.SparkV5.Pro
                 }
                 float surface = Mathf.Min(Clearance(new Pose(partStart, item.transform.rotation)),
                     Clearance(new Pose(slot.Anchor.position, slot.Anchor.rotation)));
+                const float maximumGripTravel = .18f;
+                Vector3 KeepCarryAboveTable(Vector3 grip)
+                {
+                    var pose = new Pose(grip + wristGrab * relativeRoot, wristGrab * relativeRotation);
+                    float liftRequired = arm.ContactTolerance - Clearance(pose);
+                    return grip + up * Mathf.Max(0f, liftRequired);
+                }
+                bool AdvanceStockGrip(Vector3 target)
+                {
+                    // Leave room for native posture correction between held-part samples.
+                    return telescopicBridge.TryGetActiveGrip(out var current) &&
+                        telescopicBridge.SetCarryTarget(Vector3.MoveTowards(current, target, maximumGripTravel * .75f));
+                }
                 var obstacles = new Collider[28];
                 var mountingPose = new Pose(slot.Anchor.position, slot.Anchor.rotation);
                 bool CheckPartPose(Pose pose, Pose previous)
@@ -1841,9 +1942,13 @@ namespace ProjectSpark.SparkV5.Pro
                     if (!holding || !Valid() || !telescopicBridge.TryGetActiveGrip(out var sample)) return null;
                     var pose = new Pose(sample + wristR.rotation * relativeRoot, wristR.rotation * relativeRotation);
                     float clearance = Clearance(pose);
-                    if (clearance < Mathf.Min(0f, surface) - .001f ||
-                        Vector3.Distance(sample, previousGrip) > .18f)
-                    { Fail("The held part left its measured table clearance or grip travel envelope."); return null; }
+                    float minimumClearance = Mathf.Min(0f, surface) - .001f;
+                    float gripTravel = Vector3.Distance(sample, previousGrip);
+                    if (clearance < minimumClearance || gripTravel > maximumGripTravel)
+                    {
+                        Fail($"Held part clearance {clearance:F4} m (min {minimumClearance:F4} m), grip travel {gripTravel:F4} m (max {maximumGripTravel:F4} m).");
+                        return null;
+                    }
                     var previous = new Pose(item.transform.position, item.transform.rotation);
                     float translation = Vector3.Distance(pose.position, previous.position);
                     float rotation = Quaternion.Angle(pose.rotation, previous.rotation);
@@ -1869,11 +1974,10 @@ namespace ProjectSpark.SparkV5.Pro
                 bool InTransit() => Valid() && item.IsMoving && slot.Occupant == item && telescopicBridge.IsContactActive;
                 arm.SetHeldPartBody(body);
                 arm.SetHeldPartRotation(wristGrab);
-                telescopicBridge.SetCarryTarget(pickupClear);
                 Stage = CableStage.Lift;
                 float liftBy = Time.realtimeSinceStartup + telescopicBridge.ContactWaitSeconds;
                 while (InTransit() && !telescopicBridge.VerifyGripNear(pickupClear, out _) &&
-                    Time.realtimeSinceStartup < liftBy) yield return null;
+                    Time.realtimeSinceStartup < liftBy && AdvanceStockGrip(pickupClear)) yield return null;
                 if (!InTransit() || !telescopicBridge.VerifyGripNear(pickupClear, out _))
                 { Fail("The original hand could not lift the part from stock. " + arm.LastError); yield break; }
 
@@ -1895,13 +1999,12 @@ namespace ProjectSpark.SparkV5.Pro
                         DeliveryReach, WalkingCarrySideClearance))
                     { Fail("No grounded workstation delivery stance. " + arm.LastError); yield break; }
                     Vector3 shoulder = shoulderR.position;
-                    Vector3 tuck = shoulder + Vector3.ClampMagnitude(pickupClear - shoulder, CarryReach) + up * .12f;
-                    telescopicBridge.SetCarryTarget(tuck);
+                    Vector3 tuck = KeepCarryAboveTable(shoulder + Vector3.ClampMagnitude(pickupClear - shoulder, CarryReach) + up * .12f);
                     float tuckBy = Time.realtimeSinceStartup + telescopicBridge.ContactWaitSeconds;
                     while (InTransit() && !telescopicBridge.VerifyGripNear(tuck, out _) &&
-                        Time.realtimeSinceStartup < tuckBy) yield return null;
+                        Time.realtimeSinceStartup < tuckBy && AdvanceStockGrip(tuck)) yield return null;
                     if (!InTransit() || !telescopicBridge.VerifyGripNear(tuck, out _))
-                    { Fail("The original hand could not settle the resistor into its walking pose. " + arm.LastError); yield break; }
+                    { if (failure == null) Fail("The original hand could not settle the resistor into its walking pose. " + arm.LastError); yield break; }
                     IEnumerator travel = FollowGroundRoute(delivery, InTransit, reason =>
                         Fail($"The walking carry stopped at {reason}. {arm.LastError}"), body);
                     try
@@ -1910,10 +2013,10 @@ namespace ProjectSpark.SparkV5.Pro
                         {
                             Vector3 currentShoulder = shoulderR.position;
                             Vector3 toward = Vector3.ProjectOnPlane(pickupPoint - currentShoulder, up).normalized;
-                            Vector3 carry = currentShoulder + toward * CarryReach + up * .18f;
+                            Vector3 carry = KeepCarryAboveTable(currentShoulder + toward * CarryReach + up * .18f);
                             // The original arm's live sweep retains the grip contact
                             // identity while the held part moves with its fingers.
-                            if (!telescopicBridge.SetCarryTarget(carry))
+                            if (!AdvanceStockGrip(carry))
                             {
                                 Fail("The original hand lost the walking carry corridor. " + arm.LastError);
                                 break;
@@ -2118,6 +2221,20 @@ namespace ProjectSpark.SparkV5.Pro
             if (nativeArms) nativeArms.BindRetractionTable(workbench);
             if (!BindRig()) { CancelPerformance(); yield break; }
 
+            // Scope the extra recovery policy to the failing authored workstation.
+            // Level 20, Level 25 and existing board-route policies stay unchanged.
+            var level = executive.ActiveLevelManager.ActiveLevel;
+            if (level && level.LevelNumber == 21 && port is SparkAINativeSignalWirePort signal && !signal.HasBoardRoute)
+            {
+                if (!nativeArms || !workbench || !workbench.TryGetTabletop(out _))
+                { Fail("Level 21: original arm and live tabletop are required for withdrawal planning."); yield break; }
+                workstationWithdrawalArm = nativeArms;
+                workstationGroundAudit = string.Empty;
+                priorWorkstationWithdrawal = nativeArms.PlanBoardWithdrawal;
+                nativeArms.BindRetractionTable(workbench);
+                nativeArms.PlanBoardWithdrawal = true;
+                Debug.Log("[Spark V30.4.2] Level 21 paired original-arm withdrawal and rest-pose preflight enabled.", this);
+            }
             stageActive = true;
             try
             {
@@ -2231,6 +2348,7 @@ namespace ProjectSpark.SparkV5.Pro
             finally
             {
                 if (telescopicBridge) telescopicBridge.ReleaseArm();
+                EndWorkstationWithdrawal();
                 CompleteAdaptiveMotion();
                 reaching = false;
                 usingCable = false;
@@ -2251,8 +2369,23 @@ namespace ProjectSpark.SparkV5.Pro
         private bool planWideBoardPickup;
         private bool planShortBoardLead;
 
-        private bool BoardRestFits(Vector3 stance, Quaternion facing) =>
-            !boardTravelArm || !boardTravelArm.PlanBoardWithdrawal || boardTravelArm.CanRestRightAt(stance, facing);
+        private SparkTelescopicArms workstationWithdrawalArm;
+        private bool priorWorkstationWithdrawal;
+        private SparkTelescopicArms WithdrawalRecoveryArm => boardTravelArm ? boardTravelArm : workstationWithdrawalArm;
+
+        private void EndWorkstationWithdrawal()
+        {
+            if (workstationWithdrawalArm)
+                workstationWithdrawalArm.PlanBoardWithdrawal = priorWorkstationWithdrawal;
+            workstationWithdrawalArm = null;
+            priorWorkstationWithdrawal = false;
+        }
+
+        private bool BoardRestFits(Vector3 stance, Quaternion facing)
+        {
+            var arm = WithdrawalRecoveryArm;
+            return !arm || !arm.PlanBoardWithdrawal || arm.CanRestRightAt(stance, facing);
+        }
 
         private bool TryFindShortLeadStance(Transform source, Transform destination, float restLength, out Vector3 stance,
             Func<Vector3, bool> accept)

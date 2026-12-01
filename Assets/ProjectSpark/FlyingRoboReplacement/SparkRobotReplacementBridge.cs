@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Linq;
+using ProjectSpark.SparkV5.Pro;
 
 namespace ProjectSpark.FlyingRoboReplacement
 {
@@ -30,7 +31,15 @@ namespace ProjectSpark.FlyingRoboReplacement
         private void Awake()
         {
             if (visual == null) visual = GetComponentInChildren<SparkRobotVisualRig>(true);
-            if (visual == null) return;
+            if (!visual) return;
+            if (TryGetComponent<SparkProCharacter>(out var character))
+            {
+                if (!nativeLeftHand) nativeLeftHand = character.ResolveOriginalAnchor("Wrist_L");
+                if (!nativeRightHand) nativeRightHand = character.ResolveOriginalAnchor("Wrist_R");
+                if (originalModelRoots == null || !originalModelRoots.Any(root => root))
+                    originalModelRoots = character.OriginalModelRoots.Where(root => root && root != transform &&
+                        !visual.transform.IsChildOf(root)).ToArray();
+            }
             visual.BindNativeHands(nativeLeftHand, nativeRightHand, enableNativeHandFollowing);
             if (hideLegacyCharacterRenderers && ReadyForVisualReplacement) HideLegacyVisuals();
         }

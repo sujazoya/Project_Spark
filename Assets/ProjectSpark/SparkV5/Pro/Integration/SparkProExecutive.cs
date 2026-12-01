@@ -269,10 +269,33 @@ namespace ProjectSpark.SparkV5.Pro
             {
                 "explain the current objective" => "which objective is pending",
                 "demonstrate the current lesson" => "show next objective in 3d",
-                "stop all active spark operations" => "emergency stop",
+                "inspect this component" => "spark ability phoenix selected",
+                "diagnose the current circuit" => "spark ability phoenix graph",
+                "show current flow" => "spark ability spectrum current",
+                "create a digital twin" => "spark ability matrix capture",
+                "freeze the experiment" => "spark ability chronos freeze",
+                "rewind the previous movement" => "spark ability chronos rewind",
+                "design a 1 khz low-pass filter" or "design a 1 khz low pass filter" => "spark ability prime goal design lowpass 1000",
+                "design a one khz low pass filter" or "design a one kilohertz low pass filter" => "spark ability prime goal design lowpass 1000",
+                "compare three alternative circuits" => "spark ability matrix compare 3",
+                "reconstruct this component" => "spark ability generator capture",
+                "gather the required components" => "spark ability forge inventory",
+                "fly to the selected component" => "spark ability warp preview",
+                "stop all spark operations" or "stop all active spark operations" => "emergency stop",
                 _ => null
             };
             if (existingRoute != null) q = question = existingRoute;
+            if (SparkSuperAbilityDirector.NativeFieldAsk(this, q, out string nativeFieldResponse)) { Append("You", question); Publish(nativeFieldResponse, false); return; }
+            if (SparkSuperAbilityDirector.SentinelPhysicalAsk(this, q, out string sentinelPhysicalResponse)) { Append("You", question); Publish(sentinelPhysicalResponse, false); return; }
+            if (SparkSuperAbilityDirector.AbsoluteAsk(this, q, out string absoluteResponse)) { Append("You", question); Publish(absoluteResponse, false); return; }
+            if (SparkSuperAbilityDirector.PrimeAsk(this, q, out string primeResponse)) { Append("You", question); Publish(primeResponse, false); return; }
+            if (SparkSuperAbilityDirector.GeneratorAsk(this, q, out string generatorResponse)) { Append("You", question); Publish(generatorResponse, false); return; }
+            if (SparkSuperAbilityDirector.WarpAsk(this, q, out string warpResponse)) { Append("You", question); Publish(warpResponse, false); return; }
+            if (SparkSuperAbilityDirector.ForgeAsk(this, q, out string forgeResponse)) { Append("You", question); Publish(forgeResponse, false); return; }
+            if (SparkSuperAbilityDirector.SentinelAsk(this, q, out string sentinelResponse)) { Append("You", question); Publish(sentinelResponse, false); return; }
+            if (SparkSuperAbilityDirector.FieldGuardAsk(this, q, out string fieldResponse)) { Publish(fieldResponse, false); return; }
+            if (SparkSuperAbilityDirector.SpectrumGuardAsk(this, q, out string spectrumResponse)) { Append("You", question); Publish(spectrumResponse, false); return; }
+            if (SparkSuperAbilityDirector.MatrixGuardAsk(this, q, out string matrixResponse)) { Publish(matrixResponse, false); return; }
             SparkSuperAbilityDirector.OverlordObserveNativeStop(this, q);
             SparkSuperAbilityDirector.FusionObserveNativeStop(this, q);
             if (SparkSuperAbilityDirector.FusionGuardAsk(this, q, out string fusionResponse))

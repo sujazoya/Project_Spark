@@ -1,0 +1,5 @@
+# Native robot verification
+
+The V6 prefab retained the original two hands, four LOD roots, single native arm controller and animated voice display. Unity verified 80 distinct visual mesh assignments, two sleeve renderers, no presentation colliders, and active original collision protection. Both original arms reached 5.940 m of 6.000 m and returned to rest. The right-hand pinch reached 0.850 closure. Flight and the visible exhaust responded to native takeoff and landing. [Model report and 24 Unity frames](../Spark_Robot_AAA_V6/Cinematic_Model_Report.md)
+
+The existing native player tool registered the tested authored wire. The native shelf accepted one Level 12 resistor placement and verified both live terminals. V30 then verified native commissioning on Level 1. Independent left-hand gripping and coordinated dual-hand part manipulation remain unverified. [Native arm and wire trace](../Spark_Robot_AAA_V6/Evidence/MainMenu_PlayMode.txt) · [Placement](../Spark_Robot_AAA_V6/Evidence/Native_Stock_Placement.txt) · [Powered replay](Evidence/Native_Matrix_PlayMode.txt)

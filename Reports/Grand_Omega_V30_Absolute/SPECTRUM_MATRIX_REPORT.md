@@ -1,0 +1,7 @@
+# SPECTRUM and MATRIX
+
+SPECTRUM already had the V22 source repair. Its component membership check scans the solver's `IReadOnlyList` directly. Its numerical display requires graph membership and a valid native electrical state. The installed SPECTRUM assertions passed. Current direction and thermal estimates remain limited to the source's supported semantics. [Executed Unity suites](Evidence/MainMenu_PlayMode.txt)
+
+MATRIX now accepts authored resistor, diode, LED and capacitor branches using the current solver graph and terminal identities. A powered Level 1 replay registered 3/3 native wires and reached the official 1/1 objective before MATRIX captured the resistor and LED. Sixteen external solver devices shared no layout node and were excluded. The isolated piecewise-linear result predicted 19.8675 mA and accepted the native-current cross-check. The fixture verified unchanged topology and campaign checkpoint during capture. [Initial scope blocker](Evidence/Native_Matrix_Outside_Registry_Reproduction.txt) · [Native capture pass](Evidence/Native_Matrix_PlayMode.txt)
+
+An RC capture starts an illustrative 20 ms zero-charge transient, with authored capacitance converted to the existing solver's µF input. Mixed native capacitor and diode capture remains outside the existing experimental model. Capacitor and discrete diode capture have compiled source paths. The current live native capture proof covers the LED model. Imported RC experiments were exercised separately through TRANSCENDENCE and MATRIX. [Experimental sequence](Evidence/MainMenu_PlayMode.txt)

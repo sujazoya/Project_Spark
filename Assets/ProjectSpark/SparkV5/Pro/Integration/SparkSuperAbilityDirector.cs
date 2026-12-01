@@ -16,7 +16,7 @@ namespace ProjectSpark.SparkV5.Pro
     [DisallowMultipleComponent]
     public sealed partial class SparkSuperAbilityDirector : MonoBehaviour
     {
-        public static readonly string[] Commands = { "inspect mission", "preview wiring", "scan", "barrier", "swarm", "ascension", "reach", "retract", "takeoff", "fly", "land", "hover", "blueprint", "echo", "library", "zoom", "isolate", "reset view", "clear hologram", "auto on", "auto off", "assisted", "report", "status", "cancel", "inspect combo", "plan", "investigate", "history", "repeat", "electrical", "queue scan", "queue swarm", "queue investigate", "queue run", "queue status", "queue clear", "patrol", "deconstruct", "telekinesis preview", "manifest tool", "guardian", "memory", "memory save", "memory clear", "observe capture", "observe compare", "observe timeline", "observe watch", "observe clear", "mission audit", "predict resistor", "genesis series", "genesis parallel", "genesis divider", "genesis bridge", "genesis design", "genesis sweep", "genesis graph", "genesis audit", "genesis history", "genesis clear", "genesis self test", "genesis holo", "genesis demo", "genesis multiverse", "genesis save", "genesis load", "genesis forget", "infinity rc", "infinity rcdecay", "infinity rl", "infinity rldecay", "infinity diode", "infinity led", "infinity bjt", "infinity network", "infinity research", "infinity library", "infinity save", "infinity load", "infinity clear", "infinity self test", "trans ac", "trans step", "trans dc", "trans design", "trans fault open 1", "trans fault short 1", "trans research", "trans report", "trans mission", "trans save", "trans load", "trans forget", "trans self test", "motion plan", "motion right", "motion left", "motion auto", "motion dual", "motion status", "motion history", "motion cancel", "motion assembly preview", "motion assembly start", "overlord plan", "overlord add", "overlord remove", "overlord clear", "overlord run", "overlord auto", "overlord recall", "overlord status", "overlord report", "phoenix selected", "phoenix auto", "phoenix graph", "phoenix report", "phoenix plan", "phoenix verify", "phoenix history", "phoenix clear", "phoenix repair preview", "phoenix self test", "phoenix guardian", "creator divider", "creator led", "creator lowpass", "creator highpass", "creator auto", "creator compare", "creator pick 1", "creator pick 2", "creator pick 3", "creator verify", "creator transfer", "creator inventory", "creator report", "creator save", "creator load", "creator forget", "creator clear", "creator self test", "fusion phantom", "fusion apollo", "fusion atlas", "fusion prometheus", "fusion phoenix", "fusion aegis", "fusion auto survey", "fusion auto diagnose", "fusion auto reach", "fusion auto design", "fusion auto recover", "fusion auto safety", "fusion plan", "fusion status", "fusion history", "fusion cancel", "fusion self test" };
+        public static readonly string[] Commands = { "inspect mission", "preview wiring", "scan", "barrier", "swarm", "ascension", "reach", "retract", "takeoff", "fly", "land", "hover", "blueprint", "echo", "library", "zoom", "isolate", "reset view", "clear hologram", "auto on", "auto off", "assisted", "report", "status", "cancel", "inspect combo", "plan", "investigate", "history", "repeat", "electrical", "queue scan", "queue swarm", "queue investigate", "queue run", "queue status", "queue clear", "patrol", "deconstruct", "telekinesis preview", "manifest tool", "guardian", "memory", "memory save", "memory clear", "observe capture", "observe compare", "observe timeline", "observe watch", "observe clear", "mission audit", "predict resistor", "genesis series", "genesis parallel", "genesis divider", "genesis bridge", "genesis design", "genesis sweep", "genesis graph", "genesis audit", "genesis history", "genesis clear", "genesis self test", "genesis holo", "genesis demo", "genesis multiverse", "genesis save", "genesis load", "genesis forget", "infinity rc", "infinity rcdecay", "infinity rl", "infinity rldecay", "infinity diode", "infinity led", "infinity bjt", "infinity network", "infinity research", "infinity library", "infinity save", "infinity load", "infinity clear", "infinity self test", "trans ac", "trans step", "trans dc", "trans design", "trans fault open 1", "trans fault short 1", "trans research", "trans report", "trans mission", "trans save", "trans load", "trans forget", "trans self test", "motion plan", "motion right", "motion left", "motion auto", "motion dual", "motion status", "motion history", "motion cancel", "motion assembly preview", "motion assembly start", "overlord plan", "overlord add", "overlord remove", "overlord clear", "overlord run", "overlord auto", "overlord recall", "overlord status", "overlord report", "phoenix selected", "phoenix auto", "phoenix graph", "phoenix report", "phoenix plan", "phoenix verify", "phoenix history", "phoenix clear", "phoenix repair preview", "phoenix self test", "phoenix guardian", "creator divider", "creator led", "creator lowpass", "creator highpass", "creator auto", "creator compare", "creator pick 1", "creator pick 2", "creator pick 3", "creator verify", "creator transfer", "creator inventory", "creator report", "creator save", "creator load", "creator forget", "creator clear", "creator self test", "fusion phantom", "fusion apollo", "fusion atlas", "fusion prometheus", "fusion phoenix", "fusion aegis", "fusion auto survey", "fusion auto diagnose", "fusion auto reach", "fusion auto design", "fusion auto recover", "fusion auto safety", "fusion plan", "fusion status", "fusion history", "fusion cancel", "fusion self test", "field native plan", "field native approve", "field native status", "field native cancel", "field plan", "field open", "field add", "field next", "field lift", "field lower", "field left", "field right", "field forward", "field back", "field rotate", "field hold", "field release", "field auto", "field halt", "field status", "field close", "field self test", "chronos plan", "chronos freeze", "chronos resume", "chronos capture", "chronos record", "chronos stop record", "chronos rewind", "chronos forward", "chronos first", "chronos last", "chronos replay", "chronos reverse", "chronos pause", "chronos compare", "chronos trail", "chronos status", "chronos clear", "chronos self test", "chronos lab demo", "chronos lab capture", "chronos lab half", "chronos lab double", "chronos lab off", "chronos lab resistor double", "chronos lab undo", "chronos lab redo", "chronos lab baseline", "chronos lab compare", "chronos lab status", "chronos lab clear", "chronos lab self test", "spectrum plan", "spectrum xray", "spectrum layers", "spectrum voltage", "spectrum current", "spectrum power", "spectrum thermal", "spectrum thermal setup", "spectrum dna", "spectrum auto", "spectrum survey", "spectrum capture", "spectrum report", "spectrum compare", "spectrum status", "spectrum clear", "spectrum cancel", "spectrum self test", "matrix plan", "matrix capture", "matrix import", "matrix demo", "matrix fork", "matrix pick 1", "matrix pick 2", "matrix pick 3", "matrix source", "matrix resistor", "matrix solve", "matrix auto", "matrix compare", "matrix report", "matrix transfer", "matrix holo", "matrix cancel", "matrix clear", "matrix self test", "sentinel plan", "sentinel baseline", "sentinel selected", "sentinel scan", "sentinel auto", "sentinel stop", "sentinel guard on", "sentinel guard off", "sentinel zone add", "sentinel zone clear", "sentinel zone show", "sentinel threshold", "sentinel interval", "sentinel report", "sentinel history", "sentinel status", "sentinel clear", "sentinel self test", "sentinel acknowledge", "sentinel patrol", "sentinel physical plan", "sentinel physical approve", "sentinel physical status", "sentinel physical cancel", "forge plan", "forge inventory", "forge tools", "forge inspect", "forge manual", "forge assisted", "forge auto mode", "forge suggest", "forge approve", "forge auto", "forge pause", "forge resume", "forge cancel", "forge status", "forge history", "forge verify", "forge clear", "forge recover", "forge repair preview", "forge self test", "warp plan", "warp preview", "warp selected", "warp auto", "warp execute", "warp bookmark", "warp return", "warp land", "warp hover", "warp status", "warp history", "warp clear", "warp cancel", "warp self test", "warp portal", "warp height", "generator plan", "generator capture", "generator import", "generator matrix", "generator demo", "generator manifest", "generator auto", "generator next", "generator back", "generator assemble", "generator disassemble", "generator pause", "generator resume", "generator status", "generator report", "generator cancel", "generator clear", "generator self test", "prime plan", "prime goal", "prime goal diagnose", "prime goal experiment", "prime goal demonstrate", "prime goal design lowpass 1000", "prime add", "prime remove", "prime start", "prime next", "prime run", "prime pause", "prime resume", "prime recommend", "prime status", "prime report", "prime history", "prime export", "prime reconstruct", "prime cancel", "prime clear", "prime forget", "prime self test", "absolute plan", "absolute catalog", "absolute check", "absolute manual", "absolute assisted", "absolute automatic", "absolute recommend", "absolute add", "absolute remove", "absolute next", "absolute run", "absolute pause", "absolute resume", "absolute status", "absolute history", "absolute recover", "absolute cancel", "absolute stop all", "absolute clear", "absolute forget", "absolute self test" };
         [SerializeField] bool automatic;
         [SerializeField, Range(1,30)] float effectSeconds = 8;
         [SerializeField] Material effectMaterial;
@@ -40,7 +40,7 @@ namespace ProjectSpark.SparkV5.Pro
         public float TitanProgress => progress;
         public string TitanActive => activeMode;
         public string TitanTarget => activeTarget ? activeTarget.name : queueTarget ? queueTarget.name : "None";
-        public bool TitanCanCancel => FusionBusy || MotionBusy || effect != null || pending != null || ownsArm || jobs.Count > 0 || queueRunner != null;
+        public bool TitanCanCancel => SentinelPhysicalActive || NativeFieldActive || AbsoluteBusy || absoluteJobs.Count>0 || PrimeBusy || WarpActive || ForgeWatching || SentinelRunning || sentinelOverlay || FieldBusy || FusionBusy || MotionBusy || effect != null || pending != null || ownsArm || jobs.Count > 0 || queueRunner != null;
         static bool VisualCommand(string c) => c=="scan" || c=="swarm" || c=="ascension" || c=="barrier" || c=="blueprint" || c=="echo" || c=="inspect combo";
         readonly Queue<string> cognitiveHistory = new Queue<string>(16);
         string lastInspection="";
@@ -181,11 +181,31 @@ namespace ProjectSpark.SparkV5.Pro
         public string Status => status;
         public bool Automatic => automatic;
         public string OmegaMode => automatic ? "AUTO AI" : assisted ? "ASSISTED" : "MANUAL";
-        public bool OmegaVisualActive => FusionBusy || effect != null || motionRoutine != null;
+        public bool OmegaVisualActive => FieldBusy || FusionBusy || effect != null || motionRoutine != null;
         public bool OmniscienceWatching => effect != null && activeMode == "observe watch";
         public string OmniscienceSelection { get { var t = Selected(); return t ? t.name : "None"; } }
         public int OmniscienceCount => executive && !executive.ExamMode && ObservationContext(out var m,out var layout) && ObservationScope(m,layout) ? observations.Count : 0;
         public string OmegaBlocker(string command) {
+            if(SentinelPhysicalActive&&!SentinelPhysicalAllowedCommand(command))return "SENTINEL physical patrol owns native flight; cancel or wait.";
+            if(NativeFieldCommand(command))return NativeFieldBlocker(command);
+            if(NativeFieldActive)return command is "cancel" or "status" ? "" : "Native TELEKINETIC stock operation owns Spark.";
+            if(AbsoluteCommand(command))return AbsoluteBlocker(command);
+            if(AbsoluteBusy && command!="cancel" && command!="status")return "ABSOLUTE queue active; finish or cancel first.";
+            if(PrimeCommand(command))return PrimeBlocker(command);
+            if(PrimeBusy && command!="cancel" && command!="status")return "PRIME plan active; finish or cancel first.";
+            if(GeneratorCommand(command))return GeneratorBlocker(command);
+            if(GeneratorActive && command!="cancel" && command!="status")return "GENERATOR projection active; cancel before another ability.";
+            if(WarpCommand(command))return WarpBlocker(command);
+            if(WarpActive && command!="cancel" && command!="status")return "WARP owns native flight; cancel or wait.";
+            if(ForgeCommand(command))return ForgeBlocker(command);
+            if(SentinelCommand(command))return SentinelBlocker(command);
+            if(ChronosCommand(command))return ChronosBlocker(command);
+            if(FieldCommand(command))return FieldBlocker(command);
+            if(FieldBusy && command!="cancel" && command!="status")return "TELEKINETIC field active; close it first.";
+            if(SpectrumCommand(command))return SpectrumBlocker(command);
+            if(SpectrumActive && command!="cancel" && command!="status")return "SPECTRUM scan active; finish or cancel first.";
+            if(MatrixCommand(command))return MatrixBlocker(command);
+            if(MatrixActive && command!="cancel" && command!="status")return "MATRIX projection active; finish or cancel first.";
             if(FusionCommand(command))return FusionBlocker(command);
             if(FusionBusy && command!="cancel" && command!="status")return "OMNIPOTENCE protocol active; finish or cancel first.";
             if(CreatorCommand(command))return CreatorBlocker(command);
@@ -540,7 +560,7 @@ namespace ProjectSpark.SparkV5.Pro
         }
         bool GenesisPresentationActive => effect != null && activeMode.StartsWith("genesis ", StringComparison.Ordinal);
         bool GenesisPresentationCommand(string c) => c=="genesis holo" || c=="genesis demo" || c=="genesis multiverse";
-        bool GenesisCanRead => Allowed && isActiveAndEnabled && !MotionBusy && !OverlordActive && !FusionBusy;
+        bool GenesisCanRead => !PrimeBusy && !GeneratorActive && !MatrixActive && !SpectrumActive && !FieldBusy && Allowed && isActiveAndEnabled && !MotionBusy && !OverlordActive && !FusionBusy;
         internal string GenesisLabLock => GenesisCanRead ? "" : "Unavailable: exam, safety or native operation lock.";
         internal string GenesisPresentationLock => GenesisBlocker("genesis holo");
         internal string GenesisModelCommand => GenesisCanRead && genesisLast!=null ? genesisLast.Command : "";
@@ -862,6 +882,11 @@ namespace ProjectSpark.SparkV5.Pro
             {
                 var director = Ensure(source);
                 string blocker = director.OmegaBlocker(route);
+                if (blocker.Length == 0 && goal == "inspect this resistor")
+                {
+                    var selected = director.Selected();
+                    if (!selected || !selected.GetComponentInParent<SparkResistor>()) blocker = "Select a resistor in the active layout.";
+                }
                 answer = preview ? $"Goal: {goal}\nAction: {route}\nRequired: {conditions}\nStatus: {(blocker.Length == 0 ? "Ready for an explicit request." : blocker)}"
                     : blocker.Length == 0 ? director.Execute(route) : blocker;
                 return true;
@@ -901,6 +926,26 @@ namespace ProjectSpark.SparkV5.Pro
         public void Submit(string command) { if(executive) executive.Ask("spark ability "+command); }
         public void SetAutomatic(bool value) { if(value && (jobs.Count>0 || queueRunner!=null))return; automatic=value; if(value)assisted=false;else StopPending(); }
         public string Execute(string command) {
+            if(SentinelPhysicalActive&&!SentinelPhysicalAllowedCommand(command))return "SENTINEL physical patrol owns native flight; cancel or wait.";
+            if(NativeFieldCommand(command))return NativeFieldExecute(command);
+            if(NativeFieldActive){if(command=="cancel")return NativeFieldExecute("field native cancel");if(command=="status")return nativeStockLast;return "Native TELEKINETIC stock operation owns Spark.";}
+            if(AbsoluteCommand(command))return AbsoluteExecute(command);
+            if(AbsoluteBusy && command!="cancel" && command!="status")return "ABSOLUTE queue active; finish or cancel first.";
+            if(PrimeCommand(command))return PrimeExecute(command);
+            if(PrimeBusy && command!="cancel" && command!="status")return "PRIME plan active; finish or cancel first.";
+            if(GeneratorCommand(command))return GeneratorExecute(command);
+            if(GeneratorActive && command!="cancel" && command!="status")return "GENERATOR projection active; cancel before another ability.";
+            if(WarpCommand(command))return WarpExecute(command);
+            if(WarpActive && command!="cancel" && command!="status")return "WARP owns native flight; cancel or wait.";
+            if(ForgeCommand(command))return ForgeExecute(command);
+            if(SentinelCommand(command))return SentinelExecute(command);
+            if(ChronosCommand(command))return ChronosExecute(command);
+            if(FieldCommand(command))return FieldExecute(command);
+            if(FieldBusy && command!="cancel" && command!="status")return "TELEKINETIC field active; close it first.";
+            if(SpectrumCommand(command))return SpectrumExecute(command);
+            if(SpectrumActive && command!="cancel" && command!="status")return "SPECTRUM scan active; finish or cancel first.";
+            if(MatrixCommand(command))return MatrixExecute(command);
+            if(MatrixActive && command!="cancel" && command!="status")return "MATRIX projection active; finish or cancel first.";
             if(FusionCommand(command))return FusionExecute(command);
             if(FusionBusy && command!="cancel" && command!="status")return "OMNIPOTENCE protocol active; finish or cancel first.";
             if(CreatorCommand(command))return CreatorExecute(command);
@@ -988,6 +1033,12 @@ namespace ProjectSpark.SparkV5.Pro
             }
         }
         public void ObserveSelection() {
+            if(SentinelPhysicalActive)return;
+            if(AbsoluteBusy||PrimeBusy)return;
+            if(GeneratorActive)return;
+            if(WarpActive)return;
+            if(SpectrumActive||MatrixActive)return; // projection validates scope itself
+            if(FieldBusy)return; // Selection can add another isolated copy.
             if(FusionBusy)return; // Protocol captures context; child independently validates motion.
             if(OverlordActive)return; // Fleet is bound to captured targets, not transient selection.
             if(MotionBusy)return; // The motion coroutine independently verifies its captured target every frame.
@@ -1016,8 +1067,16 @@ namespace ProjectSpark.SparkV5.Pro
             pending=null;pendingTarget=null;if(effect==null){stage="SKIPPED";activeTarget=null;Trace("Queue expired or context changed");}
         }
         void StopPending(){if(pending!=null){StopCoroutine(pending);pending=null;if(effect==null){stage="CANCELLED";activeTarget=null;}}pendingTarget=null;}
-        public void ResetContext() { MotionReset(); CancelOwned(); OverlordReset(); PhoenixReset(); CreatorReset(); FusionReset(); transLast=null; infinityLast=null; genesisJournal.Clear(); genesisLast=null; observations.Clear(); observationLayout=null; observationManager=null; quantumLast="No completed Quantum operation.";quantumHasResult=false; history.Clear(); cognitiveHistory.Clear(); CognitiveLatest="Context reset"; lastInspection=""; lastInspectionTarget=null; missionEvidence="No mission evidence captured."; electricalEvidence="No electrical snapshot captured."; report="No inspection completed."; }
+        public void ResetContext() { chronosLab.Clear(); AbsoluteReset(); PrimeReset(); GeneratorReset(); WarpReset(); ForgeReset(); SentinelReset(); MatrixReset(); spectrumLast=null; MotionReset(); CancelOwned(); OverlordReset(); PhoenixReset(); CreatorReset(); FusionReset(); transLast=null; infinityLast=null; genesisJournal.Clear(); genesisLast=null; observations.Clear(); observationLayout=null; observationManager=null; quantumLast="No completed Quantum operation.";quantumHasResult=false; history.Clear(); cognitiveHistory.Clear(); CognitiveLatest="Context reset"; lastInspection=""; lastInspectionTarget=null; missionEvidence="No mission evidence captured."; electricalEvidence="No electrical snapshot captured."; report="No inspection completed."; }
         public void CancelOwned() {
+            if(NativeFieldActive || nativeStockReview!=null)NativeFieldCancel("OMEGA cancellation requested.");
+            if(AbsoluteBusy||absoluteJobs.Count>0)AbsoluteStop("OMEGA cancellation requested; ABSOLUTE queue cleared.",true);
+            PrimeStop("PRIME cancelled by OMEGA.");
+            GeneratorStop("GENERATOR cancelled by OMEGA.");
+            WarpCancelOwned("OMEGA cancellation requested.");
+            ForgeCancelOwned("OMEGA cancellation requested.");
+            if(!sentinelGuardInProgress)SentinelStop("SENTINEL stopped by OMEGA cancellation.");
+            FieldClose("Field cancelled; isolated scene cleanup requested.");
             FusionCancelState();
             OverlordCancelled();
             MotionAbort("OMEGA cancellation requested");

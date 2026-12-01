@@ -52,9 +52,16 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 control.TryGetComponent<SwitchLeverController>(out var lever) && lever.Switch == control;
         }
 
-        internal static async Task Verify(int number, Action<string> log)
+        [MenuItem("Project Spark/Grand OMEGA V30.4/FORGE native replay Level 21")]
+        private static void Forge21() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-forge21");
+
+        [MenuItem("Project Spark/Grand OMEGA V30.4/FORGE native replay Level 25")]
+        private static void Forge25() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-forge25");
+
+        internal static async Task Verify(int number, Action<string> log, bool forge = false)
         {
-            const string command = "hey Spark draw current level";
+            Require(number == 21 || number == 25, "Only reviewed workstation fixtures 21 and 25 are permitted.");
+            string command = forge ? "spark ability forge auto" : "hey Spark draw current level";
             var manager = Object.FindFirstObjectByType<LevelGamePlayManager>();
             var director = Object.FindObjectsByType<SparkNativeWireDirector>(FindObjectsSortMode.None).Single();
             var executive = director.GetComponent<SparkProExecutive>();
@@ -114,11 +121,27 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     $"Opening occupant {(target.Occupant ? target.Occupant.ItemId : "none")}, " +
                     $"installed {(target.InstalledItem ? target.InstalledItem.ItemId : "none")}.");
             }
-            executive.Ask("spark auto mode");
-            executive.Ask(command);
-            Require(!hub.IsExecuting && executive.LastAnswer.Contains("Construction blocked", StringComparison.Ordinal),
-                "An unapproved plan gained access to the workstation.");
-            log($"PASS Production Auto rejected the unapproved Level {number} procedure.");
+            if (forge)
+            {
+                await Wait(() => manager.HasCurrentElectricalEvaluation && arms.AreOriginalArmsResting && !arms.IsActive &&
+                    !flight.IsFlying && !flight.IsMoving, 35, "grounded original hands and current evaluator");
+                executive.Ask("spark ability forge auto mode");
+                Require(hub.Mode == SparkEngineeringControlHub.OperatingMode.Auto, executive.LastAnswer);
+                int prior = hub.WiringOperationRevision;
+                executive.Ask(command);
+                Require(!hub.IsExecuting && hub.WiringOperationRevision == prior &&
+                    executive.LastAnswer.Contains("Preview the reviewed native plan first", StringComparison.Ordinal),
+                    "FORGE failed its no-review gate: " + executive.LastAnswer);
+                log("PASS FORGE rejected execution before preview without a native operation revision change.");
+            }
+            else
+            {
+                executive.Ask("spark auto mode");
+                executive.Ask(command);
+                Require(!hub.IsExecuting && executive.LastAnswer.Contains("Construction blocked", StringComparison.Ordinal),
+                    "An unapproved plan gained access to the workstation.");
+                log($"PASS Production Auto rejected the unapproved Level {number} procedure.");
+            }
 
             int placed = 0, wired = 0;
             bool unexpected = false, official = false;
@@ -136,7 +159,13 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 if (wired >= pairs.Length || placed != pendingSlots.Length || !path || !performer.IsPerforming || flight.IsFlying ||
                     supply.IsOutputActive || !bindings.TryGetTerminal(pairs[wired].fromId, out var expectedFrom) ||
                     !bindings.TryGetTerminal(pairs[wired].toId, out var expectedTo) || from != expectedFrom || to != expectedTo)
-                { unexpected = true; return; }
+                {
+                    unexpected = true;
+                    log($"REJECTED native wire event: from={(from ? from.name : "none")}; to={(to ? to.name : "none")}; " +
+                        $"expectedIndex={wired}/{pairs.Length}; placed={placed}/{pendingSlots.Length}; path={path != null}; " +
+                        $"performing={performer.IsPerforming}; airborne={flight.IsFlying}; supplyActive={supply.IsOutputActive}.");
+                    return;
+                }
                 log("Native original-hand wire " + pairs[wired].fromId + " to " + pairs[wired].toId + " registered while isolated.");
                 wired++;
             }
@@ -160,16 +189,56 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 var seam = typeof(SparkEngineeringControlHub).GetField("loadedPlans", BindingFlags.NonPublic | BindingFlags.Instance);
                 Require(seam != null, "The verification-only plan cache is unavailable.");
                 seam.SetValue(hub, new[] { temporary });
+                if (forge)
+                {
+                    int prior = hub.WiringOperationRevision;
+                    executive.Ask("spark ability forge plan");
+                    Require(executive.LastAnswer.Contains("reviewed wires", StringComparison.Ordinal), executive.LastAnswer);
+                    executive.Ask("spark ability forge manual");
+                    executive.Ask("spark ability forge auto mode");
+                    executive.Ask(command);
+                    Require(!hub.IsExecuting && hub.WiringOperationRevision == prior &&
+                        executive.LastAnswer.Contains("Preview the reviewed native plan first", StringComparison.Ordinal),
+                        "FORGE accepted a stale preview: " + executive.LastAnswer);
+                    log("PASS Mode change invalidated the FORGE review.");
+                    executive.Ask("spark ability forge plan");
+                    Require(executive.LastAnswer.Contains("reviewed wires", StringComparison.Ordinal), executive.LastAnswer);
+                    Require(!hub.IsExecuting, "Preview unexpectedly executed a native operation.");
+                    log("PASS FORGE preview; explicitly launching reviewed native operation.");
+                }
+                if (forge) arms.ResetRetractionAudit();
                 executive.Ask(command);
                 Require(hub.IsExecuting, executive.LastAnswer);
                 await Wait(() => !hub.IsExecuting, 420, "complete original-hand workstation replay");
                 if (adaptive)
                     log($"Adaptive Body observed {adaptive.NativeActionsStarted - bodyStarted} native actions and " +
                         $"verified {adaptive.NativeActionsVerified - bodyVerified} completions.");
+                if (forge && number == 21)
+                    log("Level 21 ground-route audit: " + (string.IsNullOrEmpty(performer.WorkstationGroundAudit)
+                        ? "No ground route recorded for the last native wire." : performer.WorkstationGroundAudit));
+                if (forge)
+                    log($"Original-arm withdrawal audit: completed={arms.CompletedRightRetractions}; " +
+                        $"tableSamples={arms.TableRetractionSamples}; unsafeSamples={arms.TableRetractionPenetrations}; " +
+                        $"minClearance={arms.MinimumRetractionClearance:F4} m; resting={arms.IsRightArmResting}; " +
+                        $"airborne={flight.IsFlying}; lastArmDiagnostic={arms.LastError}.");
                 Require(hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Completed,
                     hub.LastMessage + $" Verified stock events {placed}/{pendingSlots.Length}, grounded wires {wired}/{pairs.Length}.");
                 Require(!unexpected && official && placed == pendingSlots.Length && wired == pairs.Length && arms.IsRightArmResting,
                     "The native action audit did not agree with the official evaluator.");
+                if (forge)
+                {
+                    if (number == 21)
+                        Require(arms.CompletedRightRetractions >= pairs.Length && arms.TableRetractionSamples > 0 &&
+                            arms.TableRetractionPenetrations == 0,
+                            "Level 21 original-arm withdrawal clearance audit did not pass.");
+                    await Wait(() => arms.AreOriginalArmsResting && !arms.IsActive && !flight.IsFlying && !flight.IsMoving &&
+                        manager.HasCurrentElectricalEvaluation, 20, "FORGE physical rest and official evaluation");
+                    executive.Ask("spark ability forge verify");
+                    Require(executive.LastAnswer.Contains("Native reviewed actions completed; original arms at rest.", StringComparison.Ordinal) &&
+                        executive.LastAnswer.Contains("Official mission complete.", StringComparison.Ordinal),
+                        "FORGE did not independently report native and official completion: " + executive.LastAnswer);
+                    log("PASS FORGE Live route verified: " + executive.LastAnswer);
+                }
                 log($"PASS Level {number} native workstation: {placed} original-hand placements, {initialStock} authored initial items, " +
                     $"{wired}/{pairs.Length} wires and official {definition.TargetCount}/{definition.TargetCount}. Review revision {temporary.ReviewedRevision}.");
             }

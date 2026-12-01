@@ -1,0 +1,90 @@
+Spark MainMenu verification 01-12-2026 12:08:24 +05:30
+REGISTRY | NEXUS=456 | OMEGA cards=352 | director entries=352 | unique=352 | matching=True
+LIVE | spark ability genesis self test | GENESIS numerical self-test 6/6 | series True | parallel True | balanced bridge True | unbalanced bridge True | zero source True | negative source True. No native circuit modified.
+SUITE | genesis | live=6/6 | card=6/6 | Answered | GENESIS numerical self-test 6/6 | series True | parallel True | balanced bridge True | unbalanced bridge True | zero source True | negative source True. No native circuit modified.
+LIVE | spark ability infinity self test | INFINITY numerical self-test: 10/10 PASS
+SUITE | infinity | live=10/10 | card=10/10 | Answered | INFINITY numerical self-test: 10/10 PASS
+LIVE | spark ability trans self test | TRANSCENDENCE numerical self-test 11/11 PASS
+SUITE | trans | live=11/11 | card=11/11 | Answered | TRANSCENDENCE numerical self-test 11/11 PASS
+LIVE | spark ability phoenix self test | PHOENIX resistor classifier self-test: 10/10 PASS. Does not test native bindings or runtime.
+SUITE | phoenix | live=10/10 | card=10/10 | Answered | PHOENIX resistor classifier self-test: 10/10 PASS. Does not test native bindings or runtime.
+LIVE | spark ability creator self test | CREATOR self-test: 16/16 PASS (actual isolated model calls; not physical execution).
+SUITE | creator | live=16/16 | card=16/16 | Answered | CREATOR self-test: 16/16 PASS (actual isolated model calls; not physical execution).
+LIVE | spark ability fusion self test | Fusion routing self-test: 10/10 PASS. Does not exercise native movement or solver.
+SUITE | fusion | live=10/10 | card=10/10 | Answered | Fusion routing self-test: 10/10 PASS. Does not exercise native movement or solver.
+LIVE | spark ability field self test | TELEKINETIC model self-test 8/8. Does not test Unity collision, rendering or live motion.
+SUITE | field | live=8/8 | card=8/8 | Answered | TELEKINETIC model self-test 8/8. Does not test Unity collision, rendering or live motion.
+LIVE | spark ability chronos self test | CHRONOS index/timing self-test 10/10. Does not verify Unity rigid-body restore, scene isolation or rendering.
+SUITE | chronos | live=10/10 | card=10/10 | Answered | CHRONOS index/timing self-test 10/10. Does not verify Unity rigid-body restore, scene isolation or rendering.
+LIVE | spark ability spectrum self test | SPECTRUM model self-test 10/10 PASS. Does not test native graph or rendering.
+SUITE | spectrum | live=10/10 | card=10/10 | Answered | SPECTRUM model self-test 10/10 PASS. Does not test native graph or rendering.
+LIVE | spark ability matrix self test | MATRIX self-test 12/12 PASS. Isolated model checks only.
+SUITE | matrix | live=12/12 | card=12/12 | Answered | MATRIX self-test 12/12 PASS. Isolated model checks only.
+LIVE | spark ability sentinel self test | SENTINEL model self-test 12/12 PASS. Runtime monitoring, ownership and visual tests are separate.
+SUITE | sentinel | live=12/12 | card=12/12 | Answered | SENTINEL model self-test 12/12 PASS. Runtime monitoring, ownership and visual tests are separate.
+LIVE | spark ability forge self test | FORGE self-test 10/10 PASS (routing and review identity only; no physical execution).
+SUITE | forge | live=10/10 | card=10/10 | Answered | FORGE self-test 10/10 PASS (routing and review identity only; no physical execution).
+LIVE | spark ability warp self test | WARP self-test 10/10 PASS (routing and input limits; not native flight tests).
+SUITE | warp | live=10/10 | card=10/10 | Answered | WARP self-test 10/10 PASS (routing and input limits; not native flight tests).
+LIVE | spark ability generator self test | GENERATOR self-test 12/12 PASS (format and interpolation only).
+SUITE | generator | live=12/12 | card=12/12 | Answered | GENERATOR self-test 12/12 PASS (format and interpolation only).
+LIVE | spark ability prime self test | PRIME planner self-test 12/12 PASS (routing/dependencies only).
+SUITE | prime | live=12/12 | card=12/12 | Answered | PRIME planner self-test 12/12 PASS (routing/dependencies only).
+LIVE | spark ability absolute self test | ABSOLUTE scheduling self-test 12/12 PASS (routing only).
+SUITE | absolute | live=12/12 | card=12/12 | Answered | ABSOLUTE scheduling self-test 12/12 PASS (routing only).
+ARCHITECT | ARCHITECT self-test 8/8
+PASS Divider import and solve
+PASS Reject source short
+PASS Reject redundant same-net wire
+PASS Unwired terminal rejected
+PASS Snapshot isolation
+PASS Reject incompatible DC capacitor
+PASS Diode orientation preserved
+PASS Source output port
+
+ASSERTIONS | 179/179 installed C# tests | card replay 171/171 | requested package baseline 179
+LIVE | spark ability field open | Isolated force workspace opened. Source objects untouched.
+LIVE | spark ability chronos record | Automatic 10 Hz timeline recording enabled.
+LIVE | spark ability field lift | Force target updated for copy 1; arrival not yet verified.
+LIVE | spark ability chronos stop record | Recording stopped; 3 retained frames.
+LIVE | hey Spark freeze the experiment | Local physics frozen. Global time unchanged; formation if active was interrupted.
+LIVE | spark ability chronos first | Restored isolated frame 1/4; resume explicitly to simulate from here.
+LIVE | spark ability chronos last | Restored isolated frame 4/4; resume explicitly to simulate from here.
+LIVE | spark ability chronos reverse | Recorded pose playback started; physics remains frozen.
+LIVE | spark ability chronos replay | Recorded pose playback started; physics remains frozen.
+LIVE | spark ability chronos resume | Local physics resumed in manual mode; discarded 0 future frames.
+ISOLATED PHYSICS | lifted=True | recorded displacement=0.0450 | reverse=True | forward=True | live target unchanged=True | global time unchanged=True
+LIVE | spark ability field close | Field closed by player; all isolated objects removed from display.
+FIELD CLEANUP | isolated scene unloaded=True
+LIVE | spark ability trans step 5 20 2 r,1,2,1000 c,2,0,1 | TRANSCENDENCE / STEP / node 2 / Output voltage (V): 5 | Source current (A): 4.57601E-11 / ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed. / 121 backward-Euler steps from zero stored energy; dt=0.165289 ms. Approximate: compare shorter duration or analytical INFINITY. / Final node voltages: 0: 0 V | 1: 5 V | 2: 5 V
+LIVE | spark ability matrix import | MATRIX | independent hypothetical worlds (not live measurements) / W1 [selected] Output voltage (V): 5 | Source current (A): 4.57601E-11 | Imported TRANS experiment / W2 empty / W3 empty
+LIVE | spark ability matrix auto | MATRIX | independent hypothetical worlds (not live measurements) / W1 Output voltage (V): 5 | Source current (A): 3.55271E-18 | Imported TRANS experiment | auto R1 x0.5 / W2 [selected] Output voltage (V): 5 | Source current (A): 4.57601E-11 | Imported TRANS experiment | auto R1 x1 / W3 Output voltage (V): 4.99966 | Source current (A): 1.67936E-07 | Imported TRANS experiment | auto R1 x2
+LIVE | compare three alternative circuits | MATRIX | independent hypothetical worlds (not live measurements) / W1 Output voltage (V): 5 | Source current (A): 3.55271E-18 | Imported TRANS experiment | auto R1 x0.5 / W2 [selected] Output voltage (V): 5 | Source current (A): 4.57601E-11 | Imported TRANS experiment | auto R1 x1 / W3 Output voltage (V): 4.99966 | Source current (A): 1.67936E-07 | Imported TRANS experiment | auto R1 x2 / Aligned output/sample axis; values shown at final sample only.
+LIVE | create a digital twin | Unsupported or additional native device: Power_Switch (SparkSwitch).
+LIVE | spark ability generator matrix | MATRIX world 2: 2 validated experimental branches. Validated isolated blueprint captured. / Model: trans step 5 20 2 r,1,2,1000 c,2,0,1
+LIVE | spark ability generator status | MATRIX world 2: 2 validated experimental branches. Validated isolated blueprint captured. / Model: trans step 5 20 2 r,1,2,1000 c,2,0,1
+LIVE | design a 1 kHz low-pass filter | PRIME DESIGN | 0/3 | Goal mapped; review then start/run. / 1 [PENDING] Design / 2 [PENDING] Verify / 3 [PENDING] Blueprint
+LIVE | spark ability prime run | PRIME DESIGN | 0/3 | Plan started. / 1 [PENDING] Design / 2 [PENDING] Verify / 3 [PENDING] Blueprint
+LIVE | spark ability prime report | PRIME DESIGN | 3/3 | All typed plan steps completed. No native physical action or mission completion certified. / 1 [DONE] Design / 2 [DONE] Verify / 3 [DONE] Blueprint / Design: CREATOR: 293 feasible nominal designs. Ranked candidates: 3 / Verify: Verified candidate rank 1 (earlier rejected: 0). LOWPASS | R1 33000 ohm; C1 0.0047 uF; 1 V RMS ideal source | target 1000 Hz, predicted 1026.14 Hz, error 2.61441% | WITHIN 5% nominal goal | source current 0.030303 mA; max design resistor dissipation 0.030303 mW (AC upper bounds). Ideal components only. / TRANSCENDENCE / AC / node 2 / Output gain (dB; floor -240): -20.0432 | Output phase (deg; wrapped): -84.2894 / Blueprint: Validated 2 experimental branches. Explicit reconstruct/export required; no physical assembly approved. / Design rank: 1 | Worlds: 0 | Blueprint branches: 2
+LIVE | spark ability absolute automatic | ABSOLUTE scheduling profile: Automatic. Native modes unchanged.
+LIVE | spark ability absolute add 1 demonstrate | ABSOLUTE Automatic | Q 1 | No ABSOLUTE session executed. / Native busy: False | Warning: False | Original arms resting: True / PRIME / IDLE | FORGE IDLE | WARP / IDLE | GENERATOR / IDLE | SENTINEL OFF / Fusion: False | Motion: False | Field: False | Overlord: False | Spectrum: False | Matrix: False | OMEGA queue: 0 / P1 | demonstrate | 4 steps
+LIVE | spark ability absolute add 3 design lowpass 1000 | ABSOLUTE Automatic | Q 2 | No ABSOLUTE session executed. / Native busy: False | Warning: False | Original arms resting: True / PRIME / IDLE | FORGE IDLE | WARP / IDLE | GENERATOR / IDLE | SENTINEL OFF / Fusion: False | Motion: False | Field: False | Overlord: False | Spectrum: False | Matrix: False | OMEGA queue: 0 / P3 | design lowpass 1000 | 3 steps / P1 | demonstrate | 4 steps
+LIVE | spark ability absolute run | ABSOLUTE 0/2 ACTIVE | Queue started; scientific goals only. / Native busy: False | Warning: False | Original arms resting: True / PRIME / IDLE | FORGE IDLE | WARP / IDLE | GENERATOR / IDLE | SENTINEL OFF / Fusion: False | Motion: False | Field: False | Overlord: False | Spectrum: False | Matrix: False | OMEGA queue: 0 / P3 | design lowpass 1000 | 3 steps / P1 | demonstrate | 4 steps
+LIVE | spark ability absolute history | Completed P3 design lowpass 1000 | 3 verified PRIME stages. / Completed P1 demonstrate | 4 verified PRIME stages. / Completed 2/2 scheduled goals. Remaining queue: 0. No physical execution certified.
+LIVE | spark ability absolute status | ABSOLUTE Automatic | Q 0 | Completed 2/2 scheduled goals. Remaining queue: 0. No physical execution certified. / Native busy: False | Warning: False | Original arms resting: True / PRIME / IDLE | FORGE IDLE | WARP / IDLE | GENERATOR / IDLE | SENTINEL OFF / Fusion: False | Motion: False | Field: False | Overlord: False | Spectrum: False | Matrix: False | OMEGA queue: 0 / Recovery is observed, not forced. Use native recovery controls if arms or flight remain obstructed.
+LIVE | spark ability absolute add 2 demonstrate | ABSOLUTE Automatic | Q 1 | Completed 2/2 scheduled goals. Remaining queue: 0. No physical execution certified. / Native busy: False | Warning: False | Original arms resting: True / PRIME / IDLE | FORGE IDLE | WARP / IDLE | GENERATOR / IDLE | SENTINEL OFF / Fusion: False | Motion: False | Field: False | Overlord: False | Spectrum: False | Matrix: False | OMEGA queue: 0 / P2 | demonstrate | 4 steps
+LIVE | spark ability absolute run | ABSOLUTE 0/1 ACTIVE | Queue started; scientific goals only. / Native busy: False | Warning: False | Original arms resting: True / PRIME / IDLE | FORGE IDLE | WARP / IDLE | GENERATOR / IDLE | SENTINEL OFF / Fusion: False | Motion: False | Field: False | Overlord: False | Spectrum: False | Matrix: False | OMEGA queue: 0 / P2 | demonstrate | 4 steps
+LIVE | stop all Spark operations | Engineering motion stopped. The original arms will retract when clear. Say ‘return to idle’ to release the stop after recovery.
+EMERGENCY ALIAS | scheduled child active=True | owner and child stopped=True
+LIVE | spark ability absolute cancel | ABSOLUTE cancelled; pending goals cleared. Unrelated native ownership unchanged.
+LIVE | spark ability prime cancel | Interrupted by native stop.
+EXPERIMENT ISOLATION | topology unchanged=True | player PRIME history unchanged=True
+CAMPAIGN | Level 2 | loaded=True | selected=True | solve=1 | evaluation=True | checkpoints=True | Context smoke verified
+CAMPAIGN | Level 30 | loaded=True | selected=True | solve=2 | evaluation=True | checkpoints=True | Context smoke verified
+CAMPAIGN | Level 40 | loaded=True | selected=True | solve=-1 | evaluation=False | checkpoints=True | Selection verified; evaluator data unavailable
+CAMPAIGN | Level 62 | loaded=True | selected=True | solve=-1 | evaluation=False | checkpoints=True | Selection verified; evaluator data unavailable
+CAMPAIGN | Level 91 | loaded=True | selected=True | solve=3 | evaluation=True | checkpoints=True | Context smoke verified
+CAMPAIGN | Level 127 | loaded=True | selected=True | solve=4 | evaluation=True | checkpoints=True | Context smoke verified
+CHECKPOINT | unchanged=True
+PASS Verification complete.
+Returned to Edit Mode.

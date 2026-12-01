@@ -1,0 +1,13 @@
+Spark MainMenu verification 01-12-2026 20:41:24 +05:30
+Native stock Register_Slot_L_TOP: 1 matching stored items, 1 original-hand surfaces. Opening occupant Capacitor_1_kΩ, installed Capacitor_1_kΩ.
+Native stock Capacitor_Slot_01: 0 matching stored items, 0 original-hand surfaces. Opening occupant Capacitor_1000uF_16V, installed Capacitor_1000uF_16V.
+PASS FORGE rejected execution before preview without a native operation revision change.
+PASS Mode change invalidated the FORGE review.
+PASS FORGE preview; explicitly launching reviewed native operation.
+Adaptive Body observed 1 native actions and verified 0 completions.
+Original-arm withdrawal audit: completed=0; tableSamples=0; unsafeSamples=0; minClearance=Infinity m; resting=True; airborne=False; lastArmDiagnostic=Reach available.
+PASS Campaign checkpoint unchanged.
+FAIL System.InvalidOperationException: STOPPED: Wire 1 did not finish its physical action safely. Spark could not complete the physical wiring: The walking route timed out before Spark reached its work position. Verified stock events 0/0, grounded wires 0/6.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkstationVerification.Verify (System.Int32 number, System.Action`1[T] log, System.Boolean forge) [0x00e63] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkstationVerification.cs:221 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x00ee3] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:510 
+Returned to Edit Mode.

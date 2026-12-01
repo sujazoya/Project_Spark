@@ -2,7 +2,7 @@
 
 30 November 2026 · Project Spark · Unity 6.3.19f1 · URP
 
-The existing Spark Live Executive, OMEGA director, NEXUS panel, engineering hub, native character, original hands, electrical solver, and evaluator remain the runtime owners. Grand OMEGA adds native metadata selection, target-stable motion approval, goal previews, return-path validation, and a bounded command browser. V13 through V18 were already installed and were reconciled in place.
+The existing Spark Live Executive, OMEGA director, NEXUS panel, engineering hub, native character, original hands, electrical solver, and evaluator remain the runtime owners. Grand OMEGA adds native metadata selection, target-stable motion approval, goal previews, return-path validation, and a bounded command browser. The final Editor-only regression also verified that a typed resistor goal rejects other component types and that ATLAS continues to expose cancellation and recovery details. V13 through V18 were already installed and were reconciled in place.
 
 Unity registered **265 unique NEXUS IDs and 161 OMEGA routes** with a one-to-one director mapping. ARCHITECT is the fourth NEXUS LAB workspace. It submits its compiled schematic through TRANSCENDENCE and uses existing catalogue records. All six V18 protocols are installed. The Play Mode fixture distinguishes successful child operations from accepted requests and bounded failures.
 

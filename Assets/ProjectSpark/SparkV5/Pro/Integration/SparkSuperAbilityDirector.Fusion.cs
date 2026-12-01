@@ -60,7 +60,13 @@ namespace ProjectSpark.SparkV5.Pro
         {
             var block=FusionBlocker(c);if(block.Length>0)return block;
             if(c=="fusion cancel"){CancelOwned();return fusionLast;}
-            if(c=="fusion status")return FusionBusy?fusionName+" | "+fusionStep+" | child: "+stage+" | "+Mathf.RoundToInt(progress*100)+"% child progress":fusionLast;
+            if(c=="fusion status")
+            {
+                if(FusionBusy)return fusionName+" | "+fusionStep+" | child: "+stage+" | "+Mathf.RoundToInt(progress*100)+"% child progress";
+                if(MotionBusy && motionRecovery && fusionLast.StartsWith("CANCELLED:", StringComparison.Ordinal))
+                    return fusionLast+"\nRECOVERING: Original-hand rest remains unverified. "+arms.LastError;
+                return fusionLast;
+            }
             if(c=="fusion history")return fusionLog.Count==0?"No protocol history.":string.Join("\n",fusionLog.ToArray());
             if(c=="fusion"||c=="fusion help"||c=="fusion plan")return "Manual: fusion phantom / apollo / atlas / prometheus [design requirements] / phoenix / aegis. Auto: fusion auto survey|diagnose|reach|design|recover|safety. Preview: fusion plan <protocol or auto goal>. Explicit request only. No physical repair, construction or power switching.";
             if(c=="fusion self test")return FusionSelfTest();
@@ -102,7 +108,7 @@ namespace ProjectSpark.SparkV5.Pro
             string blocked=atlas?MotionBlocker(child):OverlordBlocker(child);
             if(blocked.Length>0){FusionFinish(false,blocked);yield break;}
             fusionStep=atlas?"ORIGINAL HAND":"FLEET SURVEY";
-            string launch=atlas?MotionExecute(child):OverlordExecute(child);
+            string launch=atlas?MotionExecute(child, inspectWithClearance: true):OverlordExecute(child);
             if(!(atlas?motionRoutine!=null:OverlordActive)){FusionFinish(false,launch);yield break;}
             float deadline=Time.realtimeSinceStartup+(atlas?130f:40f);
             while(atlas?MotionBusy:OverlordActive){

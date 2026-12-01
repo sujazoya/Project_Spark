@@ -24,7 +24,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         private const string Preview = "draw real wire from SwitchOutput to R_LTOP_Input";
 
         private static async Task VerifyReviewedCommissioning(int slot, LevelGamePlayManager manager, SparkProExecutive executive,
-            SparkEngineeringControlHub hub, SparkAINativeSignalWirePort port, Action<string> log)
+            SparkEngineeringControlHub hub, SparkAINativeSignalWirePort port, Action<string> log, bool verifyMatrix)
         {
             foreach (var reward in Object.FindObjectsByType<SparkLevelRewardBridge>(FindObjectsSortMode.None)) reward.enabled = false;
             using var progression = new SerializedObject(manager.LevelProgression);
@@ -79,6 +79,17 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     manager.IsCompleted && manager.SatisfiedTargetCount == manager.ActiveTargetCount && !builder.IsDrawing && Checkpoint() == before,
                     "The native commissioning actions, evaluator or checkpoint did not verify. " + hub.LastMessage);
                 log("PASS Hub verified native isolation, original-hand wiring and native output activation. Official 1/1. Campaign checkpoint unchanged. Production review was not written.");
+                if (verifyMatrix)
+                {
+                    int topology = manager.CircuitSystem.TopologyVersion;
+                    executive.Ask("spark ability matrix capture");
+                    log("MATRIX CAPTURE | " + executive.LastAnswer.Replace('\n', '/'));
+                    executive.Ask("spark ability matrix report");
+                    log("MATRIX REPORT | " + executive.LastAnswer.Replace('\n', '/'));
+                    Require(executive.LastAnswer.Contains("piecewise-linear DC model", StringComparison.Ordinal) &&
+                        manager.CircuitSystem.TopologyVersion == topology && Checkpoint() == before,
+                        "Native MATRIX capture or isolation could not be verified.");
+                }
             }
             finally
             {
@@ -115,9 +126,9 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             settings.FindProperty("autoAdvanceOnCompletion").boolValue = false;
             settings.ApplyModifiedPropertiesWithoutUndo();
             int Slot(int number) => manager.GetCampaignLevelIndices().Single(index => manager.GetLevel(index).LevelNumber == number);
-            if (cableCase == "v32-power1")
+            if (cableCase is "v32-power1" or "v30-matrix-native")
             {
-                await VerifyReviewedCommissioning(Slot(1), manager, executive, hub, port, log);
+                await VerifyReviewedCommissioning(Slot(1), manager, executive, hub, port, log, cableCase == "v30-matrix-native");
                 return;
             }
             if (cableCase is "v213-board100-auto" or "v213-board100-commissioning")
@@ -153,11 +164,11 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 await VerifyAutoReplacement(number, manager, executive, hub, director, builder, log);
                 return;
             }
-            if (cableCase is "v212-stock12" or "v212-stock-cancel12")
+            if (cableCase is "v212-stock12" or "v212-stock-cancel12" or "v304-field12" or "v304-field-cancel12")
             {
                 Require(manager.StartLevel(Slot(12)), "Native Level 12 did not load.");
                 await VerifyPhysicalStockPlacement(12, manager, executive, director, performer, log,
-                    cancelWhileHeld: cableCase == "v212-stock-cancel12");
+                    cancelWhileHeld: cableCase is "v212-stock-cancel12" or "v304-field-cancel12", nativeField: cableCase.StartsWith("v304-field", StringComparison.Ordinal));
                 return;
             }
             bool physicalReplacement = cableCase is "v212-physical12" or "v212-physical13" or "v212-physical14" or "v212-physical15";
@@ -1333,7 +1344,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         }
 
         private static async Task<SparkResistor> VerifyPhysicalStockPlacement(int number, LevelGamePlayManager manager, SparkProExecutive executive,
-            SparkNativeWireDirector director, SparkNativeWireCinematic performer, Action<string> log, bool cancelWhileHeld = false)
+            SparkNativeWireDirector director, SparkNativeWireCinematic performer, Action<string> log, bool cancelWhileHeld = false, bool nativeField = false)
         {
             var inventory = Object.FindFirstObjectByType<SparkLevelShelfController>();
             await Wait(() => inventory && inventory.InventoryReady && SparkAILevelContext.Capture(manager).HasEvaluation,
@@ -1377,15 +1388,47 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             shelf.ItemPlaced += OnPlaced;
             try
             {
-                performer.StartCoroutine(performer.PlaceShelfPart(placement, item, slot, pickup,
+                var ability = executive.GetComponent<SparkSuperAbilityDirector>();
+                if (nativeField)
+                {
+                    Require(ability, "Missing TELEKINETIC director.");
+                    await Wait(() => manager.HasCurrentElectricalEvaluation, "isolated native evaluation before review");
+                    executive.Ask("spark ability field native approve");
+                    Require(!ability.NativeFieldActive && !performer.IsPerforming && !item.IsMoving, "Approval without review moved native stock.");
+                    log("PASS Native TELEKINETIC requires review before approval.");
+                    executive.Ask("spark ability field native plan");
+                    Require(executive.LastAnswer.Contains("REVIEW READY") && !ability.NativeFieldActive && !item.IsMoving, executive.LastAnswer);
+                    executive.Ask("spark ability field native cancel");
+                    executive.Ask("spark ability field native approve");
+                    Require(!ability.NativeFieldActive && !item.IsMoving, "Cleared review still authorized movement.");
+                    log("PASS Cancelled review cannot authorize a native operation.");
+                    executive.Ask("spark ability field native plan");
+                    Require(executive.LastAnswer.Contains("REVIEW READY"), executive.LastAnswer);
+                    executive.Ask("spark ability field native approve");
+                    Require(ability.NativeFieldActive, executive.LastAnswer);
+                    log("PASS Spark Live accepted the explicitly reviewed native stock transfer.");
+                }
+                else performer.StartCoroutine(performer.PlaceShelfPart(placement, item, slot, pickup,
                     director.Workbench, context.Layout.transform, Valid));
+                bool sentCancel = false;
                 await Wait(() =>
                 {
                     observedHeldStock |= item.IsMoving && source.Occupant == item && slot.Occupant == item &&
                         !slot.InstalledItem && Vector3.Distance(originalPosition, item.transform.position) > .025f;
-                    if (cancelWhileHeld && observedHeldStock) authorized = false;
-                    return !performer.IsPerforming;
-                }, "original-hand shelf transfer", 75f);
+                    if (cancelWhileHeld && observedHeldStock && !sentCancel)
+                    {
+                        sentCancel = true;
+                        if (nativeField) executive.Ask("spark ability field native cancel");
+                        else authorized = false;
+                    }
+                    return nativeField ? !ability.NativeFieldActive : !performer.IsPerforming;
+                }, "original-hand shelf transfer", nativeField ? 115f : 75f);
+                if (nativeField)
+                {
+                    executive.Ask("spark ability field native status");
+                    log("TELEKINETIC status: " + executive.LastAnswer);
+                    Require(executive.LastAnswer.StartsWith(cancelWhileHeld ? "CANCELLED VERIFIED" : "INSTALLED VERIFIED", StringComparison.Ordinal), executive.LastAnswer);
+                }
                 if (cancelWhileHeld)
                 {
                     var arms = performer.GetComponent<SparkTelescopicArms>();

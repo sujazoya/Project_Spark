@@ -41,6 +41,17 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             File.WriteAllText(Request, "");
         }
 
+        [MenuItem("Project Spark/Grand OMEGA V30.4/TELEKINETIC native stock Level 12")]
+        private static void QueueNativeFieldStock() => QueueNativeField("v304-field12");
+        [MenuItem("Project Spark/Grand OMEGA V30.4/TELEKINETIC cancel held stock Level 12")]
+        private static void QueueNativeFieldCancel() => QueueNativeField("v304-field-cancel12");
+        private static void QueueNativeField(string request)
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || File.Exists(Request)) { Debug.LogWarning("Wait for Edit Mode and no pending verification."); return; }
+            Directory.CreateDirectory(Path.GetDirectoryName(Request));
+            File.WriteAllText(Request, request);
+        }
+
         [MenuItem("Project Spark/SUPER AI/Adaptive Body/Run Campaign Body Play Mode Test")]
         private static void QueueAdaptiveBody()
         {
@@ -91,6 +102,42 @@ private static void QueueFlight()
             if (ProjectSpark.FlyingRoboReplacement.Editor.SparkFlyingRoboV5Migration.TryFinish()) return;
             if (!File.Exists(Request)) return;
             string request = File.ReadAllText(Request).Trim();
+            if (request is "absolute-v30-audit" or "absolute-v30-validate")
+            {
+                File.Delete(Request);
+                string folder = SparkGrandOmegaAbsoluteVerification.Folder + "/Evidence";
+                Directory.CreateDirectory(folder);
+                try
+                {
+                    SparkGrandOmegaAbsoluteVerification.Audit();
+                    File.WriteAllText(folder + "/EditMode_Audit.txt", "The Editor exported the installed registry and scanned the authored campaign. See the CSV outputs for per-entry results.\n");
+                    if (request == "absolute-v30-validate") SparkGrandOmegaAbsoluteVerification.Enqueue("absolute-v30-play");
+                }
+                catch (Exception error) { File.WriteAllText(folder + "/EditMode_Audit.txt", "FAIL " + error); }
+                return;
+            }
+            if (request == "robot-visual-v6-bake")
+            {
+                File.Delete(Request);
+                string folder = ProjectSpark.VisualV5.Editor.SparkHandRefinementV5Editor.CinematicReport + "/Evidence";
+                Directory.CreateDirectory(folder);
+                try { File.WriteAllText(folder + "/Bake.txt", ProjectSpark.VisualV5.Editor.SparkHandRefinementV5Editor.BakeCinematicPrefab()); }
+                catch (Exception error) { File.WriteAllText(folder + "/Bake.txt", "FAIL " + error); }
+                return;
+            }
+            if (request == "robot-visual-audit")
+            {
+                File.Delete(Request);
+                string folder = SparkRobotVisualRepairVerification.Folder + "/Evidence";
+                Directory.CreateDirectory(folder);
+                try
+                {
+                    File.WriteAllText(folder + "/Editor_Validation.txt", ProjectSpark.VisualV5.Editor.SparkHandRefinementV5Editor.VerifyPrefab(
+                        "Assets/ProjectSpark/SparkV5/Pro/Generated/Spark AI.prefab"));
+                }
+                catch (Exception error) { File.WriteAllText(folder + "/Editor_Validation.txt", "FAIL " + error); }
+                return;
+            }
             if (request == "flying-robo-v5-restore")
             {
                 File.Delete(Request);
@@ -201,6 +248,13 @@ private static void QueueFlight()
             {
                 "omega-v12-audit" => SparkOmegaAuditVerification.Report,
                 "omega-v19-play" => SparkGrandOmegaVerification.Report,
+                "absolute-v30-play" => SparkGrandOmegaAbsoluteVerification.PlayReport,
+                "v30-matrix-native" => SparkGrandOmegaAbsoluteVerification.Folder + "/Evidence/Native_Matrix_PlayMode.txt",
+                _ when SparkGrandOmegaAbsoluteVerification.TryCampaignBatch(request, out int firstLevel, out int lastLevel) =>
+                    SparkGrandOmegaAbsoluteVerification.CampaignLog(firstLevel, lastLevel),
+                "robot-visual-baseline" => SparkRobotVisualRepairVerification.Folder + "/Evidence/Baseline_PlayMode.txt",
+                "robot-visual-verify" => SparkRobotVisualRepairVerification.Folder + "/Evidence/Final_PlayMode.txt",
+                "robot-visual-v6" => ProjectSpark.VisualV5.Editor.SparkHandRefinementV5Editor.CinematicReport + "/Evidence/MainMenu_PlayMode.txt",
                 "flying-robo-v5" => ProjectSpark.FlyingRoboReplacement.Editor.SparkFlyingRoboV5Migration.Replay,
                 "v32-power1" => SparkV32CampaignAudit.Evidence + "/Level_001_Commissioning.txt",
                 "v32-board98" => SparkV32CampaignAudit.Evidence + "/Level_098_Board.txt",
@@ -213,6 +267,7 @@ private static void QueueFlight()
                 "v232-board96" => "Reports/SuperAI_v23/v23.2/Level_096_Board_PlayMode.txt",
                 "v232-board97" => "Reports/SuperAI_v23/v23.2/Level_097_Board_PlayMode.txt",
                 "v232-board98" => "Reports/SuperAI_v23/v23.2/Level_098_Board_PlayMode.txt",
+                "v304-forge21" or "v304-forge25" or "v304-field12" or "v304-field-cancel12" => "Reports/Grand_Omega_V30_4/" + request + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff") + ".txt",
                 "v232-stock21" => "Reports/SuperAI_v23/v23.2/Level_021_Stock_PlayMode.txt",
                 "v232-stock25" => "Reports/SuperAI_v23/v23.2/Level_025_Stock_PlayMode.txt",
                 "v25-body" => "Reports/SuperAI_v25/AdaptiveBody_PlayMode.txt",
@@ -246,7 +301,7 @@ private static void QueueFlight()
             };
             bool testPanelBoard = request is "v214-board99-auto" or "v214-board98-auto" or "v232-board97-native" or "v214-board96-auto" or "v214-board95-auto" or "v214-board94-auto";
             bool testBoundSources = request == "v214-bound-sources";
-            bool testWorkstation = request is "v232-stock21" or "v232-stock25";
+            bool testWorkstation = request is "v232-stock21" or "v232-stock25" or "v304-forge21" or "v304-forge25";
             bool testBody = request is "v25-body" or "v27-body";
             string v21Request = request is "v21-level1" or "v21-level20" or "v212-level1" or "v212-level20" or
                 "v21-level48" or "v21-board100" or
@@ -256,7 +311,7 @@ private static void QueueFlight()
                 "v212-level29-backup" or "v212-level37-kelvin" or
                 "v211-powered12" or "v211-powered13" or "v211-powered14" or "v211-powered15" or
                 "v212-power-ready12" or "v212-power-ready13" or "v212-power-ready14" or "v212-power-ready15" or
-                "v212-stock12" or "v212-stock-cancel12" or "v214-board99-auto" or "v214-board98-auto" or "v214-board96-auto" or "v214-board95-auto" or "v214-board94-auto"
+                "v212-stock12" or "v212-stock-cancel12" or "v304-field12" or "v304-field-cancel12" or "v214-board99-auto" or "v214-board98-auto" or "v214-board96-auto" or "v214-board95-auto" or "v214-board94-auto"
                 || testBoundSources ? request : null;
             bool testDraftDependencies = request == "v21-draft-dependencies";
             bool testMixedToolRecipe = request is "v212-level29-backup" or "v212-level37-kelvin" or "v23-level37-factory";
@@ -269,7 +324,7 @@ private static void QueueFlight()
                 "v214-auto11" or "v212-auto12" or "v212-auto13" or "v212-auto14" or "v212-auto15";
             bool testPoweredReplacement = request is "v211-powered12" or "v211-powered13" or "v211-powered14" or
                 "v211-powered15" or "v212-power-ready12" or "v212-power-ready13" or
-                "v212-power-ready14" or "v212-power-ready15" or "v212-stock12" or "v212-stock-cancel12";
+                "v212-power-ready14" or "v212-power-ready15" or "v212-stock12" or "v212-stock-cancel12" or "v304-field12" or "v304-field-cancel12";
             if (testPhysicalReplacement)
             {
                 v21Request = request;
@@ -428,12 +483,20 @@ private static void QueueFlight()
                 }
                 else if (SessionState.GetString(Flag + ".cable", "") == "flying-robo-v5")
                     await ProjectSpark.FlyingRoboReplacement.Editor.SparkFlyingRoboV5Migration.VerifyRuntime(Log);
-                else if (fixture == "v32-power1")
+                else if (fixture is "v32-power1" or "v30-matrix-native")
                     await SparkFlightLevel20Verification.Verify(Log, fixture);
                 else if (fixture == "omega-v12-audit")
                     await SparkOmegaAuditVerification.Verify(Log);
                 else if (fixture == "omega-v19-play")
                     await SparkGrandOmegaVerification.Verify(Log);
+                else if (fixture == "absolute-v30-play")
+                    await SparkGrandOmegaAbsoluteVerification.Verify(Log);
+                else if (SparkGrandOmegaAbsoluteVerification.TryCampaignBatch(fixture, out _, out _))
+                    await SparkGrandOmegaAbsoluteVerification.Verify(Log, fixture, SessionState.GetString(Flag + ".report", ""));
+                else if (fixture is "robot-visual-baseline" or "robot-visual-verify")
+                    await SparkRobotVisualRepairVerification.Verify(Log, fixture == "robot-visual-baseline" ? "Before" : "Final", fixture == "robot-visual-verify");
+                else if (fixture == "robot-visual-v6")
+                    await SparkRobotVisualRepairVerification.Verify(Log, "Studio", true, cinematic: true);
                 else if (flyingRoboAirborne)
                     await SparkAutoDrawCampaignVerification.Verify(new[] { 91 }, Log,
                         ProjectSpark.FlyingRoboReplacement.Editor.SparkFlyingRoboV5Migration.Reports, airborneSmoke: true);
@@ -454,6 +517,8 @@ private static void QueueFlight()
                     await SparkPanelBoardVerification.Verify(97, Log, reliabilityReplay: reliabilityReplay);
                 else if (SessionState.GetString(Flag + ".cable", "") == "v214-bound-sources")
                     await VerifyBoundSources();
+                else if (fixture is "v304-forge21" or "v304-forge25")
+                    await SparkWorkstationVerification.Verify(fixture == "v304-forge21" ? 21 : 25, Log, forge: true);
                 else if (SessionState.GetString(Flag + ".cable", "") is "v232-stock21" or "v232-stock25")
                     await SparkWorkstationVerification.Verify(SessionState.GetString(Flag + ".cable", "") == "v232-stock21" ? 21 : 25, Log);
                 else if (SessionState.GetString(Flag + ".cable", "") is "v25-body" or "v27-body")

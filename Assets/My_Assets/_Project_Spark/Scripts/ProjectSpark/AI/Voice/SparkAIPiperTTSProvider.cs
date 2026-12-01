@@ -395,12 +395,10 @@ private async Task<bool> GenerateSpeechAsync(
     }
 
     string executablePath =
-        ResolveStreamingAssetsPath(
-            piperExecutablePath);
+        ResolvePiperExecutable();
 
     string resolvedModelPath =
-        ResolveStreamingAssetsPath(
-            modelPath);
+        ResolveModelPath();
 
     if (!File.Exists(executablePath))
     {
@@ -680,26 +678,6 @@ string arguments =
     }
 }
 
-        private string ResolveStreamingAssetsPath(
-    string relativePath)
-{
-    if (string.IsNullOrWhiteSpace(relativePath))
-        return string.Empty;
-
-    if (Path.IsPathRooted(relativePath))
-        return Path.GetFullPath(relativePath);
-
-    string normalized =
-        relativePath
-            .Replace('/', Path.DirectorySeparatorChar)
-            .Replace('\\', Path.DirectorySeparatorChar);
-
-    return Path.GetFullPath(
-        Path.Combine(
-            Application.streamingAssetsPath,
-            normalized));
-}
-
         // =========================================================
         // PIPER ARGUMENTS
         // =========================================================
@@ -726,29 +704,41 @@ string arguments =
         // =========================================================
 
         private string ResolvePiperExecutable()
-        {
-            if (Path.IsPathRooted(
-                    piperExecutablePath))
-            {
-                return piperExecutablePath;
-            }
-
-            return Path.Combine(
-                Application.streamingAssetsPath,
-                piperExecutablePath);
-        }
+            => ResolveVoiceAsset(piperExecutablePath);
 
         private string ResolveModelPath()
-        {
-            if (Path.IsPathRooted(
-                    modelPath))
-            {
-                return modelPath;
-            }
+            => ResolveVoiceAsset(modelPath);
 
-            return Path.Combine(
-                Application.streamingAssetsPath,
-                modelPath);
+        private static string ResolveVoiceAsset(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path)) return string.Empty;
+            string normalized = path.Replace('/', Path.DirectorySeparatorChar)
+                .Replace('\\', Path.DirectorySeparatorChar);
+            string streaming = Path.GetFullPath(Application.streamingAssetsPath);
+            string legacy = Path.GetFullPath(Path.IsPathRooted(normalized)
+                ? normalized : Path.Combine(streaming, normalized));
+#if UNITY_EDITOR_WIN
+            string oldRoot = Path.Combine(streaming, "Piper") + Path.DirectorySeparatorChar;
+            string platform = Path.Combine(Path.GetDirectoryName(Application.dataPath), "PlatformAssets", "Windows");
+            // Resolve relocated Piper assets first, including legacy serialized absolute paths.
+            if (legacy.StartsWith(oldRoot, StringComparison.OrdinalIgnoreCase))
+            {
+                string moved = Path.Combine(platform, "Piper", legacy.Substring(oldRoot.Length));
+                if (File.Exists(moved)) return moved;
+            }
+            if (!Path.IsPathRooted(normalized))
+            {
+                string candidate = Path.GetFullPath(Path.Combine(platform, normalized));
+                string prefix = Path.GetFullPath(platform) + Path.DirectorySeparatorChar;
+                if (candidate.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) && File.Exists(candidate)) return candidate;
+                if (string.Equals(normalized, "piper.exe", StringComparison.OrdinalIgnoreCase))
+                {
+                    candidate = Path.Combine(platform, "Piper", "piper.exe");
+                    if (File.Exists(candidate)) return candidate;
+                }
+            }
+#endif
+            return legacy;
         }
 
         private string GetOutputDirectory()

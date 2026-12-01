@@ -15,7 +15,7 @@ namespace ProjectSpark.SparkV5.Pro
     /// Stops on an obstructed route; no teleport or reach spoofing.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class SparkV5FlightController : MonoBehaviour
+    public sealed partial class SparkV5FlightController : MonoBehaviour
     {
         [Header("Flight capability")]
         [SerializeField] private bool allowAutoWiringFlight = true;

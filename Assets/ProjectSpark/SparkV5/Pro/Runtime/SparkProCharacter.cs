@@ -94,6 +94,7 @@ namespace ProjectSpark.SparkV5.Pro
             return null;
         }
         internal int RigCount => rigs.Count;
+        internal IEnumerable<Transform> OriginalModelRoots => modelRoots ?? Array.Empty<Transform>();
         internal Transform GetAnchor(string name, int rigIndex) => rigs[rigIndex].Get(name);
         void Awake()
         {

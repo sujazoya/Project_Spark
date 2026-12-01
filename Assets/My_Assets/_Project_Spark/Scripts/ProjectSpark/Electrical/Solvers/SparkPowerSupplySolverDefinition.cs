@@ -83,8 +83,8 @@ namespace ProjectSpark.Electrical
                 return;
             }
 
-            context.RegisterVoltageSource(
-                supply);
+            context.RegisterMappedVoltageSource(supply,
+                supply.PositiveTerminal, supply.NegativeTerminal);
         }
 
         // ---------------------------------------------------------------------
@@ -171,6 +171,9 @@ public override void Stamp(
         return;
     }
 
+    if (context.IsExcludedUnmappedSource(supply))
+        return;
+
     if (!context.TryGetVoltageSourceIndex(
             supply,
             out int sourceIndex))
@@ -227,7 +230,8 @@ public override void Stamp(
                 return;
 
             if (!supply.ElectricalEnabled ||
-                !supply.IsOutputActive)
+                !supply.IsOutputActive ||
+                result.Context.IsExcludedUnmappedSource(supply))
             {
                 supply.SetCurrentLimited(false);
                 supply.ApplyElectricalState(
