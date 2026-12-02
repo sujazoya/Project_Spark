@@ -58,10 +58,34 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         [MenuItem("Project Spark/Grand OMEGA V30.4/FORGE native replay Level 25")]
         private static void Forge25() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-forge25");
 
-        internal static async Task Verify(int number, Action<string> log, bool forge = false)
+        [MenuItem("Project Spark/Grand OMEGA V30.4/GENERATOR native replay Level 21")]
+        private static void Generator21() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-generator21");
+
+        [MenuItem("Project Spark/Grand OMEGA V30.4/GENERATOR native replay Level 25")]
+        private static void Generator25() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-generator25");
+
+        [MenuItem("Project Spark/Grand OMEGA V30.4/PRIME native replay Level 21")]
+        private static void Prime21() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-prime21");
+
+        [MenuItem("Project Spark/Grand OMEGA V30.4/PRIME native replay Level 25")]
+        private static void Prime25() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-prime25");
+
+        [MenuItem("Project Spark/Grand OMEGA V30.4/ABSOLUTE native replay Level 21")]
+        private static void Absolute21() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-absolute21");
+        [MenuItem("Project Spark/Grand OMEGA V30.4/ABSOLUTE native replay Level 25")]
+        private static void Absolute25() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-absolute25");
+        [MenuItem("Project Spark/Grand OMEGA V30.4/ABSOLUTE verify active cancellation Level 25")]
+        private static void AbsoluteCancel25() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-absolute-cancel25");
+        internal static async Task Verify(int number, Action<string> log, bool forge = false, bool generator = false, bool prime = false, bool absolute = false, bool cancelAbsolute = false)
         {
             Require(number == 21 || number == 25, "Only reviewed workstation fixtures 21 and 25 are permitted.");
-            string command = forge ? "spark ability forge auto" : "hey Spark draw current level";
+            Require(!cancelAbsolute || number == 25 && forge && absolute, "Cancellation fixture requires Level 25 and ABSOLUTE.");
+            Require(!(generator || prime || absolute) || forge, "GENERATOR verification requires native FORGE auditing.");
+            string command = absolute ? "spark ability absolute native approve" : prime ? "spark ability prime native approve" : generator ? "spark ability generator native approve" : forge ? "spark ability forge auto" : "hey Spark draw current level";
+            string preview = absolute ? "spark ability absolute native plan" : prime ? "spark ability prime native plan" : generator ? "spark ability generator native plan" : "spark ability forge plan";
+            string verification = absolute ? "spark ability absolute native status" : prime ? "spark ability prime native status" : generator ? "spark ability generator native status" : "spark ability forge verify";
+            string missingReview = absolute ? "Preview the reviewed native ABSOLUTE workflow first" : prime ? "Preview the reviewed native PRIME workflow first" : generator ? "Preview the reviewed native GENERATOR blueprint first" : "Preview the reviewed native plan first";
+            string ability = absolute ? "ABSOLUTE" : prime ? "PRIME" : generator ? "GENERATOR" : "FORGE";
             var manager = Object.FindFirstObjectByType<LevelGamePlayManager>();
             var director = Object.FindObjectsByType<SparkNativeWireDirector>(FindObjectsSortMode.None).Single();
             var executive = director.GetComponent<SparkProExecutive>();
@@ -130,9 +154,9 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 int prior = hub.WiringOperationRevision;
                 executive.Ask(command);
                 Require(!hub.IsExecuting && hub.WiringOperationRevision == prior &&
-                    executive.LastAnswer.Contains("Preview the reviewed native plan first", StringComparison.Ordinal),
+                    executive.LastAnswer.Contains(missingReview, StringComparison.Ordinal),
                     "FORGE failed its no-review gate: " + executive.LastAnswer);
-                log("PASS FORGE rejected execution before preview without a native operation revision change.");
+                log("PASS " + ability + " rejected execution before preview without a native operation revision change.");
             }
             else
             {
@@ -192,23 +216,101 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 if (forge)
                 {
                     int prior = hub.WiringOperationRevision;
-                    executive.Ask("spark ability forge plan");
+                    executive.Ask(preview);
                     Require(executive.LastAnswer.Contains("reviewed wires", StringComparison.Ordinal), executive.LastAnswer);
                     executive.Ask("spark ability forge manual");
                     executive.Ask("spark ability forge auto mode");
                     executive.Ask(command);
                     Require(!hub.IsExecuting && hub.WiringOperationRevision == prior &&
-                        executive.LastAnswer.Contains("Preview the reviewed native plan first", StringComparison.Ordinal),
-                        "FORGE accepted a stale preview: " + executive.LastAnswer);
-                    log("PASS Mode change invalidated the FORGE review.");
-                    executive.Ask("spark ability forge plan");
+                        (executive.LastAnswer.Contains(missingReview, StringComparison.Ordinal) ||
+                        (generator || prime || absolute) && executive.LastAnswer.Contains("Review invalidated", StringComparison.Ordinal)),
+                        ability + " accepted a stale preview: " + executive.LastAnswer);
+                    log("PASS Mode change invalidated the " + ability + " review.");
+                    executive.Ask(preview);
                     Require(executive.LastAnswer.Contains("reviewed wires", StringComparison.Ordinal), executive.LastAnswer);
                     Require(!hub.IsExecuting, "Preview unexpectedly executed a native operation.");
-                    log("PASS FORGE preview; explicitly launching reviewed native operation.");
+                    if (generator || prime || absolute)
+                    {
+                        executive.Ask(absolute ? "spark ability absolute native cancel" : prime ? "spark ability prime native cancel" : "spark ability generator native cancel");
+                        executive.Ask(command);
+                        Require(!hub.IsExecuting && hub.WiringOperationRevision == prior && executive.LastAnswer.Contains(missingReview, StringComparison.Ordinal),
+                            "GENERATOR cancelled review was accepted: " + executive.LastAnswer);
+                        log("PASS " + ability + " cancelled preview cannot authorize native operation.");
+                        executive.Ask(preview);
+                        Require(executive.LastAnswer.Contains("PREVIEW ONLY", StringComparison.Ordinal) && !hub.IsExecuting, executive.LastAnswer);
+                    }
+                    log("PASS " + ability + " preview; explicitly launching reviewed native operation.");
                 }
                 if (forge) arms.ResetRetractionAudit();
+                bool[] beforeConnections = null;
+                bool[] ReadReviewedConnections() => pairs.Select(pair =>
+                {
+                    Require(bindings.TryGetTerminal(pair.fromId, out var a), "Missing reviewed source: " + pair.fromId);
+                    Require(bindings.TryGetTerminal(pair.toId, out var b), "Missing reviewed destination: " + pair.toId);
+                    Require(a && b && manager.CircuitSystem, "Live connection evidence unavailable.");
+                    return manager.CircuitSystem.HasConnectionBetween(a, b);
+                }).ToArray();
+                var cancellationLayout = manager.LayoutLoader.ActiveLayout;
+                if (cancelAbsolute)
+                {
+                    Require(pendingSlots.Length == 0 && manager.CircuitSystem,
+                        "Cancellation fixture requires the authored preinstalled Level 25 components.");
+                    beforeConnections = ReadReviewedConnections();
+                    Require(beforeConnections.All(present => !present), "Use the fresh unwired verification layout.");
+                }
                 executive.Ask(command);
                 Require(hub.IsExecuting, executive.LastAnswer);
+                if (cancelAbsolute)
+                {
+                    var coordinator = executive.GetComponent<SparkSuperAbilityDirector>();
+                    Require(coordinator, "ABSOLUTE coordinator missing.");
+                    await Wait(() => !hub.IsExecuting || wired != 0 ||
+                        (director.IsBusy && performer.IsPerforming && arms.IsActive && !supply.IsOutputActive),
+                        90, "active original-arm action before first wire commit");
+                    Require(hub.IsExecuting && director.IsBusy && performer.IsPerforming && arms.IsActive &&
+                        wired == 0 && !supply.IsOutputActive && beforeConnections.SequenceEqual(ReadReviewedConnections()),
+                        "No verified pre-commit cancellation window; test did not exercise active construction.");
+                    log($"Active cancellation window: stage={performer.Stage}; original arm active={arms.IsActive}; " +
+                        $"wire events={wired}; supply active={supply.IsOutputActive}; topology={manager.CircuitSystem.TopologyVersion}.");
+                    executive.Ask("spark ability absolute native cancel");
+                    log("Cancellation response: " + executive.LastAnswer);
+                    Require(executive.LastAnswer.Contains("cancellation requested", StringComparison.OrdinalIgnoreCase),
+                        "ABSOLUTE did not acknowledge active cancellation.");
+                    await Wait(() => !hub.IsExecuting && !director.IsBusy && !performer.IsPerforming &&
+                        arms.AreOriginalArmsResting && !arms.IsActive && !flight.IsMoving,
+                        35, "cancelled original-arm recovery");
+                    int cancelledRevision = hub.WiringOperationRevision;
+                    void CheckStopped()
+                    {
+                        Require(manager.ActiveLevel == definition && manager.LayoutLoader.ActiveLayout == cancellationLayout,
+                            "Context changed during cancellation observation.");
+                        Require(hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Cancelled && !hub.IsExecuting &&
+                            !director.IsBusy && !performer.IsPerforming && arms.AreOriginalArmsResting && !arms.IsActive && !flight.IsMoving,
+                            "Native cancellation did not remain physically settled.");
+                        Require(hub.WiringOperationRevision == cancelledRevision && wired == 0 && placed == 0 && !unexpected &&
+                            !official && !supply.IsOutputActive && beforeConnections.SequenceEqual(ReadReviewedConnections()),
+                            "Unexpected construction, power or operation change after cancellation.");
+                        Require(!coordinator.AbsoluteNativeAutomaticVerified, "Cancelled workflow falsely certified completion.");
+                    }
+                    var observation = System.Diagnostics.Stopwatch.StartNew();
+                    while (observation.Elapsed.TotalSeconds < 2)
+                    {
+                        CheckStopped();
+                        await Task.Delay(25);
+                    }
+                    CheckStopped();
+                    executive.Ask(verification);
+                    Require(executive.LastAnswer.Contains("cancellation requested", StringComparison.OrdinalIgnoreCase) &&
+                        !executive.LastAnswer.Contains("AUDIT VERIFIED", StringComparison.OrdinalIgnoreCase),
+                        "Cancelled status not retained: " + executive.LastAnswer);
+                    log("Final status: " + executive.LastAnswer);
+                    CheckStopped();
+                    log($"Cancellation audit: wires={wired}; original arms resting={arms.AreOriginalArmsResting}; " +
+                        $"flight moving={flight.IsMoving}; supply active={supply.IsOutputActive}; " +
+                        $"topology={manager.CircuitSystem.TopologyVersion}; automatic audit verified={coordinator.AbsoluteNativeAutomaticVerified}.");
+                    log("PASS ABSOLUTE cancelled during native original-arm action before first wire commit; no subsequent action during observation, reviewed connections unchanged, isolated power and physical rest verified.");
+                    return;
+                }
                 await Wait(() => !hub.IsExecuting, 420, "complete original-hand workstation replay");
                 if (adaptive)
                     log($"Adaptive Body observed {adaptive.NativeActionsStarted - bodyStarted} native actions and " +
@@ -232,12 +334,24 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                             arms.TableRetractionPenetrations == 0,
                             "Level 21 original-arm withdrawal clearance audit did not pass.");
                     await Wait(() => arms.AreOriginalArmsResting && !arms.IsActive && !flight.IsFlying && !flight.IsMoving &&
-                        manager.HasCurrentElectricalEvaluation, 20, "FORGE physical rest and official evaluation");
-                    executive.Ask("spark ability forge verify");
+                        (manager.HasCurrentElectricalEvaluation || number == 21 &&
+                            hub.RefreshCompletedWorkstationReadback(temporary, manager)), 20, "FORGE physical rest and official evaluation");
+                    log($"Final electrical readback: current={manager.HasCurrentElectricalEvaluation}; " +
+                        $"evaluated={manager.LastEvaluatedSolveRevision}; solve={manager.ElectricalSolver.CompletedSolveRevision}; " +
+                        $"objectives={manager.SatisfiedTargetCount}/{definition.TargetCount}.");
+                    if (absolute)
+                    {
+                        var coordinator = executive.GetComponent<SparkSuperAbilityDirector>();
+                        Require(coordinator, "Native ABSOLUTE coordinator missing.");
+                        await Wait(() => coordinator.AbsoluteNativeAutomaticVerified, 25, "ABSOLUTE automatic independent audit before status request");
+                        log("PASS automatic audit before status request: " + coordinator.AbsoluteNativeAutomaticEvidence);
+                    }
+                    executive.Ask(verification);
                     Require(executive.LastAnswer.Contains("Native reviewed actions completed; original arms at rest.", StringComparison.Ordinal) &&
                         executive.LastAnswer.Contains("Official mission complete.", StringComparison.Ordinal),
                         "FORGE did not independently report native and official completion: " + executive.LastAnswer);
-                    log("PASS FORGE Live route verified: " + executive.LastAnswer);
+                    if (prime || absolute) Require(executive.LastAnswer.Contains("PRIME VERIFIED 3/3", StringComparison.Ordinal) && executive.LastAnswer.Contains($"live electrical connection audit {pairs.Length}/{pairs.Length}", StringComparison.Ordinal), "PRIME independent circuit audit failed: " + executive.LastAnswer);
+                    log("PASS " + ability + " Live route verified: " + executive.LastAnswer);
                 }
                 log($"PASS Level {number} native workstation: {placed} original-hand placements, {initialStock} authored initial items, " +
                     $"{wired}/{pairs.Length} wires and official {definition.TargetCount}/{definition.TargetCount}. Review revision {temporary.ReviewedRevision}.");

@@ -1,0 +1,37 @@
+﻿V30.5.4.5 inspection workflow stage verification (Editor only)
+2026-12-03T02:22:35.2576533+05:30
+Selected: Resistor_1 kΩ; instance=-246830; topology=2; frame=2278
+COMMAND: spark ability workflow status
+No staged workflow. Create workflow inspect or workflow construct. Existing native reviews are separate.
+Workflow selection check: Active selection valid. Level ID=level_21; parsed number=21; controller=HolographicObjectController; raw selection=Resistor_1 kΩ; resolved selection=Resistor_1 kΩ; layout=Level_21_Layout(Clone).
+COMMAND: spark ability workflow inspect
+WORKFLOW PLAN ONLY: no diagnostic or native operation dispatched.
+WORKFLOW | Level 21 | INSPECT | Target: Resistor_1 kΩ | topology 2
+1. PHOENIX fresh diagnostic snapshot: pending
+2. WARP native route preview — pending. Native approval remains separate.
+Remaining planning window: 91 s. Send spark ability workflow next for the next stage.
+CONTEXT | Level 21 · Capacitor Charge - Store the Energy | Playing
+Evidence: CURRENT; topology=2; current solve=1139; last evaluated=1139.
+Authored objectives: 3 | Official current result: 2/3
+1. 5 V Supply — passed
+2. Capacitor Charged — pending
+3. Charging Resistor Settled — passed
+COMMAND: spark ability workflow next
+WORKFLOW STAGE 1/2: new diagnostic snapshot captured. Findings are not a repair authorization.
+INTENT: DIAGNOSE | AUTO SELECTED: phoenix graph
+PHOENIX diagnostic snapshot
+Level 21 | topology 2 | solve 1139 | objectives 2/3 | models 0, numerical 0 | reviewed links unavailable
+No usable revision-reviewed plan/bindings: No unique approved, unchanged practice plan matches this level/layout.
+No findings in checked scope; this is not a healthy-circuit certification.
+Read-only evidence; missing connections may be normal unfinished work. No root cause, repair or mission completion is certified.
+Read the diagnostic evidence; no physical repair dispatched.
+No physical execution or approval issued by automatic selection.
+Send spark ability workflow next to prepare the native preview.
+COMMAND: spark ability workflow next
+WORKFLOW PREVIEW HANDOFF 2/2: native review prepared, not physical execution or mission completion. Earlier diagnosis is historical. Review the returned native plan; only its explicit approval can launch it. Planning metadata released.
+INTENT: NAVIGATE | AUTO SELECTED: warp preview
+PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.02 m. Live sweeps still required. | use warp execute to revalidate and travel.
+If the returned preview is valid, explicitly send spark ability warp execute after review.
+No physical execution or approval issued by automatic selection.
+PASS: both planning stages completed through executive; selected instance and topology unchanged. No physical approval command submitted.
+This test does not certify UI click handling or native flight; the WARP preview may remain pending. Exit Play Mode without executing it.

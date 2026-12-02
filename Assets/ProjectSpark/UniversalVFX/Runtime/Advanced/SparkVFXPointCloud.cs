@@ -1,0 +1,12 @@
+using UnityEngine;using UnityEngine.Rendering;
+namespace ProjectSpark.UniversalVFX {
+    /// <summary>Bounded vertex-sampled reconstruction of a readable static mesh. No physics or source mutation.</summary>
+    public sealed class SparkVFXPointCloud:MonoBehaviour {
+        public MeshFilter source;public Material material;[Range(32,12000)]public int maxPoints=2048;[Min(.0001f)]public float size=.012f;public Color tint=Color.cyan;
+        GameObject instance;Mesh mesh;MaterialPropertyBlock block;MeshRenderer visual;static readonly int Progress=Shader.PropertyToID("_Progress"),Size=Shader.PropertyToID("_Size"),Tint=Shader.PropertyToID("_Tint");
+        public bool Rebuild(){Clear();if(!source||!source.sharedMesh||!source.sharedMesh.isReadable||!material)return false;var vertices=source.sharedMesh.vertices;if(vertices.Length==0)return false;int count=Mathf.Min(vertices.Length,Mathf.Clamp(maxPoints,32,12000));var pos=new Vector3[count*4];var uv=new Vector2[count*4];var rank=new Vector2[count*4];var indices=new int[count*6];var b=source.sharedMesh.bounds;for(int i=0;i<count;i++){int ix=(int)((long)i*vertices.Length/count);Vector3 v=vertices[ix];float y=Mathf.InverseLerp(b.min.y,b.max.y,v.y);int k=i*4;for(int j=0;j<4;j++){pos[k+j]=v;rank[k+j]=new Vector2(y,0);}uv[k]=Vector2.zero;uv[k+1]=Vector2.right;uv[k+2]=Vector2.up;uv[k+3]=Vector2.one;int f=i*6;indices[f]=k;indices[f+1]=k+2;indices[f+2]=k+1;indices[f+3]=k+2;indices[f+4]=k+3;indices[f+5]=k+1;}mesh=new Mesh{name="Spark reconstruction sample"};mesh.vertices=pos;mesh.uv=uv;mesh.uv2=rank;mesh.triangles=indices;var expanded=b;expanded.Expand(size*4);mesh.bounds=expanded;instance=new GameObject("Spark reconstruction cloud");instance.layer=source.gameObject.layer;instance.transform.SetParent(source.transform,false);instance.AddComponent<MeshFilter>().sharedMesh=mesh;visual=instance.AddComponent<MeshRenderer>();visual.sharedMaterial=material;visual.shadowCastingMode=ShadowCastingMode.Off;visual.receiveShadows=false;block=new MaterialPropertyBlock();SetProgress(1);return true;}
+        public void SetProgress(float p){if(!visual||float.IsNaN(p)||float.IsInfinity(p))return;block.SetFloat(Progress,Mathf.Clamp01(p));block.SetFloat(Size,size);block.SetColor(Tint,tint);visual.SetPropertyBlock(block);}
+        public void Clear(){if(instance){instance.SetActive(false);Destroy(instance);}if(mesh)Destroy(mesh);instance=null;mesh=null;visual=null;}
+        void OnDisable()=>Clear();
+    }
+}

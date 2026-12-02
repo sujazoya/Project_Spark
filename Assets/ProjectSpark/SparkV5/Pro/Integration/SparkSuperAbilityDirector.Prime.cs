@@ -44,6 +44,78 @@ namespace ProjectSpark.SparkV5.Pro
         public string PrimeRibbon=>PrimeBusy?$"PRIME / {primeIndex}/{primePlan.Steps.Count} {(primePaused?"PAUSED":primeAuto?"AUTO":"STEP")}":"PRIME / IDLE";
         static bool PrimeCommand(string c)=>c!=null&&(c=="prime"||c.StartsWith("prime ",StringComparison.Ordinal));
         static bool PrimeKnown(string c)=>c is "prime" or "prime plan" or "prime goal" or "prime add" or "prime remove" or "prime start" or "prime next" or "prime run" or "prime pause" or "prime resume" or "prime recommend" or "prime status" or "prime report" or "prime history" or "prime export" or "prime reconstruct" or "prime cancel" or "prime clear" or "prime forget" or "prime self test" || c.StartsWith("prime goal ",StringComparison.Ordinal)||c.StartsWith("prime add ",StringComparison.Ordinal);
+        // Native PRIME coordination is separate from the historical numerical planner.
+        // The only mutating stage delegates to reviewed GENERATOR/FORGE. The final
+        // gate independently checks live bindings and circuit connections, not text.
+        ForgeReview primeNativeReview, primeNativeRun;
+        float primeNativeReviewedAt;
+        int primeNativeOperation;
+        string primeNativeLast="No native PRIME workflow in this context.";
+        static bool PrimeNativeCommand(string c)=>c!=null&&c.StartsWith("prime native ",StringComparison.Ordinal);
+        bool PrimeNativeOwns=>primeNativeRun!=null&&ReferenceEquals(primeNativeRun,generatorNativeRun)&&GeneratorNativeOwns&&primeNativeOperation==generatorNativeOperation;
+        string PrimeNativeBlocker(string c)
+        {
+            if(c is not ("prime native plan" or "prime native approve" or "prime native status" or "prime native cancel"))return "Unknown native PRIME command.";
+            if(!executive||!isActiveAndEnabled)return "Native PRIME unavailable.";
+            if(c=="prime native cancel")return "";
+            if(executive.ExamMode)return "Native PRIME restricted during independent assessment.";
+            if(c=="prime native status")return "";
+            if(PrimeBusy||AbsoluteBusy)return "Finish the existing planning operation first.";
+            return GeneratorNativeBlocker(c=="prime native plan"?"generator native plan":"generator native approve");
+        }
+        string PrimeNativeStatus()=>PrimeNativeStatus(out _);
+        string PrimeNativeStatus(out bool verified)
+        {
+            verified=false;
+            if(primeNativeRun==null)return primeNativeLast;
+            if(!PrimeNativeOwns||!ForgeContext(primeNativeRun))return "Native PRIME ownership/context changed; no current completion claimed.";
+            var review=primeNativeRun;var m=review.Manager;
+            if(!review.Plan||!review.Plan.IsApproved||!review.Plan.HasRevisionReview||!string.Equals(review.Plan.ReviewedRevision,review.Revision,StringComparison.Ordinal))return "PRIME blueprint revision unavailable or changed; no current completion claimed.";
+            if(hub.IsExecuting)return "PRIME stage 2/3: native construction in progress. "+hub.ConstructionStatus();
+            if(hub.Phase!=SparkEngineeringControlHub.ExecutionPhase.Completed||hub.TotalSteps<=0||hub.CompletedSteps!=hub.TotalSteps||!ForgeNativeSettled())return "PRIME blocked: native completion or physical rest not verified. "+ForgeVerification();
+            if(!m.HasCurrentElectricalEvaluation&&review.Plan.LevelNumber==21)
+                hub.RefreshCompletedWorkstationReadback(review.Plan,m);
+            if(!PrimeNativeOwns||!ForgeContext(review)||hub.Phase!=SparkEngineeringControlHub.ExecutionPhase.Completed||
+                !ForgeNativeSettled())return "PRIME context changed during electrical readback; no completion claimed.";
+            if(!m.HasCurrentElectricalEvaluation||!m.SceneBindings||!m.CircuitSystem)return "PRIME stage 3/3: awaiting current electrical evidence.";
+            int topology=m.CircuitSystem.TopologyVersion, solve=m.LastEvaluatedSolveRevision, matched=0;
+            foreach(var pair in review.Plan.Wires){
+                if(!m.SceneBindings.TryGetTerminal(pair.fromId,out var a)||!m.SceneBindings.TryGetTerminal(pair.toId,out var b)||!a||!b||!m.CircuitSystem.HasConnectionBetween(a,b))return "PRIME verification blocked: missing reviewed connection "+pair.fromId+" -> "+pair.toId;
+                matched++;
+            }
+            if(!PrimeNativeOwns||!ForgeContext(review)||!m.HasCurrentElectricalEvaluation||m.CircuitSystem.TopologyVersion!=topology||m.LastEvaluatedSolveRevision!=solve)return "PRIME evidence changed during verification; request status again.";
+            if(matched==0||!m.IsCompleted||m.SatisfiedTargetCount!=review.Level.TargetCount)return "PRIME verification blocked: official mission incomplete.";
+            verified=true;
+            return "PRIME VERIFIED 3/3: reviewed blueprint, native construction, live electrical connection audit "+matched+"/"+review.Plan.Wires.Count+"; topology "+topology+", solve "+solve+". "+ForgeVerification();
+        }
+        string PrimeNativeExecute(string c)
+        {
+            string block=PrimeNativeBlocker(c);if(block.Length!=0)return block;
+            if(c=="prime native status")return PrimeNativeStatus();
+            if(c=="prime native cancel"){
+                primeNativeReview=null;
+                if(PrimeNativeOwns&&hub.IsExecuting){primeNativeLast=GeneratorNativeExecute("generator native cancel");return primeNativeLast;}
+                return primeNativeRun==null?"Native PRIME preview cancelled; no operation dispatched.":PrimeNativeStatus();
+            }
+            if(c=="prime native plan"){
+                primeNativeReview=null;
+                if(!ForgeCapture(out var review,out var why))return why;
+                if(!GeneratorNativeSupported(review))return "Native PRIME requires a revision-reviewed Level 21 or 25 workstation and FORGE Auto mode.";
+                primeNativeReview=review;primeNativeReviewedAt=Time.unscaledTime;primeNativeRun=null;
+                primeNativeLast="PREVIEW ONLY: PRIME 3 stages: reviewed blueprint, native GENERATOR/FORGE construction, read-only live connection and official evaluator audit. Approve within 30 s. "+ForgeRequirements(review)+" Review revision "+review.Revision+".";
+                return primeNativeLast;
+            }
+            var r=primeNativeReview;primeNativeReview=null;
+            if(r==null||Time.unscaledTime-primeNativeReviewedAt>GeneratorNativeReviewSeconds)return "Preview the reviewed native PRIME workflow first (missing or expired review).";
+            if(!ForgeStillReviewed(r,out var stale))return stale;
+            // Transfer this exact reviewed object synchronously; no new permission is inferred.
+            generatorNativeReview=r;generatorNativeReviewedAt=primeNativeReviewedAt;
+            string response=GeneratorNativeExecute("generator native approve");generatorNativeReview=null;
+            if(!ReferenceEquals(generatorNativeRun,r)||!GeneratorNativeOwns||!hub.IsExecuting)return "Native PRIME dispatch not verified: "+response;
+            primeNativeRun=r;primeNativeOperation=generatorNativeOperation;
+            primeNativeLast="PRIME stage 2/3 dispatched; request status for current independent verification.";
+            return primeNativeLast+" "+response;
+        }
         static bool PrimeStepParse(string s,out PrimeStep step){switch(s){case "selected":step=PrimeStep.Selected;return true;case "survey":step=PrimeStep.Survey;return true;case "dna":step=PrimeStep.Dna;return true;case "design":step=PrimeStep.Design;return true;case "verify":step=PrimeStep.Verify;return true;case "twin":step=PrimeStep.Twin;return true;case "variants":step=PrimeStep.Variants;return true;case "blueprint":step=PrimeStep.Blueprint;return true;default:step=default;return false;}}
         static bool PrimeNativeStep(PrimeStep s)=>s==PrimeStep.Selected||s==PrimeStep.Survey||s==PrimeStep.Dna||s==PrimeStep.Twin;
         static bool PrimeValidate(IList<PrimeStep> steps,bool complete,out string why)
@@ -67,6 +139,7 @@ namespace ProjectSpark.SparkV5.Pro
         bool PrimeIdle=>FusionIdle&&!FieldBusy&&!ForgeWatching&&!WarpActive&&!SentinelRunning&&!FusionBusy&&!OverlordActive;
         string PrimeBlocker(string c)
         {
+            if(PrimeNativeCommand(c))return PrimeNativeBlocker(c);
             if(AbsoluteBusy)return "ABSOLUTE owns PRIME execution; use absolute status or cancel.";
             if(c=="prime cancel")return "";
             if(!PrimeKnown(c))return "Unknown PRIME command.";
@@ -157,11 +230,11 @@ namespace ProjectSpark.SparkV5.Pro
             primeEvidence.Add(step+": "+evidence);primeIndex++;primeLast="Verified task evidence "+primeIndex+"/"+primePlan.Steps.Count;
             if(primeIndex==primePlan.Steps.Count){PrimeFinish("completed","All typed plan steps completed. No native physical action or mission completion certified.");return false;}return true;}
         IEnumerator PrimeRun(int epoch){yield return null;float deadline=Time.unscaledTime+(primeAuto?120f:300f),next=Time.unscaledTime+.35f;while(PrimeBusy&&primeEpoch==epoch){if(Time.unscaledTime>=deadline){PrimeFinish("timeout","Plan timed out.");yield break;}if(!PrimeContext(out string why)){PrimeFinish("blocked",why);yield break;}if(primeAuto&&!primePaused&&Time.unscaledTime>=next){if(!PrimeAdvance())yield break;next=Time.unscaledTime+.35f;}yield return null;}}
-        void PrimeStop(string why){if(!PrimeBusy)return;if(primeRoutine!=null)StopCoroutine(primeRoutine);PrimeFinish("cancelled",why);}
-        void PrimeReset(){PrimeStop("Context reset; unfinished plan stopped.");primePlan=new PrimePlan();PrimeClearEvidence();primeManager=null;primeLayout=null;primeLevel=null;primeTarget=null;primeLast="Context reset; local summary history retained.";}
+        void PrimeStop(string why){primeNativeReview=null;if(!PrimeBusy)return;if(primeRoutine!=null)StopCoroutine(primeRoutine);PrimeFinish("cancelled",why);}
+        void PrimeReset(){primeNativeReview=null;primeNativeRun=null;primeNativeLast="No native PRIME workflow in this context.";PrimeStop("Context reset; unfinished plan stopped.");primePlan=new PrimePlan();PrimeClearEvidence();primeManager=null;primeLayout=null;primeLevel=null;primeTarget=null;primeLast="Context reset; local summary history retained.";}
         string PrimeReport(bool details){var b=new StringBuilder("PRIME "+primePlan.Goal.ToUpperInvariant()+" | "+primeIndex+"/"+primePlan.Steps.Count+" | "+primeLast);for(int i=0;i<primePlan.Steps.Count;i++)b.Append("\n").Append(i+1).Append(i<primeIndex?" [DONE] ":" [PENDING] ").Append(primePlan.Steps[i]);if(details){foreach(var e in primeEvidence)b.Append("\n").Append(e);b.Append("\nDesign rank: ").Append(primeRank).Append(" | Worlds: ").Append(primeWorlds==null?0:primeWorlds.Length).Append(" | Blueprint branches: ").Append(primeBlueprint==null?0:primeBlueprint.Length);}return b.ToString();}
         string PrimeHistory(){PrimeLoad();var b=new StringBuilder(primeStorage+" Historical outcomes only; not current permission or proof.");foreach(var e in primeMemory.entries)b.Append("\n").Append(e.profile).Append(" | ").Append(e.outcome).Append(" ").Append(e.completed).Append('/').Append(e.total);return b.ToString();}
-        string PrimeExecute(string c){string block=PrimeBlocker(c);if(block.Length>0)return block;
+        string PrimeExecute(string c){if(PrimeNativeCommand(c))return PrimeNativeExecute(c);string block=PrimeBlocker(c);if(block.Length>0)return block;
             if(c is "prime" or "prime plan")return PrimeReport(false)+"\nGoal <diagnose|experiment|demonstrate|design lowpass 1000>; add <selected|survey|dna|design|verify|twin|variants|blueprint>; remove; start/next or run; pause/resume; report/history; export/reconstruct; cancel/clear.";
             if(c=="prime status")return PrimeReport(false);if(c=="prime report")return PrimeReport(true);if(c=="prime history")return PrimeHistory();if(c=="prime self test")return PrimeSelfTest();
             if(c=="prime cancel"){PrimeStop("Cancelled; no native activity requested.");return primeLast;}

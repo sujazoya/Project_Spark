@@ -69,6 +69,39 @@ namespace ProjectSpark.Gameplay
 
         private SparkSelectable selectedObject;
 
+#if UNITY_EDITOR
+        // Editor-only, opt-in diagnostic. No runtime selection policy is changed.
+        private const string TraceKey = "ProjectSpark.V30544.SelectionTrace";
+        private const string TraceMenu = "Project Spark/Grand OMEGA V30.5/Toggle selection clear trace";
+        [UnityEditor.MenuItem(TraceMenu)]
+        private static void ToggleSelectionTrace()
+        {
+            bool enabled = !UnityEditor.SessionState.GetBool(TraceKey, false);
+            UnityEditor.SessionState.SetBool(TraceKey, enabled);
+            UnityEditor.Menu.SetChecked(TraceMenu, enabled);
+            Debug.Log("[Spark Selection Trace] " + (enabled ? "ENABLED" : "DISABLED"));
+        }
+        [UnityEditor.MenuItem(TraceMenu, true)]
+        private static bool ValidateSelectionTraceMenu()
+        {
+            UnityEditor.Menu.SetChecked(TraceMenu, UnityEditor.SessionState.GetBool(TraceKey, false));
+            return true;
+        }
+        private void TraceSelection(string reason, bool stack = false)
+        {
+            if (!Application.isPlaying || !UnityEditor.SessionState.GetBool(TraceKey, false)) return;
+            var current = selectedObject;
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            var focused = es ? es.currentSelectedGameObject : null;
+            Debug.Log("[Spark Selection Trace] frame=" + Time.frameCount +
+                "; time=" + Time.unscaledTime.ToString("F3") +
+                "; controller=" + name + "#" + GetInstanceID() +
+                "; selection=" + (current ? current.name + "#" + current.GetInstanceID() : "none") +
+                "; UI focus=" + (focused ? focused.name : "none") +
+                "; " + reason + (stack ? "\n" + StackTraceUtility.ExtractStackTrace() : ""), this);
+        }
+#endif
+
 
         // ============================================================
         // PUBLIC STATE
@@ -257,6 +290,9 @@ namespace ProjectSpark.Gameplay
             {
                 if (clearSelectionOnEmptyClick)
                 {
+#if UNITY_EDITOR
+                    if (selectedObject) TraceSelection("TrySelect empty world ray; screen=" + screenPosition);
+#endif
                     ClearSelection();
                 }
 
@@ -284,6 +320,9 @@ namespace ProjectSpark.Gameplay
             {
                 if (clearSelectionOnEmptyClick)
                 {
+#if UNITY_EDITOR
+                    if (selectedObject) TraceSelection("TrySelect non-selectable hit=" + hit.collider.name + "; screen=" + screenPosition);
+#endif
                     ClearSelection();
                 }
 
@@ -364,6 +403,9 @@ namespace ProjectSpark.Gameplay
 
             selectedObject.SetSelected(true);
             selectedObject.Disabled += ClearDisabledSelection;
+#if UNITY_EDITOR
+            TraceSelection("Selected; previous=" + (previous ? previous.name : "none"));
+#endif
 
 
             // --------------------------------------------------------
@@ -390,6 +432,9 @@ namespace ProjectSpark.Gameplay
                 return;
             }
 
+#if UNITY_EDITOR
+            TraceSelection("CLEAR invoked; caller stack follows", true);
+#endif
             SparkSelectable previous =
                 selectedObject;
 

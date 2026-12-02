@@ -1,0 +1,1310 @@
+# PROJECT SPARK — AAA UNIVERSAL VFX FRAMEWORK
+## Complete Production-Ready Development Instruction
+
+### 1. Role and primary objective
+
+Act as a Principal Unity Software Architect, Senior AAA Technical Artist, VFX Director, Shader Engineer, Rendering Engineer and Performance Optimization Specialist.
+
+Inspect all uploaded Project Spark source files, existing architecture, components, gameplay systems, electrical simulation, AI systems, level systems, measurement systems, UI systems and existing visual effects.
+
+Design and implement a complete, exceptionally advanced, production-ready **Project Spark Universal VFX Framework**.
+
+The framework must deliver AAA-quality visual effects throughout the entire project, including existing and future worlds, levels, environments, components, tools, instruments, AI characters, educational experiences and gameplay interactions.
+
+Do not create an isolated VFX demonstration.
+
+Create a fully functional, reusable, configurable and integrated production package.
+
+---
+
+## 2. Technical environment
+
+- Unity 6.3 LTS, or the installed compatible Unity 6 version.
+- Universal Render Pipeline (URP).
+- C#.
+- Shader Graph.
+- Visual Effect Graph.
+- Unity Particle System.
+- Material and MaterialPropertyBlock systems.
+- Unity New Input System where required.
+- ScriptableObject-driven configuration.
+- GPU-accelerated effects where supported.
+- Desktop and mobile rendering compatibility.
+- Windows, macOS, Android and iOS support.
+- Steam release compatibility.
+- Scalable support for future platforms.
+
+Inspect the actual Unity and package versions before implementing version-dependent APIs.
+
+Never introduce unnecessary paid dependencies.
+
+---
+
+## 3. Mandatory architecture inspection
+
+Before writing or modifying code:
+
+1. Recursively inspect all uploaded project files.
+2. Identify existing VFX implementations.
+3. Identify existing shaders, materials, visual controllers and rendering integrations.
+4. Identify authoritative gameplay and electrical simulation systems.
+5. Identify events, public APIs and existing extension points.
+6. Identify duplicated or overlapping functionality.
+7. Identify existing namespaces and folder conventions.
+8. Identify platform-specific limitations.
+9. Identify potential compilation conflicts.
+10. Establish a safe integration strategy.
+
+Pay particular attention to:
+
+- SparkElectricalSolver
+- SparkCircuitSystem
+- SparkElectricalComponent
+- SparkTerminal
+- SparkWireSystem
+- SignalWireBuilder
+- SignalPathMesh
+- SignalWireElectricalGlow
+- SignalWireCurrentFeedback
+- SparkWireCurrentSolveBridge
+- SparkGameplayController
+- SparkToolController
+- LevelGamePlayManager
+- SparkLevelEvaluator
+- SparkMeasurementSystem
+- SparkMultimeter
+- SparkVirtualMultimeter
+- SparkScanSystem
+- SparkAdvancedDisplay
+- SparkAIWorld
+- SparkAIUnifiedAssistant
+- SparkVisualTeachingManager
+- SparkCharacterAnimationController
+- HolographicViewerCamera
+- HolographicMeasurementController
+- HolographicObjectController
+- Existing burn, diagnostic, shelf, economy and feedback systems.
+
+Verify the existence and signatures of these classes against the supplied source.
+
+Do not assume missing APIs exist.
+
+Preserve all working functionality.
+
+---
+
+## 4. AAA visual art direction
+
+Establish a distinctive visual identity for Project Spark.
+
+Visual style:
+
+- Futuristic engineering laboratory.
+- Advanced electrical workshop.
+- Photorealistic-inspired electronic materials.
+- Cinematic science-fiction technology.
+- Premium industrial machinery.
+- Physically inspired electrical phenomena.
+- Precision holographic interfaces.
+- Layered procedural visual effects.
+- Sophisticated emissive surfaces.
+- High-quality volumetric-inspired effects.
+- Micro-detail and procedural surface variation.
+- Smooth and responsive animations.
+- Restrained, purposeful visual feedback.
+
+Color language:
+
+- Electric cyan and deep blue: normal operations and technology.
+- Energy orange and amber: interaction, heat and warning.
+- Green: successful operations and valid states.
+- Red: dangerous conditions, faults and failure.
+- Violet: advanced AI, analysis and special technology.
+- White and silver: precision, calibration and neutral information.
+
+Do not make every component glow unnecessarily.
+
+Visual effects must improve engineering readability, player feedback and immersion.
+
+---
+
+## 5. Universal VFX architecture
+
+Create a centralized but modular VFX framework with clear ownership and lightweight dependencies.
+
+Suggested components:
+
+- SparkVFXManager
+- SparkVFXService
+- SparkVFXController
+- SparkVFXRegistry
+- SparkVFXEventRouter
+- SparkVFXPool
+- SparkVFXEmitter
+- SparkVFXHandle
+- SparkVFXProfile
+- SparkVFXDefinition
+- SparkVFXDatabase
+- SparkVFXSettings
+- SparkVFXQualityManager
+- SparkVFXPlatformProfile
+- SparkVFXWorldProfile
+- SparkVFXLevelProfile
+- SparkVFXBudgetManager
+- SparkVFXLODController
+- SparkVFXVisibilityController
+- SparkVFXLifetimeController
+- SparkVFXMaterialController
+- SparkVFXShaderPropertyRegistry
+- SparkVFXGraphController
+- SparkVFXParticleController
+- SparkVFXAudioBridge
+- SparkVFXCameraBridge
+- SparkVFXDiagnostics
+- SparkVFXBootstrap
+
+These names are architectural suggestions. Reuse compatible existing implementations rather than creating duplicate systems.
+
+Support:
+
+- One-shot effects.
+- Persistent effects.
+- Looping effects.
+- Attached effects.
+- World-space effects.
+- Local-space effects.
+- Surface-aligned effects.
+- Mesh-bound effects.
+- Spline and wire-bound effects.
+- Screen-space effects.
+- UI-compatible effects.
+- State-driven effects.
+- Parameter-driven effects.
+- Event-driven effects.
+- GPU and CPU fallback effects.
+- Effect layering.
+- Effect sequencing.
+- Runtime blending.
+- Smooth effect transitions.
+- Automatic cleanup.
+- Scene and level lifecycle management.
+
+Avoid a heavyweight global event bus or unnecessary singleton proliferation.
+
+---
+
+## 6. Complete electrical VFX library
+
+Develop advanced, reusable effects for every electrical state supported by Project Spark.
+
+### Electrical energy
+
+- Current flow.
+- Directional current visualization.
+- AC oscillation.
+- DC current visualization.
+- Pulsed electrical signals.
+- High-frequency signals.
+- Voltage potential visualization.
+- Electrical energy transfer.
+- Power distribution.
+- Electrical field visualization.
+- Magnetic field visualization.
+- Electromagnetic induction.
+- Signal propagation.
+- Ground connection visualization.
+- Circuit activation.
+- Circuit deactivation.
+- Energy accumulation.
+- Electrical discharge.
+- Capacitor charge and discharge.
+- Current interruption.
+- Polarity reversal.
+- Electrical leakage.
+
+### Electrical faults
+
+- Short circuits.
+- Open circuits.
+- Overvoltage.
+- Undervoltage.
+- Overcurrent.
+- Reverse polarity.
+- Overload.
+- Electrical arcing.
+- Contact sparks.
+- Insulation failure.
+- Electrical component breakdown.
+- Component overheating.
+- Thermal runaway where supported by simulation.
+- Smoke emission.
+- Burning.
+- Scorch marks.
+- Fuse failure.
+- Capacitor failure.
+- Battery failure.
+- Power supply protection.
+- Unstable electrical connections.
+
+All effects must respond to verified solver states or explicit gameplay events.
+
+Never calculate independent electrical truth inside a shader or VFX controller.
+
+Visual particle speeds are illustrative representations, not literal electron travel speeds.
+
+Do not invent voltage, current, temperature, power or fault values.
+
+---
+
+## 7. Advanced intelligent wire VFX
+
+Create a complete electrical wire visualization framework integrated with the existing wire system.
+
+Required features:
+
+- Directional energy movement along the actual wire path.
+- Smooth curved wire following.
+- Multiple energy layers.
+- Current-dependent intensity.
+- Voltage-dependent visualization.
+- Bidirectional signal visualization.
+- AC direction reversal.
+- Pulse propagation.
+- Signal packets.
+- Waveform-based animation.
+- Cable shielding visualization.
+- Resistance-related heat visualization when supported.
+- Overload warning.
+- Short-circuit response.
+- Wire connection sparks.
+- Wire disconnection response.
+- Invalid connection feedback.
+- Terminal contact glow.
+- Dynamic endpoint effects.
+- Wire hover and selection.
+- Circuit tracing.
+- Animated diagnostic paths.
+- Inactive wire state.
+- Insulation inspection mode.
+- X-ray wire visualization.
+- Configurable positive and negative polarity colors.
+
+Preserve existing wire geometry, routing, connection validation and interaction functionality.
+
+Use GPU-friendly spline, mesh UV or procedural techniques instead of unnecessary particle spawning.
+
+---
+
+## 8. Electronic component VFX
+
+Create component-specific effect profiles with shared reusable shaders and graphs.
+
+Support all existing component categories, including:
+
+- Resistors.
+- Capacitors.
+- Inductors.
+- Diodes.
+- LEDs.
+- Zener diodes.
+- Transistors.
+- MOSFETs.
+- Relays.
+- Switches.
+- Fuses.
+- Batteries.
+- Power supplies.
+- Motors.
+- Transformers.
+- Solar cells.
+- LDR sensors.
+- Buzzers.
+- Speakers.
+- Lamps.
+- Integrated circuits.
+- Logic gates.
+- Printed circuit boards.
+- USB devices.
+- Chargers.
+- Electrical cables.
+- Connectors.
+- Advanced electronic devices.
+
+Each supported component should have configurable visual states:
+
+- Idle.
+- Hovered.
+- Selected.
+- Active.
+- Powered.
+- Unpowered.
+- Operating normally.
+- Charging.
+- Discharging.
+- Warning.
+- Overloaded.
+- Damaged.
+- Failed.
+- Under inspection.
+- Under repair.
+- Successfully repaired.
+
+Only enable states that are meaningful for the component and supported by the authoritative simulation.
+
+---
+
+## 9. Thermal and damage VFX
+
+Build a layered thermal visualization and damage system.
+
+Include:
+
+- Thermal gradients.
+- Heat maps.
+- Infrared-inspired inspection.
+- Heat distortion.
+- Hotspot visualization.
+- Temperature-dependent emissive surfaces.
+- Heated metallic materials.
+- Thermal pulse effects.
+- Cooling transitions.
+- Smoke.
+- Electrical burn effects.
+- Charred material transitions.
+- Progressive surface damage.
+- Scorch decals.
+- Cooling fan airflow.
+- Soldering heat.
+- Melted solder visualization.
+
+Actual thermal simulation must remain separate from VFX.
+
+When verified temperature data is unavailable, explicitly use authored warning or fault profiles instead of inventing temperatures.
+
+---
+
+## 10. Holographic and scanning VFX
+
+Develop a complete next-generation holographic framework.
+
+Include:
+
+- Full-object holographic reconstruction.
+- GPU mesh surface scanning.
+- Horizontal, vertical and radial scanner passes.
+- Multi-directional scanning.
+- Point-cloud reconstruction.
+- Holographic wireframes.
+- Hexagonal projection effects.
+- Grid projection.
+- Scanlines.
+- Holographic noise.
+- Edge illumination.
+- Fresnel-based transparency.
+- Controlled glitch transitions.
+- X-ray inspection.
+- Internal component visualization.
+- Exploded-view transition effects.
+- Cross-section visualization.
+- Mesh clipping visualization.
+- Object materialization.
+- Object dematerialization.
+- 3D scanning progress.
+- Fault identification.
+- Component identification.
+- Precision targeting.
+- Holographic annotations.
+- Measurement endpoints.
+- Interactive measurement lines.
+- Dimension indicators.
+- Circular measurement visualization.
+- Calibration markers.
+
+Preserve existing holographic viewer rotation, zoom, pan, object manipulation and measurement interactions.
+
+---
+
+## 11. Gameplay interaction VFX
+
+Provide consistent visual feedback for every gameplay tool and interaction.
+
+Support:
+
+- Selection.
+- Deselection.
+- Hover.
+- Dragging.
+- Moving.
+- Rotation.
+- Snapping.
+- Placement.
+- Invalid placement.
+- Component pickup.
+- Component drop.
+- Shelf interaction.
+- Inventory transfer.
+- Assembly.
+- Disassembly.
+- Connecting.
+- Disconnecting.
+- Probing.
+- Measuring.
+- Scanning.
+- Testing.
+- Soldering.
+- Desoldering.
+- Cleaning.
+- Repairing.
+- Replacing components.
+- Recycling.
+- Purchasing.
+- Objective activation.
+- Objective completion.
+- Tutorial guidance.
+- Incorrect actions.
+- Mission success.
+- Mission failure.
+- Level transitions.
+
+Use smooth transitions and strong interaction readability without obstructing the player's workbench.
+
+---
+
+## 12. Advanced AI character VFX
+
+Develop a dedicated AAA VFX framework for Spark, the project's AI teacher, tutor, assistant and mission handler.
+
+Include:
+
+- AI activation.
+- AI shutdown.
+- Idle energy core.
+- Intelligent breathing light.
+- Floating robot propulsion.
+- Hover stabilization.
+- Directional propulsion.
+- Hand and arm energy accents.
+- AI listening.
+- Voice waveform visualization.
+- Speaking response.
+- Thinking.
+- Processing.
+- Searching.
+- Analyzing.
+- Scanning components.
+- Detecting faults.
+- Teaching.
+- Projecting holograms.
+- Presenting circuit schematics.
+- Highlighting components.
+- Guiding the player.
+- Warning.
+- Error.
+- Achievement celebration.
+- Character materialization.
+- Character teleportation.
+- Character state transitions.
+- AI eye and facial emissive control.
+- Context-sensitive energy colors.
+
+Integrate with existing character animation, voice, lip synchronization and teaching systems.
+
+Effects must not interfere with character movement, animation or gameplay control.
+
+---
+
+## 13. Visual teaching and engineering education VFX
+
+Create a complete educational visualization library.
+
+Include:
+
+- Animated circuit schematics.
+- Animated electrical symbols.
+- Current direction indicators.
+- Voltage difference indicators.
+- Kirchhoff's law visualization.
+- Series circuit visualization.
+- Parallel circuit visualization.
+- Resistance visualization.
+- Capacitor charge curves.
+- AC sine waves.
+- DC signal visualization.
+- PWM waveform visualization.
+- Digital logic signal visualization.
+- Magnetic field lines.
+- Electromagnetic induction.
+- Component internal structure.
+- Semiconductor conduction illustrations.
+- Electron and conventional-current visualization modes.
+- Formula animation.
+- Dynamic annotations.
+- Step-by-step teaching highlights.
+- Interactive circuit demonstrations.
+- Experiment visualization.
+- Oscilloscope waveform effects.
+- Fault tracing.
+- Diagnostic reasoning visualization.
+- Safe versus unsafe circuit conditions.
+- Correct and incorrect practical demonstrations.
+
+Integrate with verified electrical frames, the visual teaching manager, lesson playback and AI explanation systems.
+
+Clearly distinguish conceptual educational animations from actual calculated simulation results.
+
+---
+
+## 14. Universal world and environmental VFX
+
+Build a world-independent environmental effects framework.
+
+Support existing and future environments such as:
+
+- Electronics laboratories.
+- Repair workshops.
+- Industrial engineering facilities.
+- Advanced research laboratories.
+- Electrical power stations.
+- Robotics laboratories.
+- Computer repair centers.
+- Mobile repair workshops.
+- Automotive electronics workshops.
+- Semiconductor facilities.
+- Futuristic technology environments.
+- Educational simulation worlds.
+- Virtual experimentation rooms.
+- Holographic training environments.
+
+Environmental library:
+
+- Ambient dust.
+- Floating particles.
+- Atmospheric haze.
+- Steam.
+- Smoke.
+- Ventilation airflow.
+- Industrial exhaust.
+- Cooling effects.
+- Animated machinery.
+- Electrical equipment illumination.
+- Overhead light flicker.
+- Emergency lighting.
+- Energy conduits.
+- Environmental scanners.
+- Security grid effects.
+- Welding.
+- Soldering.
+- Machine operation effects.
+- Cinematic light shafts.
+- Procedural environmental variation.
+- Rain and weather effects where appropriate.
+- Environmental alarm feedback.
+
+Use world profiles to control colors, density, intensity, weather, lighting response and performance budgets.
+
+Do not hard-code individual worlds.
+
+---
+
+## 15. Complete Shader Graph library
+
+Create actual editable Unity Shader Graph assets.
+
+Required shader families:
+
+### Electrical
+
+- SG_Spark_ElectricalEnergy
+- SG_Spark_CurrentFlow
+- SG_Spark_WireEnergy
+- SG_Spark_ElectricalPulse
+- SG_Spark_Arc
+- SG_Spark_ElectricalField
+- SG_Spark_MagneticField
+- SG_Spark_TerminalGlow
+
+### Holographic
+
+- SG_Spark_Hologram
+- SG_Spark_HolographicWireframe
+- SG_Spark_HolographicGrid
+- SG_Spark_Scanner
+- SG_Spark_PointCloud
+- SG_Spark_XRay
+- SG_Spark_SectionView
+- SG_Spark_Dissolve
+- SG_Spark_Reconstruction
+
+### Materials and damage
+
+- SG_Spark_AdvancedMetal
+- SG_Spark_BrushedMetal
+- SG_Spark_AnodizedMetal
+- SG_Spark_CarbonFiber
+- SG_Spark_CircuitBoard
+- SG_Spark_SmokedGlass
+- SG_Spark_TransparentGlass
+- SG_Spark_AdvancedPlastic
+- SG_Spark_Thermal
+- SG_Spark_HeatDistortion
+- SG_Spark_BurnDamage
+- SG_Spark_ScorchDecal
+- SG_Spark_ProgressiveDamage
+- SG_Spark_EmissiveSurface
+
+### AI and presentation
+
+- SG_Spark_AICore
+- SG_Spark_AIEyes
+- SG_Spark_AIEnergy
+- SG_Spark_AIProjection
+- SG_Spark_ForceField
+- SG_Spark_Selection
+- SG_Spark_Highlight
+- SG_Spark_EnergyShield
+- SG_Spark_UIHologram
+- SG_Spark_UIEnergyEdge
+- SG_Spark_UIPanelHalo
+
+### Environment
+
+- SG_Spark_Atmosphere
+- SG_Spark_Smoke
+- SG_Spark_Steam
+- SG_Spark_LightShaft
+- SG_Spark_ProceduralNoise
+- SG_Spark_ParticleMaster
+- SG_Spark_Distortion
+
+Implement reusable master graphs and subgraphs where appropriate instead of unnecessarily duplicating complex shaders.
+
+---
+
+## 16. Reusable Shader Graph subgraphs
+
+Include reusable subgraphs for:
+
+- Fresnel.
+- Procedural noise.
+- FBM noise.
+- Voronoi.
+- Hexagonal grids.
+- UV scrolling.
+- UV distortion.
+- Polar coordinates.
+- Triplanar mapping.
+- World-space gradients.
+- Height gradients.
+- HDR emission.
+- Electrical pulses.
+- Waveform functions.
+- Thermal gradients.
+- Scanlines.
+- Dissolve.
+- Edge masks.
+- Depth fade.
+- Soft intersection.
+- Animated masks.
+- Surface damage.
+- Micro-scratches.
+- Metallic variation.
+- Distance fading.
+- LOD blending.
+
+Expose clearly named Blackboard properties with documented defaults and ranges.
+
+---
+
+## 17. Complete Visual Effect Graph library
+
+Create actual editable `.vfx` assets.
+
+Required effect families:
+
+- VFX_Spark_ElectricalArc
+- VFX_Spark_MicroSparks
+- VFX_Spark_ConnectionSparks
+- VFX_Spark_ShortCircuit
+- VFX_Spark_CurrentFlow
+- VFX_Spark_EnergyPulse
+- VFX_Spark_CapacitorDischarge
+- VFX_Spark_Overload
+- VFX_Spark_ComponentFailure
+- VFX_Spark_ElectricalExplosion
+- VFX_Spark_Burning
+- VFX_Spark_Smoke
+- VFX_Spark_Steam
+- VFX_Spark_HeatParticles
+- VFX_Spark_Soldering
+- VFX_Spark_Desoldering
+- VFX_Spark_MagneticField
+- VFX_Spark_ElectricField
+- VFX_Spark_Scanner
+- VFX_Spark_PointCloud
+- VFX_Spark_HolographicReconstruction
+- VFX_Spark_Materialization
+- VFX_Spark_Dematerialization
+- VFX_Spark_Teleportation
+- VFX_Spark_AIPropulsion
+- VFX_Spark_AICore
+- VFX_Spark_AIThinking
+- VFX_Spark_AIAnalysis
+- VFX_Spark_AIVoice
+- VFX_Spark_AIProjection
+- VFX_Spark_RepairSuccess
+- VFX_Spark_MissionSuccess
+- VFX_Spark_MissionFailure
+- VFX_Spark_Achievement
+- VFX_Spark_EnvironmentalDust
+- VFX_Spark_AmbientParticles
+- VFX_Spark_IndustrialExhaust
+- VFX_Spark_Airflow
+- VFX_Spark_CinematicEnergy
+
+Every graph must include appropriate:
+
+- Spawn contexts.
+- Initialize contexts.
+- Update contexts.
+- Output contexts.
+- Lifetime controls.
+- Capacity controls.
+- Bounds configuration.
+- Exposed properties.
+- Color gradients.
+- Size curves.
+- Velocity controls.
+- Noise and turbulence.
+- GPU events where justified.
+- Start and stop events.
+- Runtime parameter bindings.
+- Quality settings.
+- Performance-aware defaults.
+
+Provide equivalent lightweight alternatives for effects required on devices without supported VFX Graph capabilities.
+
+---
+
+## 18. Complete material and texture library
+
+Deliver configured `.mat` assets for every required effect family.
+
+Provide all required resources:
+
+- Particle textures.
+- Spark textures.
+- Lightning masks.
+- Arc textures.
+- Noise textures.
+- Smoke flipbooks.
+- Fire flipbooks.
+- Heat masks.
+- Holographic patterns.
+- Grid textures.
+- Hexagonal masks.
+- Circuit patterns.
+- Emission masks.
+- Distortion maps.
+- Normal maps.
+- Metallic masks.
+- Roughness maps.
+- Damage masks.
+- Gradient lookup textures.
+- Decal textures.
+- Procedural texture generators.
+
+Use original procedural assets or appropriately licensed resources.
+
+Do not reference missing external textures.
+
+All textures must have correct Unity import settings, compression, color-space configuration and platform overrides.
+
+---
+
+## 19. Advanced rendering integration
+
+Implement compatible rendering features where technically appropriate:
+
+- HDR emission.
+- Bloom integration.
+- Depth-aware effects.
+- Soft particles.
+- Transparent sorting.
+- Screen-space distortion.
+- Selective rendering.
+- Holographic clipping.
+- X-ray rendering.
+- Object outlines.
+- Thermal overlays.
+- Camera-dependent effects.
+- Shader-based volumetric approximations.
+- Decal integration.
+- Renderer feature integration.
+- Render Graph compatibility.
+- GPU instancing where supported.
+- SRP Batcher compatibility where practical.
+
+Do not replace the existing URP configuration without explicit justification.
+
+Provide optional setup tools for required renderer features.
+
+Avoid renderer features that unnecessarily increase rendering cost across every scene.
+
+---
+
+## 20. Automatic electrical and gameplay integration
+
+Create dedicated adapters such as:
+
+- SparkElectricalVFXBridge
+- SparkCircuitVFXBridge
+- SparkWireVFXBridge
+- SparkComponentVFXBridge
+- SparkTerminalVFXBridge
+- SparkMeasurementVFXBridge
+- SparkScannerVFXBridge
+- SparkBurnVFXBridge
+- SparkInteractionVFXBridge
+- SparkLevelVFXBridge
+- SparkEconomyVFXBridge
+- SparkAIVFXBridge
+- SparkTeachingVFXBridge
+- SparkCharacterVFXBridge
+- SparkWorldVFXBridge
+
+Subscribe to existing authoritative events and verified data sources.
+
+Map those events to configurable visual effects.
+
+Support automatic component registration and unregistration.
+
+Avoid repeated runtime scene searches.
+
+Never modify circuit connectivity, electrical state, player progression or AI reasoning from the VFX framework.
+
+Correctly handle scene unloading, level restarting, destroyed objects, cancelled interactions and disabled components.
+
+---
+
+## 21. Advanced VFX quality and performance management
+
+Create a scalable quality architecture with the following profiles:
+
+- Mobile Low.
+- Mobile Medium.
+- Mobile High.
+- Desktop Low.
+- Desktop Medium.
+- Desktop High.
+- Desktop Ultra.
+- Cinematic.
+- Custom.
+
+Quality profiles must control:
+
+- Particle count.
+- Particle capacity.
+- Spawn rate.
+- Effect lifetime.
+- Simulation frequency.
+- Texture resolution.
+- Shader complexity.
+- Distortion.
+- Bloom intensity.
+- Transparency complexity.
+- Environmental density.
+- GPU effect availability.
+- Effect distance.
+- Maximum concurrent effects.
+- LOD.
+- Dynamic quality scaling.
+
+Implement:
+
+- Object pooling.
+- Effect reuse.
+- Allocation-conscious runtime code.
+- Cached shader property IDs.
+- MaterialPropertyBlock usage where compatible.
+- Frustum culling.
+- Distance culling.
+- Visibility-aware simulation.
+- Automatic effect budgeting.
+- Priority-based effect allocation.
+- Graceful degradation.
+- Platform capability detection.
+- CPU fallback systems.
+- Memory budget tracking.
+- Overdraw reduction.
+
+Target stable gameplay on supported mobile devices and high-quality desktop rendering.
+
+Treat 60 FPS and higher performance targets as profiling objectives, not untested guarantees.
+
+Critical gameplay feedback must remain visible even at the lowest quality settings.
+
+---
+
+## 22. Advanced VFX editor suite
+
+Create a professional Unity Editor application:
+
+**Tools > Project Spark > AAA VFX Studio**
+
+Include modules for:
+
+- VFX Dashboard.
+- VFX Library.
+- Live Preview.
+- Shader Browser.
+- Material Browser.
+- VFX Graph Browser.
+- Effect Profile Designer.
+- Electrical Effect Designer.
+- Wire Effect Designer.
+- Hologram Designer.
+- Component Effect Designer.
+- AI Effect Designer.
+- Teaching Effect Designer.
+- Environment Designer.
+- Particle Budget Manager.
+- Quality Profile Editor.
+- World Profile Editor.
+- Effect Sequence Editor.
+- Event Binding Editor.
+- Texture Generator.
+- Material Generator.
+- Prefab Generator.
+- Dependency Auditor.
+- Missing Reference Detector.
+- Shader Compatibility Validator.
+- VFX Graph Validator.
+- Performance Analyzer.
+- Integration Wizard.
+- Scene Setup Wizard.
+- Package Health Report.
+
+The editor must support:
+
+- Search.
+- Filtering.
+- Categories.
+- Thumbnail previews.
+- Parameter editing.
+- Instant preview.
+- Play and stop.
+- Restart.
+- Looping.
+- Timeline scrubbing where practical.
+- Quality comparison.
+- Undo and redo.
+- Batch configuration.
+- Validation.
+- Safe asset generation.
+- Non-destructive updates.
+- Automatic prefab creation.
+
+Provide clear instructions and tooltips for every major setting.
+
+---
+
+## 23. Automatic setup and installation
+
+Create an intelligent installation and configuration wizard.
+
+The wizard must:
+
+1. Detect the current Project Spark installation.
+2. Detect Unity and URP versions.
+3. Detect installed package dependencies.
+4. Validate required APIs.
+5. Detect existing VFX implementations.
+6. Detect existing compatible materials and shaders.
+7. Generate missing profiles.
+8. Configure required prefabs.
+9. Configure safe default quality settings.
+10. Register compatible gameplay adapters.
+11. Configure scene-level VFX services.
+12. Validate all references.
+13. Produce an installation report.
+
+Include separate actions for:
+
+- Analyze Project.
+- Install Framework.
+- Generate Default Assets.
+- Configure Current Scene.
+- Configure All Compatible Components.
+- Build VFX Library.
+- Create Demo Scene.
+- Validate Package.
+- Repair Missing References.
+
+Do not silently overwrite user-created assets or existing project configurations.
+
+---
+
+## 24. Required package folder structure
+
+Create a clean, organized package resembling:
+
+ProjectSpark/UniversalVFX/
+- Runtime/
+  - Core/
+  - Events/
+  - Pooling/
+  - Profiles/
+  - Quality/
+  - Rendering/
+  - Electrical/
+  - Components/
+  - Wires/
+  - Thermal/
+  - Holographic/
+  - Measurement/
+  - Interaction/
+  - AI/
+  - Teaching/
+  - Environment/
+  - Integration/
+  - Diagnostics/
+- Editor/
+  - Studio/
+  - Designers/
+  - Generators/
+  - Validators/
+  - Installation/
+  - Preview/
+- ShaderGraphs/
+  - Master/
+  - Electrical/
+  - Holographic/
+  - Thermal/
+  - AI/
+  - UI/
+  - Environment/
+  - SubGraphs/
+- VFXGraphs/
+  - Electrical/
+  - Components/
+  - Thermal/
+  - Holographic/
+  - AI/
+  - Teaching/
+  - Environment/
+  - Gameplay/
+- Shaders/
+- Materials/
+- Textures/
+- Flipbooks/
+- Meshes/
+- Prefabs/
+- Profiles/
+- Resources/
+- Rendering/
+- Samples/
+- Tests/
+  - EditMode/
+  - PlayMode/
+- Documentation/
+
+Include valid assembly definitions where compatible with the existing architecture.
+
+Avoid circular assembly references and references to inaccessible default assemblies.
+
+---
+
+## 25. Complete demonstration and testing scenes
+
+Create functional scenes for:
+
+1. Master VFX Showcase.
+2. Electrical Effects Laboratory.
+3. Electronic Components Laboratory.
+4. Advanced Wire Effects Laboratory.
+5. Thermal and Damage Laboratory.
+6. Holographic Scanner Laboratory.
+7. AI Character VFX Laboratory.
+8. Visual Teaching Laboratory.
+9. Environmental VFX Showcase.
+10. Gameplay Interaction Showcase.
+11. Mobile Performance Test.
+12. Desktop Performance Stress Test.
+
+Include interactive controls for changing voltage, current, effect intensity, quality level, scan speed, operational state and other relevant parameters.
+
+Demo controls must not bypass production electrical authorities.
+
+Use isolated test fixtures for synthetic values.
+
+---
+
+## 26. Production quality requirements
+
+All delivered implementations must be:
+
+- Modular.
+- Maintainable.
+- Extensible.
+- Inspector-friendly.
+- Data-driven.
+- Performance-conscious.
+- Properly namespaced.
+- Compatible with existing functionality.
+- Safe across scene changes.
+- Resistant to invalid or missing references.
+- Documented.
+- Configurable without code modifications.
+
+Do not include:
+
+- Pseudocode.
+- Placeholder implementations.
+- Empty method bodies.
+- Fake Shader Graph files.
+- Fake VFX Graph files.
+- Invalid serialized assets.
+- Missing materials.
+- Missing textures.
+- Broken asset references.
+- Unresolved dependencies.
+- Duplicate classes.
+- Invented Unity APIs.
+- Unnecessary third-party dependencies.
+- Hard-coded scene-specific assumptions.
+- Unverified claims of successful compilation.
+
+---
+
+## 27. Mandatory validation and testing
+
+Perform validation for:
+
+- C# compilation.
+- Namespace conflicts.
+- Assembly definition compatibility.
+- Shader compilation.
+- Shader Graph asset import.
+- VFX Graph asset import.
+- Material references.
+- Texture references.
+- Prefab references.
+- Asset GUID integrity.
+- Event subscription cleanup.
+- Pooling correctness.
+- Scene switching.
+- Level switching.
+- Repeated level restart.
+- Missing references.
+- Disabled objects.
+- Destroyed objects.
+- Repeated effect triggering.
+- Electrical state synchronization.
+- Quality switching.
+- GPU capability detection.
+- CPU fallback behavior.
+- URP rendering compatibility.
+- Mobile compatibility.
+- Memory allocation.
+- Performance under load.
+
+If Unity Editor access is unavailable, clearly identify which tests could not be executed.
+
+Provide a reproducible Unity validation procedure.
+
+---
+
+## 28. Final deliverables
+
+Deliver a complete downloadable package:
+
+**ProjectSpark_AAA_UniversalVFX_Complete.zip**
+
+Include:
+
+- Complete C# runtime source.
+- Complete Editor tools.
+- Actual editable Shader Graph assets.
+- Actual editable Shader Graph subgraphs.
+- Actual editable Visual Effect Graph assets.
+- ShaderLab and HLSL shaders where appropriate.
+- Configured Unity materials.
+- Textures.
+- Flipbooks.
+- Procedural meshes.
+- Effect prefabs.
+- ScriptableObject profiles.
+- World profiles.
+- Quality profiles.
+- Rendering integrations.
+- Gameplay integration adapters.
+- AI integration adapters.
+- Teaching integration adapters.
+- Installation wizard.
+- Demonstration scenes.
+- Automated tests.
+- Unity `.meta` files and stable asset GUIDs.
+- Dependency documentation.
+- Installation guide.
+- Architecture documentation.
+- Complete API documentation.
+- Effect library catalog.
+- Shader property documentation.
+- VFX Graph parameter documentation.
+- Optimization guide.
+- Integration guide.
+- Validation report.
+- Known limitations.
+- Changelog.
+
+Also provide a `.unitypackage` if a working Unity Editor environment is available to create and validate it.
+
+If version-specific Shader Graph or VFX Graph serialization cannot be reliably generated externally, implement a compatible Unity Editor asset generation pipeline using verified APIs and provide the generated assets after actual execution.
+
+Never disguise a template, placeholder, or untested generator as a completed imported asset.
+
+---
+
+## 29. Development execution strategy
+
+Execute the implementation in controlled stages:
+
+- Stage 1: Existing architecture audit.
+- Stage 2: VFX core framework.
+- Stage 3: Master shaders and subgraphs.
+- Stage 4: Electrical and wire VFX.
+- Stage 5: Component and thermal VFX.
+- Stage 6: Holographic and scanning VFX.
+- Stage 7: Gameplay and tool VFX.
+- Stage 8: AI character and teaching VFX.
+- Stage 9: Environmental and world VFX.
+- Stage 10: Material and texture production.
+- Stage 11: Advanced editor suite.
+- Stage 12: Automatic integration.
+- Stage 13: Quality and platform optimization.
+- Stage 14: Demonstration scenes.
+- Stage 15: Validation and final packaging.
+
+Each stage must build upon the existing framework without introducing unnecessary duplicate systems.
+
+Maintain a complete implementation inventory and report any incomplete assets honestly.
+
+Do not stop after presenting an architecture proposal.
+
+Implement the actual package.
+
+---
+
+## 30. Final directive
+
+The goal is not a basic particle collection.
+
+The goal is to create an extraordinary, unified, intelligent, physically inspired and production-grade AAA visual effects ecosystem for Project Spark.
+
+Every effect must be visually exceptional, reusable, configurable, context-aware and seamlessly integrated with the project's existing architecture.
+
+The finished system must support the entire current game and provide the foundation for all future worlds, levels, devices, educational experiences, environments and gameplay mechanics.
+
+Prioritize visual quality, electrical accuracy, system reliability, extensibility and rendering performance equally.
+
+Generate the complete working framework and all required assets, not merely tutorials, screenshots, sample code or conceptual designs.

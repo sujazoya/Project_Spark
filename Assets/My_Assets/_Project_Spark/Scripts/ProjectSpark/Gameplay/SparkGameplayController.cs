@@ -89,6 +89,12 @@ namespace ProjectSpark.Gameplay
             }
         }
         private bool pointerOverUI;
+#if !(UNITY_ANDROID && !UNITY_EDITOR)
+        // Reuse scratch state: only raycast when a Select Tool press is processed.
+        private readonly System.Collections.Generic.List<RaycastResult> selectionUiHits = new();
+        private PointerEventData selectionUiEvent;
+        private EventSystem selectionUiOwner;
+#endif
         
 
         public event Action<SparkTargetHit?> TargetChanged;
@@ -365,6 +371,15 @@ private void Update()
             // require a SparkElectronicObject hit from the electrical pipeline.
             if (tool.ToolType == SparkToolType.Select)
             {
+#if !(UNITY_ANDROID && !UNITY_EDITOR)
+                // InputAction.started can arrive before EventSystem/Update refreshes hover.
+                // Prevent a UI click from reaching the world selection raycast.
+                if (blockWorldInputOverUI && IsSelectionPressOverUI())
+                {
+                    Debug.Log("[Spark Selection] UI press blocked before world selection.");
+                    return;
+                }
+#endif
                 var selection = tool.GetComponentInParent<SparkSelectionController>();
                 if (selection == null) selection = FindFirstObjectByType<SparkSelectionController>();
                 if (selection == null || !selection.isActiveAndEnabled)
@@ -676,6 +691,38 @@ private void Update()
                 Screen.height * 0.5f);
 #endif
         }
+
+#if !(UNITY_ANDROID && !UNITY_EDITOR)
+        private bool IsSelectionPressOverUI()
+        {
+            if (ProjectSpark.UIManagement.SparkUIMonitorDashboard.IsConsoleVisible) return true;
+            Vector2 point = ReadPointerPosition();
+            if (interactionCamera != null &&
+                interactionCamera.TryGetComponent<ProjectSpark.Cameras.SparkGameCameraRig>(out var rig) &&
+                rig.IsPointerOverViewControls(point)) return true;
+            var events = EventSystem.current;
+            if (!events) events = eventSystem;
+            if (!events || !events.isActiveAndEnabled) return false;
+            if (selectionUiOwner != events || selectionUiEvent == null)
+            {
+                selectionUiOwner = events;
+                selectionUiEvent = new PointerEventData(events);
+            }
+            selectionUiEvent.Reset();
+            selectionUiEvent.position = point;
+            selectionUiEvent.button = PointerEventData.InputButton.Left;
+            selectionUiHits.Clear();
+            try
+            {
+                events.RaycastAll(selectionUiEvent, selectionUiHits);
+                for (int i = 0; i < selectionUiHits.Count; i++)
+                    if (selectionUiHits[i].module is UnityEngine.UI.GraphicRaycaster)
+                        return true;
+                return false;
+            }
+            finally { selectionUiHits.Clear(); }
+        }
+#endif
 
         private bool IsPointerOverUI()
         {

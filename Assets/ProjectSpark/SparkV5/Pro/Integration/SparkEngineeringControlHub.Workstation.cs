@@ -115,6 +115,63 @@ namespace ProjectSpark.SparkV5.Pro
 
     public sealed partial class SparkEngineeringControlHub
     {
+        // Evidence refresh is restricted to an already completed, reviewed Level 21
+        // workstation. Never declare completion from an old event or bypass the solver.
+        private int workstationEvidenceOperation = -1;
+        private int workstationEvidenceTopology = -1;
+        private Transform workstationEvidenceRoot;
+        private Plan workstationEvidencePlan;
+
+        private bool Level21ReadbackContext(Plan plan, LevelGamePlayManager manager,
+            Transform root, int topology)
+        {
+            if (!isActiveAndEnabled || cancelRequested || mode != OperatingMode.Auto ||
+                !plan || plan.LevelNumber != 21 || !plan.WorkstationProcedure ||
+                !manager || !manager.IsCompleted || !root || SignalWireBuilder.AnyWireDrawing ||
+                !GetContext(out var live, out var level, out _) || live != manager ||
+                level.Layout.transform != root || !manager.CircuitSystem ||
+                manager.CircuitSystem.TopologyVersion != topology ||
+                !plan.MatchesReviewedLayout(level.Definition, manager.LayoutLoader.ActiveSourcePrefab, out _) ||
+                manager.SceneBindings != level.Layout.SceneBindings ||
+                manager.SourceShorted || manager.TargetShorted || manager.Overloaded ||
+                !SparkWorkstationConstruction.MatchesWires(21, plan.Wires)) return false;
+            var bindings = level.Layout.SceneBindings;
+            if (!bindings.TryGetComponent("PowerSupply_01", out var power) ||
+                power is not SparkPowerSupply supply || !supply.IsOutputActive ||
+                !supply.transform.IsChildOf(root)) return false;
+            foreach (var pair in plan.Wires)
+                if (!bindings.TryGetTerminal(pair.fromId, out var a) ||
+                    !bindings.TryGetTerminal(pair.toId, out var b) || !a || !b ||
+                    !manager.CircuitSystem.HasConnectionBetween(a, b)) return false;
+            return true;
+        }
+
+        private bool RefreshLevel21Readback(Plan plan, LevelGamePlayManager manager,
+            Transform root, int topology)
+        {
+            if (!Level21ReadbackContext(plan, manager, root, topology)) return false;
+            if (manager.HasCurrentElectricalEvaluation) return true;
+            var solver = manager.ElectricalSolver;
+            if (!solver || solver.IsSolving || solver.IsDirty || solver.LatestSolveResult == null ||
+                solver.CompletedSolveRevision <= manager.LastEvaluatedSolveRevision) return false;
+            int previous = manager.LastEvaluatedSolveRevision;
+            // Evaluate the already published clean solve via the authoritative evaluator.
+            // The manager's normal completion latch prevents duplicate rewards/events.
+            manager.EvaluateNow();
+            Debug.Log($"[V30.4.9.1] Level 21 completed readback: evaluated {previous} -> {manager.LastEvaluatedSolveRevision}; " +
+                $"solver {solver.CompletedSolveRevision}; current {manager.HasCurrentElectricalEvaluation}; " +
+                $"objectives {manager.SatisfiedTargetCount}/{manager.ActiveTargetCount}.", this);
+            return Level21ReadbackContext(plan, manager, root, topology) && manager.HasCurrentElectricalEvaluation;
+        }
+
+        internal bool RefreshCompletedWorkstationReadback(Plan plan, LevelGamePlayManager manager)
+        {
+            if (phase != ExecutionPhase.Completed || IsExecuting ||
+                workstationEvidenceOperation != WiringOperationRevision ||
+                workstationEvidencePlan != plan || !workstationEvidenceRoot) return false;
+            return RefreshLevel21Readback(plan, manager, workstationEvidenceRoot, workstationEvidenceTopology);
+        }
+
         private string StartWorkstation(Plan plan, LevelGamePlayManager manager, SparkAILevelContext level)
         {
             if (!plan.MatchesReviewedLayout(level.Definition, manager.LayoutLoader.ActiveSourcePrefab, out string reason))
@@ -179,6 +236,9 @@ namespace ProjectSpark.SparkV5.Pro
                 installs.Add((spec, target, stock, pickup));
             }
 
+            workstationEvidenceOperation = workstationEvidenceTopology = -1;
+            workstationEvidenceRoot = null;
+            workstationEvidencePlan = null;
             ClearPending();
             cancelRequested = pauseRequested = false;
             completedSteps = 0;
@@ -256,22 +316,47 @@ namespace ProjectSpark.SparkV5.Pro
                 if (!replacementEnergized)
                 { FinishFailure("Native workstation power was rejected. " + problem); yield break; }
                 deadline = Time.realtimeSinceStartup + 14f;
+                float refreshAfter = 0f;
                 while (ReplacementValid(false) && supply.IsOutputActive && topology == activeCircuit.TopologyVersion &&
                     Time.realtimeSinceStartup < deadline)
                 {
+                    if (plan.LevelNumber == 21 && manager.IsCompleted && !manager.HasCurrentElectricalEvaluation &&
+                        Time.realtimeSinceStartup >= refreshAfter)
+                    {
+                        refreshAfter = Time.realtimeSinceStartup + .25f;
+                        RefreshLevel21Readback(plan, manager, activeRoot, topology);
+                        if (!ReplacementValid(false) || !supply.IsOutputActive || topology != activeCircuit.TopologyVersion)
+                            break;
+                    }
                     if (manager.HasCurrentElectricalEvaluation && manager.LastEvaluatedSolveRevision > priorSolve)
                     {
                         if (manager.SourceShorted || manager.TargetShorted || manager.Overloaded) break;
                         if (manager.IsCompleted && manager.SatisfiedTargetCount == manager.ActiveTargetCount)
                         {
                             completedSteps++;
+                            if (plan.LevelNumber == 21)
+                            {
+                                workstationEvidenceOperation = WiringOperationRevision;
+                                workstationEvidenceTopology = topology;
+                                workstationEvidenceRoot = activeRoot;
+                                workstationEvidencePlan = plan;
+                            }
                             FinishSuccess($"Reviewed workstation verified by the official evaluator at {manager.SatisfiedTargetCount}/{manager.ActiveTargetCount}.");
                             yield break;
                         }
                     }
                     yield return null;
                 }
-                FinishFailure("Native workstation power did not produce fresh official completion.");
+                var finalSolver = manager ? manager.ElectricalSolver : null;
+                string readback = manager ? $"level={manager.ActiveLevel?.LevelNumber}; completed={manager.IsCompleted}; " +
+                    $"current={manager.HasCurrentElectricalEvaluation}; evaluated={manager.LastEvaluatedSolveRevision}; " +
+                    $"objectives={manager.SatisfiedTargetCount}/{manager.ActiveTargetCount}; " +
+                    $"shorts={manager.SourceShorted}/{manager.TargetShorted}; overload={manager.Overloaded}" : "manager missing";
+                string solveState = finalSolver ? $"solve={finalSolver.CompletedSolveRevision}; dirty={finalSolver.IsDirty}; " +
+                    $"solving={finalSolver.IsSolving}; result={finalSolver.LatestSolveResult != null}" : "solver missing";
+                FinishFailure("Native workstation power did not produce fresh official completion. " + readback +
+                    $"; priorSolve={priorSolve}; {solveState}; topology={topology}/{(activeCircuit ? activeCircuit.TopologyVersion : -1)}; " +
+                    $"supplyActive={(supply && supply.IsOutputActive)}; contextValid={ReplacementValid(false)}.");
             }
 
             void SetWorkstationSupply(bool enabled, out string problem)

@@ -16,7 +16,7 @@ namespace ProjectSpark.SparkV5.Pro
     [DisallowMultipleComponent]
     public sealed partial class SparkSuperAbilityDirector : MonoBehaviour
     {
-        public static readonly string[] Commands = { "inspect mission", "preview wiring", "scan", "barrier", "swarm", "ascension", "reach", "retract", "takeoff", "fly", "land", "hover", "blueprint", "echo", "library", "zoom", "isolate", "reset view", "clear hologram", "auto on", "auto off", "assisted", "report", "status", "cancel", "inspect combo", "plan", "investigate", "history", "repeat", "electrical", "queue scan", "queue swarm", "queue investigate", "queue run", "queue status", "queue clear", "patrol", "deconstruct", "telekinesis preview", "manifest tool", "guardian", "memory", "memory save", "memory clear", "observe capture", "observe compare", "observe timeline", "observe watch", "observe clear", "mission audit", "predict resistor", "genesis series", "genesis parallel", "genesis divider", "genesis bridge", "genesis design", "genesis sweep", "genesis graph", "genesis audit", "genesis history", "genesis clear", "genesis self test", "genesis holo", "genesis demo", "genesis multiverse", "genesis save", "genesis load", "genesis forget", "infinity rc", "infinity rcdecay", "infinity rl", "infinity rldecay", "infinity diode", "infinity led", "infinity bjt", "infinity network", "infinity research", "infinity library", "infinity save", "infinity load", "infinity clear", "infinity self test", "trans ac", "trans step", "trans dc", "trans design", "trans fault open 1", "trans fault short 1", "trans research", "trans report", "trans mission", "trans save", "trans load", "trans forget", "trans self test", "motion plan", "motion right", "motion left", "motion auto", "motion dual", "motion status", "motion history", "motion cancel", "motion assembly preview", "motion assembly start", "overlord plan", "overlord add", "overlord remove", "overlord clear", "overlord run", "overlord auto", "overlord recall", "overlord status", "overlord report", "phoenix selected", "phoenix auto", "phoenix graph", "phoenix report", "phoenix plan", "phoenix verify", "phoenix history", "phoenix clear", "phoenix repair preview", "phoenix self test", "phoenix guardian", "creator divider", "creator led", "creator lowpass", "creator highpass", "creator auto", "creator compare", "creator pick 1", "creator pick 2", "creator pick 3", "creator verify", "creator transfer", "creator inventory", "creator report", "creator save", "creator load", "creator forget", "creator clear", "creator self test", "fusion phantom", "fusion apollo", "fusion atlas", "fusion prometheus", "fusion phoenix", "fusion aegis", "fusion auto survey", "fusion auto diagnose", "fusion auto reach", "fusion auto design", "fusion auto recover", "fusion auto safety", "fusion plan", "fusion status", "fusion history", "fusion cancel", "fusion self test", "field native plan", "field native approve", "field native status", "field native cancel", "field plan", "field open", "field add", "field next", "field lift", "field lower", "field left", "field right", "field forward", "field back", "field rotate", "field hold", "field release", "field auto", "field halt", "field status", "field close", "field self test", "chronos plan", "chronos freeze", "chronos resume", "chronos capture", "chronos record", "chronos stop record", "chronos rewind", "chronos forward", "chronos first", "chronos last", "chronos replay", "chronos reverse", "chronos pause", "chronos compare", "chronos trail", "chronos status", "chronos clear", "chronos self test", "chronos lab demo", "chronos lab capture", "chronos lab half", "chronos lab double", "chronos lab off", "chronos lab resistor double", "chronos lab undo", "chronos lab redo", "chronos lab baseline", "chronos lab compare", "chronos lab status", "chronos lab clear", "chronos lab self test", "spectrum plan", "spectrum xray", "spectrum layers", "spectrum voltage", "spectrum current", "spectrum power", "spectrum thermal", "spectrum thermal setup", "spectrum dna", "spectrum auto", "spectrum survey", "spectrum capture", "spectrum report", "spectrum compare", "spectrum status", "spectrum clear", "spectrum cancel", "spectrum self test", "matrix plan", "matrix capture", "matrix import", "matrix demo", "matrix fork", "matrix pick 1", "matrix pick 2", "matrix pick 3", "matrix source", "matrix resistor", "matrix solve", "matrix auto", "matrix compare", "matrix report", "matrix transfer", "matrix holo", "matrix cancel", "matrix clear", "matrix self test", "sentinel plan", "sentinel baseline", "sentinel selected", "sentinel scan", "sentinel auto", "sentinel stop", "sentinel guard on", "sentinel guard off", "sentinel zone add", "sentinel zone clear", "sentinel zone show", "sentinel threshold", "sentinel interval", "sentinel report", "sentinel history", "sentinel status", "sentinel clear", "sentinel self test", "sentinel acknowledge", "sentinel patrol", "sentinel physical plan", "sentinel physical approve", "sentinel physical status", "sentinel physical cancel", "forge plan", "forge inventory", "forge tools", "forge inspect", "forge manual", "forge assisted", "forge auto mode", "forge suggest", "forge approve", "forge auto", "forge pause", "forge resume", "forge cancel", "forge status", "forge history", "forge verify", "forge clear", "forge recover", "forge repair preview", "forge self test", "warp plan", "warp preview", "warp selected", "warp auto", "warp execute", "warp bookmark", "warp return", "warp land", "warp hover", "warp status", "warp history", "warp clear", "warp cancel", "warp self test", "warp portal", "warp height", "generator plan", "generator capture", "generator import", "generator matrix", "generator demo", "generator manifest", "generator auto", "generator next", "generator back", "generator assemble", "generator disassemble", "generator pause", "generator resume", "generator status", "generator report", "generator cancel", "generator clear", "generator self test", "prime plan", "prime goal", "prime goal diagnose", "prime goal experiment", "prime goal demonstrate", "prime goal design lowpass 1000", "prime add", "prime remove", "prime start", "prime next", "prime run", "prime pause", "prime resume", "prime recommend", "prime status", "prime report", "prime history", "prime export", "prime reconstruct", "prime cancel", "prime clear", "prime forget", "prime self test", "absolute plan", "absolute catalog", "absolute check", "absolute manual", "absolute assisted", "absolute automatic", "absolute recommend", "absolute add", "absolute remove", "absolute next", "absolute run", "absolute pause", "absolute resume", "absolute status", "absolute history", "absolute recover", "absolute cancel", "absolute stop all", "absolute clear", "absolute forget", "absolute self test" };
+        public static readonly string[] Commands = { "inspect mission", "preview wiring", "scan", "barrier", "swarm", "ascension", "reach", "retract", "takeoff", "fly", "land", "hover", "blueprint", "echo", "library", "zoom", "isolate", "reset view", "clear hologram", "auto on", "auto off", "assisted", "report", "status", "cancel", "inspect combo", "plan", "investigate", "history", "repeat", "electrical", "queue scan", "queue swarm", "queue investigate", "queue run", "queue status", "queue clear", "patrol", "deconstruct", "telekinesis preview", "manifest tool", "guardian", "memory", "memory save", "memory clear", "observe capture", "observe compare", "observe timeline", "observe watch", "observe clear", "mission audit", "predict resistor", "genesis series", "genesis parallel", "genesis divider", "genesis bridge", "genesis design", "genesis sweep", "genesis graph", "genesis audit", "genesis history", "genesis clear", "genesis self test", "genesis holo", "genesis demo", "genesis multiverse", "genesis save", "genesis load", "genesis forget", "infinity rc", "infinity rcdecay", "infinity rl", "infinity rldecay", "infinity diode", "infinity led", "infinity bjt", "infinity network", "infinity research", "infinity library", "infinity save", "infinity load", "infinity clear", "infinity self test", "trans ac", "trans step", "trans dc", "trans design", "trans fault open 1", "trans fault short 1", "trans research", "trans report", "trans mission", "trans save", "trans load", "trans forget", "trans self test", "motion plan", "motion right", "motion left", "motion auto", "motion dual", "motion status", "motion history", "motion cancel", "motion assembly preview", "motion assembly start", "overlord plan", "overlord add", "overlord remove", "overlord clear", "overlord run", "overlord auto", "overlord recall", "overlord status", "overlord report", "phoenix selected", "phoenix auto", "phoenix graph", "phoenix report", "phoenix plan", "phoenix verify", "phoenix history", "phoenix clear", "phoenix repair preview", "phoenix self test", "phoenix guardian", "creator divider", "creator led", "creator lowpass", "creator highpass", "creator auto", "creator compare", "creator pick 1", "creator pick 2", "creator pick 3", "creator verify", "creator transfer", "creator inventory", "creator report", "creator save", "creator load", "creator forget", "creator clear", "creator self test", "fusion phantom", "fusion apollo", "fusion atlas", "fusion prometheus", "fusion phoenix", "fusion aegis", "fusion auto survey", "fusion auto diagnose", "fusion auto reach", "fusion auto design", "fusion auto recover", "fusion auto safety", "fusion plan", "fusion status", "fusion history", "fusion cancel", "fusion self test", "field native plan", "field native approve", "field native status", "field native cancel", "field plan", "field open", "field add", "field next", "field lift", "field lower", "field left", "field right", "field forward", "field back", "field rotate", "field hold", "field release", "field auto", "field halt", "field status", "field close", "field self test", "chronos plan", "chronos freeze", "chronos resume", "chronos capture", "chronos record", "chronos stop record", "chronos rewind", "chronos forward", "chronos first", "chronos last", "chronos replay", "chronos reverse", "chronos pause", "chronos compare", "chronos trail", "chronos status", "chronos clear", "chronos self test", "chronos lab demo", "chronos lab capture", "chronos lab half", "chronos lab double", "chronos lab off", "chronos lab resistor double", "chronos lab undo", "chronos lab redo", "chronos lab baseline", "chronos lab compare", "chronos lab status", "chronos lab clear", "chronos lab self test", "spectrum plan", "spectrum xray", "spectrum layers", "spectrum voltage", "spectrum current", "spectrum power", "spectrum thermal", "spectrum thermal setup", "spectrum dna", "spectrum auto", "spectrum survey", "spectrum capture", "spectrum report", "spectrum compare", "spectrum status", "spectrum clear", "spectrum cancel", "spectrum self test", "matrix plan", "matrix capture", "matrix import", "matrix demo", "matrix fork", "matrix pick 1", "matrix pick 2", "matrix pick 3", "matrix source", "matrix resistor", "matrix solve", "matrix auto", "matrix compare", "matrix report", "matrix transfer", "matrix holo", "matrix cancel", "matrix clear", "matrix self test", "sentinel plan", "sentinel baseline", "sentinel selected", "sentinel scan", "sentinel auto", "sentinel stop", "sentinel guard on", "sentinel guard off", "sentinel zone add", "sentinel zone clear", "sentinel zone show", "sentinel threshold", "sentinel interval", "sentinel report", "sentinel history", "sentinel status", "sentinel clear", "sentinel self test", "sentinel acknowledge", "sentinel patrol", "sentinel physical plan", "sentinel physical approve", "sentinel physical status", "sentinel physical cancel", "forge plan", "forge inventory", "forge tools", "forge inspect", "forge manual", "forge assisted", "forge auto mode", "forge suggest", "forge approve", "forge auto", "forge pause", "forge resume", "forge cancel", "forge status", "forge history", "forge verify", "forge clear", "forge recover", "forge repair preview", "forge self test", "warp plan", "warp preview", "warp selected", "warp auto", "warp execute", "warp bookmark", "warp return", "warp land", "warp hover", "warp status", "warp history", "warp clear", "warp cancel", "warp self test", "warp portal", "warp height", "generator plan", "generator capture", "generator import", "generator matrix", "generator demo", "generator manifest", "generator auto", "generator next", "generator back", "generator assemble", "generator disassemble", "generator pause", "generator resume", "generator status", "generator report", "generator cancel", "generator clear", "generator self test", "prime plan", "prime goal", "prime goal diagnose", "prime goal experiment", "prime goal demonstrate", "prime goal design lowpass 1000", "prime add", "prime remove", "prime start", "prime next", "prime run", "prime pause", "prime resume", "prime recommend", "prime status", "prime report", "prime history", "prime export", "prime reconstruct", "prime cancel", "prime clear", "prime forget", "prime self test", "absolute plan", "absolute catalog", "absolute check", "absolute manual", "absolute assisted", "absolute automatic", "absolute recommend", "absolute add", "absolute remove", "absolute next", "absolute run", "absolute pause", "absolute resume", "absolute status", "absolute history", "absolute recover", "absolute cancel", "absolute stop all", "absolute clear", "absolute forget", "absolute native plan", "absolute native approve", "absolute native status", "absolute native cancel", "absolute self test", "context status", "context objectives", "context selection", "context operations", "context readiness", "context self test", "intent help", "intent self test", "selection self test", "workflow inspect", "workflow construct", "workflow next", "workflow status", "workflow clear", "workflow self test", "recovery status", "recovery inspect", "recovery construct", "recovery self test", "supervisor status", "supervisor inspect", "supervisor construct", "supervisor next", "supervisor run inspect", "supervisor run construct", "supervisor history", "supervisor self test" };
         [SerializeField] bool automatic;
         [SerializeField, Range(1,30)] float effectSeconds = 8;
         [SerializeField] Material effectMaterial;
@@ -186,6 +186,8 @@ namespace ProjectSpark.SparkV5.Pro
         public string OmniscienceSelection { get { var t = Selected(); return t ? t.name : "None"; } }
         public int OmniscienceCount => executive && !executive.ExamMode && ObservationContext(out var m,out var layout) && ObservationScope(m,layout) ? observations.Count : 0;
         public string OmegaBlocker(string command) {
+            if(IntelligenceIntentCommand(command))return IntelligenceContextBlocker();
+            if(IntelligenceContextCommand(command))return IntelligenceContextBlocker();
             if(SentinelPhysicalActive&&!SentinelPhysicalAllowedCommand(command))return "SENTINEL physical patrol owns native flight; cancel or wait.";
             if(NativeFieldCommand(command))return NativeFieldBlocker(command);
             if(NativeFieldActive)return command is "cancel" or "status" ? "" : "Native TELEKINETIC stock operation owns Spark.";
@@ -854,6 +856,524 @@ namespace ProjectSpark.SparkV5.Pro
                 return "GENESIS numerical self-test "+passed+"/6 | series "+a+" | parallel "+b+" | balanced bridge "+c+" | unbalanced bridge "+d+" | zero source "+e+" | negative source "+f+". No native circuit modified.";
             }
         }
+        // V30.5.1: on-demand, read-only intelligence. Never dispatches physical actions.
+        static bool IntelligenceContextCommand(string c) => c is "context status" or "context objectives" or "context selection" or "context operations" or "context readiness" or "context self test";
+        internal static bool IntelligenceContextAsk(SparkProExecutive source, string q, out string answer) {
+            answer=null;
+            if(!source || string.IsNullOrEmpty(q))return false;
+            const string prefix="spark ability ";
+            if(!q.StartsWith(prefix,StringComparison.Ordinal))return false;
+            string c=q.Substring(prefix.Length);
+            if(!IntelligenceContextCommand(c))return false;
+            if(source.ExamMode){answer="Independent examination is active. Context intelligence is restricted.";return true;}
+            var director=source.GetComponent<SparkSuperAbilityDirector>();
+            answer=director?director.IntelligenceContextExecute(c):"Context intelligence unavailable: existing ability director not bound.";
+            return true;
+        }
+        string IntelligenceContextBlocker() {
+            if(!executive || !executive.isActiveAndEnabled || !isActiveAndEnabled)return "Context intelligence unavailable: inactive AI.";
+            if(executive.ExamMode)return "Independent examination is active. Context intelligence is restricted.";
+            return "";
+        }
+        static string IntelligenceEvidenceState(bool matching, bool solverCurrent, bool evaluatorCurrent) {
+            if(!matching)return "NO MATCHING LAYOUT";
+            if(!solverCurrent)return "SOLVE UNAVAILABLE OR STALE";
+            if(!evaluatorCurrent)return "EVALUATION UNAVAILABLE OR STALE";
+            return "CURRENT";
+        }
+        string IntelligenceOperations() {
+            var b=new System.Text.StringBuilder("Native operation observations (read-only; not an authorization).\n");
+            b.Append("Engineering: ").Append(hub ? (hub.isActiveAndEnabled ? $"{hub.Mode} / {hub.Phase}; executing={hub.IsExecuting}; steps={hub.CompletedSteps}/{hub.TotalSteps}; operation={hub.WiringOperationRevision}" : "disabled") : "unavailable");
+            b.Append("\nNative busy: ").Append(NativeBusy).Append(" | Safety warning: ").Append(executive.SuperAbilityWarning);
+            b.Append("\nArms: ").Append(arms&&arms.isActiveAndEnabled&&arms.IsBound?$"resting={arms.AreOriginalArmsResting}; active={arms.IsActive}":"unavailable or unbound");
+            b.Append("\nFlight: ").Append(flight&&flight.isActiveAndEnabled?flight.FlightStatus:"unavailable");
+            b.Append("\nActive ability indicators: ");
+            int n=0;
+            void Add(string name,bool busy){if(!busy)return;if(n++>0)b.Append(", ");b.Append(name);}
+            Add("ABSOLUTE",AbsoluteBusy);Add("PRIME",PrimeBusy);Add("FORGE",ForgeWatching);Add("GENERATOR projection",GeneratorActive);
+            Add("TELEKINETIC native",NativeFieldActive);Add("TELEKINETIC isolated",FieldBusy);Add("WARP",WarpActive);
+            Add("SENTINEL physical",SentinelPhysicalActive);Add("SENTINEL monitor",SentinelRunning);Add("QUANTUM MOTION",MotionBusy);
+            Add("FUSION",FusionBusy);Add("OVERLORD",OverlordActive);Add("visual operation",effect!=null);Add("inspection queue",queueRunner!=null);
+            if(n==0)b.Append("none of the listed indicators active");
+            return b.ToString();
+        }
+        string IntelligenceContextExecute(string c) {
+            string blocked=IntelligenceContextBlocker();if(blocked.Length!=0)return blocked;
+            if(c=="context operations")return IntelligenceOperations();
+            if(executive.SuperAbilityWarning)return "A current level safety warning is active. Follow official safety instructions first. Context observations do not authorize actions.";
+            if(c=="context self test") {
+                int passed=0;
+                for(int i=0;i<8;i++) {
+                    bool matchings=(i&4)!=0, solve=(i&2)!=0, eval=(i&1)!=0;
+                    string expected=i<4?"NO MATCHING LAYOUT":i<6?"SOLVE UNAVAILABLE OR STALE":i==6?"EVALUATION UNAVAILABLE OR STALE":"CURRENT";
+                    if(IntelligenceEvidenceState(matchings,solve,eval)==expected)passed++;
+                }
+                return $"CONTEXT policy self-test {passed}/8. Pure evidence-state truth table only; live binding and integration require separate tests.";
+            }
+            var m=executive.ActiveLevelManager;
+            var ctx=SparkAILevelContext.Capture(m);
+            bool matching=ctx.HasEvaluation&&ctx.Layout&&ctx.Layout.gameObject.activeInHierarchy;
+            if(!matching)return "CONTEXT: NO MATCHING LAYOUT. Load a campaign level with its matching official gameplay bindings. No live objective or electrical values claimed.";
+            var solver=m.ElectricalSolver;
+            bool solved=solver&&!solver.IsDirty&&!solver.IsSolving&&solver.LatestSolveResult!=null;
+            bool current=solved&&m.HasCurrentElectricalEvaluation;
+            int topology=m.CircuitSystem?m.CircuitSystem.TopologyVersion:-1;
+            string state=IntelligenceEvidenceState(matching,solved,current);
+            string header=$"CONTEXT | {SparkAILevelContext.Title(ctx.Definition)} | {m.RuntimeState}\nEvidence: {state}; topology={topology}; current solve={(solved?solver.CompletedSolveRevision.ToString():"unavailable")}; last evaluated={m.LastEvaluatedSolveRevision}.";
+            if(c=="context readiness")return header+"\n"+m.DescribeElectricalEvaluationReadiness()+"\n"+IntelligenceOperations()+"\nReadiness is observation only; existing native review and approval gates remain required.";
+            if(c=="context objectives") {
+                var b=new System.Text.StringBuilder(header);
+                b.Append("\nAuthored objectives: ").Append(ctx.Definition.TargetCount);
+                if(current)b.Append(" | Official current result: ").Append(m.SatisfiedTargetCount).Append('/').Append(m.ActiveTargetCount);
+                else b.Append(" | Current results unavailable; cached completion is not asserted.");
+                int count=0;
+                if(ctx.Definition.Targets!=null)foreach(var target in ctx.Definition.Targets){
+                    if(target==null)continue;
+                    if(count>=12){b.Append("\nAdditional authored objectives omitted from this bounded reply.");break;}
+                    bool? result=current?ctx.Status(target):null;
+                    b.Append("\n").Append(++count).Append(". ").Append(SparkAILevelContext.TargetName(target)).Append(" — ").Append(result==true?"passed":result==false?"pending":"unverified");
+                }
+                return b.ToString();
+            }
+            var selected=Selected();
+            if(c=="context selection") {
+                if(!selected)return header+"\nNo active-layout selection. Select a component or terminal.";
+                var component=executive.ActiveSelectionController.SelectedObject;
+                string detail="Current official electrical evaluation unavailable; solved values withheld.";
+                if(current){var snapshot=new NexusSnapshot(0,0,m,ctx.Layout.transform,Array.Empty<NexusTarget>(),component);detail=snapshot.Telemetry;}
+                return header+"\nSelected: "+selected.name+"\n"+detail;
+            }
+            return header+"\n"+(current?$"Official objectives: {m.SatisfiedTargetCount}/{m.ActiveTargetCount}":"Official objectives awaiting current evaluation")+"\nSelected: "+(selected?selected.name:"None in active layout")+"\n"+IntelligenceOperations();
+        }
+
+        // V30.5.2: bounded natural phrase recognition. Recommendations never approve or dispatch.
+        static string IntelligenceIntentNormalize(string phrase) {
+            if(string.IsNullOrWhiteSpace(phrase))return "";
+            string s=phrase.Trim().ToLowerInvariant().Replace('\u2019','\'').Replace('\u2018','\'');
+            s=System.Text.RegularExpressions.Regex.Replace(s,@"\s+"," ");
+            return s.TrimEnd('?','!','.').Trim();
+        }
+        static string IntelligenceIntentRoute(string phrase) => IntelligenceIntentNormalize(phrase) switch {
+            "plan a circuit diagnosis and inspection" => "workflow inspect",
+            "plan diagnosis and construction" => "workflow construct",
+            "supervise my circuit" or "show supervisor status" => "supervisor status",
+            "plan a supervised inspection" => "supervisor inspect",
+            "plan supervised construction" => "supervisor construct",
+            "why is my workflow blocked" or "how can i recover this workflow" => "recovery status",
+            "what is happening right now" or "what's happening right now" or "what level am i on" or "what is my current level" => "context status",
+            "what do i need to do next" or "what objectives are left" or "show my remaining objectives" or "what is left to complete" => "context objectives",
+            "inspect this resistor" or "inspect this capacitor" or "tell me about the selected component" or "what is selected" or "what's selected" => "context selection",
+            "what are you doing" or "are you busy" or "are your hands resting" or "are you moving" => "context operations",
+            "is the electrical evidence current" or "is the solver ready" or "is my circuit ready for evaluation" => "context readiness",
+            "what's wrong with my circuit" or "what is wrong with my circuit" or "why is the capacitor not charging" or "diagnose my circuit" => "diagnose",
+            "help me complete this level" or "help me finish this circuit" or "complete this circuit" or "diagnose and complete this circuit" => "construct",
+            "fly to this component" or "move to this component" or "fly over this component" => "navigate",
+            "inspect all components" or "patrol my circuit" or "check the whole workbench" => "patrol",
+            "install this resistor" or "pick up a resistor" or "carry the resistor" => "stock",
+            "start a reversible electrical experiment" or "start a voltage experiment" or "show me a reversible voltage experiment" => "experiment",
+            "stop what you're doing" or "stop what you are doing" or "stop everything now" => "stop",
+            _ => ""
+        };
+        static bool IntelligenceIntentCommand(string c) => IntelligenceSupervisorCommand(c) || IntelligenceRecoveryCommand(c) || IntelligenceWorkflowCommand(c) || c is "intent help" or "intent self test" or "selection self test";
+        internal static bool IntelligenceIntentStopAlias(string q) => IntelligenceIntentRoute(q)=="stop";
+        internal static bool IntelligenceIntentAsk(SparkProExecutive source,string q,out string response) {
+            response=null;if(!source||string.IsNullOrWhiteSpace(q))return false;
+            const string canonical="spark ability ";const string prefix="spark intent ";
+            string normalized=IntelligenceIntentNormalize(q);string route;bool preview=false;
+            if(normalized.StartsWith(canonical,StringComparison.Ordinal)) {
+                route=normalized.Substring(canonical.Length);if(!IntelligenceIntentCommand(route))return false;
+            } else if(normalized=="spark intent")route="intent help";
+            else if(normalized.StartsWith(prefix,StringComparison.Ordinal)) {preview=true;route=IntelligenceIntentRoute(normalized.Substring(prefix.Length));}
+            else {route=IntelligenceIntentRoute(normalized);if(route.Length==0||route=="stop")return false;}
+            if(source.ExamMode){response="Independent examination is active. Intent guidance is restricted.";return true;}
+            var d=source.GetComponent<SparkSuperAbilityDirector>();
+            response=d?d.IntelligenceIntentExecute(route,preview):"Intent intelligence unavailable: existing director not bound.";
+            return true;
+        }
+        string IntelligenceIntentExecute(string route,bool preview=false) {
+            string blocker=IntelligenceContextBlocker();if(blocker.Length!=0)return blocker;
+            if(route=="intent self test")return IntelligenceIntentSelfTest();
+            if(route=="selection self test")return IntelligenceSelectionSelfTest();
+            if(IntelligenceSupervisorCommand(route))return preview?"INTENT: suggested command: spark ability "+route+" | No action dispatched.":IntelligenceSupervisorExecute(route);
+            if(IntelligenceRecoveryCommand(route))return preview?"INTENT: suggested command: spark ability "+route+" | No action dispatched.":IntelligenceRecoveryExecute(route);
+            if(IntelligenceWorkflowCommand(route))return preview?"INTENT: suggested command: spark ability "+route+" | No action dispatched.":IntelligenceWorkflowExecute(route);
+            if(route=="intent help")return "INTENT: ask what level am I on, what objectives are left, inspect this resistor, what's wrong with my circuit, help me complete this level, or patrol my circuit. Prefix spark intent to classify without executing. Recognized physical requests automatically prepare a supported preview when safe, never approve or move. Prefix spark intent for recommendation only. Explicit native commands still require their own approval. To stop active work use emergency stop.";
+            if(executive.SuperAbilityWarning)return "A current level safety warning is active. Follow official safety instructions first. No new workflow authorized.";
+            if(route.Length==0)return "INTENT UNRECOGNIZED. No action dispatched. Ask a single supported request, or use spark ability intent help.";
+            if(route=="stop")return "INTENT: STOP. Preview only; no operation cancelled. Send emergency stop to the existing native stop route.";
+            if(IntelligenceContextCommand(route))return preview?"INTENT: READ-ONLY | suggested command: spark ability "+route+" | no action dispatched.":"INTENT: READ-ONLY / "+route+"\n"+IntelligenceContextExecute(route);
+            if(!preview)return IntelligenceSelectAbility(route);
+            string context=IntelligenceContextExecute("context status");
+            if(context.StartsWith("CONTEXT: NO MATCHING LAYOUT",StringComparison.Ordinal))return "INTENT: "+route+" | Load a matching campaign layout first. No operation dispatched.\n"+context;
+            string next=route switch {
+                "diagnose"=>"spark ability phoenix graph",
+                "construct"=>"spark ability absolute native plan",
+                "navigate"=>"spark ability warp preview",
+                "patrol"=>"spark ability sentinel physical plan",
+                "stock"=>"spark ability field native plan",
+                "experiment"=>"spark ability chronos lab demo",
+                _=>""
+            };
+            string limits=route switch {
+                "construct"=>"Native workflow currently requires a matching reviewed Level 21 or 25 blueprint and existing native approval gates.",
+                "stock"=>"Native stock workflow is limited to the reviewed Level 12 resistor transfer; other requests are not automatically supported.",
+                "navigate"=>"Select an active-layout object first. Existing route approval and collision checks apply.",
+                "patrol"=>"Requires idle native hovering, resting original hands and existing patrol review/approval.",
+                "experiment"=>"Isolated numerical experiment only; live player wiring is not rewound.",
+                _=>"Review current electrical evidence; no diagnosis is asserted from intent alone."
+            };
+            if(preview)return "INTENT: "+route.ToUpperInvariant()+" | suggested command: "+next+"\n"+limits+"\nPreview only; no action dispatched.";
+            return "INTENT: "+route.ToUpperInvariant()+" | suggested command: "+next+"\n"+limits+"\nRecommendation only; no mode change, review or approval dispatched.\n"+context;
+        }
+        // V30.5.3: automatic selection is restricted to this finite preview/readback allowlist.
+        // Never send approval, mode change, native execution, landing or cancellation through this selector.
+        static string IntelligenceSelectionRoute(string intent, int level, bool selected) {
+            if(level<=0 || level==20)return "";
+            return intent switch {
+                "diagnose" => "phoenix graph",
+                "construct" when level==21 || level==25 => "absolute native plan",
+                "navigate" when selected => "warp preview",
+                "patrol" => "sentinel physical plan",
+                "stock" when level==12 => "field native plan",
+                _ => ""
+            };
+        }
+        string IntelligenceSelectAbility(string intent) {
+            if(!ObservationContext(out var m,out var root))return "SELECTION BLOCKED: load an active campaign layout. No operation dispatched.";
+            var ctx=SparkAILevelContext.Capture(m);
+            if(!ctx.HasEvaluation||!ctx.Layout||ctx.Layout.transform!=root||!root.gameObject.activeInHierarchy)
+                return "SELECTION BLOCKED: official level/layout binding unavailable. No operation dispatched.";
+            int level=m.ActiveLevel.LevelNumber;
+            if(level==20)return "SELECTION BLOCKED: Level 20 is excluded from automatic ability selection. Existing explicit controls unchanged.";
+            if(m.IsFailed)return "SELECTION BLOCKED: current mission failed. Use official level controls before retrying.";
+            if(intent=="experiment")return "SELECTED CHRONOS: isolated numerical timeline. To preserve existing experiment history, explicitly send spark ability chronos lab demo when ready. No operation dispatched.";
+            string route=IntelligenceSelectionRoute(intent,level,Selected()!=null);
+            if(route.Length==0)return intent switch {
+                "construct"=>"SELECTION BLOCKED: reviewed native construction currently supports Levels 21 and 25 only. No operation dispatched.",
+                "stock"=>"SELECTION BLOCKED: reviewed native stock transfer currently supports Level 12 only. No operation dispatched.",
+                "navigate"=>"SELECTION BLOCKED: select an active-layout component first. No operation dispatched.",
+                _=>"SELECTION BLOCKED: no allowlisted ability for this request. No operation dispatched."
+            };
+            // Avoid competing work even where a specific legacy blocker is less restrictive.
+            if(!Allowed||!MotionBodySafe||NativeBusy||AbsoluteBusy||PrimeBusy||ForgeWatching||GeneratorActive||NativeFieldActive||FieldBusy||WarpActive||SentinelPhysicalActive||SentinelRunning||MotionBusy||FusionBusy||OverlordActive||SpectrumActive||MatrixActive||GenesisPresentationActive||OmniscienceWatching||QuantumActive||effect!=null||queueRunner!=null||jobs.Count>0||pending!=null||ownsArm||(arms&&arms.IsActive)||(flight&&flight.IsMoving))
+                return "SELECTION BLOCKED: existing operation, pending action or safety lock. Finish or cancel it first. No operation dispatched.";
+            if(intent=="diagnose"&&!m.HasCurrentElectricalEvaluation)
+                return "SELECTED PHOENIX: waiting for current official electrical evaluation. Repeat the request after evaluation is current; no diagnosis asserted.";
+            string blocker=OmegaBlocker(route);
+            if(blocker.Length!=0)return "SELECTED "+route+" | BLOCKED: "+blocker+" No operation dispatched.";
+            // All possible routes above are exact existing diagnostic or preview commands.
+            // Their own Execute handlers repeat native checks; their result is not proof of success.
+            string result=Execute(route);
+            string follow=intent switch {
+                "construct"=>"If the returned preview is valid, review it and explicitly send spark ability absolute native approve within its validity window.",
+                "navigate"=>"If the returned preview is valid, explicitly send spark ability warp execute after review.",
+                "patrol"=>"If the returned preview is valid, explicitly send spark ability sentinel physical approve within its validity window.",
+                "stock"=>"If the returned preview is valid, explicitly send spark ability field native approve within its validity window.",
+                _=>"Read the diagnostic evidence; no physical repair dispatched."
+            };
+            return "INTENT: "+intent.ToUpperInvariant()+" | AUTO SELECTED: "+route+"\n"+result+"\n"+follow+"\nNo physical execution or approval issued by automatic selection.";
+        }
+        static string IntelligenceSelectionSelfTest() {
+            var cases=new (string intent,int level,bool selected,string expected)[] {
+                ("diagnose",21,false,"phoenix graph"),("diagnose",25,true,"phoenix graph"),
+                ("construct",21,false,"absolute native plan"),("construct",25,true,"absolute native plan"),
+                ("construct",12,true,""),("construct",20,true,""),("construct",130,true,""),
+                ("navigate",21,true,"warp preview"),("navigate",25,false,""),("navigate",20,true,""),
+                ("patrol",21,false,"sentinel physical plan"),("patrol",20,true,""),
+                ("stock",12,false,"field native plan"),("stock",21,true,""),("stock",25,true,""),
+                ("experiment",21,true,""),("stop",21,true,""),("absolute native approve",21,true,""),
+                ("warp execute",21,true,""),("context status",21,true,""),("",21,true,""),
+                ("diagnose",0,true,""),("diagnose",20,true,""),("patrol",-1,true,"")
+            };
+            int passed=0;foreach(var c in cases)if(IntelligenceSelectionRoute(c.intent,c.level,c.selected)==c.expected)passed++;
+            return $"ABILITY SELECTION self-test {passed}/{cases.Length}. Pure route policy; not runtime preview, motion or authorization tests.";
+        }
+
+        // V30.5.4: bounded planning; native preview is the final handoff, never physical authorization.
+        sealed class IntelligenceWorkflowPlan {
+            public LevelGamePlayManager Manager;
+            public SparkLevelDefinition Level;
+            public Transform Layout, Target;
+            public Vector3 TargetPosition;
+            public Quaternion TargetRotation;
+            public SparkEngineeringControlHub Hub;
+            public int Topology, ModeAck, Operation, DiagnosticSolve;
+            public string Goal;
+            public float Expires;
+            public PhoenixRecord Diagnosis;
+        }
+        IntelligenceWorkflowPlan intelligenceWorkflow;
+        static bool IntelligenceWorkflowCommand(string c)=>c is "workflow inspect" or "workflow construct" or "workflow next" or "workflow status" or "workflow clear" or "workflow self test";
+        static string IntelligenceWorkflowRoute(string goal,int level,bool selected) {
+            if(level<=0||level==20)return "";
+            return goal switch {
+                "inspect" when selected=>"navigate",
+                "construct" when level==21||level==25=>"construct",
+                _=>""
+            };
+        }
+        static bool IntelligenceWorkflowCanAdvance(bool matching,bool expired,bool current,bool warning,bool busy)=>matching&&!expired&&current&&!warning&&!busy;
+        string IntelligenceWorkflowMismatch(IntelligenceWorkflowPlan p) {
+            if(p==null)return "No workflow";
+            if(!ObservationContext(out var m,out var layout))return "Active context unavailable";
+            if(m!=p.Manager||m.ActiveLevel!=p.Level||layout!=p.Layout||!layout.gameObject.activeInHierarchy)return "Level or layout changed";
+            if(m.CircuitSystem.TopologyVersion!=p.Topology)return "Electrical topology changed";
+            if(m.IsFailed)return "Mission failed";
+            if(hub!=p.Hub)return "Engineering controller changed";
+            if(hub&&hub.ModeAcknowledgement!=p.ModeAck)return "Operating mode changed";
+            if(hub&&hub.WiringOperationRevision!=p.Operation)return "Native operation revision changed";
+            if(p.Goal=="inspect") {
+                if(!p.Target||!p.Target.gameObject.activeInHierarchy||!p.Target.IsChildOf(layout))return "Reviewed target inactive, destroyed or outside layout";
+                var selected=Selected();
+                if(!selected)return "Selection cleared";
+                if(selected!=p.Target)return "Selection changed to a different object";
+                if((p.Target.position-p.TargetPosition).sqrMagnitude>.000225f)return "Reviewed target moved";
+                if(Quaternion.Angle(p.Target.rotation,p.TargetRotation)>2f)return "Reviewed target rotated";
+            }
+            return "";
+        }
+        bool IntelligenceWorkflowMatches(IntelligenceWorkflowPlan p) => IntelligenceWorkflowMismatch(p).Length==0;
+        string IntelligenceWorkflowSummary(IntelligenceWorkflowPlan p) {
+            string target=p.Goal=="inspect"?" | Target: "+p.Target.name:"";
+            return $"WORKFLOW | Level {p.Level.LevelNumber} | {p.Goal.ToUpperInvariant()}{target} | topology {p.Topology}\n1. PHOENIX fresh diagnostic snapshot: "+(p.Diagnosis==null?"pending":$"captured at solve {p.DiagnosticSolve} (historical; not repair certification)")+"\n2. "+(p.Goal=="inspect"?"WARP native route preview":"ABSOLUTE reviewed construction preview")+" — pending. Native approval remains separate.\nRemaining planning window: "+Mathf.Max(0,Mathf.CeilToInt(p.Expires-Time.unscaledTime))+" s. Send spark ability workflow next for the next stage.";
+        }
+        // V30.5.4.1: report the live selection state at the request boundary.
+        // Never restore or infer a selection from a previous context response.
+        string IntelligenceWorkflowSelectionDiagnostic() {
+            bool context=ObservationContext(out var manager,out var root);
+            var controller=executive?executive.ActiveSelectionController:null;
+            var raw=controller?controller.SelectedObject:null;
+            var target=Selected();
+            string reason;
+            if(!context)reason="No active level/layout binding";
+            else if(manager.ActiveLevel.LevelNumber<=0)reason="Level identity has no positive parsed number";
+            else if(manager.ActiveLevel.LevelNumber==20)reason="Level 20 is protected";
+            else if(!controller)reason="Selection controller unavailable";
+            else if(!raw)reason="No current selection (possibly cleared since previous command)";
+            else if(!raw.gameObject.activeInHierarchy)reason="Selected object inactive";
+            else if(!raw.transform.IsChildOf(root))reason="Selected object outside current layout";
+            else if(!target)reason="Active selection resolver returned no target";
+            else reason="Active selection valid";
+            return "Workflow selection check: "+reason+". Level ID="+(context?manager.ActiveLevel.LevelId:"unavailable")+
+                "; parsed number="+(context?manager.ActiveLevel.LevelNumber.ToString():"unavailable")+
+                "; controller="+(controller?controller.name:"none")+"; raw selection="+(raw?raw.name:"none")+
+                "; resolved selection="+(target?target.name:"none")+"; layout="+(root?root.name:"none")+".";
+        }
+        // V30.5.4.3: use the official evaluator once at the stage boundary.
+        // A clean solver result is required; do not force a solve or accept stale data.
+        // EvaluateNow may publish normal mission completion/failure events.
+        bool IntelligenceWorkflowRefreshInProgress;
+        bool IntelligenceWorkflowIdle() => Allowed && MotionBodySafe && arms && arms.AreOriginalArmsResting && !arms.IsActive && flight && !flight.IsFlying && !flight.IsMoving && !AbsoluteBusy && !PrimeBusy && !ForgeWatching && !GeneratorActive && !NativeFieldActive && !FieldBusy && !WarpActive && !SentinelPhysicalActive && !SentinelRunning && !MotionBusy && !FusionBusy && !OverlordActive && !SpectrumActive && !MatrixActive && !GenesisPresentationActive && !OmniscienceWatching && !QuantumActive && effect==null && queueRunner==null && jobs.Count==0 && pending==null && !ownsArm;
+        // V30.5.5: record the first line of a workflow outcome, never infer a root cause.
+        // Keep it scoped to the exact manager, authored level and live layout.
+        LevelGamePlayManager intelligenceRecoveryManager;
+        SparkLevelDefinition intelligenceRecoveryLevel;
+        Transform intelligenceRecoveryLayout;
+        string intelligenceRecoveryLast, intelligenceRecoveryGoal;
+        static bool IntelligenceRecoveryCommand(string c) => c is "recovery status" or "recovery inspect" or "recovery construct" or "recovery self test";
+        void IntelligenceRecoveryReset() { intelligenceRecoveryManager=null; intelligenceRecoveryLevel=null; intelligenceRecoveryLayout=null; intelligenceRecoveryLast=null; intelligenceRecoveryGoal=null; }
+        string IntelligenceWorkflowExecute(string c) {
+            bool bound=ObservationContext(out var m,out var layout);
+            var level=bound?m.ActiveLevel:null;
+            string goal=c=="workflow inspect"?"inspect":c=="workflow construct"?"construct":intelligenceWorkflow?.Goal;
+            string result=IntelligenceWorkflowExecuteCore(c);
+            if(c!="workflow self test"&&bound&&ObservationContext(out var after,out var afterLayout)&&after==m&&afterLayout==layout&&after.ActiveLevel==level) {
+                // Status without a plan must not erase the previous rejection evidence.
+                if(result.StartsWith("WORKFLOW",StringComparison.Ordinal)&&!result.StartsWith("WORKFLOW |",StringComparison.Ordinal)) {
+                    int end=result.IndexOf('\n');
+                    string first=end<0?result:result.Substring(0,end);
+                    intelligenceRecoveryLast=first.Length>400?first.Substring(0,400):first;
+                    intelligenceRecoveryManager=m; intelligenceRecoveryLevel=level; intelligenceRecoveryLayout=layout; intelligenceRecoveryGoal=goal;
+                } else if(c=="workflow clear") IntelligenceRecoveryReset();
+            }
+            return result;
+        }
+        // Flags ordered by severity. Multiple blockers remain visible in the detailed readback.
+        static string IntelligenceRecoveryPolicy(int flags) {
+            if((flags&1)!=0)return "CONTEXT_UNAVAILABLE";
+            if((flags&2)!=0)return "PROTECTED_LEVEL";
+            if((flags&4)!=0)return "MISSION_NOT_PLAYING";
+            if((flags&8)!=0)return "SAFETY_WARNING";
+            if((flags&16)!=0)return "PLAN_INVALID";
+            if((flags&32)!=0)return "PLAN_EXPIRED";
+            if((flags&64)!=0)return "DIAGNOSTIC_HAZARD";
+            if((flags&128)!=0)return "BODY_OR_OPERATION_BUSY";
+            if((flags&256)!=0)return "SELECTION_REQUIRED";
+            if((flags&512)!=0)return "UNSUPPORTED_GOAL";
+            if((flags&1024)!=0)return "SOLVER_NOT_READY";
+            if((flags&2048)!=0)return "EVALUATION_STALE";
+            if((flags&4096)!=0)return "WORKFLOW_PENDING";
+            return "NO_STAGED_WORKFLOW";
+        }
+        static string IntelligenceRecoveryAdvice(string code,string goal,bool hasPlan) => code switch {
+            "CONTEXT_UNAVAILABLE"=>"Load a matching authored campaign layout. Check context readiness; do not retry a native operation.",
+            "PROTECTED_LEVEL"=>"Level 20 is excluded. Use the existing authored workflow; no recovery operation proposed.",
+            "MISSION_NOT_PLAYING"=>"Check the official level state. Do not restart or change progression automatically.",
+            "SAFETY_WARNING"=>"Resolve the official safety warning using the authored controls. If moving, use the existing emergency stop route.",
+            "PLAN_INVALID"=>"Review the changed context or target, then explicitly clear the old planning metadata with spark ability workflow clear and create a new plan. Existing native reviews are separate.",
+            "PLAN_EXPIRED"=>"The planning window expired. Explicitly clear the old planning metadata and create a fresh plan; never reuse expired approval.",
+            "BODY_OR_OPERATION_BUSY"=>"Inspect spark ability context operations. Wait for the owned operation to stop and verify resting hands and landed flight, or use its existing cancel command.",
+            "SELECTION_REQUIRED"=>"Select the intended active-layout component and verify spark ability context selection. Never restore an old selection implicitly.",
+            "UNSUPPORTED_GOAL"=>"Native construction planning supports Levels 21 and 25 only, with production-reviewed blueprints.",
+            "SOLVER_NOT_READY"=>"Inspect spark ability context readiness. Wait for a clean official solver result; do not force a solve or bypass the evidence gate.",
+            "EVALUATION_STALE"=>hasPlan?"After reviewing the context, use spark ability workflow next. Its existing guarded official refresh may update normal mission state; recovery itself does not refresh.":"Check spark ability context readiness. A new plan does not certify stale evidence; its existing next-stage gate checks current results.",
+            "DIAGNOSTIC_HAZARD"=>"A captured diagnostic reported a hazard. Resolve with official controls, then clear and create a fresh plan. No repair is authorized.",
+            "WORKFLOW_PENDING"=>"Review spark ability workflow status and the previous outcome. If appropriate, explicitly use spark ability workflow next. A preview is not physical approval.",
+            _=>"No staged plan. Inspect any existing native review separately. To create a new plan, explicitly use spark ability workflow "+goal+". Do not approve a stale native review."
+        };
+        string IntelligenceRecoveryExecute(string c) {
+            if(c=="recovery self test")return IntelligenceRecoverySelfTest();
+            if(!ObservationContext(out var m,out var layout)||!layout.gameObject.activeInHierarchy)
+                return "RECOVERY | CONTEXT_UNAVAILABLE\n"+IntelligenceRecoveryAdvice("CONTEXT_UNAVAILABLE","inspect",false)+"\nRead-only; no action dispatched.";
+            var p=intelligenceWorkflow;
+            bool has=p!=null;
+            bool same=intelligenceRecoveryManager==m&&intelligenceRecoveryLevel==m.ActiveLevel&&intelligenceRecoveryLayout==layout;
+            string goal=c=="recovery construct"?"construct":c=="recovery inspect"?"inspect":has?p.Goal:same&&intelligenceRecoveryGoal=="construct"?"construct":"inspect";
+            var ctx=SparkAILevelContext.Capture(m);
+            bool matching=ctx.HasEvaluation&&ctx.Layout&&ctx.Layout.transform==layout;
+            var solver=m.ElectricalSolver;
+            bool clean=solver&&solver.isActiveAndEnabled&&!solver.IsDirty&&!solver.IsSolving&&solver.LatestSolveResult!=null;
+            string mismatch=has?IntelligenceWorkflowMismatch(p):"";
+            bool expired=has&&Time.unscaledTime>=p.Expires;
+            bool busy=IntelligenceWorkflowRefreshInProgress||!IntelligenceWorkflowIdle();
+            bool warning=executive.SuperAbilityWarning||m.SourceShorted||m.TargetShorted||m.Overloaded;
+            bool hazard=has&&p.Diagnosis!=null&&(p.Diagnosis.SourceShort||p.Diagnosis.TargetShort||p.Diagnosis.Overload);
+            bool differentGoal=has&&p.Goal!=goal;
+            int flags=(!matching||m.ActiveLevel.LevelNumber<=0?1:0)|(m.ActiveLevel.LevelNumber==20?2:0)|(!m.IsPlaying||m.IsFailed?4:0)|(warning?8:0)|((mismatch.Length!=0||differentGoal)?16:0)|(expired?32:0)|(hazard?64:0)|(busy?128:0)|(goal=="inspect"&&!Selected()?256:0)|(goal=="construct"&&m.ActiveLevel.LevelNumber!=21&&m.ActiveLevel.LevelNumber!=25?512:0)|(!clean?1024:0)|(!m.HasCurrentElectricalEvaluation?2048:0)|(has?4096:0);
+            string code=IntelligenceRecoveryPolicy(flags);
+            string last=same&&!string.IsNullOrEmpty(intelligenceRecoveryLast)?intelligenceRecoveryLast:"No recorded workflow outcome in this layout.";
+            return $"RECOVERY | {code} | Level {m.ActiveLevel.LevelNumber} | goal={goal}\n"+
+                "Historical outcome (not current proof): "+last+"\n"+
+                "Plan check: "+(differentGoal?"Different goal already staged":mismatch.Length!=0?mismatch:has?(expired?"Expired":"Matching") : "None")+"\n"+
+                IntelligenceRecoveryAdvice(code,goal,has)+"\n"+IntelligenceWorkflowSelectionDiagnostic()+"\n"+
+                $"Evidence: clean solver={clean}; current official evaluation={m.HasCurrentElectricalEvaluation}; warning={warning}; grounded idle={(!busy)}.\n"+
+                "Read-only recovery guidance; no command, refresh, retry, cancellation or approval dispatched.";
+        }
+        static string IntelligenceRecoverySelfTest() {
+            string[] expected={"CONTEXT_UNAVAILABLE","PROTECTED_LEVEL","MISSION_NOT_PLAYING","SAFETY_WARNING","PLAN_INVALID","PLAN_EXPIRED","DIAGNOSTIC_HAZARD","BODY_OR_OPERATION_BUSY","SELECTION_REQUIRED","UNSUPPORTED_GOAL","SOLVER_NOT_READY","EVALUATION_STALE","WORKFLOW_PENDING"};
+            int pass=0,total=0;
+            for(int i=0;i<8192;i++) {
+                string want="NO_STAGED_WORKFLOW";
+                for(int bit=0;bit<expected.Length;bit++)if((i&(1<<bit))!=0){want=expected[bit];break;}
+                total++;if(IntelligenceRecoveryPolicy(i)==want)pass++;
+            }
+            return $"RECOVERY policy self-test {pass}/{total}. Exhaustive blocker priority combinations only; not live recovery or native execution tests.";
+        }
+        string IntelligenceWorkflowExecuteCore(string c) {
+            if(c=="workflow self test")return IntelligenceWorkflowSelfTest();
+            if(c=="workflow clear"){intelligenceWorkflow=null;return "Workflow planning metadata cleared. No native preview or physical operation cancelled; use its own cancel command.";}
+            if(c=="workflow status"||c=="workflow next") {
+                var p=intelligenceWorkflow;
+                if(p==null)return "No staged workflow. Create workflow inspect or workflow construct. Existing native reviews are separate.\n"+IntelligenceWorkflowSelectionDiagnostic();
+                string mismatch=IntelligenceWorkflowMismatch(p);
+                if(mismatch.Length!=0||Time.unscaledTime>=p.Expires){
+                    string reason=mismatch.Length!=0?mismatch:"Planning window expired";
+                    intelligenceWorkflow=null;
+                    Debug.LogWarning("[Spark Workflow] Invalidated: "+reason);
+                    return "WORKFLOW INVALIDATED: "+reason+". No new action dispatched; create a new plan.\n"+IntelligenceWorkflowSelectionDiagnostic();
+                }
+                if(c=="workflow status")return IntelligenceWorkflowSummary(p);
+                var m=p.Manager;
+                if(IntelligenceWorkflowRefreshInProgress || !IntelligenceWorkflowIdle())return "WORKFLOW WAITING: grounded idle native execution, resting arms and no safety warning required. No stage advanced.";
+                if(!m.HasCurrentElectricalEvaluation) {
+                    var solver=m.ElectricalSolver;
+                    if(!m.IsPlaying || !m.SceneBindings || !solver || !solver.isActiveAndEnabled || solver.IsDirty || solver.IsSolving || solver.LatestSolveResult==null)
+                        return "WORKFLOW WAITING: no clean official electrical result available for refresh. No stage advanced.\n"+m.DescribeElectricalEvaluationReadiness();
+                    int previous=m.LastEvaluatedSolveRevision;
+                    int requested=solver.CompletedSolveRevision;
+                    IntelligenceWorkflowRefreshInProgress=true;
+                    try { m.EvaluateNow(); }
+                    finally { IntelligenceWorkflowRefreshInProgress=false; }
+                    // Official evaluation can invoke callbacks, including a level transition.
+                    string after=IntelligenceWorkflowMismatch(p);
+                    if(after.Length!=0 || !ReferenceEquals(intelligenceWorkflow,p) || Time.unscaledTime>=p.Expires) {
+                        string reason=after.Length!=0?after:!ReferenceEquals(intelligenceWorkflow,p)?"Workflow ownership changed":"Planning window expired";
+                        if(ReferenceEquals(intelligenceWorkflow,p))intelligenceWorkflow=null;
+                        return "WORKFLOW INVALIDATED after official evaluation: "+reason+". No new ability dispatched.";
+                    }
+                    if(!IntelligenceWorkflowIdle())return "WORKFLOW WAITING: native or safety state changed during official evaluation. No stage advanced.";
+                    if(!m.HasCurrentElectricalEvaluation)
+                        return "WORKFLOW WAITING: official evaluation refresh did not produce current evidence. No stage advanced.\n"+m.DescribeElectricalEvaluationReadiness();
+                    Debug.Log("[Spark Workflow] Official evidence synchronized: previous="+previous+"; requested="+requested+"; evaluated="+m.LastEvaluatedSolveRevision+"; current="+m.ElectricalSolver.CompletedSolveRevision+".");
+                }
+                if(!IntelligenceWorkflowCanAdvance(true,false,m.HasCurrentElectricalEvaluation,executive.SuperAbilityWarning,NativeBusy))return "WORKFLOW WAITING: current evaluation, idle native execution and no safety warning required. No stage advanced.\n"+m.DescribeElectricalEvaluationReadiness();
+                if(p.Diagnosis==null) {
+                    var before=phoenixLast;
+                    string report=IntelligenceSelectAbility("diagnose");
+                    if(!IntelligenceWorkflowMatches(p)||!ReferenceEquals(intelligenceWorkflow,p)||Time.unscaledTime>=p.Expires){
+                        string reason=IntelligenceWorkflowMismatch(p);
+                        if(reason.Length==0)reason=Time.unscaledTime>=p.Expires?"Planning window expired":"Workflow ownership changed";
+                        if(ReferenceEquals(intelligenceWorkflow,p))intelligenceWorkflow=null;
+                        return "WORKFLOW INVALIDATED during diagnosis: "+reason+".\n"+report;
+                    }
+                    if(phoenixLast==null||ReferenceEquals(before,phoenixLast)||!PhoenixFresh(phoenixLast,m,p.Layout)||!phoenixLast.CurrentEvaluation)return "WORKFLOW: diagnostic capture not verified. Stage unchanged.\n"+report;
+                    p.Diagnosis=phoenixLast;p.DiagnosticSolve=phoenixLast.Solve;
+                    return "WORKFLOW STAGE 1/2: new diagnostic snapshot captured. Findings are not a repair authorization.\n"+report+"\nSend spark ability workflow next to prepare the native preview.";
+                }
+                // Evidence may have aged since capture; the native preview revalidates its own constraints.
+                if(m.SourceShorted||m.TargetShorted||m.Overloaded)return "WORKFLOW BLOCKED: current electrical hazard reported. Resolve with official controls; no preview dispatched.";
+                if(p.Diagnosis.SourceShort||p.Diagnosis.TargetShort||p.Diagnosis.Overload){intelligenceWorkflow=null;return "WORKFLOW BLOCKED: captured diagnostic reported a hazard. Resolve it and plan again.";}
+                var oldWarp=warpPlan;var oldAbsolute=absoluteNativeReview;
+                string handoff=IntelligenceSelectAbility(IntelligenceWorkflowRoute(p.Goal,p.Level.LevelNumber,p.Target!=null));
+                bool reviewed=p.Goal=="inspect"?warpPlan!=null&&!ReferenceEquals(oldWarp,warpPlan)&&WarpContext(warpPlan):absoluteNativeReview!=null&&!ReferenceEquals(oldAbsolute,absoluteNativeReview)&&ForgeContext(absoluteNativeReview);
+                if(!reviewed)return "WORKFLOW STAGE 2 BLOCKED: no new native preview verified. Stage unchanged.\n"+handoff;
+                intelligenceWorkflow=null;
+                return "WORKFLOW PREVIEW HANDOFF 2/2: native review prepared, not physical execution or mission completion. Earlier diagnosis is historical. Review the returned native plan; only its explicit approval can launch it. Planning metadata released.\n"+handoff;
+            }
+            if(c!="workflow inspect"&&c!="workflow construct")return "Unknown workflow command.";
+            if(!ObservationContext(out var manager,out var root)||!root.gameObject.activeInHierarchy||manager.IsFailed)return "WORKFLOW BLOCKED: active authored layout required.";
+            var ctx=SparkAILevelContext.Capture(manager);
+            if(!ctx.HasEvaluation||!ctx.Layout||ctx.Layout.transform!=root)return "WORKFLOW BLOCKED: official layout binding unavailable.";
+            string goal=c=="workflow inspect"?"inspect":"construct";
+            var target=Selected();
+            if(IntelligenceWorkflowRoute(goal,manager.ActiveLevel.LevelNumber,target!=null).Length==0){
+                string reason=manager.ActiveLevel.LevelNumber<=0?"Invalid parsed level number":manager.ActiveLevel.LevelNumber==20?"Level 20 protected":goal=="inspect"?"Active selected component required":"Construction supports Levels 21/25 only";
+                string diagnostic=IntelligenceWorkflowSelectionDiagnostic();
+                Debug.LogWarning("[Spark Workflow] "+reason+". "+diagnostic);
+                return "WORKFLOW BLOCKED: "+reason+". No action dispatched.\n"+diagnostic;
+            }
+            if(!Allowed||!MotionBodySafe||!arms||!arms.AreOriginalArmsResting||arms.IsActive||!flight||flight.IsFlying||flight.IsMoving||AbsoluteBusy||PrimeBusy||ForgeWatching||GeneratorActive||NativeFieldActive||FieldBusy||WarpActive||SentinelPhysicalActive||SentinelRunning||MotionBusy||FusionBusy||OverlordActive||SpectrumActive||MatrixActive||GenesisPresentationActive||OmniscienceWatching||QuantumActive||effect!=null||queueRunner!=null||jobs.Count>0||pending!=null||ownsArm)return "WORKFLOW BLOCKED: requires grounded idle native body, resting arms and no conflicting activity.";
+            if(intelligenceWorkflow!=null)return "A staged workflow already exists; use workflow status or workflow clear before replacing it.";
+            intelligenceWorkflow=new IntelligenceWorkflowPlan{Manager=manager,Level=manager.ActiveLevel,Layout=root,Target=goal=="inspect"?target:null,TargetPosition=target?target.position:default,TargetRotation=target?target.rotation:Quaternion.identity,Hub=hub,Topology=manager.CircuitSystem.TopologyVersion,ModeAck=hub?hub.ModeAcknowledgement:0,Operation=hub?hub.WiringOperationRevision:0,Goal=goal,Expires=Time.unscaledTime+90f};
+            return "WORKFLOW PLAN ONLY: no diagnostic or native operation dispatched.\n"+IntelligenceWorkflowSummary(intelligenceWorkflow)+"\n"+IntelligenceContextExecute("context objectives");
+        }
+        static string IntelligenceWorkflowSelfTest() {
+            int pass=0,total=0;void Check(bool ok){total++;if(ok)pass++;}
+            Check(IntelligenceWorkflowRoute("inspect",21,true)=="navigate");
+            Check(IntelligenceWorkflowRoute("inspect",21,false)=="");
+            Check(IntelligenceWorkflowRoute("inspect",20,true)=="");
+            Check(IntelligenceWorkflowRoute("construct",21,false)=="construct");
+            Check(IntelligenceWorkflowRoute("construct",25,true)=="construct");
+            Check(IntelligenceWorkflowRoute("construct",12,true)=="");
+            Check(IntelligenceWorkflowRoute("construct",20,true)=="");
+            Check(IntelligenceWorkflowRoute("inspect",0,true)=="");
+            Check(IntelligenceWorkflowRoute("approve",21,true)=="");
+            for(int i=0;i<32;i++)Check(IntelligenceWorkflowCanAdvance((i&1)!=0,(i&2)!=0,(i&4)!=0,(i&8)!=0,(i&16)!=0)==(i==5));
+            return $"WORKFLOW policy self-test {pass}/{total}. Route and stage gating only; not native execution tests.";
+        }
+
+        static string IntelligenceIntentSelfTest() {
+            var cases=new (string input,string expected)[] {
+                ("What level am I on?","context status"),("what's happening right now","context status"),
+                ("what objectives are left","context objectives"),("what do I need to do next?","context objectives"),
+                ("inspect this resistor","context selection"),("inspect this capacitor","context selection"),
+                ("are you busy?","context operations"),("what are you doing","context operations"),
+                ("is the solver ready","context readiness"),("is the electrical evidence current","context readiness"),
+                ("what’s wrong with my circuit?","diagnose"),("why is the capacitor not charging","diagnose"),
+                ("help me complete this level","construct"),("diagnose and complete this circuit","construct"),
+                ("fly to this component","navigate"),("move to this component","navigate"),
+                ("patrol my circuit","patrol"),("inspect all components","patrol"),
+                ("install this resistor","stock"),("pick up a resistor","stock"),
+                ("start a voltage experiment","experiment"),("start a reversible electrical experiment","experiment"),
+                ("stop what you’re doing!","stop"),("stop everything now","stop"),
+                ("  WHAT   LEVEL AM I ON? ","context status"),("do not complete this circuit",""),
+                ("fly to this component and install this resistor",""),("spark ability absolute native approve",""),
+                ("approve everything",""),("unrelated question",""),("", ""),("don't stop what you're doing","")
+            };
+            int passed=0;foreach(var c in cases)if(IntelligenceIntentRoute(c.input)==c.expected)passed++;
+            return $"INTENT policy self-test {passed}/{cases.Length}. Bounded phrase classification only; not native movement or approval tests.";
+        }
+
         void Awake() { Bind(); }
         void Bind() {
             executive=GetComponent<SparkProExecutive>(); arms=GetComponent<SparkTelescopicArms>(); flight=GetComponent<SparkV5FlightController>(); character=GetComponent<SparkProCharacter>();
@@ -926,6 +1446,8 @@ namespace ProjectSpark.SparkV5.Pro
         public void Submit(string command) { if(executive) executive.Ask("spark ability "+command); }
         public void SetAutomatic(bool value) { if(value && (jobs.Count>0 || queueRunner!=null))return; automatic=value; if(value)assisted=false;else StopPending(); }
         public string Execute(string command) {
+            if(IntelligenceIntentCommand(command))return IntelligenceIntentExecute(command);
+            if(IntelligenceContextCommand(command))return IntelligenceContextExecute(command);
             if(SentinelPhysicalActive&&!SentinelPhysicalAllowedCommand(command))return "SENTINEL physical patrol owns native flight; cancel or wait.";
             if(NativeFieldCommand(command))return NativeFieldExecute(command);
             if(NativeFieldActive){if(command=="cancel")return NativeFieldExecute("field native cancel");if(command=="status")return nativeStockLast;return "Native TELEKINETIC stock operation owns Spark.";}
@@ -1067,8 +1589,10 @@ namespace ProjectSpark.SparkV5.Pro
             pending=null;pendingTarget=null;if(effect==null){stage="SKIPPED";activeTarget=null;Trace("Queue expired or context changed");}
         }
         void StopPending(){if(pending!=null){StopCoroutine(pending);pending=null;if(effect==null){stage="CANCELLED";activeTarget=null;}}pendingTarget=null;}
-        public void ResetContext() { chronosLab.Clear(); AbsoluteReset(); PrimeReset(); GeneratorReset(); WarpReset(); ForgeReset(); SentinelReset(); MatrixReset(); spectrumLast=null; MotionReset(); CancelOwned(); OverlordReset(); PhoenixReset(); CreatorReset(); FusionReset(); transLast=null; infinityLast=null; genesisJournal.Clear(); genesisLast=null; observations.Clear(); observationLayout=null; observationManager=null; quantumLast="No completed Quantum operation.";quantumHasResult=false; history.Clear(); cognitiveHistory.Clear(); CognitiveLatest="Context reset"; lastInspection=""; lastInspectionTarget=null; missionEvidence="No mission evidence captured."; electricalEvidence="No electrical snapshot captured."; report="No inspection completed."; }
+        public void ResetContext() { IntelligenceRecoveryReset(); chronosLab.Clear(); AbsoluteReset(); PrimeReset(); GeneratorReset(); WarpReset(); ForgeReset(); SentinelReset(); MatrixReset(); spectrumLast=null; MotionReset(); CancelOwned(); OverlordReset(); PhoenixReset(); CreatorReset(); FusionReset(); transLast=null; infinityLast=null; genesisJournal.Clear(); genesisLast=null; observations.Clear(); observationLayout=null; observationManager=null; quantumLast="No completed Quantum operation.";quantumHasResult=false; history.Clear(); cognitiveHistory.Clear(); CognitiveLatest="Context reset"; lastInspection=""; lastInspectionTarget=null; missionEvidence="No mission evidence captured."; electricalEvidence="No electrical snapshot captured."; report="No inspection completed."; }
         public void CancelOwned() {
+            IntelligenceSupervisorReset();
+            intelligenceWorkflow=null;
             if(NativeFieldActive || nativeStockReview!=null)NativeFieldCancel("OMEGA cancellation requested.");
             if(AbsoluteBusy||absoluteJobs.Count>0)AbsoluteStop("OMEGA cancellation requested; ABSOLUTE queue cleared.",true);
             PrimeStop("PRIME cancelled by OMEGA.");

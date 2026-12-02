@@ -1,0 +1,298 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Threading.Tasks;
+using AAAUI.VFX;
+using ProjectSpark.Gameplay;
+using ProjectSpark.Gameplay.Shelf;
+using UnityEditor;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace ProjectSpark.SparkV5.Pro.Editor
+{
+    internal static class SparkWorkstationVerification
+    {
+        internal static bool TryRead(SparkLevelDefinition definition, SparkLevelLayout layout, out string evidence, out string problem)
+        {
+            evidence = null;
+            problem = "The workstation procedure requires the campaign prefab, its stock sites and independent native controls.";
+            if (!definition || definition.LevelNumber is not (21 or 25) || !layout || layout.LevelDefinition != definition ||
+                !layout.SceneBindings || !layout.SceneBindings.Validate(out _)) return false;
+            var bindings = layout.SceneBindings;
+            int number = definition.LevelNumber;
+            if (definition.SourceCount != 1 || definition.TargetCount != (number == 21 ? 3 : 5) ||
+                !bindings.TryGetComponent("PowerSupply_01", out var source) || source is not SparkPowerSupply ||
+                !Switch("Power_Switch", "SwitchInput", "SwitchOutput") ||
+                number == 25 && !Switch("Power_Switch_B", "SwitchB_Input", "SwitchB_Output")) return false;
+            var slots = layout.GetComponentsInChildren<SparkShelfSlot>(true);
+            foreach (var part in SparkWorkstationConstruction.Parts(number))
+            {
+                var slot = slots.SingleOrDefault(candidate => candidate.SlotId == part.SlotId && candidate.Kind == SparkShelfSlotKind.Workstation);
+                if (!slot || !slot.Anchor || !bindings.IsTerminalIdDeclared(part.InputId) || !bindings.IsTerminalIdDeclared(part.OutputId))
+                { problem = "Missing legal workstation or declared terminal at " + part.SlotId + "."; return false; }
+            }
+            if (SparkWorkstationConstruction.Wires(number).Any(pair => !bindings.IsTerminalIdDeclared(pair.fromId) ||
+                !bindings.IsTerminalIdDeclared(pair.toId))) return false;
+            const string integration = "Assets/ProjectSpark/SparkV5/Pro/Integration/";
+            string teaching = SparkNativeWiringPlan.WorkstationDrawingPath(number);
+            if (!File.Exists(teaching)) return false;
+            evidence = AssetDatabase.GetAssetPath(definition) + "#current objectives|" +
+                teaching + "#authored circuit|" + integration + "SparkEngineeringControlHub.Workstation.cs#StartWorkstation|" +
+                integration + "SparkNativeWireCinematic.cs#PlaceShelfPart|" + integration +
+                "SparkEngineeringDeviceOperator.cs#TrySetReplacementSupply";
+            problem = null;
+            return true;
+
+            bool Switch(string id, string inputId, string outputId) =>
+                bindings.TryGetComponent(id, out var item) && item is SparkSwitch control &&
+                bindings.TryGetTerminal(inputId, out var input) && input == control.InputTerminal &&
+                bindings.TryGetTerminal(outputId, out var output) && output == control.OutputTerminal &&
+                control.TryGetComponent<SwitchLeverController>(out var lever) && lever.Switch == control;
+        }
+
+        [MenuItem("Project Spark/Grand OMEGA V30.4/FORGE native replay Level 21")]
+        private static void Forge21() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-forge21");
+
+        [MenuItem("Project Spark/Grand OMEGA V30.4/FORGE native replay Level 25")]
+        private static void Forge25() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-forge25");
+
+        [MenuItem("Project Spark/Grand OMEGA V30.4/GENERATOR native replay Level 21")]
+        private static void Generator21() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-generator21");
+
+        [MenuItem("Project Spark/Grand OMEGA V30.4/GENERATOR native replay Level 25")]
+        private static void Generator25() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-generator25");
+
+        internal static async Task Verify(int number, Action<string> log, bool forge = false, bool generator = false)
+        {
+            Require(number == 21 || number == 25, "Only reviewed workstation fixtures 21 and 25 are permitted.");
+            Require(!generator || forge, "GENERATOR verification requires native FORGE auditing.");
+            string command = generator ? "spark ability generator native approve" : forge ? "spark ability forge auto" : "hey Spark draw current level";
+            string preview = generator ? "spark ability generator native plan" : "spark ability forge plan";
+            string verification = generator ? "spark ability generator native status" : "spark ability forge verify";
+            string missingReview = generator ? "Preview the reviewed native GENERATOR blueprint first" : "Preview the reviewed native plan first";
+            string ability = generator ? "GENERATOR" : "FORGE";
+            var manager = Object.FindFirstObjectByType<LevelGamePlayManager>();
+            var director = Object.FindObjectsByType<SparkNativeWireDirector>(FindObjectsSortMode.None).Single();
+            var executive = director.GetComponent<SparkProExecutive>();
+            var hub = director.GetComponent<SparkEngineeringControlHub>();
+            var performer = director.GetComponent<SparkNativeWireCinematic>();
+            var arms = director.GetComponent<SparkTelescopicArms>();
+            var flight = director.GetComponent<SparkV5FlightController>();
+            var adaptive = director.GetComponent<ProjectSpark.AdaptiveBody.SparkAdaptiveBodyOrchestrator>();
+            int bodyStarted = adaptive ? adaptive.NativeActionsStarted : 0;
+            int bodyVerified = adaptive ? adaptive.NativeActionsVerified : 0;
+            var port = director.GetComponent<SparkAINativeSignalWirePort>();
+            var builder = new SerializedObject(port).FindProperty("playerBuilder").objectReferenceValue as SignalWireBuilder;
+            var placement = Object.FindFirstObjectByType<SparkManualShelfPlacement>();
+            var shelf = Object.FindFirstObjectByType<SparkObjectShelf>();
+            Require(manager && executive && hub && performer && arms && flight && builder && placement && shelf,
+                "Live Spark, original arm, player Wire Tool and native shelf are required.");
+            await Wait(() => executive.ActiveLevelManager == manager, 45, "Spark Live manager");
+            executive.SetSpeakAnswers(false);
+            string checkpointKey = null;
+            if (manager.LevelProgression)
+            {
+                using var progression = new SerializedObject(manager.LevelProgression);
+                checkpointKey = progression.FindProperty("saveKey")?.stringValue;
+                Require(!string.IsNullOrEmpty(checkpointKey), "Cannot isolate the campaign checkpoint.");
+                manager.LevelProgression.enabled = false;
+            }
+            string checkpoint = Checkpoint(checkpointKey);
+            foreach (var rewards in Object.FindObjectsByType<SparkLevelRewardBridge>(FindObjectsSortMode.None))
+                rewards.enabled = false;
+            using var options = new SerializedObject(manager);
+            options.FindProperty("enforceProgressionAccess").boolValue = false;
+            options.FindProperty("autoAdvanceOnCompletion").boolValue = false;
+            options.ApplyModifiedPropertiesWithoutUndo();
+            int campaignIndex = manager.GetCampaignLevelIndices().Single(i => manager.GetLevel(i).LevelNumber == number);
+            var definition = manager.GetLevel(campaignIndex);
+            Require(manager.StartLevel(campaignIndex), "Could not load the authored workstation.");
+            await Wait(() => manager.ActiveLevel == definition && manager.LayoutLoader.ActiveLayout && port.IsConfigured,
+                35, "native workstation layout");
+            var prefab = manager.LayoutLoader.ActiveSourcePrefab;
+            var bindings = manager.LayoutLoader.ActiveBindings;
+            Require(TryRead(definition, prefab, out string source, out string reason), reason);
+            Require(bindings.TryGetComponent("PowerSupply_01", out var component) && component is SparkPowerSupply,
+                "Missing live 5 V bench.");
+            var supply = (SparkPowerSupply)component;
+            var stock = SparkWorkstationConstruction.Parts(number);
+            var stockSlots = stock.Select(part => manager.LayoutLoader.ActiveLayout.GetComponentsInChildren<SparkShelfSlot>()
+                .Single(slot => slot.SlotId == part.SlotId)).ToArray();
+            var pendingSlots = stockSlots.Where(slot => !slot.InstalledItem).ToArray();
+            int initialStock = stockSlots.Length - pendingSlots.Length;
+            for (int i = 0; i < stock.Count; i++)
+            {
+                var spec = stock[i];
+                var target = stockSlots[i];
+                var eligible = shelf.RegisteredItems.Where(item => item && item.IsInStorage && spec.Match(item)).ToArray();
+                log($"Native stock {spec.SlotId}: {eligible.Length} matching stored items, " +
+                    $"{eligible.Count(item => spec.Pickup(item))} original-hand surfaces. " +
+                    $"Opening occupant {(target.Occupant ? target.Occupant.ItemId : "none")}, " +
+                    $"installed {(target.InstalledItem ? target.InstalledItem.ItemId : "none")}.");
+            }
+            if (forge)
+            {
+                await Wait(() => manager.HasCurrentElectricalEvaluation && arms.AreOriginalArmsResting && !arms.IsActive &&
+                    !flight.IsFlying && !flight.IsMoving, 35, "grounded original hands and current evaluator");
+                executive.Ask("spark ability forge auto mode");
+                Require(hub.Mode == SparkEngineeringControlHub.OperatingMode.Auto, executive.LastAnswer);
+                int prior = hub.WiringOperationRevision;
+                executive.Ask(command);
+                Require(!hub.IsExecuting && hub.WiringOperationRevision == prior &&
+                    executive.LastAnswer.Contains(missingReview, StringComparison.Ordinal),
+                    "FORGE failed its no-review gate: " + executive.LastAnswer);
+                log("PASS " + ability + " rejected execution before preview without a native operation revision change.");
+            }
+            else
+            {
+                executive.Ask("spark auto mode");
+                executive.Ask(command);
+                Require(!hub.IsExecuting && executive.LastAnswer.Contains("Construction blocked", StringComparison.Ordinal),
+                    "An unapproved plan gained access to the workstation.");
+                log($"PASS Production Auto rejected the unapproved Level {number} procedure.");
+            }
+
+            int placed = 0, wired = 0;
+            bool unexpected = false, official = false;
+            void Placed(SparkShelfItem item, SparkShelfSlot target)
+            {
+                if (placed >= pendingSlots.Length || target != pendingSlots[placed] || !performer.IsPerforming ||
+                    flight.IsFlying || supply.IsOutputActive || !stock[Array.IndexOf(stockSlots, target)].Match(item))
+                { unexpected = true; return; }
+                placed++;
+                log("Native original-hand stock placement " + target.SlotId + ".");
+            }
+            var pairs = SparkWorkstationConstruction.Wires(number);
+            void Wired(SparkTerminal from, SparkTerminal to, SignalPath path)
+            {
+                if (wired >= pairs.Length || placed != pendingSlots.Length || !path || !performer.IsPerforming || flight.IsFlying ||
+                    supply.IsOutputActive || !bindings.TryGetTerminal(pairs[wired].fromId, out var expectedFrom) ||
+                    !bindings.TryGetTerminal(pairs[wired].toId, out var expectedTo) || from != expectedFrom || to != expectedTo)
+                {
+                    unexpected = true;
+                    log($"REJECTED native wire event: from={(from ? from.name : "none")}; to={(to ? to.name : "none")}; " +
+                        $"expectedIndex={wired}/{pairs.Length}; placed={placed}/{pendingSlots.Length}; path={path != null}; " +
+                        $"performing={performer.IsPerforming}; airborne={flight.IsFlying}; supplyActive={supply.IsOutputActive}.");
+                    return;
+                }
+                log("Native original-hand wire " + pairs[wired].fromId + " to " + pairs[wired].toId + " registered while isolated.");
+                wired++;
+            }
+            void Completed(SparkLevelDefinition result)
+            {
+                official = result == definition && manager.SatisfiedTargetCount == definition.TargetCount && manager.HasCurrentElectricalEvaluation;
+                if (official) log($"Official evaluator committed {manager.SatisfiedTargetCount}/{definition.TargetCount} at solve {manager.LastEvaluatedSolveRevision}.");
+            }
+            var temporary = ScriptableObject.CreateInstance<SparkNativeWiringPlan>();
+            placement.ItemPlaced += Placed;
+            builder.TerminalWireConnected += Wired;
+            manager.LevelCompleted += Completed;
+            try
+            {
+                temporary.LoadDraft(new SparkNativeWiringPlan.RecordedDraft
+                {
+                    levelNumber = number, layoutName = prefab.name, wires = pairs, workstationProcedure = true
+                });
+                Require(temporary.TryApprove("Temporary Unity workstation verification", source, out reason), reason);
+                Require(temporary.ReviewAuthoredRevision(definition, prefab, out reason), reason);
+                var seam = typeof(SparkEngineeringControlHub).GetField("loadedPlans", BindingFlags.NonPublic | BindingFlags.Instance);
+                Require(seam != null, "The verification-only plan cache is unavailable.");
+                seam.SetValue(hub, new[] { temporary });
+                if (forge)
+                {
+                    int prior = hub.WiringOperationRevision;
+                    executive.Ask(preview);
+                    Require(executive.LastAnswer.Contains("reviewed wires", StringComparison.Ordinal), executive.LastAnswer);
+                    executive.Ask("spark ability forge manual");
+                    executive.Ask("spark ability forge auto mode");
+                    executive.Ask(command);
+                    Require(!hub.IsExecuting && hub.WiringOperationRevision == prior &&
+                        (executive.LastAnswer.Contains(missingReview, StringComparison.Ordinal) ||
+                        generator && executive.LastAnswer.Contains("Review invalidated", StringComparison.Ordinal)),
+                        ability + " accepted a stale preview: " + executive.LastAnswer);
+                    log("PASS Mode change invalidated the " + ability + " review.");
+                    executive.Ask(preview);
+                    Require(executive.LastAnswer.Contains("reviewed wires", StringComparison.Ordinal), executive.LastAnswer);
+                    Require(!hub.IsExecuting, "Preview unexpectedly executed a native operation.");
+                    if (generator)
+                    {
+                        executive.Ask("spark ability generator native cancel");
+                        executive.Ask(command);
+                        Require(!hub.IsExecuting && hub.WiringOperationRevision == prior && executive.LastAnswer.Contains(missingReview, StringComparison.Ordinal),
+                            "GENERATOR cancelled review was accepted: " + executive.LastAnswer);
+                        log("PASS GENERATOR cancelled preview cannot authorize native operation.");
+                        executive.Ask(preview);
+                        Require(executive.LastAnswer.Contains("PREVIEW ONLY", StringComparison.Ordinal) && !hub.IsExecuting, executive.LastAnswer);
+                    }
+                    log("PASS " + ability + " preview; explicitly launching reviewed native operation.");
+                }
+                if (forge) arms.ResetRetractionAudit();
+                executive.Ask(command);
+                Require(hub.IsExecuting, executive.LastAnswer);
+                await Wait(() => !hub.IsExecuting, 420, "complete original-hand workstation replay");
+                if (adaptive)
+                    log($"Adaptive Body observed {adaptive.NativeActionsStarted - bodyStarted} native actions and " +
+                        $"verified {adaptive.NativeActionsVerified - bodyVerified} completions.");
+                if (forge && number == 21)
+                    log("Level 21 ground-route audit: " + (string.IsNullOrEmpty(performer.WorkstationGroundAudit)
+                        ? "No ground route recorded for the last native wire." : performer.WorkstationGroundAudit));
+                if (forge)
+                    log($"Original-arm withdrawal audit: completed={arms.CompletedRightRetractions}; " +
+                        $"tableSamples={arms.TableRetractionSamples}; unsafeSamples={arms.TableRetractionPenetrations}; " +
+                        $"minClearance={arms.MinimumRetractionClearance:F4} m; resting={arms.IsRightArmResting}; " +
+                        $"airborne={flight.IsFlying}; lastArmDiagnostic={arms.LastError}.");
+                Require(hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Completed,
+                    hub.LastMessage + $" Verified stock events {placed}/{pendingSlots.Length}, grounded wires {wired}/{pairs.Length}.");
+                Require(!unexpected && official && placed == pendingSlots.Length && wired == pairs.Length && arms.IsRightArmResting,
+                    "The native action audit did not agree with the official evaluator.");
+                if (forge)
+                {
+                    if (number == 21)
+                        Require(arms.CompletedRightRetractions >= pairs.Length && arms.TableRetractionSamples > 0 &&
+                            arms.TableRetractionPenetrations == 0,
+                            "Level 21 original-arm withdrawal clearance audit did not pass.");
+                    await Wait(() => arms.AreOriginalArmsResting && !arms.IsActive && !flight.IsFlying && !flight.IsMoving &&
+                        manager.HasCurrentElectricalEvaluation, 20, "FORGE physical rest and official evaluation");
+                    executive.Ask(verification);
+                    Require(executive.LastAnswer.Contains("Native reviewed actions completed; original arms at rest.", StringComparison.Ordinal) &&
+                        executive.LastAnswer.Contains("Official mission complete.", StringComparison.Ordinal),
+                        "FORGE did not independently report native and official completion: " + executive.LastAnswer);
+                    log("PASS " + ability + " Live route verified: " + executive.LastAnswer);
+                }
+                log($"PASS Level {number} native workstation: {placed} original-hand placements, {initialStock} authored initial items, " +
+                    $"{wired}/{pairs.Length} wires and official {definition.TargetCount}/{definition.TargetCount}. Review revision {temporary.ReviewedRevision}.");
+            }
+            finally
+            {
+                placement.ItemPlaced -= Placed;
+                builder.TerminalWireConnected -= Wired;
+                manager.LevelCompleted -= Completed;
+                if (hub.IsExecuting) hub.CancelAutomation();
+                hub.Reload();
+                Object.Destroy(temporary);
+                bool preserved = Checkpoint(checkpointKey) == checkpoint;
+                log(preserved ? "PASS Campaign checkpoint unchanged." : "FAIL Campaign checkpoint changed during workstation verification.");
+                Require(preserved, "The workstation replay changed the persistent campaign checkpoint.");
+            }
+        }
+
+        private static string Checkpoint(string key) => key != null && PlayerPrefs.HasKey(key) ? PlayerPrefs.GetString(key) : null;
+
+        private static async Task Wait(Func<bool> ready, int seconds, string label)
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            while (!ready())
+            {
+                if (clock.Elapsed.TotalSeconds > seconds) throw new TimeoutException(label);
+                await Task.Delay(25);
+            }
+        }
+
+        private static void Require(bool condition, string reason)
+        {
+            if (!condition) throw new InvalidOperationException(reason);
+        }
+    }
+}

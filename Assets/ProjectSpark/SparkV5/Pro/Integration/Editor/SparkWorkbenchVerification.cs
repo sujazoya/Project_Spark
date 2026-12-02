@@ -267,7 +267,7 @@ private static void QueueFlight()
                 "v232-board96" => "Reports/SuperAI_v23/v23.2/Level_096_Board_PlayMode.txt",
                 "v232-board97" => "Reports/SuperAI_v23/v23.2/Level_097_Board_PlayMode.txt",
                 "v232-board98" => "Reports/SuperAI_v23/v23.2/Level_098_Board_PlayMode.txt",
-                "v304-forge21" or "v304-forge25" or "v304-field12" or "v304-field-cancel12" => "Reports/Grand_Omega_V30_4/" + request + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff") + ".txt",
+                "v304-forge21" or "v304-forge25" or "v304-generator21" or "v304-generator25" or "v304-prime21" or "v304-prime25" or "v304-absolute21" or "v304-absolute25" or "v304-absolute-cancel25" or "v304-field12" or "v304-field-cancel12" => "Reports/Grand_Omega_V30_4/" + request + "_" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff") + ".txt",
                 "v232-stock21" => "Reports/SuperAI_v23/v23.2/Level_021_Stock_PlayMode.txt",
                 "v232-stock25" => "Reports/SuperAI_v23/v23.2/Level_025_Stock_PlayMode.txt",
                 "v25-body" => "Reports/SuperAI_v25/AdaptiveBody_PlayMode.txt",
@@ -301,7 +301,7 @@ private static void QueueFlight()
             };
             bool testPanelBoard = request is "v214-board99-auto" or "v214-board98-auto" or "v232-board97-native" or "v214-board96-auto" or "v214-board95-auto" or "v214-board94-auto";
             bool testBoundSources = request == "v214-bound-sources";
-            bool testWorkstation = request is "v232-stock21" or "v232-stock25" or "v304-forge21" or "v304-forge25";
+            bool testWorkstation = request is "v232-stock21" or "v232-stock25" or "v304-forge21" or "v304-forge25" or "v304-generator21" or "v304-generator25" or "v304-prime21" or "v304-prime25" or "v304-absolute21" or "v304-absolute25" or "v304-absolute-cancel25";
             bool testBody = request is "v25-body" or "v27-body";
             string v21Request = request is "v21-level1" or "v21-level20" or "v212-level1" or "v212-level20" or
                 "v21-level48" or "v21-board100" or
@@ -517,6 +517,14 @@ private static void QueueFlight()
                     await SparkPanelBoardVerification.Verify(97, Log, reliabilityReplay: reliabilityReplay);
                 else if (SessionState.GetString(Flag + ".cable", "") == "v214-bound-sources")
                     await VerifyBoundSources();
+                else if (fixture == "v304-absolute-cancel25")
+                    await SparkWorkstationVerification.Verify(25, Log, forge: true, absolute: true, cancelAbsolute: true);
+                else if (fixture is "v304-absolute21" or "v304-absolute25")
+                    await SparkWorkstationVerification.Verify(fixture == "v304-absolute21" ? 21 : 25, Log, forge: true, absolute: true);
+                else if (fixture is "v304-prime21" or "v304-prime25")
+                    await SparkWorkstationVerification.Verify(fixture == "v304-prime21" ? 21 : 25, Log, forge: true, prime: true);
+                else if (fixture is "v304-generator21" or "v304-generator25")
+                    await SparkWorkstationVerification.Verify(fixture == "v304-generator21" ? 21 : 25, Log, forge: true, generator: true);
                 else if (fixture is "v304-forge21" or "v304-forge25")
                     await SparkWorkstationVerification.Verify(fixture == "v304-forge21" ? 21 : 25, Log, forge: true);
                 else if (SessionState.GetString(Flag + ".cable", "") is "v232-stock21" or "v232-stock25")

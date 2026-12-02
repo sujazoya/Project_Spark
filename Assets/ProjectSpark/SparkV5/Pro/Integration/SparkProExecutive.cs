@@ -284,7 +284,10 @@ namespace ProjectSpark.SparkV5.Pro
                 "stop all spark operations" or "stop all active spark operations" => "emergency stop",
                 _ => null
             };
+            if (existingRoute == null && SparkSuperAbilityDirector.IntelligenceIntentStopAlias(q)) existingRoute = "emergency stop";
             if (existingRoute != null) q = question = existingRoute;
+            if (existingRoute == null && SparkSuperAbilityDirector.IntelligenceIntentAsk(this, q, out string intentResponse)) { Append("You", question); Publish(intentResponse, speakAnswers && !ExamMode && !warning); return; }
+            if (SparkSuperAbilityDirector.IntelligenceContextAsk(this, q, out string contextIntelligenceResponse)) { Append("You", question); Publish(contextIntelligenceResponse, false); return; }
             if (SparkSuperAbilityDirector.NativeFieldAsk(this, q, out string nativeFieldResponse)) { Append("You", question); Publish(nativeFieldResponse, false); return; }
             if (SparkSuperAbilityDirector.SentinelPhysicalAsk(this, q, out string sentinelPhysicalResponse)) { Append("You", question); Publish(sentinelPhysicalResponse, false); return; }
             if (SparkSuperAbilityDirector.AbsoluteAsk(this, q, out string absoluteResponse)) { Append("You", question); Publish(absoluteResponse, false); return; }

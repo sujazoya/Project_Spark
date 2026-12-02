@@ -95,8 +95,13 @@ namespace ProjectSpark.SparkV5.Pro
             if(!ForgeContext(forgeRun))return "Historical operation; active context changed. No current completion claimed.";
             bool count=hub.TotalSteps>0&&hub.CompletedSteps==hub.TotalSteps;
             bool rest=ForgeNativeSettled();
-            bool current=forgeRun.Manager.HasCurrentElectricalEvaluation;
             bool completed=hub.Phase==SparkEngineeringControlHub.ExecutionPhase.Completed&&!hub.IsExecuting&&count&&rest;
+            if(completed&&executive&&!executive.ExamMode&&forgeRun.Automatic&&forgeRun.Plan&&
+                forgeRun.Plan.LevelNumber==21&&!forgeRun.Manager.HasCurrentElectricalEvaluation)
+                hub.RefreshCompletedWorkstationReadback(forgeRun.Plan,forgeRun.Manager);
+            if(!ForgeOwns||!ForgeContext(forgeRun)||hub.Phase!=SparkEngineeringControlHub.ExecutionPhase.Completed&&completed)
+                return "Native context changed during evidence readback; no completion claimed.";
+            bool current=forgeRun.Manager.HasCurrentElectricalEvaluation;
             string verdict=completed?"Native reviewed actions completed; original arms at rest.":"Completion not certified: native phase/count/rest/ownership not all satisfied.";
             string objective=current?$"{forgeRun.Manager.SatisfiedTargetCount}/{forgeRun.Level.TargetCount} objectives satisfied.":"awaiting current evaluation.";
             return verdict+" "+hub.ConstructionStatus()+" | Official evaluator: "+objective+

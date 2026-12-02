@@ -53,8 +53,63 @@ namespace ProjectSpark.SparkV5.Pro
         static bool GeneratorControl(string c)=>c is "generator next" or "generator back" or "generator assemble" or "generator disassemble" or "generator pause" or "generator resume";
         bool GeneratorReady=>FusionIdle&&!ForgeWatching&&!WarpActive&&!FieldBusy&&!OverlordActive&&!FusionBusy&&GenesisCanRead;
         bool GeneratorScope(GeneratorPlan p)=>p!=null&&(p.Pieces==null||(p.Source&&p.Source.gameObject.activeInHierarchy&&ObservationContext(out var m,out var layout)&&m==p.Manager&&layout==p.Layout));
+        // Native blueprint approval is distinct from holographic reconstruction.
+        // Execution delegates to the already reviewed FORGE/native workstation hub.
+        const float GeneratorNativeReviewSeconds=30f;
+        ForgeReview generatorNativeReview, generatorNativeRun;
+        float generatorNativeReviewedAt;
+        int generatorNativeOperation;
+        string generatorNativeLast="No native GENERATOR operation in this context.";
+        static bool GeneratorNativeCommand(string c)=>c!=null&&c.StartsWith("generator native ",StringComparison.Ordinal);
+        static bool GeneratorNativeKnown(string c)=>c is "generator native plan" or "generator native approve" or "generator native status" or "generator native cancel";
+        bool GeneratorNativeOwns=>generatorNativeRun!=null&&ReferenceEquals(generatorNativeRun,forgeRun)&&ForgeOwns&&forgeOperation==generatorNativeOperation;
+        bool GeneratorNativeSupported(ForgeReview r)=>r!=null&&r.Plan&&r.Plan.WorkstationProcedure&&(r.Plan.LevelNumber==21||r.Plan.LevelNumber==25)&&r.Mode==SparkEngineeringControlHub.OperatingMode.Auto;
+        string GeneratorNativeBlocker(string c)
+        {
+            if(!GeneratorNativeKnown(c))return "Unknown native GENERATOR command.";
+            if(!executive||!isActiveAndEnabled)return "Native GENERATOR unavailable.";
+            if(c=="generator native cancel")return "";
+            if(executive.ExamMode)return "Native GENERATOR restricted during independent assessment.";
+            if(c=="generator native status")return "";
+            if(Time.timeScale<=0f||SentinelPhysicalActive||SentinelRunning||sentinelOverlay||NativeFieldActive||GeneratorActive||ForgeWatching)return "Finish or cancel the current owned operation first.";
+            return ForgePreflight();
+        }
+        string GeneratorNativeStatus()
+        {
+            if(generatorNativeRun==null)return generatorNativeLast;
+            if(!GeneratorNativeOwns||!ForgeContext(generatorNativeRun))return "Native GENERATOR operation is historical or ownership changed; no current completion claimed.";
+            return (hub.IsExecuting?generatorNativeLast:"Native GENERATOR result")+" | "+ForgeVerification();
+        }
+        string GeneratorNativeExecute(string c)
+        {
+            string block=GeneratorNativeBlocker(c);if(block.Length!=0)return block;
+            if(c=="generator native status")return GeneratorNativeStatus();
+            if(c=="generator native cancel"){
+                generatorNativeReview=null;
+                if(GeneratorNativeOwns&&hub.IsExecuting){ForgeCancelOwned("GENERATOR cancellation requested.");generatorNativeLast="Native GENERATOR cancellation requested; physical rest not yet certified.";return generatorNativeLast;}
+                return generatorNativeRun==null?"Native GENERATOR preview cancelled; no operation dispatched.":GeneratorNativeStatus();
+            }
+            if(c=="generator native plan"){
+                generatorNativeReview=null;
+                if(!ForgeCapture(out var r,out var why))return why;
+                if(!GeneratorNativeSupported(r))return "Native GENERATOR requires the approved Level 21 or 25 workstation blueprint and FORGE Auto mode.";
+                generatorNativeReview=r;generatorNativeReviewedAt=Time.unscaledTime;
+                return "PREVIEW ONLY: native GENERATOR authored workstation blueprint. "+ForgeRequirements(r)+" Review revision "+r.Revision+". Approve within 30 s. "+hub.ExplainConstruction();
+            }
+            var reviewed=generatorNativeReview;generatorNativeReview=null;
+            if(reviewed==null||Time.unscaledTime-generatorNativeReviewedAt>GeneratorNativeReviewSeconds)return "Preview the reviewed native GENERATOR blueprint first (missing or expired review).";
+            if(!GeneratorNativeSupported(reviewed))return "Native GENERATOR blueprint not supported.";
+            if(!ForgeStillReviewed(reviewed,out var stale))return stale;
+            forgeReview=reviewed;
+            string response=ForgeLaunch(true);
+            if(!ReferenceEquals(forgeRun,reviewed)||!ForgeOwns||!hub.IsExecuting)return "Native GENERATOR dispatch not verified: "+response;
+            generatorNativeRun=reviewed;generatorNativeOperation=forgeOperation;
+            generatorNativeLast="Native GENERATOR reviewed blueprint dispatched; completion pending.";
+            return generatorNativeLast+" "+response;
+        }
         string GeneratorBlocker(string c)
         {
+            if(GeneratorNativeCommand(c))return GeneratorNativeBlocker(c);
             if(!GeneratorKnown(c))return "Unknown GENERATOR command. Use generator plan.";
             if(c=="generator cancel")return "";
             if(!executive||!isActiveAndEnabled||executive.ExamMode)return "GENERATOR unavailable in this context.";
@@ -165,14 +220,16 @@ namespace ProjectSpark.SparkV5.Pro
         }
         void GeneratorStop(string why)
         {
+            generatorNativeReview=null;
             if(!GeneratorActive)return;var running=effect;StopCoroutine(running);effect=null;ClearVisual();generatorParts.Clear();activeMode="";activeTarget=null;progress=0;stage="CANCELLED";generatorLast=why;generatorPaused=false;
         }
-        void GeneratorReset(){GeneratorStop("GENERATOR context reset.");generatorPlan=null;generatorLast="No GENERATOR operation.";}
+        void GeneratorReset(){GeneratorStop("GENERATOR context reset.");generatorPlan=null;generatorLast="No GENERATOR operation.";generatorNativeReview=null;generatorNativeRun=null;generatorNativeLast="No native GENERATOR operation in this context.";}
         string GeneratorReport()=>generatorPlan==null?generatorLast:$"{generatorPlan.Name}: {generatorPlan.Count} {(generatorPlan.Pieces!=null?"captured static meshes":"validated experimental branches")}. "+(GeneratorActive?$"Phase {generatorPhase:F2}/{generatorPlan.Count}, goal {generatorGoal}, {stage}. ":"")+generatorLast+(generatorPlan.Command==null?"":"\nModel: "+generatorPlan.Command);
         string GeneratorExecute(string c)
         {
+            if(GeneratorNativeCommand(c))return GeneratorNativeExecute(c);
             string block=GeneratorBlocker(c);if(block.Length>0)return block;
-            if(c is "generator" or "generator plan")return "Capture selected mesh, import TRANS, import MATRIX or demo; manifest starts exploded, auto assembles, next/back step, assemble/disassemble, pause/resume, status/report, cancel/clear. All holographic only.";
+            if(c is "generator" or "generator plan")return "Capture selected mesh, import TRANS, import MATRIX or demo; manifest starts exploded, auto assembles, next/back step, assemble/disassemble, pause/resume, status/report, cancel/clear. All these commands are holographic only. For an approved native workstation blueprint use generator native plan, approve, status or cancel.";
             if(c is "generator status" or "generator report")return GeneratorReport();
             if(c=="generator self test")return GeneratorSelfTest();
             if(c=="generator cancel"){if(!GeneratorActive)return "No GENERATOR-owned projection.";GeneratorStop("GENERATOR projection cancelled.");return generatorLast;}
