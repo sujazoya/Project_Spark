@@ -26,6 +26,8 @@ namespace ProjectSpark.SparkV5.Pro
         private string consentEvidence;
         private int modeRevision;
         private int operationRevision;
+        private NexusEvidence? reviewedEvidence;
+        private int reviewedOperationRevision;
         private float deadline;
 
         public Guid RequestId { get; private set; }
@@ -47,9 +49,14 @@ namespace ProjectSpark.SparkV5.Pro
             Stage = stage; Detail = detail ?? ""; Changed?.Invoke();
         }
 
+        private NexusEvidence? ResolveEvidence(NexusCommand entry) => entry?.Evidence != NexusEvidence.Continue
+            ? entry?.Evidence
+            : hub && hub.IsExecuting && hub.IsPaused ? NexusEvidence.Resume : NexusEvidence.Plan;
+
         public string Blocker(NexusCommand entry, NexusSnapshot snapshot)
         {
             if (!Available(entry.Capability)) return "Native handler unavailable in this session.";
+            var evidence = ResolveEvidence(entry);
             if (entry.Capability == NexusCapability.Ability)
             {
                 var director = SparkSuperAbilityDirector.Ensure(executive);
@@ -66,9 +73,11 @@ namespace ProjectSpark.SparkV5.Pro
                 return "No active terminal binding is available.";
             if (entry.Evidence == NexusEvidence.Wire && (!hub || hub.PendingStep == "None")) return "Suggest a wire first.";
             if (entry.Evidence == NexusEvidence.Device && (!devices || devices.Proposal == "None")) return "Propose a device action first.";
-            if (entry.Evidence is NexusEvidence.Plan or NexusEvidence.Suggestion && snapshot?.Layout == null)
+            if (entry.Evidence == NexusEvidence.Continue && hub.IsExecuting && !hub.IsPaused)
+                return "Native construction is already running.";
+            if (evidence is NexusEvidence.Plan or NexusEvidence.Suggestion && snapshot?.Layout == null)
                 return "Load a bound layout.";
-            if (entry.Evidence == NexusEvidence.Resume && (!hub || !hub.IsPaused))
+            if (evidence == NexusEvidence.Resume && (!hub || !hub.IsPaused))
                 return "No paused construction.";
             if (entry.Evidence == NexusEvidence.Pause && (!hub || !hub.IsExecuting))
                 return "No construction in progress.";
@@ -96,6 +105,8 @@ namespace ProjectSpark.SparkV5.Pro
             if (Busy) return;
             context.Tick();
             command = entry; parameter = value?.Trim() ?? ""; initial = context.Snapshot;
+            reviewedEvidence = ResolveEvidence(entry);
+            reviewedOperationRevision = hub ? hub.WiringOperationRevision : 0;
             plan = null; reviewedRevision = null; consentEvidence = null; RequestId = Guid.NewGuid();
             LastCommandId = entry?.Id;
             Set(NexusStage.Resolving, entry?.Title ?? "Ask Spark");
@@ -124,6 +135,9 @@ namespace ProjectSpark.SparkV5.Pro
             if (reason.Length > 0) return false;
             if (current == null || initial == null || current.Epoch != initial.Epoch || current.Layout != initial.Layout)
             { reason = "Level changed. Select a command for the current workbench."; return false; }
+            if (command?.Evidence == NexusEvidence.Continue && (reviewedEvidence != ResolveEvidence(command) ||
+                (reviewedEvidence == NexusEvidence.Resume && hub.WiringOperationRevision != reviewedOperationRevision)))
+            { reason = "Native construction changed. Review the current drawing command again."; return false; }
 
             if (command == null || command.Parameter == NexusParameter.Text)
             {
@@ -161,7 +175,7 @@ namespace ProjectSpark.SparkV5.Pro
                 current.Selected != initial.Selected)
             { reason = "Selected target changed. Review the new target."; return false; }
 
-            if (command?.Evidence is NexusEvidence.Plan or NexusEvidence.Suggestion)
+            if (reviewedEvidence is NexusEvidence.Plan or NexusEvidence.Suggestion)
             {
                 var candidate = hub.GetNexusConstructionPlan(out reason);
                 if (!candidate) return false;
@@ -187,7 +201,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             context.Tick();
             if (!Validate(out string reason)) { Set(NexusStage.Failed, reason); return; }
-            bool control = command?.Evidence is NexusEvidence.Pause or NexusEvidence.Resume or NexusEvidence.CancelPlan or NexusEvidence.CancelDevice;
+            bool control = reviewedEvidence is NexusEvidence.Pause or NexusEvidence.Resume or NexusEvidence.CancelPlan or NexusEvidence.CancelDevice;
             control |= command?.Id is "omega.cancel" or "omega.status" or "omega.report" or "omega.auto_off" or "omega.queue_status" or "omega.queue_clear";
             if (!control && ((hub && hub.IsExecuting) || (devices && devices.IsBusy)))
             { Set(NexusStage.Failed, "Finish or cancel the current native operation."); return; }
@@ -295,7 +309,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (!accepted) { Set(NexusStage.Failed, "Spark Live could not accept the request."); return; }
             Set(NexusStage.Accepted, reply ?? phrase);
             deadline = Time.realtimeSinceStartup + 180f;
-            switch (command?.Evidence)
+            switch (reviewedEvidence)
             {
                 case NexusEvidence.Mode:
                     Set(hub.ModeAcknowledgement != previousMode && hub.Mode == RequiredMode(command.Mode)
@@ -322,7 +336,8 @@ namespace ProjectSpark.SparkV5.Pro
                     break;
                 case NexusEvidence.Resume:
                     operationRevision = previousWiring;
-                    Set(hub.IsExecuting && !hub.IsPaused ? NexusStage.Running : NexusStage.Failed, reply);
+                    Set(hub.IsExecuting && !hub.IsPaused && hub.WiringOperationRevision == previousWiring
+                        ? NexusStage.Running : NexusStage.Failed, reply);
                     break;
                 case NexusEvidence.CancelPlan:
                     Set(!hub.IsExecuting && hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Cancelled

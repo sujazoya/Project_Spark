@@ -1,0 +1,976 @@
+{
+  "date": "2026-12-03",
+  "unity_editor": "6000.3.19f1",
+  "status": "partial_certification",
+  "completed": {
+    "registry": {
+      "nexus": 516,
+      "omega_cards": 412,
+      "director_routes": 412,
+      "reconciled_routes": 8
+    },
+    "current_authored_level_structure": 130,
+    "campaign_context": {
+      "current_standard": 81,
+      "retained_standard": 48,
+      "protected_read_only": [
+        20
+      ]
+    },
+    "supervisor_play_mode_assertions": 32,
+    "native_measurement_frames": {
+      "solves": 8,
+      "frames": 8,
+      "bridge_warnings": 0
+    },
+    "native_runtime": [
+      {
+        "level": 21,
+        "ability": "GENERATOR",
+        "native_wire_count": 6,
+        "official_objectives": "3/3",
+        "review": "temporary_in_memory",
+        "checkpoint_matched": true,
+        "evidence": "../Grand_Omega_V30_4/v304-generator21_20261203110117993.txt"
+      },
+      {
+        "level": 25,
+        "ability": "ABSOLUTE",
+        "termination": "PreGrip cancellation, safe rest",
+        "native_wire_count": 0,
+        "checkpoint_matched": true,
+        "evidence": "../Grand_Omega_V30_4/v304-absolute-cancel25_20261203110212228.txt"
+      }
+    ]
+  },
+  "open": [
+    {
+      "item": "Level 21 production diagnosis and Factory plan",
+      "blocker": "Exact current Factory candidate replay passed. The saved draft still needs regeneration and human production review. Level 1 current native replay passed while its saved approval stayed stale.",
+      "evidence": "Evidence/Level_021_Review_Readiness.md"
+    },
+    {
+      "item": "Intermittent pointer selection loss",
+      "blocker": "Typed sequence retains selection; no reproducible unexpected desktop pointer sequence or Android device trace.",
+      "evidence": "09_Known_Defect_Resolution.md"
+    },
+    {
+      "item": "Other ability-native and device gates",
+      "blocker": "Ability-specific verification and device input performance are pending. Registry source coverage is available.",
+      "evidence": "11_Remaining_Blockers.md"
+    }
+  ],
+  "reports": {
+    "certification": "12_Final_Certification.md",
+    "registry": "Ability_Registry.csv",
+    "campaign": "Evidence/Campaign_Runtime_Coverage.csv",
+    "protected_files": "Evidence/Protected_Files.txt"
+  },
+  "resume": "Use the per-command and per-level evidence. Re-run verified baselines when a relevant shared change requires it. Keep Level 20 read-only, preserve saved plan approvals and checkpoints, use Editor tests only.",
+  "functional_completion": {
+    "current_readiness_report": "13_Functional_Completion.md",
+    "registered_command_availability": 516,
+    "scoped_self_tests_via_spark_live": 19,
+    "runtime_evidence_tiers": {
+      "Availability and source only": 440,
+      "Current scoped behavior": 54,
+      "Earlier scoped behavior": 22
+    },
+    "campaign_plan_screen": {
+      "draft": 78,
+      "blocked": 40,
+      "missing_source": 10,
+      "needs_evidence": 1,
+      "protected": 1,
+      "eligible_for_saved_production_auto": 0
+    },
+    "current_review_candidates": [
+      {
+        "level": 1,
+        "native_revision": "9FCC75FD618ADBE71477FC568CCB673883AE473B527A5E3E2DEBBE7A7407DF39",
+        "wires": 3,
+        "official": "1/1",
+        "state": "saved approval stale, current temporary replay passed",
+        "evidence": "Evidence/Level_001_Production_Candidate.txt"
+      },
+      {
+        "level": 21,
+        "factory_revision": "8BED1FF8A13AAE04C2167B94F13DE10E41FBFF13741ADC109F451CB34A1DBC52",
+        "wires": 6,
+        "official": "3/3",
+        "state": "saved draft unapproved, exact current temporary Factory replay passed",
+        "evidence": "Evidence/Level_021_Production_Candidate.txt"
+      },
+      {
+        "level": 25,
+        "native_revision": "61A3016F82E9D29EC8C05C0C379AF96382E975022A84CCE9892A2C11A6F89E37",
+        "wires": 8,
+        "official": "5/5",
+        "state": "temporary workstation replay passed; separate saved Factory plan unapproved",
+        "evidence": "../Grand_Omega_V30_4/v304-absolute25_20261203111615721.txt"
+      }
+    ],
+    "fixed_and_replayed": {
+      "pending_native_device_review": "Evidence/Functional_PlayMode.txt",
+      "outside_camera_viewport_preserves_selection": "Evidence/Functional_PlayMode.txt",
+      "native_continue_start_and_resume": "Evidence/Nexus_Continue_PlayMode.txt"
+    },
+    "native_warp": {
+      "arrival_error_metres": 0,
+      "active_cancel": true,
+      "landing_verified": true,
+      "checkpoint_matched": true,
+      "evidence": "Evidence/Warp_Native_PlayMode.txt"
+    },
+    "remaining": [
+      "Persistent Level 1 and Level 21 production review",
+      "Broader individual runtime scenarios and remaining Factory sources",
+      "Historical intermittent pointer sequence identification",
+      "Android player-only/device and physical microphone verification"
+    ]
+  },
+  "smart_verification": {
+    "cache": "Evidence/Smart_Behavior_Cache.json",
+    "last_completed_batch": "recovery-ownership",
+    "batches": {
+      "diagnosis": "passed",
+      "electrical-timeline": "passed",
+      "transcendence": "passed",
+      "matrix": "passed",
+      "prime-manual": "passed",
+      "prime-auto": "passed",
+      "authoritative-readback": "passed",
+      "desktop-selection": "passed",
+      "atlas-cancellation": "passed",
+      "field-manual": "passed",
+      "chronos-workspace": "passed",
+      "field-auto": "passed",
+      "lab-demonstrations": "passed",
+      "sentinel-monitor": "passed",
+      "spectrum-evidence": "passed",
+      "spectrum-geometry": "passed",
+      "creator-design": "passed",
+      "creator-auto": "passed",
+      "generator-projection": "passed",
+      "generator-auto": "passed",
+      "absolute-scheduler": "passed",
+      "absolute-auto": "passed",
+      "overlord-survey": "passed",
+      "overlord-auto": "passed",
+      "live-observation-timeline": "passed",
+      "spectrum-native-overlays": "passed",
+      "spectrum-native-sweep": "passed",
+      "sentinel-readback": "passed",
+      "model-persistence": "passed",
+      "model-research": "passed",
+      "matrix-generator": "passed",
+      "prime-planner": "passed",
+      "absolute-readback": "passed",
+      "genesis-visualization": "passed",
+      "executive-mission": "passed",
+      "executive-session": "passed",
+      "engineering-modes": "passed",
+      "engineering-authorization": "passed",
+      "forge-authority": "passed",
+      "context-readback": "passed",
+      "fusion-diagnostics": "passed",
+      "fusion-survey": "passed",
+      "omega-geometry": "passed",
+      "omega-inspection-controls": "passed",
+      "teaching-controls": "passed",
+      "workbench-meter": "passed",
+      "workbench-evaluator": "passed",
+      "workbench-lab": "passed",
+      "level-drawing": "passed",
+      "workbench-beacon": "passed",
+      "native-readbacks": "passed",
+      "device-inventory": "failed",
+      "workbench-sources": "passed",
+      "terminal-beacons": "passed",
+      "echo-playback": "passed",
+      "fusion-readback": "passed",
+      "original-rig-preflight": "passed",
+      "flight-native-routes": "passed",
+      "warp-native-routes": "passed",
+      "original-arm-terminal": "failed",
+      "motion-pose-plan": "failed",
+      "motion-single-hand": "failed",
+      "objective-evidence-and-hint": "passed",
+      "speech-stop-and-mute": "passed",
+      "optional-profile-reset": "passed",
+      "infinity-models": "passed",
+      "genesis-network": "passed",
+      "titan-sequence": "passed",
+      "teacher-session": "passed",
+      "recovery-ownership": "passed"
+    },
+    "valid_shared_executor_evidence": [],
+    "next_required_task": "device-inventory, original-arm-terminal, motion-pose-plan, motion-single-hand"
+  },
+  "behavior_certification": {
+    "last_completed_batch": "fusion-readback",
+    "report": "17_Final_Ability_Certification.md",
+    "newly_verified_command_ids": [
+      "omega.chronos_lab_baseline",
+      "omega.chronos_lab_capture",
+      "omega.chronos_lab_clear",
+      "omega.chronos_lab_compare",
+      "omega.chronos_lab_demo",
+      "omega.chronos_lab_double",
+      "omega.chronos_lab_half",
+      "omega.chronos_lab_off",
+      "omega.chronos_lab_redo",
+      "omega.chronos_lab_resistor_double",
+      "omega.chronos_lab_status",
+      "omega.chronos_lab_undo",
+      "omega.context_objectives",
+      "omega.context_readiness",
+      "omega.context_selection",
+      "omega.fusion_atlas",
+      "omega.fusion_cancel",
+      "omega.fusion_history",
+      "omega.fusion_status",
+      "omega.genesis_divider",
+      "omega.matrix_auto",
+      "omega.matrix_clear",
+      "omega.matrix_compare",
+      "omega.matrix_demo",
+      "omega.matrix_fork",
+      "omega.matrix_import",
+      "omega.matrix_pick_1",
+      "omega.matrix_pick_2",
+      "omega.matrix_pick_3",
+      "omega.matrix_resistor",
+      "omega.matrix_solve",
+      "omega.matrix_source",
+      "omega.matrix_transfer",
+      "omega.phoenix_auto",
+      "omega.phoenix_clear",
+      "omega.phoenix_graph",
+      "omega.phoenix_history",
+      "omega.phoenix_plan",
+      "omega.phoenix_repair",
+      "omega.phoenix_report",
+      "omega.phoenix_selected",
+      "omega.phoenix_verify",
+      "omega.prime_cancel",
+      "omega.prime_clear",
+      "omega.prime_export",
+      "omega.prime_goal_demonstrate",
+      "omega.prime_goal_design_lowpass_1000",
+      "omega.prime_next",
+      "omega.prime_pause",
+      "omega.prime_reconstruct",
+      "omega.prime_report",
+      "omega.prime_resume",
+      "omega.prime_run",
+      "omega.prime_start",
+      "omega.trans_ac",
+      "omega.trans_dc",
+      "omega.trans_fault_open",
+      "omega.trans_fault_short",
+      "omega.trans_report",
+      "omega.trans_step"
+    ],
+    "runtime_tiers": {
+      "Availability and source only": 42,
+      "Current scoped behavior": 474
+    },
+    "pending_by_executor": {
+      "SparkProExecutive and Arms": 4,
+      "SparkProExecutive and Devices": 3,
+      "SparkSuperAbilityDirector.Absolute": 2,
+      "SparkSuperAbilityDirector": 5,
+      "SparkSuperAbilityDirector.Forge": 2,
+      "SparkSuperAbilityDirector.Fusion": 1,
+      "SparkSuperAbilityDirector.Motion": 10,
+      "SparkSuperAbilityDirector.Phoenix": 1,
+      "SparkSuperAbilityDirector.Prime": 1,
+      "SparkSuperAbilityDirector.Sentinel": 4,
+      "SparkProExecutive and Ask": 1,
+      "SparkProExecutive and Engineering": 3,
+      "SparkProExecutive and NativeRecorder": 4,
+      "SparkProExecutive and NativeWire": 1
+    },
+    "failed_current_batches": [
+      "device-inventory",
+      "original-arm-terminal",
+      "motion-pose-plan",
+      "motion-single-hand"
+    ],
+    "blocked_production_levels": [
+      1,
+      21,
+      25
+    ],
+    "invalidated_evidence": "Dependency changes invalidated the previous Smart cache entries; all nine declared groups passed on the final keys.",
+    "changed_source_files": [
+      "SparkSmartMasterVerification.cs",
+      "SparkSmartMasterVerification.Batches.cs",
+      "SparkSelectionCameraRayVerification.cs",
+      "SparkMasterAbilityVerification.cs",
+      "SparkWorkbenchVerification.cs"
+    ],
+    "next_required_task": "Restore the original arm bindings in MainMenu before native arm, flight or construction retests. Use an authored device port fixture outside protected Level 20. Add the remaining scoped legacy verification fixtures separately from Android device tests.",
+    "executor_extension": {
+      "date": "2026-12-04",
+      "verified_command_ids": [
+        "omega.genesis_bridge",
+        "omega.genesis_clear",
+        "omega.genesis_design",
+        "omega.genesis_history",
+        "omega.genesis_parallel",
+        "omega.genesis_series",
+        "omega.genesis_sweep",
+        "omega.infinity_bjt",
+        "omega.infinity_diode",
+        "omega.infinity_led",
+        "omega.infinity_network",
+        "omega.infinity_rc",
+        "omega.infinity_rcdecay",
+        "omega.infinity_research",
+        "omega.infinity_rl",
+        "omega.infinity_rldecay",
+        "omega.queue_clear",
+        "omega.queue_investigate",
+        "omega.queue_run",
+        "omega.queue_scan",
+        "omega.queue_status",
+        "omega.queue_swarm",
+        "omega.recovery_construct",
+        "omega.recovery_inspect",
+        "omega.recovery_status",
+        "omega.workflow_construct",
+        "omega.workflow_next",
+        "omega.workflow_status",
+        "teach.answer",
+        "teach.lesson",
+        "teach.lesson.next",
+        "teach.lesson.pause",
+        "teach.lesson.resume",
+        "teach.lesson.stop",
+        "teach.model",
+        "teach.model.close"
+      ],
+      "current_batches": 14,
+      "traces": {
+        "infinity-models": "Reports/Spark_Master_Completion/Evidence/Smart_Behavior_20261203183420497.txt",
+        "genesis-network": "Reports/Spark_Master_Completion/Evidence/Smart_Behavior_20261203183420497.txt",
+        "titan-sequence": "Reports/Spark_Master_Completion/Evidence/Smart_Behavior_20261203183420497.txt",
+        "teacher-session": "Reports/Spark_Master_Completion/Evidence/Smart_Behavior_20261203183420497.txt",
+        "recovery-ownership": "Reports/Spark_Master_Completion/Evidence/Smart_Behavior_20261203183420497.txt"
+      },
+      "repaired": "Recovery status, inspect and construct now honor an existing native review owner; the fixture verified owner release, no movement or dispatch, and 16384 policy combinations.",
+      "before_repair": "Evidence/Smart_Behavior_20261203183235010.txt",
+      "cache_reuse": "Evidence/Smart_Cache_Reuse.txt",
+      "changed_source_files": [
+        "SparkSmartMasterVerification.cs",
+        "SparkSmartMasterVerification.Extended.cs",
+        "SparkMasterAbilityVerification.cs",
+        "SparkSuperAbilityDirector.cs"
+      ]
+    },
+    "workspace_and_observation_extension": {
+      "date": "2026-12-04",
+      "verified_command_ids": [
+        "demo.diode",
+        "demo.meter",
+        "demo.next",
+        "demo.repeat",
+        "demo.status",
+        "demo.stop",
+        "demo.switch",
+        "omega.absolute_add",
+        "omega.absolute_assisted",
+        "omega.absolute_automatic",
+        "omega.absolute_cancel",
+        "omega.absolute_clear",
+        "omega.absolute_forget",
+        "omega.absolute_manual",
+        "omega.absolute_next",
+        "omega.absolute_pause",
+        "omega.absolute_plan",
+        "omega.absolute_remove",
+        "omega.absolute_resume",
+        "omega.absolute_run",
+        "omega.chronos_capture",
+        "omega.chronos_clear",
+        "omega.chronos_compare",
+        "omega.chronos_first",
+        "omega.chronos_forward",
+        "omega.chronos_freeze",
+        "omega.chronos_last",
+        "omega.chronos_pause",
+        "omega.chronos_record",
+        "omega.chronos_replay",
+        "omega.chronos_resume",
+        "omega.chronos_reverse",
+        "omega.chronos_rewind",
+        "omega.chronos_status",
+        "omega.chronos_stop_record",
+        "omega.chronos_trail",
+        "omega.creator_auto",
+        "omega.creator_clear",
+        "omega.creator_compare",
+        "omega.creator_divider",
+        "omega.creator_forget",
+        "omega.creator_highpass",
+        "omega.creator_inventory",
+        "omega.creator_led",
+        "omega.creator_load",
+        "omega.creator_lowpass",
+        "omega.creator_pick1",
+        "omega.creator_pick2",
+        "omega.creator_pick3",
+        "omega.creator_report",
+        "omega.creator_save",
+        "omega.creator_transfer",
+        "omega.creator_verify",
+        "omega.field_add",
+        "omega.field_auto",
+        "omega.field_back",
+        "omega.field_close",
+        "omega.field_forward",
+        "omega.field_halt",
+        "omega.field_hold",
+        "omega.field_left",
+        "omega.field_lift",
+        "omega.field_lower",
+        "omega.field_native_approve",
+        "omega.field_native_cancel",
+        "omega.field_native_plan",
+        "omega.field_native_status",
+        "omega.field_next",
+        "omega.field_open",
+        "omega.field_plan",
+        "omega.field_release",
+        "omega.field_right",
+        "omega.field_rotate",
+        "omega.field_status",
+        "omega.generator_assemble",
+        "omega.generator_auto",
+        "omega.generator_back",
+        "omega.generator_cancel",
+        "omega.generator_capture",
+        "omega.generator_clear",
+        "omega.generator_demo",
+        "omega.generator_disassemble",
+        "omega.generator_import",
+        "omega.generator_manifest",
+        "omega.generator_next",
+        "omega.generator_pause",
+        "omega.generator_plan",
+        "omega.generator_report",
+        "omega.generator_resume",
+        "omega.overlord_add",
+        "omega.overlord_auto",
+        "omega.overlord_clear",
+        "omega.overlord_plan",
+        "omega.overlord_recall",
+        "omega.overlord_remove",
+        "omega.overlord_report",
+        "omega.overlord_run",
+        "omega.overlord_status",
+        "omega.sentinel_acknowledge",
+        "omega.sentinel_auto",
+        "omega.sentinel_baseline",
+        "omega.sentinel_clear",
+        "omega.sentinel_guard_off",
+        "omega.sentinel_guard_on",
+        "omega.sentinel_history",
+        "omega.sentinel_interval",
+        "omega.sentinel_report",
+        "omega.sentinel_scan",
+        "omega.sentinel_status",
+        "omega.sentinel_stop",
+        "omega.sentinel_threshold",
+        "omega.sentinel_zone_add",
+        "omega.sentinel_zone_clear",
+        "omega.sentinel_zone_show",
+        "omega.spectrum_cancel",
+        "omega.spectrum_capture",
+        "omega.spectrum_clear",
+        "omega.spectrum_compare",
+        "omega.spectrum_layers",
+        "omega.spectrum_report",
+        "omega.spectrum_status",
+        "omega.spectrum_thermal_setup",
+        "omega.spectrum_xray"
+      ],
+      "passing_smart_batches": 29,
+      "remaining_failed_batches": {},
+      "traces": {
+        "field-manual": "Evidence/Smart_Behavior_20261203185858472.txt",
+        "chronos-workspace": "Evidence/Smart_Behavior_20261203185858472.txt",
+        "field-auto": "Evidence/Smart_Behavior_20261203185858472.txt",
+        "lab-demonstrations": "Evidence/Smart_Behavior_20261203184343991.txt",
+        "sentinel-monitor": "Evidence/Smart_Behavior_20261203184343991.txt",
+        "spectrum-evidence": "Evidence/Smart_Behavior_20261203184343991.txt",
+        "spectrum-geometry": "Evidence/Smart_Behavior_20261203184343991.txt",
+        "creator-design": "Evidence/Smart_Behavior_20261203190341104.txt",
+        "creator-auto": "Evidence/Smart_Behavior_20261203190341104.txt",
+        "generator-projection": "Evidence/Smart_Behavior_20261203190341104.txt",
+        "generator-auto": "Evidence/Smart_Behavior_20261203190341104.txt",
+        "absolute-scheduler": "Evidence/Smart_Behavior_20261203190341104.txt",
+        "absolute-auto": "Evidence/Smart_Behavior_20261203190341104.txt",
+        "overlord-survey": "Evidence/Smart_Behavior_20261203190341104.txt",
+        "overlord-auto": "Evidence/Smart_Behavior_20261203190341104.txt"
+      },
+      "native_field": {
+        "installation": "../Grand_Omega_V30_4/v304-field12_20261203184655453.txt",
+        "cancellation": "../Grand_Omega_V30_4/v304-field-cancel12_20261203184727644.txt",
+        "scope": "Level 12 only. Explicit run-specific approval, native original-hand custody, authoritative terminal ownership, safe recovery and unchanged checkpoint.",
+        "command_ids": [
+          "omega.field_native_approve",
+          "omega.field_native_cancel",
+          "omega.field_native_plan",
+          "omega.field_native_status"
+        ]
+      },
+      "runtime_repair": "GENERATOR static capture skips non-mesh VFX Graph renderers such as the authored resistor smoke, so the static geometry can be captured while unsupported non-VFX renderers remain gated.",
+      "fixture_repairs": [
+        "Select a current authored component through SparkSelectionController, inspect the resulting selectable transform and check MeshFilter with Unity's TryGetComponent.",
+        "Check GENERATOR preview against the existing blueprint because the PRIME reconstruction check can populate it earlier in the batch.",
+        "Align OVERLORD declaration order with the order of the independently asserted survey outcomes."
+      ],
+      "cache_reuse": "Evidence/Smart_Cache_Reuse.txt",
+      "changed_source_files": [
+        "SparkSmartMasterVerification.Extended.cs",
+        "SparkSmartMasterVerification.Workspace.cs",
+        "SparkSmartMasterVerification.Observation.cs",
+        "SparkSmartMasterVerification.Design.cs",
+        "SparkSmartMasterVerification.Coordination.cs",
+        "SparkFlightLevel20Verification.cs",
+        "SparkSuperAbilityDirector.Generator.cs"
+      ]
+    },
+    "grouped_editor_followup": {
+      "date": "2026-12-04",
+      "baseline_current": 273,
+      "current_gain": 131,
+      "passing_smart_batches": 57,
+      "groups": {
+        "live-observation-timeline": {
+          "trace": "Evidence/Smart_Behavior_20261203212557069.txt",
+          "commands": [
+            "omega.observe_capture",
+            "omega.observe_compare",
+            "omega.observe_timeline",
+            "omega.genesis_graph",
+            "omega.genesis_audit",
+            "omega.predict_resistor",
+            "omega.mission_audit",
+            "omega.observe_watch",
+            "omega.observe_clear"
+          ]
+        },
+        "spectrum-native-overlays": {
+          "trace": "Evidence/Smart_Behavior_20261203212557069.txt",
+          "commands": [
+            "omega.spectrum_plan",
+            "omega.spectrum_dna",
+            "omega.spectrum_voltage",
+            "omega.spectrum_current",
+            "omega.spectrum_power",
+            "omega.spectrum_thermal"
+          ]
+        },
+        "spectrum-native-sweep": {
+          "trace": "Evidence/Smart_Behavior_20261203212557069.txt",
+          "commands": [
+            "omega.spectrum_auto",
+            "omega.spectrum_survey"
+          ]
+        },
+        "sentinel-readback": {
+          "trace": "Evidence/Smart_Behavior_20261203212557069.txt",
+          "commands": [
+            "omega.sentinel_plan",
+            "omega.sentinel_selected",
+            "omega.sentinel_patrol"
+          ]
+        },
+        "model-persistence": {
+          "trace": "Evidence/Smart_Behavior_20261203212557069.txt",
+          "commands": [
+            "omega.genesis_save",
+            "omega.genesis_load",
+            "omega.genesis_forget",
+            "omega.infinity_save",
+            "omega.infinity_library",
+            "omega.infinity_load",
+            "omega.infinity_clear",
+            "omega.trans_save",
+            "omega.trans_load",
+            "omega.trans_forget"
+          ]
+        },
+        "model-research": {
+          "trace": "Evidence/Smart_Behavior_20261203212557069.txt",
+          "commands": [
+            "omega.trans_design",
+            "omega.trans_research",
+            "omega.trans_mission"
+          ]
+        },
+        "matrix-generator": {
+          "trace": "Evidence/Smart_Behavior_20261203212557069.txt",
+          "commands": [
+            "omega.matrix_plan",
+            "omega.matrix_holo",
+            "omega.matrix_cancel",
+            "omega.generator_matrix",
+            "omega.generator_status"
+          ]
+        },
+        "prime-planner": {
+          "trace": "Evidence/Smart_Behavior_20261203212557069.txt",
+          "commands": [
+            "omega.prime_goal_diagnose",
+            "omega.prime_goal_experiment",
+            "omega.prime_add",
+            "omega.prime_remove",
+            "omega.prime_plan",
+            "omega.prime_status",
+            "omega.prime_recommend",
+            "omega.prime_history",
+            "omega.prime_forget"
+          ]
+        },
+        "absolute-readback": {
+          "trace": "Evidence/Smart_Behavior_20261203212557069.txt",
+          "commands": [
+            "omega.absolute_status",
+            "omega.absolute_history",
+            "omega.absolute_recommend",
+            "omega.absolute_recover",
+            "omega.absolute_stop_all"
+          ]
+        },
+        "genesis-visualization": {
+          "trace": "Evidence/Smart_Behavior_20261203212557069.txt",
+          "commands": [
+            "omega.genesis_holo",
+            "omega.genesis_multiverse",
+            "omega.genesis_demo"
+          ]
+        },
+        "executive-mission": {
+          "trace": "Evidence/Smart_Behavior_20261203212910765.txt",
+          "commands": [
+            "mission.status",
+            "mission.export",
+            "session.chapter",
+            "session.catalog",
+            "session.level",
+            "work.power"
+          ]
+        },
+        "executive-session": {
+          "trace": "Evidence/Smart_Behavior_20261203212910765.txt",
+          "commands": [
+            "session.coach.on",
+            "session.coach.off",
+            "teach.practice",
+            "teach.practice.topic",
+            "teach.practice.hint",
+            "teach.practice.stop",
+            "teach.report"
+          ]
+        },
+        "engineering-modes": {
+          "trace": "Evidence/Smart_Behavior_20261203212910765.txt",
+          "commands": [
+            "mode.assisted",
+            "mode.auto",
+            "mode.manual",
+            "wire.narrate.on",
+            "wire.narrate.off",
+            "wire.engineering",
+            "wire.status",
+            "wire.reload"
+          ]
+        },
+        "engineering-authorization": {
+          "trace": "Evidence/Smart_Behavior_20261203212910765.txt",
+          "commands": [
+            "wire.preview",
+            "wire.preview.construction",
+            "wire.explain",
+            "wire.explain.next",
+            "wire.explain.failure",
+            "wire.failure"
+          ]
+        },
+        "context-readback": {
+          "trace": "Evidence/Smart_Behavior_20261203212910765.txt",
+          "commands": [
+            "omega.context_status",
+            "omega.context_operations",
+            "omega.chronos_plan"
+          ]
+        },
+        "fusion-diagnostics": {
+          "trace": "Evidence/Smart_Behavior_20261203212121901.txt",
+          "commands": [
+            "omega.fusion_plan",
+            "omega.fusion_apollo",
+            "omega.fusion_auto_diagnose",
+            "omega.fusion_phoenix",
+            "omega.fusion_auto_recover",
+            "omega.fusion_aegis",
+            "omega.fusion_auto_safety",
+            "omega.fusion_prometheus",
+            "omega.fusion_auto_design"
+          ]
+        },
+        "fusion-survey": {
+          "trace": "Evidence/Smart_Behavior_20261203212121901.txt",
+          "commands": [
+            "omega.fusion_phantom",
+            "omega.fusion_auto_survey"
+          ]
+        },
+        "omega-geometry": {
+          "trace": "Evidence/Smart_Behavior_20261203212121901.txt",
+          "commands": [
+            "omega.scan",
+            "omega.barrier",
+            "omega.swarm",
+            "omega.ascension",
+            "omega.blueprint",
+            "omega.combo",
+            "omega.deconstruct",
+            "omega.telekinesis_preview",
+            "omega.manifest_tool",
+            "omega.patrol"
+          ]
+        },
+        "omega-inspection-controls": {
+          "trace": "Evidence/Smart_Behavior_20261203212121901.txt",
+          "commands": [
+            "omega.assisted",
+            "omega.auto_on",
+            "omega.auto_off",
+            "omega.plan",
+            "omega.investigate",
+            "omega.status",
+            "omega.cancel",
+            "omega.repeat",
+            "omega.report",
+            "omega.history",
+            "omega.electrical",
+            "omega.inspect_mission",
+            "omega.guardian",
+            "omega.memory_save",
+            "omega.memory",
+            "omega.memory_clear"
+          ]
+        },
+        "teaching-controls": {
+          "trace": "Evidence/Smart_Behavior_20261203213329549.txt",
+          "commands": [
+            "teach.models",
+            "omega.library",
+            "omega.zoom",
+            "omega.isolate",
+            "omega.reset_view",
+            "omega.clear_hologram"
+          ]
+        },
+        "workbench-meter": {
+          "trace": "Evidence/Smart_Behavior_20261203213329549.txt",
+          "commands": [
+            "work.voltage",
+            "work.current",
+            "work.resistance",
+            "work.watts"
+          ]
+        },
+        "workbench-evaluator": {
+          "trace": "Evidence/Smart_Behavior_20261203213329549.txt",
+          "commands": [
+            "work.objectives",
+            "work.diagnose",
+            "work.progress",
+            "work.connections"
+          ]
+        },
+        "workbench-lab": {
+          "trace": "Evidence/Smart_Behavior_20261203214150415.txt",
+          "commands": [
+            "lab.help",
+            "lab.status",
+            "lab.preview",
+            "lab.guide"
+          ]
+        },
+        "level-drawing": {
+          "trace": "Evidence/Smart_Behavior_20261203213329549.txt",
+          "commands": [
+            "teach.whiteboard",
+            "teach.wiring",
+            "teach.objectives",
+            "teach.draw",
+            "teach.workbench"
+          ]
+        },
+        "workbench-beacon": {
+          "trace": "Evidence/Smart_Behavior_20261203214150415.txt",
+          "commands": [
+            "work.selected",
+            "work.clear"
+          ]
+        },
+        "native-readbacks": {
+          "trace": "Evidence/Smart_Behavior_20261203213329549.txt",
+          "commands": [
+            "device.status",
+            "flight.status",
+            "arm.status",
+            "wire.native.status"
+          ]
+        },
+        "workbench-sources": {
+          "trace": "Evidence/Smart_Behavior_20261203214150415.txt",
+          "commands": [
+            "work.tool",
+            "work.inventory",
+            "teach.definition"
+          ]
+        },
+        "terminal-beacons": {
+          "trace": "Evidence/Smart_Behavior_20261203214150415.txt",
+          "commands": [
+            "work.positive",
+            "work.negative"
+          ]
+        },
+        "echo-playback": {
+          "trace": "Evidence/Smart_Behavior_20261203214150415.txt",
+          "commands": [
+            "omega.echo"
+          ]
+        },
+        "fusion-readback": {
+          "trace": "Evidence/Smart_Behavior_20261203214150415.txt",
+          "commands": [
+            "omega.fusion_status",
+            "omega.fusion_history"
+          ]
+        }
+      },
+      "failed": {
+        "forge-authority": "FORGE preflight could not bind both original arms at rest: Spark shoulder/elbow/wrist pivots are not bound | Flight landed; autonomous wire flight=True; last=ready | Shoulder_R=(absent), Elbow_R=(absent), Wrist_R=(absent), Shoulder_L=(absent), Elbow_L=(absent), Wrist_L=(absent)",
+        "device-inventory": "device.list expected actual bound device inventory is enumerated with live native control metadata; observed PHYSICAL DEVICE PORTS (read-only; no device operation)\nNo device ports bound. In Unity select a device and add/bind a v16 port.\r\n",
+        "recovery-ownership": "Recovery fixture needs resting original hands and fresh gameplay data."
+      },
+      "human_review": "16_Production_Review_Candidates.md",
+      "device_dependent": [
+        "Android touch gesture and world/UI ownership on physical target",
+        "Microphone capture and Android audio routing/voice latency on physical target"
+      ],
+      "runtime_repairs": [
+        "PRIME diagnoses after ordinary solver revision advancement. Each native read waits for a fresh solve and records its own revision. A new run resets outcome to running. Selection, layout, topology and native safety gates still apply.",
+        "SPECTRUM numerical visualization keeps the native snapshot and same-solve terminal polarity captured before drawing. Later solver updates cannot invalidate a historical projection. Layout, sample pose, topology and ownership checks continue throughout the display.",
+        "Spark AIWorld populates active tool from the authoritative tool owner in the bound gameplay scope.",
+        "Laboratory visual guidance resolves explicit positive and negative polarity independently of diode anode and cathode roles."
+      ],
+      "native_preflight": {
+        "original_arm_blocker": "All six original pivots resolve absent in the current MainMenu. Its Spark AI instance contains removal overrides and a replacement prefab reference to a currently missing FBX.",
+        "diagnostic_trace": "Evidence/Smart_Behavior_20261203212910765.txt",
+        "native_workstation_traces": [
+          "../Grand_Omega_V30_4/v304-forge21_20261203212306252.txt",
+          "../Grand_Omega_V30_4/v304-prime25_20261203212328429.txt"
+        ],
+        "prior_native_results_now_historical": [
+          "omega.absolute_native_approve",
+          "omega.absolute_native_cancel",
+          "omega.absolute_native_plan",
+          "omega.absolute_native_status",
+          "omega.field_native_approve",
+          "omega.field_native_cancel",
+          "omega.field_native_plan",
+          "omega.field_native_status",
+          "omega.generator_native_approve",
+          "omega.generator_native_cancel",
+          "omega.generator_native_plan",
+          "omega.generator_native_status",
+          "omega.warp_cancel",
+          "omega.warp_execute",
+          "omega.warp_land",
+          "omega.warp_preview",
+          "omega.warp_status",
+          "wire.draw"
+        ],
+        "device_port_blocker": "Level 21 has no authored SparkEngineeringDevicePort. The only level prefab found with the port is protected Level 20."
+      },
+      "refreshed_earlier": [
+        "omega.absolute_status",
+        "omega.absolute_history",
+        "omega.generator_matrix",
+        "omega.generator_status"
+      ],
+      "cache_reuse": "Evidence/Smart_Cache_Reuse.txt",
+      "remaining_invalidated_batches": [
+        "atlas-cancellation"
+      ],
+      "new_verified_command_count": 159,
+      "new_verified_by_mode": {
+        "Assisted": 58,
+        "Manual": 68,
+        "Auto": 33
+      }
+    },
+    "original_rig_recovery": {
+      "date": "2026-12-04",
+      "baseline_current": 404,
+      "scene_backup": "Backups/MainMenu_before_original_rig_20261204_031741.unity.bak",
+      "root_cause": "The MainMenu Spark AI prefab instance removed all four LOD objects and overrode original model, hand, wrist and adaptive joint references with null references.",
+      "repair": "Removed only the defective prefab overrides. Reused all inherited transforms, meshes, materials and controller bindings from the original Spark prefab.",
+      "native_preflight": "Evidence/Smart_Behavior_20261203221022967.txt",
+      "restored_external": {
+        "omega.absolute_native_plan": "../Grand_Omega_V30_4/v304-absolute25_20261203215119512.txt",
+        "omega.absolute_native_approve": "../Grand_Omega_V30_4/v304-absolute25_20261203215119512.txt",
+        "omega.absolute_native_status": "../Grand_Omega_V30_4/v304-absolute25_20261203215119512.txt",
+        "omega.absolute_native_cancel": "../Grand_Omega_V30_4/v304-absolute-cancel25_20261203215219807.txt",
+        "omega.generator_native_plan": "../Grand_Omega_V30_4/v304-generator21_20261203215245994.txt",
+        "omega.generator_native_approve": "../Grand_Omega_V30_4/v304-generator21_20261203215245994.txt",
+        "omega.generator_native_status": "../Grand_Omega_V30_4/v304-generator21_20261203215245994.txt",
+        "omega.generator_native_cancel": "../Grand_Omega_V30_4/v304-generator21_20261203215245994.txt",
+        "omega.field_native_plan": "../Grand_Omega_V30_4/v304-field12_20261203215336169.txt",
+        "omega.field_native_approve": "../Grand_Omega_V30_4/v304-field12_20261203215336169.txt",
+        "omega.field_native_status": "../Grand_Omega_V30_4/v304-field12_20261203215336169.txt",
+        "omega.field_native_cancel": "../Grand_Omega_V30_4/v304-field-cancel12_20261203215404329.txt",
+        "omega.warp_cancel": "Evidence/Warp_Native_PlayMode.txt",
+        "omega.warp_execute": "Evidence/Warp_Native_PlayMode.txt",
+        "omega.warp_land": "Evidence/Warp_Native_PlayMode.txt",
+        "omega.warp_preview": "Evidence/Warp_Native_PlayMode.txt",
+        "omega.warp_status": "Evidence/Warp_Native_PlayMode.txt",
+        "wire.draw": "Evidence/Level_021_Production_Candidate.txt"
+      },
+      "restored_atlas_current": true,
+      "new_native_scope": {},
+      "new_smart_groups": {},
+      "new_command_count": 0,
+      "passing_smart_batches": 66,
+      "device_ports_level_21": "Standalone v16 ports are not authored. Native reviewed construction operates the actual switch and supply through their dedicated workstation adapters.",
+      "production_review_packet": "16_Production_Review_Candidates.md",
+      "current_exact_candidate_evidence": {
+        "1": "Evidence/Level_001_Production_Candidate.txt",
+        "21": "Evidence/Level_021_Production_Candidate.txt",
+        "25": "Evidence/Level_025_Production_Candidate.txt"
+      },
+      "android_dependencies": [
+        "Physical Android input",
+        "Physical microphone capture and Android audio routing or latency"
+      ],
+      "forge_replay": "Reports/Grand_Omega_V30_4/v304-forge21_20261203220925752.txt",
+      "remaining_native_fixture_blockers": {
+        "original-arm-terminal": "Breadboard collision during direct withdrawal from contact. Experimental route change removed after failed retest.",
+        "motion-pose-plan": "Group needs fresh original arm rest after direct contact failure.",
+        "motion-single-hand": "Group needs fresh original arm rest after direct contact failure."
+      }
+    }
+  }
+}

@@ -111,6 +111,64 @@ namespace ProjectSpark.Gameplay
         private bool moveModeActive;
 
         private bool moving;
+        private Object physicalOwner;
+        private Rigidbody handBody;
+        private BoxCollider handShape;
+        private readonly RaycastHit[] handSweep = new RaycastHit[24];
+
+        internal bool TryAcquireHandMotion(Object owner)
+        {
+            if (!owner || physicalOwner || moving || moveModeActive || movementTarget != transform ||
+                !TryGetComponent(out handBody) || !handBody.isKinematic || !TryGetComponent(out handShape) || !handShape.enabled)
+                return false;
+            physicalOwner = owner;
+            pointerDown = false;
+            return true;
+        }
+
+        internal bool MoveWithHand(Object owner, Vector3 position, Quaternion rotation, Transform contact, out Collider obstruction)
+        {
+            obstruction = null;
+            if (!owner || physicalOwner != owner || !handBody || !handShape ||
+                !CanSweepHand(owner, handBody.position, position, handBody.rotation, contact, out obstruction)) return false;
+            handBody.MovePosition(position);
+            handBody.MoveRotation(rotation);
+            return true;
+        }
+
+        internal bool CanSweepHand(Object owner, Vector3 from, Vector3 to, Quaternion rotation, Transform contact,
+            out Collider obstruction)
+        {
+            obstruction = null;
+            if (!owner || physicalOwner != owner || !handBody || !handShape) return false;
+            Vector3 delta = to - from;
+            float distance = delta.magnitude;
+            if (distance > .0001f)
+            {
+                Vector3 scale = transform.lossyScale;
+                var extent = Vector3.Scale(handShape.size * .5f, Abs(scale));
+                Vector3 origin = from + rotation * Vector3.Scale(handShape.center, scale);
+                int hits = Physics.BoxCastNonAlloc(origin, extent, delta / distance,
+                    handSweep, rotation, distance, targetLayers, QueryTriggerInteraction.Ignore);
+                if (hits == handSweep.Length) return false;
+                for (int i = 0; i < hits; i++)
+                {
+                    var hit = handSweep[i].collider;
+                    if (!hit || hit.attachedRigidbody == handBody || hit.transform.IsChildOf(transform)) continue;
+                    if (contact && hit.GetComponentInParent<SparkTerminal>() is { } terminal && terminal.transform == contact) continue;
+                    obstruction = hit;
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        internal void ReleaseHandMotion(Object owner)
+        {
+            if (physicalOwner == owner) physicalOwner = null;
+        }
+
+        private static Vector3 Abs(Vector3 scale) => new Vector3(Mathf.Abs(scale.x), Mathf.Abs(scale.y), Mathf.Abs(scale.z));
 
 
         // ============================================================
@@ -184,6 +242,7 @@ namespace ProjectSpark.Gameplay
 
         private void Update()
         {
+            if (physicalOwner) return;
             HandlePointer();
 
             if (moving)
@@ -194,6 +253,7 @@ namespace ProjectSpark.Gameplay
 
         private void OnDisable()
         {
+            physicalOwner = null;
             StopMovement();
 
             moveModeActive = false;

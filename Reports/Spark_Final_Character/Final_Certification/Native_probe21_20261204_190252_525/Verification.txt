@@ -1,0 +1,14 @@
+Requested isolated gameplay replay of probe21
+Final pilot · runtime-only visual binding to the existing gameplay Spark · probe21
+PASS native open probes displayed the meter's actual rejected reading cue.
+Preflight: black (-2.197, 0.734, 3.343) to (-2.190, 0.803, -2.594); red (-2.576, 0.768, 3.354) to (-2.149, 0.806, -1.921); Spark (-0.446, 0.718, 1.340).
+Both original hands hold the authored probes.
+Physical replay final circuit connections 2/2; campaign checkpoint preserved True.
+FAIL System.InvalidOperationException: Red carried movement stopped before reaching its destination. Probes remain governed by their native motion and contact. Reach available
+  at ProjectSpark.FinalCharacter.SparkFinalProbeHandling.Carry (ProjectSpark.FinalCharacter.SparkFinalProbeHandling+HeldProbe probe, UnityEngine.Transform reference, UnityEngine.Vector3 rootGoal, UnityEngine.Quaternion rotation, ProjectSpark.Gameplay.SparkTerminal contact, System.Single speed, System.Boolean recovering) [0x000ed] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Runtime\SparkFinalProbeHandling.cs:143 
+  at ProjectSpark.FinalCharacter.SparkFinalProbeHandling.Return (ProjectSpark.FinalCharacter.SparkFinalProbeHandling+HeldProbe probe) [0x00339] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Runtime\SparkFinalProbeHandling.cs:114 
+  at ProjectSpark.FinalCharacter.SparkFinalProbeHandling.Measure (ProjectSpark.Measurement.SparkMultimeterProbe black, ProjectSpark.Measurement.SparkMultimeterProbe red, ProjectSpark.Gameplay.SparkTerminal negative, ProjectSpark.Gameplay.SparkTerminal positive, System.Func`2[T,TResult] accepts, System.Action`1[T] phase) [0x005e3] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Runtime\SparkFinalProbeHandling.cs:55 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.VerifyMeter (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.FinalCharacter.SparkFinalRig rig, System.String directory, System.Action`1[T] log, System.Boolean physical) [0x0053a] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:271 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.StateChanged (UnityEditor.PlayModeStateChange state) [0x0047f] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:155 
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

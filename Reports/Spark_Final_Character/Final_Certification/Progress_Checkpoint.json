@@ -1,0 +1,311 @@
+{
+  "scene": "Assets/Spark_Final_Animation_Test.unity",
+  "scene_sha256": "bec04ca0e0e9a318ae5e8f83cd0405f0ed805f686e1c605926810f26796070aa",
+  "scene_setup_revision": 3,
+  "verification_run": "20261204_120547_039",
+  "editor_report": "20261204_120547_039/Verification.txt",
+  "screenshots": [
+    "20261204_120547_039/01-full-character.png",
+    "20261204_120547_039/02-left-pinch.png",
+    "20261204_120547_039/02-right-pinch.png",
+    "20261204_120547_039/03-physical-contact.png",
+    "20261204_120547_039/04-face-viseme.png",
+    "20261204_120547_039/04-live-playback.png",
+    "20261204_120547_039/05-recovered.png",
+    "20261204_120547_039/06-native-switch.png",
+    "20261204_120547_039/07-maximum-extension.png"
+  ],
+  "editor_play_mode": {
+    "passed": [
+      "Original FBX hand mapping and sampled chain state.",
+      "left three-pitch extension, link length, wrist target and pinch. Error 0.0000 m, link error 0.000000 m, links 3 → 6, rotatable joints 15/15, obstacle=False, bend=34.1°.",
+      "left retraction to the captured resting pose.",
+      "right three-pitch extension, link length, wrist target and pinch. Error 0.0001 m, link error 0.000000 m, links 3 → 6, rotatable joints 15/15, obstacle=False, bend=10.0°.",
+      "right retraction to the captured resting pose.",
+      "Independent dual-hand controls articulate spread on both original hands.",
+      "Near-maximum right reach. Active 64/64, distance 8.552 m, target error 0.0149 m, obstacle=False, fixed original mesh scales.",
+      "Near-maximum release returns to the original wrist driver. Active links 4, peak sampled wrist step 0.0491 m.",
+      "Original hand rejects a real collider-blocked wrist target with 0.0276 m of center-to-surface clearance.",
+      "Original arm returns to automatic pose after the isolated obstruction test.",
+      "Digital face consumes the live character state.",
+      "Authoritative warning takes precedence.",
+      "Existing audio playback and native viseme animate the actual face, opening 0.269.",
+      "Repeatable showcase acquires the idle isolated rig.",
+      "Showcase pauses and retains its current stage.",
+      "Showcase resumes, reaches speech preview and returns to idle.",
+      "Unpowered native switch toggled after verified index contact (1.2 mm).",
+      "Left contact, lift, travel, rotation and placement. Measured opposing contacts and placement passed; visual review required. Thumb/index gaps 0.0005/0.0054 m, opposing=True. Penetration 0.0000/0.0000 m.",
+      "Right contact, lift, travel, rotation and placement. Measured opposing contacts and placement passed; visual review required. Thumb/index gaps 0.0070/0.0075 m, opposing=True. Penetration 0.0000/0.0000 m.",
+      "Showcase can be started again.",
+      "Cancellation releases isolated visual control and restores automatic pose."
+    ],
+    "failed": []
+  },
+  "source_changes": [
+    "Assets/ProjectSpark/FinalCharacter/Editor/SparkFinalLaboratory.cs",
+    "Assets/ProjectSpark/FinalCharacter/Editor/SparkFinalStudio.cs",
+    "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalAnimationLab.cs",
+    "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalChainSolver.cs",
+    "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalContactFixture.cs",
+    "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalFace.cs",
+    "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalRig.cs",
+    "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalSurfaceGrip.cs"
+  ],
+  "protected_visual_files_checked": 10,
+  "pre_change_visual_hashes": "Backups/20261204_114512/VisualAssetHashes.txt",
+  "remaining": {
+    "native_gameplay": [
+      "Final pilot in a loaded authored level",
+      "Native connector insertion and removal",
+      "Native inventory custody and multi-hand transfer",
+      "Native probe measurement and rotary operation"
+    ],
+    "other_editor": [
+      "Left near-maximum reach",
+      "Gameplay context-dependent facial cues beyond tested states",
+      "Arm/prop clearance for all articulated joints"
+    ],
+    "device": [
+      "Android input, permissions, physical microphone capture, audio routing and on-device timing"
+    ]
+  },
+  "production": "Existing production review and migration are separate from the isolated lab.",
+  "physical_probe_closure": {
+    "scope": "Runtime-only original-hand operation of the two authored MainMenu multimeter probes on Level 21.",
+    "source_changes": [
+      "Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/SparkSmartMove.cs",
+      "Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/Measurement/Multi Meter/SparkMultimeterProbe.cs",
+      "Assets/ProjectSpark/SparkV5/Pro/Integration/SparkTelescopicArms.cs",
+      "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalProbeHandling.cs",
+      "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalRig.cs",
+      "Assets/ProjectSpark/FinalCharacter/Editor/SparkFinalNativeReplay.cs"
+    ],
+    "receipts": {
+      "pickup": "Native_probe21_20261204_190252_525/Verification.txt",
+      "pickup_render": "Native_probe21_20261204_190252_525/Probe-02.png",
+      "staged_transport": "Native_probe21_20261204_190608_221/Verification.txt",
+      "dual_custody_cancel": "Native_probe21cancel_20261204_190938_364/Verification.txt",
+      "sequential_approach": "Native_probe21_20261204_191218_629/Verification.txt",
+      "angled_approach": "Native_probe21_20261204_191440_553/Verification.txt",
+      "precision_approach": "Native_probe21_20261204_191812_658/Verification.txt",
+      "red_probe_contact": "Native_probe21_20261204_191812_658/NativeContact.txt",
+      "native_dual_probe_pass": "Native_probe21_20261204_192111_736/Verification.txt",
+      "native_dual_probe_render": "Native_probe21_20261204_192111_736/Probe-04.png",
+      "dual_custody_cancel_retest": "Native_probe21cancel_20261204_192232_112/Verification.txt",
+      "active_measurement_interruption": "Native_probe21interrupt_20261204_192500_082/Verification.txt",
+      "physical_measurement_visor": "Native_probe21interrupt_20261204_192500_082/Meter-native-reading.png",
+      "shared_arm_regression": "Native_wire21_20261204_190721_333/Verification.txt"
+    },
+    "verified": [
+      "Both original hands acquired and lifted the two actual probes in the same native replay.",
+      "The authored meter presented the open-probe cue before pickup.",
+      "The staged replay preserved circuit connection IDs, saved MainMenu bytes and the campaign checkpoint.",
+      "Cancelling during dual custody returned both actual probes within 9 mm of authored storage with open contacts, then retracted both arms.",
+      "Unity's native probe callback accepted the red probe on Battery_positive during the precision approach replay.",
+      "Both native tips reached the correct Level 21 terminals with a logged gap of 0.0000 m and held a stable positive 5.000 V. Both probes returned within 9 mm of storage, contacts opened, both arms retracted, and circuit IDs and campaign checkpoint were preserved.",
+      "Interruption while both probes were in physical contact restored open storage and retracted both arms. The visor showed Measuring and Spark Live accepted the verified reading narration request.",
+      "All 10 protected visual asset hashes matched the recorded baseline.",
+      "After shared arm changes Level 21 passed 6/6 native wires, 3/3 official objectives and 455 visual samples with zero blocked poses."
+    ],
+    "open": [
+      "Invalid physical contact, dedicated recovery from a blocked approach, and audible playback of the physical measurement narration remain open.",
+      "Native animated wire extraction, cooperative same-object handling, showcase footage and final human visual approval."
+    ]
+  },
+  "unpacked_scene_cleanup": {
+    "scene": "Assets/My_Assets/_Project_Spark/Scenes/MainMenu/MainMenu.unity",
+    "pre_cleanup_sha256": "8b96c064074c9833d42d186a643de463653a9a159605b6e1965d5fe38d15e6a0",
+    "saved_sha256": "3b33ff0d9334804401f6d811a1335e2b6c166096195943d5cf1459cbb4f90527",
+    "removed_disabled_unreferenced_scene_leaves": 96,
+    "retired_project_assets": 18,
+    "scene_backup": "Backups/Unpacked_MainMenu_20261204_193604/Assets/My_Assets/_Project_Spark/Scenes/MainMenu/MainMenu.unity",
+    "asset_backup_manifest": "Backups/Legacy_Cleanup_20261204_193345/SHA256.txt",
+    "unity_replay": "Native_unpacked_20261204_194107_659/Verification.txt",
+    "unity_render": "Native_unpacked_20261204_194107_659/Unpacked-Spark.png",
+    "native_wiring_regression": "Native_wire21_20261204_194215_023/Verification.txt",
+    "result": "Saved MainMenu loaded in Unity. One active gameplay Spark, all six original arm joints, both native hand bindings and live visor verified. Scene bytes stayed at the cleanup revision after Play Mode."
+  },
+  "smart_checkpoint": "../../Spark_Master_Completion/Progress_Checkpoint.json",
+  "advanced_certification": {
+    "baseline_reused": "20261204_120547_039",
+    "scope": "left near-maximum reach, simultaneous separate prop custody, cancellation, speech interruption, runtime-only gameplay overlay",
+    "verification": "Focused Play Mode receipts; baseline and new scope recorded separately.",
+    "editor_recovery": "Editor_D3D12_Recovery.txt",
+    "dependencies": {
+      "Assets/Spark_Final_Animation_Test.unity": "d70f0003542b269ed919e3187f3aa273b29c5f7091811cfa398427bb9060c0de",
+      "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalFace.cs": "4752cfc9e63a761ab366f7aa66cd0a119683a26581c99d70291e3c1df2b8d783",
+      "Assets/ProjectSpark/FinalCharacter/Shaders/SparkFinalFace.shader": "0fced2a919a2c4603a77cbf12a9f35da2d0d03bf0382bf887cf528c2ff7fc9e8",
+      "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalRig.cs": "5444423bce9401dbfb83e154ada61abdcec7ba169b0b610113000239bef7b705",
+      "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalChainSolver.cs": "3d26e38475a378c103476547a168c05ad7f7c79665904691dffdad3cdce7f89b",
+      "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalContactFixture.cs": "af3fbc423041a999d9bbb0748e5e51a6cc87bf28e698b680508f74842a9f3d43",
+      "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalAnimationLab.cs": "b6f8f7bf8b6e7a189ceac75c0f31372299732be9f18d325cb27d8f610fbc94fc",
+      "Assets/ProjectSpark/FinalCharacter/Editor/SparkFinalLaboratory.cs": "81a7770dfeece4eaf5a1cc0febe79c504c15264c93e1d65b337d4b7c09a51fe8",
+      "Assets/ProjectSpark/FinalCharacter/Editor/SparkFinalNativeReplay.cs": "671747581aafaef9114e028aef542a9fdf2c2ebf07a8140b7936b6f33e8cbec2"
+    },
+    "scene_setup_revision": 4,
+    "saved_scene_sha256": "d70f0003542b269ed919e3187f3aa273b29c5f7091811cfa398427bb9060c0de",
+    "protected_visual_files_checked": 10,
+    "results": {
+      "Advanced": {
+        "run": "Advanced_20261204_143134_866",
+        "report": "Advanced_20261204_143134_866/Verification.txt",
+        "passed": [
+          "Original left arm near maximum 64/64, 8.555 m, wrist error 0.0112 m. Fixed scale True; obstruction False.",
+          "Original left arm retracted to its native driver. Links 4, initial 3; sampled wrist step 0.0661 m.",
+          "Independent simultaneous prop transfer. Both held at once True; left Complete (Measured opposing contacts and placement passed; visual review required), right Complete (Measured opposing contacts and placement passed; visual review required).",
+          "Cancellation during dual custody released both arms. Simultaneous custody at stop True; props stayed in place.",
+          "Existing speech interruption stopped playback and returned the visor mouth to silence."
+        ],
+        "failed": [],
+        "screenshots": [
+          "Advanced_20261204_143134_866/01-left-maximum.png",
+          "Advanced_20261204_143134_866/02-two-original-hands-in-custody.png",
+          "Advanced_20261204_143134_866/03-cancelled.png"
+        ],
+        "native_trace_notes": []
+      },
+      "Visor": {
+        "run": "Visor_20261204_143510_153",
+        "report": "Visor_20261204_143510_153/Verification.txt",
+        "passed": [
+          "The real visor texture contains two rounded eyes, both arched brows and a filled smile.",
+          "Live character state drives the Listening expression.",
+          "Live character state drives the Thinking expression.",
+          "Live character state drives the Teaching expression.",
+          "The existing AudioSource and original viseme drive the talking mouth. Opening 0.280.",
+          "Current warning overrides speech visuals.",
+          "Native interruption stops playback and restores the calm idle face.",
+          "Unpowered native switch toggled after verified index contact (1.2 mm)."
+        ],
+        "failed": [],
+        "screenshots": [
+          "Visor_20261204_143510_153/01-idle-front.png",
+          "Visor_20261204_143510_153/02-idle-three-quarter.png",
+          "Visor_20261204_143510_153/03-listening.png",
+          "Visor_20261204_143510_153/04-thinking.png",
+          "Visor_20261204_143510_153/05-teaching.png",
+          "Visor_20261204_143510_153/06-speaking.png",
+          "Visor_20261204_143510_153/07-warning.png",
+          "Visor_20261204_143510_153/08-restored-idle.png"
+        ],
+        "native_trace_notes": []
+      },
+      "Native_wire21": {
+        "run": "Native_wire21_20261204_143534_975",
+        "report": "Native_wire21_20261204_143534_975/Verification.txt",
+        "passed": [
+          "final visual rig bound to the current gameplay executive, original hand driver and active native performer.",
+          "FORGE rejected execution before preview without a native operation revision change.",
+          "Mode change invalidated the FORGE review.",
+          "FORGE preview; explicitly launching reviewed native operation.",
+          "FORGE Live route verified: Native reviewed actions completed; original arms at rest. Level 21, Auto, Completed, 11/11 reviewed actions. None. Hand: Idle. Native tool: Idle. Power: On. | Official evaluator: 3/3 objectives satisfied. | Official mission complete.",
+          "Level 21 native workstation: 0 original-hand placements, 2 authored initial items, 6/6 wires and official 3/3. Review revision AFF6FDAE43E7BAC4473805D11772BA4214651E28F0F549E58F36B78BCC1E7AD7.",
+          "Campaign checkpoint unchanged.",
+          "final visual original hand followed the verified native operation.",
+          "MainMenu serialized bytes preserved."
+        ],
+        "failed": [],
+        "screenshots": [
+          "Native_wire21_20261204_143534_975/Aligning.png",
+          "Native_wire21_20261204_143534_975/Attached.png",
+          "Native_wire21_20261204_143534_975/Carrying.png",
+          "Native_wire21_20261204_143534_975/GripClosure.png",
+          "Native_wire21_20261204_143534_975/GripVerified.png",
+          "Native_wire21_20261204_143534_975/Inserting.png",
+          "Native_wire21_20261204_143534_975/Lift.png",
+          "Native_wire21_20261204_143534_975/PreGrip.png",
+          "Native_wire21_20261204_143534_975/PreInsert.png",
+          "Native_wire21_20261204_143534_975/Release.png",
+          "Native_wire21_20261204_143534_975/Restored.png",
+          "Native_wire21_20261204_143534_975/Retracting.png"
+        ],
+        "native_trace_notes": [
+          "Final face observed native activities: Idle, Working, Gripping, Connecting, Recovering, Objective",
+          "Native-owner samples 450; final visual blocked samples 0; worst visual grip 0.0005 m, endpoint 0.0005 m; visually aligned insertion samples 4."
+        ]
+      },
+      "Native_stock12": {
+        "run": "Native_stock12_20261204_143910_214",
+        "report": "Native_stock12_20261204_143910_214/Verification.txt",
+        "passed": [
+          "final visual rig bound to the current gameplay executive, original hand driver and active native performer.",
+          "Cable geometry contract. Normal 1.185 over 1.160, peak segment 1.021. Rejected synthetic 10.540 route, short lead, stale source and backward segment.",
+          "Native TELEKINETIC requires review before approval.",
+          "Cancelled review cannot authorize a native operation.",
+          "Spark Live accepted the explicitly reviewed native stock transfer.",
+          "Level 12 original hand carried existing 220 Ω stock and installed it through the native shelf. Both live terminals belong to that part.",
+          "Native TELEKINETIC fixture preserved the campaign checkpoint.",
+          "final visual original hand followed the verified native operation.",
+          "MainMenu serialized bytes preserved."
+        ],
+        "failed": [],
+        "screenshots": [
+          "Native_stock12_20261204_143910_214/Attached.png",
+          "Native_stock12_20261204_143910_214/Carrying.png",
+          "Native_stock12_20261204_143910_214/GripClosure.png",
+          "Native_stock12_20261204_143910_214/Inserting.png",
+          "Native_stock12_20261204_143910_214/Lift.png",
+          "Native_stock12_20261204_143910_214/PreGrip.png",
+          "Native_stock12_20261204_143910_214/Restored.png",
+          "Native_stock12_20261204_143910_214/Retracting.png"
+        ],
+        "native_trace_notes": [
+          "Final face observed native activities: Idle, Working, Gripping, Connecting, Recovering",
+          "Native-owner samples 208; final visual blocked samples 0; worst visual grip 0.0019 m, endpoint 0.0019 m; visually aligned insertion samples 13."
+        ]
+      },
+      "Native_cancel12": {
+        "run": "Native_cancel12_20261204_144028_804",
+        "report": "Native_cancel12_20261204_144028_804/Verification.txt",
+        "passed": [
+          "final visual rig bound to the current gameplay executive, original hand driver and active native performer.",
+          "Cable geometry contract. Normal 1.185 over 1.160, peak segment 1.021. Rejected synthetic 10.540 route, short lead, stale source and backward segment.",
+          "Native TELEKINETIC requires review before approval.",
+          "Cancelled review cannot authorize a native operation.",
+          "Spark Live accepted the explicitly reviewed native stock transfer.",
+          "Held-stock cancellation returned the resistor to storage, cleared the destination, and released the original arm.",
+          "Native TELEKINETIC fixture preserved the campaign checkpoint.",
+          "final visual original hand followed the verified native operation.",
+          "MainMenu serialized bytes preserved."
+        ],
+        "failed": [],
+        "screenshots": [
+          "Native_cancel12_20261204_144028_804/GripClosure.png",
+          "Native_cancel12_20261204_144028_804/Lift.png",
+          "Native_cancel12_20261204_144028_804/PreGrip.png",
+          "Native_cancel12_20261204_144028_804/Restored.png"
+        ],
+        "native_trace_notes": [
+          "Final face observed native activities: Idle, Working, Gripping",
+          "Native-owner samples 16; final visual blocked samples 0; worst visual grip 0.0000 m, endpoint 0.0000 m; visually aligned insertion samples 0."
+        ]
+      },
+      "Native_meter21": {
+        "run": "Native_meter21_20261204_184733_285",
+        "report": "Native_meter21_20261204_184733_285/Verification.txt",
+        "passed": [
+          "native open probes displayed the meter's actual rejected reading cue.",
+          "visor consumed the measurement system's verified 5.000 V reading.",
+          "native measurement and visor readback preserved topology and campaign checkpoint.",
+          "MainMenu serialized bytes preserved."
+        ],
+        "failed": [],
+        "screenshots": [
+          "Native_meter21_20261204_184733_285/Meter-open.png",
+          "Native_meter21_20261204_184733_285/Meter-reading.png"
+        ]
+      }
+    },
+    "modified_character_files": [
+      "Assets/Spark_Final_Animation_Test.unity",
+      "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalFace.cs",
+      "Assets/ProjectSpark/FinalCharacter/Shaders/SparkFinalFace.shader",
+      "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalRig.cs",
+      "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalChainSolver.cs",
+      "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalContactFixture.cs",
+      "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalAnimationLab.cs",
+      "Assets/ProjectSpark/FinalCharacter/Editor/SparkFinalLaboratory.cs",
+      "Assets/ProjectSpark/FinalCharacter/Editor/SparkFinalNativeReplay.cs"
+    ]
+  }
+}

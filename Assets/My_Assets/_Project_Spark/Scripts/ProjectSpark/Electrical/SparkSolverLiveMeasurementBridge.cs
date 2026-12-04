@@ -106,6 +106,8 @@ namespace ProjectSpark.UI.VisualTeaching
         private int publishedNodeFrames;
         private int rejectedSolves;
         private string lastIssue;
+        private string lastWarning;
+        private float nextRepeatedWarning;
 
         public int LastRevision => revision;
         public int PublishedFrames => publishedFrames;
@@ -229,6 +231,7 @@ namespace ProjectSpark.UI.VisualTeaching
             revision = 0;
             lastPublishedResult = null;
             lastIssue = "No loaded level layout; refusing old-level measurements.";
+            lastWarning = null;
             if (autoMapActiveLevel)
             {
                 resistorBindings = Array.Empty<ResistorReadingBinding>();
@@ -287,6 +290,7 @@ namespace ProjectSpark.UI.VisualTeaching
             sceneBindings = bindings;
             revision = 0;
             lastPublishedResult = null;
+            lastWarning = null;
             loadSequence++;
             circuitId = MakeLoadIdentity(layout, loadSequence);
 
@@ -525,6 +529,7 @@ namespace ProjectSpark.UI.VisualTeaching
             revision = 0;
             lastPublishedResult = null;
             lastIssue = null;
+            lastWarning = null;
             return true;
         }
 
@@ -562,6 +567,7 @@ namespace ProjectSpark.UI.VisualTeaching
             var anchors = new HashSet<string>(StringComparer.Ordinal);
             var terminalIds = new HashSet<string>(StringComparer.Ordinal);
             int incomplete = 0;
+            string firstUnresolved = null;
 
             if (resistorBindings != null)
             {
@@ -569,9 +575,9 @@ namespace ProjectSpark.UI.VisualTeaching
                 {
                     if (mapping == null || !ValidId(mapping.anchorId) || !anchors.Add(mapping.anchorId))
                         return Reject("Invalid or duplicate resistor anchorId in component mappings.");
-                    if (!TryReadResistor(result, mapping, out SparkVerifiedElectricalReading reading))
+                    if (!TryReadResistor(result, mapping, out SparkVerifiedElectricalReading reading, out bool applicable))
                     {
-                        incomplete++;
+                        if (applicable) { incomplete++; firstUnresolved ??= mapping.anchorId; }
                         continue;
                     }
                     componentReadings.Add(reading);
@@ -584,9 +590,9 @@ namespace ProjectSpark.UI.VisualTeaching
                 {
                     if (mapping == null || !ValidId(mapping.terminalId) || !terminalIds.Add(mapping.terminalId))
                         return Reject("Invalid or duplicate terminalId in node mappings.");
-                    if (!TryReadNode(result, mapping, out SparkMeterVerifiedNode node))
+                    if (!TryReadNode(result, mapping, out SparkMeterVerifiedNode node, out bool applicable))
                     {
-                        incomplete++;
+                        if (applicable) { incomplete++; firstUnresolved ??= mapping.terminalId; }
                         continue;
                     }
                     potentials.Add(node);
@@ -594,7 +600,9 @@ namespace ProjectSpark.UI.VisualTeaching
             }
 
             if (componentReadings.Count == 0 && potentials.Count == 0)
-                return Reject("No resolved readings or terminal potentials; check scene bindings.");
+                return Reject(incomplete == 0 ? "No mapped devices participate in the current solve." :
+                    $"No resolved readings or potentials. {incomplete} unresolved applicable map(s), including '{firstUnresolved}'.",
+                    warn: incomplete > 0);
 
             int nextRevision = revision + 1;
             var frame = new SparkVerifiedElectricalFrame
@@ -622,7 +630,8 @@ namespace ProjectSpark.UI.VisualTeaching
             // Mark the snapshot before events to avoid reentrant duplicate publication.
             revision = nextRevision;
             lastPublishedResult = result;
-            lastIssue = incomplete > 0 ? incomplete + " map(s) unresolved for this solve." : null;
+            string mappingIssue = incomplete > 0 ? $"{incomplete} unresolved applicable map(s), including '{firstUnresolved}'." : null;
+            lastIssue = mappingIssue;
 
             // Publisher and feed copy their inputs before notifying consumers.
             // Never assert a fabricated route, fault classification or tutorial action.
@@ -654,8 +663,8 @@ namespace ProjectSpark.UI.VisualTeaching
                     Debug.LogException(exception, this);
                 }
             }
-            if (warnAboutIncompleteBindings && incomplete > 0)
-                Debug.LogWarning("[Spark Live Bridge] " + lastIssue, this);
+            if (mappingIssue == null) lastWarning = null;
+            else WarnMapping(mappingIssue);
             if (logPublishes)
                 Debug.Log("[Spark Live Bridge] " + circuitId + " revision " + revision +
                           ": " + componentReadings.Count + " resistor(s), " + potentials.Count +
@@ -666,9 +675,10 @@ namespace ProjectSpark.UI.VisualTeaching
         private bool TryReadResistor(
             SparkElectricalSolveResult result,
             ResistorReadingBinding mapping,
-            out SparkVerifiedElectricalReading reading)
+            out SparkVerifiedElectricalReading reading, out bool applicable)
         {
             reading = null;
+            applicable = true;
             SparkResistor resistor = null;
             if (!string.IsNullOrWhiteSpace(mapping.componentBindingId))
             {
@@ -683,10 +693,10 @@ namespace ProjectSpark.UI.VisualTeaching
                 resistor = mapping.directResistor;
             }
 
-            if (resistor == null || !resistor.isActiveAndEnabled || !resistor.ElectricalEnabled)
-                return false;
-            if (solver.SolverRegistry != null && solver.SolverRegistry.IsIgnored(resistor))
-                return false;
+            if (resistor == null) return false;
+            if (!resistor.isActiveAndEnabled || !resistor.ElectricalEnabled ||
+                (solver.SolverRegistry != null && solver.SolverRegistry.IsIgnored(resistor)))
+            { applicable = false; return false; }
 
             SparkTerminal positive = resistor.TerminalA;
             SparkTerminal negative = resistor.TerminalB;
@@ -730,9 +740,10 @@ namespace ProjectSpark.UI.VisualTeaching
         private bool TryReadNode(
             SparkElectricalSolveResult result,
             TerminalPotentialBinding mapping,
-            out SparkMeterVerifiedNode node)
+            out SparkMeterVerifiedNode node, out bool applicable)
         {
             node = null;
+            applicable = true;
             SparkTerminal terminal;
             if (!string.IsNullOrWhiteSpace(mapping.terminalBindingId))
             {
@@ -745,12 +756,12 @@ namespace ProjectSpark.UI.VisualTeaching
                 terminal = mapping.directTerminal;
             }
 
-            if (terminal == null || terminal.Owner == null ||
-                !terminal.Owner.isActiveAndEnabled ||
+            if (terminal == null || terminal.Owner == null) return false;
+            if (!terminal.Owner.isActiveAndEnabled ||
                 (terminal.Owner is SparkElectricalComponent electricalOwner &&
-                    !electricalOwner.ElectricalEnabled) ||
-                !result.TryGetTerminalVoltage(terminal, out float volts) || !Finite(volts))
-                return false;
+                    (!electricalOwner.ElectricalEnabled || (solver.SolverRegistry != null && solver.SolverRegistry.IsIgnored(electricalOwner)))))
+            { applicable = false; return false; }
+            if (!result.TryGetTerminalVoltage(terminal, out float volts) || !Finite(volts)) return false;
 
             node = new SparkMeterVerifiedNode
             {
@@ -775,13 +786,22 @@ namespace ProjectSpark.UI.VisualTeaching
             return true;
         }
 
-        private bool Reject(string reason)
+        private bool Reject(string reason, bool warn = true)
         {
             rejectedSolves++;
             lastIssue = reason;
-            if (warnAboutIncompleteBindings)
-                Debug.LogWarning("[Spark Live Bridge] " + reason, this);
+            if (warn) WarnMapping(reason);
             return false;
+        }
+
+        private void WarnMapping(string issue)
+        {
+            if (!warnAboutIncompleteBindings) return;
+            float now = Time.unscaledTime;
+            if (string.Equals(issue, lastWarning, StringComparison.Ordinal) && now < nextRepeatedWarning) return;
+            lastWarning = issue;
+            nextRepeatedWarning = now + 30f;
+            Debug.LogWarning($"[Spark Live Bridge] {circuitId}: {issue}", this);
         }
 
         private static bool Finite(float value) =>

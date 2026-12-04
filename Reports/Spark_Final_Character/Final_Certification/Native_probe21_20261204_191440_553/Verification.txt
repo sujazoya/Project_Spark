@@ -1,0 +1,14 @@
+Requested isolated gameplay replay of probe21
+Final pilot · runtime-only visual binding to the existing gameplay Spark · probe21
+PASS native open probes displayed the meter's actual rejected reading cue.
+Preflight: black (-2.197, 0.734, 3.343) to (-2.190, 0.803, -2.594); red (-2.576, 0.768, 3.354) to (-2.149, 0.806, -1.921); Spark (-0.446, 0.718, 1.340).
+Both original hands hold the authored probes.
+Probe operation stopped: stable native dual-probe reading. Reach available
+Physical replay preserved circuit connection IDs True; campaign checkpoint preserved True.
+FAIL System.TimeoutException: original arm retraction. red-head on layer SparkInteractable blocks retraction from (-2.197, 0.928, -2.594) towards (-2.217, 0.972, -2.524). Probe radius 0.0220 m, start clearance 0.0000 m, surface normal (0.237, -0.514, -0.824).
+  at ProjectSpark.FinalCharacter.SparkFinalProbeHandling.Until (System.Func`1[TResult] check, System.String label, System.Boolean recovering) [0x0004c] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Runtime\SparkFinalProbeHandling.cs:242 
+  at ProjectSpark.FinalCharacter.SparkFinalProbeHandling.Measure (ProjectSpark.Measurement.SparkMultimeterProbe black, ProjectSpark.Measurement.SparkMultimeterProbe red, ProjectSpark.Gameplay.SparkTerminal negative, ProjectSpark.Gameplay.SparkTerminal positive, System.Func`2[T,TResult] accepts, System.Action`1[T] phase, System.Action custodyAcquired) [0x0079f] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Runtime\SparkFinalProbeHandling.cs:74 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.VerifyMeter (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.FinalCharacter.SparkFinalRig rig, System.String directory, System.Action`1[T] log, System.Boolean physical, System.Boolean cancelAfterPickup) [0x005af] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:279 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.StateChanged (UnityEditor.PlayModeStateChange state) [0x004a1] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:159 
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

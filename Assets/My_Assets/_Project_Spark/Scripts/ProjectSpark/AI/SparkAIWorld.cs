@@ -44,6 +44,9 @@ namespace ProjectSpark.AI
         [SerializeField]
         private SparkSelectionController selectionController;
 
+        [SerializeField]
+        private SparkToolController toolController;
+
         [Header("Player Activity")]
 [SerializeField]
 private SparkAIPlayerActivity playerActivity;
@@ -322,8 +325,13 @@ for (int i = 0; i < electronicObjects.Count; i++)
         {
             // Deliberately no FindObjectOfType / FindFirstObjectByType.
             //
-            // Spark AI should be explicitly wired to the authoritative
-            // Project Spark systems.
+            // Older scenes bind selection directly. Resolve only the unique
+            // gameplay owner in that already bound part of the hierarchy.
+            if (toolController || !selectionController) return;
+            var scope = selectionController.transform.parent;
+            if (!scope) return;
+            var gameplay = scope.GetComponentsInChildren<SparkGameplayController>(true);
+            if (gameplay.Length == 1) toolController = gameplay[0].ToolController;
         }
 
         // =====================================================================
@@ -1330,7 +1338,9 @@ private void HandleComponentElectricalStateChanged(
     bool hasSelection = false;
     string selectedObjectName = string.Empty;
     int selectedObjectInstanceId = 0;
-    string activeTool = string.Empty;
+    string activeTool = toolController && toolController.isActiveAndEnabled && toolController.ActiveTool
+        ? toolController.ActiveToolType.ToString()
+        : string.Empty;
 
     if (selectionController != null)
     {

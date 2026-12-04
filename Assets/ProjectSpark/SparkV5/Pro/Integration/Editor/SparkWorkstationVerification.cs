@@ -1,9 +1,13 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Threading.Tasks;
 using AAAUI.VFX;
+using ProjectSpark.AutoDrawFactory;
+using ProjectSpark.AutoDrawFactory.Editor;
 using ProjectSpark.Gameplay;
 using ProjectSpark.Gameplay.Shelf;
 using UnityEditor;
@@ -76,11 +80,19 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         private static void Absolute25() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-absolute25");
         [MenuItem("Project Spark/Grand OMEGA V30.4/ABSOLUTE verify active cancellation Level 25")]
         private static void AbsoluteCancel25() => SparkGrandOmegaAbsoluteVerification.Enqueue("v304-absolute-cancel25");
-        internal static async Task Verify(int number, Action<string> log, bool forge = false, bool generator = false, bool prime = false, bool absolute = false, bool cancelAbsolute = false)
+        [MenuItem("Project Spark/SUPER AI/Auto Draw Factory/Replay Exact Draft Level 25")]
+        private static void ReplayFactory25() => SparkGrandOmegaAbsoluteVerification.Enqueue("master-blueprint25");
+        internal static async Task Verify(int number, Action<string> log, bool forge = false, bool generator = false,
+            bool prime = false, bool absolute = false, bool cancelAbsolute = false, bool factoryCandidate = false,
+            bool nexusContinue = false, bool forgeControls = false)
         {
             Require(number == 21 || number == 25, "Only reviewed workstation fixtures 21 and 25 are permitted.");
             Require(!cancelAbsolute || number == 25 && forge && absolute, "Cancellation fixture requires Level 25 and ABSOLUTE.");
             Require(!(generator || prime || absolute) || forge, "GENERATOR verification requires native FORGE auditing.");
+            Require(!factoryCandidate || !forge, "The exact Factory candidate uses direct reviewed Auto dispatch.");
+            Require(!nexusContinue || factoryCandidate && number == 21, "NEXUS continuation requires the isolated Level 21 Factory candidate.");
+            Require(!forgeControls || number == 21 && forge && !generator && !prime && !absolute,
+                "FORGE control verification requires the original Level 21 owner.");
             string command = absolute ? "spark ability absolute native approve" : prime ? "spark ability prime native approve" : generator ? "spark ability generator native approve" : forge ? "spark ability forge auto" : "hey Spark draw current level";
             string preview = absolute ? "spark ability absolute native plan" : prime ? "spark ability prime native plan" : generator ? "spark ability generator native plan" : "spark ability forge plan";
             string verification = absolute ? "spark ability absolute native status" : prime ? "spark ability prime native status" : generator ? "spark ability generator native status" : "spark ability forge verify";
@@ -112,6 +124,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 Require(!string.IsNullOrEmpty(checkpointKey), "Cannot isolate the campaign checkpoint.");
                 manager.LevelProgression.enabled = false;
             }
+            Require(!factoryCandidate || !string.IsNullOrEmpty(checkpointKey), "Factory replay requires a campaign checkpoint key.");
             string checkpoint = Checkpoint(checkpointKey);
             foreach (var rewards in Object.FindObjectsByType<SparkLevelRewardBridge>(FindObjectsSortMode.None))
                 rewards.enabled = false;
@@ -167,6 +180,48 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 log($"PASS Production Auto rejected the unapproved Level {number} procedure.");
             }
 
+            SparkAutoDrawFactoryBuilder.Assessment factory = null;
+            SparkAutoDrawPlan savedFactory = null, temporaryFactory = null;
+            string factoryPath = null, recipePath = null, factoryFileDigest = null, recipeFileDigest = null, engineeringRevision = null;
+            if (factoryCandidate)
+            {
+                savedFactory = SparkAutoDrawFactoryBuilder.GetPlan(number);
+                var recipe = SparkAutoDrawFactoryBuilder.GetRecipe(number);
+                Require(savedFactory && recipe && !savedFactory.HasRecordedReview && !savedFactory.IsApproved &&
+                    savedFactory.HasGeneratedPayload && !savedFactory.PayloadWasEdited && !EditorUtility.IsDirty(savedFactory) &&
+                    !EditorUtility.IsDirty(recipe), $"Factory replay requires the untouched saved Level {number} draft and recipe.");
+                factoryPath = AssetDatabase.GetAssetPath(savedFactory);
+                recipePath = AssetDatabase.GetAssetPath(recipe);
+                string recipeGuid = AssetDatabase.AssetPathToGUID(recipePath);
+                Require(savedFactory.AuthoredSourceGuid == recipeGuid && recipe.layoutPrefab == prefab.gameObject,
+                    "The saved Factory draft is not bound to the active campaign recipe and layout.");
+                factoryFileDigest = FileDigest(factoryPath);
+                recipeFileDigest = FileDigest(recipePath);
+                string definitionPath = AssetDatabase.GetAssetPath(definition), layoutPath = AssetDatabase.GetAssetPath(prefab);
+                var candidate = new SparkAutoDrawFactoryBuilder.LevelCandidate
+                {
+                    level = number, definition = definition, layout = prefab, sourcePath = definitionPath, layoutPath = layoutPath,
+                    definitionGuid = AssetDatabase.AssetPathToGUID(definitionPath), layoutGuid = AssetDatabase.AssetPathToGUID(layoutPath)
+                };
+                factory = SparkAutoDrawFactoryBuilder.Assess(candidate, new SparkAutoDrawSourceDiscovery());
+                Require(factory.state == SparkAutoDrawPlanState.Draft && factory.native?.workstationProcedure == true &&
+                    !factory.sources.Any(item => item.nativeApproved),
+                    "Factory workstation assessment cannot enter isolated replay. " + string.Join(" | ", factory.issues));
+                engineeringRevision = SparkAutoDrawFactoryBuilder.EngineeringRevision(factory);
+                Require(!string.IsNullOrEmpty(engineeringRevision), "Could not fingerprint the current Factory engineering inputs.");
+                log($"Factory saved draft revision {savedFactory.SourceRevision}; state {savedFactory.State}; recorded review {savedFactory.HasRecordedReview}; approved {savedFactory.IsApproved}; edited payload {savedFactory.PayloadWasEdited}.");
+                log($"Factory recipe {recipePath} ({recipeGuid}); saved plan SHA-256 {factoryFileDigest}; saved recipe SHA-256 {recipeFileDigest}.");
+                log($"Factory current candidate revision {factory.revision}; bound layout {layoutPath} ({candidate.layoutGuid}); layout revision {factory.layoutRevision}; engineering revision {engineeringRevision}.");
+                log($"Factory action digests: saved {SparkAutoDrawDigest.Actions(savedFactory.Steps)}; current {SparkAutoDrawDigest.Actions(factory.steps)}.");
+                foreach (var step in factory.steps)
+                    log($"Factory action {step.id} {step.action}; target {step.targetId}; pair {step.fromId} -> {step.toId}; dependencies {step.dependsOn}; evidence {step.evidence}.");
+                string procedureDigest = ProcedureDigest(factory.steps);
+                Require(factory.steps.Count == (number == 21 ? 12 : 16) && ProcedureDigest(savedFactory.Steps) == procedureDigest &&
+                    ProcedureDigest(recipe.steps) == procedureDigest,
+                    "The current Factory action graph differs from the saved draft or recipe beyond the layout revision.");
+                log($"PASS Factory saved draft, recipe and current candidate have the same ordered actions and dependencies; procedure digest excluding layout revision {procedureDigest}.");
+            }
+
             int placed = 0, wired = 0;
             bool unexpected = false, official = false;
             void Placed(SparkShelfItem item, SparkShelfSlot target)
@@ -204,15 +259,33 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             manager.LevelCompleted += Completed;
             try
             {
-                temporary.LoadDraft(new SparkNativeWiringPlan.RecordedDraft
+                temporary.LoadDraft(factory?.native ?? new SparkNativeWiringPlan.RecordedDraft
                 {
                     levelNumber = number, layoutName = prefab.name, wires = pairs, workstationProcedure = true
                 });
                 Require(temporary.TryApprove("Temporary Unity workstation verification", source, out reason), reason);
                 Require(temporary.ReviewAuthoredRevision(definition, prefab, out reason), reason);
-                var seam = typeof(SparkEngineeringControlHub).GetField("loadedPlans", BindingFlags.NonPublic | BindingFlags.Instance);
-                Require(seam != null, "The verification-only plan cache is unavailable.");
-                seam.SetValue(hub, new[] { temporary });
+                if (factoryCandidate)
+                {
+                    Require(temporary.ReviewedRevision == factory.layoutRevision && !SparkAutoDrawRuntime.verificationPlan,
+                        "Factory replay requires the exact current layout revision and an unused verification slot.");
+                    temporaryFactory = ScriptableObject.CreateInstance<SparkAutoDrawPlan>();
+                    temporaryFactory.name = $"Isolated Level {number} Factory verification";
+                    temporaryFactory.EditorAssign(definition, prefab, factory.revision, savedFactory.AuthoredSourceGuid, factory.steps, factory.state);
+                    temporaryFactory.EditorApprove("Temporary Unity workstation verification", temporary, engineeringRevision);
+                    SparkAutoDrawRuntime.verificationPlan = temporaryFactory;
+                    Require(hub.GetNexusConstructionPlan(out string authorityIssue) == temporary,
+                        "Spark Live did not resolve the exact in-memory Factory candidate. " + authorityIssue);
+                    log("PASS Spark Live resolved the current candidate through the Factory review gate in this isolated session.");
+                }
+                else
+                {
+                    var seam = typeof(SparkEngineeringControlHub).GetField("loadedPlans", BindingFlags.NonPublic | BindingFlags.Instance);
+                    Require(seam != null, "The verification-only plan cache is unavailable.");
+                    seam.SetValue(hub, new[] { temporary });
+                }
+                if (forgeControls)
+                    await VerifyAssistedForge(executive, hub, manager, supply, () => wired, pairs, log);
                 if (forge)
                 {
                     int prior = hub.WiringOperationRevision;
@@ -242,6 +315,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     log("PASS " + ability + " preview; explicitly launching reviewed native operation.");
                 }
                 if (forge) arms.ResetRetractionAudit();
+                int wiresBeforeAuto = wired;
                 bool[] beforeConnections = null;
                 bool[] ReadReviewedConnections() => pairs.Select(pair =>
                 {
@@ -258,8 +332,28 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     beforeConnections = ReadReviewedConnections();
                     Require(beforeConnections.All(present => !present), "Use the fresh unwired verification layout.");
                 }
-                executive.Ask(command);
+                if (nexusContinue)
+                    await VerifyNexusContinue(executive, hub, log);
+                else
+                    executive.Ask(command);
                 Require(hub.IsExecuting, executive.LastAnswer);
+                if (forgeControls)
+                {
+                    log("PASS omega.forge_auto | explicit reviewed Auto dispatch acquired the native hub.");
+                    int operation = hub.WiringOperationRevision;
+                    executive.Ask("spark ability forge pause");
+                    await Wait(() => hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Paused,
+                        40, "FORGE safe pause at the native action boundary");
+                    int pausedCount = hub.CompletedSteps;
+                    await Task.Delay(500);
+                    Require(hub.IsExecuting && hub.WiringOperationRevision == operation && hub.CompletedSteps == pausedCount,
+                        "FORGE pause did not retain ownership and hold the action count.");
+                    log("PASS omega.forge_pause | native action count held at the safe boundary.");
+                    executive.Ask("spark ability forge resume");
+                    Require(hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Running &&
+                        hub.WiringOperationRevision == operation, "FORGE did not resume the same native operation.");
+                    log("PASS omega.forge_resume | the same reviewed operation resumed.");
+                }
                 if (cancelAbsolute)
                 {
                     var coordinator = executive.GetComponent<SparkSuperAbilityDirector>();
@@ -327,10 +421,26 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     hub.LastMessage + $" Verified stock events {placed}/{pendingSlots.Length}, grounded wires {wired}/{pairs.Length}.");
                 Require(!unexpected && official && placed == pendingSlots.Length && wired == pairs.Length && arms.IsRightArmResting,
                     "The native action audit did not agree with the official evaluator.");
+                if (factoryCandidate)
+                {
+                    await Wait(() => arms.AreOriginalArmsResting && !arms.IsActive && !flight.IsFlying && !flight.IsMoving &&
+                        (manager.HasCurrentElectricalEvaluation || hub.RefreshCompletedWorkstationReadback(temporary, manager)),
+                        20, "Factory physical rest and current electrical evaluation");
+                    // The native workstation combines activation and objective verification into one checked action.
+                    int nativeSteps = factory.steps.Count - 1;
+                    Require(hub.TotalSteps == nativeSteps && hub.CompletedSteps == nativeSteps && ReadReviewedConnections().All(present => present) &&
+                        bindings.TryGetComponent("Power_Switch", out var powerSwitch) && powerSwitch is SparkSwitch control && control.IsClosed &&
+                        (number == 21 || bindings.TryGetComponent("Power_Switch_B", out var secondary) && secondary is SparkSwitch other && !other.IsClosed) &&
+                        supply.IsOutputActive && manager.IsCompleted && manager.SatisfiedTargetCount == definition.TargetCount,
+                        "The exact Factory candidate lacks a verified native action, connection, switch, supply or official objective.");
+                    log($"PASS Factory Level {number} exact current candidate revision {factory.revision}. {factory.steps.Count} authored actions; " +
+                        $"{hub.CompletedSteps}/{hub.TotalSteps} native steps; switch closed; output active; official {manager.SatisfiedTargetCount}/{definition.TargetCount}; " +
+                        $"evaluator revision {manager.LastEvaluatedSolveRevision}; solver revision {manager.ElectricalSolver.CompletedSolveRevision}.");
+                }
                 if (forge)
                 {
                     if (number == 21)
-                        Require(arms.CompletedRightRetractions >= pairs.Length && arms.TableRetractionSamples > 0 &&
+                        Require(arms.CompletedRightRetractions >= pairs.Length - wiresBeforeAuto && arms.TableRetractionSamples > 0 &&
                             arms.TableRetractionPenetrations == 0,
                             "Level 21 original-arm withdrawal clearance audit did not pass.");
                     await Wait(() => arms.AreOriginalArmsResting && !arms.IsActive && !flight.IsFlying && !flight.IsMoving &&
@@ -362,12 +472,138 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 builder.TerminalWireConnected -= Wired;
                 manager.LevelCompleted -= Completed;
                 if (hub.IsExecuting) hub.CancelAutomation();
+                if (temporaryFactory)
+                {
+                    SparkAutoDrawRuntime.verificationPlan = null;
+                    Object.DestroyImmediate(temporaryFactory);
+                }
                 hub.Reload();
                 Object.Destroy(temporary);
                 bool preserved = Checkpoint(checkpointKey) == checkpoint;
                 log(preserved ? "PASS Campaign checkpoint unchanged." : "FAIL Campaign checkpoint changed during workstation verification.");
                 Require(preserved, "The workstation replay changed the persistent campaign checkpoint.");
+                if (factoryCandidate)
+                {
+                    var recipe = SparkAutoDrawFactoryBuilder.GetRecipe(number);
+                    Require(savedFactory && recipe && !savedFactory.HasRecordedReview && !savedFactory.IsApproved &&
+                        !savedFactory.PayloadWasEdited && !EditorUtility.IsDirty(savedFactory) && !EditorUtility.IsDirty(recipe) &&
+                        FileDigest(factoryPath) == factoryFileDigest && FileDigest(recipePath) == recipeFileDigest,
+                        "A saved Factory plan or recipe changed during the isolated replay.");
+                    log("PASS Saved Factory plan and recipe SHA-256 unchanged. Saved draft remains unapproved.");
+                }
             }
+        }
+
+
+        private static async Task VerifyAssistedForge(SparkProExecutive executive, SparkEngineeringControlHub hub,
+            LevelGamePlayManager manager, SparkPowerSupply supply,
+            Func<int> wires, IReadOnlyList<SparkNativeWiringPlan.WireStep> pairs, Action<string> log)
+        {
+            if (supply.IsOutputActive)
+            {
+                executive.Ask("spark ability forge plan");
+                Require(!hub.IsExecuting && executive.LastAnswer.Contains("reviewed wires 6", StringComparison.Ordinal), executive.LastAnswer);
+                executive.Ask("spark ability forge auto");
+                Require(hub.IsExecuting, executive.LastAnswer);
+                executive.Ask("spark ability forge pause");
+                await Wait(() => hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Paused && !supply.IsOutputActive,
+                    30, "first native FORGE isolation boundary");
+                Require(wires() == 0, "FORGE must isolate power before collecting the Assisted evidence.");
+                executive.Ask("spark ability forge cancel");
+                var arms = executive.GetComponent<SparkTelescopicArms>();
+                Require(!hub.IsExecuting && hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Cancelled &&
+                    arms.AreOriginalArmsResting && !supply.IsOutputActive && wires() == 0, executive.LastAnswer);
+                log("PASS omega.forge_cancel | cancelled the actual paused owner with isolated power, zero new wires and original arms at rest.");
+            }
+            Require(!supply.IsOutputActive && wires() == 0, "Assisted verification requires the actual isolated, unwired bench.");
+            executive.Ask("spark ability forge assisted");
+            Require(hub.Mode == SparkEngineeringControlHub.OperatingMode.Assisted, executive.LastAnswer);
+            foreach (var (id, phrase) in new[] { ("forge_inventory", "inventory"), ("forge_inspect", "inspect"), ("forge_repair_preview", "repair preview") })
+            {
+                executive.Ask("spark ability forge " + phrase);
+                Require(!hub.IsExecuting && wires() == 0 &&
+                    executive.LastAnswer.Contains(phrase == "inspect" ? "6 reviewed wires" : "reviewed wires 6", StringComparison.Ordinal),
+                    executive.LastAnswer);
+                log("PASS omega." + id + " | actual authored reviewed requirements and idle native owner.");
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                var arms = executive.GetComponent<SparkTelescopicArms>();
+                int withdrawals = arms.CompletedRightRetractions;
+                int penetrations = arms.TableRetractionPenetrations;
+                bool forge = i == 1;
+                string expected = pairs[i].fromId + " -> " + pairs[i].toId;
+                executive.Ask(forge ? "spark ability forge suggest" : "spark suggest next wire");
+                Require(hub.PendingStep == expected && !hub.IsExecuting && wires() == i, executive.LastAnswer);
+                log("PASS " + (forge ? "omega.forge_suggest" : "wire.suggest") + " | exact native pending pair " + expected);
+                if (!forge)
+                {
+                    executive.Ask("spark show me where the source terminal is");
+                    var character = executive.GetComponent<SparkProCharacter>();
+                    Require(manager.LayoutLoader.ActiveBindings.TryGetTerminal(pairs[i].fromId, out var terminal) &&
+                        character.FocusTarget == terminal.transform && !hub.IsExecuting, executive.LastAnswer);
+                    log("PASS wire.source | native character points at the exact reviewed source terminal.");
+                }
+                int revision = hub.WiringOperationRevision;
+                executive.Ask(forge ? "spark ability forge approve" : "spark approve suggested wire");
+                Require(hub.IsExecuting && hub.WiringOperationRevision == revision + 1, executive.LastAnswer);
+                await Wait(() => !hub.IsExecuting, 90, "one explicitly approved original-hand wire");
+                await Wait(() => arms.AreOriginalArmsResting, 25, "approved wire safe original-hand rest");
+                var bindings = manager.LayoutLoader.ActiveBindings;
+                Require(hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Completed && wires() == i + 1 &&
+                    bindings.TryGetTerminal(pairs[i].fromId, out var source) &&
+                    bindings.TryGetTerminal(pairs[i].toId, out var target) &&
+                    manager.CircuitSystem.HasConnectionBetween(source, target) && !supply.IsOutputActive,
+                    "Exactly one reviewed native wire with isolated power is required.");
+                Require(arms.CompletedRightRetractions > withdrawals && arms.TableRetractionPenetrations == penetrations,
+                    "Assisted native withdrawal did not clear its collision audit.");
+                log("PASS " + (forge ? "omega.forge_approve" : "wire.approve") + " | verified isolated native pair and original hand rest.");
+                if (forge)
+                    await Wait(() => executive.GetComponent<SparkSuperAbilityDirector>().ForgeRibbon == "FORGE IDLE",
+                        20, "FORGE Assisted owner release");
+            }
+            executive.Ask("spark ability forge auto mode");
+            Require(hub.Mode == SparkEngineeringControlHub.OperatingMode.Auto, executive.LastAnswer);
+        }
+
+        private static async Task VerifyNexusContinue(SparkProExecutive executive, SparkEngineeringControlHub hub, Action<string> log)
+        {
+            using var context = new SparkNexusContext(executive);
+            var command = SparkNexusCatalog.Native().Single(entry => entry.Id == "wire.continue");
+            var start = new SparkNexusWorkflow(executive, context);
+            int original = hub.WiringOperationRevision;
+            start.Start(command, "");
+            Require(start.Stage == NexusStage.AwaitingApproval && !hub.IsExecuting && hub.WiringOperationRevision == original,
+                "Continue must ask for approval before starting the reviewed plan. " + start.Detail);
+            start.Confirm();
+            Require(start.Stage == NexusStage.Running && hub.IsExecuting && hub.WiringOperationRevision == original + 1,
+                "Continue did not start the reviewed plan with a new owner revision. " + start.Detail);
+            log("PASS NEXUS Continue used explicit approval and started the exact reviewed native plan.");
+
+            executive.Ask("spark pause drawing");
+            await Wait(() => hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Paused, 35, "Pause at an official native action boundary");
+            var resume = new SparkNexusWorkflow(executive, context);
+            resume.Start(command, "");
+            Require(resume.Stage == NexusStage.AwaitingApproval && hub.IsPaused, "Continue must keep the existing operation paused until confirmed. " + resume.Detail);
+            resume.Confirm();
+            Require(resume.Stage == NexusStage.Running && hub.IsExecuting && !hub.IsPaused && hub.WiringOperationRevision == original + 1,
+                "Continue did not resume the same paused native owner. " + resume.Detail);
+            log("PASS NEXUS Continue resumed the existing approved operation without incrementing its owner revision.");
+        }
+
+        private static string ProcedureDigest(System.Collections.Generic.IEnumerable<SparkAutoDrawStep> steps) =>
+            SparkAutoDrawDigest.Actions(steps.Select(step =>
+            {
+                var copy = JsonUtility.FromJson<SparkAutoDrawStep>(JsonUtility.ToJson(step));
+                copy.layoutRevision = null;
+                return copy;
+            }));
+
+        private static string FileDigest(string path)
+        {
+            using var stream = File.OpenRead(path);
+            using var sha = SHA256.Create();
+            return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
         }
 
         private static string Checkpoint(string key) => key != null && PlayerPrefs.HasKey(key) ? PlayerPrefs.GetString(key) : null;

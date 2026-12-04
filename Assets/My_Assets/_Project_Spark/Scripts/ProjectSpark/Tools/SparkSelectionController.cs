@@ -1,4 +1,5 @@
 using System;
+using ProjectSpark.ScreenRaySafety;
 using UnityEngine;
 
 namespace ProjectSpark.Gameplay
@@ -272,9 +273,11 @@ namespace ProjectSpark.Gameplay
             // Create pointer ray
             // --------------------------------------------------------
 
-            Ray ray =
-                selectionCamera.ScreenPointToRay(
-                    screenPosition);
+            if (!SparkSafeScreenRay.TryCreate(selectionCamera, screenPosition, out Ray ray))
+            {
+                reason = "Pointer is outside the active selection camera viewport or invalid.";
+                return false;
+            }
 
 
             // --------------------------------------------------------

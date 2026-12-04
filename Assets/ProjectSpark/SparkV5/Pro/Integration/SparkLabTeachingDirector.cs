@@ -192,7 +192,15 @@ namespace ProjectSpark.SparkV5.Pro
                 }
                 else
                 {
-                    if (!TryResolveRoleTerminal(selected, level.Layout.transform, kind, out SparkTerminal match, out string reason))
+                    SparkTerminal match;
+                    if (kind is SparkLabFocusIntent.Kind.PositivePolarity or SparkLabFocusIntent.Kind.NegativePolarity)
+                    {
+                        var polarity = kind == SparkLabFocusIntent.Kind.PositivePolarity ? SparkTerminalPolarity.Positive : SparkTerminalPolarity.Negative;
+                        match = ResolveAuthoredPolarity(selected, level.Layout.transform, polarity);
+                        if (!match) return Fail("Select a terminal or component with one explicitly authored " +
+                            polarity.ToString().ToLowerInvariant() + " terminal.");
+                    }
+                    else if (!TryResolveRoleTerminal(selected, level.Layout.transform, kind, out match, out string reason))
                         return Fail(reason);
                     first = match.transform;
                 }
@@ -259,6 +267,23 @@ namespace ProjectSpark.SparkV5.Pro
                 }
             }
             return null;
+        }
+
+        private static SparkTerminal ResolveAuthoredPolarity(Transform selected, Transform layout, SparkTerminalPolarity polarity)
+        {
+            var terminal = selected.GetComponentInParent<SparkTerminal>();
+            if (terminal) return terminal.Polarity == polarity && terminal.transform.IsChildOf(layout) ? terminal : null;
+
+            var owner = selected.GetComponentInParent<SparkElectronicObject>();
+            if (!owner) return null;
+            SparkTerminal match = null;
+            foreach (var candidate in owner.GetComponentsInChildren<SparkTerminal>())
+            {
+                if (candidate.Polarity != polarity || !candidate.transform.IsChildOf(layout)) continue;
+                if (match) return null;
+                match = candidate;
+            }
+            return match;
         }
 
         private static bool TryResolveRoleTerminal(Transform selected, Transform layout,

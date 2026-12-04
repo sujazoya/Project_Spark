@@ -1,0 +1,11 @@
+using UnityEditor;
+using UnityEngine;
+namespace ProjectSpark.FinalCharacter.Editor
+{
+    [CustomEditor(typeof(SparkFinalContactFixture))] public sealed class SparkFinalContactFixtureEditor:UnityEditor.Editor
+    {
+        public override void OnInspectorGUI(){DrawDefaultInspector();var f=(SparkFinalContactFixture)target;EditorGUILayout.HelpBox("Isolated collider-backed QA only. Assign a convex collider test item with Rigidbody and a destination under the fixture. No native circuit mutations.",MessageType.Info);EditorGUILayout.LabelField(f.State.ToString(),f.Result);EditorGUILayout.LabelField("Thumb / index gap",f.Contact.thumbGap.ToString("F4")+" / "+f.Contact.indexGap.ToString("F4"));EditorGUILayout.Toggle("Opposing contact",f.Contact.opposed);using(new EditorGUI.DisabledScope(!Application.isPlaying)){if(GUILayout.Button("Run physical contact fixture"))f.Begin();if(GUILayout.Button("Cancel"))f.Cancel();}if(Application.isPlaying)Repaint();}
+        [MenuItem("Project Spark/Final Character/10 Create collider contact fixture")]
+        static void Create(){var sel=Selection.activeGameObject;var rig=sel?sel.GetComponentInParent<SparkFinalRig>():null;if(!rig&&sel)rig=sel.GetComponentInChildren<SparkFinalRig>(true);if(!rig||rig.right==null||!rig.right.indexTip||!rig.right.thumbTip)return;if(!EditorUtility.DisplayDialog("Isolated fixture","Create QA objects in the isolated pilot scene only?","Create","Cancel"))return;var root=new GameObject("Spark Contact QA");Undo.RegisterCreatedObjectUndo(root,"Create contact fixture");var f=root.AddComponent<SparkFinalContactFixture>();f.rig=rig;var a=rig.right;var obj=GameObject.CreatePrimitive(PrimitiveType.Sphere);obj.transform.SetParent(root.transform);obj.transform.position=(a.indexTip.position+a.thumbTip.position)*.5f+rig.visualRoot.forward*a.pitch;obj.transform.localScale=Vector3.one*a.pitch*.3f;f.item=obj.AddComponent<Rigidbody>();f.item.useGravity=false;f.item.isKinematic=true;var d=new GameObject("Placement target").transform;d.SetParent(root.transform);d.position=obj.transform.position+rig.visualRoot.right*a.pitch*2;d.rotation=Quaternion.AngleAxis(60,rig.visualRoot.up);f.destination=d;f.lift=a.pitch;f.tolerance=Mathf.Max(.002f,a.pitch*.1f);Selection.activeGameObject=root;}
+    }
+}

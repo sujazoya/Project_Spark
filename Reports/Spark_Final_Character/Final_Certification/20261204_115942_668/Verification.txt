@@ -1,0 +1,24 @@
+Spark final character · isolated Unity Editor Play Mode
+Unity 6000.3.19f1 · Direct3D12
+PASS Original FBX hand mapping and sampled chain state.
+PASS left three-pitch extension, link length, wrist target and pinch. Error 0.0001 m, link error 0.000000 m, links 3 → 6, rotatable joints 15/15, obstacle=False, bend=9.8°.
+PASS left retraction to the captured resting pose.
+PASS right three-pitch extension, link length, wrist target and pinch. Error 0.0000 m, link error 0.000000 m, links 3 → 6, rotatable joints 15/15, obstacle=False, bend=29.8°.
+PASS right retraction to the captured resting pose.
+PASS Independent dual-hand controls articulate spread on both original hands.
+PASS Near-maximum right reach. Active 64/64, distance 8.552 m, target error 0.0150 m, obstacle=False, fixed original mesh scales.
+PASS Near-maximum release returns to the original wrist driver. Active links 4, peak sampled wrist step 0.0460 m.
+PASS Original hand rejects a real collider-blocked wrist target with 0.0292 m of center-to-surface clearance.
+PASS Original arm returns to automatic pose after the isolated obstruction test.
+PASS Digital face consumes the live character state.
+PASS Authoritative warning takes precedence.
+PASS Existing audio playback and native viseme animate the actual face, opening 0.269.
+PASS Repeatable showcase acquires the idle isolated rig.
+PASS Showcase pauses and retains its current stage.
+PASS Showcase resumes, reaches speech preview and returns to idle.
+PASS Left contact, lift, travel, rotation and placement. Measured opposing contacts and placement passed; visual review required. Thumb/index gaps 0.0025/0.0040 m, opposing=True. Penetration 0.0000/0.0000 m.
+PASS Right contact, lift, travel, rotation and placement. Measured opposing contacts and placement passed; visual review required. Thumb/index gaps 0.0072/0.0072 m, opposing=True. Penetration 0.0000/0.0000 m.
+PASS Showcase can be started again.
+PASS Cancellation releases isolated visual control and restores automatic pose.
+Editor sample 3577 frames over 21.4 seconds including live capture. Device timing requires Android.
+Scope: isolated animation and collider-backed props. Native circuit mutations, real voice capture and Android performance are separate.

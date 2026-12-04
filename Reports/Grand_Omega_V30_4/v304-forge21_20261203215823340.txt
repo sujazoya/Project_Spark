@@ -1,0 +1,10 @@
+Spark MainMenu verification 04-12-2026 03:28:23 +05:30
+Native stock Register_Slot_L_TOP: 1 matching stored items, 1 original-hand surfaces. Opening occupant Capacitor_1_kΩ, installed Capacitor_1_kΩ.
+Native stock Capacitor_Slot_01: 0 matching stored items, 0 original-hand surfaces. Opening occupant Capacitor_1000uF_16V, installed Capacitor_1000uF_16V.
+PASS FORGE rejected execution before preview without a native operation revision change.
+PASS Campaign checkpoint unchanged.
+FAIL System.InvalidOperationException: Assisted verification requires the actual isolated, unwired bench.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkstationVerification.VerifyAssistedForge (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub hub, ProjectSpark.Gameplay.LevelGamePlayManager manager, ProjectSpark.Gameplay.SparkPowerSupply supply, System.Func`1[TResult] wires, System.Collections.Generic.IReadOnlyList`1[T] pairs, System.Action`1[T] log) [0x00046] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkstationVerification.cs:501 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkstationVerification.Verify (System.Int32 number, System.Action`1[T] log, System.Boolean forge, System.Boolean generator, System.Boolean prime, System.Boolean absolute, System.Boolean cancelAbsolute, System.Boolean factoryCandidate, System.Boolean nexusContinue, System.Boolean forgeControls) [0x014ef] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkstationVerification.cs:288 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x014b6] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:597 
+Returned to Edit Mode.

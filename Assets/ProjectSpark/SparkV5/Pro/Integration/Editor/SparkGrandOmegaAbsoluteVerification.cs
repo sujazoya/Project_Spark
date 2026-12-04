@@ -89,12 +89,14 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             return catalog;
         }
 
-        internal static void Audit()
+        internal static void Audit() => Audit(Folder);
+
+        internal static void Audit(string folder)
         {
-            SparkGrandOmegaVerification.Audit(Folder);
+            SparkGrandOmegaVerification.Audit(folder);
             var catalog = InstalledCatalog();
             var registered = SparkSuperAbilityDirector.Commands.ToHashSet(StringComparer.Ordinal);
-            using var registry = File.CreateText(Folder + "/COMPLETE_NEXUS_REGISTRY.csv");
+            using var registry = File.CreateText(folder + "/COMPLETE_NEXUS_REGISTRY.csv");
             registry.WriteLine("ID,Category,Title,Syntax,Aliases,Handler,Parameter,Mode,Approval,Expected evidence,Director route");
             foreach (var item in catalog.Commands.OrderBy(item => item.Id, StringComparer.Ordinal))
                 registry.WriteLine(Row(item.Id, item.Category, item.Title, item.Phrase, string.Join("|", item.Aliases), item.Capability.ToString(),

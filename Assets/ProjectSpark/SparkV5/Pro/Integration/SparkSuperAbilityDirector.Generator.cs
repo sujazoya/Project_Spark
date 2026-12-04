@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
+using UnityEngine.VFX;
 using ProjectSpark.Gameplay;
 
 namespace ProjectSpark.SparkV5.Pro
@@ -152,6 +153,7 @@ namespace ProjectSpark.SparkV5.Pro
             var renderers=new List<MeshRenderer>();Bounds bounds=default;long vertices=0;
             foreach(var r in source.GetComponentsInChildren<Renderer>(false)){
                 if(!r||!r.enabled||r is LineRenderer||r is ParticleSystemRenderer)continue;
+                if(!(r is MeshRenderer)&&r.TryGetComponent<VisualEffect>(out _))continue;
                 if(!(r is MeshRenderer mr)){why="Unsupported non-static renderer: "+r.name;return false;}
                 var mf=mr.GetComponent<MeshFilter>();if(!mf||!mf.sharedMesh){why="Missing mesh: "+r.name;return false;}
                 vertices+=mf.sharedMesh.vertexCount;

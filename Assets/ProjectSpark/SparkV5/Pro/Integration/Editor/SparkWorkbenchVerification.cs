@@ -32,6 +32,20 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         {
             EditorApplication.update += Poll;
             EditorApplication.playModeStateChanged += OnPlayMode;
+            EditorSceneManager.sceneSaving += ObserveVerificationSceneSave;
+        }
+
+        private static void ObserveVerificationSceneSave(UnityEngine.SceneManagement.Scene scene, string path)
+        {
+            if (path == Scene && SessionState.GetString(Flag + ".mainMenuDigest", "").Length > 0)
+                Log("OBSERVED Editor sceneSaving for MainMenu during isolated verification.");
+        }
+
+        private static string SceneDigest()
+        {
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            using var scene = File.OpenRead(Scene);
+            return BitConverter.ToString(sha.ComputeHash(scene)).Replace("-", "");
         }
 
         [MenuItem("Project Spark/Spark V5 Pro/AAA Laboratory/Test Worktable Navigation and Wire Tool")]
@@ -102,6 +116,33 @@ private static void QueueFlight()
             if (ProjectSpark.FlyingRoboReplacement.Editor.SparkFlyingRoboV5Migration.TryFinish()) return;
             if (!File.Exists(Request)) return;
             string request = File.ReadAllText(Request).Trim();
+            if (request.StartsWith(SparkSmartMasterVerification.Prefix, StringComparison.Ordinal))
+            {
+                try
+                {
+                    if (!SparkSmartMasterVerification.Prepare(request)) { File.Delete(Request); return; }
+                }
+                catch (Exception error)
+                {
+                    File.Delete(Request);
+                    File.WriteAllText(SparkMasterAbilityVerification.Folder + "/Evidence/Smart_Preparation_Error.txt", error.ToString());
+                    Debug.LogException(error);
+                    return;
+                }
+            }
+            if (request == "master-ability-audit")
+            {
+                File.Delete(Request);
+                string folder = SparkMasterAbilityVerification.Folder + "/Evidence";
+                Directory.CreateDirectory(folder);
+                try
+                {
+                    SparkMasterAbilityVerification.Audit();
+                    File.WriteAllText(folder + "/EditMode.txt", "Registry and campaign audit exported. Master Teacher rubric and authored guide checks passed.");
+                }
+                catch (Exception error) { File.WriteAllText(folder + "/EditMode.txt", "FAIL " + error); }
+                return;
+            }
             if (request is "absolute-v30-audit" or "absolute-v30-validate")
             {
                 File.Delete(Request);
@@ -249,6 +290,14 @@ private static void QueueFlight()
                 "omega-v12-audit" => SparkOmegaAuditVerification.Report,
                 "omega-v19-play" => SparkGrandOmegaVerification.Report,
                 "absolute-v30-play" => SparkGrandOmegaAbsoluteVerification.PlayReport,
+                "master-ability-play" => SparkMasterAbilityVerification.Report,
+                "master-functional-play" => SparkMasterAbilityVerification.FunctionalReport,
+                "master-blueprint1" => SparkMasterAbilityVerification.Folder + "/Evidence/Level_001_Production_Candidate.txt",
+                "master-blueprint21" => SparkMasterAbilityVerification.Folder + "/Evidence/Level_021_Production_Candidate.txt",
+                "master-blueprint25" => SparkMasterAbilityVerification.Folder + "/Evidence/Level_025_Production_Candidate.txt",
+                "master-nexus-continue21" => SparkMasterAbilityVerification.Folder + "/Evidence/Nexus_Continue_PlayMode.txt",
+                "master-warp21" => SparkMasterAbilityVerification.WarpReport,
+                _ when request.StartsWith(SparkSmartMasterVerification.Prefix, StringComparison.Ordinal) => SparkSmartMasterVerification.LogPath,
                 "v30-matrix-native" => SparkGrandOmegaAbsoluteVerification.Folder + "/Evidence/Native_Matrix_PlayMode.txt",
                 _ when SparkGrandOmegaAbsoluteVerification.TryCampaignBatch(request, out int firstLevel, out int lastLevel) =>
                     SparkGrandOmegaAbsoluteVerification.CampaignLog(firstLevel, lastLevel),
@@ -409,6 +458,8 @@ private static void QueueFlight()
             SessionState.SetBool(Flag + ".flight", testFlight);
             SessionState.SetBool(Flag + ".adaptiveReplay", adaptiveReplay);
             SessionState.SetString(Flag + ".requestedFixture", requestedFixture);
+            if (requestedFixture.StartsWith("master-", StringComparison.Ordinal))
+                SessionState.SetString(Flag + ".mainMenuDigest", SceneDigest());
             SessionState.SetString(Flag + ".cable", testCable || testSwitch || testV19 || testStarter || testMission48 ||
                 testBoard100 || testDraftDependencies || testMixedToolRecipe || testRegistrationAuto || testPoweredReplacement || testPanelBoard || testBoundSources || testWorkstation || testBody || factoryCampaign || request is "flying-robo-v5" or "flying-robo-v5-airborne91" or "v32-power1"
                 ? request : "");
@@ -440,6 +491,14 @@ private static void QueueFlight()
                 SessionState.EraseBool(Flag + ".adaptiveReplay");
                 SessionState.EraseString(Flag + ".cable");
                 SessionState.EraseBool(Flag);
+                string sceneDigest = SessionState.GetString(Flag + ".mainMenuDigest", "");
+                SessionState.EraseString(Flag + ".mainMenuDigest");
+                if (sceneDigest.Length > 0)
+                {
+                    bool stable = string.Equals(sceneDigest, SceneDigest(), StringComparison.Ordinal);
+                    Log(stable ? "PASS MainMenu serialized bytes unchanged during verification." :
+                        "FAIL MainMenu serialized bytes changed during verification. No scene was saved or restored by the runner.");
+                }
                 Log("Returned to Edit Mode.");
                 string completedReport = SessionState.GetString(Flag + ".report", "");
                 SessionState.EraseString(Flag + ".report");
@@ -483,14 +542,23 @@ private static void QueueFlight()
                 }
                 else if (SessionState.GetString(Flag + ".cable", "") == "flying-robo-v5")
                     await ProjectSpark.FlyingRoboReplacement.Editor.SparkFlyingRoboV5Migration.VerifyRuntime(Log);
-                else if (fixture is "v32-power1" or "v30-matrix-native")
+                else if (fixture is "v32-power1" or "v30-matrix-native" or "master-blueprint1")
                     await SparkFlightLevel20Verification.Verify(Log, fixture);
+                else if (fixture is "master-blueprint21" or "master-blueprint25" or "master-nexus-continue21")
+                    await SparkWorkstationVerification.Verify(fixture == "master-blueprint25" ? 25 : 21, Log,
+                        factoryCandidate: true, nexusContinue: fixture == "master-nexus-continue21");
                 else if (fixture == "omega-v12-audit")
                     await SparkOmegaAuditVerification.Verify(Log);
                 else if (fixture == "omega-v19-play")
                     await SparkGrandOmegaVerification.Verify(Log);
                 else if (fixture == "absolute-v30-play")
                     await SparkGrandOmegaAbsoluteVerification.Verify(Log);
+                else if (fixture is "master-ability-play" or "master-functional-play")
+                    await SparkMasterAbilityVerification.Verify(Log, functional: fixture == "master-functional-play");
+                else if (fixture == "master-warp21")
+                    await SparkMasterAbilityVerification.Verify(Log, nativeWarp: true);
+                else if (fixture.StartsWith(SparkSmartMasterVerification.Prefix, StringComparison.Ordinal))
+                    await SparkMasterAbilityVerification.Verify(Log, smartTrace: SessionState.GetString(Flag + ".report", ""));
                 else if (SparkGrandOmegaAbsoluteVerification.TryCampaignBatch(fixture, out _, out _))
                     await SparkGrandOmegaAbsoluteVerification.Verify(Log, fixture, SessionState.GetString(Flag + ".report", ""));
                 else if (fixture is "robot-visual-baseline" or "robot-visual-verify")
@@ -526,7 +594,8 @@ private static void QueueFlight()
                 else if (fixture is "v304-generator21" or "v304-generator25")
                     await SparkWorkstationVerification.Verify(fixture == "v304-generator21" ? 21 : 25, Log, forge: true, generator: true);
                 else if (fixture is "v304-forge21" or "v304-forge25")
-                    await SparkWorkstationVerification.Verify(fixture == "v304-forge21" ? 21 : 25, Log, forge: true);
+                    await SparkWorkstationVerification.Verify(fixture == "v304-forge21" ? 21 : 25, Log,
+                        forge: true, forgeControls: fixture == "v304-forge21");
                 else if (SessionState.GetString(Flag + ".cable", "") is "v232-stock21" or "v232-stock25")
                     await SparkWorkstationVerification.Verify(SessionState.GetString(Flag + ".cable", "") == "v232-stock21" ? 21 : 25, Log);
                 else if (SessionState.GetString(Flag + ".cable", "") is "v25-body" or "v27-body")

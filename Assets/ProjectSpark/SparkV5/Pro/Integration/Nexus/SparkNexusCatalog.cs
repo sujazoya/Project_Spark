@@ -6,7 +6,7 @@ namespace ProjectSpark.SparkV5.Pro
 {
     internal enum NexusCapability { Ask, Engineering, NativeRecorder, NativeWire, Lab, Demo, Mission, Flight, Arms, Devices, Teaching, Ability }
     internal enum NexusParameter { None, Text, Level, Terminal, Device, Metres }
-    internal enum NexusEvidence { Reply, Mode, Plan, Wire, Suggestion, Device, Proposal, Pause, Resume, CancelPlan, CancelDevice, Observe }
+    internal enum NexusEvidence { Reply, Mode, Plan, Wire, Suggestion, Device, Proposal, Pause, Resume, CancelPlan, CancelDevice, Observe, Continue }
     internal enum NexusMode { Retain, Manual, Assisted, Auto }
     internal enum NexusApproval { None, Confirm, NativeProposal }
 
@@ -74,7 +74,7 @@ namespace ProjectSpark.SparkV5.Pro
             yield return new("mode.assisted", circuit, "Assisted mode", "spark assisted mode", engineering, evidence: NexusEvidence.Mode, mode: NexusMode.Assisted, aliases: "assisted mode", related: "wire.suggest");
             yield return new("mode.auto", circuit, "Auto mode", "spark auto mode", engineering, evidence: NexusEvidence.Mode, mode: NexusMode.Auto, approval: NexusApproval.Confirm, aliases: "auto ai mode", related: "wire.preview|wire.draw");
             yield return new("wire.draw", circuit, "Build reviewed plan", "draw current level", engineering, evidence: NexusEvidence.Plan, mode: NexusMode.Auto, approval: NexusApproval.Confirm, aliases: "spark draw current level|spark draw this level|wire current level|spark wire current level|spark auto draw|hey spark draw current level", related: "wire.status|wire.pause|wire.cancel");
-            yield return new("wire.continue", circuit, "Continue drawing", "spark continue drawing", engineering, evidence: NexusEvidence.Resume, mode: NexusMode.Auto, approval: NexusApproval.Confirm);
+            yield return new("wire.continue", circuit, "Continue drawing", "spark continue drawing", engineering, evidence: NexusEvidence.Continue, mode: NexusMode.Auto, approval: NexusApproval.Confirm);
             yield return new("wire.pause", circuit, "Pause drawing", "spark pause drawing", engineering, evidence: NexusEvidence.Pause, aliases: "spark pause automation|pause auto wiring");
             yield return new("wire.resume", circuit, "Resume drawing", "spark resume drawing", engineering, evidence: NexusEvidence.Resume, aliases: "spark resume automation|resume auto wiring");
             yield return new("wire.cancel", circuit, "Stop drawing", "spark stop drawing", engineering, evidence: NexusEvidence.CancelPlan, aliases: "spark cancel automation|cancel auto wiring|spark stop|cancel wire|stop wiring");

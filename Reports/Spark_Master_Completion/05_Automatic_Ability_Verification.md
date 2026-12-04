@@ -1,0 +1,7 @@
+# Automatic planning verification
+
+Level 21 Auto inspection ran the bounded diagnosis and navigation-preview sequence in one command. The supervisor ended with a native review awaiting its own approval. A construction request produced current diagnosis, then reached the existing missing-reviewed-plan gate. The fixture observed no native wiring operation revision or topology change. [Exact Play Mode trace](Evidence/Supervisor_PlayMode.txt)
+
+The supervisor consumes structured plan advancement through existing typed state. The separate GENERATOR Live command completed 11 native actions on Level 21, including six original-hand wires. The official evaluator returned 3/3 at the current solve, and the original arms came to rest. Two stock items were already installed when the test opened. The runner used a temporary in-memory workstation review and preserved the campaign checkpoint. The persistent Factory draft remains unapproved. [Native GENERATOR trace](../Grand_Omega_V30_4/v304-generator21_20261203110117993.txt)
+
+NEXUS Continue now uses the reviewed-plan gate for an idle run and the existing operation revision for a paused run. The live Factory replay required explicit confirmation for both actions, started one native operation, paused between actions, resumed the same operation and passed all three official objectives. The saved plan, recipe, MainMenu and campaign checkpoint matched their opening values. [Before repair](Evidence/Continuation_Before_Repair.txt) · [Native start and resume](Evidence/Nexus_Continue_PlayMode.txt)

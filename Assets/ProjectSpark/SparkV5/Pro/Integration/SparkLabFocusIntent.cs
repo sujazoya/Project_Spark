@@ -6,7 +6,7 @@ namespace ProjectSpark.SparkV5.Pro
     /// <summary>Deterministic command recognition. Does not grant permissions or infer scene targets.</summary>
     public static class SparkLabFocusIntent
     {
-        public enum Kind { None, Selected, NextConnection, PositiveTerminal, NegativeTerminal, Clear }
+        public enum Kind { None, Selected, NextConnection, PositiveTerminal, NegativeTerminal, Clear, PositivePolarity, NegativePolarity }
 
         public static Kind Classify(string text)
         {
@@ -19,10 +19,14 @@ namespace ProjectSpark.SparkV5.Pro
             if (Regex.IsMatch(q, @"\b(next|incomplete|required|missing|which|what)\b.*\b(connection|wire|terminal|pin|endpoint)\b") ||
                 Regex.IsMatch(q, @"\b(connection|wire|terminal|pin|endpoint)\b.*\b(next|inspect|check|missing|required|should)\b"))
                 return Kind.NextConnection;
-            if (Regex.IsMatch(q, @"\b(anode|positive terminal|positive pin)\b"))
+            if (Regex.IsMatch(q, @"\banode\b"))
                 return Kind.PositiveTerminal;
-            if (Regex.IsMatch(q, @"\b(cathode|negative terminal|negative pin|return terminal)\b"))
+            if (Regex.IsMatch(q, @"\bcathode\b"))
                 return Kind.NegativeTerminal;
+            if (Regex.IsMatch(q, @"\bpositive (terminal|pin)\b"))
+                return Kind.PositivePolarity;
+            if (Regex.IsMatch(q, @"\b(negative (terminal|pin)|return terminal)\b"))
+                return Kind.NegativePolarity;
             if (Regex.IsMatch(q, @"\b(selected|this component|this terminal|this pin|point at this|point to this|show me this)\b"))
                 return Kind.Selected;
             return Kind.None;

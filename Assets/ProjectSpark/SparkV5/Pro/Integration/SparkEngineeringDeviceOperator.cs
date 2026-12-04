@@ -34,6 +34,7 @@ namespace ProjectSpark.SparkV5.Pro
         public event Action StatusChanged;
         public string LastStatus => lastStatus;
         public bool IsBusy => operation != null;
+        internal bool HasPendingProposal => proposed;
         internal int OperationRevision { get; private set; }
         internal int VerifiedOperationRevision { get; private set; }
         public string Proposal => proposed ? proposed.DeviceId + " -> " + (proposedOn ? "ON/CLOSED" : "OFF/OPEN") : "None";

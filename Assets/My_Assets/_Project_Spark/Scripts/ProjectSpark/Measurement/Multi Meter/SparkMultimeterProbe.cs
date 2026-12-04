@@ -36,6 +36,34 @@ namespace ProjectSpark.Measurement
 
         // Normal measurement-only Probe connection.
         private ulong connectionId;
+        private Object physicalOwner;
+        private SparkTerminal handTarget;
+        private Collider handContactCollider;
+        private Vector3 handTipLocal;
+
+        internal SparkMultimeter Meter => multimeter;
+
+        internal bool BeginHandContact(Object owner, Vector3 tipLocal)
+        {
+            if (!owner || physicalOwner || connectedTerminal || !multimeter || !probeTerminal) return false;
+            physicalOwner = owner;
+            handTarget = null;
+            handTipLocal = tipLocal;
+            return true;
+        }
+
+        internal void AimHandContact(Object owner, SparkTerminal target)
+        {
+            if (physicalOwner == owner) handTarget = target;
+        }
+
+        internal void EndHandContact(Object owner)
+        {
+            if (physicalOwner != owner) return;
+            physicalOwner = null;
+            handTarget = null;
+            handContactCollider = null;
+        }
 
         public SparkTerminal ProbeTerminal =>
             probeTerminal;
@@ -75,6 +103,14 @@ namespace ProjectSpark.Measurement
             TryConnect(other);
         }
 
+        private void OnTriggerStay(Collider other)
+        {
+            // The shaft can enter the trigger before the conductive tip does.
+            if (!physicalOwner) return;
+            if (connectedTerminal && handContactCollider == other && !TouchesHandTip(other)) Disconnect();
+            if (!connectedTerminal) TryConnect(other);
+        }
+
         private void OnCollisionEnter(Collision collision)
         {
             TryConnect(collision.collider);
@@ -98,6 +134,9 @@ namespace ProjectSpark.Measurement
         {
             if (probeTerminal == null)
                 return;
+
+            if (physicalOwner && (!handTarget || other.GetComponentInParent<SparkTerminal>() != handTarget ||
+                !TouchesHandTip(other))) return;
 
             // ========================================================
             // PHYSICAL RED ↔ BLACK PROBE CONTACT
@@ -146,6 +185,7 @@ namespace ProjectSpark.Measurement
             }
 
             connectedTerminal = target;
+            if (physicalOwner) handContactCollider = other;
 
             // Tell multimeter which REAL circuit terminal
             // this probe is touching.
@@ -171,6 +211,12 @@ namespace ProjectSpark.Measurement
             {
                 CreateMeasurementProbeConnection();
             }
+        }
+
+        private bool TouchesHandTip(Collider other)
+        {
+            var tip = transform.TransformPoint(handTipLocal);
+            return (other.ClosestPoint(tip) - tip).sqrMagnitude <= .004f * .004f;
         }
 
         // ============================================================
@@ -298,6 +344,7 @@ namespace ProjectSpark.Measurement
 
         private void TryDisconnect(Collider other)
         {
+            if (physicalOwner && other != handContactCollider) return;
             // Physical probe contact.
             if (otherProbe != null &&
                 otherProbe != this &&
@@ -341,6 +388,7 @@ namespace ProjectSpark.Measurement
             }
 
             connectedTerminal = null;
+            handContactCollider = null;
 
             ClearProbeFromMultimeter();
         }

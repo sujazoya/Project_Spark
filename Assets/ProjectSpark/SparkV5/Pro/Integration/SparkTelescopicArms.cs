@@ -178,6 +178,8 @@ namespace ProjectSpark.SparkV5.Pro
             arms[0].maximumLeadSpan = maximumSpan;
         }
         internal bool OwnsPose(ManipulatorSide side) => isActiveAndEnabled && arms[(int)side].mode != ArmMode.Idle;
+        internal bool IsCinematicGripActive(ManipulatorSide side) => isActiveAndEnabled &&
+            arms[(int)side].mode is ArmMode.Extending or ArmMode.Holding;
         internal float RightContactSpeed => arms[0].indexTravelSpeed > 0f
             ? Mathf.Min(extensionSpeed, arms[0].indexTravelSpeed) : extensionSpeed;
         public string LastError { get; private set; } = "Not initialized";
@@ -357,10 +359,10 @@ namespace ProjectSpark.SparkV5.Pro
             return a.wrist.TransformPoint(fallbackGripOffsetLocal);
         }
 
-        internal bool SetNativeGrip(float closure, float diameter, Vector3 aim)
+        internal bool SetNativeGrip(float closure, float diameter, Vector3 aim, ManipulatorSide side = ManipulatorSide.Right)
         {
-            if (!rigReady || arms[0].mode == ArmMode.Idle || arms[0].mode == ArmMode.Retracting) return false;
-            Arm arm = arms[0];
+            Arm arm = arms[(int)side];
+            if (!rigReady || !arm.ready || arm.mode == ArmMode.Idle || arm.mode == ArmMode.Retracting) return false;
             arm.nativeGrip = true;
             arm.desiredClosure = Mathf.Clamp01(closure);
             arm.cableDiameter = Mathf.Max(0f, diameter);
@@ -373,9 +375,9 @@ namespace ProjectSpark.SparkV5.Pro
             if (IsRightContactActive) arms[0].heldPartRotation = rotation;
         }
 
-        internal void SetHeldPartBody(Collider body)
+        internal void SetHeldPartBody(Collider body, ManipulatorSide side = ManipulatorSide.Right)
         {
-            if (IsRightContactActive) arms[0].heldPartBody = body;
+            if (IsCinematicGripActive(side)) arms[(int)side].heldPartBody = body;
         }
 
         internal bool SetPartGrip(float closure, float width)
@@ -386,9 +388,9 @@ namespace ProjectSpark.SparkV5.Pro
         }
 
         internal void SampleNativeGrip(out float aperture, out float diameter, out float angle,
-            out float extension, out float correction, out float retractionError)
+            out float extension, out float correction, out float retractionError, ManipulatorSide side = ManipulatorSide.Right)
         {
-            Arm arm = arms[0];
+            Arm arm = arms[(int)side];
             aperture = arm.gripAperture;
             diameter = arm.cableDiameter;
             angle = arm.wristError;
@@ -730,10 +732,11 @@ namespace ProjectSpark.SparkV5.Pro
             return true;
         }
 
-        internal bool TryReachCinematicGrip(Transform contact, Vector3 offset)
+        internal bool TryReachCinematicGrip(Transform contact, Vector3 offset, ManipulatorSide side = ManipulatorSide.Right)
         {
-            if (!contact || !contact.gameObject.activeInHierarchy || !BindRig() || !IsRightArmResting) return false;
-            var arm = arms[0];
+            if (!contact || !contact.gameObject.activeInHierarchy || side == ManipulatorSide.Left && !allowLeftArm || !BindRig()) return false;
+            var arm = arms[(int)side];
+            if (!arm.ready || arm.mode != ArmMode.Idle) return false;
             Vector3 point = contact.position + offset;
             if (!CanReachFromInternal(arm.shoulder.position, point, contact)) return false;
             arm.trackedTarget = arm.allowedTerminalContact = contact;
@@ -785,14 +788,13 @@ namespace ProjectSpark.SparkV5.Pro
         /// </summary>
         public bool MoveCinematicGripToContact(Transform contact) => MoveCinematicGripToContact(contact, Vector3.zero, 0f);
 
-        internal bool MoveCinematicGripToContact(Transform contact, Vector3 offset, float travelSpeed)
+        internal bool MoveCinematicGripToContact(Transform contact, Vector3 offset, float travelSpeed, ManipulatorSide side = ManipulatorSide.Right)
         {
             if (!contact || !contact.gameObject.activeInHierarchy)
             { LastError = "Destination contact missing or inactive"; return false; }
-            if (!rigReady || !arms[0].ready ||
-                (arms[0].mode != ArmMode.Extending && arms[0].mode != ArmMode.Holding))
-            { LastError = "Right original hand is not holding a native wire"; return false; }
-            Arm a = arms[0];
+            Arm a = arms[(int)side];
+            if (!rigReady || !a.ready || (a.mode != ArmMode.Extending && a.mode != ArmMode.Holding))
+            { LastError = "The selected original hand has no active grip pose"; return false; }
             if (!WithinLeadEnvelope(a, contact.position + offset))
             {
                 LastError = $"Grip target needs {Vector3.Distance(a.leadSource.position, contact.position + offset):F3} m; " +

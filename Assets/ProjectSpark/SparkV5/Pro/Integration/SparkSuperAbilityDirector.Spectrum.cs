@@ -25,7 +25,7 @@ namespace ProjectSpark.SparkV5.Pro
             public int NodeA=-1,NodeB=-1;
             public bool Numbers,Pair,Resistor,Thermal;
             public Vector3 Position; public Quaternion Rotation;
-            public float V,I,P,Temperature;
+            public float V,I,P,Temperature,TerminalVoltage;
             public Bounds Bounds;
         }
         sealed class SpectrumSnapshot
@@ -45,14 +45,16 @@ namespace ProjectSpark.SparkV5.Pro
         static bool SpectrumKnown(string c)=>c is "spectrum" or "spectrum plan" or "spectrum xray" or "spectrum layers" or "spectrum voltage" or "spectrum current" or "spectrum power" or "spectrum thermal" or "spectrum dna" or "spectrum auto" or "spectrum survey" or "spectrum capture" or "spectrum report" or "spectrum compare" or "spectrum status" or "spectrum clear" or "spectrum cancel" or "spectrum self test" || c=="spectrum thermal setup" || c.StartsWith("spectrum thermal setup ",StringComparison.Ordinal);
         static bool SpectrumVisual(string c)=>c is "spectrum xray" or "spectrum layers" or "spectrum voltage" or "spectrum current" or "spectrum power" or "spectrum thermal" or "spectrum auto" or "spectrum survey";
         bool SpectrumSame(SpectrumSnapshot r,LevelGamePlayManager m,Transform layout)=>r!=null&&r.Manager==m&&r.Layout==layout&&r.Level==m.ActiveLevel;
-        bool SpectrumValid(SpectrumSnapshot r,bool requireSolve)
+        bool SpectrumScopeValid(SpectrumSnapshot r,bool checkSamples)
         {
             if(!Allowed||!isActiveAndEnabled||!MotionBodySafe||MotionBusy||FusionBusy||OverlordActive||FieldBusy||ownsArm||(arms&&arms.IsActive)||(flight&&(flight.IsFlying||flight.IsMoving)))return false;
             if(!ObservationContext(out var m,out var root)||!SpectrumSame(r,m,root)||r.Topology!=m.CircuitSystem.TopologyVersion)return false;
             if(!r.All&&(!r.Selection||Selected()!=r.Selection))return false;
-            if(requireSolve)foreach(var x in r.Samples)if(!x.Component||!x.Component.gameObject.activeInHierarchy||!x.Component.transform.IsChildOf(root)||(x.Component.transform.position-x.Position).sqrMagnitude>0.000001f||Quaternion.Angle(x.Component.transform.rotation,x.Rotation)>1f)return false;
-            return !requireSolve||r.Solve>=0&&PhoenixRevision(m)==r.Solve;
+            if(checkSamples)foreach(var x in r.Samples)if(!x.Component||!x.Component.gameObject.activeInHierarchy||!x.Component.transform.IsChildOf(root)||(x.Component.transform.position-x.Position).sqrMagnitude>0.000001f||Quaternion.Angle(x.Component.transform.rotation,x.Rotation)>1f)return false;
+            return true;
         }
+        bool SpectrumValid(SpectrumSnapshot r,bool requireSolve)=>SpectrumScopeValid(r,requireSolve)&&
+            (!requireSolve||r.Solve>=0&&PhoenixRevision(r.Manager)==r.Solve);
         string SpectrumBlocker(string c)
         {
             if(!SpectrumKnown(c))return "Unknown SPECTRUM command.";
@@ -213,6 +215,8 @@ namespace ProjectSpark.SparkV5.Pro
                 x.NodeA = a;
                 x.NodeB = b;
                 x.Pair = true;
+                if (x.Resistor && solver.LatestSolveResult.TryGetVoltage(x.A, x.B, out float terminalVoltage) && OmniFinite(terminalVoltage))
+                    x.TerminalVoltage = terminalVoltage;
             }
         }
 
@@ -288,11 +292,11 @@ private static bool SpectrumContainsComponent(
         {
             if(!x.Component||!x.Numbers||(mode=="thermal"&&!x.Thermal))return;
             float value=SpectrumValue(x,mode);var color=SpectrumColor(value,scale);SpectrumBox(x.Bounds,color);
-            if(mode=="current"&&x.Pair&&x.Resistor&&Mathf.Abs(x.I)>1e-8f)
+            if(mode=="current"&&x.Pair&&x.Resistor&&x.A&&x.B&&Mathf.Abs(x.I)>1e-8f)
             {
-                // Resistor direction is inferred from native terminal voltage, not unknown branch-current sign conventions.
-                var solve=spectrumLast.Manager.ElectricalSolver.LatestSolveResult;
-                if(solve.TryGetVoltage(x.A,x.B,out float dv)&&OmniFinite(dv)&&Mathf.Abs(dv)>1e-8f)
+                // Use the same immutable snapshot for magnitude and native terminal polarity.
+                float dv=x.TerminalVoltage;
+                if(Mathf.Abs(dv)>1e-8f)
                 {
                     Vector3 a=(dv>0?x.A:x.B).transform.position,b=(dv>0?x.B:x.A).transform.position;
                     Vector3 dir=b-a;if(dir.sqrMagnitude>1e-10f){Vector3 up=Vector3.up*Mathf.Clamp(dir.magnitude*.1f,.004f,.035f);a+=up;b+=up;var line=Line(2,.003f);line.SetPosition(0,a);line.SetPosition(1,b);SpectrumTint(line,color);Vector3 side=Vector3.Cross(dir.normalized,Vector3.up);if(side.sqrMagnitude<.01f)side=Vector3.right;side.Normalize();var arrow=Line(3,.003f);float h=Mathf.Min(.025f,dir.magnitude*.25f);arrow.SetPosition(0,b-dir.normalized*h+side*h*.5f);arrow.SetPosition(1,b);arrow.SetPosition(2,b-dir.normalized*h-side*h*.5f);SpectrumTint(arrow,color);}
@@ -305,7 +309,8 @@ private static bool SpectrumContainsComponent(
             bool geometry=meshes!=null,done=false;
             try
             {
-                if(!SpectrumValid(s,!geometry))yield break;
+                // Capture validates freshness synchronously. Later solves do not replace the displayed sample.
+                if(!SpectrumScopeValid(s,!geometry))yield break;
                 visual=new GameObject("SPECTRUM / read-only projection");visual.layer=2; // world-space root, not a gameplay component
                 if(geometry)
                 {
@@ -327,16 +332,16 @@ private static bool SpectrumContainsComponent(
                     string[] modes=command=="spectrum auto"||command=="spectrum survey"?SpectrumModes:new[]{command.Substring(9)};
                     for(int k=0;k<modes.Length;k++)
                     {
-                        if(!SpectrumValid(s,true))yield break;
+                        if(!SpectrumScopeValid(s,true))yield break;
                         ClearVisual();visual=new GameObject("SPECTRUM / "+modes[k]);visual.layer=2;
                         string mode=modes[k];float scale=0;int valid=0;
                         foreach(var x in s.Samples)if(x.Numbers&&(mode!="thermal"||x.Thermal)){scale=Mathf.Max(scale,SpectrumValue(x,mode));valid++;}
                         foreach(var x in s.Samples)SpectrumMeter(x,mode,scale);
-                        stage="SPECTRUM / "+mode.ToUpperInvariant()+" "+valid+" models";
-                        float elapsed=0;while(elapsed<3f&&SpectrumValid(s,true)){progress=(k+Mathf.Clamp01(elapsed/3f))/modes.Length;elapsed+=Time.unscaledDeltaTime;yield return null;}
-                        if(!SpectrumValid(s,true))yield break;
+                        stage="SPECTRUM / "+mode.ToUpperInvariant()+" "+valid+" models | sampled solve "+s.Solve;
+                        float elapsed=0;while(elapsed<3f&&SpectrumScopeValid(s,true)){progress=(k+Mathf.Clamp01(elapsed/3f))/modes.Length;elapsed+=Time.unscaledDeltaTime;yield return null;}
+                        if(!SpectrumScopeValid(s,true))yield break;
                     }
-                    done=true;status="SPECTRUM captured native revision "+s.Solve+"; relative magnitude colors. Thermal overlay uses hypothetical resistor model. Use spectrum report.";
+                    done=true;status="SPECTRUM displayed historical native solve "+s.Solve+"; relative magnitude colors. Thermal overlay uses hypothetical resistor model. Use spectrum report.";
                 }
             }
             finally

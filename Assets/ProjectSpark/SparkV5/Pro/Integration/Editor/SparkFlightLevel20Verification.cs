@@ -24,7 +24,8 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         private const string Preview = "draw real wire from SwitchOutput to R_LTOP_Input";
 
         private static async Task VerifyReviewedCommissioning(int slot, LevelGamePlayManager manager, SparkProExecutive executive,
-            SparkEngineeringControlHub hub, SparkAINativeSignalWirePort port, Action<string> log, bool verifyMatrix)
+            SparkEngineeringControlHub hub, SparkAINativeSignalWirePort port, Action<string> log, bool verifyMatrix,
+            bool verifyProductionCandidate)
         {
             foreach (var reward in Object.FindObjectsByType<SparkLevelRewardBridge>(FindObjectsSortMode.None)) reward.enabled = false;
             using var progression = new SerializedObject(manager.LevelProgression);
@@ -45,6 +46,16 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             Require(manager.LayoutLoader.ActiveLayout.SceneBindings.TryGetComponent(supplyId, out var component) && component is SparkPowerSupply,
                 "The authored supply does not resolve to the native controller.");
             var supply = (SparkPowerSupply)component;
+            const string storedPath = "Assets/Resources/SparkNativeWirePlans/Level_001_NativeWiring_Reviewed.asset";
+            byte[] storedBytes = verifyProductionCandidate ? File.ReadAllBytes(storedPath) : null;
+            if (verifyProductionCandidate)
+            {
+                var stored = AssetDatabase.LoadAssetAtPath<SparkNativeWiringPlan>(storedPath);
+                Require(stored && stored.HasRecordedApproval, "The recorded Level 1 approval could not be inspected.");
+                log($"Saved Level 1 review | revision={stored.ReviewedRevision}; current={stored.ValidateStoredAuthoredRevision(out string reason)}; {reason}");
+                Require(hub.GetNexusConstructionPlan(out string blocker) == null, "The stale native review unexpectedly resolved.");
+                log("PASS Actual production plan resolver rejected the saved stale approval. " + blocker);
+            }
             var cache = typeof(SparkEngineeringControlHub).GetField("loadedPlans", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
             Require(cache != null, "The native plan cache could not be isolated.");
             var old = cache.GetValue(hub);
@@ -67,6 +78,12 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 });
                 Require(trial.TryApprove("Isolated v32 Play Mode review", evidence, out issue) &&
                     trial.ReviewAuthoredRevision(level, prefab, out issue), issue);
+                if (verifyProductionCandidate)
+                {
+                    Require(trial.ValidateStoredAuthoredRevision(out issue), issue);
+                    log($"Temporary candidate | revision={trial.ReviewedRevision}; source={evidence}; supply={supplyId}; " +
+                        string.Join("; ", wires.Select(pair => pair.fromId + " -> " + pair.toId)));
+                }
                 cache.SetValue(hub, new[] { trial });
                 log($"Isolated authored review for {supplyId}. Starting output {(supply.IsOutputActive ? "ON" : "OFF")}. No fixture device action.");
                 executive.Ask("spark auto mode");
@@ -89,6 +106,11 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     Require(executive.LastAnswer.Contains("piecewise-linear DC model", StringComparison.Ordinal) &&
                         manager.CircuitSystem.TopologyVersion == topology && Checkpoint() == before,
                         "Native MATRIX capture or isolation could not be verified.");
+                }
+                if (verifyProductionCandidate)
+                {
+                    Require(File.ReadAllBytes(storedPath).SequenceEqual(storedBytes), "The saved Level 1 review asset changed.");
+                    log("PASS Saved Level 1 approval bytes unchanged. Human approval remains required for the candidate revision.");
                 }
             }
             finally
@@ -126,9 +148,10 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             settings.FindProperty("autoAdvanceOnCompletion").boolValue = false;
             settings.ApplyModifiedPropertiesWithoutUndo();
             int Slot(int number) => manager.GetCampaignLevelIndices().Single(index => manager.GetLevel(index).LevelNumber == number);
-            if (cableCase is "v32-power1" or "v30-matrix-native")
+            if (cableCase is "v32-power1" or "v30-matrix-native" or "master-blueprint1")
             {
-                await VerifyReviewedCommissioning(Slot(1), manager, executive, hub, port, log, cableCase == "v30-matrix-native");
+                await VerifyReviewedCommissioning(Slot(1), manager, executive, hub, port, log,
+                    verifyMatrix: cableCase != "v32-power1", verifyProductionCandidate: cableCase == "master-blueprint1");
                 return;
             }
             if (cableCase is "v213-board100-auto" or "v213-board100-commissioning")
@@ -166,9 +189,26 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             }
             if (cableCase is "v212-stock12" or "v212-stock-cancel12" or "v304-field12" or "v304-field-cancel12")
             {
+                bool nativeField = cableCase.StartsWith("v304-field", StringComparison.Ordinal);
+                string saveKey = null;
+                if (nativeField)
+                {
+                    Require(manager.LevelProgression, "Native stock fixture needs a progression checkpoint to verify.");
+                    using var progression = new SerializedObject(manager.LevelProgression);
+                    saveKey = progression.FindProperty("saveKey")?.stringValue;
+                    Require(!string.IsNullOrEmpty(saveKey), "Native stock fixture could not resolve the checkpoint key.");
+                    foreach (var reward in Object.FindObjectsByType<SparkLevelRewardBridge>(FindObjectsSortMode.None)) reward.enabled = false;
+                }
+                string Checkpoint() => nativeField && PlayerPrefs.HasKey(saveKey) ? PlayerPrefs.GetString(saveKey) : null;
+                string openingCheckpoint = Checkpoint();
                 Require(manager.StartLevel(Slot(12)), "Native Level 12 did not load.");
                 await VerifyPhysicalStockPlacement(12, manager, executive, director, performer, log,
-                    cancelWhileHeld: cableCase is "v212-stock-cancel12" or "v304-field-cancel12", nativeField: cableCase.StartsWith("v304-field", StringComparison.Ordinal));
+                    cancelWhileHeld: cableCase is "v212-stock-cancel12" or "v304-field-cancel12", nativeField: nativeField);
+                if (nativeField)
+                {
+                    Require(Checkpoint() == openingCheckpoint, "Native stock fixture changed the player checkpoint.");
+                    log("PASS Native TELEKINETIC fixture preserved the campaign checkpoint.");
+                }
                 return;
             }
             bool physicalReplacement = cableCase is "v212-physical12" or "v212-physical13" or "v212-physical14" or "v212-physical15";

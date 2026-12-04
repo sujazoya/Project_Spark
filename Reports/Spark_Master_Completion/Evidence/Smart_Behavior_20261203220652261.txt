@@ -1,0 +1,14 @@
+Spark MainMenu verification 04-12-2026 03:36:52 +05:30
+LIVE | spark device status | L21 | topology=2 | solve=15 | evaluated=15 | 7.9ms | Device action=None, busy=False. Proposal cancelled. If a native callback was already dispatched, verify the physical device state; no rollback is assumed.
+ASSERT | device.status | True | expected: reads actual native proposal and operation state | observed: Device action=None, busy=False. Proposal cancelled. If a native callback was already dispatched, verify the physical device state; no rollback is assumed.
+LIVE | spark flight status | L21 | topology=2 | solve=15 | evaluated=15 | 3.1ms | Flight landed; autonomous wire flight=True; last=ready
+ASSERT | flight.status | True | expected: native readback matches the flight controller's actual grounded state and report | observed: Flight landed; autonomous wire flight=True; last=ready
+LIVE | spark arm status | L21 | topology=2 | solve=15 | evaluated=15 | 1.2ms | AAA original-hand arms: rig=True; right=Idle; left=Idle; maximumReach=6.00m; rigCopies(R/L)=4/4; rightGripGap=0.000m; leftGripGap=0.000m; Ready — original hands only, no generated proxy objects
+ASSERT | arm.status | True | expected: native readback discloses actual rig binding and both arm modes | observed: AAA original-hand arms: rig=True; right=Idle; left=Idle; maximumReach=6.00m; rigCopies(R/L)=4/4; rightGripGap=0.000m; leftGripGap=0.000m; Ready — original hands only, no generated proxy objects
+LIVE | native wire status | L21 | topology=2 | solve=15 | evaluated=15 | 2.5ms | Native player wire port: configured. Tabletop navigation is bound. Scene changed; native wiring cancelled.
+ASSERT | wire.native.status | True | expected: runtime wire status reflects the authoritative native director | observed: Native player wire port: configured. Tabletop navigation is bound. Scene changed; native wiring cancelled.
+PASS native-readbacks | 4/4 steps
+PASS Player progression checkpoint unchanged
+PASS Verification complete.
+PASS MainMenu serialized bytes unchanged during verification.
+Returned to Edit Mode.

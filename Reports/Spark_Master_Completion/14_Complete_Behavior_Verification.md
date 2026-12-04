@@ -1,0 +1,15 @@
+# Smart Master behavior verification
+
+The **Project Spark → Super AI → Smart Master Verification** menu uses the existing Workbench runner and isolated Level 21 session. Pending, failed, changed, read-only, Manual, Assisted, Auto, preview, native and resume filters use the same catalogue and fixture state. The native option is explicit. Compact export and up-to-date pending checks can complete in Edit Mode without opening Play Mode.
+
+Each implemented batch sends its exact registered card phrase through Spark Live. Assertions read per-executor state, compare mathematical outputs with analytical results when applicable, and check that MainMenu, campaign progression and the live circuit preserve their opening values. An isolated model result carries its own scope. A shared implementation or alias requires explicit evidence before receiving behavior credit.
+
+The cache keys each result to the named executor, play mode, Unity version, dependency and configuration digests, authored level fingerprint, and fixture hash. Batch outcomes are saved as they finish. A subsequent unchanged pending request selected zero tests and created no Play Mode trace. The native ATLAS fixture used a separate explicitly requested batch. [Compact outcomes](Evidence/Smart_Behavior_Compact.txt) · [Cache reuse](Evidence/Smart_Cache_Reuse.txt) · [Cache and raw trace paths](Evidence/Smart_Behavior_Cache.json) · [Command registry](Ability_Registry.csv)
+
+The first verified groups covered current native PHOENIX evidence, reversible CHRONOS numerical history, analytic TRANSCENDENCE results, independent MATRIX variants, Manual and Auto PRIME behavior, and authoritative objective and selection readback. The ATLAS run observed an active original arm and verified physical rest after cancellation.
+
+One batched replay reached objective readback between solver revision 30 and evaluator revision 29. Spark correctly withheld cached results. The fixture now checks that behavior when the evaluator is stale, waits for the normal evaluator update and checks the current readback without forcing a solve. [Transient evidence trace](Evidence/Smart_Behavior_20261203180749507.txt)
+
+The desktop event fixture used a temporary Input System settings clone to deliver a test mouse's events while the Game view lacked focus. A world click reached native selection and deselected, a click on focused raycastable UI did not publish a world result, and an out-of-viewport click reached the existing guard while preserving selection. Earlier failing runs ended at fixture setup and did not reproduce the historical selection loss. Only the desktop group reran after its fixture changed. [Desktop event trace](Evidence/Smart_Behavior_20261203180454467.txt)
+
+Source inspection of Android touch shows a separate single-finger ownership path that suppresses workbench selection for UI-origin gestures, rejects invalid display coordinates and cancels authoring after an incompatible viewport change. The device-only branch was outside the Editor mouse fixture. The historical intermittent pointer sequence remains unidentified.

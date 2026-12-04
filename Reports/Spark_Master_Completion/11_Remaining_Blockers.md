@@ -1,0 +1,7 @@
+# Remaining blockers
+
+- Level 21's current 12-action Factory candidate replayed and officially passed in isolation. Its saved draft still requires regeneration against the current revision and human review before PHOENIX can use it as approved expected-link evidence. The Level 1 native candidate also passed while the saved approval remained stale. Both require explicit production review. [Level 21](Evidence/Level_021_Review_Readiness.md) · [Level 1](Evidence/Level_001_Production_Candidate.txt)
+- Typed Live commands retained selection. The native selection guard now preserves selection on an out-of-viewport press, which was reproducible in Play Mode. The historical intermittent desktop pointer sequence remains unidentified, and Android touch verification requires device evidence.
+- The current tests establish native review handoff, evidence refresh and guarded cancellation boundaries. They do not establish every individual ability's end-to-end runtime behavior, arbitrary native construction, dual-hand manipulation, or safe independent concurrency across all systems.
+- All standard campaign context rows passed the layout, selection, evaluator and checkpoint checks. Full current-revision native construction and independent verification remain separate, ability-specific work. The stored Level 1 native-wire review is stale against the authored revision.
+- Android device performance and platform packaging remain outside Editor-only verification.

@@ -20,6 +20,16 @@ namespace ProjectSpark.SparkV5.Pro
         bool supervisorDispatching;
 
         static bool IntelligenceSupervisorCommand(string c) => c is "supervisor status" or "supervisor inspect" or "supervisor construct" or "supervisor next" or "supervisor run inspect" or "supervisor run construct" or "supervisor history" or "supervisor self test";
+        string SupervisorCommandBlocker(string command)
+        {
+            string context=IntelligenceContextBlocker();
+            if(context.Length!=0||command is "supervisor status" or "supervisor history" or "supervisor self test")return context;
+            bool create=command!="supervisor next";
+            bool run=command is "supervisor run inspect" or "supervisor run construct";
+            string goal=create?(command.EndsWith("construct",StringComparison.Ordinal)?"construct":"inspect"):(intelligenceWorkflow?.Goal??"inspect");
+            string gate=SupervisorGate(goal,create,run,false);
+            return gate=="READY"?"":SupervisorBlocked(gate,goal);
+        }
         void IntelligenceSupervisorReset()
         {
             supervisorJournal.Clear(); supervisorManager=null; supervisorLevel=null; supervisorLayout=null;
@@ -36,7 +46,7 @@ namespace ProjectSpark.SparkV5.Pro
             supervisorJournal.Enqueue("frame "+Time.frameCount+" | "+command+" | "+first);
         }
         // Do not replace reviewed native plans, even if another ability created them.
-        bool SupervisorNativeReviewPresent() => warpPlan!=null || absoluteNativeReview!=null || primeNativeReview!=null || generatorNativeReview!=null || forgeReview!=null || nativeStockReview!=null || sentinelPhysicalPlan!=null || (hub && hub.PendingStep!="None");
+        bool SupervisorNativeReviewPresent() => warpPlan!=null || absoluteNativeReview!=null || primeNativeReview!=null || generatorNativeReview!=null || forgeReview!=null || nativeStockReview!=null || sentinelPhysicalPlan!=null || (hub && hub.PendingStep!="None") || (device && device.HasPendingProposal);
 
         // Fixed precedence. Stale evaluation is deliberately NOT permission: the existing
         // workflow must refresh and revalidate evidence at each next-stage boundary.
@@ -60,12 +70,34 @@ namespace ProjectSpark.SparkV5.Pro
             var ctx=SparkAILevelContext.Capture(m);
             bool matching=ctx.HasEvaluation&&ctx.Layout&&ctx.Layout.transform==layout;
             var p=intelligenceWorkflow;
-            bool conflict=create?p!=null:p==null||IntelligenceWorkflowMismatch(p).Length!=0||Time.unscaledTime>=p.Expires;
-            bool goalUnavailable=IntelligenceWorkflowRoute(goal,m.ActiveLevel.LevelNumber,Selected()!=null).Length==0;
+            string mismatch=!create&&p!=null?IntelligenceWorkflowMismatch(p):"";
+            bool expired=!create&&p!=null&&Time.unscaledTime>=p.Expires;
+            bool conflict=create?p!=null:p==null||mismatch.Length!=0||expired;
+            bool selected=Selected()!=null;
+            bool goalUnavailable=IntelligenceWorkflowRoute(goal,m.ActiveLevel.LevelNumber,selected).Length==0;
             bool warning=executive.SuperAbilityWarning||m.SourceShorted||m.TargetShorted||m.Overloaded;
             bool modeInvalid=!hub||!hub.isActiveAndEnabled||(run&&hub.Mode!=SparkEngineeringControlHub.OperatingMode.Auto);
             int flags=(!matching||m.ActiveLevel.LevelNumber<=0?1:0)|(m.ActiveLevel.LevelNumber==20?2:0)|(!m.IsPlaying||m.IsFailed?4:0)|(warning?8:0)|(supervisorDispatching&&!internalDispatch?16:0)|(SupervisorNativeReviewPresent()?32:0)|(!IntelligenceWorkflowIdle()||IntelligenceWorkflowRefreshInProgress?64:0)|(modeInvalid?128:0)|(conflict?256:0)|(goalUnavailable?512:0);
-            return SupervisorPolicy(flags);
+            string code=SupervisorPolicy(flags);
+            if(code=="PLAN_CONFLICT"&&!create)
+                return SupervisorPlanGate(p==null,expired,mismatch);
+            if(code=="GOAL_UNAVAILABLE"&&goal=="inspect"&&!selected)return "INVALID_TARGET";
+            return code;
+        }
+        static string SupervisorPlanGate(bool missing,bool expired,string mismatch)
+        {
+            if(missing)return "NO_STAGED_WORKFLOW";
+            if(expired)return "WORKFLOW_EXPIRED";
+            return mismatch switch {
+                "Level or layout changed"=>"LAYOUT_CHANGED",
+                "Electrical topology changed"=>"TOPOLOGY_CHANGED",
+                "Operating mode changed"=>"MODE_CHANGED",
+                "Native operation revision changed"=>"NATIVE_OPERATION_CHANGED",
+                "Selection cleared" or "Selection changed to a different object" or
+                    "Reviewed target inactive, destroyed or outside layout" or "Reviewed target moved" or
+                    "Reviewed target rotated"=>"INVALID_TARGET",
+                _=>"PLAN_CONFLICT"
+            };
         }
         string SupervisorReadback()
         {
@@ -76,12 +108,41 @@ namespace ProjectSpark.SparkV5.Pro
             return "SUPERVISOR | "+gate+" | Level "+m.ActiveLevel.LevelNumber+" | engineering mode="+(hub?hub.Mode.ToString():"unavailable")+" | OMEGA mode="+OmegaMode+"\n"+
                 "Goal: "+(p?.Goal??"none")+" | pending native review="+SupervisorNativeReviewPresent()+"\n"+
                 IntelligenceRecoveryExecute("recovery status")+"\n"+IntelligenceContextExecute("context objectives")+"\n"+
+                SupervisorGoalAdvice(m,gate)+"\n"+
                 "Manual/Assisted: explicit plan and next. Auto: explicit bounded run available. No mode change or physical approval dispatched.";
+        }
+        string SupervisorGoalAdvice(LevelGamePlayManager m,string gate)
+        {
+            const string prefix="Mission recommendation: ";
+            if(m.ActiveLevel.LevelNumber==20)return prefix+"Use the existing Level 20 controls.";
+            if(gate is "SAFETY_WARNING" or "OPERATION_BUSY" or "NATIVE_REVIEW_PENDING")
+                return prefix+"Resolve "+gate+" before seeking another action.";
+            if(!m.HasCurrentElectricalEvaluation)return prefix+"Inspect evidence readiness. Objective results require a current official evaluation.";
+            var context=SparkAILevelContext.Capture(m);
+            SparkLevelTarget objective=null;
+            foreach(var candidate in m.ActiveLevel.Targets)
+                if(candidate!=null&&context.Status(candidate)==false){objective=candidate;break;}
+            if(objective==null)return prefix+(m.IsCompleted?"The official evaluator confirms completion.":"No explicitly pending objective is available in the current evidence.");
+            string step=SparkAILevelContext.TargetName(objective);
+            string description=string.IsNullOrWhiteSpace(objective.Description)?"": " Authored condition: "+objective.Description;
+            string next=gate=="READY"?" A selected component is eligible for a supervised inspection preview. ":" Use the authored condition to choose an inspection or measurement. ";
+            return prefix+"First reported pending objective is "+step+"."+description+next+"The authored display order supplies the recommendation. No operation dispatched.";
         }
         string SupervisorBlocked(string code,string goal)
         {
-            return "SUPERVISOR BLOCKED | "+code+" | goal="+goal+"\n"+
-                (code=="NATIVE_REVIEW_PENDING"?"Review or cancel the existing native proposal using its own controls.":code=="MODE_RESTRICTED"?"Use the existing engineering controls to choose Auto for a bounded run, or use explicit plan and next in Manual/Assisted.":code=="PLAN_CONFLICT"?"Review the existing workflow or clear its planning metadata explicitly; never replace it implicitly.":"Check supervisor status and official recovery guidance.")+"\nNo new action dispatched by this gate.";
+            string guidance=code switch {
+                "NATIVE_REVIEW_PENDING"=>"Review or cancel the existing native proposal using its own controls.",
+                "MODE_RESTRICTED"=>"Choose Auto for a bounded run, or use explicit plan and next in Manual or Assisted.",
+                "NO_STAGED_WORKFLOW"=>"Create an inspection or construction plan before requesting its next stage.",
+                "WORKFLOW_EXPIRED"=>"Clear the expired planning metadata and create a new plan.",
+                "INVALID_TARGET"=>"Select an eligible component in the active layout before creating a new inspection plan.",
+                "LAYOUT_CHANGED" or "TOPOLOGY_CHANGED" or "MODE_CHANGED" or "NATIVE_OPERATION_CHANGED"=>"Clear the invalidated planning metadata and create a plan for the current context.",
+                "OPERATION_BUSY"=>"Wait for the current owner to release the robot and tools, or cancel through its controls.",
+                "SAFETY_WARNING"=>"Resolve the current electrical or motion warning through the official controls.",
+                "PLAN_CONFLICT"=>"Review or explicitly clear the existing workflow planning metadata.",
+                _=>"Check supervisor status and official recovery guidance."
+            };
+            return "SUPERVISOR BLOCKED | "+code+" | goal="+goal+"\n"+guidance+"\nNo new action dispatched by this gate.";
         }
         string IntelligenceSupervisorExecute(string c)
         {
@@ -112,13 +173,14 @@ namespace ProjectSpark.SparkV5.Pro
                     if(!ObservationContext(out var now,out var root)||now!=m||root!=layout||now.ActiveLevel!=level||now.CircuitSystem.TopologyVersion!=topology||hub!=ownerHub||!hub||hub.ModeAcknowledgement!=modeAck||hub.Mode!=mode||(goal=="inspect"&&(!target||Selected()!=target))){log.AppendLine("SUPERVISOR STOPPED | Context changed. No further dispatch.");break;}
                     gate=SupervisorGate(goal,create,run,true);
                     if(gate!="READY"){SupervisorRecord(m,level,layout,c,gate);log.AppendLine(SupervisorBlocked(gate,goal));break;}
+                    var before=intelligenceWorkflow;
+                    bool hadDiagnosis=before?.Diagnosis!=null;
                     string result=create?IntelligenceWorkflowExecute(goal=="inspect"?"workflow inspect":"workflow construct"):IntelligenceWorkflowExecute("workflow next");
                     SupervisorRecord(m,level,layout,c,result);
                     log.AppendLine(result);
-                    if(!run||result.StartsWith("WORKFLOW PREVIEW HANDOFF 2/2:",StringComparison.Ordinal))break;
-                    // Responses never grant authority. Only a verified transition permits another planning call.
-                    if(create){if(!result.StartsWith("WORKFLOW PLAN ONLY:",StringComparison.Ordinal)||intelligenceWorkflow==null)break;create=false;}
-                    else if(!result.StartsWith("WORKFLOW STAGE 1/2:",StringComparison.Ordinal)||intelligenceWorkflow==null||intelligenceWorkflow.Diagnosis==null)break;
+                    if(!run)break;
+                    if(create){if(before!=null||intelligenceWorkflow==null)break;create=false;}
+                    else if(hadDiagnosis||!ReferenceEquals(before,intelligenceWorkflow)||intelligenceWorkflow?.Diagnosis==null)break;
                 }
                 return log.Append("Supervisor ended; no physical approval or execution command issued. Native preview may remain pending.").ToString();
             } catch(Exception ex) {

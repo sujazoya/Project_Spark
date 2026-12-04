@@ -34,7 +34,7 @@ namespace ProjectSpark.SparkV5.Pro
         LevelGamePlayManager primeManager;
         Transform primeLayout,primeTarget;
         SparkLevelDefinition primeLevel;
-        int primeTopology,primeRevision;
+        int primeTopology;
         bool primeNative,primeSelected,primePinSelection;
         SparkCreatorDesign.Design primeDesign;
         SparkTranscendenceModels.Model primeModel;
@@ -159,7 +159,9 @@ namespace ProjectSpark.SparkV5.Pro
             var current=executive.ActiveLevelManager;if(current!=primeManager){why="Level manager changed.";return false;}
             var loader=current?current.LayoutLoader:null;Transform root=loader&&loader.ActiveLayout?loader.ActiveLayout.transform:null;
             if(root!=primeLayout||(current&&current.ActiveLevel!=primeLevel)){why="Level/layout changed.";return false;}
-            if(primeNative){if(!ObservationContext(out var m,out var l)||m!=primeManager||l!=primeLayout||m.CircuitSystem.TopologyVersion!=primeTopology||PhoenixRevision(m)!=primeRevision||primeRevision<0){why="Native topology or solve revision changed; replan.";return false;}}
+            if(primeNative&&(!ObservationContext(out var m,out var l)||m!=primeManager||l!=primeLayout||m.CircuitSystem.TopologyVersion!=primeTopology)){
+                why="Native topology changed; replan.";return false;
+            }
             if((primeSelected&&!primeTarget)||(primePinSelection&&Selected()!=primeTarget)||(primeTarget&&!primeTarget.gameObject.activeInHierarchy)){why="Selected target changed; replan.";return false;}
             why="";return true;
         }
@@ -169,10 +171,10 @@ namespace ProjectSpark.SparkV5.Pro
             if(!PrimeIdle){why="Native safety or ownership lock.";return false;}
             primeNative=primePlan.Steps.Exists(PrimeNativeStep);primeSelected=primePlan.Steps.Contains(PrimeStep.Selected);primePinSelection=primeSelected||primePlan.Steps.Contains(PrimeStep.Twin);
             primeManager=executive.ActiveLevelManager;var loader=primeManager?primeManager.LayoutLoader:null;primeLayout=loader&&loader.ActiveLayout?loader.ActiveLayout.transform:null;primeLevel=primeManager?primeManager.ActiveLevel:null;
-            primeTopology=primeNative&&primeManager&&primeManager.CircuitSystem?primeManager.CircuitSystem.TopologyVersion:-1;primeRevision=primeNative&&primeManager?PhoenixRevision(primeManager):-1;primeTarget=primePinSelection?Selected():null;
+            primeTopology=primeNative&&primeManager&&primeManager.CircuitSystem?primeManager.CircuitSystem.TopologyVersion:-1;primeTarget=primePinSelection?Selected():null;
             PrimeClearEvidence();
             if(!PrimeContext(out why)){primeLast=why;return false;}
-            StopPending();primeEpoch++;primeStarted=true;primePaused=false;primeAuto=automatic;primeLast="Plan started.";return true;
+            StopPending();primeEpoch++;primeStarted=true;primePaused=false;primeAuto=automatic;primeOutcome="running";primeLast="Plan started.";return true;
         }
         bool PrimePerform(PrimeStep step,out string evidence)
         {
@@ -224,10 +226,15 @@ namespace ProjectSpark.SparkV5.Pro
         }
         void PrimeFinish(string result,string text){primeOutcome=result;primeEpoch++;primeStarted=false;primePaused=false;primeRoutine=null;primeLast=text;PrimeRemember(result);Trace("PRIME "+result+": "+primeIndex+"/"+primePlan.Steps.Count);}
         bool PrimeAdvance(){if(!PrimeContext(out string why)){PrimeFinish("blocked",why);return false;}
-            string evidence;bool ok;var step=primePlan.Steps[primeIndex];try{ok=PrimePerform(step,out evidence);}catch(Exception e){ok=false;evidence="Step exception: "+e.GetType().Name+": "+e.Message;}
+            var step=primePlan.Steps[primeIndex];
+            bool readsNative=PrimeNativeStep(step);
+            int solve=readsNative?PhoenixRevision(primeManager):-1;
+            if(readsNative&&solve<0){primeLast="Waiting for a fresh native electrical solve.";return true;}
+            string evidence;bool ok;try{ok=PrimePerform(step,out evidence);}catch(Exception e){ok=false;evidence="Step exception: "+e.GetType().Name+": "+e.Message;}
             if(!ok){PrimeFinish("failed",step+": "+evidence);return false;}
             if(!PrimeContext(out why)){PrimeFinish("blocked",why);return false;}
-            primeEvidence.Add(step+": "+evidence);primeIndex++;primeLast="Verified task evidence "+primeIndex+"/"+primePlan.Steps.Count;
+            if(readsNative&&PhoenixRevision(primeManager)!=solve){primeLast="Native evidence changed during capture; awaiting a fresh solve.";return true;}
+            primeEvidence.Add(step+(readsNative?" (native solve "+solve+")":"")+": "+evidence);primeIndex++;primeLast="Verified task evidence "+primeIndex+"/"+primePlan.Steps.Count;
             if(primeIndex==primePlan.Steps.Count){PrimeFinish("completed","All typed plan steps completed. No native physical action or mission completion certified.");return false;}return true;}
         IEnumerator PrimeRun(int epoch){yield return null;float deadline=Time.unscaledTime+(primeAuto?120f:300f),next=Time.unscaledTime+.35f;while(PrimeBusy&&primeEpoch==epoch){if(Time.unscaledTime>=deadline){PrimeFinish("timeout","Plan timed out.");yield break;}if(!PrimeContext(out string why)){PrimeFinish("blocked",why);yield break;}if(primeAuto&&!primePaused&&Time.unscaledTime>=next){if(!PrimeAdvance())yield break;next=Time.unscaledTime+.35f;}yield return null;}}
         void PrimeStop(string why){primeNativeReview=null;if(!PrimeBusy)return;if(primeRoutine!=null)StopCoroutine(primeRoutine);PrimeFinish("cancelled",why);}

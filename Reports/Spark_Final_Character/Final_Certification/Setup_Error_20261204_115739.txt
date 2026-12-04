@@ -1,0 +1,10 @@
+UnityEngine.MissingComponentException: There is no 'Light' attached to the "Cool fill" game object, but a script is trying to access it.
+You probably need to add a Light to the game object "Cool fill". Or your script needs to check if the component is attached before using it.
+  at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x000cd] in <987aa4221989419a947e2c4ff5d6829c>:0 
+  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x00010] in <987aa4221989419a947e2c4ff5d6829c>:0 
+  at UnityEngine.Light.set_type (UnityEngine.LightType value) [0x00006] in <987aa4221989419a947e2c4ff5d6829c>:0 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalLaboratory.<SetPresentation>g__AddLight|9_3 (System.String name, UnityEngine.Vector3 position, UnityEngine.Color color, System.Single intensity, ProjectSpark.FinalCharacter.Editor.SparkFinalLaboratory+<>c__DisplayClass9_0& ) [0x00074] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalLaboratory.cs:254 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalLaboratory.SetPresentation (ProjectSpark.FinalCharacter.SparkFinalAnimationLab lab) [0x005ee] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalLaboratory.cs:219 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalLaboratory.Setup () [0x00169] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalLaboratory.cs:72 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalLaboratory.Certify () [0x00000] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalLaboratory.cs:307 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalLaboratory.ReadRequest () [0x00062] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalLaboratory.cs:41 
