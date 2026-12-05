@@ -1,0 +1,45 @@
+[
+  {
+    "original": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Models_FBX/L128_ARGB_1.fbx",
+    "failure": "Error: Python: Traceback (most recent call last):\n  File \"C:\\Program Files\\Blender Foundation\\Blender 5.1\\5.1\\scripts\\addons_core\\io_scene_fbx\\__init__.py\", line 236, in execute\n    return import_fbx.load(self, context, filepath=self.filepath, **keywords)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Program Files\\Blender Foundation\\Blender 5.1\\5.1\\scripts\\addons_core\\io_scene_fbx\\import_fbx.py\", line 3148, in load\n    unit_scale = elem_props_get_number(fbx_settings_props, b'UnitScaleFactor', 1.0)\n  File \"C:\\Program Files\\Blender Foundation\\Blender 5.1\\5.1\\scripts\\addons_core\\io_scene_fbx\\import_fbx.py\", line 231, in elem_props_get_number\n    assert elem_prop.props[2] == b'Number'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\nLocation: C:\\Users\\sujau\\AppData\\Local\\Temp\\spark_hardening_fbx.py:15\n",
+    "originalUnityMeshes": 0
+  },
+  {
+    "original": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_75_Layout/OriginalModels/00_L75_IndustrialIonImplantationBase.fbx",
+    "converted": "Temp/SparkFbxAuditSamples/Converted/00_L75_IndustrialIonImplantationBase.fbx",
+    "objects": 489,
+    "polygons": 11844,
+    "originalUnityMeshes": 0,
+    "convertedUnityMeshes": 489,
+    "convertedUnityVertices": 6900
+  },
+  {
+    "original": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Models_FBX/L128_ARGB_1.fbx",
+    "variant": "Normalize two unit-scale descriptors only",
+    "converted": "Temp/SparkFbxAuditSamples/Converted/Normalized_L128_ARGB_1.fbx",
+    "failure": "Error: Python: Traceback (most recent call last):\n  File \"C:\\Program Files\\Blender Foundation\\Blender 5.1\\5.1\\scripts\\addons_core\\io_scene_fbx\\__init__.py\", line 236, in execute\n    return import_fbx.load(self, context, filepath=self.filepath, **keywords)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Program Files\\Blender Foundation\\Blender 5.1\\5.1\\scripts\\addons_core\\io_scene_fbx\\import_fbx.py\", line 3153, in load\n    axis_forward = (elem_props_get_integer(fbx_settings_props, b'FrontAxis', 1),\n                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Program Files\\Blender Foundation\\Blender 5.1\\5.1\\scripts\\addons_core\\io_scene_fbx\\import_fbx.py\", line 249, in elem_props_get_integer\n    assert elem_prop.props[2] == b'Integer'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\nLocation: C:\\Users\\sujau\\AppData\\Local\\Temp\\spark_fbx_normalize_sample.py:47\n",
+    "originalUnityMeshes": 0,
+    "convertedUnityMeshes": 0,
+    "convertedUnityVertices": 0
+  },
+  {
+    "original": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Models_FBX/L128_ARGB_1.fbx",
+    "variant": "Normalize unit and axis descriptors",
+    "converted": "Temp/SparkFbxAuditSamples/Converted/GlobalSettings_L128_ARGB_1.fbx",
+    "objects": 2,
+    "polygons": 96,
+    "originalUnityMeshes": 0,
+    "convertedUnityMeshes": 0,
+    "convertedUnityVertices": 0
+  },
+  {
+    "original": "Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_128_Layout/X870E/Models_FBX/L128_ARGB_1.fbx",
+    "variant": "Normalize then Blender FBX export",
+    "converted": "Temp/SparkFbxAuditSamples/Converted/Blender_L128_ARGB_1.fbx",
+    "objects": 2,
+    "polygons": 96,
+    "originalUnityMeshes": 0,
+    "convertedUnityMeshes": 2,
+    "convertedUnityVertices": 184
+  }
+]

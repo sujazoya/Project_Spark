@@ -22,6 +22,10 @@ namespace ProjectSpark.Diagnostics
         private UnityEngine.Object phaseLayout;
         private readonly StringBuilder report = new StringBuilder();
         private readonly List<string> findings = new List<string>();
+        private readonly List<SparkElectricalComponent> components = new List<SparkElectricalComponent>();
+        private (SparkLevelDefinition level, int solve, int topology, int evaluation,
+            LevelGamePlayManager.LevelRuntimeState state, string message, bool dirty) lastReport;
+        private bool hasReport;
         private string snapshot = "Waiting for level systems...", exportStatus = "";
         private float nextRefresh, peakVoltage, backupStartVoltage, backupLowest, ledSince = -1, longestLED;
         private bool sawCharge, sawBackup, previousBackup;
@@ -46,7 +50,7 @@ namespace ProjectSpark.Diagnostics
             inputShield.anchorMin = inputShield.anchorMax = inputShield.pivot = new Vector2(0, 1);
         }
         public bool PanelVisible { get => visible; set => visible = value; }
-        private void OnEnable() { nextRefresh = 0; }
+        private void OnEnable() { nextRefresh = 0; hasReport = false; }
         private void OnDisable() { Unsubscribe(); if (inputShield != null) inputShield.gameObject.SetActive(false); }
         private void LateUpdate()
         {
@@ -65,10 +69,34 @@ namespace ProjectSpark.Diagnostics
             if (visible && Input.GetKeyDown(KeyCode.F9)) visible = false;
             if (Time.unscaledTime < nextRefresh) return;
             nextRefresh = Time.unscaledTime + Mathf.Max(.1f, refreshSeconds);
-            RefreshNow();
+            RefreshBindings();
+            if (!visible || ProjectSpark.UIManagement.SparkUIMonitorDashboard.IsConsoleVisible) return;
+            var state = ReportState();
+            if (hasReport && state == lastReport && !IsLevel28) return;
+            RefreshReport(state);
         }
         [ContextMenu("Diagnostics / Refresh")]
         public void RefreshNow()
+        {
+            RefreshBindings();
+            RefreshReport(ReportState());
+        }
+
+        private (SparkLevelDefinition, int, int, int, LevelGamePlayManager.LevelRuntimeState, string, bool) ReportState() =>
+            (manager ? manager.ActiveLevel : null, subscribed ? subscribed.CompletedSolveRevision : -1,
+                manager && manager.CircuitSystem ? manager.CircuitSystem.TopologyVersion : -1,
+                manager ? manager.LastEvaluatedSolveRevision : -1,
+                manager ? manager.RuntimeState : default, manager ? manager.LastEvaluationMessage : null,
+                subscribed && subscribed.IsDirty);
+
+        private void RefreshReport((SparkLevelDefinition, int, int, int, LevelGamePlayManager.LevelRuntimeState, string, bool) state)
+        {
+            BuildReport();
+            lastReport = state;
+            hasReport = true;
+        }
+
+        private void RefreshBindings()
         {
             if (manager == null) manager = FindFirstObjectByType<LevelGamePlayManager>();
             if (loader == null) loader = FindFirstObjectByType<SparkLevelLayoutLoader>();
@@ -84,8 +112,8 @@ namespace ProjectSpark.Diagnostics
             {
                 phaseLayout = active;
                 ResetObservations();
+                hasReport = false;
             }
-            BuildReport();
         }
         private bool IsLevel28 => manager != null && manager.ActiveLevel != null && manager.ActiveLevel.LevelId == "level_28";
         private void ObserveSolve()
@@ -183,7 +211,9 @@ namespace ProjectSpark.Diagnostics
             report.AppendLine("\nACTIVE LEVEL COMPONENT READINGS");
             var root = loader != null ? loader.ActiveLayout : null;
             if (root != null)
-                foreach (var c in root.GetComponentsInChildren<SparkElectricalComponent>(true))
+            {
+                root.GetComponentsInChildren(true, components);
+                foreach (var c in components)
                 {
                     bool discovered = false;
                     if (subscribed != null) foreach (var candidate in subscribed.ElectricalComponents) discovered |= candidate == c;
@@ -191,6 +221,8 @@ namespace ProjectSpark.Diagnostics
                     report.AppendLine($"{c.name} ({c.GetType().Name}) | active={c.isActiveAndEnabled}, electrical={c.ElectricalEnabled}, discovered={discovered} | {s.Voltage:F4} V, {s.Current * 1000:F3} mA, {s.Conduction}");
                     if (c is SparkSwitch sw) report.AppendLine("  Contact state=" + sw.State);
                 }
+                components.Clear();
+            }
             snapshot = report.ToString();
         }
         private void InspectLevel28()

@@ -494,6 +494,20 @@ public void UnbindElectricalConnection(
                 path != null;
         }
 
+        internal bool TryDetachForWithdrawal(SignalPath path, SparkCircuitConnection expected)
+        {
+            if (!path || !path.gameObject.activeInHierarchy || !circuitSystem ||
+                !TryGetElectricalConnection(path, out var bound) || bound.Id != expected.Id ||
+                !circuitSystem.TryGetConnection(bound.Id, out var live) || !live.Connects(expected.A, expected.B)) return false;
+
+            // Leave the one native cable in the scene while its loose end is held.
+            // The circuit's removal event can then retire its electrical state without hiding the mesh.
+            UnbindElectricalConnection(path);
+            if (circuitSystem.TryRemoveConnection(bound.Id, out _)) return true;
+            if (circuitSystem.TryGetConnection(bound.Id, out live)) BindElectricalConnection(path, live);
+            return false;
+        }
+
         /// <summary>
         /// Read-only access for UI registries and save systems. This returns
         /// the authoritative connection already bound to a finished path.

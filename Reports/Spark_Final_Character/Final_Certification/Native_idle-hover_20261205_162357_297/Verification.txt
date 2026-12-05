@@ -1,0 +1,7 @@
+Requested isolated gameplay replay of idle-hover
+Saved MainMenu gameplay replay · idle-hover
+FAIL System.InvalidOperationException: Idle hover outside tolerance: lift 0.0261–0.0539, head 0.00°, visor lean 3.54°, throttle 0.35, seam 0.0000 m, exhaust particles 10.
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.VerifyIdleHover (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, System.String directory, System.Action`1[T] log) [0x00671] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:846 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.StateChanged (UnityEditor.PlayModeStateChange state) [0x0051a] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:298 
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

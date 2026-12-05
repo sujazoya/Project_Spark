@@ -110,23 +110,75 @@ namespace ProjectSpark.FinalCharacter.Editor
             var thumbMid=Need(h,"Finger_servo_01_low."+(side=="L"?"004":"003"));var thumbDistal=Need(h,"Finger_servo_01_low."+(side=="L"?"001":"002"));
             joints.Add(Joint(thumb,td,thumbMid.position,palm.position,0,.75f,45));joints.Add(Joint(thumbMid,td,thumbDistal.position,palm.position,0,.5f,55));joints.Add(Joint(thumbDistal,td,thumbTip.position,palm.position,0,.35f,40));a.thumbTip=Tip("ActualThumbTip",thumbTip);a.indexTip=tipList[0];a.fingerTips=tipList.ToArray();a.joints=joints.ToArray();
             a.legacyGrip=Find(wrist,"SparkGrip_"+side);a.legacyIndex=Find(wrist,"FingerTip0_"+side);a.legacyThumb=Find(wrist,"ThumbTip_"+side)??td;
-            Vector3 actual=(a.indexTip.position+a.thumbTip.position)*.5f-hand.position;Vector3 oldDir=(a.legacyIndex?a.legacyIndex.position:wrist.position+wrist.forward)-wrist.position;
-            if(actual.sqrMagnitude>.00001f&&oldDir.sqrMagnitude>.00001f)hand.rotation=Quaternion.FromToRotation(actual,oldDir)*hand.rotation;
-            hand.position=wrist.position;a.wristOffset=Quaternion.Inverse(wrist.rotation)*hand.rotation;a.restWristLocal=rig.visualRoot.InverseTransformPoint(hand.position);a.manualPosition=a.restWristLocal;a.manualEuler=(Quaternion.Inverse(rig.visualRoot.rotation)*hand.rotation).eulerAngles;
+            hand.position=wrist.position;
+            if(!SparkFinalRig.CalibratePalm(a))throw new InvalidOperationException("Missing thumb/index palm frame "+side);
+            hand.rotation=wrist.rotation*a.wristOffset;
+            a.restWristLocal=rig.visualRoot.InverseTransformPoint(hand.position);a.manualPosition=a.restWristLocal;a.manualEuler=(Quaternion.Inverse(rig.visualRoot.rotation)*hand.rotation).eulerAngles;
             return a;
         }
         static Transform Tip(string name,Transform t){var bounds=Render(t).bounds;Vector3 direction=(bounds.center-t.position).normalized;float length=Vector3.Dot(bounds.extents,new Vector3(Mathf.Abs(direction.x),Mathf.Abs(direction.y),Mathf.Abs(direction.z)));return Node(name,t,bounds.center+direction*length*.65f,t.rotation);}
         static SparkFinalRig.Joint Joint(Transform j,Transform driver,Vector3 next,Vector3 palm,int finger,float gain,float limit){Vector3 axis=Vector3.Cross(next-j.position,palm-j.position).normalized;if(axis.sqrMagnitude<.01f)axis=j.right;return new SparkFinalRig.Joint{visual=j,driver=driver,rest=j.localRotation,driverRest=driver.localRotation,axis=j.InverseTransformDirection(axis).normalized,limit=limit,finger=finger,driverGain=gain};}
         static void CreateFace(SparkFinalRig rig,Renderer shell,Vector3 front)
         {
-            var mf=shell.GetComponent<MeshFilter>();if(!mf||!mf.sharedMesh)throw new InvalidOperationException("Body mesh missing");
             Directory.CreateDirectory(Generated);AssetDatabase.Refresh();var shader=AssetDatabase.LoadAssetAtPath<Shader>(Base+"/Shaders/SparkFinalFace.shader");if(!shader)throw new InvalidOperationException("Face shader missing");
             string matPath=Generated+"/FaceDisplay.mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(matPath);if(!mat){mat=new Material(shader);AssetDatabase.CreateAsset(mat,matPath);}
-            var center=shell.bounds.center;float diameter=shell.bounds.size.y;var up=rig.visualRoot.up;var right=Vector3.Cross(up,front).normalized;var display=Node("Digital_Face_Display",rig.body,center,Quaternion.LookRotation(front,up));
-            var vertices=new List<Vector3>();var uv=new List<Vector2>();var tris=new List<int>();const int nx=20,ny=12;var col=shell.gameObject.AddComponent<MeshCollider>();
-            try{col.sharedMesh=mf.sharedMesh;Physics.SyncTransforms();for(int y=0;y<=ny;y++)for(int x=0;x<=nx;x++){float u=x/(float)nx,v=y/(float)ny;Vector3 plane=center+right*((u-.5f)*diameter*.53f)+up*((v-.5f)*diameter*.34f+diameter*.055f);var ray=new Ray(plane+front*diameter*2,-front);if(!col.Raycast(ray,out var hit,diameter*4))throw new InvalidOperationException("Face projection missed body; manual calibration required");vertices.Add(display.InverseTransformPoint(hit.point+front*diameter*.006f));uv.Add(new Vector2(u,v));}for(int y=0;y<ny;y++)for(int x=0;x<nx;x++){int i=y*(nx+1)+x;tris.AddRange(new[]{i,i+nx+1,i+1,i+1,i+nx+1,i+nx+2});}}finally{UnityEngine.Object.DestroyImmediate(col);}
-            var mesh=new Mesh{name="Final curved digital face"};mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(tris,0);mesh.RecalculateBounds();mesh.RecalculateNormals();AssetDatabase.CreateAsset(mesh,AssetDatabase.GenerateUniqueAssetPath(Generated+"/FaceSurface.asset"));
+            var display=Node("Digital_Face_Display",rig.body,shell.bounds.center,Quaternion.LookRotation(front,rig.visualRoot.up));
+            var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(Generated + "/FaceSurface.asset");
+            if (!mesh || mesh.vertexCount != 825)
+                throw new InvalidOperationException("The approved curved visor asset is required for migration.");
             display.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;var r=display.gameObject.AddComponent<MeshRenderer>();r.sharedMaterial=mat;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;r.receiveShadows=false;var f=rig.gameObject.AddComponent<SparkFinalFace>();f.character=rig.character;f.display=r;rig.face=f;
+        }
+
+        internal static Mesh ProjectFaceSurface(Renderer shell, Transform display)
+        {
+            if (!shell.TryGetComponent(out MeshFilter source) || !source.sharedMesh)
+                throw new InvalidOperationException("Original visor shell mesh is missing.");
+            const int columns = 32, rows = 24;
+            const float width = .645f, height = .385f, verticalCenter = .024f, clearance = .0035f;
+            var vertices = new List<Vector3>((columns + 1) * (rows + 1));
+            var uv = new List<Vector2>(vertices.Capacity);
+            var triangles = new List<int>(columns * rows * 6);
+            float diameter = shell.bounds.size.y;
+            Vector3 center = shell.bounds.center;
+            Vector3 front = display.forward;
+            var projection = shell.gameObject.AddComponent<MeshCollider>();
+            try
+            {
+                projection.sharedMesh = source.sharedMesh;
+                Physics.SyncTransforms();
+                for (int y = 0; y <= rows; y++)
+                for (int x = 0; x <= columns; x++)
+                {
+                    float u = x / (float)columns, v = y / (float)rows;
+                    Vector3 plane = center + display.right * ((u - .5f) * diameter * width) +
+                        display.up * (((v - .5f) * height + verticalCenter) * diameter);
+                    if (!projection.Raycast(new Ray(plane + front * diameter * 2f, -front), out var hit, diameter * 4f))
+                        throw new InvalidOperationException($"Visor projection missed the original shell at {u:F2}, {v:F2}.");
+                    vertices.Add(display.InverseTransformPoint(hit.point + front * diameter * clearance));
+                    uv.Add(new Vector2(u, v));
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(projection); }
+
+            for (int y = 0; y < rows; y++)
+            for (int x = 0; x < columns; x++)
+            {
+                int i = y * (columns + 1) + x;
+                int above = i + columns + 1;
+                triangles.Add(i);
+                triangles.Add(above);
+                triangles.Add(i + 1);
+                triangles.Add(i + 1);
+                triangles.Add(above);
+                triangles.Add(above + 1);
+            }
+            var mesh = new Mesh { name = "Final curved digital face" };
+            mesh.SetVertices(vertices);
+            mesh.SetUVs(0, uv);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateBounds();
+            mesh.RecalculateNormals();
+            return mesh;
         }
     }
 }

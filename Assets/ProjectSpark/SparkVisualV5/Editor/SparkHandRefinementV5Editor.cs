@@ -200,6 +200,7 @@ namespace ProjectSpark.VisualV5.Editor
             var created = new List<string>();
             try
             {
+                if (apply) ProjectSpark.FinalCharacter.Editor.SparkFinalReleaseGate.RequireLegacyVisualBuilder();
                 var rig = SelectedRig();
                 if (!rig.HasCompleteModel) throw new InvalidOperationException("The original hands, articulation, contact, and presentation bindings must be complete.");
                 plan = Inspect(rig, restore);

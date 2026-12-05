@@ -218,6 +218,8 @@ public bool ExternalInputControl
         public bool RemoveConnectedWire(ulong connectionId) =>
             pathManager != null && pathManager.RemoveWire(connectionId);
 
+        internal SignalPath_Manager NativePathManager => pathManager;
+
         /// <summary>Change the route for the next created wire.</summary>
         public void SetTerminalCableRouting(TerminalCableRouting route)
         {

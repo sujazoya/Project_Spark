@@ -53,6 +53,7 @@ namespace ProjectSpark.SparkV5.Pro
         private ulong lastAIConnectionId;
         private SparkCircuitSystem lastCircuit;
         private SignalWireBuilder lastBuilder;
+        private Withdrawal withdrawal;
         private string lastError = "Not initialized";
         private ISparkBoardCopperRoute routeBoard;
         private string routeId;
@@ -180,7 +181,7 @@ namespace ProjectSpark.SparkV5.Pro
         internal bool Begin(SparkTerminal a, SparkTerminal b, bool playerPointer, out string error)
         {
             error = null;
-            if (active)
+            if (active || withdrawal != null)
             {
                 error = "Spark already holds a native wire.";
                 return false;
@@ -427,10 +428,148 @@ namespace ProjectSpark.SparkV5.Pro
 
         public override void Abort()
         {
+            EndWithdrawal();
             if (engagedBuilder && sourceAttached && engagedBuilder.IsDrawing)
                 engagedBuilder.CancelWire(); // removes only the in-progress player cable.
             RestoreBuilderSettings();
             ClearSession();
+        }
+
+        internal bool TryReserveWithdrawal(SparkTerminal fixedTerminal, SparkTerminal plug, out string error)
+        {
+            error = null;
+            if (active || withdrawal != null || SignalWireBuilder.AnyWireDrawing)
+            { error = "The player Wire Tool is busy."; return false; }
+            if (!lastBuilder || !lastCircuit || !lastCircuit.TryGetConnection(lastAIConnectionId, out var connection) ||
+                !connection.Connects(fixedTerminal, plug) || connection.Kind != SparkConnectionKind.Wire)
+            { error = "The last Spark-created wire could not be resolved in the native circuit."; return false; }
+            var manager = lastBuilder.NativePathManager;
+            if (!manager || manager.Circuit != lastCircuit || !manager.TryGetPath(connection.Id, out var path) ||
+                !path.TryGetComponent(out SignalPathMesh mesh) || !mesh.UsesTerminalCable || mesh.HasManualRoute)
+            { error = "The native path is missing, manually routed or no longer bound to this circuit."; return false; }
+            var points = path.GetRenderPoints();
+            float length = 0f;
+            for (int i = 1; i < points.Length; i++) length += Vector3.Distance(points[i - 1], points[i]);
+            if (points.Length < 2 || !float.IsFinite(length) || length <= .001f || !path.gameObject.activeInHierarchy ||
+                Vector3.Distance(points[0], fixedTerminal.transform.position) > .02f ||
+                Vector3.Distance(points[^1], plug.transform.position) > .02f)
+            { error = "The native cable shape is no longer seated at both terminals."; return false; }
+            withdrawal = new Withdrawal(lastBuilder, manager, path, mesh, connection, length, points, fixedTerminal, plug);
+            lastBuilder.SetExternalInputControl(true);
+            error = null;
+            return true;
+        }
+
+        internal float WithdrawalLength => withdrawal?.Length ?? 0f;
+        internal float WithdrawalDiameter => withdrawal?.Mesh.SimulatedEndDiameter ?? 0f;
+        internal bool OwnsWithdrawal => withdrawal != null && withdrawal.Builder && withdrawal.Builder.isActiveAndEnabled &&
+            withdrawal.Builder.ExternalInputControl && !SignalWireBuilder.AnyWireDrawing && withdrawal.Path &&
+            withdrawal.Path.gameObject.activeInHierarchy && (withdrawal.Detached ||
+                withdrawal.Manager.TryGetPath(withdrawal.Connection.Id, out var path) && path == withdrawal.Path);
+
+        internal bool CommitWithdrawal()
+        {
+            if (!OwnsWithdrawal || withdrawal.Detached ||
+                !withdrawal.Manager.TryDetachForWithdrawal(withdrawal.Path, withdrawal.Connection)) return false;
+            withdrawal.Detached = true;
+            withdrawal.Mesh.BindTerminalAnchors(null, null, false);
+            withdrawal.Mesh.UseSimulatedTerminalShape();
+            lastAIConnectionId = 0;
+            lastBuilder = null;
+            lastCircuit = null;
+            return true;
+        }
+
+        internal bool PreviewWithdrawal(Vector3 grip, float extension)
+        {
+            if (!OwnsWithdrawal || withdrawal.Detached) return false;
+            var operation = withdrawal;
+            var seated = operation.SeatedPoints;
+            var adjusted = operation.AdjustedPoints;
+            Vector3 displacement = grip - seated[^1];
+            float length = 0f;
+            for (int i = 0; i < seated.Length; i++)
+            {
+                float endWeight = i / (float)(seated.Length - 1);
+                adjusted[i] = seated[i] + displacement * endWeight * endWeight * endWeight;
+                if (i > 0) length += Vector3.Distance(adjusted[i - 1], adjusted[i]);
+            }
+            if (!float.IsFinite(length) || length > operation.Length * (1f + extension) + .001f) return false;
+            if (!operation.Previewed)
+            {
+                operation.Previewed = true;
+                operation.Mesh.BindTerminalAnchors(null, null, false);
+                operation.Mesh.UseSimulatedTerminalShape();
+            }
+            WriteShape(operation, adjusted, true);
+            return true;
+        }
+
+        internal bool ShowWithdrawnCable(SparkCableSimulation cable, Vector3 anchor, float extension)
+        {
+            if (!OwnsWithdrawal || !withdrawal.Detached || !TryValidateCableGeometry(cable.Points, anchor,
+                    cable.Length, extension, out _, out _, out _)) return false;
+            WriteShape(withdrawal, cable.Points, true);
+            return true;
+        }
+
+        private static void WriteShape(Withdrawal operation, Vector3[] points, bool preview)
+        {
+            operation.Path.Clear();
+            int count = preview ? points.Length - 1 : points.Length;
+            for (int i = 0; i < count; i++) operation.Path.AddPoint(points[i]);
+            if (preview) operation.Path.SetPreviewPoint(points[^1]);
+            operation.Mesh.Rebuild();
+        }
+
+        internal void EndWithdrawal()
+        {
+            var operation = withdrawal;
+            withdrawal = null;
+            if (operation == null) return;
+            if (operation.Detached && operation.Manager && operation.Path) operation.Manager.RemoveWire(operation.Path);
+            else if (operation.Previewed && operation.Path && operation.Mesh)
+            {
+                operation.Mesh.RestoreSimulatedTerminalShape(operation.WasSimulated);
+                WriteShape(operation, operation.SeatedPoints, operation.HadPreview);
+                operation.Mesh.BindTerminalAnchors(operation.Anchor ? operation.Anchor.transform : null,
+                    operation.Plug ? operation.Plug.transform : null, operation.FollowedAnchors);
+            }
+            if (operation.Builder) operation.Builder.SetExternalInputControl(operation.PriorInput);
+        }
+
+        private sealed class Withdrawal
+        {
+            internal readonly SignalWireBuilder Builder;
+            internal readonly SignalPath_Manager Manager;
+            internal readonly SignalPath Path;
+            internal readonly SignalPathMesh Mesh;
+            internal readonly SparkCircuitConnection Connection;
+            internal readonly float Length;
+            internal readonly Vector3[] SeatedPoints, AdjustedPoints;
+            internal readonly SparkTerminal Anchor, Plug;
+            internal readonly bool FollowedAnchors, HadPreview, WasSimulated, PriorInput;
+            internal bool Detached, Previewed;
+
+            internal Withdrawal(SignalWireBuilder builder, SignalPath_Manager manager, SignalPath path,
+                SignalPathMesh mesh, SparkCircuitConnection connection, float length, Vector3[] points,
+                SparkTerminal anchor, SparkTerminal plug)
+            {
+                Builder = builder;
+                Manager = manager;
+                Path = path;
+                Mesh = mesh;
+                Connection = connection;
+                Length = length;
+                SeatedPoints = points;
+                AdjustedPoints = new Vector3[points.Length];
+                Anchor = anchor;
+                Plug = plug;
+                FollowedAnchors = mesh.FollowsTerminalAnchors;
+                HadPreview = path.HasPreview;
+                WasSimulated = mesh.HasSimulatedTerminalShape;
+                PriorInput = builder.ExternalInputControl;
+            }
         }
 
         public override bool UndoLastCompletedWire(out string error)

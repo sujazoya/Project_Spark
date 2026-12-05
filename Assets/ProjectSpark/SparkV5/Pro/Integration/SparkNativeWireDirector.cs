@@ -37,10 +37,12 @@ namespace ProjectSpark.SparkV5.Pro
         private LevelGamePlayManager levelManager;
         private Coroutine wireRoutine;
         private bool cancelling;
+        private bool extracting;
         private SparkAAANarrationDirector narration;
         private SparkTerminal lastCompletedA, lastCompletedB;
         public string LastStatus { get; private set; } = "Native player Wire Tool has not been connected.";
         public bool IsBusy => wireRoutine != null;
+        internal bool IsExtracting => extracting && IsBusy;
         internal SparkWorkbenchNavigation Workbench => workbench;
         // The reviewed-plan runner must allow time for TWO walks and two hand reaches.
         // Read dynamically from the optional performer; preserve v11 timing if it is absent.
@@ -65,8 +67,8 @@ namespace ProjectSpark.SparkV5.Pro
             narration = GetComponent<SparkAAANarrationDirector>();
         }
         private void OnEnable() { SceneManager.activeSceneChanged += SceneChanged; }
-        private void OnDisable() { SceneManager.activeSceneChanged -= SceneChanged; Cancel(); }
-        private void SceneChanged(Scene a, Scene b) { Cancel(); LastStatus = "Scene changed; native wiring cancelled."; }
+        private void OnDisable() { SceneManager.activeSceneChanged -= SceneChanged; StopImmediately(); }
+        private void SceneChanged(Scene a, Scene b) { StopImmediately(); LastStatus = "Scene changed; native wiring cancelled."; }
 
         public static bool RecognizesCommand(string prompt)
         {
@@ -99,7 +101,13 @@ namespace ProjectSpark.SparkV5.Pro
             SparkNativeWireDirector director = source.GetComponent<SparkNativeWireDirector>();
             if (!director) { answer = "Native Wire Director is not bound; run AAA Laboratory > 16 - Bind Native Wire Director."; return true; }
             if (nativeStatus) answer = director.Status();
-            else if (cancel) { director.Cancel(); answer = director.Report("Native wiring cancelled; no unconfirmed wiring was committed."); }
+            else if (cancel)
+            {
+                bool withdrawing = director.extracting;
+                director.Cancel();
+                answer = director.Report(withdrawing ? "Stopping extraction at the next safe point." :
+                    "Native wiring cancelled; no unconfirmed wiring was committed.");
+            }
             else if (undo) answer = director.Undo();
             else if (confirm) answer = director.Confirm();
             else answer = director.Prepare(match.Groups["a"].Value, match.Groups["b"].Value);
@@ -371,6 +379,12 @@ namespace ProjectSpark.SparkV5.Pro
         }
         public void Cancel()
         {
+            if (extracting) { cancelling = true; return; }
+            StopImmediately();
+        }
+
+        private void StopImmediately()
+        {
             if (wireRoutine != null && narration) narration.BeginWire();
             cancelling = true;
             SparkNativeWireCinematic cinematicV122 = GetComponent<SparkNativeWireCinematic>();
@@ -378,6 +392,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (character && workbench) character.StopNavigation();
             if (wireRoutine != null) StopCoroutine(wireRoutine);
             wireRoutine = null;
+            extracting = false;
             if (playerWirePort) playerWirePort.Abort();
             pendingA = pendingB = null;
             levelManager = null;
@@ -390,12 +405,59 @@ namespace ProjectSpark.SparkV5.Pro
             if (!TryGetContext(out var manager, out var level, out string error)) return Report(error);
             if (!manager.CircuitSystem.HasConnectionBetween(lastCompletedA,lastCompletedB))
             { lastCompletedA = lastCompletedB = null; return Report("Previously created wire no longer exists."); }
+            if (level.Definition.LevelNumber != 20 && playerWirePort is SparkAINativeSignalWirePort native &&
+                TryGetComponent(out SparkNativeWireCinematic performer))
+            {
+                if (pendingA || pendingB) return Report("Cancel the pending wire before extraction.");
+                cancelling = false;
+                extracting = true;
+                wireRoutine = StartCoroutine(DoExtraction(manager, level.Layout.transform, lastCompletedA, lastCompletedB,
+                    native, performer));
+                return Report("Spark is preparing to extract the last native connector with the original hand.");
+            }
             if (!playerWirePort || !playerWirePort.UndoLastCompletedWire(out error))
                 return Report("Native player tool cannot undo this connection: " + error);
             if (manager.CircuitSystem.HasConnectionBetween(lastCompletedA,lastCompletedB))
                 return Report("Native undo callback ran, but circuit connection still exists; verify the player's Wire Tool.");
             lastCompletedA = lastCompletedB = null;
             return Report("Last AI-native wire removed using player's original wire tool.");
+        }
+
+        private IEnumerator DoExtraction(LevelGamePlayManager manager, Transform root, SparkTerminal anchor, SparkTerminal plug,
+            SparkAINativeSignalWirePort port, SparkNativeWireCinematic performer)
+        {
+            ulong connectionId = port.LastAIConnectionId;
+            var circuit = manager.CircuitSystem;
+            var anchorAt = anchor.transform.position;
+            var plugAt = plug.transform.position;
+            var supplies = root.GetComponentsInChildren<SparkPowerSupply>(true);
+            bool Safe()
+            {
+                if (!TryGetContext(out var current, out var level, out _) || current != manager || current.IsFailed ||
+                    current.CircuitSystem != circuit || level.Layout.transform != root || !anchor || !plug ||
+                    !anchor.gameObject.activeInHierarchy || !plug.gameObject.activeInHierarchy ||
+                    Vector3.Distance(anchorAt, anchor.transform.position) > .015f || Vector3.Distance(plugAt, plug.transform.position) > .015f)
+                    return false;
+                foreach (var supply in supplies) if (supply && supply.IsOutputActive) return false;
+                return true;
+            }
+
+            yield return null;
+            yield return performer.Extract(anchor, plug, port, workbench, root, Safe, () => cancelling);
+            var arms = GetComponent<SparkTelescopicArms>();
+            float recoveryBy = Time.realtimeSinceStartup + 12f;
+            while (arms && !arms.AreOriginalArmsResting && Time.realtimeSinceStartup < recoveryBy) yield return null;
+            bool removed = circuit && connectionId != 0 && !circuit.HasConnection(connectionId);
+            if (removed) lastCompletedA = lastCompletedB = null;
+            extracting = false;
+            wireRoutine = null;
+            Report(arms && !arms.AreOriginalArmsResting
+                ? "The original hand has not cleared the fixture. " + arms.LastError
+                : removed && performer.Succeeded && performer.LastError == null && arms && arms.AreOriginalArmsResting
+                ? "Spark extracted, returned and released the native connector. The circuit verified disconnection."
+                : removed ? "The circuit verified disconnection; physical return or retraction did not complete. " + performer.LastError
+                : cancelling ? "Extraction cancelled. The installed native wire stayed connected."
+                : "The installed wire stayed connected. " + performer.LastError);
         }
     }
 }

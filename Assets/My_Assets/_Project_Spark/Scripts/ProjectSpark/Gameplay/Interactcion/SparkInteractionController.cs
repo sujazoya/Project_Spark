@@ -1,5 +1,6 @@
 
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using ProjectSpark.Gameplay.Shelf;
@@ -96,6 +97,9 @@ namespace ProjectSpark.Gameplay
 
         private SparkShelfSlotClickTarget currentSlotTarget;
         private SparkShelfItem currentShelfItem;
+        private readonly RaycastHit[] targetHits = new RaycastHit[32];
+        private static readonly IComparer<RaycastHit> NearestFirst =
+            Comparer<RaycastHit>.Create((a, b) => a.distance.CompareTo(b.distance));
 
         public SparkInteractable CurrentTarget => currentTarget;
         public bool HasTarget => currentTarget != null;
@@ -295,24 +299,25 @@ if (SparkBenchPointer.KeyDown(interactKey))
 
             if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryGetPointerRay(targetCamera, out Ray ray)) return;
 
-            RaycastHit[] hits = Physics.RaycastAll(
-                ray,
-                interactionDistance,
-                interactionLayers,
-                triggerInteraction);
-
-            Array.Sort(
-                hits,
-                (a, b) =>
-                    a.distance.CompareTo(b.distance));
+            var hits = targetHits;
+            int hitCount = Physics.RaycastNonAlloc(ray, hits, interactionDistance, interactionLayers, triggerInteraction);
+            if (hitCount == hits.Length)
+            {
+                // A saturated non-alloc query can omit nearer surfaces. Use the
+                // full query in dense scenes to preserve the original ordering.
+                hits = Physics.RaycastAll(ray, interactionDistance, interactionLayers, triggerInteraction);
+                hitCount = hits.Length;
+            }
+            Array.Sort(hits, 0, hitCount, NearestFirst);
 
             // ---------------------------------------------
             // PASS 1: SHELF ITEMS
             // Do not require SparkInteractable.
             // ---------------------------------------------
 
-            foreach (RaycastHit hit in hits)
+            for (int i = 0; i < hitCount; i++)
             {
+                var hit = hits[i];
                 Collider collider = hit.collider;
 
                 if (collider == null)
@@ -370,8 +375,9 @@ if (SparkBenchPointer.KeyDown(interactKey))
             // PASS 2: SLOT / NORMAL INTERACTABLE
             // ---------------------------------------------
 
-            foreach (RaycastHit hit in hits)
+            for (int i = 0; i < hitCount; i++)
             {
+                var hit = hits[i];
                 Collider collider = hit.collider;
 
                 if (collider == null)
@@ -402,12 +408,9 @@ if (SparkBenchPointer.KeyDown(interactKey))
                     return;
                 }
 
-                SparkInteractable target =
-                    FindInteractable(collider);
-
-                if (target != null)
+                if (spdtTarget != null)
                 {
-                    interactable = target;
+                    interactable = spdtTarget;
                     return;
                 }
             }

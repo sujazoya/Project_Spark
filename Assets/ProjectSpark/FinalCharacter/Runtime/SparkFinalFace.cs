@@ -29,7 +29,7 @@ namespace ProjectSpark.FinalCharacter
         float nextMouthLookup, speechWidth = 22f, speechHeight = 2f;
         readonly float[] audioSamples = new float[256];
         float next, lastDraw, blinkAt, mouth, gazeX, gazeY;
-        float eyeHeight = 25f, browLift = 4.5f;
+        float eyeHeight = 31f, browLift = 7f;
         SparkProExecutive executive;
         SparkEngineeringControlHub engineering;
         LevelGamePlayManager manager;
@@ -41,7 +41,7 @@ namespace ProjectSpark.FinalCharacter
         bool latestMeasurementValid;
         SparkMultimeterDisplayState lastMeterState;
         SparkEngineeringControlHub.ExecutionPhase previousPhase;
-        static readonly Color32 Cyan=new Color32(60,225,255,255), Green=new Color32(86,255,126,255), Amber=new Color32(255,165,44,255), Red=new Color32(255,65,45,255);
+        static readonly Color32 Cyan=new Color32(28,205,255,255), Green=new Color32(86,255,126,255), Amber=new Color32(255,165,44,255), Red=new Color32(255,65,45,255);
         static readonly int FaceTexture = Shader.PropertyToID("_FaceTex");
         static readonly int FaceReady = Shader.PropertyToID("_FaceReady");
 
@@ -51,13 +51,18 @@ namespace ProjectSpark.FinalCharacter
             if (!cinematic) cinematic = GetComponent<SparkNativeWireCinematic>();
             executive = GetComponent<SparkProExecutive>();
             engineering = GetComponent<SparkEngineeringControlHub>();
-            texture = new Texture2D(W, H, TextureFormat.RGBA32, false)
+            EnsureDisplayBuffer();
+            blinkAt = Time.unscaledTime + 2f;
+        }
+
+        private void EnsureDisplayBuffer()
+        {
+            if (!texture) texture = new Texture2D(W, H, TextureFormat.RGBA32, false)
             {
                 name = "Spark visor display", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp,
             };
-            pixels = new Color32[W * H];
-            block = new MaterialPropertyBlock();
-            blinkAt = Time.unscaledTime + 2f;
+            pixels ??= new Color32[W * H];
+            block ??= new MaterialPropertyBlock();
         }
         void OnDisable()
         {
@@ -171,7 +176,8 @@ namespace ProjectSpark.FinalCharacter
         void LateUpdate()
         {
             float now = Time.unscaledTime;
-            if (!display || !texture || now < next) return;
+            if (!display || now < next) return;
+            EnsureDisplayBuffer();
             float step = Mathf.Clamp(now - lastDraw, .015f, .1f);
             lastDraw = now;
             next = now + 1f / 30f;
@@ -225,9 +231,10 @@ namespace ProjectSpark.FinalCharacter
         private void UpdateGaze(float step)
         {
             Vector3 direction = Vector3.zero;
-            if (character && character.FocusTarget)
+            var target = character ? character.VisualFocusTarget : null;
+            if (target)
                 direction = display.transform.InverseTransformDirection(
-                    (character.FocusTarget.position - display.bounds.center).normalized);
+                    (target.position - display.bounds.center).normalized);
             float blend = 1f - Mathf.Exp(-10f * step);
             gazeX = Mathf.Lerp(gazeX, Mathf.Clamp(direction.x * 10f, -8f, 8f), blend);
             gazeY = Mathf.Lerp(gazeY, Mathf.Clamp(direction.y * 9f, -4f, 4f), blend);
@@ -291,19 +298,19 @@ namespace ProjectSpark.FinalCharacter
             bool concerned = !preview && RenderedActivity is (Activity.MeasurementRejected or Activity.Blocked);
             float desiredHeight = state switch
             {
-                SparkState.Thinking or SparkState.Waiting => 16f,
-                SparkState.Diagnosing or SparkState.Examining => 14f,
-                SparkState.Listening => 26f,
+                SparkState.Thinking or SparkState.Waiting => 23f,
+                SparkState.Diagnosing or SparkState.Examining => 19f,
+                SparkState.Listening => 34f,
                 SparkState.Warning => 11f,
-                _ when concerned => 18f,
-                _ => 25f,
+                _ when concerned => 22f,
+                _ => 31f,
             };
             float desiredBrow = state switch
             {
-                SparkState.Listening or SparkState.Teaching => 6.5f,
-                SparkState.Warning => 1.5f,
-                _ when concerned => 2.8f,
-                _ => 4.5f,
+                SparkState.Listening or SparkState.Teaching => 8.5f,
+                SparkState.Warning => 2.5f,
+                _ when concerned => 4.2f,
+                _ => 7f,
             };
             float blend = 1f - Mathf.Exp(-13f * step);
             eyeHeight = Mathf.Lerp(eyeHeight, desiredHeight, blend);
@@ -320,21 +327,24 @@ namespace ProjectSpark.FinalCharacter
 
             for (int side = -1; side <= 1; side += 2)
             {
-                float x = W * .5f + side * 33f + gazeX;
-                float y = 53f + gazeY;
+                float x = W * .5f + side * 37f + gazeX;
                 float height = Mathf.Lerp(2.8f, eyeHeight, opening);
-                RoundedRect(x, y, 28f, height, Mathf.Min(6f, height * .5f), tint);
+                float y = 46f + gazeY * .62f - (1f - opening) * eyeHeight * .17f;
+                float width = 26f - side * gazeX * .13f;
+                RoundedRect(x, y, width, height, Mathf.Min(8.5f, height * .5f), tint);
                 float tilt = state == SparkState.Warning ? side * 5f :
-                    concerned ? -side * 2.4f : state is SparkState.Thinking or SparkState.Waiting ? side * 1.7f : 0f;
-                CurvedBand(x, y + 6.5f + eyeHeight * .42f, 34f, browLift, 4.4f, tilt, tint);
+                    concerned ? -side * 3f : state is SparkState.Thinking or SparkState.Waiting ? side * 2.6f : side * .85f;
+                float browBase = 68f + gazeY * .35f + side * gazeX * .15f;
+                CurvedBand(x + side * .9f, browBase, 38f, browLift, 5.8f, tilt, tint);
             }
         }
 
         private void DrawMouth(SparkState state, bool talking, float now, Color32 tint)
         {
+            const float mouthCenter = 21f;
             if (talking)
             {
-                RoundedRect(80f + gazeX * .2f, 28f, speechWidth, speechHeight,
+                RoundedRect(80f, mouthCenter, speechWidth, speechHeight,
                     Mathf.Min(speechWidth, speechHeight) * .43f, tint);
                 return;
             }
@@ -343,7 +353,7 @@ namespace ProjectSpark.FinalCharacter
                 for (int i = -3; i <= 3; i++)
                 {
                     float height = 2.8f + (4f - Mathf.Abs(i)) * Mathf.Abs(Mathf.Sin(now * 5f + i * .7f)) * 1.5f;
-                    RoundedRect(80f + i * 4.6f, 26f, 2.7f, height, 1.35f, tint);
+                    RoundedRect(80f + i * 4.6f, mouthCenter, 2.7f, height, 1.35f, tint);
                 }
                 return;
             }
@@ -353,39 +363,43 @@ namespace ProjectSpark.FinalCharacter
                 for (int i = 0; i < 3; i++)
                 {
                     float size = active == i ? 4.5f : 3.2f;
-                    RoundedRect(72f + i * 8f, 26f, size, size, size * .5f, tint);
+                    RoundedRect(72f + i * 8f, mouthCenter, size, size, size * .5f, tint);
                 }
                 return;
             }
             if (!preview && RenderedActivity is (Activity.MeasurementRejected or Activity.Blocked or Activity.Cancelled))
             {
-                CurvedBand(80f, 24f, 22f, 2.8f, 3.3f, 0f, tint);
+                CurvedBand(80f, mouthCenter, 22f, 2.8f, 3.3f, 0f, tint);
                 return;
             }
             if (!preview && RenderedActivity == Activity.Measuring)
             {
-                RoundedRect(80f, 26f, 25f, 2.7f, 1.3f, tint);
+                RoundedRect(80f, mouthCenter, 25f, 2.7f, 1.3f, tint);
                 float marker = Mathf.Sin(now * 4.4f) * 9f;
-                RoundedRect(80f + marker, 26f, 3.5f, 7f, 1.6f, tint);
+                RoundedRect(80f + marker, mouthCenter, 3.5f, 7f, 1.6f, tint);
                 return;
             }
             if (state is SparkState.Warning or SparkState.Diagnosing or SparkState.Examining or SparkState.Observing)
             {
-                CurvedBand(80f, 26f, state == SparkState.Warning ? 15f : 20f, 1.6f, 3.2f, 0f, tint);
+                CurvedBand(80f, mouthCenter, state == SparkState.Warning ? 15f : 20f, 1.6f, 3.2f, 0f, tint);
                 return;
             }
 
-            // A filled crescent, tapering cleanly at the corners of the original visor.
-            for (int y = 15; y <= 34; y++)
-            for (int x = 59; x <= 101; x++)
+            // A relaxed crescent with rounded corners and a slightly wider success expression.
+            float smileWidth = state == SparkState.Success ? 23f : 21.5f;
+            float smileDepth = state == SparkState.Success ? 17f : 14.5f;
+            float smileX = 80f + gazeX * .24f;
+            for (int y = 9; y <= 30; y++)
+            for (int x = 54; x <= 106; x++)
             {
-                float u = (x + .5f - 80f) / 19f;
-                if (Mathf.Abs(u) >= 1f) continue;
-                float fill = Mathf.Sqrt(1f - u * u);
-                float bottom = 31f - fill * 14f;
-                float top = 31f - fill * 5f;
-                float alpha = Mathf.Clamp01(Mathf.Min(y + .5f - bottom, top - y - .5f) + .5f);
-                Paint(x, y, tint, alpha);
+                float u = (x + .5f - smileX) / smileWidth;
+                float edge = 1f - u * u;
+                if (edge <= 0f) continue;
+                float lip = 27.5f - 5f * edge + u * gazeX * .08f;
+                float lower = lip - (smileDepth - 5f) * Mathf.Sqrt(edge);
+                float roundEnd = Mathf.Clamp01((1f - Mathf.Abs(u)) * smileWidth * .8f);
+                float alpha = Mathf.Clamp01(Mathf.Min(y + .5f - lower, lip - y - .5f) + .5f);
+                Paint(x, y, tint, alpha * roundEnd);
             }
         }
 
@@ -424,7 +438,7 @@ namespace ProjectSpark.FinalCharacter
             for (int px = Mathf.Max(0, (int)(x - half - 1f)); px < Mathf.Min(W, x + half + 1f); px++)
             {
                 float t = (px + .5f - x) / half;
-                float cap = Mathf.Clamp01((1f - Mathf.Abs(t)) * half);
+                float cap = Mathf.SmoothStep(0f, 1f, (1f - Mathf.Abs(t)) * half / 2.6f);
                 float center = y + height * (1f - t * t) + tilt * t;
                 for (int py = Mathf.Max(0, (int)(center - thickness)); py < Mathf.Min(H, center + thickness); py++)
                     Paint(px, py, tint, Mathf.Clamp01(thickness * .5f + .5f - Mathf.Abs(py + .5f - center)) * cap);

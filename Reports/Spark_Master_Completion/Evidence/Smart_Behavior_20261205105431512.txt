@@ -1,0 +1,78 @@
+Spark MainMenu verification 05-12-2026 16:24:31 +05:30
+LIVE | spark ability fusion atlas | L21 | topology=2 | solve=5 | evaluated=5 | 15.8ms | Started ATLAS; completion not yet verified.
+ASSERT | omega.fusion_atlas | True | expected: isolated ATLAS route owns a native child sequence | observed: Started ATLAS; completion not yet verified.
+LIVE | spark ability fusion status | L21 | topology=2 | solve=5 | evaluated=5 | 0.1ms | ATLAS | ORIGINAL HAND | child: REACH Right | 0% child progress
+ASSERT | omega.fusion_status | True | expected: parent owns its active child and reports native operation | observed: ATLAS | ORIGINAL HAND | child: REACH Right | 0% child progress
+LIVE | spark ability fusion cancel | L21 | topology=2 | solve=5 | evaluated=5 | 0.5ms | CANCELLED: child cleanup delegated to OMEGA; physical rest/recall not certified.
+ASSERT | omega.fusion_cancel | True | expected: parent cancels its current native child | observed: CANCELLED: child cleanup delegated to OMEGA; physical rest/recall not certified.
+LIVE | spark ability fusion history | L21 | topology=2 | solve=5 | evaluated=5 | 1.3ms | CANCELLED: child cleanup delegated to OMEGA; physical rest/recall not certified.
+ASSERT | omega.fusion_history | True | expected: cancellation retained and both original arms at verified rest | observed: CANCELLED: child cleanup delegated to OMEGA; physical rest/recall not certified.
+PASS atlas-cancellation | 4/4 steps
+LIVE | spark device status | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | Device action=None, busy=False. Proposal cancelled. If a native callback was already dispatched, verify the physical device state; no rollback is assumed.
+ASSERT | device.status | True | expected: reads actual native proposal and operation state | observed: Device action=None, busy=False. Proposal cancelled. If a native callback was already dispatched, verify the physical device state; no rollback is assumed.
+LIVE | spark flight status | L21 | topology=2 | solve=5 | evaluated=5 | 1.1ms | Flight landed; autonomous wire flight=True; last=ready
+ASSERT | flight.status | True | expected: native readback matches the flight controller's actual grounded state and report | observed: Flight landed; autonomous wire flight=True; last=ready
+LIVE | spark arm status | L21 | topology=2 | solve=5 | evaluated=5 | 1.1ms | AAA original-hand arms: rig=True; right=Idle; left=Idle; maximumReach=6.00m; rigCopies(R/L)=4/4; rightGripGap=0.000m; leftGripGap=0.000m; Reach available
+ASSERT | arm.status | True | expected: native readback discloses actual rig binding and both arm modes | observed: AAA original-hand arms: rig=True; right=Idle; left=Idle; maximumReach=6.00m; rigCopies(R/L)=4/4; rightGripGap=0.000m; leftGripGap=0.000m; Reach available
+LIVE | native wire status | L21 | topology=2 | solve=5 | evaluated=5 | 2.2ms | Native player wire port: configured. Tabletop navigation is bound. Scene changed; native wiring cancelled.
+ASSERT | wire.native.status | True | expected: runtime wire status reflects the authoritative native director | observed: Native player wire port: configured. Tabletop navigation is bound. Scene changed; native wiring cancelled.
+PASS native-readbacks | 4/4 steps
+PASS Four authored LOD rigs, both six-joint pairs, distinct original grips, native collision configuration and grounded arm rest.
+PASS Both final visible hands use the original wrist drivers. Both palms are calibrated, the accepted visor is bound, and the legacy visual branch is absent.
+PASS Legacy visual generation is locked for the saved production character.
+PASS original-rig-preflight | 0/0 steps
+LIVE | spark take off | L21 | topology=2 | solve=5 | evaluated=5 | 3.7ms | Spark is taking off and will hover above the workstation. No circuit changes.
+ASSERT | flight.up | True | expected: native body enters a real takeoff transition | observed: Spark is taking off and will hover above the workstation. No circuit changes.
+LIVE | spark fly to selected | L21 | topology=2 | solve=5 | evaluated=5 | 1.9ms | Spark is flying toward the selected active-level object. No circuit edits.
+ASSERT | flight.selected | True | expected: targeted native route acquires actual movement ownership | observed: Spark is flying toward the selected active-level object. No circuit edits.
+LIVE | spark hover | L21 | topology=2 | solve=5 | evaluated=5 | 0.6ms | Flight hovering; autonomous wire flight=True; last=completed
+ASSERT | flight.hover | True | expected: stops the active native movement and retains hover | observed: Flight hovering; autonomous wire flight=True; last=completed
+LIVE | spark land | L21 | topology=2 | solve=5 | evaluated=5 | 1.2ms | Spark is returning to his previous safe ground position.
+ASSERT | flight.down | True | expected: requests safe descent on the actual native controller | observed: Spark is returning to his previous safe ground position.
+LIVE | spark ability takeoff | L21 | topology=2 | solve=5 | evaluated=5 | 1.1ms | Spark is taking off and will hover above the workstation. No circuit changes.
+ASSERT | omega.takeoff | True | expected: native body enters a real takeoff transition | observed: Spark is taking off and will hover above the workstation. No circuit changes.
+LIVE | spark ability fly | L21 | topology=2 | solve=5 | evaluated=5 | 1.0ms | Spark is flying toward the selected active-level object. No circuit edits.
+ASSERT | omega.fly | True | expected: targeted native route acquires actual movement ownership | observed: Spark is flying toward the selected active-level object. No circuit edits.
+LIVE | spark ability hover | L21 | topology=2 | solve=5 | evaluated=5 | 1.0ms | Flight hovering; autonomous wire flight=True; last=completed
+ASSERT | omega.hover | True | expected: stops the active native movement and retains hover | observed: Flight hovering; autonomous wire flight=True; last=completed
+LIVE | spark ability land | L21 | topology=2 | solve=5 | evaluated=5 | 0.6ms | Spark is returning to his previous safe ground position.
+ASSERT | omega.land | True | expected: requests safe descent on the actual native controller | observed: Spark is returning to his previous safe ground position.
+PASS flight-native-routes | 8/8 steps
+LIVE | spark ability warp plan | L21 | topology=2 | solve=5 | evaluated=5 | 3.9ms | PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required. | use warp execute to revalidate and travel.
+ASSERT | omega.warp_plan | True | expected: selected authored destination yields actual collision-checked geometry without flight | observed: PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required. | use warp execute to revalidate and travel.
+LIVE | spark ability warp portal | L21 | topology=2 | solve=5 | evaluated=5 | 0.3ms | PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required. | use warp execute to revalidate and travel.
+ASSERT | omega.warp_portal | True | expected: produces actual non-colliding native route portal line rings | observed: PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required. | use warp execute to revalidate and travel.
+LIVE | spark ability warp selected | L21 | topology=2 | solve=5 | evaluated=5 | 1.9ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required.
+ASSERT | omega.warp_selected | True | expected: observation context revalidates and owns one new native WARP ticket | observed: Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required.
+LIVE | spark ability warp bookmark | L21 | topology=2 | solve=5 | evaluated=5 | 0.1ms | Hover bookmark stored; return revalidates route.
+ASSERT | omega.warp_bookmark | True | expected: pins the actual stable hover location for future recovery | observed: Hover bookmark stored; return revalidates route.
+LIVE | spark ability warp height 1 | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | WARP destination height updated.
+LIVE | spark ability warp auto | L21 | topology=2 | solve=5 | evaluated=5 | 0.5ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required.
+ASSERT | omega.warp_auto | True | expected: observation context revalidates and owns one new native WARP ticket | observed: Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required.
+LIVE | spark ability warp height 1.3 | L21 | topology=2 | solve=5 | evaluated=5 | 0.1ms | WARP destination height updated.
+LIVE | spark ability warp selected | L21 | topology=2 | solve=5 | evaluated=5 | 0.4ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.30 m. Live sweeps still required.
+LIVE | spark ability warp hover | L21 | topology=2 | solve=5 | evaluated=5 | 0.4ms | WARP cancelled by player. | Native landing not asserted.
+ASSERT | omega.warp_hover | True | expected: cancels only the owned ticket and retains actual stable hover | observed: WARP cancelled by player. | Native landing not asserted.
+LIVE | spark ability warp return | L21 | topology=2 | solve=5 | evaluated=5 | 0.4ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required.
+ASSERT | omega.warp_return | True | expected: observation context revalidates and owns one new native WARP ticket | observed: Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required.
+LIVE | spark ability warp history | L21 | topology=2 | solve=5 | evaluated=5 | 0.1ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required./COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.792) | Recovery attempts 0/2; arrival verified; position error 0.000 m./Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required./COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.745, -1.792) | Recovery attempts 0/2; arrival verified; position error 0.000 m./Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.30 m. Live sweeps still required./WARP cancelled by player. | Native landing not asserted./Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required./COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.792) | Recovery attempts 0/2; arrival verified; position error 0.000 m.
+ASSERT | omega.warp_history | True | expected: native workflow retained independently verified arrival and cancellation milestones | observed: Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required./COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.792) | Recovery attempts 0/2; arrival verified; position error 0.000 m./Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required./COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.745, -1.792) | Recovery attempts 0/2; arrival verified; position error 0.000 m./Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.30 m. Live sweeps still required./WARP cancelled by player. | Native landing not asserted./Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required./COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.792) | Recovery attempts 0/2; arrival verified; position error 0.000 m.
+LIVE | spark ability warp land | L21 | topology=2 | solve=5 | evaluated=5 | 0.1ms | Spark is returning to his previous safe ground position. | Native landing result pending; check flight status.
+LIVE | spark ability warp height .65 | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | WARP destination height updated.
+LIVE | spark ability warp clear | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | WARP session memory cleared.
+PASS warp-native-routes | 8/8 steps
+LIVE | spark take off | L21 | topology=2 | solve=5 | evaluated=5 | 0.9ms | Spark is taking off and will hover above the workstation. No circuit changes.
+LIVE | spark ability sentinel physical plan | L21 | topology=2 | solve=5 | evaluated=5 | 4.3ms | PREVIEW ONLY: 3 inspection stops, then return to starting hover. Skipped candidates: 0/Resistor_1 kΩ @ (-0.012, 1.395, -1.792)/Power_Switch @ (-1.325, 1.444, -1.886)/Wire @ (-1.371, 1.439, -2.008)/Each leg revalidated from actual position. Approve within 30 s. Read-only electrical observations; no automatic repair.
+ASSERT | omega.sentinel_physical_plan | True | expected: binds a patrol preview to the active level while flight remains idle | observed: PREVIEW ONLY: 3 inspection stops, then return to starting hover. Skipped candidates: 0/Resistor_1 kΩ @ (-0.012, 1.395, -1.792)/Power_Switch @ (-1.325, 1.444, -1.886)/Wire @ (-1.371, 1.439, -2.008)/Each leg revalidated from actual position. Approve within 30 s. Read-only electrical observations; no automatic repair.
+LIVE | spark ability sentinel physical approve | L21 | topology=2 | solve=5 | evaluated=5 | 1.1ms | APPROVED: native inspection patrol dispatched; completion pending.
+ASSERT | omega.sentinel_physical_approve | True | expected: the explicit isolated patrol request consumes the preview and acquires native flight | observed: APPROVED: native inspection patrol dispatched; completion pending.
+LIVE | spark ability sentinel physical status | L21 | topology=2 | solve=5 | evaluated=5 | 0.1ms | Patrol leg 1/4 dispatched; arrival pending./Current native state: Flight moving; autonomous wire flight=True; last=ready
+ASSERT | omega.sentinel_physical_status | True | expected: reports the actual moving native flight ticket and its arrival-pending state | observed: Patrol leg 1/4 dispatched; arrival pending./Current native state: Flight moving; autonomous wire flight=True; last=ready
+LIVE | spark ability sentinel physical cancel | L21 | topology=2 | solve=5 | evaluated=5 | 0.3ms | CANCELLED: physical patrol stopped. | Landing not asserted; check native flight status.
+ASSERT | omega.sentinel_physical_cancel | True | expected: releases the owned flight ticket without claiming arrival or landing | observed: CANCELLED: physical patrol stopped. | Landing not asserted; check native flight status.
+LIVE | spark land | L21 | topology=2 | solve=5 | evaluated=5 | 1.0ms | Spark is returning to his previous safe ground position.
+PASS sentinel-physical | 4/4 steps
+PASS Player progression checkpoint unchanged
+PASS Verification complete.
+PASS MainMenu serialized bytes unchanged during verification.
+Returned to Edit Mode.

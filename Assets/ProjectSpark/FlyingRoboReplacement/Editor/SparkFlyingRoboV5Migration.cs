@@ -43,6 +43,7 @@ namespace ProjectSpark.FlyingRoboReplacement.Editor
         [MenuItem(Menu + "ONE CLICK FULL REPLACEMENT")]
         internal static void StageAndQueue()
         {
+            ProjectSpark.FinalCharacter.Editor.SparkFinalReleaseGate.RequireLegacyVisualBuilder();
             Require(!EditorApplication.isCompiling && !EditorApplication.isPlayingOrWillChangePlaymode && !File.Exists(Request),
                 "Finish the active Unity verification before replacing Spark.");
             Require(!File.Exists(Receipt), "Flying Robo is active. Restore the original configuration before starting another migration.");

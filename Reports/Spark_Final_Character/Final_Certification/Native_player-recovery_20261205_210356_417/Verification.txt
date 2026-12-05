@@ -1,0 +1,10 @@
+Requested isolated gameplay replay of player-recovery
+Saved MainMenu gameplay replay · player-recovery
+PASS final visual rig bound to the current gameplay executive, original hand driver and active native performer.
+PASS Uncapped Editor frame pacing measured separately from recording. Median 16.3 ms, p95 41.3 ms, peak 69.8 ms, actual mean 51.2 FPS.
+FAIL System.InvalidOperationException: Full-character shake during grounded rest. 55 transforms, 410 frames; root 0.000000 m, shell drift 0.000000 m; largest part drift 0.000000 m (ActualTip_3), rotation 0.241° (Link_R_03).
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.VerifyWholeIdle (ProjectSpark.FinalCharacter.SparkFinalRig rig, System.Action`1[T] log, System.Boolean airborne, System.Single seconds) [0x006e5] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:1171 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.VerifyIdleFramePacing (ProjectSpark.FinalCharacter.SparkFinalRig rig, System.Action`1[T] log) [0x0003e] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:1110 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.StateChanged (UnityEditor.PlayModeStateChange state) [0x00b51] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:343 
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

@@ -84,7 +84,7 @@ namespace ProjectSpark.VisualV4.Editor
         static GameObject Child(Transform root,string name){var g=new GameObject(name);Undo.RegisterCreatedObjectUndo(g,"Add Spark V4 mesh");Undo.SetTransformParent(g.transform,root,"Parent Spark V4 mesh");g.transform.localPosition=Vector3.zero;g.transform.localRotation=Quaternion.identity;g.transform.localScale=Vector3.one;g.layer=root.gameObject.layer;return g;}
         static MeshFilter Arm(Transform root,string name,Material[] mats){var g=Child(root,name);var f=Undo.AddComponent<MeshFilter>(g);var r=Undo.AddComponent<MeshRenderer>(g);r.sharedMaterials=mats;r.shadowCastingMode=ShadowCastingMode.Off;return f;}
         [MenuItem(Menu+"2 - Apply reference HD rebuild (Undo supported)")]
-        static void Apply(){Plan p;try{p=Inspect();}catch(Exception e){Debug.LogError("[Spark V4] "+e.Message);return;}
+        static void Apply(){Plan p;try{ProjectSpark.FinalCharacter.Editor.SparkFinalReleaseGate.RequireLegacyVisualBuilder();p=Inspect();}catch(Exception e){Debug.LogError("[Spark V4] "+e.Message);return;}
             if(!EditorUtility.DisplayDialog("Spark V4 HD reference rebuild",$"Apply the rebuilt armor and flexible arm skin to {p.Rig.name}?\nThis preserves existing visor, hands, animation, flight, exhaust and native colliders. Test a scene instance before applying prefab overrides.","Apply","Cancel"))return;
             Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();Undo.SetCurrentGroupName("Spark V4 HD reference model");
             try{

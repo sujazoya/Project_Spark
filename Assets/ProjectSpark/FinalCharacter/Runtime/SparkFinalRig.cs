@@ -26,13 +26,16 @@ namespace ProjectSpark.FinalCharacter
                 var bend = Quaternion.AngleAxis(Mathf.Clamp01(curl) * limit, axis);
                 return spreadLimit > 0f ? rest * Quaternion.AngleAxis(manualSpread * spreadLimit, spreadAxis) * bend : rest * bend;
             }
-            public void Pose(bool manual, float dt, float nativeClosure = -1f)
+            public void Pose(bool manual, bool relaxed, float dt, float nativeClosure = -1f)
             {
                 if (!visual) return;
                 float a = manual ? manualCurl * limit : driver ? Mathf.Clamp(restBias - driverGain * Mathf.DeltaAngle(0, (Quaternion.Inverse(driverRest)*driver.localRotation).eulerAngles.x), 0, limit) : restBias;
                 if (!manual && nativeClosure >= 0) a = Mathf.Lerp(a, Mathf.Clamp01(nativeClosure) * limit * (finger == 0 ? .72f : .88f), .65f);
+                if (relaxed) a = Mathf.Max(a, limit * (finger == 0 ? .08f : .055f + finger * .022f));
                 var desired = manual ? ManualRotation(manualCurl) : rest * Quaternion.AngleAxis(a, axis);
-                float smoothing = 1f - Mathf.Exp(-16f * dt);
+                // Fingers and thumb have independent motion rates. Preserve the native grip's closure timing.
+                float rate = nativeClosure >= 0f ? 16f : finger == 0 ? 11f : 16f - finger;
+                float smoothing = 1f - Mathf.Exp(-rate * dt);
                 visual.localRotation = Quaternion.RotateTowards(visual.localRotation,
                     Quaternion.Slerp(visual.localRotation, desired, smoothing), 360f * dt);
             }
@@ -68,9 +71,16 @@ namespace ProjectSpark.FinalCharacter
             [NonSerialized] public float endpointJump, peakEndpointJump, peakLinkTurn;
             [NonSerialized] public int sampleFrame, blockedFrames;
             [NonSerialized] public bool sampleValid;
+            [NonSerialized] internal bool sampleOwnedByNativeDriver;
             [NonSerialized] public Vector3 previousShoulder;
             [NonSerialized] public Vector3 lastEndpoint;
             [NonSerialized] public bool sampledEndpoint;
+            [NonSerialized] public bool palmCalibrated;
+            [NonSerialized] internal bool hasAuthoredSocket;
+            [NonSerialized] internal Vector3 socketExit;
+            [NonSerialized] internal Vector3 socketDirection;
+            [NonSerialized] internal Pose hoverWrist;
+            [NonSerialized] internal Vector3 hoverElbow, hoverShoulder;
         }
         public SparkProCharacter character;
         public SparkTelescopicArms nativeArms;
@@ -91,26 +101,118 @@ namespace ProjectSpark.FinalCharacter
         [Range(0,1)] public float nativeGripFit=.65f;
         public bool fitNativeGrip=true;
         public bool checkOtherArm=true;
+        private static readonly float[] RightIndexPinch = { 10f, 19f, 13f };
+        private static readonly float[] RightThumbPinch = { 29f, 29f, 17f };
+        private Transform boundSocketModel;
+        private SparkV5FlightController flight;
+        private SparkNativeWireCinematic performer;
+        internal const float IdleHoverPeriod = 4.5f;
+        internal const float IdleHoverAmplitude = .016f;
+        private float shellHeight = .65f;
+        private float hoverWeight;
+        private Vector3 hoverOffset;
+        private Vector3 exhaustOutlet;
+        private bool hasShellExhaust;
+        private Quaternion hoverFacing = Quaternion.identity;
+        private Vector3 idleForward;
+        private Vector3 visualPivot;
+        private Pose hoverBody;
+        private float quietRestTime, restPoseWeight;
+        private bool hasHoverRestPose;
+        internal bool HasStableRestPose => restPoseWeight == 1f;
+        internal Transform AuthoredNozzle { get; private set; }
+        internal float IdleHoverLift => Vector3.Dot(hoverOffset, Vector3.up);
+        internal float IdleModelHeight => shellHeight;
+        internal Vector3 IdleHoverOffset => hoverOffset;
+
+        internal static (Vector3 offset, float throttle) SampleIdle(double seconds, float height)
+        {
+            float phase = (float)(seconds % IdleHoverPeriod / IdleHoverPeriod) * (2f * Mathf.PI);
+            float rise = Mathf.Sin(phase);
+            return (Vector3.up * (height * IdleHoverAmplitude * rise), .70f - .052f * rise);
+        }
         public enum HandPose { Relaxed, Open, Pinch, Grasp, Point, Press, Hold, OK, Present, Stop }
         public string Status => $"L {left?.activeLinks} links / R {right?.activeLinks} links; visual contact errors L {left?.gripError:F3} R {right?.gripError:F3}";
         public Arm GetArm(bool isLeft) => isLeft ? left : right;
+        public Vector3 VisibleShoulder(Arm arm)
+        {
+            if (body && arm.hasAuthoredSocket) return body.TransformPoint(arm.socketExit);
+            if (body && arm.shoulder.IsChildOf(body)) return arm.shoulder.position;
+            return Vector3.Lerp(VisualDriverPoint(arm.shoulder.position, hoverOffset),
+                transform.TransformPoint(arm.hoverShoulder) + hoverOffset, restPoseWeight);
+        }
         public bool NativeOwnsArm(bool isLeft)=>nativeArms && nativeArms.OwnsPose(isLeft?SparkTelescopicArms.ManipulatorSide.Left:SparkTelescopicArms.ManipulatorSide.Right);
         void Awake()
         {
             if (!character) character = GetComponent<SparkProCharacter>();
             if (!nativeArms) nativeArms = GetComponent<SparkTelescopicArms>();
+            flight = GetComponent<SparkV5FlightController>();
+            performer = GetComponent<SparkNativeWireCinematic>();
             BindContactAxes();
         }
 
         internal void BindContactAxes()
         {
-            BindSpread(left);
-            BindSpread(right);
+            if (left != null && !left.palmCalibrated) CalibratePalm(left);
+            if (right != null && !right.palmCalibrated) CalibratePalm(right);
+            BindFingerAxes(left);
+            BindFingerAxes(right);
+        }
+
+        void Start()
+        {
+            BindFingerAxes(left);
+            BindFingerAxes(right);
+        }
+
+        internal static bool CalibratePalm(Arm arm)
+        {
+            if (arm == null || !arm.hand || !arm.wristDriver || !arm.indexTip || !arm.thumbTip ||
+                !arm.legacyIndex || !arm.legacyThumb ||
+                !GripFrame(arm.hand.position, arm.indexTip.position, arm.thumbTip.position, out var visual) ||
+                !GripFrame(arm.wristDriver.position, arm.legacyIndex.position, arm.legacyThumb.position, out var native)) return false;
+
+            // Match both the reach axis and the thumb side. The imported palm and all of its
+            // children keep their local transforms, and the native wrist supplies the sole world rotation.
+            arm.wristOffset = Quaternion.Inverse(arm.wristDriver.rotation) * native *
+                Quaternion.Inverse(visual) * arm.hand.rotation;
+            arm.palmCalibrated = true;
+            return true;
+        }
+
+        private static bool GripFrame(Vector3 wrist, Vector3 index, Vector3 thumb, out Quaternion frame)
+        {
+            Vector3 forward = (index + thumb) * .5f - wrist;
+            Vector3 palmNormal = Vector3.Cross(forward, thumb - index);
+            if (forward.sqrMagnitude < .000001f || palmNormal.sqrMagnitude < .0000000001f)
+            { frame = Quaternion.identity; return false; }
+            frame = Quaternion.LookRotation(forward, palmNormal);
+            return true;
+        }
+
+        private static void BindFingerAxes(Arm arm)
+        {
+            if (arm?.joints == null || !arm.hand || !arm.indexTip || !arm.thumbTip) return;
+            // Measure from the imported rest pose even if an animation just wrote the joints.
+            var currentRotations = new Quaternion[arm.joints.Length];
+            for (int i = 0; i < arm.joints.Length; i++)
+            {
+                var joint = arm.joints[i];
+                if (joint == null || !joint.visual) continue;
+                currentRotations[i] = joint.visual.localRotation;
+                joint.visual.localRotation = joint.rest;
+            }
+            OrientFingerFlexion(arm);
+            BindSpread(arm);
+            for (int i = 0; i < arm.joints.Length; i++)
+            {
+                var joint = arm.joints[i];
+                if (joint != null && joint.visual) joint.visual.localRotation = currentRotations[i];
+            }
         }
 
         private static void BindSpread(Arm arm)
         {
-            if (arm?.joints == null || !arm.hand || !arm.indexTip || !arm.thumbTip) return;
             var normal = Vector3.Cross(arm.indexTip.position - arm.hand.position, arm.thumbTip.position - arm.hand.position).normalized;
             if (normal.sqrMagnitude < .5f) normal = arm.hand.up;
             if (arm.side == "L") normal = -normal;
@@ -121,36 +223,237 @@ namespace ProjectSpark.FinalCharacter
                 int digit = 1 << joint.finger;
                 if ((seen & digit) != 0) continue;
                 seen |= digit;
-                joint.spreadAxis = joint.visual.InverseTransformDirection(normal).normalized;
+                // The reflected right-hand mesh reverses where positive splay moves the four fingers.
+                Vector3 axis = arm.side == "R" && joint.finger > 0 ? -normal : normal;
+                joint.spreadAxis = joint.visual.InverseTransformDirection(axis).normalized;
                 joint.spreadLimit = joint.finger == 0 ? 24f : 13f;
+            }
+        }
+
+        private static void OrientFingerFlexion(Arm arm)
+        {
+            if (arm.fingerTips == null || arm.fingerTips.Length != 4) return;
+            var knuckles = new Transform[4];
+            foreach (var joint in arm.joints)
+            {
+                if (joint != null && joint.visual && joint.finger >= 1 && joint.finger <= knuckles.Length)
+                    knuckles[joint.finger - 1] ??= joint.visual;
+            }
+            foreach (var knuckle in knuckles) if (!knuckle) return;
+
+            Vector3 center = (knuckles[0].position + knuckles[1].position + knuckles[2].position + knuckles[3].position) * .25f;
+            Vector3 palmSide = Vector3.Cross(knuckles[3].position - knuckles[0].position, center - arm.hand.position).normalized;
+            float thumbSide = Vector3.Dot(palmSide, arm.thumbTip.position - center);
+            if (Mathf.Abs(thumbSide) < .0001f) return;
+            if (thumbSide < 0f) palmSide = -palmSide;
+
+            for (int i = 0; i < arm.joints.Length; i++)
+            {
+                var joint = arm.joints[i];
+                if (joint == null || !joint.visual || joint.finger < 1 || joint.finger > knuckles.Length) continue;
+                var following = i + 1 < arm.joints.Length ? arm.joints[i + 1] : null;
+                var endpoint = following?.finger == joint.finger ? following.visual : arm.fingerTips[joint.finger - 1];
+                if (!endpoint || !endpoint.IsChildOf(joint.visual)) continue;
+
+                // Sample the actual child transform so mirrored scales participate in the direction check.
+                Vector3 before = endpoint.position;
+                joint.visual.localRotation = joint.rest * Quaternion.AngleAxis(5f, joint.axis);
+                float closingMotion = Vector3.Dot(endpoint.position - before, palmSide);
+                joint.visual.localRotation = joint.rest;
+                if (closingMotion < 0f) joint.axis = -joint.axis;
             }
         }
         void LateUpdate() => Evaluate(Mathf.Clamp(Time.unscaledDeltaTime, 0, .05f));
         public void Evaluate(float dt)
         {
             if (!visualRoot || !character || left == null || right == null) return;
+            if (Application.isPlaying && body && boundSocketModel != body)
+                BindAuthoredSockets();
+            bool contact = NativeOwnsArm(true) || NativeOwnsArm(false);
+            bool resting = Application.isPlaying && !manualPreview && !contact && flight && !flight.IsMoving &&
+                !character.WarningActive && character.State != SparkState.Walking && (!performer || !performer.IsPerforming);
+            bool quietRest = resting && character.HasRelaxedHands &&
+                character.State is not SparkState.Observing;
+            bool hovering = resting && flight.IsFlying;
+            var pose = SampleIdle(Time.unscaledTimeAsDouble, shellHeight);
+            hoverWeight = contact || manualPreview ? 0f :
+                Mathf.Lerp(hoverWeight, hovering ? 1f : 0f, 1f - Mathf.Exp(-(hovering ? 5f : 13f) * dt));
+            hoverOffset = pose.offset * hoverWeight;
             // Preserve logical rig and colliders; only suppress its old rendering.
             if (enforceLegacySuppression && legacyRenderers != null) foreach (var r in legacyRenderers) if (r) r.forceRenderingOff = true;
             if (headDriver && body)
             {
-                body.position = headDriver.TransformPoint(bodyPositionOffset);
+                body.position = headDriver.TransformPoint(bodyPositionOffset) + hoverOffset;
                 body.rotation = headDriver.rotation * bodyOffset;
+                LevelHoverFacing(quietRest,
+                    contact || manualPreview, dt);
+                SettleRestPose(quietRest, contact || manualPreview, dt);
             }
-            Apply(left, dt); Apply(right, dt);
+            bool settledRest = HasStableRestPose;
+            Apply(left, dt, settledRest);
+            Apply(right, dt, settledRest);
+            if (flight && Application.isPlaying)
+                flight.UpdateVisualThrust(pose.throttle, dt, shellHeight,
+                    hasShellExhaust ? body.TransformPoint(exhaustOutlet) : null);
         }
-        void Apply(Arm a, float dt)
+
+        private void LevelHoverFacing(bool relaxed, bool nativePose, float dt)
+        {
+            if (!face || !face.display || !face.display.transform.IsChildOf(body))
+            {
+                hoverFacing = Quaternion.identity;
+                return;
+            }
+            var visor = face.display.transform;
+            visualPivot = body.position;
+            if (relaxed)
+            {
+                if (idleForward == Vector3.zero)
+                {
+                    idleForward = Vector3.ProjectOnPlane(hoverFacing * visor.forward, Vector3.up).normalized;
+                }
+                if (idleForward != Vector3.zero)
+                    hoverFacing = Quaternion.Slerp(hoverFacing, Quaternion.LookRotation(idleForward, Vector3.up) *
+                        Quaternion.Inverse(visor.rotation), 1f - Mathf.Exp(-9f * dt));
+            }
+            else
+            {
+                idleForward = Vector3.zero;
+                hoverFacing = nativePose ? Quaternion.identity :
+                    Quaternion.Slerp(hoverFacing, Quaternion.identity, 1f - Mathf.Exp(-7f * dt));
+            }
+            body.rotation = hoverFacing * body.rotation;
+        }
+
+        private Vector3 VisualDriverPoint(Vector3 point, Vector3 lift) => visualPivot + hoverFacing * (point + lift - visualPivot);
+
+        private void SettleRestPose(bool quiet, bool nativePose, float dt)
+        {
+            quietRestTime = quiet ? quietRestTime + dt : 0f;
+            if (quietRestTime >= .8f && !hasHoverRestPose)
+            {
+                // Read the same original drivers used for gestures and contact. Once settled, the
+                // shell and both arms share one resting pose plus one vertical displacement.
+                hoverBody = ToRootPose(body.position - hoverOffset, body.rotation);
+                Capture(left);
+                Capture(right);
+                hasHoverRestPose = true;
+            }
+            restPoseWeight = nativePose ? 0f : Mathf.MoveTowards(restPoseWeight,
+                quiet && hasHoverRestPose ? 1f : 0f, 5f * dt);
+            if (!quiet && restPoseWeight == 0f) hasHoverRestPose = false;
+            if (restPoseWeight > 0f)
+            {
+                body.SetPositionAndRotation(Vector3.Lerp(body.position, transform.TransformPoint(hoverBody.position) +
+                    hoverOffset, restPoseWeight), Quaternion.Slerp(body.rotation,
+                    transform.rotation * hoverBody.rotation, restPoseWeight));
+            }
+
+            void Capture(Arm arm)
+            {
+                if (!arm.wristDriver || !arm.shoulder) return;
+                arm.hoverWrist = ToRootPose(VisualDriverPoint(arm.wristDriver.position, Vector3.zero),
+                    hoverFacing * arm.wristDriver.rotation * arm.wristOffset);
+                arm.hoverShoulder = transform.InverseTransformPoint(VisualDriverPoint(arm.shoulder.position, Vector3.zero));
+                if (arm.elbowDriver)
+                    arm.hoverElbow = transform.InverseTransformPoint(VisualDriverPoint(arm.elbowDriver.position, Vector3.zero));
+            }
+
+            Pose ToRootPose(Vector3 point, Quaternion rotation) =>
+                new Pose(transform.InverseTransformPoint(point), Quaternion.Inverse(transform.rotation) * rotation);
+        }
+
+        private void BindAuthoredSockets()
+        {
+            boundSocketModel = body;
+            var renderers = body.GetComponentsInChildren<MeshRenderer>(true);
+            hasShellExhaust = false;
+            MeshRenderer nozzle = null;
+            foreach (var renderer in renderers)
+            {
+                // Circle is the main shell in the accepted FBX and the visor projection source.
+                if (renderer.name != "Circle") continue;
+                Bounds shell = renderer.bounds;
+                shellHeight = Mathf.Max(.1f, shell.size.y);
+                break;
+            }
+            foreach (var renderer in renderers)
+                if (renderer.name == "Circle.001") { nozzle = renderer; break; }
+            if (nozzle)
+            {
+                Bounds housing = nozzle.bounds;
+                exhaustOutlet = body.InverseTransformPoint(new Vector3(housing.center.x,
+                    housing.min.y + shellHeight * .007f, housing.center.z));
+                hasShellExhaust = true;
+            }
+            AuthoredNozzle = nozzle ? nozzle.transform : null;
+            Bind(left);
+            Bind(right);
+
+            void Bind(Arm arm)
+            {
+                arm.hasAuthoredSocket = false;
+                MeshRenderer socket = null;
+                string name = "Arm." + arm.side;
+                foreach (var renderer in renderers)
+                    if (renderer.name == name) { socket = renderer; break; }
+                if (!socket || !socket.TryGetComponent<MeshFilter>(out var socketMesh) || !socketMesh.sharedMesh) return;
+
+                var center = socket.transform.TransformPoint(socketMesh.sharedMesh.bounds.center);
+                MeshRenderer first = null;
+                MeshRenderer second = null;
+                var firstCenter = Vector3.zero;
+                var firstDistance = float.PositiveInfinity;
+                var secondDistance = float.PositiveInfinity;
+                foreach (var renderer in renderers)
+                {
+                    if (renderer == socket || !renderer.transform.IsChildOf(socket.transform) ||
+                        !renderer.TryGetComponent<MeshFilter>(out var linkMesh) || !linkMesh.sharedMesh) continue;
+                    var linkCenter = renderer.transform.TransformPoint(linkMesh.sharedMesh.bounds.center);
+                    float distance = (linkCenter - center).sqrMagnitude;
+                    if (distance < firstDistance)
+                    {
+                        second = first;
+                        secondDistance = firstDistance;
+                        first = renderer;
+                        firstCenter = linkCenter;
+                        firstDistance = distance;
+                    }
+                    else if (distance < secondDistance)
+                    {
+                        second = renderer;
+                        secondDistance = distance;
+                    }
+                }
+                if (!first || !second || firstDistance < .000001f) return;
+                var axis = (firstCenter - center).normalized;
+                float pitch = arm.pitch * Mathf.Abs(visualRoot.lossyScale.x);
+                if (pitch <= 0f || Mathf.Abs(Mathf.Sqrt(firstDistance) - pitch) > pitch * .25f) return;
+
+                // The accepted model already contains the two short rigid shoulder pieces.
+                // Keep them seated in the shell and deploy moving links from the distal seam.
+                arm.socketExit = body.InverseTransformPoint(firstCenter + axis * (pitch * .5f));
+                arm.socketDirection = body.InverseTransformDirection(axis);
+                arm.hasAuthoredSocket = true;
+                socket.enabled = true;
+                first.enabled = true;
+            }
+        }
+        void Apply(Arm a, float dt, bool settledHover)
         {
             a.sampleValid=false;
             if (!a.hand || !a.shoulder || !a.wristDriver || a.links == null || a.links.Length < 2 || a.pitch <= .0001f) return;
             var side = a.side == "L" ? SparkTelescopicArms.ManipulatorSide.Left : SparkTelescopicArms.ManipulatorSide.Right;
             bool nativeOwned = nativeArms && nativeArms.OwnsPose(side);
+            a.sampleOwnedByNativeDriver = nativeOwned;
             bool manual = manualPreview && a.manual && !nativeOwned && (!character || !character.WarningActive);
             if (!manual && a.wasManual && !nativeOwned) a.returningToDriver = true;
             if (manual || nativeOwned) a.returningToDriver = false;
             a.wasManual = manual;
             bool blendMotion = manual || a.returningToDriver;
             float closure = nativeOwned ? nativeArms.VisualGripClosure(side) : -1f;
-            if (a.joints != null) foreach (var j in a.joints) if (j != null) j.Pose(manual, dt, closure);
+            bool relaxed = !manual && !nativeOwned && character.HasRelaxedHands;
+            if (a.joints != null) foreach (var j in a.joints) if (j != null) j.Pose(manual, relaxed, dt, closure);
             a.apertureError=0; a.desiredAperture=0;
             if (fitNativeGrip && nativeOwned && !manual && a.indexTip && a.thumbTip)
             {
@@ -164,10 +467,15 @@ namespace ProjectSpark.FinalCharacter
                 }
             }
             if(a.indexTip&&a.thumbTip)a.aperture=Vector3.Distance(a.indexTip.position,a.thumbTip.position);
-            Quaternion rotation = manual ? visualRoot.rotation * Quaternion.Euler(a.manualEuler) : a.wristDriver.rotation * a.wristOffset;
+            Vector3 origin = VisibleShoulder(a);
+            Quaternion rotation = manual ? visualRoot.rotation * Quaternion.Euler(a.manualEuler) : hoverFacing * a.wristDriver.rotation * a.wristOffset;
+            if (restPoseWeight > 0f)
+                rotation = Quaternion.Slerp(rotation, transform.rotation * a.hoverWrist.rotation, restPoseWeight);
             a.hand.rotation = blendMotion ? Quaternion.RotateTowards(a.hand.rotation,
                 Quaternion.Slerp(a.hand.rotation, rotation, 1f - Mathf.Exp(-12f * dt)), 240f * dt) : rotation;
-            Vector3 target = manual ? visualRoot.TransformPoint(a.manualPosition) : a.wristDriver.position;
+            Vector3 target = manual ? visualRoot.TransformPoint(a.manualPosition) :
+                Vector3.Lerp(VisualDriverPoint(a.wristDriver.position, hoverOffset),
+                    transform.TransformPoint(a.hoverWrist.position) + hoverOffset, restPoseWeight);
             // Match visible thumb/index midpoint to the existing grip anchor while a native action owns the pose.
             // This is a presentation correction; the native solver retains gameplay ownership.
             bool native = !manual && nativeOwned;
@@ -180,20 +488,20 @@ namespace ProjectSpark.FinalCharacter
                 Vector3 contact = indexContact ? a.indexTip.position : Vector3.Lerp(a.thumbTip.position, a.indexTip.position, .55f);
                 target = g - (contact - a.hand.position) - a.hand.TransformVector(a.contactOffset);
             }
-            Vector3 origin = a.shoulder.position;
             float pitch = a.pitch * Mathf.Abs(visualRoot.lossyScale.x);
             float max = pitch * a.links.Length * .999f;
             Vector3 span = target - origin;
             a.capacityExceeded = span.magnitude > max;
             if (a.capacityExceeded) target = origin + span.normalized * max;
             a.hand.position = blendMotion ? Vector3.SmoothDamp(a.hand.position, target, ref a.manualVelocity, manualSmooth, manualSpeed, Mathf.Max(dt,.0001f)) : target;
-            Vector3 pole = a.elbowDriver ? a.elbowDriver.position - origin : -visualRoot.up;
+            Vector3 pole = a.elbowDriver ? Vector3.Lerp(VisualDriverPoint(a.elbowDriver.position, hoverOffset),
+                transform.TransformPoint(a.hoverElbow) + hoverOffset, restPoseWeight) - origin : -visualRoot.up;
             Vector3 dir = a.hand.position-origin;
             Vector3 wanted = Vector3.ProjectOnPlane(pole, dir).normalized;
             if (wanted.sqrMagnitude < .01f) wanted = Vector3.ProjectOnPlane(-visualRoot.up, dir).normalized;
             if (wanted.sqrMagnitude < .01f) wanted = Vector3.ProjectOnPlane(visualRoot.right, dir).normalized;
             a.bend = a.bend.sqrMagnitude < .01f ? wanted : Vector3.Slerp(a.bend, wanted, 1-Mathf.Exp(-10*dt));
-            SolveLinks(a, origin, a.hand.position, pitch, blendMotion);
+            SolveLinks(a, origin, a.hand.position, pitch, blendMotion, settledHover);
             if (a.returningToDriver && !a.clearanceBlocked && Vector3.Distance(a.hand.position, target) < .003f &&
                 Quaternion.Angle(a.hand.rotation, rotation) < 2f)
             {
@@ -203,7 +511,7 @@ namespace ProjectSpark.FinalCharacter
             a.gripError = native && a.indexTip && a.thumbTip ? Vector3.Distance(goalGrip, (indexContact ? a.indexTip.position : Vector3.Lerp(a.thumbTip.position, a.indexTip.position, .55f)) + a.hand.TransformVector(a.contactOffset)) : 0;
         }
         // Fixed-length chain: choose among collision-scored constrained multi-bend candidates.
-        void SolveLinks(Arm a, Vector3 start, Vector3 end, float pitch, bool manual)
+        void SolveLinks(Arm a, Vector3 start, Vector3 end, float pitch, bool manual, bool settledHover)
         {
             if(a.solver==null)a.solver=new SparkFinalChainSolver.Workspace(a.links.Length);
             float d=Vector3.Distance(start,end);
@@ -211,12 +519,14 @@ namespace ProjectSpark.FinalCharacter
             int needed=Mathf.Clamp(Mathf.CeilToInt(d/pitch+.12f),min,a.links.Length);
             int n=a.activeLinks<2?needed:a.activeLinks;
             if(needed>n)n=manual?Mathf.Min(needed,n+1):needed; // native target remains authoritative; manual chain deploys one link at a time
-            else if(needed<n && d<(n-1)*pitch*.90f)n=Mathf.Max(needed,n-1);
+            // Preserve a cleared resting chain instead of feeding the shorter bend back into every idle frame.
+            else if(!settledHover && needed<n && d<(n-1)*pitch*.90f)n=Mathf.Max(needed,n-1);
             var other=a==left?right:left;
+            Vector3 exitDirection = a.hasAuthoredSocket && body ? body.TransformDirection(a.socketDirection) : Vector3.zero;
             SparkFinalChainSolver.Result TryLinks(int count) =>
                 a.solver.Solve(start,end,a.bend,visualRoot.up,pitch,count,maximumLinkBend,
                     solverIterations,obstructionLayers,linkClearanceRatio,transform,
-                    checkOtherArm&&other!=null?other.solver:null);
+                    checkOtherArm&&other!=null?other.solver:null,exitDirection,settledHover);
             var result=TryLinks(n);
             if (result.blocked && !manual)
             {
@@ -257,6 +567,7 @@ namespace ProjectSpark.FinalCharacter
         {
             var a=GetArm(leftSide); if(a?.joints==null)return;
             manualPreview=true; a.manual=true;
+            int indexHinge = 0, thumbHinge = 0;
             foreach(var j in a.joints)
             {
                 if(j==null)continue;
@@ -275,6 +586,17 @@ namespace ProjectSpark.FinalCharacter
                     HandPose.Grasp when j.finger == 0 => .18f,
                     _ => 0f
                 };
+                if (!leftSide && pose == HandPose.Pinch && j.finger <= 1)
+                {
+                    // Match the original thumb to a lightly curled index without overfolding the tip.
+                    var angles = j.finger == 0 ? RightThumbPinch : RightIndexPinch;
+                    int hinge = j.finger == 0 ? thumbHinge++ : indexHinge++;
+                    if (hinge < angles.Length && j.limit > 0f)
+                    {
+                        j.manualCurl = Mathf.Clamp01(angles[hinge] / j.limit);
+                        j.manualSpread = 0f;
+                    }
+                }
             }
         }
         public void ResetManual() { manualPreview=false; if(left!=null)left.manual=false; if(right!=null)right.manual=false; }

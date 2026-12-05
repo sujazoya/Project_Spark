@@ -15,6 +15,7 @@ namespace ProjectSpark.FinalCharacter
         private const float TravelSpeed = .65f;
         private const float Clearance = .12f;
         private SparkTelescopicArms arms;
+        private SparkProCharacter character;
         private bool running;
         private bool cancelled;
 
@@ -22,9 +23,11 @@ namespace ProjectSpark.FinalCharacter
 
         internal async Task Measure(SparkMultimeterProbe black, SparkMultimeterProbe red, SparkTerminal negative,
             SparkTerminal positive, Func<SparkMultimeterReading, bool> accepts, Action<string> phase,
-            Action custodyAcquired, Action<SparkMultimeterReading> measurementSettled)
+            Action custodyAcquired, Action<SparkMultimeterReading> measurementSettled,
+            Action<SparkMultimeterReading> rejectionObserved = null)
         {
             arms = GetComponent<SparkTelescopicArms>();
+            character = GetComponent<SparkProCharacter>();
             var wire = GetComponent<SparkNativeWireCinematic>();
             var executive = GetComponent<SparkProExecutive>();
             if (running || !executive || executive.ExamMode || !arms || !arms.AreOriginalArmsResting || (wire && wire.IsPerforming) ||
@@ -35,23 +38,47 @@ namespace ProjectSpark.FinalCharacter
 
             var left = new HeldProbe(black, Side.Left, negative);
             var right = new HeldProbe(red, Side.Right, positive);
+            Transform previousFocus = character ? character.FocusTarget : null;
+            Transform probeFocus = black.Meter.transform;
             running = true;
             cancelled = false;
             try
             {
                 phase($"Preflight: black {left.Rest:F3} to {negative.transform.position:F3}; red {right.Rest:F3} to {positive.transform.position:F3}; Spark {transform.position:F3}.");
+                await LookAhead(probeFocus);
                 await Both(PickUp(left), PickUp(right));
                 phase("Both original hands hold the authored probes.");
                 custodyAcquired();
                 CheckCancel();
                 // Move one probe through the shared corridor at a time. The other hand retains its
                 // physical grip, then both stay on their respective contacts for the live reading.
-                await Approach(right);
+                probeFocus = positive.transform;
+                await LookAhead(probeFocus);
+                var redStroke = await Approach(right, rejectionObserved != null);
+                probeFocus = negative.transform;
+                await LookAhead(probeFocus);
                 await Approach(left);
+                if (rejectionObserved != null)
+                {
+                    await Until(() => black.ConnectedTerminal == negative && !red.ConnectedTerminal &&
+                        black.Meter.CurrentReading.State == SparkMultimeterDisplayState.Open &&
+                        !black.Meter.CurrentReading.Valid && right.TipGap() > .012f, "rejected short probe stroke");
+                    // A stationary short stroke must remain open across several native contact updates.
+                    await Task.Delay(220);
+                    if (red.ConnectedTerminal || black.ConnectedTerminal != negative || black.Meter.CurrentReading.Valid)
+                        throw Failure(right, "short probe stroke did not remain open");
+                    phase($"Native probe rejected the short stroke: {right.ContactDiagnostic()}.");
+                    rejectionObserved(black.Meter.CurrentReading);
+                    probeFocus = positive.transform;
+                    await LookAhead(probeFocus);
+                    await FinishContact(right, redStroke.Contact, redStroke.Rotation);
+                }
                 phase($"Contact samples: {right.ContactDiagnostic()}; {left.ContactDiagnostic()}; meter {black.Meter.CurrentReading.State}.");
                 await Until(() => black.ConnectedTerminal == negative && red.ConnectedTerminal == positive &&
                     accepts(black.Meter.CurrentReading), "stable native dual-probe reading");
                 var reading = black.Meter.CurrentReading;
+                probeFocus = black.Meter.transform;
+                if (character) character.FocusOn(probeFocus);
                 phase("Native reading: " + reading.Text);
                 bool narrationQueued = executive.PublishScheduledWireNarration(
                     "The meter reads " + reading.Text + " with the probes touching the supply and return terminals.", true);
@@ -82,7 +109,11 @@ namespace ProjectSpark.FinalCharacter
                         await Until(() => arms.AreOriginalArmsResting, "original arm retraction", true);
                         phase("Original arms retracted after probe handling.");
                     }
-                    finally { running = false; }
+                    finally
+                    {
+                        if (character && character.FocusTarget == probeFocus) character.FocusOn(previousFocus);
+                        running = false;
+                    }
                 }
             }
 
@@ -94,6 +125,13 @@ namespace ProjectSpark.FinalCharacter
                     phase("Probe return stopped: " + error.Message);
                     throw;
                 }
+            }
+
+            async Task LookAhead(Transform target)
+            {
+                if (character) character.FocusOn(target);
+                await Task.Delay(120);
+                CheckCancel();
             }
         }
 
@@ -129,7 +167,7 @@ namespace ProjectSpark.FinalCharacter
             await Carry(probe, "pickup lift", probe.Probe.Meter.transform, probe.Rest + Vector3.up * Clearance, probe.RestRotation, null);
         }
 
-        private async Task Approach(HeldProbe probe)
+        private async Task<(Vector3 Contact, Quaternion Rotation)> Approach(HeldProbe probe, bool stopShort = false)
         {
             var terminal = probe.Terminal.transform;
             var (approach, destination, rotation) = SelectContactStroke(probe);
@@ -141,8 +179,17 @@ namespace ProjectSpark.FinalCharacter
                 new Vector3(approach.x, transitHeight, approach.z), rotation, null);
             await Carry(probe, "terminal approach", terminal, approach, rotation, null);
             probe.Probe.AimHandContact(this, probe.Terminal);
-            await Carry(probe, "contact stroke", terminal, destination, rotation, probe.Terminal, .10f, tolerance: .0009f);
+            if (stopShort)
+            {
+                Vector3 shortPosition = destination + (approach - destination).normalized * .026f;
+                await Carry(probe, "short contact stroke", terminal, shortPosition, rotation, null, .12f, tolerance: .0015f);
+            }
+            else await FinishContact(probe, destination, rotation);
+            return (destination, rotation);
         }
+
+        private Task FinishContact(HeldProbe probe, Vector3 destination, Quaternion rotation) =>
+            Carry(probe, "contact stroke", probe.Terminal.transform, destination, rotation, probe.Terminal, .10f, tolerance: .0009f);
 
         private (Vector3 Approach, Vector3 Contact, Quaternion Rotation) SelectContactStroke(HeldProbe probe)
         {
@@ -290,10 +337,15 @@ namespace ProjectSpark.FinalCharacter
             internal bool Reached, Held;
             internal string Label => Probe.ProbeColor.ToString();
 
-            internal string ContactDiagnostic()
+            internal float TipGap()
             {
                 Vector3 tip = Probe.transform.TransformPoint(TipLocal);
-                return $"{Label} tip gap {Vector3.Distance(TerminalShape.ClosestPoint(tip), tip):F4} m; " +
+                return Vector3.Distance(TerminalShape.ClosestPoint(tip), tip);
+            }
+
+            internal string ContactDiagnostic()
+            {
+                return $"{Label} tip gap {TipGap():F4} m; " +
                     $"native contact {(Probe.ConnectedTerminal ? Probe.ConnectedTerminal.name : "open")}";
             }
 

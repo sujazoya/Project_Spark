@@ -185,8 +185,8 @@ namespace ProjectSpark.SparkV5.Pro
         public bool OmniscienceWatching => effect != null && activeMode == "observe watch";
         public string OmniscienceSelection { get { var t = Selected(); return t ? t.name : "None"; } }
         public int OmniscienceCount => executive && !executive.ExamMode && ObservationContext(out var m,out var layout) && ObservationScope(m,layout) ? observations.Count : 0;
-        public string OmegaBlocker(string command) {
-            if(IntelligenceSupervisorCommand(command))return SupervisorCommandBlocker(command);
+        public string OmegaBlocker(string command, bool canScopeEngineeringAuto = false) {
+            if(IntelligenceSupervisorCommand(command))return SupervisorCommandBlocker(command,canScopeEngineeringAuto);
             if(IntelligenceIntentCommand(command))return IntelligenceContextBlocker();
             if(IntelligenceContextCommand(command))return IntelligenceContextBlocker();
             if(SentinelPhysicalActive&&!SentinelPhysicalAllowedCommand(command))return "SENTINEL physical patrol owns native flight; cancel or wait.";

@@ -20,14 +20,14 @@ namespace ProjectSpark.SparkV5.Pro
         bool supervisorDispatching;
 
         static bool IntelligenceSupervisorCommand(string c) => c is "supervisor status" or "supervisor inspect" or "supervisor construct" or "supervisor next" or "supervisor run inspect" or "supervisor run construct" or "supervisor history" or "supervisor self test";
-        string SupervisorCommandBlocker(string command)
+        string SupervisorCommandBlocker(string command, bool canScopeEngineeringAuto = false)
         {
             string context=IntelligenceContextBlocker();
             if(context.Length!=0||command is "supervisor status" or "supervisor history" or "supervisor self test")return context;
             bool create=command!="supervisor next";
             bool run=command is "supervisor run inspect" or "supervisor run construct";
             string goal=create?(command.EndsWith("construct",StringComparison.Ordinal)?"construct":"inspect"):(intelligenceWorkflow?.Goal??"inspect");
-            string gate=SupervisorGate(goal,create,run,false);
+            string gate=SupervisorGate(goal,create,run,false,canScopeEngineeringAuto);
             return gate=="READY"?"":SupervisorBlocked(gate,goal);
         }
         void IntelligenceSupervisorReset()
@@ -64,7 +64,7 @@ namespace ProjectSpark.SparkV5.Pro
             if((flags&512)!=0)return "GOAL_UNAVAILABLE";
             return "READY";
         }
-        string SupervisorGate(string goal,bool create,bool run,bool internalDispatch)
+        string SupervisorGate(string goal,bool create,bool run,bool internalDispatch,bool canScopeEngineeringAuto = false)
         {
             if(!ObservationContext(out var m,out var layout)||!layout.gameObject.activeInHierarchy)return SupervisorPolicy(1);
             var ctx=SparkAILevelContext.Capture(m);
@@ -76,7 +76,7 @@ namespace ProjectSpark.SparkV5.Pro
             bool selected=Selected()!=null;
             bool goalUnavailable=IntelligenceWorkflowRoute(goal,m.ActiveLevel.LevelNumber,selected).Length==0;
             bool warning=executive.SuperAbilityWarning||m.SourceShorted||m.TargetShorted||m.Overloaded;
-            bool modeInvalid=!hub||!hub.isActiveAndEnabled||(run&&hub.Mode!=SparkEngineeringControlHub.OperatingMode.Auto);
+            bool modeInvalid=!hub||!hub.isActiveAndEnabled||(run&&!canScopeEngineeringAuto&&hub.Mode!=SparkEngineeringControlHub.OperatingMode.Auto);
             int flags=(!matching||m.ActiveLevel.LevelNumber<=0?1:0)|(m.ActiveLevel.LevelNumber==20?2:0)|(!m.IsPlaying||m.IsFailed?4:0)|(warning?8:0)|(supervisorDispatching&&!internalDispatch?16:0)|(SupervisorNativeReviewPresent()?32:0)|(!IntelligenceWorkflowIdle()||IntelligenceWorkflowRefreshInProgress?64:0)|(modeInvalid?128:0)|(conflict?256:0)|(goalUnavailable?512:0);
             string code=SupervisorPolicy(flags);
             if(code=="PLAN_CONFLICT"&&!create)

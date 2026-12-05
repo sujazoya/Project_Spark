@@ -283,6 +283,9 @@ namespace AAAUI.VFX
             useSimulatedTerminalShape = true;
         }
 
+        internal bool HasSimulatedTerminalShape => useSimulatedTerminalShape;
+        internal void RestoreSimulatedTerminalShape(bool simulated) => useSimulatedTerminalShape = simulated;
+
        
 private void BuildCurve(Vector3[] points)
 {

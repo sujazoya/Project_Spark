@@ -20,9 +20,25 @@ namespace ProjectSpark.SparkV5.Pro
         public NexusParameter Parameter { get; }
         public NexusEvidence Evidence { get; }
         public NexusMode Mode { get; }
+        public NexusMode ExecutionMode => Id switch
+        {
+            "omega.forge_plan" or "omega.forge_auto" or
+            "omega.generator_native_plan" or "omega.generator_native_approve" or
+            "omega.prime_native_plan" or "omega.prime_native_approve" or
+            "omega.absolute_native_plan" or "omega.absolute_native_approve" or
+            "omega.supervisor_run_inspect" or "omega.supervisor_run_construct" => NexusMode.Auto,
+            "omega.forge_suggest" or "omega.forge_approve" => NexusMode.Assisted,
+            _ => Mode
+        };
         public NexusApproval Approval { get; }
+        public bool RequiresPlayerConfirmation => Approval != NexusApproval.None || Id is
+            "omega.forge_approve" or "omega.forge_auto" or "omega.generator_native_approve" or
+            "omega.prime_native_approve" or "omega.absolute_native_approve" or
+            "omega.field_native_approve" or "omega.sentinel_physical_approve" or "omega.warp_execute";
         public IReadOnlyList<string> Aliases { get; }
         public IReadOnlyList<string> Related { get; }
+        public bool DeveloperOnly => Id is "wire.reload" or "wire.record.reload" ||
+            Id.StartsWith("omega.", StringComparison.Ordinal) && Id.EndsWith("_test", StringComparison.Ordinal);
 
         public NexusCommand(string id, string category, string title, string phrase, NexusCapability capability,
             NexusParameter parameter = NexusParameter.None, NexusEvidence evidence = NexusEvidence.Reply,
@@ -44,6 +60,67 @@ namespace ProjectSpark.SparkV5.Pro
         private readonly Dictionary<string, NexusCommand[]> providers = new();
         public event Action Changed;
         public IEnumerable<NexusCommand> Commands => providers.Values.SelectMany(group => group);
+        public IEnumerable<NexusCommand> PlayerCommands => Commands.Where(command => !command.DeveloperOnly);
+
+        private static readonly Lazy<HashSet<string>> MaintenancePhrases = new(() =>
+            new HashSet<string>(Native().Where(command => command.DeveloperOnly)
+                .SelectMany(command => command.Aliases.Prepend(command.Phrase)).Select(RemoveCommandPrefix),
+                StringComparer.OrdinalIgnoreCase));
+
+        internal static bool IsMaintenanceRequest(string phrase) =>
+            MaintenancePhrases.Value.Contains(RemoveCommandPrefix(phrase));
+
+        private static readonly Lazy<NexusCommand[]> PlayerReviews = new(() => Native().Where(command =>
+            !command.DeveloperOnly && (command.ExecutionMode != NexusMode.Retain || command.RequiresPlayerConfirmation)).ToArray());
+
+        internal static bool TryResolvePlayerReview(string phrase, out NexusCommand request, out string parameter)
+        {
+            foreach (string prefix in PlayerRequestPrefixes)
+            {
+                if (!phrase.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
+                phrase = phrase.Substring(prefix.Length).Trim();
+                break;
+            }
+            const string please = " please";
+            if (phrase.EndsWith(please, StringComparison.OrdinalIgnoreCase))
+                phrase = phrase.Substring(0, phrase.Length - please.Length).TrimEnd();
+            foreach (var command in PlayerReviews.Value)
+            {
+                foreach (string syntax in command.Aliases.Prepend(command.Phrase))
+                {
+                    int argument = syntax.IndexOf("{value}", StringComparison.Ordinal);
+                    if (argument < 0)
+                    {
+                        if (!string.Equals(syntax, phrase, StringComparison.OrdinalIgnoreCase)) continue;
+                        parameter = "";
+                    }
+                    else
+                    {
+                        string start = syntax.Substring(0, argument);
+                        string end = syntax.Substring(argument + 7);
+                        if (phrase.Length <= start.Length + end.Length ||
+                            !phrase.StartsWith(start, StringComparison.OrdinalIgnoreCase) ||
+                            !phrase.EndsWith(end, StringComparison.OrdinalIgnoreCase)) continue;
+                        parameter = phrase.Substring(start.Length, phrase.Length - start.Length - end.Length).Trim();
+                    }
+                    request = command;
+                    return true;
+                }
+            }
+            request = null;
+            parameter = "";
+            return false;
+        }
+
+        private static readonly string[] PlayerRequestPrefixes =
+            { "could you please ", "can you please ", "would you please ", "could you ", "can you ", "would you ", "please " };
+
+        private static string RemoveCommandPrefix(string phrase)
+        {
+            foreach (string prefix in new[] { "spark ability ", "spark ", "ability ", "omega " })
+                if (phrase.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return phrase.Substring(prefix.Length);
+            return phrase;
+        }
 
         public void Register(string provider, IEnumerable<NexusCommand> commands)
         {
@@ -70,10 +147,10 @@ namespace ProjectSpark.SparkV5.Pro
         {
             const string circuit = "Construction", live = "Workbench", robot = "Robot", teach = "Teaching", session = "Session";
             const NexusCapability engineering = NexusCapability.Engineering, ask = NexusCapability.Ask;
-            yield return new("mode.manual", circuit, "Manual mode", "spark manual mode", engineering, evidence: NexusEvidence.Mode, mode: NexusMode.Manual, aliases: "manual mode");
+            yield return new("mode.manual", circuit, "Manual mode", "spark manual mode", engineering, evidence: NexusEvidence.Mode, mode: NexusMode.Manual, aliases: "manual mode|give me manual control|let me do it");
             yield return new("mode.assisted", circuit, "Assisted mode", "spark assisted mode", engineering, evidence: NexusEvidence.Mode, mode: NexusMode.Assisted, aliases: "assisted mode", related: "wire.suggest");
             yield return new("mode.auto", circuit, "Auto mode", "spark auto mode", engineering, evidence: NexusEvidence.Mode, mode: NexusMode.Auto, approval: NexusApproval.Confirm, aliases: "auto ai mode", related: "wire.preview|wire.draw");
-            yield return new("wire.draw", circuit, "Build reviewed plan", "draw current level", engineering, evidence: NexusEvidence.Plan, mode: NexusMode.Auto, approval: NexusApproval.Confirm, aliases: "spark draw current level|spark draw this level|wire current level|spark wire current level|spark auto draw|hey spark draw current level", related: "wire.status|wire.pause|wire.cancel");
+            yield return new("wire.draw", circuit, "Build reviewed plan", "draw current level", engineering, evidence: NexusEvidence.Plan, mode: NexusMode.Auto, approval: NexusApproval.Confirm, aliases: "spark draw current level|spark draw this level|wire current level|spark wire current level|spark auto draw|hey spark draw current level|build this circuit|build the current circuit|build this level", related: "wire.status|wire.pause|wire.cancel");
             yield return new("wire.continue", circuit, "Continue drawing", "spark continue drawing", engineering, evidence: NexusEvidence.Continue, mode: NexusMode.Auto, approval: NexusApproval.Confirm);
             yield return new("wire.pause", circuit, "Pause drawing", "spark pause drawing", engineering, evidence: NexusEvidence.Pause, aliases: "spark pause automation|pause auto wiring");
             yield return new("wire.resume", circuit, "Resume drawing", "spark resume drawing", engineering, evidence: NexusEvidence.Resume, aliases: "spark resume automation|resume auto wiring");
@@ -85,10 +162,10 @@ namespace ProjectSpark.SparkV5.Pro
             yield return new("wire.preview.construction", circuit, "Preview current construction", "spark preview construction", engineering);
             yield return new("wire.engineering", circuit, "Engineering status", "spark engineering status", engineering, aliases: "engineering status|auto wiring status");
             yield return new("wire.preview", circuit, "Preview reviewed plan", "spark preview practice plan", engineering, aliases: "preview wiring plan|preview approved wiring plan", related: "wire.suggest|wire.draw");
-            yield return new("wire.suggest", circuit, "Suggest next wire", "spark suggest next wire", engineering, evidence: NexusEvidence.Suggestion, mode: NexusMode.Assisted, aliases: "spark suggest next step|spark suggest the next wire|spark inspect the next connection", related: "wire.source|wire.approve|wire.failure");
+            yield return new("wire.suggest", circuit, "Suggest next wire", "spark suggest next wire", engineering, evidence: NexusEvidence.Suggestion, mode: NexusMode.Assisted, aliases: "spark suggest next step|spark suggest the next wire|spark inspect the next connection|suggest the next wire", related: "wire.source|wire.approve|wire.failure");
             yield return new("wire.source", circuit, "Locate source terminal", "spark show me where the source terminal is", engineering);
             yield return new("wire.failure", circuit, "Explain connection failure", "spark explain why this connection failed", engineering);
-            yield return new("wire.approve", circuit, "Approve one proposed wire", "spark approve suggested wire", engineering, evidence: NexusEvidence.Wire, mode: NexusMode.Assisted, approval: NexusApproval.NativeProposal, aliases: "spark perform approved step|spark connect the approved wire", related: "work.objectives|wire.suggest");
+            yield return new("wire.approve", circuit, "Connect one proposed wire", "spark approve suggested wire", engineering, evidence: NexusEvidence.Wire, mode: NexusMode.Assisted, approval: NexusApproval.NativeProposal, aliases: "spark perform approved step|spark connect the approved wire|connect this wire|spark connect this wire", related: "work.objectives|wire.suggest");
             yield return new("wire.approved", circuit, "Start approved practice plan", "spark start approved plan", engineering, evidence: NexusEvidence.Plan, mode: NexusMode.Auto, approval: NexusApproval.Confirm, aliases: "auto wire practice level|spark wire this practice level", related: "wire.status");
             yield return new("wire.reload", circuit, "Reload engineering plans", "spark reload engineering plans", engineering);
             yield return new("wire.narrate.on", circuit, "Enable engineering narration", "spark engineering narration on", engineering);

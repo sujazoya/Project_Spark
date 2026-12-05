@@ -84,7 +84,8 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         private static void ReplayFactory25() => SparkGrandOmegaAbsoluteVerification.Enqueue("master-blueprint25");
         internal static async Task Verify(int number, Action<string> log, bool forge = false, bool generator = false,
             bool prime = false, bool absolute = false, bool cancelAbsolute = false, bool factoryCandidate = false,
-            bool nexusContinue = false, bool forgeControls = false)
+            bool nexusContinue = false, bool forgeControls = false, Func<Task> afterVerified = null, bool canonicalCommands = false,
+            Func<Task> playerBuild = null)
         {
             Require(number == 21 || number == 25, "Only reviewed workstation fixtures 21 and 25 are permitted.");
             Require(!cancelAbsolute || number == 25 && forge && absolute, "Cancellation fixture requires Level 25 and ABSOLUTE.");
@@ -93,6 +94,8 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             Require(!nexusContinue || factoryCandidate && number == 21, "NEXUS continuation requires the isolated Level 21 Factory candidate.");
             Require(!forgeControls || number == 21 && forge && !generator && !prime && !absolute,
                 "FORGE control verification requires the original Level 21 owner.");
+            Require(!canonicalCommands || number == 21 && forge && !generator && !prime && !absolute,
+                "Canonical wire command verification requires isolated Level 21 and FORGE.");
             string command = absolute ? "spark ability absolute native approve" : prime ? "spark ability prime native approve" : generator ? "spark ability generator native approve" : forge ? "spark ability forge auto" : "hey Spark draw current level";
             string preview = absolute ? "spark ability absolute native plan" : prime ? "spark ability prime native plan" : generator ? "spark ability generator native plan" : "spark ability forge plan";
             string verification = absolute ? "spark ability absolute native status" : prime ? "spark ability prime native status" : generator ? "spark ability generator native status" : "spark ability forge verify";
@@ -143,6 +146,25 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             Require(bindings.TryGetComponent("PowerSupply_01", out var component) && component is SparkPowerSupply,
                 "Missing live 5 V bench.");
             var supply = (SparkPowerSupply)component;
+            SparkCapacitor capacitor = null;
+            if (number == 21 && canonicalCommands)
+            {
+                await Wait(() => bindings.TryGetComponent("C_STORE_Component", out var transientComponent) &&
+                    (capacitor = transientComponent as SparkCapacitor) && manager.HasCurrentElectricalEvaluation,
+                    15, "authored charging capacitor registered to the native solver");
+            }
+            int chargeSteps = 0;
+            float firstChargeVoltage = float.NaN, lastChargeVoltage = float.NaN;
+            void ObserveCharging()
+            {
+                if (!capacitor || !supply.IsOutputActive) return;
+                float volts = capacitor.ElectricalState.Voltage;
+                if (!float.IsFinite(volts)) return;
+                if (chargeSteps == 0) firstChargeVoltage = volts;
+                else if (Mathf.Abs(lastChargeVoltage - volts) < .001f) return;
+                chargeSteps++;
+                lastChargeVoltage = volts;
+            }
             var stock = SparkWorkstationConstruction.Parts(number);
             var stockSlots = stock.Select(part => manager.LayoutLoader.ActiveLayout.GetComponentsInChildren<SparkShelfSlot>()
                 .Single(slot => slot.SlotId == part.SlotId)).ToArray();
@@ -257,6 +279,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             placement.ItemPlaced += Placed;
             builder.TerminalWireConnected += Wired;
             manager.LevelCompleted += Completed;
+            if (capacitor) manager.ElectricalSolver.SolveCompleted += ObserveCharging;
             try
             {
                 temporary.LoadDraft(factory?.native ?? new SparkNativeWiringPlan.RecordedDraft
@@ -286,7 +309,30 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 }
                 if (forgeControls)
                     await VerifyAssistedForge(executive, hub, manager, supply, () => wired, pairs, log);
-                if (forge)
+                if (canonicalCommands)
+                {
+                    int prior = hub.WiringOperationRevision;
+                    executive.Ask("spark start approved plan");
+                    Require(hub.IsExecuting && hub.WiringOperationRevision == prior + 1,
+                        "The canonical reviewed-plan command did not acquire the native hub: " + executive.LastAnswer);
+                    log("PASS wire.approved | the canonical Live command started the exact revision-bound plan in the isolated review fixture.");
+                    executive.Ask("spark pause drawing");
+                    await Wait(() => hub.IsPaused && !supply.IsOutputActive, 35, "canonical drawing pause with isolated power");
+                    int completed = hub.CompletedSteps;
+                    Require(wired == 0 && arms.AreOriginalArmsResting, "The pause must occur before any wires are committed.");
+                    executive.Ask("spark resume drawing");
+                    Require(hub.IsExecuting && hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Running &&
+                        hub.WiringOperationRevision == prior + 1 && hub.CompletedSteps == completed,
+                        "Canonical resume did not reenter the same isolated operation: " + executive.LastAnswer);
+                    log("PASS wire.resume | live resume returned the same native operation to Running at the same action count.");
+                    executive.Ask("spark stop drawing");
+                    await Wait(() => !hub.IsExecuting && !director.IsBusy && arms.AreOriginalArmsResting,
+                        35, "canonical drawing cancellation and original-hand recovery");
+                    Require(hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Cancelled && wired == 0 &&
+                        !supply.IsOutputActive, "Canonical cancellation did not preserve the isolated, unwired bench: " + executive.LastAnswer);
+                    log("PASS wire.cancel | canonical stop released native ownership with isolated power, original arms at rest and no wire commit.");
+                }
+                if (forge && playerBuild == null)
                 {
                     int prior = hub.WiringOperationRevision;
                     executive.Ask(preview);
@@ -332,7 +378,9 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     beforeConnections = ReadReviewedConnections();
                     Require(beforeConnections.All(present => !present), "Use the fresh unwired verification layout.");
                 }
-                if (nexusContinue)
+                if (playerBuild != null)
+                    await playerBuild();
+                else if (nexusContinue)
                     await VerifyNexusContinue(executive, hub, log);
                 else
                     executive.Ask(command);
@@ -421,6 +469,14 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     hub.LastMessage + $" Verified stock events {placed}/{pendingSlots.Length}, grounded wires {wired}/{pairs.Length}.");
                 Require(!unexpected && official && placed == pendingSlots.Length && wired == pairs.Length && arms.IsRightArmResting,
                     "The native action audit did not agree with the official evaluator.");
+                if (capacitor)
+                {
+                    Require(chargeSteps >= 3 && lastChargeVoltage > firstChargeVoltage + .25f &&
+                            capacitor.ElectricalState.Voltage >= 4.75f,
+                        "The capacitor did not demonstrably wake and charge across live solver steps.");
+                    log($"PASS Level 21 transient woke on the wired and powered circuit: {chargeSteps} " +
+                        $"changing native solves, {firstChargeVoltage:F3} V to {lastChargeVoltage:F3} V before completion.");
+                }
                 if (factoryCandidate)
                 {
                     await Wait(() => arms.AreOriginalArmsResting && !arms.IsActive && !flight.IsFlying && !flight.IsMoving &&
@@ -456,21 +512,42 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                         await Wait(() => coordinator.AbsoluteNativeAutomaticVerified, 25, "ABSOLUTE automatic independent audit before status request");
                         log("PASS automatic audit before status request: " + coordinator.AbsoluteNativeAutomaticEvidence);
                     }
-                    executive.Ask(verification);
-                    Require(executive.LastAnswer.Contains("Native reviewed actions completed; original arms at rest.", StringComparison.Ordinal) &&
-                        executive.LastAnswer.Contains("Official mission complete.", StringComparison.Ordinal),
-                        "FORGE did not independently report native and official completion: " + executive.LastAnswer);
-                    if (prime || absolute) Require(executive.LastAnswer.Contains("PRIME VERIFIED 3/3", StringComparison.Ordinal) && executive.LastAnswer.Contains($"live electrical connection audit {pairs.Length}/{pairs.Length}", StringComparison.Ordinal), "PRIME independent circuit audit failed: " + executive.LastAnswer);
-                    log("PASS " + ability + " Live route verified: " + executive.LastAnswer);
+                    if (playerBuild == null)
+                    {
+                        executive.Ask(verification);
+                        Require(executive.LastAnswer.Contains("Native reviewed actions completed; original arms at rest.", StringComparison.Ordinal) &&
+                            executive.LastAnswer.Contains("Official mission complete.", StringComparison.Ordinal),
+                            "FORGE did not independently report native and official completion: " + executive.LastAnswer);
+                        if (prime || absolute) Require(executive.LastAnswer.Contains("PRIME VERIFIED 3/3", StringComparison.Ordinal) && executive.LastAnswer.Contains($"live electrical connection audit {pairs.Length}/{pairs.Length}", StringComparison.Ordinal), "PRIME independent circuit audit failed: " + executive.LastAnswer);
+                        log("PASS " + ability + " Live route verified: " + executive.LastAnswer);
+                    }
+                    if (canonicalCommands)
+                    {
+                        var coordinator = executive.GetComponent<SparkSuperAbilityDirector>();
+                        await Wait(() => coordinator.ForgeRibbon == "FORGE IDLE", 20, "completed FORGE history record");
+                        executive.Ask("spark ability forge history");
+                        Require(executive.LastAnswer.Contains("Native reviewed operation dispatched", StringComparison.Ordinal) &&
+                            executive.LastAnswer.Contains("Official mission complete.", StringComparison.Ordinal) &&
+                            manager.SatisfiedTargetCount == definition.TargetCount && !hub.IsExecuting,
+                            "FORGE history does not match completed native and official evidence: " + executive.LastAnswer);
+                        log("PASS omega.forge_history | native dispatch and independent official completion are present in live history.");
+                    }
                 }
                 log($"PASS Level {number} native workstation: {placed} original-hand placements, {initialStock} authored initial items, " +
                     $"{wired}/{pairs.Length} wires and official {definition.TargetCount}/{definition.TargetCount}. Review revision {temporary.ReviewedRevision}.");
+                if (afterVerified != null)
+                {
+                    // Follow-up engineering actions have their own counters and acceptance checks.
+                    builder.TerminalWireConnected -= Wired;
+                    await afterVerified();
+                }
             }
             finally
             {
                 placement.ItemPlaced -= Placed;
                 builder.TerminalWireConnected -= Wired;
                 manager.LevelCompleted -= Completed;
+                if (capacitor) manager.ElectricalSolver.SolveCompleted -= ObserveCharging;
                 if (hub.IsExecuting) hub.CancelAutomation();
                 if (temporaryFactory)
                 {

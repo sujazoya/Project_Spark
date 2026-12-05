@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using ProjectSpark.FinalCharacter;
 using ProjectSpark.Gameplay;
 using ProjectSpark.AI.Tutorial;
 using UnityEngine;
@@ -44,6 +45,14 @@ namespace ProjectSpark.SparkV5.Pro
         private Rigidbody body;
         private Coroutine manualAction;
         private ParticleSystem leftThruster, rightThruster;
+        private Mesh plasmaMesh;
+        private Material plasmaMaterial;
+        private Light plasmaLight;
+        internal MeshRenderer VisualPlume { get; private set; }
+        private float visualThrust;
+        private float appliedVisualThrust = -1f;
+        internal const float GroundedVisualThrust = .38f;
+        internal float VisualThrust => visualThrust;
         private string lastError;
         private bool lastSucceeded;
         private bool driveBlocked;
@@ -73,6 +82,11 @@ namespace ProjectSpark.SparkV5.Pro
             SceneManager.activeSceneChanged -= SceneChanged;
             StopMotionAndHover();
             DisableThrusters();
+        }
+        private void OnDestroy()
+        {
+            if (plasmaMesh) Destroy(plasmaMesh);
+            if (plasmaMaterial) Destroy(plasmaMaterial);
         }
         private void SceneChanged(Scene previous, Scene next)
         {
@@ -115,7 +129,7 @@ namespace ProjectSpark.SparkV5.Pro
                 body.useGravity = false;
             }
             airborne = true;
-            EnsureThrusters();
+            if (!TryGetComponent<SparkFinalRig>(out _)) EnsureThrusters();
             return true;
         }
         public void StopMotionAndHover()
@@ -138,7 +152,7 @@ namespace ProjectSpark.SparkV5.Pro
             }
             airborne = false;
             moving = false;
-            DisableThrusters();
+            if (!TryGetComponent<SparkFinalRig>(out var rig) || !rig.isActiveAndEnabled) DisableThrusters();
         }
         private readonly struct FlightPose
         {
@@ -556,8 +570,9 @@ namespace ProjectSpark.SparkV5.Pro
         }
 
         private IEnumerator Follow(FlightPose[] route, int count, Func<bool> valid, Transform target = null,
-            float? approachStarted = null, bool separatingFromContact = false)
+            float? approachStarted = null, bool separatingFromContact = false, bool easeMotion = false)
         {
+            const float easeFraction = .16f;
             float started = approachStarted ?? Time.realtimeSinceStartup;
             lastLiveCorridorBlock = null;
             Vector3 targetPosition = target ? target.position : default;
@@ -569,6 +584,7 @@ namespace ProjectSpark.SparkV5.Pro
                 float duration = Mathf.Max(Vector3.Distance(origin.Position, destination.Position) / flightSpeed,
                     Quaternion.Angle(origin.Rotation, destination.Rotation) / RotationSpeed);
                 if (duration <= 0f) continue;
+                if (easeMotion) duration /= 1f - easeFraction;
                 float progress = 0f;
                 while (progress < 1f)
                 {
@@ -584,7 +600,7 @@ namespace ProjectSpark.SparkV5.Pro
                     float dt = Mathf.Min(.15f, Time.unscaledDeltaTime);
                     // Use the same pose interpolation that CanTravel samples for the planned corridor.
                     progress = Mathf.Min(1f, progress + dt / duration);
-                    var next = FlightPose.Lerp(origin, destination, progress);
+                    var next = FlightPose.Lerp(origin, destination, easeMotion ? EaseRouteProgress(progress) : progress);
                     if (!CanTravel(CurrentPose, next, out string obstruction, separatingFromContact: separatingFromContact))
                     {
                         lastLiveCorridorBlock = target ? obstruction : null;
@@ -596,11 +612,23 @@ namespace ProjectSpark.SparkV5.Pro
                 }
             }
             moving = false;
+
+            static float EaseRouteProgress(float t)
+            {
+                // Integrate a linear speed ramp at either end while retaining the original cruise speed.
+                if (t < easeFraction) return t * t / (2f * easeFraction * (1f - easeFraction));
+                if (t > 1f - easeFraction)
+                {
+                    float remaining = 1f - t;
+                    return 1f - remaining * remaining / (2f * easeFraction * (1f - easeFraction));
+                }
+                return (t - easeFraction * .5f) / (1f - easeFraction);
+            }
         }
 
         public IEnumerator FlyToArmReach(Transform terminal, Transform shoulder, float usableArmReach, Func<bool> valid,
             Func<Vector3, bool> canReachWithOriginalHand = null, float alternateReach = 0f,
-            Func<Vector3, Quaternion, string> recoveryBlocker = null)
+            Func<Vector3, Quaternion, string> recoveryBlocker = null, bool easeMotion = false)
         {
             lastSucceeded = false;
             lastError = null;
@@ -655,7 +683,7 @@ namespace ProjectSpark.SparkV5.Pro
                 lastError = null;
                 lastApproachReport += recovery;
                 Debug.Log("[Spark Flight] " + lastApproachReport, this);
-                yield return Follow(selectedRoute, waypointCount, valid, terminal, started);
+                yield return Follow(selectedRoute, waypointCount, valid, terminal, started, easeMotion: easeMotion);
                 if (string.IsNullOrEmpty(lastError))
                 {
                     if (!valid() || !terminal || !shoulder || Vector3.Distance(shoulder.position, terminal.position) > selectedReach ||
@@ -975,7 +1003,7 @@ namespace ProjectSpark.SparkV5.Pro
             CaptureBody();
             Vector3 target = transform.position + workspace.Up * takeoffRise;
             selectedRoute[0] = new FlightPose(target, transform.rotation);
-            yield return Follow(selectedRoute, 1, IsSafeToFly);
+            yield return Follow(selectedRoute, 1, IsSafeToFly, easeMotion: true);
             lastSucceeded = string.IsNullOrEmpty(lastError);
             manualAction = null;
         }
@@ -1024,7 +1052,7 @@ namespace ProjectSpark.SparkV5.Pro
                 return TryApproachRoute(candidate, origin, out _, out string obstacle)
                     ? null : "Return corridor: " + obstacle;
             }
-            yield return FlyToArmReach(target, shoulder, reach, valid, recoveryBlocker: ReturnBlocker);
+            yield return FlyToArmReach(target, shoulder, reach, valid, recoveryBlocker: ReturnBlocker, easeMotion: true);
             manualAction = null;
         }
 
@@ -1060,7 +1088,7 @@ namespace ProjectSpark.SparkV5.Pro
                 yield break;
             }
             Array.Copy(trialRoute, selectedRoute, count);
-            yield return Follow(selectedRoute, count, IsSafeToFly, approachStarted: started);
+            yield return Follow(selectedRoute, count, IsSafeToFly, approachStarted: started, easeMotion: true);
             if (string.IsNullOrEmpty(lastError) && groundAgent && agentWasEnabled)
             {
                 var filter = new NavMeshQueryFilter { agentTypeID = groundAgent.agentTypeID, areaMask = groundAgent.areaMask };
@@ -1083,24 +1111,154 @@ namespace ProjectSpark.SparkV5.Pro
             if (leftThruster && !leftThruster.isPlaying) leftThruster.Play();
             if (rightThruster && !rightThruster.isPlaying) rightThruster.Play();
         }
+
+        internal void UpdateVisualThrust(float idleThrottle, float dt, float shellHeight, Vector3? outlet)
+        {
+            if (!createSubtleThrusterParticles || !isActiveAndEnabled) return;
+            float demand = GroundedVisualThrust;
+            if (airborne)
+            {
+                float clearance = Vector3.Distance(transform.position, home) / Mathf.Max(.12f, takeoffRise * .65f);
+                demand = Mathf.SmoothStep(GroundedVisualThrust, moving ? .91f : idleThrottle, clearance);
+            }
+            visualThrust = Mathf.Lerp(Mathf.Max(visualThrust, GroundedVisualThrust), demand, 1f - Mathf.Exp(-12f * dt));
+            if (outlet.HasValue && EnsurePlasma())
+            {
+                // The spill light owns the plume's parent. Place it before the
+                // world-space nozzle attachment so it cannot move the exhaust twice.
+                plasmaLight.transform.position = outlet.Value + Vector3.down * shellHeight * .09f;
+                VisualPlume.enabled = true;
+                VisualPlume.transform.SetPositionAndRotation(outlet.Value, Quaternion.Euler(90f, 0f, 0f));
+                VisualPlume.transform.localScale = shellHeight * new Vector3(.39f, .39f, Mathf.Lerp(.21f, .54f, visualThrust));
+                plasmaMaterial.SetFloat(PlasmaIntensity, visualThrust);
+                plasmaLight.enabled = true;
+                plasmaLight.range = shellHeight * .48f;
+                plasmaLight.intensity = visualThrust * .37f;
+                return;
+            }
+            if (VisualPlume) VisualPlume.enabled = false;
+            if (plasmaLight) plasmaLight.enabled = false;
+            EnsureThrusters();
+            if (leftThruster) Place(leftThruster, "Ankle_L");
+            if (rightThruster) Place(rightThruster, "Ankle_R");
+            if (Mathf.Abs(visualThrust - appliedVisualThrust) < .02f) return;
+            Tune(leftThruster);
+            Tune(rightThruster);
+            appliedVisualThrust = visualThrust;
+
+            void Place(ParticleSystem exhaust, string bone)
+            {
+                var anchor = character ? character.GetAnchor(bone) : null;
+                exhaust.transform.SetPositionAndRotation(anchor ? anchor.position : transform.position,
+                    Quaternion.LookRotation(-transform.up, transform.forward));
+            }
+            void Tune(ParticleSystem exhaust)
+            {
+                if (!exhaust) return;
+                var main = exhaust.main;
+                main.startSpeed = Mathf.Lerp(.38f, .96f, visualThrust);
+                main.startSize = Mathf.Lerp(.026f, .046f, visualThrust);
+                var emission = exhaust.emission;
+                emission.rateOverTime = Mathf.Lerp(10f, 44f, visualThrust);
+            }
+        }
+
+        private static readonly int PlasmaIntensity = Shader.PropertyToID("_Intensity");
+        private bool plasmaShaderMissing;
+
+        private bool EnsurePlasma()
+        {
+            if (VisualPlume) return true;
+            if (plasmaShaderMissing) return false;
+            var shader = Resources.Load<Shader>("SparkFlightPlasma");
+            if (!shader || !shader.isSupported) { plasmaShaderMissing = true; return false; }
+
+            var plume = new GameObject("Spark existing nozzle plasma");
+            // The nozzle's world pose is supplied by the production model each frame.
+            plume.transform.SetParent(transform, false);
+            var parentScale = transform.lossyScale;
+            var mount = plume.transform;
+            mount.localScale = new Vector3(1f / parentScale.x, 1f / parentScale.y, 1f / parentScale.z);
+            var surface = new GameObject("Cyan exhaust");
+            surface.layer = gameObject.layer;
+            surface.transform.SetParent(mount, false);
+            plasmaMaterial = new Material(shader) { name = "Spark airborne plasma" };
+            plasmaMesh = new Mesh { name = "Spark soft exhaust volume" };
+            const int planes = 3;
+            var positions = new Vector3[planes * 4];
+            var uv = new Vector2[positions.Length];
+            var indices = new int[planes * 6];
+            for (int i = 0; i < planes; i++)
+            {
+                var edge = Quaternion.AngleAxis(i * 180f / planes, Vector3.forward) * Vector3.right * .5f;
+                int vertex = i * 4, index = i * 6;
+                positions[vertex] = -edge;
+                positions[vertex + 1] = edge;
+                positions[vertex + 2] = edge + Vector3.forward;
+                positions[vertex + 3] = -edge + Vector3.forward;
+                uv[vertex] = Vector2.zero;
+                uv[vertex + 1] = Vector2.right;
+                uv[vertex + 2] = Vector2.one;
+                uv[vertex + 3] = Vector2.up;
+                indices[index] = vertex;
+                indices[index + 1] = vertex + 2;
+                indices[index + 2] = vertex + 1;
+                indices[index + 3] = vertex;
+                indices[index + 4] = vertex + 3;
+                indices[index + 5] = vertex + 2;
+            }
+            plasmaMesh.vertices = positions;
+            plasmaMesh.uv = uv;
+            plasmaMesh.triangles = indices;
+            surface.AddComponent<MeshFilter>().sharedMesh = plasmaMesh;
+            VisualPlume = surface.AddComponent<MeshRenderer>();
+            VisualPlume.sharedMaterial = plasmaMaterial;
+            VisualPlume.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            VisualPlume.receiveShadows = false;
+            plasmaLight = plume.AddComponent<Light>();
+            plasmaLight.type = LightType.Point;
+            plasmaLight.shadows = LightShadows.None;
+            plasmaLight.color = new Color(.10f, .72f, 1f);
+            plasmaLight.enabled = false;
+            return true;
+        }
         private ParticleSystem CreateThruster(string name, string bone)
         {
             Transform anchor = character ? character.GetAnchor(bone) : null;
-            if (!anchor) return null;
             var obj = new GameObject(name);
-            obj.transform.SetParent(anchor, false);
-            obj.transform.localPosition = Vector3.zero;
-            obj.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            // Production keeps the original joint hierarchy for pose evaluation with LOD0 inactive.
+            obj.transform.SetParent(transform, false);
+            obj.transform.SetPositionAndRotation(anchor ? anchor.position : transform.position,
+                Quaternion.LookRotation(-transform.up, transform.forward));
             var particles = obj.AddComponent<ParticleSystem>();
             particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = particles.main;
             main.playOnAwake = false;
-            main.startLifetime = .24f;
+            main.startLifetime = .30f;
             main.startSpeed = .32f;
             main.startSize = .045f;
             main.maxParticles = 30;
             main.startColor = new Color(.12f, .72f, 1f, .75f);
             main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.scalingMode = ParticleSystemScalingMode.Shape;
+            var effects = Resources.Load<ProjectSpark.UniversalVFX.SparkVFXDatabase>("SparkVFXDatabase");
+            if (effects && effects.particleMaterial && obj.TryGetComponent<ParticleSystemRenderer>(out var renderer))
+            {
+                renderer.sharedMaterial = effects.particleMaterial;
+                renderer.renderMode = ParticleSystemRenderMode.Stretch;
+                renderer.lengthScale = 1.4f;
+                renderer.velocityScale = .35f;
+            }
+            var size = particles.sizeOverLifetime;
+            size.enabled = true;
+            size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.EaseInOut(0f, 1f, 1f, .12f));
+            var fade = new Gradient();
+            fade.SetKeys(new[] { new GradientColorKey(new Color(.7f, .95f, 1f), 0f),
+                new GradientColorKey(new Color(.12f, .52f, 1f), 1f) },
+                new[] { new GradientAlphaKey(.74f, 0f), new GradientAlphaKey(.52f, .3f), new GradientAlphaKey(0f, 1f) });
+            var color = particles.colorOverLifetime;
+            color.enabled = true;
+            color.color = fade;
             var emission = particles.emission;
             emission.rateOverTime = 15f;
             var shape = particles.shape;
@@ -1111,8 +1269,12 @@ namespace ProjectSpark.SparkV5.Pro
         }
         private void DisableThrusters()
         {
-            if (leftThruster) leftThruster.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-            if (rightThruster) rightThruster.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            visualThrust = 0f;
+            appliedVisualThrust = -1f;
+            if (VisualPlume) VisualPlume.enabled = false;
+            if (plasmaLight) plasmaLight.enabled = false;
+            if (leftThruster) leftThruster.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            if (rightThruster) rightThruster.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
         public static bool TryHandleFrom(SparkProExecutive source, string command, out string answer)
         {

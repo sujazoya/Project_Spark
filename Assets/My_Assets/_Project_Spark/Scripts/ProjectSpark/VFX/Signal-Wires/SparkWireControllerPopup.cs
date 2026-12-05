@@ -1,4 +1,5 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 using AAAUI.VFX;
 
@@ -39,6 +40,7 @@ namespace ProjectSpark.Gameplay
 
         private readonly Plane[] cameraPlanes =
             new Plane[6];
+        private readonly List<Renderer> renderers = new List<Renderer>(4);
 
         private void Awake()
         {
@@ -161,9 +163,7 @@ namespace ProjectSpark.Gameplay
                 if (path == pathManager.CurrentPath)
                     return true;
 
-                Renderer[] renderers =
-                    path.GetComponentsInChildren<
-                        Renderer>(false);
+                path.GetComponentsInChildren(false, renderers);
 
                 foreach (Renderer renderer in renderers)
                 {

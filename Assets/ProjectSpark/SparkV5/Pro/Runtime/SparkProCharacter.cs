@@ -31,6 +31,10 @@ namespace ProjectSpark.SparkV5.Pro
         public NavMeshAgent NavigationAgent => agent;
 
         public Transform FocusTarget => focus;
+        internal Transform VisualFocusTarget => gesture != SparkGesture.None ||
+            State is SparkState.Listening or SparkState.Speaking or SparkState.Observing ? focus : null;
+        internal bool HasRelaxedHands => gesture == SparkGesture.None && !walking &&
+            State is not (SparkState.Warning or SparkState.Speaking);
         public event Action InterruptRequested;
         public event Action<SparkState> StateChanged;
         public event Action<string> Diagnostic;
@@ -46,6 +50,9 @@ namespace ProjectSpark.SparkV5.Pro
         Transform pointTarget; bool pointLeft; Vector3? pointPosition; bool walking;
         float walkArrivalTolerance = .04f;
         static readonly string[] EyeNames={"Eye_L","Eye_R"}, BrowNames={"Brow_L","Brow_R"}, GazeNames={"Gaze_L","Gaze_R"}, ThumbNames={"Thumb_L","Thumb_R"};
+        static readonly string[] ShoulderNames = { "Shoulder_L", "Shoulder_R" };
+        static readonly string[] ElbowNames = { "Elbow_L", "Elbow_R" };
+        static readonly string[] WristNames = { "Wrist_L", "Wrist_R" };
         static readonly string[,] Fingers={{"Finger0_L","Finger1_L","Finger2_L","Finger3_L"},{"Finger0_R","Finger1_R","Finger2_R","Finger3_R"}};
         static readonly string[,] FingerTips={{"FingerTip0_L","FingerTip1_L","FingerTip2_L","FingerTip3_L"},{"FingerTip0_R","FingerTip1_R","FingerTip2_R","FingerTip3_R"}};
         static readonly string[] Strands={"Strand_00","Strand_01","Strand_02","Strand_03","Strand_04"};
@@ -144,34 +151,38 @@ namespace ProjectSpark.SparkV5.Pro
             var head=r.Get("Head");var mp=r.Get("MouthPivot");
             // Aim in the imported model's actual forward direction (derived from the visor), not assumed FBX axes.
             Quaternion old=head.localRotation;head.localRotation=r.rotations[head];Vector3 forward=mp.TransformDirection(r.forward), up=mp.TransformDirection(r.up);Quaternion targetRot=head.rotation;
-            if(focus){Vector3 direction=focus.position-head.position;if(direction.sqrMagnitude>.0001f){Quaternion aim=Quaternion.FromToRotation(forward,direction.normalized);targetRot=Quaternion.RotateTowards(head.rotation,aim*head.rotation,32);}}
-            float tilt=think?-6:State==SparkState.Listening?5:happy?3:0;targetRot=Quaternion.AngleAxis(tilt,forward)*targetRot;
+            var gazeTarget = VisualFocusTarget;
+            if(gazeTarget){Vector3 direction=gazeTarget.position-head.position;if(direction.sqrMagnitude>.0001f){Quaternion aim=Quaternion.FromToRotation(forward,direction.normalized);targetRot=Quaternion.RotateTowards(head.rotation,aim*head.rotation,32);}}
+            float tilt=State==SparkState.Listening?3:gesture==SparkGesture.Think?-4:gesture==SparkGesture.Celebrate?3:0;
+            targetRot=Quaternion.AngleAxis(tilt,forward)*targetRot;
             if(gesture==SparkGesture.Nod)targetRot=Quaternion.AngleAxis(Mathf.Sin(now*9)*9,Vector3.Cross(up,forward))*targetRot;
             if(gesture==SparkGesture.Shake)targetRot=Quaternion.AngleAxis(Mathf.Sin(now*10)*12,up)*targetRot;
             Quaternion local=Quaternion.Inverse(head.parent.rotation)*targetRot;head.localRotation=Quaternion.Slerp(old,local,k);
             float eyes=warn ? 0.68f : think ? 0.76f : happy ? 0.85f : State==SparkState.Listening ? 1.12f : 1f;
             for(int side=0;side<2;side++){Scale(r,EyeNames[side],new Vector3(1,blink*eyes,1),k);Rotate(r,BrowNames[side],new Vector3(0,0,(side==0?1:-1)*(warn?-16:happy?12:think?7:0)),k);
-                var g=r.Get(GazeNames[side]);Vector3 offset=Vector3.zero;if(focus&&g){Vector3 d=(focus.position-head.position).normalized;offset=mp.TransformDirection(r.right)*Mathf.Clamp(Vector3.Dot(d,mp.TransformDirection(r.right))*.02f,-.012f,.012f)+up*Mathf.Clamp(Vector3.Dot(d,up)*.02f,-.01f,.01f);offset=g.parent.InverseTransformVector(offset);}
+                var g=r.Get(GazeNames[side]);Vector3 offset=Vector3.zero;if(gazeTarget&&g){Vector3 d=(gazeTarget.position-head.position).normalized;offset=mp.TransformDirection(r.right)*Mathf.Clamp(Vector3.Dot(d,mp.TransformDirection(r.right))*.02f,-.012f,.012f)+up*Mathf.Clamp(Vector3.Dot(d,up)*.02f,-.01f,.01f);offset=g.parent.InverseTransformVector(offset);}
                 if(g)g.localPosition=Vector3.Lerp(g.localPosition,r.positions[g]+offset,k);
             }
             if(animateCrest)for(int i=0;i<5;i++)Rotate(r,Strands[i],new Vector3(Mathf.Sin(phase*.8f+i*.7f)*2.2f,0,0),k);
-            Rotate(r,"Body",new Vector3(walking?3:0,0,breathe*.7f),k);
+            Rotate(r,"Body",new Vector3(walking?3:0,0,HasRelaxedHands?0f:breathe*.7f),k);
             float swing=walking?Mathf.Sin(phase)*24:0;
             Rotate(r,"Hip_L",new Vector3(swing,0,0),k);Rotate(r,"Hip_R",new Vector3(-swing,0,0),k);
             Rotate(r,"Knee_L",new Vector3(walking?Mathf.Max(0,-swing)*1.5f:0,0,0),k);Rotate(r,"Knee_R",new Vector3(walking?Mathf.Max(0,swing)*1.5f:0,0,0),k);
             Rotate(r,"Ankle_L",new Vector3(-swing*.3f,0,0),k);Rotate(r,"Ankle_R",new Vector3(swing*.3f,0,0),k);
-            SparkGesture active=warn?SparkGesture.Stop:gesture==SparkGesture.None?(State==SparkState.Teaching||speaking?SparkGesture.Explain:think?SparkGesture.Think:happy?SparkGesture.Celebrate:SparkGesture.None):gesture;
+            // Teaching and success can remain selected after the action ends. Only a timed gesture
+            // or active narration should move the arms in those persistent presentation states.
+            SparkGesture active = warn ? SparkGesture.Stop : gesture != SparkGesture.None ? gesture :
+                speaking ? SparkGesture.Explain : SparkGesture.None;
             float arm=active==SparkGesture.Explain?22+10*Mathf.Sin(now*2.7f):active==SparkGesture.Celebrate?60:active==SparkGesture.Stop?42:active==SparkGesture.Wave?55:active==SparkGesture.Think?26:active==SparkGesture.Offer?34:active==SparkGesture.Inspect?30:active==SparkGesture.Count?40:0;
             bool OwnsArm(int side) => originalArms && originalArms.OwnsPose(side == 0
                 ? SparkTelescopicArms.ManipulatorSide.Left : SparkTelescopicArms.ManipulatorSide.Right);
             for (int side = 0; side < 2; side++)
             {
                 if (OwnsArm(side)) continue;
-                string suffix = side == 0 ? "_L" : "_R";
                 float sign = side == 0 ? -1f : 1f;
-                Rotate(r, "Shoulder" + suffix, new Vector3(-arm * .75f + sign * swing * .5f, 0, sign * arm * .6f), k);
-                Rotate(r, "Elbow" + suffix, new Vector3(-arm * .65f, 0, 0), k);
-                Rotate(r, "Wrist" + suffix, new Vector3(0, 0, side == 1 && active == SparkGesture.Wave ? Mathf.Sin(now * 9) * 25 : 0), k);
+                Rotate(r, ShoulderNames[side], new Vector3(-arm * .75f + sign * swing * .5f, 0, sign * arm * .6f), k);
+                Rotate(r, ElbowNames[side], new Vector3(-arm * .65f, 0, 0), k);
+                Rotate(r, WristNames[side], new Vector3(0, 0, side == 1 && active == SparkGesture.Wave ? Mathf.Sin(now * 9) * 25 : 0), k);
                 bool indexPose = (active == SparkGesture.Point && side == (pointLeft ? 0 : 1)) ||
                     (active == SparkGesture.Press && side == 1);
                 for (int finger = 0; finger < 4; finger++)

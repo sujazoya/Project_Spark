@@ -1,0 +1,48 @@
+[
+  {
+    "request": "master-blueprint1",
+    "status": "failed",
+    "trace": "D:\\Project_Spark_Master_Project\\Project_Spark\\Reports\\Spark_Final_Character\\Final_Certification\\Production_Hardening\\Level_001_Retraction_Obstruction.txt",
+    "finished": "2026-12-05T13:25:22.8494320+05:30",
+    "assertions": [
+      "PASS Cable geometry contract. Normal 1.185 over 1.160, peak segment 1.021. Rejected synthetic 10.540 route, short lead, stale source and backward segment.",
+      "PASS Actual production plan resolver rejected the saved stale approval. Authored layout or definition changed after review.",
+      "FAIL System.InvalidOperationException: The native commissioning actions, evaluator or checkpoint did not verify. STOPPED: Wire 3 did not finish its physical action safely. Spark could not complete the physical wiring: Native cable attached; original-hand retraction incomplete. LED on layer SparkInteractable blocks retraction from (1.777, 0.882, -2.998) towards (1.731, 0.890, -2.921). Probe radius 0.0220 m, start clearance 0.0754 m, surface normal (0.000, -0.057, -0.998).",
+      "PASS MainMenu serialized bytes unchanged during verification."
+    ]
+  },
+  {
+    "request": "master-blueprint25",
+    "status": "passed",
+    "trace": "D:\\Project_Spark_Master_Project\\Project_Spark\\Reports\\Spark_Master_Completion\\Evidence\\Level_025_Production_Candidate.txt",
+    "finished": "2026-12-05T13:26:47.1889230+05:30",
+    "assertions": [
+      "PASS Production Auto rejected the unapproved Level 25 procedure.",
+      "PASS Factory saved draft, recipe and current candidate have the same ordered actions and dependencies; procedure digest excluding layout revision C627C9C277C31AB9B19E5861D81F28161B3FA05596139B74AB2DB1053FA07D9D.",
+      "PASS Spark Live resolved the current candidate through the Factory review gate in this isolated session.",
+      "PASS Factory Level 25 exact current candidate revision C0AA597D93D313179AEAB6BF4CFBF62D0A3A111E9C4237B13B3EEB114B0F2394. 16 authored actions; 15/15 native steps; switch closed; output active; official 5/5; evaluator revision 17; solver revision 17.",
+      "PASS Level 25 native workstation: 0 original-hand placements, 3 authored initial items, 8/8 wires and official 5/5. Review revision 62B09D68B65062E5D4A95C7434581495522B87464E5A45C05C5D4DF4F0818BFF.",
+      "PASS Campaign checkpoint unchanged.",
+      "PASS Saved Factory plan and recipe SHA-256 unchanged. Saved draft remains unapproved.",
+      "PASS Verification complete.",
+      "PASS MainMenu serialized bytes unchanged during verification."
+    ]
+  },
+  {
+    "request": "master-blueprint21",
+    "status": "passed",
+    "trace": "D:\\Project_Spark_Master_Project\\Project_Spark\\Reports\\Spark_Final_Character\\Final_Certification\\Production_Hardening\\Level_021_Factory_Previous_Passed_Revision.txt",
+    "finished": "2026-12-05T13:27:41.3876327+05:30",
+    "assertions": [
+      "PASS Production Auto rejected the unapproved Level 21 procedure.",
+      "PASS Factory saved draft, recipe and current candidate have the same ordered actions and dependencies; procedure digest excluding layout revision AD037F1EF964EBA030C0BD1FB75732B0CA4ACCDBA5DC0B315EBA765217B96F1F.",
+      "PASS Spark Live resolved the current candidate through the Factory review gate in this isolated session.",
+      "PASS Factory Level 21 exact current candidate revision 57A742346A2C6D1FDED0A31D494032DE957B84FC1C19E6C20DC6F5BADCFF2D3A. 12 authored actions; 11/11 native steps; switch closed; output active; official 3/3; evaluator revision 75; solver revision 75.",
+      "PASS Level 21 native workstation: 0 original-hand placements, 2 authored initial items, 6/6 wires and official 3/3. Review revision CD8FCA4F54F16DC910B086CF79502EC6CC247B19A9111DC1849029EDB1095D3F.",
+      "PASS Campaign checkpoint unchanged.",
+      "PASS Saved Factory plan and recipe SHA-256 unchanged. Saved draft remains unapproved.",
+      "PASS Verification complete.",
+      "PASS MainMenu serialized bytes unchanged during verification."
+    ]
+  }
+]

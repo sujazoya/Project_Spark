@@ -50,12 +50,12 @@ namespace ProjectSpark.SparkV5.Pro
         private readonly List<Button> rows = new();
         private readonly List<Button> targetRows = new();
         private readonly List<Button> relatedRows = new();
-        private readonly List<string> stageHistory = new();
         private RectTransform targets, related;
         private GameObject approval;
         private NexusCommand selected;
         private IReadOnlyList<NexusTarget> displayedTargets;
         private string domain = "Workbench";
+        private GameObject workbenchActions;
         private string rowStamp;
         private string relatedStamp;
         private Vector2 displaySize;
@@ -71,8 +71,9 @@ namespace ProjectSpark.SparkV5.Pro
         private RectTransform titanFilters;
         private const int OmegaPageSize = 18;
         private static readonly string[] OmegaReleases = { "All", "V2–V12", "V14", "V15", "V16", "V17", "V18" };
-        private TMP_InputField omegaSearch;
-        private RectTransform omegaBrowserControls;
+        private TMP_InputField actionSearch;
+        private string actionQuery = "";
+        private RectTransform omegaBrowserControls, omegaFilters;
         private Button omegaPrevious, omegaNext, omegaFavorite;
         private TMP_Text omegaPageLabel, omegaReleaseLabel, omegaViewLabel;
         private int omegaPage, omegaRelease, omegaView;
@@ -113,7 +114,7 @@ namespace ProjectSpark.SparkV5.Pro
             float usable = Mathf.Max(1f, width - titanGrid.padding.horizontal - 1f);
             int columns = on && usable >= 720f ? 2 : 1;
             float cellWidth = Mathf.Max(1f, Mathf.Floor((usable - titanGrid.spacing.x * (columns - 1)) / columns));
-            Vector2 cell = new Vector2(cellWidth, on ? (columns == 1 ? 76f : 68f) : 42f);
+            Vector2 cell = new Vector2(cellWidth, on ? (columns == 1 ? 76f : 68f) : 48f);
             if (titanGrid.constraintCount != columns) titanGrid.constraintCount = columns;
             if ((titanGrid.cellSize - cell).sqrMagnitude > 0.01f) titanGrid.cellSize = cell;
         }
@@ -168,7 +169,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (!omega) omega = SparkSuperAbilityDirector.Ensure(executive);
             if (!omega) return;
             bool show=domain=="OMEGA";
-            if (omegaBrowserControls) omegaBrowserControls.gameObject.SetActive(show);
+            UpdateBrowserVisibility();
             // Single persistent compact ribbon; avoid repeating status in scrolling content.
             omegaStatus.gameObject.SetActive(false);
             if (omegaNote) omegaNote.gameObject.SetActive(false);
@@ -187,7 +188,7 @@ namespace ProjectSpark.SparkV5.Pro
                 if(omniRibbon.text!=line)omniRibbon.text=line;
             }
             titanFill.rectTransform.anchorMax=new Vector2(omega.SingularityProgress,1);
-            stop.interactable=omega.TitanCanCancel || workflow.Busy || (hub && hub.IsExecuting) || (executive.TryGetComponent<SparkEngineeringDeviceOperator>(out var op) && op.IsBusy);
+            stop.interactable=omega.TitanCanCancel || workflow.Busy || workflow.NativeExtractionActive || (hub && hub.IsExecuting) || (executive.TryGetComponent<SparkEngineeringDeviceOperator>(out var op) && op.IsBusy);
         }
         // Dedicated experimental lab. Existing NEXUS workflow remains the command owner.
         private RectTransform commandBrowser, labBrowser, labStack;
@@ -203,7 +204,7 @@ namespace ProjectSpark.SparkV5.Pro
         private SparkGenesisSchematic labSchematic;
         private string labDraftStamp="",labDraftError="";
         private SparkSuperAbilityDirector.GenesisView labDraftView;
-        private bool LabVisible => domain=="OMEGA" && titanFilter=="LAB";
+        private bool LabVisible => domain=="OMEGA" && titanFilter=="LAB" && actionQuery.Length == 0;
         private void LabVisibility(){
             if(!labBrowser || !commandBrowser)return;
             bool show=LabVisible;
@@ -249,7 +250,7 @@ namespace ProjectSpark.SparkV5.Pro
             transDetail=LabLabel(labStack,"",13,Muted,180);
             var experiments=Row(labStack,44);ButtonFor(experiments,"Research",()=>TransSubmit("trans research"));ButtonFor(experiments,"Open R1",()=>TransSubmit("trans fault open 1"));ButtonFor(experiments,"Short R1",()=>TransSubmit("trans fault short 1"));
             var storage=Row(labStack,44);ButtonFor(storage,"Save last",()=>TransSubmit("trans save"));ButtonFor(storage,"Load",()=>TransSubmit("trans load"));ButtonFor(storage,"Report",()=>TransSubmit("trans report"));
-            var tools=Row(labStack,44);ButtonFor(tools,"Mission",()=>TransSubmit("trans mission"));ButtonFor(tools,"Self test",()=>TransSubmit("trans self test"));ButtonFor(tools,"Help",()=>TransSubmit("trans help"));
+            var tools=Row(labStack,44);ButtonFor(tools,"Mission",()=>TransSubmit("trans mission"));ButtonFor(tools,"Help",()=>TransSubmit("trans help"));
             LabLabel(labStack,"Draft graphs are predictions. Research and finite open/short faults use the last recorded model and do not change it. The cursor reports a sampled point, not an interpolated measurement. Save replaces one local slot. No native circuit writes.",12,Muted,90);
         }
         private void TransCursorRead(){if(transView==null){transCursor.text="No valid sample";return;}var v=transView;int i=Math.Max(0,Math.Min(transIndex,v.X.Length-1));transIndex=i;double x=v.Kind=="ac"?Math.Pow(10,v.X[i]):v.X[i];transCursor.text=FormattableString.Invariant($"SAMPLE {i+1}/{v.X.Length} | {x:G5} {(v.Kind=="ac"?"Hz":v.Kind=="step"?"ms":"point")}\n{v.First}: {v.A[i]:G6}\n{v.Second}: {v.B[i]:G6}");transPlotA.SetCursor(i);transPlotB.SetCursor(i);}
@@ -308,7 +309,7 @@ namespace ProjectSpark.SparkV5.Pro
             infinityDetail=LabLabel(labStack,"",13,Muted,245);
             var storage=Row(labStack,46);infinitySave=ButtonFor(storage,"Save last",()=>InfinitySubmit("infinity save"));infinityLibrary=ButtonFor(storage,"Library",()=>InfinitySubmit("infinity library"));infinityClear=ButtonFor(storage,"Clear saved",()=>InfinitySubmit("infinity clear"));
             var load=Row(labStack,42);infinitySlot=MakeInput(load);infinitySlot.characterLimit=1;infinitySlot.contentType=TMP_InputField.ContentType.IntegerNumber;infinitySlot.SetTextWithoutNotify("1");infinitySlot.GetComponent<LayoutElement>().flexibleWidth=1;infinityLoad=ButtonFor(load,"Load slot 1–8",()=>{if(int.TryParse(infinitySlot.text,out int n)&&n>=1&&n<=8)InfinitySubmit(n==1?"infinity load":"infinity load "+n);});
-            var tools=Row(labStack,44);ButtonFor(tools,"Use last",InfinityUseLast);ButtonFor(tools,"Self test",()=>InfinitySubmit("infinity self test"));ButtonFor(tools,"Help",()=>InfinitySubmit("infinity help"));
+            var tools=Row(labStack,44);ButtonFor(tools,"Use last",InfinityUseLast);ButtonFor(tools,"Help",()=>InfinitySubmit("infinity help"));
             LabLabel(labStack,"Library: 8 local models, newest first; no automatic overwrite. Load re-solves the model. Auto research compares three parameter cases and reports them via Spark Live. For freeform: 0=ground, 1=source, 2–7=unknown nodes, max 16 resistors.",12,Muted,95);
             InfinityDefaults();InfinityInputs();
         }
@@ -430,7 +431,7 @@ namespace ProjectSpark.SparkV5.Pro
             string reason=omega.OmegaBlocker(command);if(reason.Length>0){labLock.text=reason;return;}
             var entry=catalog.Commands.FirstOrDefault(x=>x.Phrase=="spark ability "+command);
             Choose(entry);if(entry==null)input.SetTextWithoutNotify("spark ability "+command);
-            UpdatePreview();stageHistory.Clear();workflow.Start(entry,entry==null?input.text:"");
+            UpdatePreview();workflow.Start(entry,entry==null?input.text:"");
         }
         private void RefreshLab(){
             if(!LabVisible || !labBrowser || !omega || labFields[0]==null)return;
@@ -547,7 +548,7 @@ namespace ProjectSpark.SparkV5.Pro
             {
                 nextOmegaSample = Time.unscaledTime + .25f;
                 RefreshOmega();
-                if (domain == "OMEGA") { RefreshRows(); UpdatePreview(); run.interactable = !workflow.Busy && (selected == null || string.IsNullOrEmpty(workflow.Blocker(selected, context.Snapshot))); }
+                if (domain == "OMEGA" || actionQuery.Length > 0) { RefreshRows(); UpdatePreview(); run.interactable = !workflow.Busy && (selected == null || string.IsNullOrEmpty(workflow.Blocker(selected, context.Snapshot))); }
             }
             if (!reducedMotion && dial) dial.Rotate(0f, 0f, Time.unscaledDeltaTime * (omega && omega.OmegaVisualActive ? 24f : 7f));
         }
@@ -607,10 +608,17 @@ namespace ProjectSpark.SparkV5.Pro
         private void RenderWorkflow()
         {
             if (!Visible || timeline == null) return;
-            if (stageHistory.Count == 0 || stageHistory[^1] != workflow.Stage.ToString())
-                stageHistory.Add(workflow.Stage.ToString());
-            if (stageHistory.Count > 6) stageHistory.RemoveAt(0);
-            timeline.text = string.Join("  ›  ", stageHistory) + (string.IsNullOrEmpty(workflow.Detail) ? "" : "\n" + workflow.Detail);
+            string progress = workflow.Stage switch
+            {
+                NexusStage.AwaitingApproval => "Waiting for confirmation",
+                NexusStage.Running => "Spark is working",
+                NexusStage.Verifying => "Checking the result",
+                NexusStage.Succeeded => "Operation completed",
+                NexusStage.Cancelled => "Returning control",
+                NexusStage.Failed or NexusStage.TimedOut => "Could not complete the request",
+                _ => ""
+            };
+            timeline.text = string.IsNullOrEmpty(progress) ? workflow.Detail : progress + "\n" + workflow.Detail;
             timeline.color = workflow.Stage switch
             {
                 NexusStage.AwaitingApproval => Amber, NexusStage.Succeeded => Green,
@@ -629,7 +637,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (!awaiting && lastApprovalVisible) run.Select();
             lastApprovalVisible = awaiting;
             pause.interactable = hub && hub.IsExecuting;
-            stop.interactable = workflow.Busy || (hub && hub.IsExecuting) ||
+            stop.interactable = workflow.Busy || workflow.NativeExtractionActive || (hub && hub.IsExecuting) ||
                 (executive.TryGetComponent<SparkEngineeringDeviceOperator>(out var devices) && devices.IsBusy);
             run.interactable = !workflow.Busy && (selected == null || string.IsNullOrEmpty(workflow.Blocker(selected, context.Snapshot)));
             RefreshRows();
@@ -640,13 +648,17 @@ namespace ProjectSpark.SparkV5.Pro
             if (!Visible || content == null || LabVisible) return;
             var snapshot = context.Snapshot;
             bool isOmega = domain == "OMEGA";
-            var entries = catalog.Commands.Where(command => command.Category == domain && (!isOmega || OmegaMatches(command))).ToArray();
-            if (isOmega)
+            bool searching = actionQuery.Length > 0;
+            bool paged = isOmega || searching;
+            var entries = catalog.PlayerCommands.Where(command => searching
+                ? MatchesActionSearch(command)
+                : command.Category == domain && (!isOmega || OmegaMatches(command))).ToArray();
+            if (paged)
             {
-                if (omegaView == 2) entries = entries.OrderBy(command => omegaRecent.IndexOf(command.Id)).ToArray();
+                if (!searching && omegaView == 2) entries = entries.OrderBy(command => omegaRecent.IndexOf(command.Id)).ToArray();
                 int pages = Mathf.Max(1, (entries.Length + OmegaPageSize - 1) / OmegaPageSize);
                 omegaPage = Mathf.Clamp(omegaPage, 0, pages - 1);
-                omegaPageLabel.text = entries.Length == 0 ? "No matching abilities" : $"Page {omegaPage + 1}/{pages} · {entries.Length} abilities";
+                omegaPageLabel.text = entries.Length == 0 ? "No matching actions" : $"Page {omegaPage + 1}/{pages} · {entries.Length} actions";
                 omegaPrevious.interactable = omegaPage > 0;
                 omegaNext.interactable = omegaPage + 1 < pages;
                 entries = entries.Skip(omegaPage * OmegaPageSize).Take(OmegaPageSize).ToArray();
@@ -660,10 +672,11 @@ namespace ProjectSpark.SparkV5.Pro
                     (command.Title + (domain=="OMEGA"?(omega && omega.OmegaVisualActive && command.Phrase=="spark ability "+omega.TitanActive?"\nACTIVE":blockers[index].Length==0?"\nREADY":"\nBLOCKED: "+blockers[index]):(blockers[index].Length == 0 ? "" : "  ·  " + blockers[index])),
                     blockers[index].Length == 0 ? Ink : Muted, (Action)(() => Choose(command)))));
                 for(int i=0;i<entries.Length;i++){
+                    rows[i].name = entries[i].Id;
                     StyleTitanCard(rows[i], entries[i], blockers[i]);
                 }
             }
-            var suggestions = catalog.Commands
+            var suggestions = catalog.PlayerCommands
                 .Select(command => (command, score: Score(command, snapshot)))
                 .Where(entry => entry.score > 0 && string.IsNullOrEmpty(workflow.Blocker(entry.command, snapshot)))
                 .OrderByDescending(entry => entry.score)
@@ -692,10 +705,28 @@ namespace ProjectSpark.SparkV5.Pro
                 _ => "V2–V12"
             };
             if (omegaRelease != 0 && release != OmegaReleases[omegaRelease]) return false;
-            string query = omegaSearch.text.Trim();
-            return query.Length == 0 || command.Title.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                command.Phrase.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                command.Aliases.Any(alias => alias.Contains(query, StringComparison.OrdinalIgnoreCase));
+            return true;
+        }
+
+        private bool MatchesActionSearch(NexusCommand command) =>
+            command.Title.Contains(actionQuery, StringComparison.OrdinalIgnoreCase) ||
+            command.Phrase.Contains(actionQuery, StringComparison.OrdinalIgnoreCase) ||
+            command.Aliases.Any(alias => alias.Contains(actionQuery, StringComparison.OrdinalIgnoreCase));
+
+        private void ChangeActionSearch(string query)
+        {
+            actionQuery = query.Trim();
+            UpdateBrowserVisibility();
+            LabVisibility();
+            ChangeOmegaPage(0);
+        }
+
+        private void UpdateBrowserVisibility()
+        {
+            bool searching = actionQuery.Length > 0;
+            workbenchActions.SetActive(domain == "Workbench" && !searching);
+            omegaBrowserControls.gameObject.SetActive(domain == "OMEGA" || searching);
+            omegaFilters.gameObject.SetActive(domain == "OMEGA" && !searching);
         }
 
         private void ChangeOmegaPage(int page)
@@ -774,15 +805,46 @@ namespace ProjectSpark.SparkV5.Pro
         private void UpdatePreview()
         {
             var blocker = selected == null ? "" : workflow.Blocker(selected, context.Snapshot);
-            preview.text = (selected?.Format(input.text) ?? "Ask Spark") +
+            preview.text = (selected?.Title ?? "Ask Spark") +
                 (string.IsNullOrEmpty(blocker) ? "" : "\n" + blocker);
         }
 
         private void Execute()
         {
             if (workflow.Busy) return;
-            stageHistory.Clear();
+            if (selected == null)
+            {
+                string question = input.text;
+                input.SetTextWithoutNotify("");
+                executive.AskPlayer(question);
+                return;
+            }
             workflow.Start(selected, input.text);
+        }
+
+        private void RunWorkbenchAction(string id)
+        {
+            var command = catalog.PlayerCommands.FirstOrDefault(entry => entry.Id == id);
+            if (command == null) return;
+            SubmitPlayerRequest(command, "");
+        }
+
+        internal void SubmitPlayerRequest(NexusCommand command, string parameter)
+        {
+            if (command.Id == "mode.manual" && workflow.Busy)
+            {
+                workflow.Cancel();
+                executive.TrySubmitNexus(command.Phrase);
+                return;
+            }
+            if (workflow.Busy)
+            {
+                timeline.text = "Spark is working. Wait for it to finish or choose Cancel.";
+                return;
+            }
+            Choose(command);
+            if (!string.IsNullOrWhiteSpace(parameter)) input.SetTextWithoutNotify(parameter);
+            Execute();
         }
 
         private void Build()
@@ -827,6 +889,9 @@ namespace ProjectSpark.SparkV5.Pro
                 void Browse()
                 {
                     domain = item;
+                    actionSearch.SetTextWithoutNotify("");
+                    actionQuery = "";
+                    UpdateBrowserVisibility();
                     omegaPage = 0;
                     if (!workflow.Busy) Choose(null);
                     PaintDomains();
@@ -835,8 +900,9 @@ namespace ProjectSpark.SparkV5.Pro
                     RefreshRows();
                     scroll.verticalNormalizedPosition = 1;
                 }
-                var compactButton = ButtonFor(i < 3 ? compactRow : compactRow2, item, Browse);
-                var radialButton = ButtonFor(radial, item, Browse);
+                string caption = item == "OMEGA" ? "Abilities" : item;
+                var compactButton = ButtonFor(i < 3 ? compactRow : compactRow2, caption, Browse);
+                var radialButton = ButtonFor(radial, caption, Browse);
                 domainButtons[item] = new List<Button> { compactButton, radialButton };
                 var card = (RectTransform)radialButton.transform;
                 float angle = (90f - i * (360f / Domains.Length)) * Mathf.Deg2Rad;
@@ -863,6 +929,11 @@ namespace ProjectSpark.SparkV5.Pro
             titanFilters.gameObject.SetActive(false);
             omniRibbon=Label(safe,"GENESIS / STANDBY",12,Cyan);omniRibbon.enableWordWrapping=false;omniRibbon.overflowMode=TextOverflowModes.Ellipsis;
             var ribbonSize=omniRibbon.gameObject.AddComponent<LayoutElement>();ribbonSize.minHeight=54;ribbonSize.preferredHeight=54;ribbonSize.flexibleHeight=0;omniRibbon.gameObject.SetActive(false);
+            actionSearch = MakeInput(safe);
+            actionSearch.name = "Search Spark actions";
+            actionSearch.GetComponent<LayoutElement>().preferredHeight = 44;
+            if (actionSearch.placeholder is TMP_Text searchHint) searchHint.text = "Find an action or ability";
+            actionSearch.onValueChanged.AddListener(ChangeActionSearch);
             var scrollRoot = Rect(safe, "Command browser");commandBrowser=scrollRoot;
             var flex = scrollRoot.gameObject.AddComponent<LayoutElement>();
             flex.flexibleHeight = 1f; flex.minHeight = 30;
@@ -878,27 +949,43 @@ namespace ProjectSpark.SparkV5.Pro
             Vertical(stack, 5, 0);
             stack.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             scroll.viewport = view; scroll.content = stack;
+            var quick = Rect(stack, "Workbench quick actions");
+            workbenchActions = quick.gameObject;
+            Vertical(quick, 4, 0);
+            Label(quick, "Choose how Spark helps", 16, Ink, true);
+            var modes = Row(quick, 46);
+            ButtonFor(modes, "Manual", () => RunWorkbenchAction("mode.manual"));
+            ButtonFor(modes, "Assisted", () => RunWorkbenchAction("mode.assisted"));
+            ButtonFor(modes, "Automatic", () => RunWorkbenchAction("mode.auto"));
+            var help = Label(quick, "Manual: you build. Assisted: Spark guides you or performs a step you confirm. Automatic: Spark runs supported, reviewed plans.", 14, Muted);
+            help.enableWordWrapping = true;
+            var startingActions = Row(quick, 46);
+            ButtonFor(startingActions, "Get a hint", () => RunWorkbenchAction("work.hint"));
+            ButtonFor(startingActions, "Objectives", () => RunWorkbenchAction("work.objectives"));
+            ButtonFor(startingActions, "Diagnose level", () => RunWorkbenchAction("work.diagnose"));
+            var buildActions = Row(quick, 46);
+            ButtonFor(buildActions, "Suggest a wire", () => RunWorkbenchAction("wire.suggest"));
+            ButtonFor(buildActions, "Build level", () => RunWorkbenchAction("wire.draw"));
+            var wireActions = Row(quick, 46);
+            ButtonFor(wireActions, "Connect one proposed wire", () => RunWorkbenchAction("wire.approve"));
+            ButtonFor(wireActions, "Undo last AI wire", () => RunWorkbenchAction("wire.undo"));
             leftTitle = Label(stack, "COMMANDS", 12, Muted);
             omegaBrowserControls = Rect(stack, "OMEGA ability browser controls");
             Vertical(omegaBrowserControls, 4, 0);
-            omegaSearch = MakeInput(omegaBrowserControls);
-            omegaSearch.name = "Find an OMEGA ability";
-            if (omegaSearch.placeholder is TMP_Text placeholder) placeholder.text = "Search abilities";
-            omegaSearch.onValueChanged.AddListener(_ => ChangeOmegaPage(0));
-            var abilityFilters = Row(omegaBrowserControls, 44);
-            omegaReleaseLabel = ButtonFor(abilityFilters, "Release: All", () =>
+            omegaFilters = Row(omegaBrowserControls, 44);
+            omegaReleaseLabel = ButtonFor(omegaFilters, "Release: All", () =>
             {
                 omegaRelease = (omegaRelease + 1) % OmegaReleases.Length;
                 omegaReleaseLabel.text = "Release: " + OmegaReleases[omegaRelease];
                 ChangeOmegaPage(0);
             }).GetComponentInChildren<TMP_Text>();
-            omegaViewLabel = ButtonFor(abilityFilters, "All abilities", () =>
+            omegaViewLabel = ButtonFor(omegaFilters, "All abilities", () =>
             {
                 omegaView = (omegaView + 1) % 3;
                 omegaViewLabel.text = omegaView == 1 ? "Favorites" : omegaView == 2 ? "Recent" : "All abilities";
                 ChangeOmegaPage(0);
             }).GetComponentInChildren<TMP_Text>();
-            omegaFavorite = ButtonFor(abilityFilters, "Favorite", () =>
+            omegaFavorite = ButtonFor(omegaFilters, "Favorite", () =>
             {
                 if (selected?.Category != "OMEGA") return;
                 if (!omegaFavorites.Remove(selected.Id)) omegaFavorites.Add(selected.Id);

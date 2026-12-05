@@ -1,0 +1,10 @@
+Requested isolated gameplay replay of cooperative
+Saved MainMenu gameplay replay · cooperative
+Native cooperative fixture at (-0.427, 1.331, 1.080); grip spacing 0.450 m; destination (-0.427, 1.331, 0.910).
+PASS mid-lift cancellation returned the same native rigidbody to pickup and retracted both original hands.
+FAIL System.InvalidOperationException: The native fixture changed circuit topology or saved progress.
+  at ProjectSpark.FinalCharacter.Editor.SparkCooperativeHandVerification.Require (System.Boolean value, System.String reason) [0x00014] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkCooperativeHandVerification.cs:148 
+  at ProjectSpark.FinalCharacter.Editor.SparkCooperativeHandVerification.Run (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, System.String directory, System.Action`1[T] log) [0x00a88] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkCooperativeHandVerification.cs:93 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.StateChanged (UnityEditor.PlayModeStateChange state) [0x00572] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:291 
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

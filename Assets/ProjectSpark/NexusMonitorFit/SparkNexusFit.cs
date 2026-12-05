@@ -49,6 +49,7 @@ namespace ProjectSpark.Gameplay {
   readonly TMP_Text[] metricScale=new TMP_Text[3];
   readonly TMP_Text[] targetLabels=new TMP_Text[6];
   readonly NexusFitGraphic[] targetMarks=new NexusFitGraphic[6];
+  string eventHistoryText = "";
   TMP_Text progressSummary, diagnosticTitle;
   NexusFitGraphic diagnosticLamp;
   readonly TMP_Text[] channelLegend=new TMP_Text[3];
@@ -76,7 +77,7 @@ namespace ProjectSpark.Gameplay {
   void Unbind(){UnbindManager();if(boundAI)boundAI.AnswerReady-=Answer;boundAI=null;}
   void Changed(SparkLevelDefinition l){dirty=true;} void Failed(SparkLevelDefinition l,string reason){dirty=true;} void ResetLevel(SparkLevelDefinition l){ClearHistory();dirty=true;}
   void Answer(string q,string a){lastQuestion=q;lastAnswer=a;dirty=true;}
-  void ClearHistory(){head=count=objectivePage=0;paused=false;pauseAt=0;events.Clear();lastEvent="";lastAnswer="No native answer received.";lastQuestion="";previousValid=false;}
+  void ClearHistory(){head=count=objectivePage=0;paused=false;pauseAt=0;events.Clear();lastEvent=eventHistoryText="";lastAnswer="No native answer received.";lastQuestion="";previousValid=false;}
   void Update(){if(!design)return;Fit();if(nativeLayout){
     bool nativeOverlay=(nativeScan&&nativeScan.gameObject.activeInHierarchy)||(nativeInspection&&nativeInspection.gameObject.activeInHierarchy)||(nativeScreenOut&&nativeScreenOut.gameObject.activeInHierarchy);
     bool show=!legacyMode&&!closed&&!minimized&&!nativeOverlay;
@@ -87,7 +88,17 @@ namespace ProjectSpark.Gameplay {
    bool fresh=manager&&manager.HasCurrentElectricalEvaluation;if(fresh!=previousValid){dirty=true;previousValid=fresh;}
    if(manager&&manager.ActiveLevel!=lastLevel){lastLevel=manager.ActiveLevel;ClearHistory();dirty=true;}
    if(!closed&&!minimized&&(dirty||now>=nextSample)){bool record=now>=nextSample;if(record)nextSample=now+sampleInterval;RefreshData(record);dirty=false;}
-   if(now>=nextVisual){UpdateSurfaceSettings();if(opticalMaterial){opticalMaterial.SetFloat("_Motion",reducedMotion?0:1);opticalMaterial.SetFloat("_Strength",opticsStrength);if(opticsLayer&&opticsLayer.enabled!=opticalEffects)opticsLayer.enabled=opticalEffects;}nextVisual=now+(reducedMotion ? .2f : 1f/Mathf.Max(5,animationHz));Set(footerTime,DateTime.Now.ToString("HH:mm:ss"));if(!closed&&!minimized){if(!legacyMode && pageRoot && pageRoot.gameObject.activeInHierarchy){ AnimateRing(statusRing,now);AnimateRing(integrityRing,now);AnimateRing(diagnosticLamp,now);AnimateRing(progressRing,now);AnimateRing(voltGauge,now);AnimateRing(ampGauge,now);AnimateRing(wattGauge,now);if(circuitGraphic&&circuitGraphic.HasPoweredLinks&&circuitGraphic.gameObject.activeInHierarchy&&(!reducedMotion||circuitGraphic.phase!=0)){circuitGraphic.phase=reducedMotion?0:now*.36f;circuitGraphic.SetVerticesDirty();}}if(page==5&&voiceGraphic&&voiceGraphic.gameObject.activeInHierarchy){voiceGraphic.value=character&&character.IsTalking()?Mathf.Clamp01(character.GetVoiceAmplitude()):0;voiceGraphic.SetVerticesDirty();Set(aiVoice,character?(character.IsTalking()?"SPEAKING":"IDLE"):"VOICE UNAVAILABLE");}}}
+   if(now>=nextVisual){UpdateSurfaceSettings();if(opticalMaterial){opticalMaterial.SetFloat("_Motion",reducedMotion?0:1);opticalMaterial.SetFloat("_Strength",opticsStrength);if(opticsLayer&&opticsLayer.enabled!=opticalEffects)opticsLayer.enabled=opticalEffects;}nextVisual=now+(reducedMotion ? .2f : 1f/Mathf.Max(5,animationHz));UpdateClock();if(!closed&&!minimized){if(!legacyMode && pageRoot && pageRoot.gameObject.activeInHierarchy){ AnimateRing(statusRing,now);AnimateRing(integrityRing,now);AnimateRing(diagnosticLamp,now);AnimateRing(progressRing,now);AnimateRing(voltGauge,now);AnimateRing(ampGauge,now);AnimateRing(wattGauge,now);if(circuitGraphic&&circuitGraphic.HasPoweredLinks&&circuitGraphic.gameObject.activeInHierarchy&&(!reducedMotion||circuitGraphic.phase!=0)){circuitGraphic.phase=reducedMotion?0:now*.36f;circuitGraphic.SetVerticesDirty();}}if(page==5&&voiceGraphic&&voiceGraphic.gameObject.activeInHierarchy){voiceGraphic.value=character&&character.IsTalking()?Mathf.Clamp01(character.GetVoiceAmplitude()):0;voiceGraphic.SetVerticesDirty();Set(aiVoice,character?(character.IsTalking()?"SPEAKING":"IDLE"):"VOICE UNAVAILABLE");}}}
+  }
+  private long shownClockSecond = -1;
+  private void UpdateClock()
+  {
+   if (!footerTime || !footerTime.isActiveAndEnabled) return;
+   var now = DateTime.Now;
+   long second = now.Ticks / TimeSpan.TicksPerSecond;
+   if (second == shownClockSecond) return;
+   shownClockSecond = second;
+   Set(footerTime, now.ToString("HH:mm:ss"));
   }
   void AnimateRing(NexusFitGraphic g,float now){if(!g||!g.gameObject.activeInHierarchy)return;float v=reducedMotion||!g.validValue?g.value:Mathf.Lerp(g.displayValue,g.value,1-Mathf.Exp(-12f/Mathf.Max(5,animationHz)));if(Mathf.Abs(v-g.value)<.001f)v=g.value;if(Mathf.Approximately(g.displayValue,v)&&g.phase==0)return;g.phase=0;g.displayValue=v;g.SetVerticesDirty();}
   void Fit(){if(!fittedHost||!design)return;var r=fittedHost.rect;if(r.width<=0||r.height<=0)return;var scale=new Vector3(r.width/DW,r.height/DH,1);if(design.localScale!=scale)design.localScale=scale;}
@@ -305,8 +316,30 @@ namespace ProjectSpark.Gameplay {
    Set(voltage,Reading(valid,s.voltage,"V"));Set(current,Reading(valid,s.current,"A"));Set(power,Reading(valid,s.power,"W"));for(int k=0;k<3;k++)if(metricValidity[k]){Set(metricValidity[k],valid?"VALID READING":"NO DATA");metricValidity[k].color=valid?Green:Muted;}if(record&&!paused){samples[0,head]=s.voltage;samples[1,head]=s.current;samples[2,head]=s.power;validSamples[head]=valid;sampleTimes[head]=Time.unscaledTime;head=(head+1)%HistoryCapacity;count=Mathf.Min(count+1,HistoryCapacity);}
    if(statusRing){statusRing.color=c;statusRing.value=reported?1:.25f;statusRing.validValue=true;statusRing.SetVerticesDirty();}if(progressRing){progressRing.value=reported?s.progress01:0;progressRing.validValue=reported&&s.totalTargets>0;progressRing.color=lastReport?Muted:Cyan;progressRing.SetVerticesDirty();}if(progress)progress.color=lastReport?Muted:White;if(progressSummary)progressSummary.color=lastReport?Muted:fresh?Green:Muted;Gauge(voltGauge,0,valid,s.voltage);Gauge(ampGauge,1,valid,s.current);Gauge(wattGauge,2,valid,s.power);Feed(graph);for(int j=0;j<3;j++){Feed(miniTraces[j]);Feed(analysisTraces[j]);if(analysisStats[j]){float min,max;Range(j,out min,out max);Set(analysisStats[j],Finite(min)?"MIN "+min.ToString("0.###")+"\nMAX "+max.ToString("0.###"):"NO VALID SAMPLES");}}if(graphAvailability){float min,max;Range(0,out min,out max);graphAvailability.gameObject.SetActive(!Finite(min));}if(stats){string result="";string[] units={"V","A","W"};for(int k=0;k<3;k++){float lo,hi;Range(k,out lo,out hi);string range=Finite(lo)?lo.ToString("0.###")+"–"+hi.ToString("0.###"):"--";result+=units[k]+": "+range+"    ";if(channelLegend[k])Set(channelLegend[k],units[k]+"  "+range);}Set(trendTimeEnd,paused?"HOLD":"NOW");Set(trendTimeLeft,"-"+HistorySpan.ToString("0")+"s");Set(trendTimeMid,"-"+(HistorySpan*.5f).ToString("0")+"s");Set(stats,page==0?"INDEPENDENT MIN–MAX  /  "+HistorySpan.ToString("0")+"s  /  "+(paused?"PAUSED":valid?"LIVE HISTORY":"PAST SAMPLES / NO LIVE DATA"):"WINDOW "+HistorySpan.ToString("0")+" s  /  INDEPENDENT AXES  /  "+(paused?"HISTORY HELD":valid?"LIVE HISTORY":"PAST SAMPLES / NO LIVE DATA"));}
    if(circuitGraphic){connections.Clear();if(has&&manager.CircuitSystem)manager.CircuitSystem.CopyConnections(connections);circuitGraphic.SetTopology(connections,fresh);Set(circuitCaption,has&&manager.CircuitSystem?(connections.Count==0?"No native links present":connections.Count+(fresh?" native links / projected view":" native links / unverified")):"Topology unavailable");}
-   string ev=reported?reportPrefix+reportState+" / "+reportMessage:"EVALUATION UNAVAILABLE";if(ev!=lastEvent){lastEvent=ev;events.Insert(0,DateTime.Now.ToString("HH:mm:ss")+"   "+ev);if(events.Count>32)events.RemoveAt(32);}if(history)Set(history,string.Join("\n",events.GetRange(0,Mathf.Min(32,events.Count))));if(objectives){int visible=0;int start=page==0?0:objectivePage*6;int limit=page==0?4:6;
-    if(fresh){var targets=manager.TargetResults;visible=Mathf.Clamp(targets.Count-start,0,limit);Set(objectives,visible==0?"No target results available.":"");if(progressSummary)Set(progressSummary,s.GetProgressText()+" TARGETS");for(int j=0;j<visible;j++){var target=targets[start+j];Set(targetLabels[j],(start+j+1).ToString("00")+"  "+target.displayName);targetLabels[j].color=target.satisfied?Green:White;targetMarks[j].value=target.satisfied?1:0;targetMarks[j].SetVerticesDirty();}}
+   string ev=reported?reportPrefix+reportState+" / "+reportMessage:"EVALUATION UNAVAILABLE";if(ev!=lastEvent){lastEvent=ev;events.Insert(0,DateTime.Now.ToString("HH:mm:ss")+"   "+ev);if(events.Count>32)events.RemoveAt(32);eventHistoryText=string.Join("\n",events);}if(history)Set(history,eventHistoryText);if(objectives){int visible=0;int start=page==0?0:objectivePage*6;int limit=page==0?4:6;
+    if(fresh)
+    {
+     var targets = manager.TargetResults;
+     visible = Mathf.Clamp(targets.Count - start, 0, limit);
+     Set(objectives, visible == 0 ? "No target results available." : "");
+     if (progressSummary) Set(progressSummary, s.GetProgressText() + " TARGETS");
+     for (int j = 0; j < visible; j++)
+     {
+      var target = targets[start + j];
+      var label = targetLabels[j];
+      if (label)
+      {
+       Set(label, (start + j + 1).ToString("00") + "  " + target.displayName);
+       label.color = target.satisfied ? Green : White;
+      }
+      var mark = targetMarks[j];
+      if (mark)
+      {
+       mark.value = target.satisfied ? 1 : 0;
+       mark.SetVerticesDirty();
+      }
+     }
+    }
     else if(lastReport&&s.totalTargets>0){Set(objectives,"Last reported targets: "+s.GetProgressText()+".\nLive evaluation unavailable.");Set(progressSummary,"LAST "+s.GetProgressText());}
     else{Set(objectives,"Waiting for current target results.");Set(progressSummary,"-- TARGETS");}
     for(int j=0;j<limit;j++){if(targetLabels[j])targetLabels[j].transform.parent.gameObject.SetActive(j<visible);}

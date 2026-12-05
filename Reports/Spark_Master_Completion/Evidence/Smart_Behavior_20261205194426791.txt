@@ -1,0 +1,14 @@
+Spark MainMenu verification 06-12-2026 01:14:26 +05:30
+LIVE | spark ability field auto | L21 | topology=2 | solve=5 | evaluated=5 | 29.7ms | Automatic formation started; completion pending.
+ASSERT | omega.field_auto | True | expected: automatic formation owns a local proxy workspace | observed: Automatic formation started; completion pending.
+LIVE | spark ability field halt | L21 | topology=2 | solve=5 | evaluated=5 | 0.4ms | Formation not completed: halt requested; copies released under local gravity
+ASSERT | omega.field_halt | True | expected: cancellation releases the proxy under local gravity | observed: Formation not completed: halt requested; copies released under local gravity
+LIVE | spark ability field auto | L21 | topology=2 | solve=5 | evaluated=5 | 0.1ms | Automatic formation started; completion pending.
+LIVE | spark ability field status | L21 | topology=2 | solve=5 | evaluated=5 | 0.1ms | Completed and settled 1 isolated rigid bodies; native components unchanged. | FIELD FORMATION COMPLETE | copies 1/3 | active 1 | held False | position (-0.300, 0.038, 0.230) m | speed 0.000 m/s
+PASS Automatic Field finished lift, transport, lower and settle after a fresh request. Completed and settled 1 isolated rigid bodies; native components unchanged. | FIELD FORMATION COMPLETE | copies 1/3 | active 1 | held False | position (-0.300, 0.038, 0.230) m | speed 0.000 m/s
+LIVE | spark ability field close | L21 | topology=2 | solve=5 | evaluated=5 | 2.0ms | Field closed by player; all isolated objects removed from display.
+PASS field-auto | 2/2 steps
+PASS Player progression checkpoint unchanged
+PASS Verification complete.
+PASS MainMenu serialized bytes unchanged during verification.
+Returned to Edit Mode.

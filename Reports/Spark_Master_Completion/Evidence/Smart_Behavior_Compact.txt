@@ -1,5 +1,5 @@
 Smart verification | Level 21 | one Play Mode session for each selected set of batches
-Filter: pending | Selected: 8
+Filter: export | Selected: 0
 passed | diagnosis | SparkSuperAbilityDirector.PHOENIX | 9/9 outcomes
 passed | electrical-timeline | SparkSuperAbilityDirector.GENESIS / CHRONOS | 13/13 outcomes
 passed | transcendence | SparkTranscendenceModels | 6/6 outcomes
@@ -9,6 +9,10 @@ passed | prime-auto | SparkSuperAbilityDirector.PRIME | 5/5 outcomes
 passed | authoritative-readback | LevelGamePlayManager / SparkSuperAbilityDirector | 3/3 outcomes
 passed | desktop-selection | SparkGameplayController / SparkSelectionController | 0/0 outcomes
 passed | atlas-cancellation | SparkSuperAbilityDirector.Fusion / native original arm | 4/4 outcomes
+passed | guidance-contracts | Spark Live catalog, context policy and guided workflows | 5/5 outcomes
+passed | installed-self-tests | Live scoped ability self-tests | 22/22 outcomes
+passed | supervisor-manual-workflows | Manual supervised planning and native review cleanup | 6/6 outcomes
+passed | supervisor-automatic-workflows | Bounded Auto workflows and decision history | 4/4 outcomes
 passed | field-manual | TELEKINETIC isolated physics | 15/15 outcomes
 passed | chronos-workspace | CHRONOS isolated rigid-body timeline | 16/16 outcomes
 passed | field-auto | TELEKINETIC isolated formation | 2/2 outcomes
@@ -51,13 +55,9 @@ passed | workbench-lab | Laboratory next-objective guidance and plan handling | 
 passed | level-drawing | Loaded-level whiteboard and workbench visualization | 5/5 outcomes
 passed | workbench-beacon | Native point and clear visual ownership | 2/2 outcomes
 passed | native-readbacks | Native device, flight and original arm status | 4/4 outcomes
-failed | device-inventory | Native device port inventory | 1/1 outcomes
-  Reason: device.list expected actual bound device inventory is enumerated with live native control metadata; observed PHYSICAL DEVICE PORTS (read-only; no device operation)
-No device ports bound. In Unity select a device and add/bind a v16 port.
-
-  device.list | expected actual bound device inventory is enumerated with live native control metadata | actual PHYSICAL DEVICE PORTS (read-only; no device operation)
-No device ports bound. In Unity select a device and add/bind a v16 port.
- | Editor/SparkSmartMasterVerification.Workbench.cs | inspect raw trace and rerun failed group
+passed | device-inventory | Native device port inventory | 3/3 outcomes
+passed | recorder-admission | Native wiring recorder empty lifecycle and PHOENIX ownership readback | 6/6 outcomes
+passed | motion-construction-gate | Motion commands delegate preview and admission to the existing construction hub | 2/2 outcomes
 passed | workbench-sources | Live equipment and learner knowledge grounding | 3/3 outcomes
 passed | terminal-beacons | Authored terminal polarity guidance | 2/2 outcomes
 passed | echo-playback | OMEGA replay of recorded world poses | 1/1 outcomes
@@ -65,15 +65,17 @@ passed | fusion-readback | FUSION completed workflow state and history | 2/2 out
 passed | original-rig-preflight | Four authored LOD and original-hand rig preflight | 0/0 outcomes
 passed | flight-native-routes | Native flight lifecycle through direct and OMEGA commands | 8/8 outcomes
 passed | warp-native-routes | WARP ticket travel, hover and bookmark recovery | 8/8 outcomes
-failed | original-arm-terminal | Direct native original-hand terminal reach and safe withdrawal | 3/4 outcomes
-  Reason: Original right hand did not verify safe rest. bread-board on layer SparkInteractable blocks retraction from (-0.444, 0.728, -1.774) towards (-0.502, 0.772, -1.730). Probe radius 0.0220 m, start clearance -1.0000 m, surface normal (0.682, -0.514, -0.520).
-failed | motion-pose-plan | Original-hand physical pose ownership and guarded cancellation | 0/4 outcomes
-  Reason: Original, collision-configured hands are required at rest.
-failed | motion-single-hand | Original-hand manual and automatic pose cycles | 0/4 outcomes
-  Reason: Original, collision-configured hands are required at rest.
+passed | motion-pose-plan | Original-hand physical pose ownership and guarded cancellation | 4/4 outcomes
+passed | motion-single-hand | Original-hand manual and automatic pose cycles | 4/4 outcomes
+passed | atlas-completion | FUSION ATLAS original-hand inspection and current diagnosis | 1/1 outcomes
+passed | sentinel-physical | SENTINEL native reviewed patrol ownership and moving cancellation | 4/4 outcomes
+passed | original-arm-terminal | Direct native original-hand terminal reach and safe withdrawal | 4/4 outcomes
 passed | objective-evidence-and-hint | Live authored objective evidence and staged guidance | 2/2 outcomes
 passed | speech-stop-and-mute | Native speech interruption and capture admission state | 2/2 outcomes
 passed | optional-profile-reset | Optional learner data cleanup and Cortex lesson reset | 1/1 outcomes
+passed | absolute-live-blocker | ABSOLUTE command admission against the live selection | 1/1 outcomes
+passed | omega-reach-ownership | OMEGA original-hand inspection reach and owned native withdrawal | 2/2 outcomes
+passed | online-teaching-fallback | Authored teaching fallback with the online provider disabled | 1/1 outcomes
 passed | infinity-models | SparkInfinityModels | 9/9 outcomes
 passed | genesis-network | SparkSuperAbilityDirector.GENESIS | 7/7 outcomes
 passed | titan-sequence | SparkSuperAbilityDirector.TITAN | 6/6 outcomes

@@ -157,7 +157,8 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             private readonly MovieRecorderSettings movie;
             private readonly RecorderController controller;
 
-            internal MotionRecording(string label)
+            internal MotionRecording(string label, string outputPath = null, RenderTexture target = null,
+                bool capFrameRate = false, int frameRate = 24)
             {
                 Directory.CreateDirectory(Folder);
                 controllerSettings = ScriptableObject.CreateInstance<RecorderControllerSettings>();
@@ -165,17 +166,18 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 movie.name = "Spark Phase 2 " + label;
                 movie.Enabled = true;
                 movie.CaptureAudio = false;
-                movie.OutputFile = Path.GetFullPath(Path.Combine(Folder, "phase2-" + label));
+                movie.OutputFile = Path.GetFullPath(outputPath ?? Path.Combine(Folder, "phase2-" + label));
                 movie.EncoderSettings = new CoreEncoderSettings
                 {
                     Codec = CoreEncoderSettings.OutputCodec.MP4,
                     EncodingQuality = CoreEncoderSettings.VideoEncodingQuality.Medium
                 };
-                movie.ImageInputSettings = new GameViewInputSettings { OutputWidth = 1280, OutputHeight = 720 };
+                movie.ImageInputSettings = target ? new RenderTextureInputSettings { RenderTexture = target } :
+                    new GameViewInputSettings { OutputWidth = 1280, OutputHeight = 720 };
                 controllerSettings.AddRecorderSettings(movie);
                 controllerSettings.SetRecordModeToManual();
-                controllerSettings.FrameRate = 24f;
-                controllerSettings.CapFrameRate = false;
+                controllerSettings.FrameRate = frameRate;
+                controllerSettings.CapFrameRate = capFrameRate;
                 controller = new RecorderController(controllerSettings);
                 controller.PrepareRecording();
                 controller.StartRecording();

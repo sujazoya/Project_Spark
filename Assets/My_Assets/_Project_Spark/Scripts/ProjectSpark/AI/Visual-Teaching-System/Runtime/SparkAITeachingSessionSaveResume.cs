@@ -196,21 +196,20 @@ namespace ProjectSpark.UI.VisualTeaching
         // does not have to be installed for study notes to compile and work.
         private static MonoBehaviour FindOptionalSessionController()
         {
-            MonoBehaviour[] components = FindObjectsByType<MonoBehaviour>(
-                FindObjectsInactive.Include, FindObjectsSortMode.None);
-
-            foreach (MonoBehaviour component in components)
-            {
-                if (component != null &&
-                    component.GetType().FullName ==
-                    "ProjectSpark.UI.VisualTeaching.SparkAITeachingSessionController")
-                {
-                    return component;
-                }
-            }
-
-            return null;
+            var type = optionalSessionType.Value;
+            return type != null ? FindFirstObjectByType(type, FindObjectsInactive.Include) as MonoBehaviour : null;
         }
+
+        private static readonly Lazy<Type> optionalSessionType = new Lazy<Type>(() =>
+        {
+            const string typeName = "ProjectSpark.UI.VisualTeaching.SparkAITeachingSessionController";
+            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                var type = assembly.GetType(typeName, throwOnError: false);
+                if (type != null && typeof(MonoBehaviour).IsAssignableFrom(type)) return type;
+            }
+            return null;
+        });
 
         private void Subscribe()
         {

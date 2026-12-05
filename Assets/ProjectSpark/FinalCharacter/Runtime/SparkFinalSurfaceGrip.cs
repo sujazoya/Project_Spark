@@ -37,12 +37,14 @@ namespace ProjectSpark.FinalCharacter
                     thumbDepth <= skin && indexDepth <= skin,
             };
         }
-        public static void FitManual(SparkFinalRig.Arm arm,Collider shape,float step=.035f)
+        public static void FitManual(SparkFinalRig.Arm arm,Collider shape,float step=.035f,float surfaceClearance=0f)
         {
             if(arm==null||arm.joints==null||!shape||!arm.thumbTip||!arm.indexTip)return;
             Vector3 direction = (arm.indexTip.position - arm.thumbTip.position).normalized;
             if (direction.sqrMagnitude < .5f || !SurfaceOnRay(shape, direction, out var indexGoal) ||
                 !SurfaceOnRay(shape, -direction, out var thumbGoal)) return;
+            indexGoal += direction * surfaceClearance;
+            thumbGoal -= direction * surfaceClearance;
             // A surface target still penalizes points inside the collider, where ClosestPoint returned zero.
             float Cost() => (arm.thumbTip.position - thumbGoal).sqrMagnitude + (arm.indexTip.position - indexGoal).sqrMagnitude;
             foreach(var j in arm.joints){if(j==null||!j.visual||j.finger>1)continue;var old=j.visual.localRotation;float chosen=j.manualCurl,best=Cost();for(int sign=-1;sign<=1;sign+=2){float c=Mathf.Clamp01(j.manualCurl+sign*step);j.visual.localRotation=j.ManualRotation(c);float cost=Cost();if(cost<best){chosen=c;best=cost;}}j.visual.localRotation=old;j.manualCurl=chosen;}

@@ -1,0 +1,50 @@
+Spark MainMenu verification 06-12-2026 01:09:23 +05:30
+OBSERVED Open Spark Live missed at (1801.09, 1037.22). Hit: nothing. Screen 1920x1080; canvas Spark Live Controls (ScreenSpaceOverlay, (x:0.00, y:0.00, width:1920.00, height:1080.00), display 0), root Spark Live Controls. Graphic depth 0; cull False; raycast True; canvas groups ; EventSystem EventSystem; Editor display 0; raycaster True; inside rect True; graphic filters True; direct hits 1; registered graphics 1; registered raycaster True; relative display point (0.00, 0.00, 0.00).
+PASS Desktop mouse opened Spark Live and Actions in the saved production MainMenu, Level 3.
+OBSERVED Filtered retries and original replay opened 491/491 cards.
+PASS PLAYER CARD EXECUTION | omega.status | Ability Core | Idle | Mode MANUAL | Commands: inspect mission, preview wiring, scan, barrier, swarm, ascension, reach, retract, takeoff, fly, land, hover, blueprint, echo, library, zoom, isolate, reset view, clear hologram, auto on, auto off, assisted, report, status, cancel, inspect combo, plan, investigate, history, repeat, electrical, queue scan, queue swarm, queue investigate, queue run, queue status, queue clear, patrol, deconstruct, telekinesis preview, manifest tool, guardian, memory, memory save, memory clear, observe capture, observe compare, observe timeline, observe watch, observe clear, mission audit, predict resistor, genesis series, genesis parallel, genesis divider, genesis bridge, genesis design, genesis sweep, genesis graph, genesis audit, genesis history, genesis clear, genesis self test, genesis holo, genesis demo, genesis multiverse, genesis save, genesis load, genesis forget, infinity rc, infinity rcdecay, infinity rl, infinity rldecay, infinity diode, infinity led, infinity bjt, infinity network, infinity research, infinity library, infinity save, infinity load, infinity clear, infinity self test, trans ac, trans step, trans dc, trans design, trans fault open 1, trans fault short 1, trans research, trans report, trans mission, trans save, trans load, trans forget, trans self test, motion plan, motion right, motion left, motion auto, motion dual, motion status, motion history, motion cancel, motion assembly preview, motion assembly start, overlord plan, overlord add, overlord remove, overlord clear, overlord run, overlord auto, overlord recall, overlord status, overlord report, phoenix selected, phoenix auto, phoenix graph, phoenix report, phoenix plan, phoenix verify, phoenix history, phoenix clear, phoenix repair preview, phoenix self test, phoenix guardian, creator divider, creator led, creator lowpass, creator highpass, creator auto, creator compare, creator pick 1, creator pick 2, creator pick 3, creator verify, creator transfer, creator inventory, creator report, creator save, creator load, creator forget, creator clear, creator self test, fusion phantom, fusion apollo, fusion atlas, fusion prometheus, fusion phoenix, fusion aegis, fusion auto survey, fusion auto diagnose, fusion auto reach, fusion auto design, fusion auto recover, fusion auto safety, fusion plan, fusion status, fusion history, fusion cancel, fusion self test, field native plan, field native approve, field native status, field native cancel, field plan, field open, field add, field next, field lift, field lower, field left, field right, field forward, field back, field rotate, field hold, field release, field auto, field halt, field status, field close, field self test, chronos plan, chronos freeze, chronos resume, chronos capture, chronos record, chronos stop record, chronos rewind, chronos forward, chronos first, chronos last, chronos replay, chronos reverse, chronos pause, chronos compare, chronos trail, chronos status, chronos clear, chronos self test, chronos lab demo, chronos lab capture, chronos lab half, chronos lab double, chronos lab off, chronos lab resistor double, chronos lab undo, chronos lab redo, chronos lab baseline, chronos lab compare, chronos lab status, chronos lab clear, chronos lab self test, spectrum plan, spectrum xray, spectrum layers, spectrum voltage, spectrum current, spectrum power, spectrum thermal, spectrum thermal setup, spectrum dna, spectrum auto, spectrum survey, spectrum capture, spectrum report, spectrum compare, spectrum status, spectrum clear, spectrum cancel, spectrum self test, matrix plan, matrix capture, matrix import, matrix demo, matrix fork, matrix pick 1, matrix pick 2, matrix pick 3, matrix source, matrix resistor, matrix solve, matrix auto, matrix compare, matrix report, matrix transfer, matrix holo, matrix cancel, matrix clear, matrix self test, sentinel plan, sentinel baseline, sentinel selected, sentinel scan, sentinel auto, sentinel stop, sentinel guard on, sentinel guard off, sentinel zone add, sentinel zone clear, sentinel zone show, sentinel threshold, sentinel interval, sentinel report, sentinel history, sentinel status, sentinel clear, sentinel self test, sentinel acknowledge, sentinel patrol, sentinel physical plan, sentinel physical approve, sentinel physical status, sentinel physical cancel, forge plan, forge inventory, forge tools, forge inspect, forge manual, forge assisted, forge auto mode, forge suggest, forge approve, forge auto, forge pause, forge resume, forge cancel, forge status, forge history, forge verify, forge clear, forge recover, forge repair preview, forge self test, warp plan, warp preview, warp selected, warp auto, warp execute, warp bookmark, warp return, warp land, warp hover, warp status, warp history, warp clear, warp cancel, warp self test, warp portal, warp height, generator plan, generator native plan, generator native approve, generator native status, generator native cancel, generator capture, generator import, generator matrix, generator demo, generator manifest, generator auto, generator next, generator back, generator assemble, generator disassemble, generator pause, generator resume, generator status, generator report, generator cancel, generator clear, generator self test, prime plan, prime native plan, prime native approve, prime native status, prime native cancel, prime goal, prime goal diagnose, prime goal experiment, prime goal demonstrate, prime goal design lowpass 1000, prime add, prime remove, prime start, prime next, prime run, prime pause, prime resume, prime recommend, prime status, prime report, prime history, prime export, prime reconstruct, prime cancel, prime clear, prime forget, prime self test, absolute plan, absolute catalog, absolute check, absolute manual, absolute assisted, absolute automatic, absolute recommend, absolute add, absolute remove, absolute next, absolute run, absolute pause, absolute resume, absolute status, absolute history, absolute recover, absolute cancel, absolute stop all, absolute clear, absolute forget, absolute native plan, absolute native approve, absolute native status, absolute native cancel, absolute self test, context status, context objectives, context selection, context operations, context readiness, context self test, intent help, intent self test, selection self test, workflow inspect, workflow construct, workflow next, workflow status, workflow clear, workflow self test, recovery status, recovery inspect, recovery construct, recovery self test, supervisor status, supervisor inspect, supervisor construct, supervisor next, supervisor run inspect, supervisor run construct, supervisor history, supervisor self test, show <model ID>
+PASS PLAYER CARD EXECUTION | work.tool | Active tool: Select
+OPEN Timed out waiting for player card response for work.evidence. Stage Answered, route work.evidence, response SPARK AI - GLOBAL LEVEL DIAGNOSIS
+
+Level: The Current Limiter
+Progress: 0/2
+Runtime state: Playing
+Evaluator message: Circuit does not have a valid closed return path.
+
+CIRCUIT
+- Closed return is not confirmed.
+
+[PENDING] LED operates
+Target type: LEDOn
+Goal: LED BULB
+
+BOUND COMPONENT: LED
+Voltage: 0.000 V
+Current: 0.000 mA
+Power: 0.000 mW
+Conducting: False
+Electrical enabled: True
+Official result: PENDING
+
+[PENDING] Safe current
+Target type: CurrentRange
+Goal: LED BULB
+
+BOUND COMPONENT: LED
+Component type: SparkLED
+Binding ID: led
+Measured: 0.000 mA
+Minimum: 15.000 mA
+Maximum: 25.000 mA
+FAILED CONDITION: Required conduction is not present.
+BELOW MINIMUM BY: 15.000 mA
+Official result: PENDING
+
+PASS PLAYER CARD EXECUTION | session.catalog | The compiled catalog contains 130 authored levels and 0 audit findings. It is reference data, not live progress.
+PASS PLAYER CARD EXECUTION | session.level | Reference: Level 3, The Current Limiter. Build a circuit with a current-limiting resistor LIGHT SHOULD BE ON Complete all configured objectives. A closed return path is required. Level minimum 0.01 V. Source shorts block completion. Target shorts block completion. Failure mode ShortCircuit. LED operates. LED BULB  Connection pair LED_Anode and LED_Cathode. Safe current. LED BULB  current ≥ 15 mA. current ≤ 25 mA. Connection pair LED_Anode and LED_Cathode. Conduction required.
+WAITING FOR GAME VIEW REVIEW KEYBOARD: enter 'Please build this circuit' and press Enter.
+PASS PLAYER TEXT APPROVAL GATE | Please build this circuit | No unique approved, unchanged practice plan matches this level/layout.
+PASS Campaign checkpoint unchanged.
+PASS Verification complete.
+PASS MainMenu serialized bytes unchanged during verification.
+Returned to Edit Mode.

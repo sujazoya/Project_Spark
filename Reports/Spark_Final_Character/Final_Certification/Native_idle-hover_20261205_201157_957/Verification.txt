@@ -1,0 +1,7 @@
+Requested isolated gameplay replay of idle-hover
+Saved MainMenu gameplay replay · idle-hover
+FAIL System.InvalidOperationException: 30 FPS airborne hover exceeded tolerances. 962 rendered updates, 962 pose samples, 27.7 average wall-clock FPS; root drift 0.000000 m, shell XZ 0.022209 m, orientation 2.112°, lift -0.0176 to 0.0176 m, wrist drift 0.026078 m, palm 2.112°, fingers 0.000°, shoulder gap 0.000000 m, fixed link error 0.000000 m, link changes 0, thrust 0.648 to 0.752, largest step 0.0128, blocked arm samples 0.
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.VerifyIdleHover (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, System.String directory, System.Action`1[T] log) [0x00d86] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:905 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.StateChanged (UnityEditor.PlayModeStateChange state) [0x0051e] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:298 
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

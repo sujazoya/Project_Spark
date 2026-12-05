@@ -83,6 +83,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             executive = value;
             manager = ui;
+            executive.PlayerReview = OpenPlayerReview;
             microphone = executive.Microphone;
             adjustableWindow = SparkLiveAdjustableWindow.Attach(this, shell);
             InstallNexusTabs();
@@ -109,33 +110,16 @@ namespace ProjectSpark.SparkV5.Pro
             toggleSpeech.onClick.AddListener(() => executive.SetSpeakAnswers(!executive.SpeakAnswers));
             sensitivity.onValueChanged.AddListener(value => microphone?.SetSensitivity(value));
             silence.onValueChanged.AddListener(value => microphone?.SetEndSilence(value));
-            InstallSuperAbilityControls();
-        }
-
-        private void InstallSuperAbilityControls()
-        {
-            if (!settings || !executive) return;
-            var abilityScroll = settings.GetComponentInChildren<ScrollRect>(true);
-            if (!abilityScroll || !abilityScroll.content) return;
-            var rows = abilityScroll.content;
-            if (rows.Find("Super Ability heading")) return;
-            SparkAAAUIFactory.Text("Super Ability heading", rows, "SPARK // SUPER ABILITIES", 20, Cyan, 32, true);
-            SparkAAAUIFactory.Text("Ability guide", rows, "OMEGA V3 | Select a level object. Manual, Assisted and Auto modes. Inspection reports use scene geometry, not electrical measurements.", 15, Muted).overflowMode = TextOverflowModes.Overflow;
-            foreach (string command in new[] { "auto off", "assisted", "auto on", "scan", "swarm", "ascension", "barrier", "blueprint", "echo", "report", "reach", "retract", "takeoff", "fly", "hover", "land", "inspect mission", "preview wiring", "library", "zoom", "isolate", "reset view", "clear hologram", "status", "cancel" })
-            {
-                string captured = command;
-                var button = MakeButton(rows, "Ability " + captured, captured.ToUpperInvariant(), out _, () => executive.Ask("spark ability " + captured));
-                SparkAAAUIFactory.Size((RectTransform)button.transform, -1, 44);
-            }
+            if (input.placeholder is TMP_Text hint) hint.text = "Type a question, or open Actions";
         }
 
         private void InstallNexusTabs()
         {
             if (!shell || !adjustableWindow) return;
             var tabs = Region(shell, "Spark Live pages", 16, 0, 16, 0, 1, 1, -111, -76);
-            chatTab = MakeButton(tabs, "Chat tab", "Chat", out _, () => SelectNexus(false));
+            chatTab = MakeButton(tabs, "Chat tab", "Ask Spark", out _, () => SelectNexus(false));
             Anchor((RectTransform)chatTab.transform, 0, 0, .5f, 1, 0, 0, -3, 0);
-            nexusTab = MakeButton(tabs, "NEXUS tab", "NEXUS", out nexusTabCaption, () =>
+            nexusTab = MakeButton(tabs, "NEXUS tab", "Actions", out nexusTabCaption, () =>
             {
                 if (NexusDetached) ShowFloatingNexus();
                 else SelectNexus(true);
@@ -180,7 +164,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (!floatingFrame) BuildFloatingNexus();
             nexus.SetVisible(false);
             nexus.transform.SetParent(floatingMount, false);
-            nexusTabCaption.text = "Show NEXUS";
+            nexusTabCaption.text = "Show Actions";
             SelectNexus(false);
             ShowFloatingNexus();
         }
@@ -191,7 +175,7 @@ namespace ProjectSpark.SparkV5.Pro
             nexus.SetVisible(false);
             nexus.transform.SetParent(dockedMount, false);
             floatingFrame.SetActive(false);
-            nexusTabCaption.text = "NEXUS";
+            nexusTabCaption.text = "Actions";
             SelectNexus(true);
             nexusTab.Select();
         }
@@ -291,6 +275,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         private void OnDestroy()
         {
+            if (executive && executive.PlayerReview == OpenPlayerReview) executive.PlayerReview = null;
             if (floatingFrame) Destroy(floatingFrame);
             if (manager && manager.Find(PanelId))
                 manager.Unregister(PanelId);
@@ -302,7 +287,20 @@ namespace ProjectSpark.SparkV5.Pro
                 return;
             string question = input.text.Trim();
             input.SetTextWithoutNotify(string.Empty);
-            executive.Ask(question);
+            executive.AskPlayer(question);
+        }
+
+        private bool OpenPlayerReview(NexusCommand command, string parameter)
+        {
+            if (!nexus || !manager) return false;
+            if (NexusDetached) ShowFloatingNexus();
+            else
+            {
+                if (!Visible && !manager.Open(PanelId)) return false;
+                SelectNexus(true);
+            }
+            nexus.SubmitPlayerRequest(command, parameter);
+            return true;
         }
 
         private void ToggleListening()

@@ -1,0 +1,10 @@
+Requested isolated gameplay replay of cooperative
+Saved MainMenu gameplay replay · cooperative
+Native cooperative fixture at (-0.452, 1.330, 1.080); grip spacing 0.450 m; destination (-0.452, 1.330, 0.910).
+FAIL System.InvalidOperationException: Native pose did not settle. Insulated carrier on layer Default blocks retraction from (-0.688, 1.335, 1.101) towards (-0.750, 1.379, 1.139). Probe radius 0.0220 m, start clearance 0.0000 m, surface normal (0.731, -0.514, -0.449).
+  at ProjectSpark.FinalCharacter.SparkFinalCooperativeHands+<>c__DisplayClass18_0.<Transfer>g__Until|9 (System.Func`1[TResult] reached, System.Boolean recovery, System.Boolean requireContext) [0x00061] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Runtime\SparkFinalCooperativeHands.cs:182 
+  at ProjectSpark.FinalCharacter.SparkFinalCooperativeHands.Transfer (ProjectSpark.Gameplay.SparkSmartMove item, UnityEngine.BoxCollider leftGrip, UnityEngine.BoxCollider rightGrip, UnityEngine.Collider support, UnityEngine.Pose destination, System.Action whileRightSupports) [0x00e19] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Runtime\SparkFinalCooperativeHands.cs:117 
+  at ProjectSpark.FinalCharacter.Editor.SparkCooperativeHandVerification.Run (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, System.String directory, System.Action`1[T] log) [0x007b6] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkCooperativeHandVerification.cs:73 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.StateChanged (UnityEditor.PlayModeStateChange state) [0x00511] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:270 
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

@@ -1,0 +1,8 @@
+Requested isolated gameplay replay of idle-hover
+Saved MainMenu gameplay replay · idle-hover
+PASS Grounded idle hover ranged 0.0152–0.0348 m, with head variation 0.00°, thrust 0.35, seam gap 0.0000 m, and a stationary gameplay root.
+FAIL System.InvalidOperationException: The timed teaching gesture did not move the original shoulder.
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.VerifyIdleHover (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, System.String directory, System.Action`1[T] log) [0x007a1] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:846 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.StateChanged (UnityEditor.PlayModeStateChange state) [0x0051a] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:298 
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

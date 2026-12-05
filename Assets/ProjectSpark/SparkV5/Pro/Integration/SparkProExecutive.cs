@@ -159,7 +159,7 @@ namespace ProjectSpark.SparkV5.Pro
             if(voice){voice.VoiceRequestCreated+=OnVoiceRequest;voice.VoiceStopped+=OnVoiceStopped;}
             if(world)world.WorldObserved+=OnWorld;
             // One presentation path for voice requests. Existing UI may still speak through its own settings.
-            if(assistant){assistant.SetIndependentWorkGuard(() => ExamMode);assistant.SetExecutiveQuestionRouter(Ask);}
+            if(assistant){assistant.SetIndependentWorkGuard(() => ExamMode);assistant.SetExecutiveQuestionRouter(AskPlayer);}
         }
         void OnDisable(){if(TryGetComponent<SparkSuperAbilityDirector>(out var abilityDisable)) abilityDisable.ResetContext();CancelSemantic();if(cloud)cloud.ClearConversation();if(character)character.InterruptRequested-=Interrupt;if(microphone){microphone.Transcript-=OnTranscript;microphone.InterruptRequested-=InterruptForPushToTalk;microphone.StatusChanged-=OnMicrophoneState;microphone.CanListen=null;microphone.Stop();}if(world)world.WorldObserved-=OnWorld;if(assistant){assistant.SetExecutiveQuestionRouter(null);assistant.SetIndependentWorkGuard(null);}if(voice){voice.VoiceRequestCreated-=OnVoiceRequest;voice.VoiceStopped-=OnVoiceStopped;}StopSpeech();}
         bool CanListen()=>!SemanticBusy&&!warning&&!awaitingAudio&&!PlaybackActive&&!submitting&&!(cloud&&cloud.Busy);
@@ -168,7 +168,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             LastTranscript = text;
             TranscriptReady?.Invoke(text);
-            Ask(text);
+            AskPlayer(text);
         }
 
         private void OnMicrophoneState(string _)
@@ -256,15 +256,33 @@ namespace ProjectSpark.SparkV5.Pro
         internal bool TrySubmitNexus(string question)
         {
             if (!isActiveAndEnabled || submitting || string.IsNullOrWhiteSpace(question)) return false;
-            Ask(question);
+            AskCore(question, true, false);
             return true;
         }
 
-        public void Ask(string question){
+        public void Ask(string question) => AskCore(question, false);
+
+        internal void AskPlayer(string question) => AskCore(question, true);
+
+        internal Func<NexusCommand, string, bool> PlayerReview { get; set; }
+
+        private void AskCore(string question, bool fromPlayer, bool routeReview = true){
             if(string.IsNullOrWhiteSpace(question)||submitting)return;question=question.Trim();if(question.Length>1000)question=question.Substring(0,1000);string q=question.ToLowerInvariant().TrimEnd('?','.','!');
             question = Regex.Replace(question, @"^hey spark(?:[,.:!]?\s+|[,.:!])", string.Empty, RegexOptions.IgnoreCase).Trim();
             if (question.Length == 0) return;
             q = Regex.Replace(question, @"[,;]\s*", " ").ToLowerInvariant().TrimEnd('?','.','!');
+            if (fromPlayer && SparkNexusCatalog.IsMaintenanceRequest(q))
+            {
+                Append("You", question);
+                Publish("Choose an action in Spark Live → Actions, or ask for help with the current level.", false);
+                return;
+            }
+            if (fromPlayer && routeReview && SparkNexusCatalog.TryResolvePlayerReview(question.TrimEnd('?', '.', '!'), out var review, out string argument))
+            {
+                if (PlayerReview?.Invoke(review, argument) != true)
+                    Publish("Open Spark Live → Actions to review this request.", false);
+                return;
+            }
             string existingRoute = q switch
             {
                 "explain the current objective" => "which objective is pending",
@@ -332,7 +350,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (microphone) microphone.YieldForResponse();
             try{
                 if (SparkEngineeringDeviceOperator.TryHandleFrom(this, Regex.Replace(question, @"[,;]\s*", " ").TrimEnd('?', '.', '!'), out string controlResponse) ||
-                    SparkEngineeringControlHub.TryHandleFrom(this, question, out controlResponse))
+                    SparkEngineeringControlHub.TryHandleFrom(this, question, out controlResponse, playerRequest: fromPlayer))
                 {
                     Publish(controlResponse, speakAnswers);
                     return;

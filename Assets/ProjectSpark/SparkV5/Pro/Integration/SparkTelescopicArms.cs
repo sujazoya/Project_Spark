@@ -4,6 +4,7 @@ using ProjectSpark.AdaptiveBody;
 using ProjectSpark.AI.Tutorial;
 using ProjectSpark.Circuit;
 using ProjectSpark.Gameplay;
+using ProjectSpark.Gameplay.Shelf;
 using ProjectSpark.Scanner;
 using Unity.Profiling;
 using UnityEngine;
@@ -125,7 +126,7 @@ namespace ProjectSpark.SparkV5.Pro
             public bool pairedRetreat;
             public bool checkedRetractionPlan;
             public bool usePlannedWithdrawal;
-            public bool inspectionWithdrawal;
+            public bool planWithdrawalForReach;
             public int retreatDetours;
             public bool ready;
         }
@@ -645,9 +646,9 @@ namespace ProjectSpark.SparkV5.Pro
         public bool TryReachTransform(Transform target, ManipulatorSide side = ManipulatorSide.Right)
         {
             if (!target) { LastError = "No target assigned"; return false; }
-            if (!TryReach(target.position, side)) return false;
-            arms[(int)side].trackedTarget = target;
-            return true;
+            if (GetComponent<SparkNativeWireDirector>() is { Workbench: { } table } && table)
+                BindRetractionTable(table);
+            return TryReachInspection(target, side, out _);
         }
 
         internal bool TryGetInspectionPoint(Transform target, ManipulatorSide side, out Vector3 point)
@@ -688,7 +689,7 @@ namespace ProjectSpark.SparkV5.Pro
         internal bool TryReachInspection(Transform target, ManipulatorSide side, out Vector3 point)
         {
             if (!TryGetInspectionPoint(target, side, out point) || !TryReach(point, side)) return false;
-            arms[(int)side].inspectionWithdrawal = true;
+            arms[(int)side].planWithdrawalForReach = true;
             return true;
         }
         /// <summary>
@@ -758,17 +759,14 @@ namespace ProjectSpark.SparkV5.Pro
             if (!context.Layout.SceneBindings.TryGetTerminal(id, out SparkTerminal terminal) || !terminal ||
                 !terminal.gameObject.activeInHierarchy)
             { LastError = "Terminal ID not found in active level: " + id; return false; }
-            if (!BindRig()) return false;
-            if (side == ManipulatorSide.Left && !allowLeftArm)
-            { LastError = "Left arm extension disabled"; return false; }
-            Arm a = arms[(int)side];
-            if (!CanReachFromInternal(a.shoulder.position, terminal.transform.position, terminal.transform))
-                return false;
-            a.trackedTarget = terminal.transform;
-            a.allowedTerminalContact = terminal.transform;
-            a.goal = terminal.transform.position;
-            a.mode = ArmMode.Extending;
-            lastAppliedFrame = -1;
+            if (GetComponent<SparkNativeWireDirector>() is { Workbench: { } table } && table)
+                BindRetractionTable(table);
+            if (!TryReachCinematicContact(terminal.transform, side, requireExtension: false)) return false;
+            Arm arm = arms[(int)side];
+            // Use the original index approach used by panel controls. A pinch
+            // centre at a low terminal can put the rest of the hand below it.
+            arm.useIndexTip = arm.indexTip;
+            arm.planWithdrawalForReach = true;
             return true;
         }
         public bool IsAtTarget(ManipulatorSide side = ManipulatorSide.Right)
@@ -874,10 +872,22 @@ namespace ProjectSpark.SparkV5.Pro
             sibling.heldPartBody = source.heldPartBody;
             sibling.allowedTerminalContact = source.allowedTerminalContact;
             // Use each LOD's actual original wrist/mesh, never spawn a replacement hand.
-            if (source.mode == ArmMode.Retracting) sibling.mode = ArmMode.Retracting;
+            if (source.mode == ArmMode.Retracting)
+            {
+                if (sibling.mode != ArmMode.Retracting)
+                {
+                    sibling.planWithdrawalForReach = source.usePlannedWithdrawal;
+                    sibling.allowedTerminalContact = source.releaseContact;
+                    Retract(sibling, false);
+                }
+            }
             else if (sibling.mode == ArmMode.Idle || sibling.mode == ArmMode.Retracting)
                 sibling.mode = ArmMode.Extending;
+            // LOD motion is presentation. Do not let its independent probe overwrite
+            // the authoritative original hand's recovery result.
+            string primaryStatus = LastError;
             Apply(sibling, dt, side);
+            LastError = primaryStatus;
         }
         // The native wire system remains authoritative. This controller only
         // drives original wrist and mechanical sleeves after character animation.
@@ -1091,6 +1101,13 @@ namespace ProjectSpark.SparkV5.Pro
             MinimumRetractionClearance = float.PositiveInfinity;
         }
 
+        internal void PlanCurrentRightWithdrawal()
+        {
+            var arm = arms[(int)ManipulatorSide.Right];
+            if (arm.mode is ArmMode.Extending or ArmMode.Holding)
+                arm.planWithdrawalForReach = true;
+        }
+
         internal bool RetractAfterFixedReach(Transform contact)
         {
             if (!BindRig() || !IsRightArmResting || !contact) return false;
@@ -1141,10 +1158,10 @@ namespace ProjectSpark.SparkV5.Pro
                     (1f - Mathf.Cos(Quaternion.Angle(wristRotationStart, rotation) * Mathf.Deg2Rad * .5f));
                 if (TableClearance(shoulder, elbow, wrist, thumb, index) < tipMargin)
                 { LastError = $"Retraction candidate crosses tabletop clearance at wrist {wrist:F3}."; return false; }
-                if (!RetreatPointClear(elbowStart, elbow, arm.releaseContact, out obstructionNormal) ||
-                    !RetreatPointClear(wristStart, wrist, arm.releaseContact, out obstructionNormal) ||
-                    !RetreatPointClear(thumbStart, thumb, arm.releaseContact, out obstructionNormal) ||
-                    !RetreatPointClear(indexStart, index, arm.releaseContact, out obstructionNormal)) return false;
+                if (!Probe(elbowStart, elbow, out obstructionNormal) ||
+                    !Probe(wristStart, wrist, out obstructionNormal) ||
+                    !Probe(thumbStart, thumb, out obstructionNormal) ||
+                    !Probe(indexStart, index, out obstructionNormal)) return false;
                 arm.shoulder.rotation = Quaternion.RotateTowards(shoulderStart, shoulderGoal, angularStep);
                 arm.elbow.SetPositionAndRotation(elbow, Quaternion.RotateTowards(elbowRotationStart, elbowRotationGoal, angularStep));
                 arm.wrist.SetPositionAndRotation(wrist, rotation);
@@ -1224,18 +1241,32 @@ namespace ProjectSpark.SparkV5.Pro
                 }
                 if (!arm.hasRetreatWaypoint && arm.usePlannedWithdrawal && Vector3.Dot(obstructionNormal, up) > .5f)
                 {
-                    // The bent elbow may meet the board before the already-raised wrist.
-                    // Lift it independently and hold the fingers fixed while clearing the face.
-                    Vector3 raised = elbowStart + up * .16f;
-                    if (RetreatPointClear(elbowStart, raised, arm.releaseContact, out _) &&
-                        TryStep(Vector3.MoveTowards(elbowStart, raised, step), wristStart, wristRotationStart))
+                    // If the fingertips are touching the top face, clear them before
+                    // folding the elbow. Lifting only the elbow leaves the same tip blocked.
+                    Vector3 wristExit = wristStart + up * .12f;
+                    if (ClearWithdrawal(wristExit) &&
+                        TryStep(elbowStart, Vector3.MoveTowards(wristStart, wristExit, step), wristRotationStart))
                     {
-                        arm.retreatElbowWaypoint = raised;
-                        arm.hasRetreatElbowWaypoint = true;
-                        arm.retreatWaypoint = wristStart;
+                        arm.retreatWaypoint = wristExit;
                         arm.hasRetreatWaypoint = true;
                         arm.retreatDetours++;
-                        Debug.Log($"[Spark board motion] Raising the original elbow to {raised:F3} before folding.", this);
+                        if (arm == arms[0])
+                            Debug.Log($"[Spark board motion] Clearing the top face via the original wrist at {wristExit:F3}.", this);
+                    }
+                    else
+                    {
+                        Vector3 raised = elbowStart + up * .16f;
+                        if (Probe(elbowStart, raised, out _) &&
+                            TryStep(Vector3.MoveTowards(elbowStart, raised, step), wristStart, wristRotationStart))
+                        {
+                            arm.retreatElbowWaypoint = raised;
+                            arm.hasRetreatElbowWaypoint = true;
+                            arm.retreatWaypoint = wristStart;
+                            arm.hasRetreatWaypoint = true;
+                            arm.retreatDetours++;
+                            if (arm == arms[0])
+                                Debug.Log($"[Spark board motion] Raising the original elbow to {raised:F3} before folding.", this);
+                        }
                     }
                 }
                 // Prefer lifting above the fixture. A horizontal retreat can
@@ -1370,10 +1401,10 @@ namespace ProjectSpark.SparkV5.Pro
                     if (Vector3.Distance(shoulder, elbow) + Vector3.Distance(elbow, wrist) >
                         Mathf.Max(maximumReach, Vector3.Distance(shoulder, elbowStart) + Vector3.Distance(elbowStart, wristStart)) ||
                         TableClearance(shoulder, elbow, wrist, thumb, index) < 0f ||
-                        !RetreatPointClear(priorElbow, elbow, arm.releaseContact, out _) ||
-                        !RetreatPointClear(priorWrist, wrist, arm.releaseContact, out _) ||
-                        !RetreatPointClear(priorThumb, thumb, arm.releaseContact, out _) ||
-                        !RetreatPointClear(priorIndex, index, arm.releaseContact, out _)) return false;
+                        !Probe(priorElbow, elbow, out _) ||
+                        !Probe(priorWrist, wrist, out _) ||
+                        !Probe(priorThumb, thumb, out _) ||
+                        !Probe(priorIndex, index, out _)) return false;
                     priorElbow = elbow;
                     priorWrist = wrist;
                     priorThumb = thumb;
@@ -1388,10 +1419,13 @@ namespace ProjectSpark.SparkV5.Pro
                 Vector3 thumb = thumbStart + translation;
                 Vector3 index = indexStart + translation;
                 return TableClearance(shoulder, elbowStart, end, thumb, index) >= 0f &&
-                    RetreatPointClear(wristStart, end, arm.releaseContact, out _) &&
-                    RetreatPointClear(thumbStart, thumb, arm.releaseContact, out _) &&
-                    RetreatPointClear(indexStart, index, arm.releaseContact, out _);
+                    Probe(wristStart, end, out _) &&
+                    Probe(thumbStart, thumb, out _) &&
+                    Probe(indexStart, index, out _);
             }
+
+            bool Probe(Vector3 start, Vector3 end, out Vector3 normal) =>
+                RetreatPointClear(start, end, arm.releaseContact, arm.usePlannedWithdrawal, out normal);
         }
 
         private static Matrix4x4 ElbowRestMatrix(Arm arm) =>
@@ -1438,7 +1472,7 @@ namespace ProjectSpark.SparkV5.Pro
             }
         }
 
-        private bool RetreatPointClear(Vector3 start, Vector3 end, Transform releaseContact, out Vector3 normal)
+        private bool RetreatPointClear(Vector3 start, Vector3 end, Transform releaseContact, bool plannedWithdrawal, out Vector3 normal)
         {
             normal = Vector3.zero;
             Vector3 movement = end - start;
@@ -1488,6 +1522,21 @@ namespace ProjectSpark.SparkV5.Pro
                         if (Vector3.Dot(movement, exitNormal) >= 0f) continue;
                         normal = exitNormal;
                     }
+                    else if (startDistance < .00000001f && (plannedWithdrawal || releaseContact) &&
+                        collider is BoxCollider slot && slot.GetComponentInParent<SparkShelfSlot>() &&
+                        TryGetHousingExitNormal(slot, start, out var slotExit))
+                    {
+                        // Cancellation can begin with a fingertip already inside the shallow
+                        // picking volume. A positive step along its nearest face normal
+                        // reduces penetration of that supporting plane at every point.
+                        Vector3 local = slot.transform.InverseTransformPoint(start) - slot.center;
+                        Vector3 localEnd = slot.transform.InverseTransformPoint(end) - slot.center;
+                        float distanceToTop = (slot.size.y * .5f - local.y) * Mathf.Abs(slot.transform.lossyScale.y);
+                        if (Vector3.Dot(movement, slotExit) > .000001f ||
+                            distanceToTop >= 0f && distanceToTop <= armCollisionRadius && localEnd.y > local.y + .000001f)
+                            continue;
+                        normal = slotExit;
+                    }
                     else if (startDistance < .00000001f && collider is SphereCollider sphere)
                     {
                         Vector3 radius = start - sphere.transform.TransformPoint(sphere.center);
@@ -1506,7 +1555,8 @@ namespace ProjectSpark.SparkV5.Pro
                 if (normal == Vector3.zero) normal = collisionHits[i].normal;
                 LastError = $"{collider.name} on layer {LayerMask.LayerToName(collider.gameObject.layer)} blocks retraction " +
                     $"from {start:F3} towards {end:F3}. Probe radius {armCollisionRadius:F4} m, " +
-                    $"start clearance {clearanceFromSurface:F4} m, surface normal {normal:F3}.";
+                    $"start clearance {clearanceFromSurface:F6} m, surface normal {normal:F3}. " +
+                    $"Collider {collider.GetType().Name}, planned {plannedWithdrawal}, bounds {collider.bounds}.";
                 return false;
             }
             return true;
@@ -1600,8 +1650,8 @@ namespace ProjectSpark.SparkV5.Pro
             a.hasRetreatElbowWaypoint = false;
             a.pairedRetreat = false;
             a.checkedRetractionPlan = false;
-            a.usePlannedWithdrawal = a.inspectionWithdrawal || (a == arms[0] && PlanBoardWithdrawal);
-            a.inspectionWithdrawal = false;
+            a.usePlannedWithdrawal = a.planWithdrawalForReach || (a == arms[0] && PlanBoardWithdrawal);
+            a.planWithdrawalForReach = false;
             a.retreatDetours = 0;
             a.hasGripSample = false;
             a.trackedTarget = null;

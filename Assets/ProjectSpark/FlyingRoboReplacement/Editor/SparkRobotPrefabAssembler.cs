@@ -46,6 +46,7 @@ namespace ProjectSpark.FlyingRoboReplacement.Editor
 
         internal static bool BuildModel(bool interactive)
         {
+            ProjectSpark.FinalCharacter.Editor.SparkFinalReleaseGate.RequireLegacyVisualBuilder();
             var manifestAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/ModelManifest.json");
             if (manifestAsset == null) { Debug.LogError("Flying Robo: ModelManifest.json not imported."); return false; }
             var manifest = JsonUtility.FromJson<RobotManifest>(manifestAsset.text);
@@ -170,6 +171,7 @@ namespace ProjectSpark.FlyingRoboReplacement.Editor
         [MenuItem("Project Spark/SUPER AI/Flying Robo Replacement/2 - STAGE REPLACEMENT OF SELECTED SPARK (SAFE)")]
         public static void StageReplacement()
         {
+            ProjectSpark.FinalCharacter.Editor.SparkFinalReleaseGate.RequireLegacyVisualBuilder();
             var original = Selection.activeGameObject;
             if (original == null) { EditorUtility.DisplayDialog("Select Spark", "Select the existing Spark character prefab or scene GameObject in the Project/Hierarchy window.", "OK"); return; }
             if (original.GetComponentInChildren<SparkRobotVisualRig>(true) != null)

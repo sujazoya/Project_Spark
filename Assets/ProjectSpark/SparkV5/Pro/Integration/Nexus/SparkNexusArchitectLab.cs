@@ -55,7 +55,7 @@ namespace ProjectSpark.SparkV5.Pro
             var solve=Row(labStack,46);archSolve=ButtonFor(solve,"Solve preview",ArchCalculate);archRecord=ButtonFor(solve,"Record to Spark",()=>{if(!ArchAllowed()||workflow.Busy)return;if(archView==null||archSolved!=archCommand)return;if(omega.OmegaBlocker(archCommand).Length==0)LabSubmit(archCommand);});
             archResult=LabLabel(labStack,"",14,Ink,88);archPlotA=TransGraph("ARCHITECT channel A");archPlotB=TransGraph("ARCHITECT channel B");
             var curs=Row(labStack,44);ButtonFor(curs,"Sample −",()=>ArchSample(-1));ButtonFor(curs,"Sample +",()=>ArchSample(1));ButtonFor(curs,"End",()=>ArchSample(10000));archCursor=LabLabel(labStack,"",13,Cyan,78);
-            var research=Row(labStack,44);ButtonFor(research,"AI compare R ±20%",ArchResearch);ButtonFor(research,"Self test",()=>{if(ArchAllowed())archReport.text=SparkArchitectModel.SelfTest();});archReport=LabLabel(labStack,"",12,Muted,220);
+            var research=Row(labStack,44);ButtonFor(research,"AI compare R ±20%",ArchResearch);archReport=LabLabel(labStack,"",12,Muted,220);
             var storage=Row(labStack,44);ButtonFor(storage,"Save / replace draft",ArchSave);ButtonFor(storage,"Load draft",ArchLoad);
             LabLabel(labStack,"Manual: solve on request. Assisted: validate and recommend. Auto: calculate after committed edits. Save is a separate local draft slot. Models are ideal, isolated predictions; no gameplay objects or native solver writes.",12,Muted,100);
             SparkArchitectModel.Import("trans ac 1 10 100000 2 r,1,2,1000 c,2,0,1",out archDraft,out _);ArchSync();

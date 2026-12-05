@@ -64,7 +64,7 @@ namespace ProjectSpark.SparkV5.Pro
         [SerializeField, Range(.0005f, .015f)] private float settlingTolerance = .003f;
 
         public enum CableStage { Idle, Prepare, SourceAttached, Grip, Carrying, Aligning, Inserting, Attached, Settling, Complete, Cancelled, Retracting,
-            PreGrip, GripClosure, GripVerified, Lift, PreInsert, Release }
+            PreGrip, GripClosure, GripVerified, Lift, PreInsert, Release, Extracting, Storing }
         private CableStage stage;
         public event Action StageChanged;
         public CableStage Stage
@@ -79,6 +79,7 @@ namespace ProjectSpark.SparkV5.Pro
         }
         public bool IsPhysicalCable => physicalPort && !physicalPort.UsesPlayerPointer;
         private readonly SparkCableSimulation cable = new SparkCableSimulation();
+        private SparkAINativeSignalWirePort extractionPort;
         private readonly Collider[] socketOverlaps = new Collider[16];
         private readonly Vector3[] stanceCorners = new Vector3[64];
         private readonly Vector3[] groundRouteCorners = new Vector3[64];
@@ -219,6 +220,8 @@ namespace ProjectSpark.SparkV5.Pro
 
         public void CancelPerformance()
         {
+            if (extractionPort) extractionPort.EndWithdrawal();
+            extractionPort = null;
             if (pressingArm && !pressingArm.IsRightArmResting) pressingArm.RetractRight();
             pressingArm = null;
             if (telescopicBridge) telescopicBridge.ReleaseArm();
@@ -1764,6 +1767,8 @@ namespace ProjectSpark.SparkV5.Pro
             { Fail("Level 21: airborne attachment is not authorized by this grounded workstation procedure."); yield break; }
             if (!port.AttachDestination(b, out error))
             { Fail("Native Wire Tool refused destination: " + error); yield break; }
+            if (nativeArms && executive.ActiveLevelManager.ActiveLevel.LevelNumber == 1 && b.Owner is SparkLED)
+                nativeArms.PlanCurrentRightWithdrawal();
             if (nativeArms) nativeArms.SetRightLeadEnvelope(null, 0f);
             usingCable = false;
             Stage = CableStage.Attached;
@@ -2207,6 +2212,147 @@ namespace ProjectSpark.SparkV5.Pro
             finally { CancelPerformance(); }
         }
 
+        internal IEnumerator Extract(SparkTerminal anchor, SparkTerminal plug, SparkAINativeSignalWirePort port,
+            SparkWorkbenchNavigation workbench, Transform layout, Func<bool> valid, Func<bool> cancelled)
+        {
+            if (stageActive) yield break;
+            failure = null;
+            succeeded = false;
+            if (!telescopicBridge || !telescopicBridge.IsConfigured || !telescopicBridge.IsRightArmResting || !valid())
+            { Fail("The original hand is unavailable or the bench is not safe for extraction."); yield break; }
+            if (!port.TryReserveWithdrawal(anchor, plug, out var reason)) { Fail(reason); yield break; }
+
+            extractionPort = port;
+            stageActive = true;
+            surfaceNavigation = workbench;
+            nativeArms.BindRetractionTable(workbench);
+            if (executive.ActiveLevelManager.ActiveLevel.LevelNumber == 21 && workbench && workbench.TryGetTabletop(out _))
+            {
+                workstationWithdrawalArm = nativeArms;
+                priorWorkstationWithdrawal = nativeArms.PlanBoardWithdrawal;
+                nativeArms.PlanBoardWithdrawal = true;
+            }
+            bool detached = false;
+            bool BenchSafe() => valid() && port.OwnsWithdrawal && failure == null;
+            bool Continue() => BenchSafe() && (detached || !cancelled());
+            try
+            {
+                Stage = CableStage.Prepare;
+                yield return null;
+                if (!Continue()) yield break;
+                if (!telescopicBridge.CanReachWithOriginalHand(plug.transform))
+                {
+                    if (!PrepareNavigation(workbench, layout)) yield break;
+                    yield return ApproachWireTerminal(plug.transform, workbench, layout, false, Continue,
+                        allowOriginalHand: true, allowPreferredFlight: false);
+                }
+                if (!Continue() || !SocketIsClear(plug.transform, layout)) yield break;
+                if (!BeginAdaptiveMotion("Extract:" + plug.name, plug.transform, Continue)) yield break;
+                character.FocusOn(plug.transform);
+                Vector3 outward = Vector3.up;
+                float stroke = insertionDistance;
+                var contact = plug.GetComponent<SparkNativeConnectorContact>();
+                if (contact)
+                {
+                    if (!contact.TryResolve(out var profile, out var inward))
+                    { Fail("The connector frame moved before extraction."); yield break; }
+                    outward = -inward;
+                    stroke = profile.InsertionStroke;
+                }
+                float diameter = port.WithdrawalDiameter;
+                Stage = CableStage.PreGrip;
+                yield return telescopicBridge.ReachTerminal(plug.transform, Continue, prepareGrip: true);
+                if (!Continue() || !telescopicBridge.LastContactSucceeded ||
+                    !telescopicBridge.VerifyGripNear(plug.transform.position, out _) ||
+                    !telescopicBridge.SetGrip(1f, diameter, -outward))
+                { if (Continue()) Fail("The original fingers did not acquire the installed connector."); yield break; }
+                Stage = CableStage.GripClosure;
+                float gripBy = Time.realtimeSinceStartup + telescopicBridge.ContactWaitSeconds;
+                while (Continue() && telescopicBridge.IsContactActive && !telescopicBridge.NativeGripSettled &&
+                       Time.realtimeSinceStartup < gripBy) yield return null;
+                if (!Continue()) yield break;
+                if (!telescopicBridge.NativeGripSettled || !telescopicBridge.VerifyGripNear(plug.transform.position, out _) ||
+                    !ProjectSpark.FinalCharacter.SparkFinalNativeGate.BeforeWireCommit(this, plug.transform, false, out _) ||
+                    !telescopicBridge.CanDrawTo(plug.transform, outward * stroke))
+                { Fail("The original grip could not safely start extraction."); yield break; }
+
+                float rest = Mathf.Max(port.WithdrawalLength, Vector3.Distance(anchor.transform.position, plug.transform.position));
+                Vector3 towardAnchor = Vector3.ProjectOnPlane(anchor.transform.position - plug.transform.position, outward).normalized;
+                Vector3 storage = outward * stroke + towardAnchor * Mathf.Min(.12f, rest * .20f);
+                bool WithinSpan(Vector3 offset) => Vector3.Distance(anchor.transform.position, plug.transform.position + offset) <=
+                    rest * (1f + maximumCableExtension);
+                if (!WithinSpan(outward * stroke) || !WithinSpan(storage) || !telescopicBridge.CanDrawTo(plug.transform, storage))
+                { Fail("The connector has no reachable extraction and return pose within this lead's length."); yield break; }
+
+                nativeArms.PlanCurrentRightWithdrawal();
+                Stage = CableStage.Extracting;
+                if (!Continue()) yield break;
+                // Extraction is a deliberate hand motion. Keep the connector
+                // cancellable through the physical stroke before changing topology.
+                float withdrawalSeconds = Mathf.Max(.60f, insertionSeconds);
+                // Once the fingers enter the stroke, finish moving clear of the fixture
+                // even if cancellation arrives. Continue still gates the electrical commit.
+                yield return telescopicBridge.DrawHeldWireTo(plug.transform, BenchSafe, outward * stroke,
+                    stroke / withdrawalSeconds);
+                if (!Continue()) yield break;
+                if (!telescopicBridge.LastContactSucceeded ||
+                    !telescopicBridge.TryGetActiveGrip(out var grip) ||
+                    Vector3.Dot(grip - plug.transform.position, outward) < stroke * .8f || !port.CommitWithdrawal())
+                { Fail("The native circuit did not confirm extraction after the physical withdrawal stroke."); yield break; }
+                detached = true;
+                cable.Reset(anchor.transform.position, grip, cableSegments, rest, cableIterations);
+                attachedSource = anchor.transform;
+                nativeArms.SetRightLeadEnvelope(attachedSource, rest * (1f + maximumCableExtension));
+                if (!AdvanceExtractedCable()) yield break;
+                Stage = CableStage.Storing;
+                yield return telescopicBridge.DrawHeldWireTo(plug.transform, Continue, storage, .25f, () => failure);
+                if (!Continue() || !telescopicBridge.LastContactSucceeded)
+                { if (Continue()) Fail("The extracted connector could not reach the return pose."); yield break; }
+                Stage = CableStage.Release;
+                if (!telescopicBridge.SetGrip(0f, diameter))
+                { Fail("The hand could not open to release the connector."); yield break; }
+                float releaseBy = Time.realtimeSinceStartup + telescopicBridge.ContactWaitSeconds;
+                while (Continue() && !telescopicBridge.NativeGripSettled && Time.realtimeSinceStartup < releaseBy)
+                    yield return null;
+                if (!Continue() || !telescopicBridge.NativeGripSettled) yield break;
+                port.EndWithdrawal();
+                extractionPort = null;
+                attachedSource = null;
+                nativeArms.SetRightLeadEnvelope(null, 0f);
+                Vector3 clear = storage + Vector3.up * .10f;
+                if (telescopicBridge.CanDrawTo(plug.transform, clear))
+                {
+                    yield return telescopicBridge.DrawHeldWireTo(plug.transform, valid, clear, .35f);
+                    if (!telescopicBridge.LastContactSucceeded)
+                    { Fail("The released hand could not clear the storage point. " + telescopicBridge.ReachDiagnostic); yield break; }
+                }
+                succeeded = true;
+            }
+            finally
+            {
+                if (nativeArms) nativeArms.SetRightLeadEnvelope(null, 0f);
+                if (telescopicBridge) telescopicBridge.ReleaseArm();
+                CancelPerformance();
+            }
+            Stage = CableStage.Retracting;
+            float restBy = Time.realtimeSinceStartup + telescopicBridge.ContactWaitSeconds * 2f;
+            while (!telescopicBridge.IsRightArmResting && Time.realtimeSinceStartup < restBy) yield return null;
+            if (!telescopicBridge.IsRightArmResting)
+                Fail("Original-arm retraction after extraction did not settle. " + telescopicBridge.ReachDiagnostic);
+            Stage = succeeded && failure == null ? CableStage.Complete : CableStage.Cancelled;
+        }
+
+        private bool AdvanceExtractedCable()
+        {
+            if (!attachedSource || !telescopicBridge.TryGetActiveGrip(out appliedCableGrip) ||
+                !cable.Advance(attachedSource.position, appliedCableGrip, Time.unscaledDeltaTime,
+                    cableGravity, cableDamping, cableBendStiffness, cableCollisionRadius,
+                    maximumCableExtension, cableCollisionLayers) ||
+                !extractionPort.ShowWithdrawnCable(cable, attachedSource.position, maximumCableExtension))
+                return Fail("The extracted connector's native lead lost its grip or exceeded its physical length.");
+            return true;
+        }
+
         public IEnumerator Perform(SparkTerminal a, SparkTerminal b,
             SparkAINativeWirePort port, SparkWorkbenchNavigation workbench, Func<bool> stillValid, Func<bool> canHover)
         {
@@ -2492,6 +2638,10 @@ namespace ProjectSpark.SparkV5.Pro
 
         private void LateUpdate()
         {
+            if (extractionPort && attachedSource && failure == null) AdvanceExtractedCable();
+            else if (extractionPort && Stage == CableStage.Extracting && failure == null &&
+                (!telescopicBridge.TryGetActiveGrip(out var grip) || !extractionPort.PreviewWithdrawal(grip, maximumCableExtension)))
+                Fail("The captured connector could not follow the original hand within the cable length.");
             if (usingPlayerPointer && physicalPort && failure == null)
             {
                 float progress = Mathf.Clamp01((Time.realtimeSinceStartup - pointerStarted) / .85f);

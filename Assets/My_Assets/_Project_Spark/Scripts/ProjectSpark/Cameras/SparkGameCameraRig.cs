@@ -102,9 +102,10 @@ namespace ProjectSpark.Cameras
         private bool HasLegacyLevelCamera()
         {
             var layout=loader?loader.ActiveLayout:null;
-            return layout&&(layout.GetComponent<SparkEquipmentWorkbenchView>()||
-                layout.GetComponent<SparkLevel84ArenaView>()||layout.GetComponent<SparkLevel85ArenaView>()||
-                layout.GetComponent<SparkLevel86ArenaView>());
+            return layout && (layout.TryGetComponent<SparkEquipmentWorkbenchView>(out _) ||
+                layout.TryGetComponent<SparkLevel84ArenaView>(out _) ||
+                layout.TryGetComponent<SparkLevel85ArenaView>(out _) ||
+                layout.TryGetComponent<SparkLevel86ArenaView>(out _));
         }
 
         private bool DedicatedCameraActive() =>

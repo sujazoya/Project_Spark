@@ -4,6 +4,7 @@ using System.Collections;
 using System.Linq;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using ProjectSpark.AI;
 using ProjectSpark.AI.Tutorial;
 using UnityEditor;
 using UnityEngine;
@@ -25,6 +26,72 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 "Assets/ProjectSpark/SparkV5/Pro/Runtime/SparkProVoiceInput.cs");
             yield return new Batch("optional-profile-reset", "Optional learner data cleanup and Cortex lesson reset", Mode.Manual, "isolated",
                 "session.reset", VerifyOptionalReset, SessionFixture, "SparkProAcademy.cs", "SparkCortex.cs");
+            yield return new Batch("absolute-live-blocker", "ABSOLUTE command admission against the live selection", Mode.Assisted, "preview",
+                "absolute_check", VerifyAbsoluteLiveBlocker, SessionFixture, "SparkSuperAbilityDirector.Absolute.cs",
+                "SparkSuperAbilityDirector.Motion.cs", "SparkTelescopicArms.cs");
+            yield return new Batch("omega-reach-ownership", "OMEGA original-hand inspection reach and owned native withdrawal", Mode.Manual, "native",
+                "reach retract", VerifyOmegaReachOwnership, SessionFixture, "SparkTelescopicArms.cs");
+            yield return new Batch("online-teaching-fallback", "Authored teaching fallback with the online provider disabled", Mode.Manual, "read-only",
+                "teach.online", VerifyOnlineTeachingFallback, SessionFixture, "SparkProCloudExplainer.cs");
+        }
+
+        private static Task VerifyOnlineTeachingFallback(Session session)
+        {
+            const string topic = "resistor";
+            var provider = session.Executive.GetComponent<SparkProCloudExplainer>();
+            var knowledge = Field<SparkAIKnowledge>(session.Executive, "knowledge");
+            if (!provider || provider.Available || !knowledge || !knowledge.TryFindEntryForQuestion(topic, out var authored) || authored == null)
+                throw new InvalidOperationException("This isolated fixture requires the saved online provider disabled and authored resistor knowledge.");
+            session.Probe("teach.online", "the disabled provider falls back to the matching authored knowledge entry", reply =>
+                (!provider.Available && Has(reply, "Online explanations disabled or unavailable") &&
+                    Has(reply, authored.Definition + " " + authored.Explanation), reply), topic);
+            return Task.CompletedTask;
+        }
+
+        private static Task VerifyAbsoluteLiveBlocker(Session session)
+        {
+            var arms = RequireOriginalArms(session);
+            var selection = session.Executive.ActiveSelectionController;
+            selection.ClearSelection();
+            string denied = session.Send("omega.absolute_check", " motion right");
+            if (selection.SelectedObject || !Has(denied, "Select a supported object") || !arms.AreOriginalArmsResting)
+                throw new InvalidOperationException("ABSOLUTE did not report the live missing-selection blocker. " + denied);
+            SelectFixtureResistor(session);
+            session.Probe("omega.absolute_check", "the blocker changes when an authored selection becomes available, with no physical dispatch", reply =>
+                (selection.SelectedObject && arms.AreOriginalArmsResting && Has(reply, "No current blocker returned") &&
+                    !Field<bool>(session.Director, "MotionBusy"), reply), " motion right");
+            return Task.CompletedTask;
+        }
+
+        private static async Task VerifyOmegaReachOwnership(Session session)
+        {
+            var arms = RequireOriginalArms(session);
+            if (session.Executive.GetComponent<SparkNativeWireDirector>() is { } wire)
+                arms.BindRetractionTable(wire.Workbench);
+            SelectReachableTarget(session, arms);
+            var target = session.Executive.ActiveSelectionController.SelectedObject.transform;
+            var director = session.Director;
+            const SparkTelescopicArms.ManipulatorSide hand = SparkTelescopicArms.ManipulatorSide.Right;
+            if (!arms.TryGetInspectionPoint(target, hand, out var inspectionPoint))
+                throw new InvalidOperationException("No clear original-hand inspection point exists for the authored fixture.");
+            try
+            {
+                session.Probe("omega.reach", "OMEGA dispatch acquires the original right hand only", reply =>
+                    (Field<bool>(director, "ownsArm") && arms.OwnsPose(hand) &&
+                        !arms.OwnsPose(SparkTelescopicArms.ManipulatorSide.Left), reply));
+                if (!await Until(() => arms.RightContactConfirmed, 14) || !arms.TryGetGripPosition(hand, out var grip) ||
+                    Vector3.Distance(grip, inspectionPoint) > arms.ContactTolerance)
+                    throw new InvalidOperationException("OMEGA did not reach the collision-screened inspection point. " + arms.LastError);
+                session.Probe("omega.retract", "OMEGA releases its owned original hand and starts native retraction", reply =>
+                    (!Field<bool>(director, "ownsArm") && !arms.RightContactConfirmed && Has(reply, "Retraction requested"), reply));
+                if (!await Until(() => arms.AreOriginalArmsResting, 18))
+                    throw new InvalidOperationException("OMEGA withdrawal remains physically blocked. " + arms.LastError);
+            }
+            finally
+            {
+                if (Field<bool>(director, "ownsArm")) session.Send("omega.retract");
+                await Until(() => arms.AreOriginalArmsResting, 18);
+            }
         }
 
         private static async Task VerifyObjectiveEvidenceAndHint(Session session)

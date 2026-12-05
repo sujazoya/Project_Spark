@@ -41,7 +41,70 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 VerifyNativeReadbacks, WorkbenchFixture, "SparkEngineeringDeviceOperator.cs", "SparkTelescopicArms.cs",
                 "SparkV5FlightController.cs", "SparkNativeWireDirector.cs");
             yield return new Batch("device-inventory", "Native device port inventory", Mode.Assisted, "read-only",
-                "device.list", VerifyDeviceInventory, WorkbenchFixture, "SparkEngineeringDeviceOperator.cs");
+                "device.list device.on device.approve", VerifyDeviceInventory, WorkbenchFixture, "SparkEngineeringDeviceOperator.cs");
+            yield return new Batch("recorder-admission", "Native wiring recorder empty lifecycle and PHOENIX ownership readback", Mode.Manual, "isolated",
+                "wire.record wire.record.status phoenix_guardian wire.record.stop wire.record.reload preview_wiring",
+                VerifyRecorderAdmission, WorkbenchFixture, "SparkNativeWireAutoEngineer.cs", "SparkSuperAbilityDirector.Phoenix.cs");
+            yield return new Batch("motion-construction-gate", "Motion commands delegate preview and admission to the existing construction hub", Mode.Manual, "preview",
+                "motion_assembly_preview motion_assembly_start", VerifyMotionConstructionGate, WorkbenchFixture,
+                "SparkSuperAbilityDirector.Motion.cs", "SparkTelescopicArms.cs");
+        }
+
+        private static Task VerifyRecorderAdmission(Session session)
+        {
+            var recorder = session.Executive.GetComponent<SparkNativeWireAutoEngineer>();
+            if (!recorder || recorder.IsRecording || recorder.IsExecuting)
+                throw new InvalidOperationException("An idle native recorder is required.");
+            var director = session.Director;
+            var binding = session.Manager.LayoutLoader.ActiveLayout;
+            int level = session.Manager.ActiveLevel.LevelNumber;
+            try
+            {
+                session.Probe("wire.record", "records against the current authored circuit and binding", reply =>
+                    (recorder.IsRecording && Field<int>(recorder, "recordedLevel") == level &&
+                        Field<SparkLevelSceneBindings>(recorder, "observedBindings") == binding.SceneBindings &&
+                        Field<Transform>(recorder, "observedLayoutRoot") == binding.transform, reply));
+                session.Probe("wire.record.status", "reports the live recorder and empty connection buffer", reply =>
+                    (recorder.IsRecording && Field<IList>(recorder, "recorded").Count == 0 && Has(reply, "recording=True") &&
+                        Has(reply, "recorded=0"), reply));
+                session.Probe("omega.phoenix_guardian", "observes the native recorder's active ownership without changing it", reply =>
+                    (recorder.IsRecording && Field<bool>(director, "NativeBusy") &&
+                        Has(reply, "native operation busy") && Has(reply, session.Executive.SuperAbilityWarning ? "warning ACTIVE" : "warning not reported"), reply));
+                session.Probe("wire.record.stop", "stops and unsubscribes an empty recording without creating a draft", reply =>
+                    (!recorder.IsRecording && !Field<bool>(director, "NativeBusy") && Field<IList>(recorder, "recorded").Count == 0 &&
+                        Has(reply, "no new resolvable connections"), reply));
+                string idle = session.Send("omega.phoenix_guardian");
+                if (!Has(idle, "native operation not reported busy"))
+                    throw new InvalidOperationException("PHOENIX did not observe released native ownership. " + idle);
+                var before = Field<SparkNativeWiringPlan[]>(recorder, "loadedPlans");
+                session.Probe("wire.record.reload", "refreshes the actual native plan resource inventory", reply =>
+                {
+                    var loaded = Field<SparkNativeWiringPlan[]>(recorder, "loadedPlans");
+                    return (loaded != null && !ReferenceEquals(before, loaded) &&
+                        loaded.ToHashSet().SetEquals(Resources.LoadAll<SparkNativeWiringPlan>("SparkNativeWirePlans")) && !recorder.IsExecuting, reply);
+                });
+                session.Probe("omega.preview_wiring", "delegates the active level's reviewed-plan preview to the real native recorder", reply =>
+                    (reply == recorder.LastStatus && !recorder.IsRecording && !recorder.IsExecuting, reply));
+            }
+            finally
+            {
+                if (recorder.IsRecording)
+                    SparkNativeWireAutoEngineer.TryHandleFrom(session.Executive, "cancel auto wiring", out _);
+            }
+            return Task.CompletedTask;
+        }
+
+        private static async Task VerifyMotionConstructionGate(Session session)
+        {
+            RequireOriginalArms(session);
+            await RequireCurrentEvaluation(session);
+            var hub = session.Executive.GetComponent<SparkEngineeringControlHub>();
+            int revision = hub.WiringOperationRevision;
+            int level = session.Manager.ActiveLevel.LevelNumber;
+            session.Probe("omega.motion_assembly_preview", "previews the real authored level and official results without entering construction", reply =>
+                (Has(reply, $"Level {level}") && Has(reply, "Evaluator:") && !hub.IsExecuting && hub.WiringOperationRevision == revision, reply));
+            session.Probe("omega.motion_assembly_start", "Manual mode blocks dispatch in the existing construction hub", reply =>
+                (hub.Mode == Mode.Manual && !hub.IsExecuting && hub.WiringOperationRevision == revision && Has(reply, "in Manual mode"), reply));
         }
 
         private static Task VerifyTeachingControls(Session session)
@@ -226,8 +289,19 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         {
             var devices = session.Executive.GetComponent<SparkEngineeringDeviceOperator>();
             var ports = session.Manager.LayoutLoader.ActiveLayout.GetComponentsInChildren<SparkEngineeringDevicePort>(true);
-            session.Probe("device.list", "actual bound device inventory is enumerated with live native control metadata", reply =>
-                (devices && ports.Length > 0 && ports.All(port => Has(reply, port.DeviceId + " [" + port.Kind + "]")) && !devices.IsBusy, reply));
+            int revision = devices ? devices.OperationRevision : -1;
+            session.Probe("device.list", "matches the authored device-port inventory, including an empty layout without native dispatch", reply =>
+            {
+                bool correct = ports.Length == 0 ? Has(reply, "No device ports bound") :
+                    ports.All(port => Has(reply, port.DeviceId + " [" + port.Kind + "]"));
+                return (devices && correct && !devices.IsBusy && devices.OperationRevision == revision, reply);
+            });
+            if (ports.Length != 0)
+                throw new InvalidOperationException("The Level 21 negative fixture requires an authored layout without v16 ports.");
+            session.Probe("device.on", "rejects an unbound Level 21 switch without arming or dispatching a port action", reply =>
+                (devices && !devices.IsBusy && devices.OperationRevision == revision && !Has(reply, "REVIEW ONLY"), reply), "Power_Switch");
+            session.Probe("device.approve", "a missing native proposal cannot acquire device authority", reply =>
+                (devices && !devices.IsBusy && devices.OperationRevision == revision && Has(reply, "No pending approved device proposal"), reply));
             return Task.CompletedTask;
         }
     }

@@ -306,27 +306,15 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             int count = spark.History.Count(turn => turn.Speaker == "You");
             workflow.Start(null, "What is the current mission?");
             Check(spark.History.Count(turn => turn.Speaker == "You") == count + 1, "Shared Ask submitted exactly once.");
-            void BlockModeRequest()
-            {
-                if (workflow.Stage == NexusStage.AwaitingModeAck) spark.SetExaminationMode(true);
-            }
             spark.Ask("spark manual mode");
-            workflow.Changed += BlockModeRequest;
+            spark.SetExaminationMode(true);
             try
             {
                 workflow.Start(commands["wire.suggest"], null);
-                await Wait(() => { context.Tick(); workflow.Tick(); return !workflow.Busy; }, "rejected mode acknowledgement", 8f);
-                Check(workflow.Stage == NexusStage.TimedOut && !hub.IsExecuting, "No command dispatched after missing mode acknowledgement.");
+                Check(workflow.Stage == NexusStage.Failed && !hub.IsExecuting &&
+                    hub.Mode == SparkEngineeringControlHub.OperatingMode.Manual, "Examination kept player control and blocked scoped assistance.");
             }
-            finally { workflow.Changed -= BlockModeRequest; spark.SetExaminationMode(false); }
-            workflow.Start(commands["wire.suggest"], null);
-            spark.Ask("spark manual mode");
-            context.Tick(); workflow.Tick();
-            Check(workflow.Stage == NexusStage.Failed && !hub.IsExecuting, "Manual override cancelled automatic dispatch.");
-            workflow.Start(commands["wire.suggest"], null);
-            context.Tick(); workflow.Tick();
-            Check(hub.Mode == SparkEngineeringControlHub.OperatingMode.Assisted, "Assisted mode was acknowledged.");
-            Check(!hub.IsExecuting, "Suggesting a wire did not approve it.");
+            finally { spark.SetExaminationMode(false); }
             await SparkFlightLevel20Verification.InstallBridgeResistors(manager.LayoutLoader.ActiveLayout.transform, Log);
             var plan = hub.GetNexusConstructionPlan(out string reason);
             Check(plan, reason);
@@ -348,10 +336,11 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 workflow.Detail + " / " + hub.LastMessage);
             await Wait(() => { context.Tick(); workflow.Tick(); return !workflow.Busy; }, "native Level 20 construction", 165f);
             Check(workflow.Stage == NexusStage.Succeeded, workflow.Detail);
+            await Wait(() => hub.Mode == SparkEngineeringControlHub.OperatingMode.Manual, "restored player control");
             Check(plan.Wires.All(step => manager.SceneBindings.TryGetTerminal(step.fromId, out var a) &&
                 manager.SceneBindings.TryGetTerminal(step.toId, out var b) && manager.CircuitSystem.HasConnectionBetween(a, b)),
                 "Native circuit contains each reviewed connection.");
-            Log("PASS Level 20: original Ask, live NEXUS panel, single input system, mode acknowledgement and timeout, manual override, approval rejection, approved Auto Draw, and reviewed native connections.");
+            Log("PASS Level 20: original Ask, live NEXUS panel, examination restriction, approval rejection, scoped Auto Draw, restored player control and reviewed native connections.");
 
             var layout = manager.LayoutLoader.ActiveLayout;
             var powerSwitch = layout.GetComponentsInChildren<SparkEngineeringDevicePort>()

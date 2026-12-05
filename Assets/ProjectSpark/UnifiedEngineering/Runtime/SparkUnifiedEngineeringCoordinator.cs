@@ -25,6 +25,10 @@ namespace ProjectSpark.UnifiedEngineering
         private SparkAutoDrawRuntime factoryRuntime;
         private RunStatus status;
         private string message = "Not initialized";
+        private string statusHeading = "SPARK UNIFIED ENGINEERING  |  Inactive";
+        private string diagnosticText;
+        private (bool hasExecutive, SparkEngineeringControlHub.ExecutionPhase? phase, bool hasAdvanced,
+            bool hasFactory, SparkAdaptiveBodyOrchestrator.State? bodyState, bool exam) diagnosticState;
 
         public RunStatus Status => status;
         public string LastMessage => message;
@@ -63,6 +67,7 @@ namespace ProjectSpark.UnifiedEngineering
             };
             if (status != next || message != detail)
             {
+                if (status != next) statusHeading = "SPARK UNIFIED ENGINEERING  |  " + next;
                 status = next;
                 message = detail;
                 StatusChanged?.Invoke(next, detail);
@@ -70,10 +75,21 @@ namespace ProjectSpark.UnifiedEngineering
             return detail;
         }
 
-        public string Diagnose() =>
-            $"Executive={(executive ? "bound" : "missing")}, Hub={(hub ? hub.Phase.ToString() : "missing")}, " +
-            $"Advanced Control={(advancedControl ? "bound" : "missing")}, Factory={(factoryRuntime ? "bound" : "missing")}, " +
-            $"Adaptive Body={(body ? body.CurrentState.ToString() : "missing")}, Exam={executive && executive.ExamMode}";
+        public string Diagnose()
+        {
+            var current = (hasExecutive: executive != null, phase: hub ? hub.Phase : (SparkEngineeringControlHub.ExecutionPhase?)null,
+                hasAdvanced: advancedControl != null, hasFactory: factoryRuntime != null,
+                bodyState: body ? body.CurrentState : (SparkAdaptiveBodyOrchestrator.State?)null,
+                exam: executive && executive.ExamMode);
+            if (diagnosticText == null || diagnosticState != current)
+            {
+                diagnosticState = current;
+                diagnosticText = $"Executive={(current.hasExecutive ? "bound" : "missing")}, Hub={current.phase?.ToString() ?? "missing"}, " +
+                    $"Advanced Control={(current.hasAdvanced ? "bound" : "missing")}, Factory={(current.hasFactory ? "bound" : "missing")}, " +
+                    $"Adaptive Body={current.bodyState?.ToString() ?? "missing"}, Exam={current.exam}";
+            }
+            return diagnosticText;
+        }
 
         public string RequestManual() => ChangeMode(SparkEngineeringControlHub.OperatingMode.Manual);
         public string RequestAssisted() => ChangeMode(SparkEngineeringControlHub.OperatingMode.Assisted);
@@ -101,7 +117,7 @@ namespace ProjectSpark.UnifiedEngineering
         {
             if (!showRuntimeDiagnostics) return;
             GUILayout.BeginArea(new Rect(15, Screen.height - 130, Mathf.Min(570, Screen.width - 30), 115), GUI.skin.box);
-            GUILayout.Label("SPARK UNIFIED ENGINEERING  |  " + status);
+            GUILayout.Label(statusHeading);
             GUILayout.Label(message);
             GUILayout.Label(Diagnose());
             GUILayout.EndArea();

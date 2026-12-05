@@ -246,8 +246,7 @@ namespace ProjectSpark.AI
                     GetOutputDirectory(),
                     cacheKey + ".wav");
 
-            if (cacheGeneratedAudio &&
-                File.Exists(wavPath))
+            if (cacheGeneratedAudio && HasWaveAudio(wavPath))
             {
                 if (logPiperProcess)
                 {
@@ -298,7 +297,7 @@ namespace ProjectSpark.AI
                 yield break;
             }
 
-            UnityWebRequest requestAudio =
+            using UnityWebRequest requestAudio =
                 UnityWebRequestMultimedia.GetAudioClip(
                     new Uri(wavPath).AbsoluteUri,
                     AudioType.WAV);
@@ -371,6 +370,12 @@ namespace ProjectSpark.AI
         // =========================================================
         // PIPER PROCESS
         // =========================================================
+
+        private static bool HasWaveAudio(string path)
+        {
+            var wave = new FileInfo(path);
+            return wave.Exists && wave.Length > 44;
+        }
 
 private async Task<bool> GenerateSpeechAsync(
     SparkAIVoiceRequest request,
@@ -447,9 +452,12 @@ private async Task<bool> GenerateSpeechAsync(
     lengthScale.ToString(
         System.Globalization.CultureInfo.InvariantCulture);
 
-string arguments =
+    // Piper opens its output before writing audio. A cancelled process must
+    // never publish its partial file under the reusable cache key.
+    string pendingPath = Path.Combine(outputDirectory, $"{Guid.NewGuid():N}.wav");
+    string arguments =
     $"--model \"{resolvedModelPath}\" " +
-    $"--output_file \"{outputPath}\" " +
+    $"--output_file \"{pendingPath}\" " +
     $"--length_scale {invariantLengthScale}";
 
     ProcessStartInfo startInfo =
@@ -615,30 +623,19 @@ string arguments =
             return false;
         }
 
-        if (!File.Exists(outputPath))
+        if (!HasWaveAudio(pendingPath))
         {
             UnityEngine.Debug.LogError(
-                "[AI PIPER] Piper finished successfully, " +
-                "but the WAV file was not created.\n" +
-                $"Expected: {outputPath}",
+                "[AI PIPER] Generated WAV is missing or has no audio data.",
                 this);
 
             return false;
         }
 
-        FileInfo outputFile =
-            new FileInfo(outputPath);
-
-        if (outputFile.Length <= 44)
-        {
-            UnityEngine.Debug.LogError(
-                "[AI PIPER] Generated WAV file appears to be empty:\n" +
-                outputPath,
-                this);
-
-            return false;
-        }
-
+        if (File.Exists(outputPath))
+            File.Replace(pendingPath, outputPath, null);
+        else
+            File.Move(pendingPath, outputPath);
         return true;
     }
     catch (Exception exception)
@@ -675,6 +672,19 @@ string arguments =
 
         if (ReferenceEquals(activeProcess, process))
             activeProcess = null;
+
+        try
+        {
+            File.Delete(pendingPath);
+        }
+        catch (IOException)
+        {
+            // The process may still be releasing the temporary file.
+        }
+        catch (UnauthorizedAccessException)
+        {
+            // Failure to clean up a temporary file must not interrupt playback.
+        }
     }
 }
 

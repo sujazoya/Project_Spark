@@ -4,6 +4,8 @@ namespace ProjectSpark.FinalCharacter
     // Presentation solver: never writes gameplay objects or native ownership.
     public static class SparkFinalChainSolver
     {
+        public const float BendToleranceDegrees = 0.1f;
+
         public struct Result
         {
             public bool blocked;
@@ -39,23 +41,34 @@ namespace ProjectSpark.FinalCharacter
                 if(n==overlaps.Length)return true;
                 for(int i=0;i<n;i++){var c=overlaps[i];if(c&&(!ignore||!c.transform.IsChildOf(ignore))){obstacle=c;return true;}}return false;
             }
-            public Result Solve(Vector3 start,Vector3 end,Vector3 preferred,Vector3 up,float pitch,int n,float maxBend,int iterations,LayerMask mask,float radiusRatio,Transform ignore,Workspace other)
+            public Result Solve(Vector3 start,Vector3 end,Vector3 preferred,Vector3 up,float pitch,int n,float maxBend,int iterations,LayerMask mask,float radiusRatio,Transform ignore,Workspace other,Vector3 shoulderExitDirection=default,bool preserveIdleBend=false)
             {
                 n=Mathf.Clamp(n,2,Best.Length-1);count=n;var dir=Unit(end-start,Vector3.forward);var pole=Vector3.ProjectOnPlane(preferred,dir);if(pole.sqrMagnitude<1e-8f)pole=Vector3.ProjectOnPlane(up,dir);if(pole.sqrMagnitude<1e-8f)pole=Vector3.ProjectOnPlane(Vector3.right,dir);if(pole.sqrMagnitude<1e-8f)pole=Vector3.ProjectOnPlane(Vector3.forward,dir);pole.Normalize();
                 float step=ArcStep(Vector3.Distance(start,end),pitch,n),bestScore=float.PositiveInfinity;Result result=default;float r=pitch*radiusRatio;
+                Vector3 restTranslation = start - previous[0];
+                bool translatedRest = preserveIdleBend && previousCount == n &&
+                    (end - previous[n] - restTranslation).sqrMagnitude < 0.0000000025f;
                 // Stable prior-chain seed plus rotated arcs and alternating multi-bend seeds.
                 for(int candidate=0;candidate<13;candidate++){
                     float angle=candidate==0?0:((candidate+1)/2)*45*(candidate%2==1?1:-1);
                     var p=Quaternion.AngleAxis(angle,dir)*pole;var normal=Vector3.Cross(dir,p).normalized;
                     trial[0]=start;
                     for(int i=0;i<n;i++){float a=(n-1-2*i)*step*.5f;trial[i+1]=trial[i]+(dir*Mathf.Cos(a)+p*Mathf.Sin(a))*pitch;}
-                    if(candidate==0&&previousCount>=2){
+                    if (candidate == 0 && translatedRest)
+                    {
+                        // The complete chain shares the body's translation. Recheck this
+                        // exact pose for collisions before considering another fold.
+                        normal = previousNormal;
+                        for (int i = 1; i <= n; i++) trial[i] = previous[i] + restTranslation;
+                    }
+                    else if(candidate==0&&previousCount>=2){
                         // Resample the prior path when link count changes; endpoint-relative correction preserves its bend history.
                         for(int i=1;i<n;i++){float t=i/(float)n;float old=t*previousCount;int j=Mathf.Min(previousCount-1,Mathf.FloorToInt(old));trial[i]=Vector3.Lerp(previous[j],previous[j+1],old-j)+Vector3.Lerp(start-previous[0],end-previous[previousCount],t);}
                     }
                     else if(candidate>=9){for(int i=1;i<n;i++)trial[i]+=normal*(Mathf.Sin(i*Mathf.PI*2/n)*pitch*1.5f);}
                     // FABRIK with hard per-joint turn restriction on the forward pass. Ends are measured, never faked.
-                    if((candidate==0&&previousCount>=2)||candidate>=9||step*Mathf.Rad2Deg>maxBend){
+                    if(!(candidate == 0 && translatedRest) &&
+                        ((candidate==0&&previousCount>=2)||candidate>=9||step*Mathf.Rad2Deg>maxBend)){
                         for(int k=0;k<iterations;k++){
                             trial[n]=end;for(int i=n-1;i>=0;i--)trial[i]=trial[i+1]+Unit(trial[i]-trial[i+1],-dir)*pitch;
                             trial[0]=start;for(int i=0;i<n;i++){var t=Unit(trial[i+1]-trial[i],dir);if(i>0){var prev=Unit(trial[i]-trial[i-1],dir);t=Vector3.RotateTowards(prev,t,maxBend*Mathf.Deg2Rad,0);}trial[i+1]=trial[i]+t*pitch;}
@@ -73,11 +86,15 @@ namespace ProjectSpark.FinalCharacter
                         if(previousCount>=2){float old=i/(float)n*previousCount;int j=Mathf.Min(previousCount-1,Mathf.FloorToInt(old));Vector3 prior=Vector3.Lerp(previous[j],previous[j+1],old-j)+Vector3.Lerp(start-previous[0],end-previous[previousCount],i/(float)n);continuity+=(trial[i]-prior).sqrMagnitude/(pitch*pitch);}
                     }
                     collisions+=self+otherArm;
-                    bool blocked=collisions>0||bend>maxBend+.1f||error>.002f;
-                    float score=(blocked?1000000:0)+collisions*10000+error/pitch*1000+Mathf.Max(0,bend-maxBend)*100+continuity*.15f+Mathf.Abs(angle)*.005f;
+                    bool blocked=collisions>0||bend>maxBend+BendToleranceDegrees||error>.002f;
+                    // Favor departure along the authored collar. Keep native target accuracy
+                    // and external collision clearance ahead of the visual preference.
+                    float departure = shoulderExitDirection == Vector3.zero ? 0f :
+                        Mathf.Max(0f, .35f - Vector3.Dot((trial[1] - start) / pitch, shoulderExitDirection));
+                    float score=(blocked?1000000:0)+collisions*10000+error/pitch*1000+Mathf.Max(0,bend-maxBend)*100+continuity*.15f+Mathf.Abs(angle)*.005f+departure*2f;
                     if(score<bestScore){bestScore=score;System.Array.Copy(trial,Best,n+1);result=new Result{blocked=blocked,endpointError=error,trialError=error,bend=bend,normal=normal,obstacle=obstacle,selfContacts=self,otherArmContacts=otherArm,trialLinks=n,targetDistance=Vector3.Distance(start,end)};}
                     // Fast path when the history/preferred route is already feasible.
-                    if(candidate==0&&!blocked&&error<.0005f)break;
+                    if(candidate==0&&!blocked&&error<.0005f&&(departure<.01f||preserveIdleBend&&previousCount==n))break;
                 }
                 if (!result.blocked)
                 {

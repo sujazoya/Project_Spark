@@ -7,7 +7,7 @@ namespace ProjectSpark.SparkV5.Pro
 {
     internal enum NexusStage
     {
-        Idle, Resolving, Validating, AwaitingApproval, PreparingMode, AwaitingModeAck, Revalidating,
+        Idle, Resolving, Validating, AwaitingApproval, Revalidating,
         Submitted, Accepted, Running, Verifying, Succeeded, Failed, Cancelled, TimedOut, Answered, Unknown
     }
 
@@ -17,6 +17,8 @@ namespace ProjectSpark.SparkV5.Pro
         private readonly SparkNexusContext context;
         private readonly SparkEngineeringControlHub hub;
         private readonly SparkEngineeringDeviceOperator devices;
+        private readonly SparkNativeWireDirector nativeWire;
+        private readonly SparkAINativeSignalWirePort signalWire;
         private NexusCommand command;
         private string phrase;
         private string parameter;
@@ -24,17 +26,20 @@ namespace ProjectSpark.SparkV5.Pro
         private SparkNativeWiringPlan plan;
         private string reviewedRevision;
         private string consentEvidence;
-        private int modeRevision;
+        private int consentModeRevision;
         private int operationRevision;
         private NexusEvidence? reviewedEvidence;
         private int reviewedOperationRevision;
         private float deadline;
+        private ulong reviewedWire;
+        private bool stoppingExtraction;
 
         public Guid RequestId { get; private set; }
         public NexusStage Stage { get; private set; }
         public string Detail { get; private set; } = "";
         public string LastCommandId { get; private set; }
         public bool Busy => Stage != NexusStage.Idle && (int)Stage < (int)NexusStage.Succeeded;
+        internal bool NativeExtractionActive => nativeWire && nativeWire.IsExtracting;
         public event Action Changed;
 
         public SparkNexusWorkflow(SparkProExecutive executive, SparkNexusContext context)
@@ -42,6 +47,8 @@ namespace ProjectSpark.SparkV5.Pro
             this.executive = executive; this.context = context;
             hub = executive.GetComponent<SparkEngineeringControlHub>();
             devices = executive.GetComponent<SparkEngineeringDeviceOperator>();
+            nativeWire = executive.GetComponent<SparkNativeWireDirector>();
+            signalWire = executive.GetComponent<SparkAINativeSignalWirePort>();
         }
 
         private void Set(NexusStage stage, string detail)
@@ -60,7 +67,8 @@ namespace ProjectSpark.SparkV5.Pro
             if (entry.Capability == NexusCapability.Ability)
             {
                 var director = SparkSuperAbilityDirector.Ensure(executive);
-                return director.OmegaBlocker(entry.Phrase.Substring("spark ability ".Length));
+                return director.OmegaBlocker(entry.Phrase.Substring("spark ability ".Length),
+                    entry.ExecutionMode == NexusMode.Auto);
             }
             if (executive.ExamMode && entry.Category != "Session") return "Independent examination is active.";
             if (entry.Mode != NexusMode.Retain && !hub) return "Engineering mode owner unavailable.";
@@ -68,10 +76,10 @@ namespace ProjectSpark.SparkV5.Pro
             if (entry.Id is "flight.selected" or "work.selected" && !(executive.ActiveSelectionController && executive.ActiveSelectionController.SelectedObject))
                 return "Select an object on the workbench.";
             if (entry.Parameter == NexusParameter.Device && (snapshot == null || !snapshot.Targets.Any(target => target.Component is SparkEngineeringDevicePort)))
-                return "No active device port is bound.";
+                return "This level has no controllable device port. Try Inspect or choose a level with device controls.";
             if (entry.Parameter == NexusParameter.Terminal && (snapshot == null || !snapshot.Targets.Any(target => target.Component is ProjectSpark.Gameplay.SparkTerminal)))
-                return "No active terminal binding is available.";
-            if (entry.Evidence == NexusEvidence.Wire && (!hub || hub.PendingStep == "None")) return "Suggest a wire first.";
+                return "This workbench has no available terminals. Load a wiring level and select a terminal.";
+            if (entry.Evidence == NexusEvidence.Wire && (!hub || hub.PendingStep == "None")) return "Which wire should Spark connect? Choose Suggest next wire to review the endpoints.";
             if (entry.Evidence == NexusEvidence.Device && (!devices || devices.Proposal == "None")) return "Propose a device action first.";
             if (entry.Evidence == NexusEvidence.Continue && hub.IsExecuting && !hub.IsPaused)
                 return "Native construction is already running.";
@@ -107,17 +115,20 @@ namespace ProjectSpark.SparkV5.Pro
             command = entry; parameter = value?.Trim() ?? ""; initial = context.Snapshot;
             reviewedEvidence = ResolveEvidence(entry);
             reviewedOperationRevision = hub ? hub.WiringOperationRevision : 0;
+            consentModeRevision = hub ? hub.ModeAcknowledgement : 0;
             plan = null; reviewedRevision = null; consentEvidence = null; RequestId = Guid.NewGuid();
+            reviewedWire = entry?.Id == "wire.undo" && signalWire ? signalWire.LastAIConnectionId : 0;
+            stoppingExtraction = false;
             LastCommandId = entry?.Id;
             Set(NexusStage.Resolving, entry?.Title ?? "Ask Spark");
             if (!Validate(out string reason)) { Set(NexusStage.Failed, reason); return; }
-            Set(NexusStage.Validating, phrase);
-            if (entry?.Approval is NexusApproval.Confirm or NexusApproval.NativeProposal)
+            Set(NexusStage.Validating, entry?.Title ?? "Checking your request");
+            if (entry?.RequiresPlayerConfirmation == true)
             {
                 consentEvidence = entry.Evidence == NexusEvidence.Device ? devices.Proposal
                     : entry.Evidence == NexusEvidence.Wire ? hub.PendingStep
                     : plan ? plan.name + " · " + reviewedRevision : null;
-                Set(NexusStage.AwaitingApproval, phrase + (string.IsNullOrEmpty(consentEvidence) ? "" : "\n" + consentEvidence));
+                Set(NexusStage.AwaitingApproval, entry.Title + (string.IsNullOrEmpty(consentEvidence) ? "" : "\n" + consentEvidence));
                 return;
             }
             Prepare();
@@ -135,6 +146,11 @@ namespace ProjectSpark.SparkV5.Pro
             if (reason.Length > 0) return false;
             if (current == null || initial == null || current.Epoch != initial.Epoch || current.Layout != initial.Layout)
             { reason = "Level changed. Select a command for the current workbench."; return false; }
+            if (command?.Id == "wire.undo" && (current.Topology != initial.Topology ||
+                (signalWire && signalWire.LastAIConnectionId != reviewedWire)))
+            { reason = "The installed wire or circuit changed. Review the removal again."; return false; }
+            if (command?.RequiresPlayerConfirmation == true && hub && hub.ModeAcknowledgement != consentModeRevision)
+            { reason = "Player control changed. Review the request again."; return false; }
             if (command?.Evidence == NexusEvidence.Continue && (reviewedEvidence != ResolveEvidence(command) ||
                 (reviewedEvidence == NexusEvidence.Resume && hub.WiringOperationRevision != reviewedOperationRevision)))
             { reason = "Native construction changed. Review the current drawing command again."; return false; }
@@ -178,7 +194,11 @@ namespace ProjectSpark.SparkV5.Pro
             if (reviewedEvidence is NexusEvidence.Plan or NexusEvidence.Suggestion)
             {
                 var candidate = hub.GetNexusConstructionPlan(out reason);
-                if (!candidate) return false;
+                if (!candidate)
+                {
+                    reason = $"{reason}\nBuild manually or choose Get a hint for this level.";
+                    return false;
+                }
                 if (plan && (candidate != plan || candidate.ReviewedRevision != reviewedRevision))
                 { reason = "Reviewed plan changed. Reopen the command."; return false; }
                 plan = candidate; reviewedRevision = plan.ReviewedRevision;
@@ -202,48 +222,30 @@ namespace ProjectSpark.SparkV5.Pro
             context.Tick();
             if (!Validate(out string reason)) { Set(NexusStage.Failed, reason); return; }
             bool control = reviewedEvidence is NexusEvidence.Pause or NexusEvidence.Resume or NexusEvidence.CancelPlan or NexusEvidence.CancelDevice;
-            control |= command?.Id is "omega.cancel" or "omega.status" or "omega.report" or "omega.auto_off" or "omega.queue_status" or "omega.queue_clear";
+            control |= command?.Id is "mode.manual" or "omega.cancel" or "omega.status" or "omega.report" or "omega.auto_off" or "omega.queue_status" or "omega.queue_clear";
             if (!control && ((hub && hub.IsExecuting) || (devices && devices.IsBusy)))
             { Set(NexusStage.Failed, "Finish or cancel the current native operation."); return; }
 
-            if (command != null && command.Mode != NexusMode.Retain && command.Evidence != NexusEvidence.Mode)
-            {
-                var target = RequiredMode(command.Mode);
-                if (hub.Mode != target)
-                {
-                    if (command.Approval == NexusApproval.NativeProposal)
-                    { Set(NexusStage.Failed, "Native proposal mode changed. Make a new proposal."); return; }
-                    Set(NexusStage.PreparingMode, "Requesting " + target);
-                    modeRevision = hub.ModeAcknowledgement;
-                    deadline = Time.realtimeSinceStartup + 4f;
-                    Set(NexusStage.AwaitingModeAck, "Waiting for the engineering owner");
-                    if (!executive.TrySubmitNexus("spark " + target.ToString().ToLowerInvariant() + " mode"))
-                        Set(NexusStage.Failed, "Spark Live cannot accept the mode request.");
-                    return;
-                }
-            }
             Submit();
         }
 
         public void Tick()
         {
-            if (Stage == NexusStage.AwaitingModeAck)
-            {
-                if (context.Snapshot?.Epoch != initial.Epoch)
-                { Set(NexusStage.Cancelled, "Level changed before dispatch."); return; }
-                if (hub.ModeAcknowledgement != modeRevision)
-                {
-                    if (hub.ModeAcknowledgement != modeRevision + 1 || hub.Mode != RequiredMode(command.Mode))
-                    { Set(NexusStage.Failed, "The engineering owner acknowledged a different mode."); return; }
-                    Submit();
-                }
-                else if (Time.realtimeSinceStartup >= deadline)
-                    Set(NexusStage.TimedOut, "No native mode acknowledgement. The command was not sent.");
-                return;
-            }
             if (Stage != NexusStage.Running) return;
             if (context.Snapshot?.Epoch != initial.Epoch)
             { Set(NexusStage.Unknown, "Level changed after submission. Check native state."); return; }
+            if (command?.Id == "wire.undo" || stoppingExtraction)
+            {
+                if (NativeExtractionActive) { TimeoutIfRequired(); return; }
+                var arms = executive.GetComponent<SparkTelescopicArms>();
+                var level = executive.ActiveLevelManager;
+                if (!arms || !arms.AreOriginalArmsResting || !level || !level.CircuitSystem)
+                { Set(NexusStage.Failed, nativeWire.LastStatus); return; }
+                if (stoppingExtraction) Set(NexusStage.Cancelled, nativeWire.LastStatus);
+                else Set(reviewedWire != 0 && !level.CircuitSystem.HasConnection(reviewedWire)
+                    ? NexusStage.Succeeded : NexusStage.Failed, nativeWire.LastStatus);
+                return;
+            }
 
             if (command.Evidence == NexusEvidence.Device)
             {
@@ -292,9 +294,10 @@ namespace ProjectSpark.SparkV5.Pro
             Set(NexusStage.Revalidating, phrase);
             context.Tick();
             if (!Validate(out string reason)) { Set(NexusStage.Failed, reason); return; }
-            if (command != null && command.Mode != NexusMode.Retain && command.Evidence != NexusEvidence.Mode &&
-                hub.Mode != RequiredMode(command.Mode))
-            { Set(NexusStage.Failed, "Native mode changed before submission."); return; }
+            bool scoped = command != null && command.ExecutionMode != NexusMode.Retain &&
+                command.Evidence != NexusEvidence.Mode && reviewedEvidence != NexusEvidence.Resume;
+            if (scoped && (!hub || !hub.TryBeginCommandMode(RequiredMode(command.ExecutionMode), out reason)))
+            { Set(NexusStage.Failed, reason); return; }
 
             int previousMode = hub ? hub.ModeAcknowledgement : 0;
             int previousDevice = devices ? devices.OperationRevision : 0;
@@ -305,10 +308,19 @@ namespace ProjectSpark.SparkV5.Pro
             executive.AnswerReady += Receipt;
             bool accepted;
             try { accepted = executive.TrySubmitNexus(phrase); }
-            finally { executive.AnswerReady -= Receipt; }
+            finally
+            {
+                executive.AnswerReady -= Receipt;
+                if (scoped) hub.ReleaseCommandMode();
+            }
             if (!accepted) { Set(NexusStage.Failed, "Spark Live could not accept the request."); return; }
             Set(NexusStage.Accepted, reply ?? phrase);
             deadline = Time.realtimeSinceStartup + 180f;
+            if (command?.Id == "wire.undo" && NativeExtractionActive)
+            {
+                Set(NexusStage.Running, reply ?? "The original hand is extracting the connector.");
+                return;
+            }
             switch (reviewedEvidence)
             {
                 case NexusEvidence.Mode:
@@ -357,8 +369,19 @@ namespace ProjectSpark.SparkV5.Pro
 
         public void Cancel()
         {
-            if (Stage is NexusStage.AwaitingApproval or NexusStage.AwaitingModeAck)
+            if (Stage == NexusStage.AwaitingApproval)
             { Set(NexusStage.Cancelled, "Cancelled before command dispatch."); return; }
+            if (NativeExtractionActive)
+            {
+                if (executive.TrySubmitNexus("spark stop drawing"))
+                {
+                    initial = context.Snapshot;
+                    deadline = Time.realtimeSinceStartup + 180f;
+                    stoppingExtraction = true;
+                    Set(NexusStage.Running, "Stopping at the next safe point. Spark is returning the hand.");
+                }
+                return;
+            }
             if ((hub && hub.IsExecuting) || (devices && devices.IsBusy))
             {
                 bool device = devices && devices.IsBusy;

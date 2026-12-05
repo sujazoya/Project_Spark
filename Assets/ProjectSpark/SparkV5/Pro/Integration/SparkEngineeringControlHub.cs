@@ -75,6 +75,9 @@ namespace ProjectSpark.SparkV5.Pro
         private string lastMessage = "Ready. Player owns all tools in Manual mode.";
         private string currentAction = "None";
         private OperatingMode mode;
+        private OperatingMode? previousCommandMode;
+        private int pendingTopology;
+        private string pendingRevision;
         private ExecutionPhase phase = ExecutionPhase.Idle;
         private readonly List<string> recentMessages = new List<string>(18);
         private const int MaxRecentMessages = 18;
@@ -84,6 +87,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         public event Action StateChanged;
         public OperatingMode Mode => mode;
+        public OperatingMode PlayerMode => previousCommandMode ?? mode;
         internal int ModeAcknowledgement { get; private set; }
         internal int WiringOperationRevision { get; private set; }
         public ExecutionPhase Phase => phase;
@@ -156,6 +160,44 @@ namespace ProjectSpark.SparkV5.Pro
             if (director) director.StatusChanged -= OnNativeStatus;
             if (performer) performer.StageChanged -= OnNativeStage;
             CancelInternal("Control hub disabled; unfinished AI work cancelled.", true);
+            RestoreCommandMode();
+        }
+
+        private bool CommandOwnsMotion => IsExecuting || (director && director.IsBusy) ||
+            (performer && performer.IsPerforming) || (deviceOperator && deviceOperator.IsBusy) ||
+            (adaptiveBody && adaptiveBody.ArmsInMotion);
+
+        internal bool TryBeginCommandMode(OperatingMode required, out string reason)
+        {
+            reason = null;
+            if (executive && executive.ExamMode)
+                reason = "Independent examination is active.";
+            else if (previousCommandMode.HasValue || CommandOwnsMotion || SignalWireBuilder.AnyWireDrawing)
+                reason = "Finish or stop the current action first.";
+            else if (mode != required)
+            {
+                previousCommandMode = mode;
+                mode = required;
+            }
+            return reason == null;
+        }
+
+        internal void ReleaseCommandMode()
+        {
+            if (!CommandOwnsMotion) RestoreCommandMode();
+        }
+
+        private void LateUpdate()
+        {
+            if (previousCommandMode.HasValue) ReleaseCommandMode();
+        }
+
+        private void RestoreCommandMode()
+        {
+            if (!previousCommandMode.HasValue) return;
+            mode = previousCommandMode.Value;
+            previousCommandMode = null;
+            StateChanged?.Invoke();
         }
 
         private void OnSceneChanged(Scene previous, Scene next)
@@ -208,6 +250,7 @@ namespace ProjectSpark.SparkV5.Pro
             pendingTo = null;
             pendingRoot = null;
             pendingPlan = null;
+            pendingRevision = null;
             StateChanged?.Invoke();
         }
 
@@ -215,7 +258,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             if (executive && executive.ExamMode && next != OperatingMode.Manual)
                 return "Independent examination active: AI action modes are not available.";
-            if (next != mode)
+            if (next != mode || previousCommandMode.HasValue)
             {
                 // Changing owner cancels only the AI's unfinished native operation;
                 // confirmed connections remain in the actual player wire registry.
@@ -223,6 +266,7 @@ namespace ProjectSpark.SparkV5.Pro
                 if (deviceOperator) deviceOperator.Cancel();
                 ClearPending();
             }
+            previousCommandMode = null;
             mode = next;
             ModeAcknowledgement++;
             if (phase == ExecutionPhase.Cancelled) SetPhase(ExecutionPhase.Idle);
@@ -473,6 +517,8 @@ namespace ProjectSpark.SparkV5.Pro
                 pendingTo = step.toId;
                 pendingRoot = level.Layout.transform;
                 pendingPlan = plan;
+                pendingTopology = manager.CircuitSystem.TopologyVersion;
+                pendingRevision = requireRevision ? plan.ReviewedRevision : null;
                 currentAction = "Review: " + PendingStep;
                 return Message("SUGGESTION ONLY: " + PendingStep + ". Confirm the authored schematic, then explicitly approve this step. No cable created.");
             }
@@ -504,6 +550,9 @@ namespace ProjectSpark.SparkV5.Pro
             if (!GetContext(out var manager, out var level, out string reason)) return Message(reason);
             if (level.Layout.transform != pendingRoot || FindApprovedPlan(level, out reason) != pendingPlan)
             { ClearPending(); return Message("Plan or level changed. Suggest again before approval."); }
+            if (pendingRevision != null && (manager.CircuitSystem.TopologyVersion != pendingTopology ||
+                FindApprovedPlan(level, out _, requireRevision: true) != pendingPlan || pendingPlan.ReviewedRevision != pendingRevision))
+            { ClearPending(); return Message("The circuit or reviewed plan changed. Ask for a fresh suggestion."); }
             if (!PowerSafe(level)) return Message("Turn the virtual power output OFF before wiring.");
             SparkNativeWiringPlan.WireStep found = null;
             for (int i = 0; i < pendingPlan.Wires.Count; i++)
@@ -1127,6 +1176,11 @@ private IEnumerator ExecuteSingle(
 
         public string CancelAutomation()
         {
+            if (director && director.IsExtracting)
+            {
+                director.Cancel();
+                return Message("Stopping extraction at the next safe point and returning the original hand.");
+            }
             CancelInternal("Player cancelled. Confirmed player-native connections were not removed.", true);
             if (deviceOperator && (deviceOperator.IsBusy || deviceOperator.Proposal != "None")) deviceOperator.Cancel();
             ClearPending();
@@ -1252,7 +1306,7 @@ private IEnumerator ExecuteSingle(
         /// Called at the beginning of SparkProExecutive.Ask (inside its existing try/finally).
         /// Recognized action commands never fall through to legacy AI mutation routes.
         /// </summary>
-        public static bool TryHandleFrom(SparkProExecutive caller, string question, out string response)
+        public static bool TryHandleFrom(SparkProExecutive caller, string question, out string response, bool playerRequest = false)
         {
             response = null;
             if (!caller || string.IsNullOrWhiteSpace(question)) return false;
@@ -1303,7 +1357,7 @@ private IEnumerator ExecuteSingle(
                     response = hub.Preview(); return true;
                 case "spark suggest next wire": case "spark suggest next step":
                 case "spark suggest the next wire": case "spark inspect the next connection":
-                    response = hub.SuggestNext(); return true;
+                    response = hub.SuggestNext(requireRevision: playerRequest); return true;
                 case "spark show me where the source terminal is":
                     response = hub.ShowSuggestedSource(); return true;
                 case "spark explain why this connection failed":
@@ -1313,7 +1367,7 @@ private IEnumerator ExecuteSingle(
                     response = hub.ApproveSuggested(); return true;
                 case "spark start approved plan": case "auto wire practice level":
                 case "spark wire this practice level":
-                    response = hub.StartAuto(); return true;
+                    response = hub.StartAuto(requireRevision: playerRequest); return true;
                 case "spark pause automation": case "pause auto wiring":
                     response = hub.Pause(); return true;
                 case "spark resume automation": case "resume auto wiring":

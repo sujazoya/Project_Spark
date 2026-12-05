@@ -10,6 +10,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using ProjectSpark.SparkV5.Pro;
+using ProjectSpark.SparkV5.Pro.Editor;
 using ProjectSpark.Gameplay;
 using Debug = UnityEngine.Debug;
 
@@ -38,7 +39,7 @@ namespace ProjectSpark.FinalCharacter.Editor
             nextRequestPoll = EditorApplication.timeSinceStartup + 1;
             if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(Request)) return;
             string operation = File.ReadAllText(Request).Trim();
-            if (operation is not ("certify" or "advanced" or "face")) return;
+            if (operation is not ("certify" or "advanced" or "face" or "palms" or "fit-face" or "film")) return;
             File.Delete(Request);
             try { BeginCertification(operation); }
             catch (Exception e)
@@ -378,15 +379,67 @@ namespace ProjectSpark.FinalCharacter.Editor
         [MenuItem("Project Spark/Final Character/19 Verify visor and speech")]
         private static void Visor() => BeginCertification("face");
 
+        [MenuItem("Project Spark/Final Character/28 Refit curved visor and verify")]
+        private static void FitVisor() => BeginCertification("fit-face");
+
+        [MenuItem("Project Spark/Final Character/29 Record animation and shared handling")]
+        private static void Film() => BeginCertification("film");
+
+        [MenuItem("Project Spark/Final Character/27 Record original palm rotation")]
+        private static void Palms() => BeginCertification("palms");
+
         private static void BeginCertification(string operation)
         {
             Setup();
             if (SceneManager.GetActiveScene().path != ScenePath) return;
+            if (operation == "fit-face")
+            {
+                var lab = UnityEngine.Object.FindFirstObjectByType<SparkFinalAnimationLab>();
+                RefitFaceSurface(lab.rig);
+                operation = "face";
+            }
             SessionState.SetString(PriorScene, AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene) ?? "");
             SessionState.SetString(Session + ".operation", operation);
             SessionState.SetBool(Session, true);
             EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
             EditorApplication.EnterPlaymode();
+        }
+
+        private static void RefitFaceSurface(SparkFinalRig rig)
+        {
+            var display = rig.face.display.GetComponent<MeshFilter>();
+            var current = display.sharedMesh;
+            string path = AssetDatabase.GetAssetPath(current);
+            if (path != "Assets/ProjectSpark/FinalCharacter/Generated/FaceSurface.asset")
+                throw new InvalidOperationException("The active character must use the shared final visor mesh.");
+            var shell = rig.body.GetComponentsInChildren<MeshRenderer>(true).Single(renderer => renderer.name == "Circle");
+            var next = SparkFinalMigration.ProjectFaceSurface(shell, display.transform);
+            try
+            {
+                Bounds previous = current.bounds;
+                Bounds revised = next.bounds;
+                string backup = Path.Combine(Folder, "Backups", "FaceSurface_" + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff"));
+                Directory.CreateDirectory(backup);
+                File.Copy(path, Path.Combine(backup, "FaceSurface.asset"));
+                File.Copy(path + ".meta", Path.Combine(backup, "FaceSurface.asset.meta"));
+                Undo.RegisterCompleteObjectUndo(current, "Refit Spark's curved visor");
+                current.Clear();
+                current.vertices = next.vertices;
+                current.uv = next.uv;
+                current.triangles = next.triangles;
+                current.normals = next.normals;
+                current.bounds = revised;
+                EditorUtility.SetDirty(current);
+                AssetDatabase.SaveAssetIfDirty(current);
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
+                File.WriteAllLines(Path.Combine(Folder, "Latest_Visor_Mesh_Fit.txt"), new[]
+                {
+                    $"Shared mesh {AssetDatabase.AssetPathToGUID(path)}. Backup: {backup}",
+                    $"Width {previous.size.x:F4} → {revised.size.x:F4}, height {previous.size.y:F4} → {revised.size.y:F4}.",
+                    $"Vertical center {previous.center.y:F4} → {revised.center.y:F4}. Projected shell samples: {current.vertexCount}."
+                });
+            }
+            finally { UnityEngine.Object.DestroyImmediate(next); }
         }
 
         private static void PlayModeState(PlayModeStateChange state)
@@ -406,6 +459,8 @@ namespace ProjectSpark.FinalCharacter.Editor
                     {
                         "advanced" => VerifyAdvanced(lab),
                         "face" => VerifyVisor(lab),
+                        "palms" => VerifyPalms(lab),
+                        "film" => RecordAnimation(lab),
                         _ => Verify(lab),
                     });
                 else
@@ -414,6 +469,316 @@ namespace ProjectSpark.FinalCharacter.Editor
                     Debug.LogError("Isolated animation laboratory was not loaded.");
                 }
             }
+        }
+
+        private static IEnumerator RecordAnimation(SparkFinalAnimationLab lab)
+        {
+            string run = Folder + "/Animation_" + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
+            Directory.CreateDirectory(run);
+            var rig = lab.rig;
+            var character = rig.character;
+            Transform initialFocus = character.FocusTarget;
+            var camera = lab.observationCamera;
+            RenderTexture original = camera.targetTexture;
+            var frame = new RenderTexture(960, 540, 24);
+            frame.Create();
+            camera.targetTexture = frame;
+            var notes = new List<string> { "Final character animation and shared-module Play Mode fixture" };
+            string video = Path.Combine(run, "Animation-and-shared-handling");
+            try
+            {
+                using var film = new SparkNativeCableVisualCapture.MotionRecording("Final Spark animation", video, frame, capFrameRate: true);
+                lab.View(0, true);
+                character.SetState(SparkState.Idle);
+                yield return new WaitForSecondsRealtime(.8f);
+                character.PlayGesture(SparkGesture.Wave, 1.55f);
+                yield return new WaitForSecondsRealtime(1.65f);
+                if (character.TryGetComponent(out SparkProExecutive executive))
+                    executive.PublishScheduledWireNarration("Hello. Watch how I prepare my hands before I reach for a component.", true);
+                lab.View(3);
+                yield return new WaitForSecondsRealtime(1.1f);
+                character.SetState(SparkState.Teaching);
+                if (lab.isolatedLever) character.PointAt(lab.isolatedLever.transform, false, 1.4f);
+                lab.View(0);
+                yield return new WaitForSecondsRealtime(1.45f);
+                character.ClearGesture();
+                character.FocusOn(initialFocus);
+                character.SetState(SparkState.Idle);
+
+                foreach (bool left in new[] { true, false })
+                {
+                    var arm = rig.GetArm(left);
+                    Vector3 rest = arm.hand.position;
+                    Quaternion wrist = arm.hand.rotation;
+                    float yaw = left ? -38f : 38f;
+                    var direction = (rest - arm.shoulder.position).normalized;
+                    var view = left ? lab.leftView : lab.rightView;
+                    var savedView = new Pose(view.position, view.rotation);
+                    lab.View(left ? 1 : 2);
+                    rig.PreviewPose(left, SparkFinalRig.HandPose.Present);
+                    rig.SetManualTarget(left, rest + direction * .10f, Quaternion.AngleAxis(yaw, rig.visualRoot.up) * wrist);
+                    yield return Follow(.70f);
+                    rig.SetManualTarget(left, rest + direction * .13f, Quaternion.AngleAxis(63f, rig.visualRoot.right) * wrist);
+                    rig.PreviewPose(left, SparkFinalRig.HandPose.Open);
+                    foreach (var joint in arm.joints) joint.manualSpread = 0f;
+                    yield return Follow(.62f);
+                    for (int digit = 1; digit <= 4; digit++)
+                    {
+                        foreach (var joint in arm.joints) joint.manualCurl = joint.finger == digit ? .40f : 0f;
+                        yield return Follow(.39f);
+                    }
+                    rig.PreviewPose(left, SparkFinalRig.HandPose.Pinch);
+                    yield return Follow(.58f);
+                    lab.View(0);
+                    view.SetPositionAndRotation(savedView.position, savedView.rotation);
+                    rig.SetManualTarget(left, rest + direction * .58f, wrist);
+                    yield return new WaitForSecondsRealtime(1.0f);
+                    rig.ResetManual();
+                    yield return new WaitForSecondsRealtime(1.35f);
+
+                    IEnumerator Follow(float duration)
+                    {
+                        float end = Time.unscaledTime + duration;
+                        while (Time.unscaledTime < end)
+                        {
+                            Vector3 target = Vector3.Lerp(arm.hand.position, (arm.indexTip.position + arm.thumbTip.position) * .5f, .55f);
+                            Vector3 up = rig.visualRoot.up;
+                            Vector3 position = target + rig.face.display.transform.forward * .89f + up * .24f +
+                                rig.visualRoot.right * (left ? -.26f : .26f);
+                            view.SetPositionAndRotation(position, Quaternion.LookRotation(target - position, up));
+                            yield return null;
+                        }
+                    }
+                }
+
+                bool started = lab.StartSharedContact();
+                bool bothHeld = false;
+                float deadline = Time.realtimeSinceStartup + 50f;
+                while (lab.SharedRunning && Time.realtimeSinceStartup < deadline)
+                {
+                    bothHeld |= lab.SharedBothHolding;
+                    yield return null;
+                }
+                notes.Add($"{(started && bothHeld && lab.SharedPassed ? "PASS" : "FAIL")} Same module, simultaneous opposing grips, supported left release and final right release. {lab.Status}.");
+                if (lab.SharedRunning) lab.Stop();
+                yield return new WaitForSecondsRealtime(.8f);
+                if (lab.SharedPassed && lab.StartSharedContact())
+                {
+                    deadline = Time.realtimeSinceStartup + 20f;
+                    while (lab.SharedRunning && !lab.SharedBothHolding && Time.realtimeSinceStartup < deadline) yield return null;
+                    bool inCustody = lab.SharedBothHolding;
+                    Vector3 before = lab.SharedItem.position;
+                    character.SetWarning(true);
+                    lab.Stop();
+                    yield return new WaitForSecondsRealtime(.32f);
+                    float drift = Vector3.Distance(before, lab.SharedItem.position);
+                    notes.Add($"{(inCustody && !lab.SharedRunning && !rig.manualPreview && drift < .004f ? "PASS" : "FAIL")} Warning cancellation during dual custody. Module drift {drift:F4} m.");
+                }
+                character.SetWarning(false);
+                character.SetState(SparkState.Idle);
+                lab.View(3);
+                yield return new WaitForSecondsRealtime(1.15f);
+                notes.Add($"{(!rig.manualPreview && !lab.SharedRunning ? "PASS" : "FAIL")} Returned to the native idle pose.");
+                Capture(lab, run, "Idle-after-review", 0);
+            }
+            finally
+            {
+                lab.Stop();
+                character.SetWarning(false);
+                character.FocusOn(initialFocus);
+                camera.targetTexture = original;
+                frame.Release();
+                UnityEngine.Object.Destroy(frame);
+                File.WriteAllLines(Path.Combine(run, "Verification.txt"), notes);
+                File.WriteAllText(Path.Combine(Folder, "Latest_Animation.txt"), run);
+            }
+            EditorApplication.ExitPlaymode();
+        }
+
+        private static IEnumerator VerifyPalms(SparkFinalAnimationLab lab)
+        {
+            string run = Folder + "/Palms_" + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
+            Directory.CreateDirectory(run);
+            var rig = lab.rig;
+            rig.character.SetState(SparkState.Idle);
+            yield return new WaitForSecondsRealtime(.6f);
+            var log = new List<string> { "Continuous original hand and visor motion in the isolated Unity laboratory." };
+            int legacyRenders = rig.transform.root.GetComponentsInChildren<Renderer>()
+                .Count(renderer => renderer.enabled && !renderer.forceRenderingOff &&
+                    AnimationUtility.CalculateTransformPath(renderer.transform, rig.transform.root)
+                        .Contains("/Spark_FlyingRobo_Visual/"));
+            log.Add($"{(legacyRenders == 0 ? "PASS" : "FAIL")} Visible renderers on the retired Flying Robo branch: {legacyRenders}.");
+            Capture(lab, run, "Full-character", 0);
+            var camera = lab.observationCamera;
+            var previousTarget = camera.targetTexture;
+            var target = new RenderTexture(960, 540, 24);
+            target.Create();
+            var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+            foreach (bool left in new[] { true, false })
+            {
+                var arm = rig.GetArm(left);
+                string side = left ? "Left" : "Right";
+                var original = arm.hand.Find(left ? "Hand.L" : "Hand.R");
+                Transform palm = original ? original.GetComponentsInChildren<Transform>(true)
+                    .FirstOrDefault(node => node.name == (left ? "palm_low.001" : "palm_low.002")) : null;
+                if (!arm.palmCalibrated || !palm || !arm.indexTip.IsChildOf(palm) || !arm.thumbTip.IsChildOf(palm))
+                {
+                    log.Add("FAIL " + side + " imported palm frame or finger ancestry.");
+                    continue;
+                }
+                Quaternion localPalm = Quaternion.Inverse(arm.hand.rotation) * palm.rotation;
+                Quaternion rest = arm.hand.rotation;
+                Vector3 wrist = arm.hand.position;
+                Vector3 focus = arm.hand.position + (arm.indexTip.position - arm.hand.position) * .45f;
+                Vector3 up = rig.visualRoot.up;
+                Vector3 front = rig.face.display.transform.forward;
+                Vector3 view = focus + front * .94f + up * .38f + rig.visualRoot.right * (left ? -.24f : .24f);
+                lab.View(left ? 1 : 2, true);
+                camera.transform.SetPositionAndRotation(view, Quaternion.LookRotation(focus - view, up));
+                // Keep the existing laboratory camera on this close-up for both capture and playback.
+                var destination = left ? lab.leftView : lab.rightView;
+                destination.SetPositionAndRotation(camera.transform.position, camera.transform.rotation);
+                camera.targetTexture = target;
+                string sequence = Path.Combine(run, side + "-frames");
+                Directory.CreateDirectory(sequence);
+                int frames = 0;
+                float nextFrame = 0f;
+                {
+                    foreach (var (label, axis, degrees, pose) in new[]
+                    {
+                        ("neutral", up, 0f, SparkFinalRig.HandPose.Relaxed),
+                        ("outward", up, left ? -70f : 70f, SparkFinalRig.HandPose.Present),
+                        ("palm-up", rig.visualRoot.right, 82f, SparkFinalRig.HandPose.Open),
+                        ("palm-down", rig.visualRoot.right, -82f, SparkFinalRig.HandPose.Point),
+                        ("thumb-opposition", front, left ? -62f : 62f, SparkFinalRig.HandPose.Pinch),
+                        ("return", up, 0f, SparkFinalRig.HandPose.Relaxed)
+                    })
+                    {
+                        Quaternion desired = Quaternion.AngleAxis(degrees, axis) * rest;
+                        rig.PreviewPose(left, pose);
+                        rig.SetManualTarget(left, wrist, desired);
+                        float elapsed = 0f, maxPalmDrift = 0f;
+                        do
+                        {
+                            maxPalmDrift = Mathf.Max(maxPalmDrift,
+                                Quaternion.Angle(localPalm, Quaternion.Inverse(arm.hand.rotation) * palm.rotation));
+                            elapsed += Time.unscaledDeltaTime;
+                            RecordFrame();
+                            yield return null;
+                        } while (elapsed < .95f || elapsed < 2.2f && Quaternion.Angle(arm.hand.rotation, desired) > 2f);
+                        float wristGap = Quaternion.Angle(arm.hand.rotation, desired);
+                        log.Add($"{(wristGap < 3f && maxPalmDrift < .2f && !arm.clearanceBlocked ? "PASS" : "FAIL")} " +
+                            $"{side} {label}. Wrist target delta {wristGap:F2}°, palm local drift {maxPalmDrift:F2}°, chain blocked {arm.clearanceBlocked}.");
+                    }
+                    rig.ResetManual();
+                    float returnBy = Time.unscaledTime + .5f;
+                    while (Time.unscaledTime < returnBy) { RecordFrame(); yield return null; }
+                }
+
+                rig.PreviewPose(left, SparkFinalRig.HandPose.Open);
+                rig.SetManualTarget(left, wrist, rest);
+                foreach (var joint in arm.joints) joint.manualSpread = 0f;
+                yield return new WaitForSecondsRealtime(.65f);
+                var roots = Enumerable.Range(1, 4).Select(digit => arm.joints.First(joint => joint.finger == digit).visual).ToArray();
+                Vector3 knuckleCenter = roots.Aggregate(Vector3.zero, (sum, root) => sum + root.position) / roots.Length;
+                Vector3 across = (roots[3].position - roots[0].position).normalized;
+                Vector3 palmSide = Vector3.Cross(across, knuckleCenter - arm.hand.position).normalized;
+                if (Vector3.Dot(palmSide, arm.thumbTip.position - knuckleCenter) < 0f) palmSide = -palmSide;
+                int inwardHinges = 0;
+                for (int digit = 1; digit <= roots.Length; digit++)
+                {
+                    var hinges = arm.joints.Where(joint => joint.finger == digit).ToArray();
+                    for (int index = 0; index < hinges.Length; index++)
+                    {
+                        var hinge = hinges[index];
+                        var endpoint = index + 1 < hinges.Length ? hinges[index + 1].visual : arm.fingerTips[digit - 1];
+                        Vector3 before = endpoint.position;
+                        Quaternion prior = hinge.visual.localRotation;
+                        hinge.visual.localRotation = hinge.ManualRotation(.1f);
+                        if (Vector3.Dot(endpoint.position - before, palmSide) > .0002f) inwardHinges++;
+                        hinge.visual.localRotation = prior;
+                    }
+                }
+                log.Add($"{(inwardHinges == 12 ? "PASS" : "FAIL")} {side} {inwardHinges}/12 original finger hinges curl toward the palm.");
+
+                if (!left)
+                {
+                    Vector3 along = (knuckleCenter - arm.hand.position).normalized;
+                    Vector3 aim = knuckleCenter + along * .025f;
+                    Vector3 handView = aim + palmSide * .87f + across * .27f - along * .15f;
+                    destination.SetPositionAndRotation(handView, Quaternion.LookRotation(aim - handView, along));
+                    lab.View(2, true);
+                    var foreground = new Component[] { lab.rightContact, lab.leftContact, lab.isolatedLever }
+                        .Where(fixture => fixture)
+                        .SelectMany(fixture => fixture.GetComponentsInChildren<Renderer>(true))
+                        .Where(renderer => !renderer.forceRenderingOff).Distinct().ToArray();
+                    foreach (var renderer in foreground) renderer.forceRenderingOff = true;
+                    Vector3[] openTips = arm.fingerTips.Select(tip => Quaternion.Inverse(arm.hand.rotation) * (tip.position - arm.hand.position)).ToArray();
+                    Vector3 localPalmSide = Quaternion.Inverse(arm.hand.rotation) * palmSide;
+                    Capture(lab, run, "Right-fingers-open", -1);
+                    for (int digit = 1; digit <= roots.Length; digit++)
+                    {
+                        foreach (var joint in arm.joints) joint.manualCurl = joint.finger == digit ? .42f : 0f;
+                        float end = Time.unscaledTime + .7f;
+                        while (Time.unscaledTime < end) { RecordFrame(); yield return null; }
+                        var tip = arm.fingerTips[digit - 1];
+                        Vector3 position = Quaternion.Inverse(arm.hand.rotation) * (tip.position - arm.hand.position);
+                        float towardPalm = Vector3.Dot(position - openTips[digit - 1], localPalmSide);
+                        log.Add($"{(towardPalm > .005f ? "PASS" : "FAIL")} Right finger {digit} individual curl {towardPalm:F3} m inward.");
+                        Capture(lab, run, "Right-finger-" + digit, -1);
+                    }
+                    float openAperture = arm.aperture;
+                    rig.PreviewPose(false, SparkFinalRig.HandPose.Pinch);
+                    float pinchEnd = Time.unscaledTime + .75f;
+                    while (Time.unscaledTime < pinchEnd) { RecordFrame(); yield return null; }
+                    log.Add($"{(arm.aperture < openAperture - .005f ? "PASS" : "FAIL")} Right pinch closes from {openAperture:F3} to {arm.aperture:F3} m.");
+                    Capture(lab, run, "Right-fingers-pinch", -1);
+                    rig.PreviewPose(false, SparkFinalRig.HandPose.Open);
+                    foreach (var joint in arm.joints) joint.manualSpread = 0f;
+                    float releaseEnd = Time.unscaledTime + .85f;
+                    while (Time.unscaledTime < releaseEnd) { RecordFrame(); yield return null; }
+                    float releaseError = arm.fingerTips.Select((tip, index) => Vector3.Distance(openTips[index],
+                        Quaternion.Inverse(arm.hand.rotation) * (tip.position - arm.hand.position))).Max();
+                    log.Add($"{(releaseError < .003f ? "PASS" : "FAIL")} Right fingers release to open pose within {releaseError:F4} m.");
+                    foreach (var renderer in foreground) renderer.forceRenderingOff = false;
+                }
+                rig.ResetManual();
+                log.Add($"{side} palm sequence: {frames} real Unity frames sampled at up to 15 Hz.");
+                camera.targetTexture = previousTarget;
+
+                void RecordFrame()
+                {
+                    if (Time.unscaledTime < nextFrame) return;
+                    nextFrame = Time.unscaledTime + 1f / 15f;
+                    RenderTexture prior = RenderTexture.active;
+                    try
+                    {
+                        camera.Render();
+                        RenderTexture.active = target;
+                        pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                        pixels.Apply(false, false);
+                        File.WriteAllBytes(Path.Combine(sequence, $"{++frames:D4}.jpg"), pixels.EncodeToJPG(91));
+                    }
+                    finally { RenderTexture.active = prior; }
+                }
+            }
+            target.Release();
+            UnityEngine.Object.Destroy(target);
+            UnityEngine.Object.Destroy(pixels);
+            lab.View(3, true);
+            yield return new WaitForSecondsRealtime(.45f);
+            Capture(lab, run, "Visor-front", 3);
+            for (int i = 0; i < 4; i++)
+            {
+                float angle = i switch { 0 => -32f, 1 => 32f, 2 => -62f, _ => 62f };
+                Vector3 aim = rig.face.display.bounds.center;
+                Vector3 view = aim + Quaternion.AngleAxis(angle, rig.visualRoot.up) * (lab.faceView.position - aim);
+                camera.transform.SetPositionAndRotation(view, Quaternion.LookRotation(aim - view, rig.visualRoot.up));
+                Capture(lab, run, "Visor-angle-" + angle, -1);
+            }
+            File.WriteAllLines(Path.Combine(run, "Verification.txt"), log);
+            File.WriteAllText(Path.Combine(Folder, "Latest_Palms.txt"), run);
+            EditorApplication.ExitPlaymode();
         }
 
         private static IEnumerator VerifyVisor(SparkFinalAnimationLab lab)
@@ -432,28 +797,62 @@ namespace ProjectSpark.FinalCharacter.Editor
             lab.View(3, true);
             character.SetState(SparkState.Idle);
             yield return new WaitForSecondsRealtime(.65f);
+            var surface = face.display.GetComponent<MeshFilter>().sharedMesh;
+            var shell = rig.body.GetComponentsInChildren<MeshRenderer>(true).Single(renderer => renderer.name == "Circle");
+            float projectedWidth = surface.bounds.size.x * face.display.transform.lossyScale.x / shell.bounds.size.y;
+            float projectedHeight = surface.bounds.size.y * face.display.transform.lossyScale.y / shell.bounds.size.y;
+            Record(surface.vertexCount == 825 && projectedWidth is > .63f and < .66f && projectedHeight is > .37f and < .40f,
+                $"Active display uses {surface.vertexCount} shell samples, with a projected width/height of {projectedWidth:F3}/{projectedHeight:F3} shell diameters. " +
+                $"Mesh: {AssetDatabase.GetAssetPath(surface)}.");
             var properties = new MaterialPropertyBlock();
             face.display.GetPropertyBlock(properties);
             var output = properties.GetTexture("_FaceTex") as Texture2D;
             var idlePixels = output ? output.GetPixels32() : Array.Empty<Color32>();
-            bool Area(int x0, int y0, int x1, int y1)
+            RectInt Glyph(Color32[] pixels, int x0, int y0, int x1, int y1)
             {
-                if (idlePixels.Length != SparkFinalFace.W * SparkFinalFace.H) return false;
-                int lit = 0;
+                if (pixels.Length != SparkFinalFace.W * SparkFinalFace.H) return default;
+                Vector2Int min = new Vector2Int(x1, y1), max = new Vector2Int(x0 - 1, y0 - 1);
                 for (int y = y0; y < y1; y++)
                     for (int x = x0; x < x1; x++)
-                        if (idlePixels[y * SparkFinalFace.W + x].a > 127) lit++;
-                return lit > 12;
+                    {
+                        if (pixels[y * SparkFinalFace.W + x].a <= 127) continue;
+                        min = Vector2Int.Min(min, new Vector2Int(x, y));
+                        max = Vector2Int.Max(max, new Vector2Int(x, y));
+                    }
+                return max.x < min.x ? default : new RectInt(min.x, min.y, max.x - min.x + 1, max.y - min.y + 1);
             }
-            Record(face.RenderedState == SparkState.Idle && Area(32, 47, 61, 60) &&
-                Area(100, 47, 128, 60) && Area(31, 67, 63, 81) &&
-                Area(99, 67, 130, 81) && Area(64, 18, 95, 33),
-                "The real visor texture contains two rounded eyes, both arched brows and a filled smile.");
+            RectInt leftEye = Glyph(idlePixels, 22, 29, 70, 64), rightEye = Glyph(idlePixels, 90, 29, 138, 64);
+            RectInt leftBrow = Glyph(idlePixels, 20, 64, 71, 85), rightBrow = Glyph(idlePixels, 89, 64, 140, 85);
+            RectInt smile = Glyph(idlePixels, 56, 9, 104, 29);
+            Record(face.RenderedState == SparkState.Idle && leftEye.height >= 29 && rightEye.height >= 29 &&
+                leftEye.width <= 28 && rightEye.width <= 28 && leftBrow.width >= 33 && rightBrow.width >= 33 &&
+                leftBrow.yMin >= leftEye.yMax + 2 && rightBrow.yMin >= rightEye.yMax + 2 &&
+                smile.width >= 38 && smile.height >= 11 && smile.yMax < leftEye.yMin,
+                $"Idle texture: eyes {leftEye.width}×{leftEye.height}/{rightEye.width}×{rightEye.height}, " +
+                $"independent brows {leftBrow.width}/{rightBrow.width}, lower smile {smile.width}×{smile.height}.");
             Capture(lab, run, "01-idle-front", 3);
             var aim = face.display.bounds.center;
             var view = aim + Quaternion.AngleAxis(33f, rig.visualRoot.up) * (lab.faceView.position - aim);
             lab.observationCamera.transform.SetPositionAndRotation(view, Quaternion.LookRotation(aim - view, rig.visualRoot.up));
             Capture(lab, run, "02-idle-three-quarter", -1);
+            view = aim + Quaternion.AngleAxis(-33f, rig.visualRoot.up) * (lab.faceView.position - aim);
+            lab.observationCamera.transform.SetPositionAndRotation(view, Quaternion.LookRotation(aim - view, rig.visualRoot.up));
+            Capture(lab, run, "02-idle-opposite-three-quarter", -1);
+            Capture(lab, run, "02-idle-gameplay-scale", 0);
+
+            float blinkEnd = Time.unscaledTime + 5.8f;
+            bool blinkRendered = false;
+            while (output && Time.unscaledTime < blinkEnd && !blinkRendered)
+            {
+                yield return null;
+                if (character.VisualEyeOpening > .65f) continue;
+                var closed = output.GetPixels32();
+                blinkRendered = Glyph(closed, 22, 29, 70, 64).height is > 0 and < 23 &&
+                    Glyph(closed, 90, 29, 138, 64).height is > 0 and < 23 &&
+                    Glyph(closed, 20, 64, 71, 85).width >= 33 && Glyph(closed, 89, 64, 140, 85).width >= 33;
+            }
+            Record(blinkRendered, "The native blink lowers both eyelids while the brows stay in place.");
+            if (blinkRendered) Capture(lab, run, "02-native-blink", 3);
 
             foreach (var (state, activity, screenshot) in new[] {
                 (SparkState.Listening, SparkFinalFace.Activity.Listening, "03-listening"),
@@ -518,7 +917,7 @@ namespace ProjectSpark.FinalCharacter.Editor
             var arm = rig.left;
             yield return new WaitForSecondsRealtime(.7f);
             int restLinks = arm.activeLinks;
-            Vector3 shoulder = arm.shoulder.position;
+            Vector3 shoulder = rig.VisibleShoulder(arm);
             var outward = Vector3.ProjectOnPlane(shoulder - rig.body.position, rig.visualRoot.up).normalized;
             float pitch = arm.pitch * Mathf.Abs(rig.visualRoot.lossyScale.x);
             Vector3 goal = shoulder + (outward + rig.visualRoot.up * .18f).normalized * ((arm.links.Length - .33f) * pitch);
@@ -667,7 +1066,7 @@ namespace ProjectSpark.FinalCharacter.Editor
             rig.ResetManual();
             yield return null;
             var longArm = rig.right;
-            var origin = longArm.shoulder.position;
+            var origin = rig.VisibleShoulder(longArm);
             var sideDirection = Vector3.ProjectOnPlane(origin - rig.body.position, rig.visualRoot.up).normalized;
             float maxPitch = longArm.pitch * Mathf.Abs(rig.visualRoot.lossyScale.x);
             var farTarget = origin + (sideDirection + rig.visualRoot.up * .16f).normalized *

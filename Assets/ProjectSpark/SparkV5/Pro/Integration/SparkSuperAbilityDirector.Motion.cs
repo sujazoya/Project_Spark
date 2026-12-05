@@ -39,7 +39,7 @@ namespace ProjectSpark.SparkV5.Pro
             return "Unknown motion command.";
         }
 
-        string MotionExecute(string c, bool inspectWithClearance = false)
+        string MotionExecute(string c)
         {
             string blocked = MotionBlocker(c);
             if (blocked.Length != 0) return blocked;
@@ -50,12 +50,10 @@ namespace ProjectSpark.SparkV5.Pro
             if (c == "motion assembly preview") return hub.ExplainConstruction();
             if (c == "motion assembly start") return hub.DrawCurrentLevel();
             Transform t = Selected();
-            if (inspectWithClearance && GetComponent<SparkNativeWireDirector>() is { } director)
+            if (GetComponent<SparkNativeWireDirector>() is { } director)
                 arms.BindRetractionTable(director.Workbench);
-            bool CanApproach(Side side) => inspectWithClearance
-                ? arms.TryGetInspectionPoint(t, side, out _) : arms.CanReachPoint(t.position, side);
-            bool right = CanApproach(Side.Right);
-            bool left = CanApproach(Side.Left);
+            bool right = arms.TryGetInspectionPoint(t, Side.Right, out _);
+            bool left = arms.TryGetInspectionPoint(t, Side.Left, out _);
             string plan = "Original-hand reach screening (not a collision-route guarantee): " + t.name +
                 " | Right " + (right ? "candidate" : "unavailable") + " | Left " + (left ? "candidate" : "unavailable");
             if (c == "motion plan") return plan;
@@ -68,8 +66,8 @@ namespace ProjectSpark.SparkV5.Pro
             StopPending(); motionRecovery = false; motionRight = motionLeft = false;
             activeMode = c; activeTarget = t; stage = "MOTION PLAN"; progress = 0;
             motionLast = "Motion started: " + c + " | " + t.name;
-            motionRoutine = StartCoroutine(MotionSequence(t, t.position, sides, c == "motion auto", inspectWithClearance));
-            return motionLast + ". Pose contact and retraction are not yet verified.";
+            motionRoutine = StartCoroutine(MotionSequence(t, t.position, sides, c == "motion auto"));
+            return motionLast + ". Stand-off inspection and retraction are pending.";
         }
 
         bool MotionContext(Transform t, Vector3 origin)
@@ -87,7 +85,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (side == Side.Right && motionRight) arms.RetractRight();
             if (side == Side.Left && motionLeft) arms.RetractLeft();
         }
-        IEnumerator MotionSequence(Transform t, Vector3 origin, Side[] sides, bool firstSuccess, bool inspectWithClearance)
+        IEnumerator MotionSequence(Transform t, Vector3 origin, Side[] sides, bool firstSuccess)
         {
             // Yield once so the owning coroutine handle is assigned before any completion.
             yield return null;
@@ -98,8 +96,7 @@ namespace ProjectSpark.SparkV5.Pro
                 if (!MotionContext(t,origin) || !arms.AreOriginalArmsResting)
                 { MotionFinish(false, "Context, safety or resting pose changed."); yield break; }
                 stage = "REACH " + side; progress = (float)i/sides.Length;
-                Vector3 poseTarget = origin;
-                if (!(inspectWithClearance ? arms.TryReachInspection(t, side, out poseTarget) : arms.TryReachTransform(t,side)))
+                if (!arms.TryReachInspection(t, side, out var poseTarget))
                 { detail += side + " request rejected; "; if (firstSuccess) continue; MotionFinish(false, detail); yield break; }
                 if (side == Side.Right) motionRight = true; else motionLeft = true;
                 float deadline = Time.realtimeSinceStartup + Mathf.Clamp(arms.ReachTimeoutSeconds, 2f, 30f);
@@ -134,7 +131,7 @@ namespace ProjectSpark.SparkV5.Pro
                 if (firstSuccess && confirmed) break;
                 if (!confirmed && !firstSuccess) { MotionFinish(false,detail); yield break; }
             }
-            if (inspectWithClearance && verified > 0) detail += "Inspection pose verified at a collider-cleared stand-off. ";
+            if (verified > 0) detail += "Inspection pose verified at a collider-cleared stand-off. ";
             MotionFinish(firstSuccess?verified>0:verified==sides.Length,detail+"No object was gripped, carried or moved.");
         }
         void MotionReleaseOwned()

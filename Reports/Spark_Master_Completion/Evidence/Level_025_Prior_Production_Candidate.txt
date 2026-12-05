@@ -1,0 +1,44 @@
+Spark MainMenu verification 05-12-2026 13:25:42 +05:30
+Native stock Slot_01: 2 matching stored items, 2 original-hand surfaces. Opening occupant Resistor_330_Ω, installed Resistor_330_Ω.
+Native stock Slot_02: 0 matching stored items, 0 original-hand surfaces. Opening occupant Diode_1n4007_01, installed Diode_1n4007_01.
+Native stock Slot_03: 0 matching stored items, 0 original-hand surfaces. Opening occupant Diode_1n4007_02, installed Diode_1n4007_02.
+PASS Production Auto rejected the unapproved Level 25 procedure.
+Factory saved draft revision 54A314FFED06CC7A3886B9EF75A90E77CC69B0CC5A538B2CAAE95AF298AB6EA7; state Draft; recorded review False; approved False; edited payload False.
+Factory recipe Assets/ProjectSpark/AutoDrawFactory/AuthoringRecipes/Level_025_Recipe.asset (5c7eeded85b35e944b21dd98e31123af); saved plan SHA-256 2049AB59832B9D4613059D314C8624E278ADC480C2B851D6A1A9A8BEA700C856; saved recipe SHA-256 07F2B7790902E18EC949A3046ED5A232D38157DB92FF55D88D30685613A6F1D6.
+Factory current candidate revision C0AA597D93D313179AEAB6BF4CFBF62D0A3A111E9C4237B13B3EEB114B0F2394; bound layout Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_25_Layout/Level_25_Layout.prefab (67f8f2aa7d6709943b2689d0fa14e2d1); layout revision 62B09D68B65062E5D4A95C7434581495522B87464E5A45C05C5D4DF4F0818BFF; engineering revision CF7234979FE25CA5137F1CE4BAC7DF3A6C450747911A81EE274FAFFE063ACAE5.
+Factory action digests: saved 8B3F0A67C207F292F68156061FC578F371CB162B0002A9694CB1490E03396B1C; current 26DFEB5B063BC341A0D2FCB9CEF649157ABDB3CAE30E23DD7A70F9FA395B09DF.
+Factory action isolate-supply IsolatePower; target PowerSupply_01; pair  -> ; dependencies ; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#supply.
+Factory action stock-R_LIMIT_Component InstallResistor; target Slot_01; pair R_LIMIT_Input -> R_LIMIT_Output; dependencies isolate-supply; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#stock.
+Factory action stock-D_OR_A_Component PlaceComponent; target Slot_02; pair D_OR_A_Anode -> D_OR_A_Cathode; dependencies stock-R_LIMIT_Component; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#stock.
+Factory action stock-D_OR_B_Component PlaceComponent; target Slot_03; pair D_OR_B_Anode -> D_OR_B_Cathode; dependencies stock-D_OR_A_Component; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#stock.
+Factory action wire-001 NativeWire; target ; pair Battery_positive -> SwitchInput; dependencies stock-D_OR_B_Component; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#wires[0].
+Factory action wire-002 NativeWire; target ; pair Battery_positive -> SwitchB_Input; dependencies wire-001; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#wires[1].
+Factory action wire-003 NativeWire; target ; pair SwitchOutput -> D_OR_A_Anode; dependencies wire-002; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#wires[2].
+Factory action wire-004 NativeWire; target ; pair SwitchB_Output -> D_OR_B_Anode; dependencies wire-003; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#wires[3].
+Factory action wire-005 NativeWire; target ; pair D_OR_A_Cathode -> R_LIMIT_Input; dependencies wire-004; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#wires[4].
+Factory action wire-006 NativeWire; target ; pair D_OR_B_Cathode -> R_LIMIT_Input; dependencies wire-005; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#wires[5].
+Factory action wire-007 NativeWire; target ; pair R_LIMIT_Output -> LED_Anode; dependencies wire-006; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#wires[6].
+Factory action wire-008 NativeWire; target ; pair LED_Cathode -> Battery_negative; dependencies wire-007; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#wires[7].
+Factory action isolate-secondary-switch OperateSwitch; target Power_Switch_B; pair  -> ; dependencies wire-008; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#switch.
+Factory action close-primary-switch OperateSwitch; target Power_Switch; pair  -> ; dependencies isolate-secondary-switch; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#switch.
+Factory action activate-supply ActivatePower; target PowerSupply_01; pair  -> ; dependencies close-primary-switch; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_25_Drawing.asset#supply.
+Factory action official-evaluation VerifyObjective; target level_25; pair  -> ; dependencies isolate-supply,stock-R_LIMIT_Component,stock-D_OR_A_Component,stock-D_OR_B_Component,wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,wire-008,isolate-secondary-switch,close-primary-switch,activate-supply; evidence Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_25_Layout/Level_25.asset#targets.
+PASS Factory saved draft, recipe and current candidate have the same ordered actions and dependencies; procedure digest excluding layout revision C627C9C277C31AB9B19E5861D81F28161B3FA05596139B74AB2DB1053FA07D9D.
+PASS Spark Live resolved the current candidate through the Factory review gate in this isolated session.
+Native original-hand wire Battery_positive to SwitchInput registered while isolated.
+Native original-hand wire Battery_positive to SwitchB_Input registered while isolated.
+Native original-hand wire SwitchOutput to D_OR_A_Anode registered while isolated.
+Native original-hand wire SwitchB_Output to D_OR_B_Anode registered while isolated.
+Native original-hand wire D_OR_A_Cathode to R_LIMIT_Input registered while isolated.
+Native original-hand wire D_OR_B_Cathode to R_LIMIT_Input registered while isolated.
+Native original-hand wire R_LIMIT_Output to LED_Anode registered while isolated.
+Native original-hand wire LED_Cathode to Battery_negative registered while isolated.
+Official evaluator committed 5/5 at solve 17.
+Adaptive Body observed 9 native actions and verified 8 completions.
+PASS Factory Level 25 exact current candidate revision C0AA597D93D313179AEAB6BF4CFBF62D0A3A111E9C4237B13B3EEB114B0F2394. 16 authored actions; 15/15 native steps; switch closed; output active; official 5/5; evaluator revision 17; solver revision 17.
+PASS Level 25 native workstation: 0 original-hand placements, 3 authored initial items, 8/8 wires and official 5/5. Review revision 62B09D68B65062E5D4A95C7434581495522B87464E5A45C05C5D4DF4F0818BFF.
+PASS Campaign checkpoint unchanged.
+PASS Saved Factory plan and recipe SHA-256 unchanged. Saved draft remains unapproved.
+PASS Verification complete.
+PASS MainMenu serialized bytes unchanged during verification.
+Returned to Edit Mode.

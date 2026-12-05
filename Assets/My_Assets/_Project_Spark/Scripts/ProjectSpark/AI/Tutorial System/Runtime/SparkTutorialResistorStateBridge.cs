@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using ProjectSpark.Gameplay;
 using ProjectSpark.Gameplay.Shelf;
@@ -52,6 +53,9 @@ namespace ProjectSpark.AI.Tutorial
         public event Action<ElectricalStage, string> ExplanationChanged;
 
         private SparkShelfSlot cachedSlot;
+        private SparkLevelLayout searchedLayout;
+        private float nextSlotFallback;
+        private readonly List<SparkShelfSlot> layoutSlots = new();
         private SparkResistor lastResistor;
         private float nextRefresh;
         private float lastSpeechTime = -999f;
@@ -105,6 +109,8 @@ namespace ProjectSpark.AI.Tutorial
         private void OnLevelChanged(SparkLevelDefinition level)
         {
             cachedSlot = null;
+            searchedLayout = null;
+            nextSlotFallback = 0f;
             lastResistor = null;
             hasSnapshot = false;
             lastLevelId = level != null ? level.LevelId : null;
@@ -126,18 +132,33 @@ namespace ProjectSpark.AI.Tutorial
                 cachedSlot.gameObject.activeInHierarchy)
                 return cachedSlot;
 
+            var loader = levelManager.LayoutLoader;
+            var layout = loader ? loader.ActiveLayout : null;
+            if (layout)
+            {
+                if (searchedLayout != layout) nextSlotFallback = 0f;
+                searchedLayout = layout;
+                layout.GetComponentsInChildren(false, layoutSlots);
+                foreach (var slot in layoutSlots)
+                    if (Matches(slot)) return cachedSlot = slot;
+            }
+            if (Time.unscaledTime < nextSlotFallback) return null;
+            nextSlotFallback = Time.unscaledTime + 1f;
             SparkShelfSlot[] slots = FindObjectsByType<SparkShelfSlot>(
                 FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             foreach (SparkShelfSlot slot in slots)
             {
-                if (slot != null && slot.Kind == SparkShelfSlotKind.Workstation &&
-                    string.Equals(slot.SlotId, resistorSlotId, StringComparison.OrdinalIgnoreCase))
+                if (Matches(slot))
                 {
                     cachedSlot = slot;
                     return slot;
                 }
             }
             return null;
+
+            bool Matches(SparkShelfSlot slot) => slot && slot.isActiveAndEnabled &&
+                slot.Kind == SparkShelfSlotKind.Workstation &&
+                string.Equals(slot.SlotId, resistorSlotId, StringComparison.OrdinalIgnoreCase);
         }
 
         public void Refresh()

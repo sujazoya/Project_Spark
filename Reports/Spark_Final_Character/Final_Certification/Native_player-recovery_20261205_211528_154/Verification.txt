@@ -1,0 +1,49 @@
+Requested isolated gameplay replay of player-recovery
+Saved MainMenu gameplay replay · player-recovery
+PASS final visual rig bound to the current gameplay executive, original hand driver and active native performer.
+PASS Uncapped Editor frame pacing measured separately from recording. Median 16.6 ms, p95 41.4 ms, peak 60.3 ms, actual mean 50.4 FPS.
+PASS Full-character grounded idle. 55 transforms, 404 frames; root 0.000000 m, shell drift 0.000000 m; largest part drift 0.000000 m (ActualTip_3), rotation 0.000° ().
+PASS Production grounded idle startup. 72 frames, shell 0.000000 m, wrist 0.000000 m, heading 0.000°, camera 0.000000 m and 0.000°, visor on screen 0.000 px.
+PASS Full-character airborne idle. 55 transforms, 190 frames; root 0.000000 m, shell drift 0.000000 m; largest part drift 0.000000 m (Arm.L), rotation 0.000° ().
+PASS Production grounded idle after landing. 71 frames, shell 0.000000 m, wrist 0.000000 m, heading 0.000°, camera 0.000000 m and 0.000°, visor on screen 0.000 px.
+PASS Continuous thrust stayed visible throughout grounded idle, takeoff, hover and landing across 372 frames. Intensity 0.380–0.910. Circuit topology preserved.
+Native stock Register_Slot_L_TOP: 1 matching stored items, 1 original-hand surfaces. Opening occupant Capacitor_1_kΩ, installed Capacitor_1_kΩ.
+Native stock Capacitor_Slot_01: 0 matching stored items, 0 original-hand surfaces. Opening occupant Capacitor_1000uF_16V, installed Capacitor_1000uF_16V.
+PASS FORGE rejected execution before preview without a native operation revision change.
+PASS The mouse-driven Build level button selected Automatic from Manual after confirmation.
+Visible phase PreGrip: 2 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase GripClosure: 8 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase GripVerified: 10 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase Lift: 10 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase Carrying: 10 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase PreInsert: 10 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase Aligning: 11 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase Inserting: 11 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Native original-hand wire Battery_positive to SwitchInput registered while isolated.
+Visible phase Attached: 11 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase Release: 11 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase Retracting: 9 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Native original-hand wire SwitchOutput to R_CHARGE_Input registered while isolated.
+Native original-hand wire R_CHARGE_Output to C_STORE_Input registered while isolated.
+Native original-hand wire C_STORE_Output to Battery_negative registered while isolated.
+Native original-hand wire LCD_Terminal_A to C_STORE_Input registered while isolated.
+Native original-hand wire LCD_Terminal_B to C_STORE_Output registered while isolated.
+Official evaluator committed 3/3 at solve 74.
+Adaptive Body observed 6 native actions and verified 6 completions.
+Level 21 ground-route audit: No ground route recorded for the last native wire.
+Original-arm withdrawal audit: completed=6; tableSamples=202; unsafeSamples=0; minClearance=0.1110 m; resting=True; airborne=False; lastArmDiagnostic=Reach available.
+Final electrical readback: current=True; evaluated=74; solve=74; objectives=3/3.
+PASS Level 21 native workstation: 0 original-hand placements, 2 authored initial items, 6/6 wires and official 3/3. Review revision BA60BB8026D3A9D472D758E1151FC53B6DF4E63EEAC75F5E3D0108C268DC5825.
+PASS Completed player build restored Manual after the automatically selected Automatic mode.
+Extraction result: Extraction cancelled. The installed native wire stayed connected.
+PASS cancellation at PreGrip preserved the same installed wire and the circuit.
+Visible phase Extracting: 27 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+PASS Campaign checkpoint unchanged.
+FAIL System.InvalidOperationException: The native action did not restore player input and original-arm rest. The original hand has not cleared the fixture. bread-board on layer SparkInteractable blocks retraction from (2.073, 0.771, -2.814) towards (1.989, 0.761, -2.826). Probe radius 0.0220 m, start clearance -1.000000 m, surface normal (0.984, 0.119, 0.135). Collider MeshCollider, planned True, bounds Center: (0.04, 0.74, -1.81), Extents: (2.50, 0.03, 1.60). bread-board on layer SparkInteractable blocks retraction from (2.073, 0.771, -2.814) towards (1.989, 0.761, -2.826). Probe radius 0.0220 m, start clearance -1.000000 m, surface normal (0.984, 0.119, 0.135). Collider MeshCollider, planned True, bounds Center: (0.04, 0.74, -1.81), Extents: (2.50, 0.03, 1.60).
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay+<>c__DisplayClass24_0.<VerifyExtraction>g__WaitForDirector|6 (System.Action observe, System.Boolean waitForHub) [0x00105] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:529 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay+<>c__DisplayClass24_0.<VerifyExtraction>g__Run|9 (System.Nullable`1[T] cancelAt) [0x001fd] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:632 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.VerifyExtraction (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.SparkV5.Pro.SparkNativeWireCinematic performer, ProjectSpark.FinalCharacter.SparkFinalRig rig, System.String directory, System.Action`1[T] log, ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay+RecoveryPlayerInput player) [0x004d1] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:457 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkstationVerification.Verify (System.Int32 number, System.Action`1[T] log, System.Boolean forge, System.Boolean generator, System.Boolean prime, System.Boolean absolute, System.Boolean cancelAbsolute, System.Boolean factoryCandidate, System.Boolean nexusContinue, System.Boolean forgeControls, System.Func`1[TResult] afterVerified, System.Boolean canonicalCommands, System.Func`1[TResult] playerBuild) [0x032a3] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkstationVerification.cs:542 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.StateChanged (UnityEditor.PlayModeStateChange state) [0x0128a] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:405 
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

@@ -16,6 +16,20 @@ namespace ProjectSpark.SparkV5.Pro.Editor
 
         private static IEnumerable<Batch> AdditionalBatches()
         {
+            yield return new Batch("guidance-contracts", "Spark Live catalog, context policy and guided workflows", Mode.Assisted, "read-only",
+                "absolute_catalog context_self_test forge_tools intent_help prime_goal", VerifyGuidanceContracts,
+                Extended, "SparkSuperAbilityDirector.Absolute.cs", "SparkSuperAbilityDirector.Forge.cs", "SparkSuperAbilityDirector.Prime.cs");
+            yield return new Batch("installed-self-tests", "Live scoped ability self-tests", Mode.Manual, "isolated",
+                string.Join(" ", ClosureSelfTests.Select(test => test.command)), VerifyInstalledSelfTests,
+                new[] { Extended }.Concat(new[] { "Absolute", "Chronos", "Creator", "Field", "Forge", "Fusion", "Generator",
+                    "Matrix", "Phoenix", "Prime", "Sentinel", "Spectrum", "Supervisor", "Warp" }
+                    .Select(family => "SparkSuperAbilityDirector." + family + ".cs")).ToArray());
+            yield return new Batch("supervisor-manual-workflows", "Manual supervised planning and native review cleanup", Mode.Manual, "preview",
+                "supervisor_status supervisor_inspect supervisor_next warp_clear workflow_clear workflow_inspect",
+                VerifyManualSupervisor, Extended, "SparkSuperAbilityDirector.Supervisor.cs", "SparkSuperAbilityDirector.Warp.cs");
+            yield return new Batch("supervisor-automatic-workflows", "Bounded Auto workflows and decision history", Mode.Auto, "preview",
+                "supervisor_run_inspect supervisor_history supervisor_construct supervisor_run_construct",
+                VerifyAutoSupervisor, Extended, "SparkSuperAbilityDirector.Supervisor.cs", "SparkSuperAbilityDirector.Warp.cs");
             foreach (var batch in WorkspaceBatches()) yield return batch;
             foreach (var batch in ObservationBatches()) yield return batch;
             foreach (var batch in DesignBatches()) yield return batch;
@@ -41,6 +55,151 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             yield return new Batch("recovery-ownership", "Unified Supervisor / existing native review owners", Mode.Assisted, "preview",
                 "workflow_construct workflow_status workflow_next recovery_status recovery_inspect recovery_construct",
                 VerifyRecoveryOwnership, Extended, "SparkSuperAbilityDirector.Supervisor.cs", "SparkSuperAbilityDirector.Warp.cs");
+        }
+
+        private static async Task VerifyManualSupervisor(Session session)
+        {
+            var arms = RequireOriginalArms(session);
+            await RequireCurrentEvaluation(session);
+            SelectFixtureResistor(session);
+            var director = session.Director;
+            object Workflow() => Field<object>(director, "intelligenceWorkflow");
+            object Review() => Field<object>(director, "warpPlan");
+            try
+            {
+                session.Probe("omega.supervisor_status", "reads the active Level 21 evaluator and current Manual mode", reply =>
+                    (Has(reply, "Level 21") && Has(reply, "engineering mode=Manual") && Has(reply, "First reported pending objective") && Workflow() == null, reply));
+                string blocked = session.Send("omega.supervisor_run_inspect");
+                if (!Has(blocked, "MODE_RESTRICTED") || Workflow() != null) throw new InvalidOperationException(blocked);
+                session.Probe("omega.supervisor_inspect", "stages an authored inspection plan while the original arms remain idle", reply =>
+                    (Field<string>(Workflow(), "Goal") == "inspect" && arms.AreOriginalArmsResting && Review() == null, reply));
+                var plan = Workflow();
+                session.Probe("omega.supervisor_next", "collects current official diagnosis on the same plan before any flight review", reply =>
+                    (ReferenceEquals(plan, Workflow()) && Field<object>(plan, "Diagnosis") != null && Review() == null, reply));
+                string handoff = session.Send("omega.supervisor_next");
+                if (!Has(handoff, "WORKFLOW PREVIEW HANDOFF") || Review() == null) throw new InvalidOperationException(handoff);
+                session.Probe("omega.warp_clear", "clears the actual pending route without moving the original body", reply =>
+                    (Review() == null && arms.AreOriginalArmsResting, reply));
+                session.Send("omega.workflow_inspect");
+                if (Workflow() == null) throw new InvalidOperationException("No workflow exists to clear.");
+                session.Probe("omega.workflow_clear", "releases staged workflow metadata without native actuation", reply =>
+                    (Workflow() == null && Review() == null && arms.AreOriginalArmsResting, reply));
+                session.Probe("omega.workflow_inspect", "creates a new selected-target plan without claiming native flight", reply =>
+                    (Field<string>(Workflow(), "Goal") == "inspect" && Review() == null && Has(reply, "WORKFLOW PLAN ONLY"), reply));
+            }
+            finally
+            {
+                session.Send("omega.warp_clear");
+                session.Send("omega.workflow_clear");
+            }
+        }
+
+        private static async Task VerifyAutoSupervisor(Session session)
+        {
+            var arms = RequireOriginalArms(session);
+            var hub = session.Executive.GetComponent<SparkEngineeringControlHub>();
+            var flight = session.Executive.GetComponent<SparkV5FlightController>();
+            await RequireCurrentEvaluation(session);
+            SelectFixtureResistor(session);
+            var director = session.Director;
+            object Workflow() => Field<object>(director, "intelligenceWorkflow");
+            bool Idle() => !hub.IsExecuting && !flight.IsFlying && !flight.IsMoving && arms.AreOriginalArmsResting;
+            try
+            {
+                session.Probe("omega.supervisor_run_inspect", "Auto advances diagnosis and a real flight preview while native motion remains idle", reply =>
+                    (Has(reply, "WORKFLOW PREVIEW HANDOFF 2/2") && Field<object>(director, "warpPlan") != null && Idle(), reply));
+                session.Probe("omega.supervisor_history", "the decision journal retained the actual completed preview handoff", reply =>
+                    (Has(reply, "Historical decisions only") && Has(reply, "WORKFLOW PREVIEW HANDOFF 2/2") && Idle(), reply));
+                session.Send("omega.warp_clear");
+                session.Send("omega.workflow_clear");
+                session.Probe("omega.supervisor_construct", "stages the loaded Level 21 construction goal without acquiring native tools", reply =>
+                    (Field<string>(Workflow(), "Goal") == "construct" && Idle(), reply));
+                session.Send("omega.workflow_clear");
+                session.Probe("omega.supervisor_run_construct", "runs eligible construction planning or returns the exact native review blocker", reply =>
+                    (Idle() && Has(reply, "SUPERVISOR | CONSTRUCT | Auto") &&
+                        (Has(reply, "WORKFLOW PREVIEW HANDOFF") || Has(reply, "BLOCKED")), reply));
+            }
+            finally
+            {
+                session.Send("omega.warp_clear");
+                session.Send("omega.workflow_clear");
+            }
+        }
+
+        private static readonly (string command, int cases)[] ClosureSelfTests =
+        {
+            ("absolute_self_test", 12), ("chronos_lab_self_test", 12), ("chronos_self_test", 10),
+            ("creator_test", 16), ("field_self_test", 8), ("forge_self_test", 10), ("fusion_test", 10),
+            ("generator_self_test", 12), ("genesis_self_test", 6), ("infinity_self_test", 10),
+            ("intent_self_test", 32), ("matrix_self_test", 12), ("phoenix_test", 10), ("prime_self_test", 12),
+            ("recovery_self_test", 16384), ("selection_self_test", 24), ("sentinel_self_test", 12),
+            ("spectrum_self_test", 10), ("supervisor_self_test", 1024), ("trans_self_test", 11),
+            ("warp_self_test", 10), ("workflow_self_test", 41)
+        };
+
+        private static Task VerifyInstalledSelfTests(Session session)
+        {
+            foreach (var (command, cases) in ClosureSelfTests)
+                session.Probe("omega." + command, $"live self-test executes all {cases} cases in its declared scope", reply =>
+                    (Regex.IsMatch(reply, $@"\bself-test:?\s+{cases}/{cases}\b", RegexOptions.IgnoreCase) &&
+                        !Regex.IsMatch(reply, $@"{cases}/{cases}\s+FAIL\b", RegexOptions.IgnoreCase), reply));
+            return Task.CompletedTask;
+        }
+
+        private static Task VerifyGuidanceContracts(Session session)
+        {
+            const string prefix = "spark ability ";
+            string[] CatalogRows(string reply) => reply.Split('\n')
+                .Where(line => line.StartsWith(prefix, StringComparison.Ordinal)).Select(line => line.Substring(prefix.Length)).ToArray();
+            var options = SparkSuperAbilityDirector.Commands.Where(word => word.StartsWith("prime", StringComparison.Ordinal)).ToArray();
+            if (!CatalogRows(session.Send("omega.absolute_catalog", " prime 1")).SequenceEqual(options.Take(12)) ||
+                CatalogRows(session.Send("omega.absolute_catalog", " prime 101")).Length != 0)
+                throw new InvalidOperationException("Catalog did not filter page one or reject an out-of-range page.");
+            session.Probe("omega.absolute_catalog", "catalog page two contains the correct ordered live registration slice", reply =>
+                (CatalogRows(reply).SequenceEqual(options.Skip(12).Take(12)) && Has(reply, $"Matches: {options.Length}."), reply), " prime 2");
+
+            var predicate = typeof(SparkSuperAbilityDirector).GetMethod("IntelligenceEvidenceState",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            string[] expected = { "NO MATCHING LAYOUT", "NO MATCHING LAYOUT", "NO MATCHING LAYOUT", "NO MATCHING LAYOUT",
+                "SOLVE UNAVAILABLE OR STALE", "SOLVE UNAVAILABLE OR STALE", "EVALUATION UNAVAILABLE OR STALE", "CURRENT" };
+            session.Probe("omega.context_self_test", "executed self-test agrees with all eight independent evidence-policy expectations", reply =>
+                (Has(reply, "self-test 8/8") && predicate != null && expected.Select((state, n) =>
+                    (string)predicate.Invoke(null, new object[] { (n & 4) != 0, (n & 2) != 0, (n & 1) != 0 }) == state).All(correct => correct), reply));
+
+            var executive = session.Executive;
+            var wire = executive.GetComponent<SparkNativeWireDirector>();
+            var performer = executive.GetComponent<SparkNativeWireCinematic>();
+            session.Probe("omega.forge_tools", "reports the supported reviewed workflows on the native tool owner without acquiring custody", reply =>
+                (wire && performer && !wire.IsBusy && !performer.IsPerforming && Has(reply, "Wire Tool") &&
+                    Has(reply, "shelf performer") && Has(reply, "board procedures"), reply));
+
+            session.Probe("omega.intent_help", "documented natural-language examples classify without dispatch on the active level", reply =>
+            {
+                executive.Ask("spark intent help me complete this level");
+                string preview = executive.LastAnswer;
+                executive.Ask("spark intent what objectives are left");
+                string objectives = executive.LastAnswer;
+                return (Has(reply, "help me complete this level") && Has(reply, "what objectives are left") &&
+                    Has(preview, "spark ability absolute native plan") && Has(preview, "Preview only") &&
+                    Has(objectives, "spark ability context objectives") && !wire.IsBusy, reply);
+            });
+
+            var prior = Field<object>(session.Director, "primePlan");
+            try
+            {
+                session.Probe("omega.prime_goal", "goal guidance preserves the existing plan and its documented experiment example creates the correct pending stages", reply =>
+                {
+                    if (!ReferenceEquals(prior, Field<object>(session.Director, "primePlan")) || !Has(reply, "prime goal experiment"))
+                        return (false, reply);
+                    string result = session.Send("omega.prime_goal_experiment");
+                    var plan = Field<object>(session.Director, "primePlan");
+                    var steps = Field<System.Collections.IList>(plan, "Steps");
+                    return (steps != null && steps.Cast<object>().Select(step => step.ToString())
+                        .SequenceEqual(new[] { "Twin", "Variants", "Blueprint" }) && !Field<bool>(session.Director, "PrimeBusy"), result);
+                });
+            }
+            finally { session.Send("omega.prime_clear"); }
+            return Task.CompletedTask;
         }
 
         private static Task VerifyInfinityModels(Session session)
@@ -134,6 +293,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
 
         private static async Task VerifyTitanQueue(Session session)
         {
+            SelectFixtureResistor(session);
             var director = session.Director;
             var jobs = Field<Queue<string>>(director, "jobs");
             Coroutine Runner() => Field<Coroutine>(director, "queueRunner");

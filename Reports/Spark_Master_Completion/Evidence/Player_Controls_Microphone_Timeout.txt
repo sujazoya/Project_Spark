@@ -1,0 +1,16 @@
+Spark MainMenu verification 06-12-2026 00:40:19 +05:30
+OBSERVED Open Spark Live missed at (1801.09, 1037.22). Hit: nothing. Screen 1920x1080; canvas Spark Live Controls (ScreenSpaceOverlay, (x:0.00, y:0.00, width:1920.00, height:1080.00), display 0), root Spark Live Controls. Graphic depth 0; cull False; raycast True; canvas groups ; EventSystem EventSystem; Editor display 0; raycaster True; inside rect True; graphic filters True; direct hits 1; registered graphics 1; registered raycaster True; relative display point (0.00, 0.00, 0.00).
+PASS Desktop mouse opened Spark Live and Actions in the saved production MainMenu, Level 3.
+PASS Mouse selected Assisted and confirmed Automatic. Editor Touchscreen events selected Manual. Mode changes started no construction.
+PASS Objectives button sent the live catalog action. Response: Objective: LED operates Evaluator: PENDING LED BULB  Ask 'why' for live measurement evidence.
+PASS Diagnose level button sent the live catalog action. Response: Level: The Current Limiter (Playing) Objectives: 0/2 A closed return path is not confirmed. Objective: LED operates Evaluator: PENDING LED BULB  Target type: LEDOn. The evaluator's pass/fail result is authoritative. Inspect wiring, polarity and component state.
+PASS Missing or stale production review blocked Build level before dispatch and kept Manual control.
+PASS Catalog policy separated 25 maintenance routes from 491 player routes.
+FAIL System.InvalidOperationException: Timed out waiting for push-to-talk microphone start.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPlayerControlsVerification.Wait (System.Func`1[TResult] predicate, System.String context, System.Single timeout) [0x00035] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPlayerControlsVerification.cs:343 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPlayerControlsVerification+<>c__DisplayClass1_2.<Verify>b__22 () [0x00045] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPlayerControlsVerification.cs:106 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPlayerControlsVerification+<>c__DisplayClass1_0.<Verify>g__PressAt|6 (UnityEngine.UI.Selectable selectable, System.Boolean touchscreen, System.Func`1[TResult] whilePressed) [0x00696] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPlayerControlsVerification.cs:320 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkPlayerControlsVerification.Verify (System.Action`1[T] log) [0x01087] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkPlayerControlsVerification.cs:104 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x0068a] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:553 
+PASS MainMenu serialized bytes unchanged during verification.
+Returned to Edit Mode.

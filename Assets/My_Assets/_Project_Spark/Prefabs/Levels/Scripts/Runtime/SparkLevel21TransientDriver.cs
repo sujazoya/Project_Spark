@@ -28,10 +28,10 @@ namespace ProjectSpark.Gameplay
         [SerializeField, Min(0f)] private float minimumTargetVoltage = 0.1f;
         [SerializeField] private bool logStateChanges;
 
-        private const string RequiredLevelId = "level_21";
         private float accumulator;
         private bool wasRunning;
         private bool wasSettled;
+        private int stationarySolveRevision = -1;
 
         private void Awake()
         {
@@ -43,6 +43,7 @@ namespace ProjectSpark.Gameplay
             accumulator = 0f;
             wasRunning = false;
             wasSettled = false;
+            stationarySolveRevision = -1;
             ResolveReferences();
         }
 
@@ -55,8 +56,12 @@ namespace ProjectSpark.Gameplay
 
                 wasRunning = false;
                 accumulator = 0f;
+                stationarySolveRevision = -1;
                 return;
             }
+
+            if (!solver.IsDirty && stationarySolveRevision == solver.CompletedSolveRevision)
+                return;
 
             float target = Mathf.Abs(powerSupply.OutputVoltage);
             bool settled = stopWhenCharged &&
@@ -91,8 +96,17 @@ namespace ProjectSpark.Gameplay
             // startup deadlock. The actual circuit graph determines charging.
             // The stable solver is cache/dirty-based. Dirty is necessary for
             // each backward-Euler capacitor time step to be committed.
+            var previousState = capacitor.ElectricalState;
             solver.MarkDirty();
-            if (!solver.SolveNow() && logStateChanges)
+            if (solver.SolveNow())
+            {
+                var currentState = capacitor.ElectricalState;
+                // An open or stationary circuit needs no further transient steps.
+                // A dirty solver or a new authoritative solve wakes this driver.
+                if (previousState.Voltage == currentState.Voltage && currentState.Current == 0f)
+                    stationarySolveRevision = solver.CompletedSolveRevision;
+            }
+            else if (logStateChanges)
                 Debug.LogWarning("[Level21 Transient] Solve failed; verify circuit/solver convergence.", this);
         }
 

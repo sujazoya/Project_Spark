@@ -34,9 +34,12 @@ namespace ProjectSpark.UIManagement
         private string filter = "All";
         private readonly List<string> events = new List<string>();
         private readonly List<GameObject> registryRows = new List<GameObject>();
+        private readonly List<(SparkUIPanel panel, SparkUIPanelState state)> observedPanels =
+            new List<(SparkUIPanel, SparkUIPanelState)>();
         private Font uiFont;
         private float refreshAt;
         private bool initialized;
+        private bool observedConsoleVisible;
         private string registrySignature = "";
         private GameObject launcher;
         private RectTransform workshopScreen;
@@ -85,14 +88,18 @@ namespace ProjectSpark.UIManagement
             if (IsConsoleVisible && Input.GetKeyDown(KeyCode.Escape)) SetVisible(false);
 #endif
             FitWorkshopScreen();
-            if (Time.unscaledTime >= refreshAt) { refreshAt = Time.unscaledTime + .5f; Refresh(); }
+            if (Time.unscaledTime >= refreshAt)
+            {
+                refreshAt = Time.unscaledTime + .5f;
+                if (PanelStateChanged()) Refresh();
+            }
         }
         public void SetVisible(bool visible)
         {
             if (!canvas) return;
             canvas.gameObject.SetActive(IsWallMounted || visible);
             if (launcher) launcher.SetActive(!visible);
-            UpdateCloseButtons();
+            Refresh();
         }
 
         public void AttachToWorkshopMonitor(Canvas workshopCanvas)
@@ -293,7 +300,8 @@ namespace ProjectSpark.UIManagement
             if (!workshopScreen) return;
             Vector2 size=workshopScreen.rect.size;
             float scale=Mathf.Min(size.x/1672f,size.y/941f);
-            root.localScale=new Vector3(scale,scale,1f);
+            var targetScale = new Vector3(scale, scale, 1f);
+            if (root.localScale != targetScale) root.localScale = targetScale;
         }
 
         public void ToggleDashboard() { if (canvas) SetVisible(!canvas.gameObject.activeSelf); }
@@ -491,6 +499,10 @@ namespace ProjectSpark.UIManagement
         private void Refresh()
         {
             if (!initialized || !manager || !root || !countLabel) return;
+            observedConsoleVisible = IsConsoleVisible;
+            observedPanels.Clear();
+            foreach (var panel in manager.Panels)
+                observedPanels.Add((panel, panel ? panel.State : SparkUIPanelState.Closed));
             UpdateCloseButtons();
             countLabel.text = manager.Panels.Count.ToString();
             stackLabel.text = manager.OpenCount.ToString(); focusLabel.text = manager.FocusedId;
@@ -506,6 +518,21 @@ namespace ProjectSpark.UIManagement
             eventLabel.text = events.Count > 0 ? string.Join("\n", events.Take(6).ToArray()) : "No activity yet";
             string signature = filter + "|" + selectedId + "|" + string.Join(";", manager.Panels.Where(p => p).Select(p => p.Id + ":" + p.State));
             if (signature != registrySignature) { registrySignature = signature; RebuildRows(); }
+        }
+
+        private bool PanelStateChanged()
+        {
+            if (!manager) return false;
+            if (observedConsoleVisible != IsConsoleVisible) return true;
+            var panels = manager.Panels;
+            if (panels.Count != observedPanels.Count) return true;
+            for (int i = 0; i < panels.Count; i++)
+            {
+                var panel = panels[i];
+                if (observedPanels[i].panel != panel ||
+                    observedPanels[i].state != (panel ? panel.State : SparkUIPanelState.Closed)) return true;
+            }
+            return false;
         }
         private void RebuildRows()
         {

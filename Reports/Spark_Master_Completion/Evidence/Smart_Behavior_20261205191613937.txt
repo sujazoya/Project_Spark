@@ -1,0 +1,10 @@
+Spark MainMenu verification 06-12-2026 00:46:13 +05:30
+LIVE | stop speaking | L21 | topology=2 | solve=5 | evaluated=5 | 7.8ms | [no synchronous reply]
+ASSERT | session.stop | True | expected: interrupts active native AudioSource playback and invalidates the Cortex request | observed: AudioSource stopped.
+LIVE | mute microphone | L21 | topology=2 | solve=5 | evaluated=5 | 0.1ms | [no synchronous reply]
+ASSERT | session.mute | True | expected: clears the queued native hands-free request and disables capture | observed: Microphone off
+PASS speech-stop-and-mute | 2/2 steps
+PASS Player progression checkpoint unchanged
+PASS Verification complete.
+PASS MainMenu serialized bytes unchanged during verification.
+Returned to Edit Mode.

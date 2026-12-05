@@ -1,0 +1,517 @@
+ID,Title,Context,Requirement,Confirmation,Exposure
+arm.left,Reach with left arm,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+arm.range,Set maximum arm reach,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+arm.retract,Retract arms,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+arm.right,Reach with right arm,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+arm.status,Arm status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+demo.diode,Diode polarity demo,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+demo.meter,Multimeter demo,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+demo.next,Next demo step,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+demo.repeat,Repeat demo step,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+demo.status,Demo status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+demo.stop,Stop demo,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+demo.switch,Switch demo,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+device.approve,Approve proposed device action,Scoped command,Assisted,Player confirmation,Spark Live Actions or native interface
+device.cancel,Cancel device action,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+device.list,Inspect devices,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+device.off,Propose device OFF,Scoped command,Assisted,Existing executor policy,Spark Live Actions or native interface
+device.on,Propose device ON,Scoped command,Assisted,Existing executor policy,Spark Live Actions or native interface
+device.status,Device status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+flight.down,Land,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+flight.hover,Hover,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+flight.selected,Fly to selection,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+flight.status,Flight status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+flight.up,Take off,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+lab.guide,Demonstrate next objective,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+lab.help,Laboratory actions,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+lab.preview,Preview assisted solution,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+lab.status,Laboratory agent status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+mission.export,Export mission report,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+mission.status,Inspect mission,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+mode.assisted,Assisted mode,Explicit preference,Assisted,Existing executor policy,Spark Live Actions or native interface
+mode.auto,Auto mode,Explicit preference,Auto,Player confirmation,Spark Live Actions or native interface
+mode.manual,Manual mode,Explicit preference,Manual,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_add,Add prioritized goal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_assisted,Assisted scheduling,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_automatic,Automatic scheduling,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_cancel,Cancel scheduled goals,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_catalog,Discover registered abilities,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_check,Check ability availability,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_clear,Clear pending goals,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_forget,Clear session history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_history,Session history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_manual,Manual scheduling,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_native_approve,ABSOLUTE native / Approve,Scoped command,Auto,Player confirmation,Spark Live Actions or native interface
+omega.absolute_native_cancel,ABSOLUTE native / Cancel,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_native_plan,ABSOLUTE native / Plan,Scoped command,Auto,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_native_status,ABSOLUTE native / Status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_next,Execute next goal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_pause,Pause queue,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_plan,Unified ability plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_recommend,Recommend next goal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_recover,Native recovery status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_remove,Remove latest goal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_resume,Resume queue,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_run,Run prioritized queue,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_self_test,ABSOLUTE self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.absolute_status,Unified system status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.absolute_stop_all,Cancel OMEGA operations,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.ascension,Ascension  /  Visual,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.assisted,Assisted suggestions,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.auto_off,Manual mode,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.auto_on,Auto inspection,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.barrier,Energy barrier  /  Visual only,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.blueprint,Reality blueprint  /  Geometry,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.cancel,Cancel ability  /  Cleanup,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_capture,Capture temporal snapshot,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_clear,Clear temporal memory,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_compare,Temporal comparison,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_first,Restore earliest frame,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_forward,Advance one frame,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_freeze,Time freeze / Local physics,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_lab_baseline,Chronos lab / Restore baseline,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_lab_capture,Chronos lab / Capture GENESIS model,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_lab_clear,Chronos lab / Clear timeline,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.chronos_lab_compare,Chronos lab / Compare baseline,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_lab_demo,Chronos lab / Start demo divider,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_lab_double,Chronos lab / Double source,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_lab_half,Chronos lab / Halve source,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_lab_off,Chronos lab / Zero source,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_lab_redo,Chronos lab / Redo snapshot,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_lab_resistor_double,Chronos lab / Double R1,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_lab_self_test,Chronos lab / Electrical timeline self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.chronos_lab_status,Chronos lab / Timeline status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_lab_undo,Chronos lab / Undo snapshot,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_last,Restore latest frame,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_pause,Pause replay,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_plan,Chronos temporal plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_record,Automatic timeline record,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_replay,Automatic forward replay,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_resume,Resume / Branch timeline,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_reverse,Automatic reverse replay,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_rewind,Rewind one frame,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_self_test,Chronos model self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.chronos_status,Chronos status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_stop_record,Stop timeline recording,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.chronos_trail,Trajectory visualization,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.clear_hologram,Clear hologram,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.combo,Titan inspect sequence / Geometry,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.context_objectives,Intelligence / Objectives,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.context_operations,Intelligence / Operations,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.context_readiness,Intelligence / Readiness,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.context_selection,Intelligence / Selection,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.context_self_test,Intelligence / Self Test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.context_status,Intelligence / Status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_auto,Automatic design and verification,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_clear,Clear session design,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.creator_compare,Compare / Top three designs,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_divider,Design / Loaded voltage divider,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_forget,Forget saved CREATOR design,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.creator_highpass,Design / RC high-pass,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_inventory,Inventory / Native resistor rating matches,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_led,Design / LED current limiter,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_load,Restore saved CREATOR design,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_lowpass,Design / RC low-pass,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_pick1,Select candidate 1,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_pick2,Select candidate 2,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_pick3,Select candidate 3,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_report,Design report / BOM and network,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_save,Save / Replace CREATOR design,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.creator_test,CREATOR numerical self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.creator_transfer,Transfer design to TRANS / ARCHITECT,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.creator_verify,Verify / Independent solver,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.deconstruct,Quantum deconstruction / Projection,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.echo,Temporal echo  /  Position history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.electrical,Electrical evidence / Native solver,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_add,Add selected / Isolated copy,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_auto,Automatic transport formation,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_back,Translate back,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_close,Close field / Cleanup,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_forward,Translate forward,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_halt,Halt automatic sequence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_hold,Hold / Force stabilization,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_left,Translate left,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_lift,Lift / Force target up,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_lower,Lower / Force target down,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_native_approve,Native stock / Approve transfer,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.field_native_cancel,Native stock / Cancel,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_native_plan,Native stock / Review Level 12,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_native_status,Native stock / Evidence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_next,Select next field body,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_open,Open field / Copy selected mesh,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_plan,Field plan / Isolated physics,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_release,Release / Local gravity,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_right,Translate right,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_rotate,Rotate 45 degrees,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.field_self_test,Field model self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.field_status,Field status / Evidence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fly,Fly to selected  /  Native request,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.forge_approve,Approve suggested wire,Scoped command,Assisted,Player confirmation,Spark Live Actions or native interface
+omega.forge_assisted,Assisted engineering mode,Explicit preference,Assisted,Existing executor policy,Spark Live Actions or native interface
+omega.forge_auto,Execute reviewed assembly,Scoped command,Auto,Player confirmation,Spark Live Actions or native interface
+omega.forge_auto_mode,Auto engineering mode,Explicit preference,Auto,Existing executor policy,Spark Live Actions or native interface
+omega.forge_cancel,Cancel owned assembly,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.forge_clear,Clear FORGE history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.forge_history,Engineering history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.forge_inspect,Inspect native construction,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.forge_inventory,Reviewed stock requirements,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.forge_manual,Manual engineering mode,Explicit preference,Manual,Existing executor policy,Spark Live Actions or native interface
+omega.forge_pause,Pause reviewed operation,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.forge_plan,Reviewed assembly plan,Scoped command,Auto,Existing executor policy,Spark Live Actions or native interface
+omega.forge_recover,Original arm recovery status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.forge_repair_preview,Reviewed replacement preview,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.forge_resume,Resume reviewed operation,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.forge_self_test,FORGE review self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.forge_status,Native execution status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.forge_suggest,Suggest reviewed wire,Scoped command,Assisted,Existing executor policy,Spark Live Actions or native interface
+omega.forge_tools,Native tool capabilities,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.forge_verify,Verify native completion,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_aegis,AEGIS / Native safety snapshot,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_apollo,APOLLO / Diagnose and explain,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_atlas,ATLAS / Original-hand and diagnosis,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.fusion_auto_design,AUTO / Design goal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_auto_diagnose,AUTO / Diagnose goal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_auto_reach,AUTO / Reach goal,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.fusion_auto_recover,AUTO / Recovery goal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_auto_safety,AUTO / Safety goal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_auto_survey,AUTO / Survey goal,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.fusion_cancel,Cancel fusion sequence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_history,Protocol history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_phantom,PHANTOM / Survey and diagnose,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.fusion_phoenix,PHOENIX / Compare recovery evidence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_plan,Protocol planner / Preview,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_prometheus,PROMETHEUS / Design and verify,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_status,Protocol status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.fusion_test,Fusion routing self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.generator_assemble,Assemble all parts,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_auto,Automatic reconstruction,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_back,Disassemble previous part,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_cancel,Cancel projection,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_capture,Capture selected mesh,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_clear,Clear blueprint,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_demo,Generate circuit demo,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_disassemble,Explode all parts,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_import,Import TRANS blueprint,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_manifest,Manifest exploded projection,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_matrix,Import MATRIX world,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_native_approve,GENERATOR native / Approve,Scoped command,Auto,Player confirmation,Spark Live Actions or native interface
+omega.generator_native_cancel,GENERATOR native / Cancel,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_native_plan,GENERATOR native / Plan,Scoped command,Auto,Existing executor policy,Spark Live Actions or native interface
+omega.generator_native_status,GENERATOR native / Status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_next,Assemble next part,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_pause,Pause reconstruction,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_plan,Matter reconstruction plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_report,Blueprint report,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_resume,Resume reconstruction,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.generator_self_test,GENERATOR self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.generator_status,Matter status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_audit,Resistor consistency / Native evidence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_bridge,Wheatstone bridge / Isolated DC,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_clear,Clear experiment history,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.genesis_demo,Automatic scientific demo / Isolated,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_design,Design 3.3 V divider / Ideal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_divider,Voltage divider / Isolated DC,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_forget,Forget saved experiment,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.genesis_graph,Historical analytics / Native snapshots,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_history,Experiment history / Session,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_holo,Present 3D circuit / Isolated,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_load,Load and solve saved experiment,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_multiverse,Three scenario holograms / Isolated,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_parallel,Parallel experiment / Isolated DC,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_save,Save last experiment locally,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.genesis_self_test,Numerical self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.genesis_series,Series experiment / Isolated DC,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.genesis_sweep,Voltage sweep / Isolated DC,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.guardian,Guardian / Safety snapshot,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.history,Execution history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.hover,Hover  /  Native request,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.infinity_bjt,NPN switch / Simplified,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.infinity_clear,Clear saved research library,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.infinity_diode,Diode forward curve / Simplified,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.infinity_led,LED forward curve / Simplified,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.infinity_library,Saved research library,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.infinity_load,Load latest research model,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.infinity_network,Freeform DC network / Isolated,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.infinity_rc,RC charging / Analytical,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.infinity_rcdecay,RC discharge / Analytical,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.infinity_research,Three-case research / Isolated,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.infinity_rl,RL step response / Analytical,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.infinity_rldecay,RL current decay / Analytical,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.infinity_save,Save research model locally,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.infinity_self_test,INFINITY numerical self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.inspect_mission,Inspect mission  /  Native advisor,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.intent_help,Intelligence / Intent help,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.intent_self_test,Intelligence / Intent self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.investigate,Investigate selection / Geometry,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.isolate,Isolate hologram,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.land,Land  /  Native request,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.library,Hologram library,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.manifest_tool,Optical pointer / Visual,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_auto,Automatic three-world comparison,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_cancel,Cancel Matrix projection,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_capture,Capture supported native resistor network,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_clear,Clear world memory,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_compare,Compare worlds,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_demo,Create RC demonstration world,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_fork,Fork selected world,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_holo,Holographic parallel worlds,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_import,Clone last TRANS model,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_pick_1,Select world 1,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_pick_2,Select world 2,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_pick_3,Select world 3,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_plan,Matrix world plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_report,World model report,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_resistor,Edit world resistor branch,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_self_test,Matrix model self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.matrix_solve,Recalculate selected world,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_source,Edit world source voltage,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.matrix_transfer,Transfer world to TRANS,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.memory,Quantum memory / Historical,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.memory_clear,Clear saved observation,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.memory_save,Save latest observation locally,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.mission_audit,Mission evidence audit,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.motion_assembly_preview,Reviewed assembly / Inspect plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.motion_assembly_start,Reviewed assembly / Native handoff,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.motion_auto,Auto hand selection / Pose cycle,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.motion_cancel,Cancel owned motion,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.motion_dual,Sequential dual-hand pose cycle,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.motion_history,Motion evidence history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.motion_left,Left original-hand pose cycle,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.motion_plan,Hand reach screening,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.motion_right,Right original-hand pose cycle,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.motion_status,Motion status / Native evidence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.observe_capture,Capture observation / Native evidence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.observe_clear,Clear session observations,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.observe_compare,Compare last two observations,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.observe_timeline,Observation timeline / Historical,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.observe_watch,Observe for 10 samples,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.overlord_add,Assign selected target,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.overlord_auto,Auto fleet / Nearest-target survey,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.overlord_clear,Clear fleet roster and evidence,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.overlord_plan,Fleet plan / Nearest targets,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.overlord_recall,Recall inspection fleet,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.overlord_remove,Remove selected assignment,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.overlord_report,Fleet report / Historical evidence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.overlord_run,Manual fleet / Parallel visual survey,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.overlord_status,Tactical roster / Fleet status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.patrol,Drone survey / Geometry,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.phoenix_auto,Auto diagnosis / Ranked findings,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.phoenix_clear,Clear diagnostic history,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.phoenix_graph,Reviewed graph / Connection audit,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.phoenix_guardian,PHOENIX guardian / Native safety,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.phoenix_history,Diagnostic history / Six snapshots,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.phoenix_plan,Repair planner / Suggested checks,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.phoenix_repair,Native repair preview / Review only,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.phoenix_report,Diagnostic report / Evidence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.phoenix_selected,Fault hunter / Selected component,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.phoenix_test,PHOENIX classifier self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.phoenix_verify,Verify / Before and after,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.plan,Cognitive plan / Evaluator,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.predict_resistor,Ideal resistor preview / 5 V,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.preview_wiring,Preview wiring  /  Native preview,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_add,Add typed operation,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_cancel,Cancel plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_clear,Clear current plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_export,Export verified model,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_forget,Forget experience history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_goal,Goal help,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_goal_demonstrate,Science demonstration goal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_goal_design_lowpass_1000,Design 1 kHz filter goal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_goal_diagnose,Auto-route diagnosis,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_goal_experiment,Digital twin goal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_history,Experience history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_native_approve,PRIME native / Approve,Scoped command,Auto,Player confirmation,Spark Live Actions or native interface
+omega.prime_native_cancel,PRIME native / Cancel,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_native_plan,PRIME native / Plan,Scoped command,Auto,Existing executor policy,Spark Live Actions or native interface
+omega.prime_native_status,PRIME native / Status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_next,Execute next step,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_pause,Pause plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_plan,Cognitive plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_recommend,Context recommendation,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_reconstruct,Transfer blueprint,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_remove,Remove last step,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_report,Evidence report,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_resume,Resume plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_run,Run automatic plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_self_test,PRIME self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.prime_start,Start manual plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.prime_status,Prime progress,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.queue_clear,Clear inspection queue,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.queue_investigate,Queue smart inspection,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.queue_run,Run inspection queue,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.queue_scan,Queue neural scan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.queue_status,Queue status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.queue_swarm,Queue neural swarm,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.reach,Original-hand reach  /  Native request,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.recovery_construct,Intelligence / Recovery Construct,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.recovery_inspect,Intelligence / Recovery Inspect,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.recovery_self_test,Intelligence / Recovery Self Test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.recovery_status,Intelligence / Recovery Status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.repeat,Repeat verified visual sequence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.report,Inspection evidence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.reset_view,Reset hologram view,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.retract,Retract hand  /  Native request,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.scan,Neural scan  /  Geometry / visual,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.selection_self_test,Intelligence / Ability selection self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.sentinel_acknowledge,Acknowledge history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_auto,Automatic surveillance,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_baseline,Capture workshop baseline,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_clear,Clear session memory,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_guard_off,Advisory-only guard,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_guard_on,Enable native-warning guard,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_history,Alert transition history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_interval,Surveillance interval,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_patrol,Automatic sensor patrol,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_physical_approve,SENTINEL physical / Approve,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.sentinel_physical_cancel,SENTINEL physical / Cancel,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_physical_plan,SENTINEL physical / Plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_physical_status,SENTINEL physical / Status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_plan,Surveillance plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_report,Current observation report,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_scan,Manual sensor sweep,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_selected,Inspect selected electrical model,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_self_test,Sentinel model self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.sentinel_status,Sentinel status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_stop,Stop surveillance,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_threshold,Displacement thresholds,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_zone_add,Add observation zone,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_zone_clear,Clear observation zones,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.sentinel_zone_show,Toggle zone rings,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_auto,Automatic selected spectrum sweep,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_cancel,Cancel spectrum scan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_capture,Capture native spectrum evidence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_clear,Clear spectrum capture,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_compare,Compare solve revisions,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_current,Current magnitude and resistor direction,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_dna,Circuit DNA / Native node patterns,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_layers,Explode authored mesh layers,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_plan,Spectrum perception plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_power,Power magnitude vision,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_report,Spectrum evidence report,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_self_test,Spectrum model self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.spectrum_status,Spectrum status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_survey,Automatic nearby spectrum survey,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_thermal,Hypothetical resistor thermal vision,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_thermal_setup,Thermal model assumptions,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_voltage,Voltage magnitude vision,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.spectrum_xray,X-ray / Authored geometry,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.status,Core status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.supervisor_construct,Intelligence / Supervisor Construct,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.supervisor_history,Intelligence / Supervisor History,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.supervisor_inspect,Intelligence / Supervisor Inspect,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.supervisor_next,Intelligence / Supervisor Next,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.supervisor_run_construct,Intelligence / Supervisor Run Construct,Scoped command,Auto,Existing executor policy,Spark Live Actions or native interface
+omega.supervisor_run_inspect,Intelligence / Supervisor Run Inspect,Scoped command,Auto,Existing executor policy,Spark Live Actions or native interface
+omega.supervisor_self_test,Intelligence / Supervisor Self Test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.supervisor_status,Intelligence / Supervisor Status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.swarm,Neural swarm  /  Geometry / visual,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.takeoff,Takeoff  /  Native request,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.telekinesis_preview,Telekinesis / Isolated preview,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.trans_ac,AC frequency response / RLC,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.trans_dc,Diode network / DC,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.trans_design,RC filter designer / 1 kHz,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.trans_fault_open,Open resistor fault / Approximate,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.trans_fault_short,Short resistor fault / Approximate,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.trans_forget,Forget saved engineering model,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.trans_load,Restore engineering model,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.trans_mission,Mission research suggestions,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.trans_report,Engineering model report,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.trans_research,Three-case engineering research,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.trans_save,Save engineering model / Replace slot,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.trans_self_test,TRANSCENDENCE numerical self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.trans_step,Mixed RLC transient / Isolated,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_auto,Automatic alternative route,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_bookmark,Save hover bookmark,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_cancel,Cancel owned route,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_clear,Clear spatial memory,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_execute,Execute reviewed waypoint,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+omega.warp_height,Destination height,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_history,Route history,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_hover,Cancel WARP to hover,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_land,Native landing request,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_plan,Review selected waypoint,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_portal,Holographic route portals,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_preview,Preview spatial route,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_return,Return to bookmark,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_selected,Manual selected flight,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.warp_self_test,WARP routing self-test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.warp_status,Spatial flight status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.workflow_clear,Intelligence / Workflow Clear,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.workflow_construct,Intelligence / Workflow Construct,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.workflow_inspect,Intelligence / Workflow Inspect,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.workflow_next,Intelligence / Workflow Next,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.workflow_self_test,Intelligence / Workflow Self Test,Developer maintenance,Retain,Existing executor policy,Developer only
+omega.workflow_status,Intelligence / Workflow Status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+omega.zoom,Zoom hologram,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+session.catalog,Campaign catalog coverage,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+session.chapter,Current chapter,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+session.coach.off,Disable proactive coaching,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+session.coach.on,Enable proactive coaching,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+session.level,Look up a level,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+session.mute,Mute microphone,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+session.reset,Reset optional personalization,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+session.stop,Interrupt speech,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.answer,Submit an answer,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.definition,Define a term,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.draw,Draw the loaded level number,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.lesson,Start a lesson,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.lesson.next,Next lesson step,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.lesson.pause,Pause lesson,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.lesson.resume,Resume lesson,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.lesson.stop,End lesson,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.model,Open teaching model,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.model.close,Close teaching model,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.models,List teaching models,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.objectives,Draw objective map,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.online,Request an online explanation,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.practice,Start practice,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.practice.hint,Practice hint,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.practice.stop,Stop practice,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.practice.topic,Practice a topic,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.report,Learning report,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.whiteboard,Open level whiteboard,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.wiring,Show live circuit,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+teach.workbench,Highlight current workbench,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.approve,Connect one proposed wire,Scoped command,Assisted,Player confirmation,Spark Live Actions or native interface
+wire.approved,Start approved practice plan,Scoped command,Auto,Player confirmation,Spark Live Actions or native interface
+wire.cancel,Stop drawing,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.continue,Continue drawing,Scoped command,Auto for new operation; retain active owner on resume,Player confirmation,Spark Live Actions or native interface
+wire.draw,Build reviewed plan,Scoped command,Auto,Player confirmation,Spark Live Actions or native interface
+wire.engineering,Engineering status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.explain,Construction evidence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.explain.failure,Explain construction failure,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.explain.next,Explain the next action,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.failure,Explain connection failure,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.narrate.off,Disable engineering narration,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.narrate.on,Enable engineering narration,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.native.status,Native wire status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.pause,Pause drawing,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.preview,Preview reviewed plan,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.preview.construction,Preview current construction,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.record,Record native wiring,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.record.reload,Reload recorded plans,Developer maintenance,Retain,Existing executor policy,Developer only
+wire.record.status,Wiring recorder status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.record.stop,Save wiring recording,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.reload,Reload engineering plans,Developer maintenance,Retain,Existing executor policy,Developer only
+wire.resume,Resume drawing,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.source,Locate source terminal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.status,Drawing status,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+wire.suggest,Suggest next wire,Scoped command,Assisted,Existing executor policy,Spark Live Actions or native interface
+wire.undo,Undo last AI wire,Retain engineering mode,Retain,Player confirmation,Spark Live Actions or native interface
+work.clear,Clear highlight,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.connections,Circuit connections,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.current,Ask for current,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.diagnose,Diagnose this level,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.evidence,Objective evidence,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.hint,Get a workbench hint,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.inventory,Inventory,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.negative,Find negative terminal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.objectives,Pending objectives,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.positive,Find positive terminal,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.power,Power supply settings,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.progress,Level progress,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.resistance,Ask for resistance,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.selected,Point to selected component,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.tool,Active tool,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.voltage,Ask for voltage,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface
+work.watts,Ask for power,Retain engineering mode,Retain,Existing executor policy,Spark Live Actions or native interface

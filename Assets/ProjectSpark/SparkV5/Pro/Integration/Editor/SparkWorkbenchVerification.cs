@@ -297,6 +297,7 @@ private static void QueueFlight()
                 "master-blueprint25" => SparkMasterAbilityVerification.Folder + "/Evidence/Level_025_Production_Candidate.txt",
                 "master-nexus-continue21" => SparkMasterAbilityVerification.Folder + "/Evidence/Nexus_Continue_PlayMode.txt",
                 "master-warp21" => SparkMasterAbilityVerification.WarpReport,
+                "master-player-controls" => SparkPlayerControlsVerification.Report,
                 _ when request.StartsWith(SparkSmartMasterVerification.Prefix, StringComparison.Ordinal) => SparkSmartMasterVerification.LogPath,
                 "v30-matrix-native" => SparkGrandOmegaAbsoluteVerification.Folder + "/Evidence/Native_Matrix_PlayMode.txt",
                 _ when SparkGrandOmegaAbsoluteVerification.TryCampaignBatch(request, out int firstLevel, out int lastLevel) =>
@@ -464,9 +465,13 @@ private static void QueueFlight()
                 testBoard100 || testDraftDependencies || testMixedToolRecipe || testRegistrationAuto || testPoweredReplacement || testPanelBoard || testBoundSources || testWorkstation || testBody || factoryCampaign || request is "flying-robo-v5" or "flying-robo-v5-airborne91" or "v32-power1"
                 ? request : "");
             SessionState.SetBool(Flag, true);
+            // The Smart results fingerprint MainMenu on disk. Verify that exact scene while
+            // Unity preserves any unsaved work in the open Edit Mode scene.
+            bool verifySavedMainMenu = requestedFixture == "master-player-controls" ||
+                requestedFixture.StartsWith(SparkSmartMasterVerification.Prefix, StringComparison.Ordinal);
             EditorSceneManager.playModeStartScene =
                 testBoot ? AssetDatabase.LoadAssetAtPath<SceneAsset>(Boot) :
-                useOpenMainMenu ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(Scene);
+                useOpenMainMenu && !verifySavedMainMenu ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(Scene);
             EditorApplication.EnterPlaymode();
         }
 
@@ -544,6 +549,8 @@ private static void QueueFlight()
                     await ProjectSpark.FlyingRoboReplacement.Editor.SparkFlyingRoboV5Migration.VerifyRuntime(Log);
                 else if (fixture is "v32-power1" or "v30-matrix-native" or "master-blueprint1")
                     await SparkFlightLevel20Verification.Verify(Log, fixture);
+                else if (fixture == "master-player-controls")
+                    await SparkPlayerControlsVerification.Verify(Log);
                 else if (fixture is "master-blueprint21" or "master-blueprint25" or "master-nexus-continue21")
                     await SparkWorkstationVerification.Verify(fixture == "master-blueprint25" ? 25 : 21, Log,
                         factoryCandidate: true, nexusContinue: fixture == "master-nexus-continue21");

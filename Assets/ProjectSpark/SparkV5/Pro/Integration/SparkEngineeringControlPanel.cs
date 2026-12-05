@@ -177,11 +177,11 @@ namespace ProjectSpark.SparkV5.Pro
             MakeButton(panelObject.transform, "PREVIEW", 14, -216, 120,
                 () => hub.Preview(), true);
             MakeButton(panelObject.transform, "SUGGEST", 143, -216, 120,
-                () => hub.SuggestNext(), true);
+                () => GetComponent<SparkProExecutive>()?.AskPlayer("spark suggest next wire"), true);
             MakeButton(panelObject.transform, "APPROVE ONE", 272, -216, 118,
-                () => hub.ApproveSuggested());
+                () => GetComponent<SparkProExecutive>()?.AskPlayer("spark approve suggested wire"));
             MakeButton(panelObject.transform, "DRAW LEVEL", 14, -257, 120,
-                () => hub.DrawCurrentLevel());
+                () => GetComponent<SparkProExecutive>()?.AskPlayer("draw current level"));
             MakeButton(panelObject.transform, "PAUSE", 143, -257, 120,
                 () => hub.Pause(), true);
             MakeButton(panelObject.transform, "RESUME", 272, -257, 118,

@@ -46,6 +46,9 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             Require(manager.LayoutLoader.ActiveLayout.SceneBindings.TryGetComponent(supplyId, out var component) && component is SparkPowerSupply,
                 "The authored supply does not resolve to the native controller.");
             var supply = (SparkPowerSupply)component;
+            var arms = executive.GetComponent<SparkTelescopicArms>();
+            Require(arms && arms.BindRig() && arms.AreOriginalArmsResting, "The starter's original arms are unavailable.");
+            arms.ResetRetractionAudit();
             const string storedPath = "Assets/Resources/SparkNativeWirePlans/Level_001_NativeWiring_Reviewed.asset";
             byte[] storedBytes = verifyProductionCandidate ? File.ReadAllBytes(storedPath) : null;
             if (verifyProductionCandidate)
@@ -95,6 +98,11 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     registrations == wires.Length && !wiredWhilePowered && supply.IsOutputActive && manager.HasCurrentElectricalEvaluation &&
                     manager.IsCompleted && manager.SatisfiedTargetCount == manager.ActiveTargetCount && !builder.IsDrawing && Checkpoint() == before,
                     "The native commissioning actions, evaluator or checkpoint did not verify. " + hub.LastMessage);
+                Require(arms.AreOriginalArmsResting && arms.CompletedRightRetractions >= wires.Length &&
+                        arms.TableRetractionSamples > 0 && arms.TableRetractionPenetrations == 0,
+                    "The original hand did not complete all collision-checked withdrawals.");
+                log($"PASS Original right hand retracted {arms.CompletedRightRetractions} times with " +
+                    $"{arms.TableRetractionSamples} tabletop samples, zero penetrations and minimum clearance {arms.MinimumRetractionClearance:F4} m.");
                 log("PASS Hub verified native isolation, original-hand wiring and native output activation. Official 1/1. Campaign checkpoint unchanged. Production review was not written.");
                 if (verifyMatrix)
                 {

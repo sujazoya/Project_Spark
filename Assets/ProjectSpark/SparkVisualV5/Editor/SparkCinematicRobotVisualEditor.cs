@@ -21,6 +21,7 @@ namespace ProjectSpark.VisualV5.Editor
 
         internal static string BakeCinematicPrefab()
         {
+            ProjectSpark.FinalCharacter.Editor.SparkFinalReleaseGate.RequireLegacyVisualBuilder();
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Bake the robot in Edit Mode.");
             string evidence = CinematicReport + "/Evidence";
             Directory.CreateDirectory(evidence);

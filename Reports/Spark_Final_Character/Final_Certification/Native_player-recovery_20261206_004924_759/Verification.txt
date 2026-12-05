@@ -1,0 +1,57 @@
+Requested isolated gameplay replay of player-recovery
+Saved MainMenu gameplay replay · player-recovery
+PASS final visual rig bound to the current gameplay executive, original hand driver and active native performer.
+PASS Uncapped Editor frame pacing measured separately from recording. Median 17.3 ms, p95 25.8 ms, peak 47.9 ms, actual mean 54.2 FPS.
+PASS Full-character grounded idle. 55 transforms, 434 frames; root 0.000000 m, shell drift 0.000000 m; largest part drift 0.000000 m (ActualTip_3), rotation 0.000° ().
+PASS Production grounded idle startup. 75 frames, shell 0.000000 m, wrist 0.000000 m, heading 0.000°, camera 0.000000 m and 0.000°, visor on screen 0.000 px.
+PASS Full-character airborne idle. 55 transforms, 191 frames; root 0.000000 m, shell drift 0.000000 m; largest part drift 0.000000 m (ActualThumbTip), rotation 0.000° ().
+PASS Production grounded idle after landing. 72 frames, shell 0.000000 m, wrist 0.000000 m, heading 0.000°, camera 0.000000 m and 0.000°, visor on screen 0.000 px.
+PASS Continuous thrust stayed visible throughout grounded idle, takeoff, hover and landing across 375 frames. Intensity 0.380–0.910. Circuit topology preserved.
+Native stock Register_Slot_L_TOP: 1 matching stored items, 1 original-hand surfaces. Opening occupant Capacitor_1_kΩ, installed Capacitor_1_kΩ.
+Native stock Capacitor_Slot_01: 0 matching stored items, 0 original-hand surfaces. Opening occupant Capacitor_1000uF_16V, installed Capacitor_1000uF_16V.
+PASS FORGE rejected execution before preview without a native operation revision change.
+PASS The mouse-driven Build level button selected Automatic from Manual after confirmation.
+Visible phase PreGrip: 3 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase GripClosure: 8 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase GripVerified: 10 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase Lift: 10 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase Carrying: 10 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase PreInsert: 10 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase Aligning: 11 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase Inserting: 11 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Native original-hand wire Battery_positive to SwitchInput registered while isolated.
+Visible phase Attached: 11 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase Release: 11 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Visible phase Retracting: 9 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Native original-hand wire SwitchOutput to R_CHARGE_Input registered while isolated.
+Native original-hand wire R_CHARGE_Output to C_STORE_Input registered while isolated.
+Native original-hand wire C_STORE_Output to Battery_negative registered while isolated.
+Native original-hand wire LCD_Terminal_A to C_STORE_Input registered while isolated.
+Native original-hand wire LCD_Terminal_B to C_STORE_Output registered while isolated.
+Official evaluator committed 3/3 at solve 74.
+Adaptive Body observed 6 native actions and verified 6 completions.
+Level 21 ground-route audit: No ground route recorded for the last native wire.
+Original-arm withdrawal audit: completed=6; tableSamples=202; unsafeSamples=0; minClearance=0.1107 m; resting=True; airborne=False; lastArmDiagnostic=Reach available.
+Final electrical readback: current=True; evaluated=74; solve=74; objectives=3/3.
+PASS Level 21 native workstation: 0 original-hand placements, 2 authored initial items, 6/6 wires and official 3/3. Review revision 83CD8A437A2BD8A5517291866AB3E1A9D3EB122A534D32ECEA6E4739A10DE0ED.
+PASS Completed player build restored Manual after the automatically selected Automatic mode.
+Extraction result: Extraction cancelled. The installed native wire stayed connected.
+PASS cancellation at PreGrip preserved the same installed wire and the circuit.
+Visible phase Extracting: 27 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Extraction result: Extraction cancelled. The installed native wire stayed connected.
+PASS cancellation at Extracting preserved the same installed wire and the circuit.
+Visible phase Storing: 29 links; grip gap 0.0000 m; endpoint gap 0.0000 m; blocked False.
+Extraction result: Spark extracted, returned and released the native connector. The circuit verified disconnection.
+PASS native disconnection, terminal occupancy and every unrelated circuit connection after same-cable transport.
+PASS wire.undo | the canonical Live command extracted the exact installed AI wire with both terminal occupancies and all unrelated connections verified.
+PASS The mouse-driven Suggest a wire action selected Assisted for the proposal and restored Manual.
+PASS the original-hand Wire Tool reconnected the same authored pair with a fresh native connection ID.
+Extraction result: Spark extracted, returned and released the native connector. The circuit verified disconnection.
+PASS cancellation during native transport finished safe return with only the extracted connection removed.
+PASS Full-character grounded idle. 55 transforms, 72 frames; root 0.000000 m, shell drift 0.000000 m; largest part drift 0.000000 m (ActualTip_3), rotation 0.000° ().
+PASS Campaign checkpoint unchanged.
+Final face observed native activities: Idle, Working, Gripping, Connecting, Recovering
+Native-owner samples 647; final visual blocked samples 0; worst visual grip 0.0014 m, endpoint 0.0014 m; visually aligned insertion samples 7.
+PASS final visual original hand followed the verified native operation.
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

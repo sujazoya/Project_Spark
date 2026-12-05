@@ -124,6 +124,12 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             bool Current(Batch batch) => (string)results[batch.Id]?["revision"]?["key"] == (string)revisions[batch.Id]["key"];
             bool Passed(Batch batch) => Current(batch) && (string)results[batch.Id]?["status"] == "passed";
             var previous = (ledger["resume_selection"] as JArray)?.Values<string>().ToHashSet(StringComparer.Ordinal);
+            const string only = "only=";
+            var requested = filter.StartsWith(only, StringComparison.Ordinal)
+                ? filter.Substring(only.Length).Split(',', StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.Ordinal)
+                : null;
+            if (requested != null && (requested.Count == 0 || requested.Except(revisions.Keys).Any()))
+                throw new InvalidOperationException("The requested Smart verification batch selection is empty or contains an unknown batch.");
             var selection = InstalledBatches.Where(b => filter switch
             {
                 "all" => b.Scope != "native",
@@ -135,6 +141,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 "manual" or "assisted" or "auto" => b.Scope != "native" && b.Mode.ToString().ToLowerInvariant() == filter && !Passed(b),
                 "new" => b.Scope != "native" && results[b.Id] == null,
                 "export" => false,
+                _ when requested != null => requested.Contains(b.Id),
                 _ => throw new InvalidOperationException("Unknown smart verification selection: " + filter)
             }).Select(b => b.Id).ToArray();
             ledger["selection"] = new JArray(selection);

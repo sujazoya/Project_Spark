@@ -190,14 +190,19 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 session.Send("omega.prime_goal_diagnose");
                 session.Probe("omega.prime_plan", "plan reports the real queued target inspection while still idle", reply =>
                     (Steps().SequenceEqual(new[] { "Selected" }) && Has(reply, "0/1") && !Field<bool>(director, "PrimeBusy"), reply));
+                await RequireCurrentEvaluation(session);
                 int startRevision = session.Manager.ElectricalSolver.CompletedSolveRevision;
                 session.Send("omega.prime_run");
                 if (!await Until(() => !Field<bool>(director, "PrimeBusy") && Field<string>(director, "primeOutcome") == "completed", 8))
                     throw new InvalidOperationException("Selected diagnosis did not complete a native-evidence read: " + session.Send("omega.prime_status"));
                 var stageEvidence = Field<IList>(director, "primeEvidence").Cast<string>().Single();
-                session.Probe("omega.prime_status", "completed diagnosis advances the executor to 1/1", reply =>
-                    (Field<int>(director, "primeIndex") == 1 && Has(reply, "1/1") && Has(reply, "[DONE] Selected") &&
-                        Has(stageEvidence, "Selected (native solve ") && session.Manager.ElectricalSolver.CompletedSolveRevision > startRevision, reply));
+                session.Probe("omega.prime_status", "diagnosis completes on the current authoritative solve revision", reply =>
+                {
+                    int revision = session.Manager.ElectricalSolver.CompletedSolveRevision;
+                    return (Field<int>(director, "primeIndex") == 1 && Has(reply, "1/1") && Has(reply, "[DONE] Selected") &&
+                        session.Manager.HasCurrentElectricalEvaluation && revision >= startRevision &&
+                        Has(stageEvidence, $"Selected (native solve {revision})"), $"{reply}\n{stageEvidence}");
+                });
                 await RequireCurrentEvaluation(session);
                 session.Probe("omega.prime_recommend", "selected context and real completed history select the current advisory route", reply =>
                     (History()?.Count > 0 && Has(reply, "Suggested goal: diagnose selected") && Has(reply, "Historical completed plans"), reply));

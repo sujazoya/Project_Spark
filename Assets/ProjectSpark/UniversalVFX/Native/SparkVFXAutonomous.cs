@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using ProjectSpark.Gameplay;
@@ -20,6 +21,7 @@ namespace ProjectSpark.UniversalVFX.Native {
         SparkVFXAutoDevices devices; SparkVFXAutoHUD hud;
         LevelGamePlayManager manager; SparkLevelLayoutLoader loader; SparkLevelLayout currentLayout;
         float next; bool dirty=true, ownsBindings; string lastStatus;
+        IEnumerator discovery;
         public string Status {get;private set;}="Awaiting gameplay";
         public int BoundSources=>events?events.BoundSourceCount:0;
         public int TrackedDevices=>devices?devices.TrackedCount:0;
@@ -38,7 +40,7 @@ namespace ProjectSpark.UniversalVFX.Native {
             root.SetActive(true);
         }
         void OnEnable(){SceneManager.sceneLoaded+=SceneLoaded;SceneManager.sceneUnloaded+=SceneUnloaded;SceneManager.activeSceneChanged+=ActiveChanged;dirty=true;}
-        void OnDisable(){SceneManager.sceneLoaded-=SceneLoaded;SceneManager.sceneUnloaded-=SceneUnloaded;SceneManager.activeSceneChanged-=ActiveChanged;Release();}
+        void OnDisable(){SceneManager.sceneLoaded-=SceneLoaded;SceneManager.sceneUnloaded-=SceneUnloaded;SceneManager.activeSceneChanged-=ActiveChanged;discovery=null;Release();}
         void OnDestroy(){if(instance==this)instance=null;}
         void SceneLoaded(Scene scene,LoadSceneMode mode){dirty=true;}
         void SceneUnloaded(Scene scene){dirty=true;if(!manager||!manager.gameObject.scene.isLoaded)Release();}
@@ -54,19 +56,51 @@ namespace ProjectSpark.UniversalVFX.Native {
                 if(!Valid(item))continue;global=item;gc++;if(item.gameObject.scene==preferred){local=item;lc++;}}
             return lc==1?local:lc>1?null:gc==1?global:null;
         }
-        void LateUpdate(){if(!dirty&&Time.unscaledTime<next)return;dirty=false;next=Time.unscaledTime+Mathf.Clamp(settings.discoveryInterval,.5f,5f);Discover();}
+        void LateUpdate()
+        {
+            if (dirty || discovery == null && Time.unscaledTime >= next)
+            {
+                // Bind immediately when a scene or layout changes. Refresh late
+                // optional owners across frames while leaving current listeners active.
+                discovery = Discover(!dirty && ownsBindings);
+                dirty = false;
+                next = Time.unscaledTime + Mathf.Clamp(settings.discoveryInterval, .5f, 5f);
+            }
+            if (discovery != null && !discovery.MoveNext()) discovery = null;
+        }
         void Report(string status){Status=status;if(lastStatus==status)return;lastStatus=status;Debug.Log("[Spark VFX V4] "+status,this);}
-        void Discover(){
-            if(!settings.enabledByDefault){Release();Report("Disabled by settings");return;}
+        IEnumerator Discover(bool spreadAcrossFrames){
+            if(!settings.enabledByDefault){Release();Report("Disabled by settings");yield break;}
             var candidate=Unique<LevelGamePlayManager>(SceneManager.GetActiveScene());
-            if(!candidate){Release();Report("No unique active gameplay manager; dormant");return;}
+            if(!candidate){Release();Report("No unique active gameplay manager; dormant");yield break;}
+            if (spreadAcrossFrames) yield return null;
             // Fresh-install mode does not compete with an existing configured V1–V3 service.
-            foreach(var existing in FindObjectsByType<SparkVFXNativeIntegration>(FindObjectsInactive.Exclude,FindObjectsSortMode.None))if(existing!=events&&Valid(existing)){Release();Report("Existing enabled native VFX integration owns gameplay; automatic host dormant");return;}
-            foreach(var existing in FindObjectsByType<SparkVFXNativeBridge>(FindObjectsInactive.Exclude,FindObjectsSortMode.None))if(Valid(existing)){Release();Report("Existing VFX bridge owns gameplay; automatic host dormant");return;}
+            foreach(var existing in FindObjectsByType<SparkVFXNativeIntegration>(FindObjectsInactive.Exclude,FindObjectsSortMode.None))if(existing!=events&&Valid(existing)){Release();Report("Existing enabled native VFX integration owns gameplay; automatic host dormant");yield break;}
+            if (spreadAcrossFrames) yield return null;
+            foreach(var existing in FindObjectsByType<SparkVFXNativeBridge>(FindObjectsInactive.Exclude,FindObjectsSortMode.None))if(Valid(existing)){Release();Report("Existing VFX bridge owns gameplay; automatic host dormant");yield break;}
+            if (spreadAcrossFrames) yield return null;
+            if (!Valid(candidate)) { dirty = true; yield break; }
             if(manager!=candidate){Release();manager=candidate;}
             var scene=manager.gameObject.scene;var circuit=Valid(manager.CircuitSystem)?manager.CircuitSystem:null;var solver=Valid(manager.ElectricalSolver)?manager.ElectricalSolver:null;
             var layoutLoader=Valid(manager.LayoutLoader)?manager.LayoutLoader:null;SetLoader(layoutLoader);
-            var selection=Unique<SparkSelectionController>(scene);var scanner=Unique<SparkScanSystem>(scene);var measure=Unique<SparkMeasurementSystem>(scene);var teaching=Unique<SparkVisualTeachingManager>(scene);var assistant=Unique<SparkAIUnifiedAssistant>(scene);var character=Unique<SparkCharacterAnimationController>(scene);var builder=Unique<SignalWireBuilder>(scene);var registry=Unique<SparkWireRegistry>(scene);
+            var selection=Unique<SparkSelectionController>(scene);
+            if (spreadAcrossFrames) yield return null;
+            var scanner=Unique<SparkScanSystem>(scene);
+            if (spreadAcrossFrames) yield return null;
+            var measure=Unique<SparkMeasurementSystem>(scene);
+            if (spreadAcrossFrames) yield return null;
+            var teaching=Unique<SparkVisualTeachingManager>(scene);
+            if (spreadAcrossFrames) yield return null;
+            var assistant=Unique<SparkAIUnifiedAssistant>(scene);
+            if (spreadAcrossFrames) yield return null;
+            var character=Unique<SparkCharacterAnimationController>(scene);
+            if (spreadAcrossFrames) yield return null;
+            var builder=Unique<SignalWireBuilder>(scene);
+            if (spreadAcrossFrames) yield return null;
+            var registry=Unique<SparkWireRegistry>(scene);
+            if (!Valid(candidate) || candidate.CircuitSystem != circuit && Valid(candidate.CircuitSystem) ||
+                candidate.ElectricalSolver != solver && Valid(candidate.ElectricalSolver))
+            { dirty = true; yield break; }
             bool change=!ownsBindings||events.levels!=manager||events.circuit!=circuit||events.solver!=solver||events.layouts!=layoutLoader||events.selection!=selection||events.scanner!=scanner||events.measurement!=measure||events.teaching!=teaching||events.assistant!=assistant||events.character!=character||events.wireBuilder!=builder;
             if(change){events.enabled=false;events.levels=manager;events.circuit=circuit;events.solver=solver;events.layouts=layoutLoader;events.selection=selection;events.scanner=scanner;events.measurement=measure;events.teaching=teaching;events.assistant=assistant;events.character=character;events.wireBuilder=builder;events.aiFeedback=settings.voiceFeedback;events.teachingFeedback=settings.screenFeedback;events.missionFeedback=settings.screenFeedback;events.measurementFeedback=settings.screenFeedback;events.burnFeedback=false;events.solverFailureFeedback=settings.screenFeedback;events.enabled=true;}
             if(wires.registry!=registry||wires.solver!=solver||wires.enabled!=(bool)(registry&&solver&&settings.fallbackWireFlow)){wires.enabled=false;wires.registry=registry;wires.solver=solver;wires.enableOverlay=settings.fallbackWireFlow;wires.enabled=registry&&solver&&settings.fallbackWireFlow;}

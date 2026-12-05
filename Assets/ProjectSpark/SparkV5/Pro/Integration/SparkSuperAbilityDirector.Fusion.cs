@@ -108,7 +108,7 @@ namespace ProjectSpark.SparkV5.Pro
             string blocked=atlas?MotionBlocker(child):OverlordBlocker(child);
             if(blocked.Length>0){FusionFinish(false,blocked);yield break;}
             fusionStep=atlas?"ORIGINAL HAND":"FLEET SURVEY";
-            string launch=atlas?MotionExecute(child, inspectWithClearance: true):OverlordExecute(child);
+            string launch=atlas?MotionExecute(child):OverlordExecute(child);
             if(!(atlas?motionRoutine!=null:OverlordActive)){FusionFinish(false,launch);yield break;}
             float deadline=Time.realtimeSinceStartup+(atlas?130f:40f);
             while(atlas?MotionBusy:OverlordActive){

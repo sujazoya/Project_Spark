@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using ProjectSpark.Gameplay;
+using ProjectSpark.FinalCharacter;
 using UnityEngine;
 using Mode = ProjectSpark.SparkV5.Pro.SparkEngineeringControlHub.OperatingMode;
 using Side = ProjectSpark.SparkV5.Pro.SparkTelescopicArms.ManipulatorSide;
@@ -22,19 +23,27 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         private static IEnumerable<Batch> RecoveredBodyBatches()
         {
             yield return new Batch("original-rig-preflight", "Four authored LOD and original-hand rig preflight", Mode.Manual, "native",
-                "", VerifyOriginalRig, BodyFixture, ArmRuntime, "Assets/ProjectSpark/SparkV5/Pro/Runtime/SparkProCharacter.cs");
+                "", VerifyOriginalRig, BodyFixture, ArmRuntime, "Assets/ProjectSpark/SparkV5/Pro/Runtime/SparkProCharacter.cs",
+                "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalRig.cs",
+                "Assets/ProjectSpark/FinalCharacter/Generated/FaceSurface.asset",
+                "Assets/ProjectSpark/FinalCharacter/Editor/SparkFinalReleaseGate.cs");
             yield return new Batch("flight-native-routes", "Native flight lifecycle through direct and OMEGA commands", Mode.Manual, "native",
                 "flight.up flight.selected flight.hover flight.down takeoff fly hover land", VerifyFlightRoutes, BodyFixture, ArmRuntime, FlightRuntime);
             yield return new Batch("warp-native-routes", "WARP ticket travel, hover and bookmark recovery", Mode.Auto, "native",
                 "warp_plan warp_portal warp_selected warp_bookmark warp_auto warp_hover warp_return warp_history",
                 VerifyWarpRoutes, BodyFixture, ArmRuntime, FlightRuntime, WarpRuntime);
-            yield return new Batch("original-arm-terminal", "Direct native original-hand terminal reach and safe withdrawal", Mode.Manual, "native",
-                "arm.range arm.right arm.retract arm.left", VerifyDirectArms,
-                BodyFixture, ArmRuntime, "SparkTelescopicArmCommands.cs");
             yield return new Batch("motion-pose-plan", "Original-hand physical pose ownership and guarded cancellation", Mode.Assisted, "native",
                 "motion_plan motion_status motion_cancel motion_history", VerifyMotionPlanAndCancel, BodyFixture, ArmRuntime, MotionRuntime);
             yield return new Batch("motion-single-hand", "Original-hand manual and automatic pose cycles", Mode.Auto, "native",
                 "motion_right motion_left motion_auto motion_dual", VerifyMotionCycles, BodyFixture, ArmRuntime, MotionRuntime);
+            yield return new Batch("atlas-completion", "FUSION ATLAS original-hand inspection and current diagnosis", Mode.Auto, "native",
+                "fusion_auto_reach", VerifyAtlasCompletion, BodyFixture, ArmRuntime, MotionRuntime, "SparkSuperAbilityDirector.Fusion.cs");
+            yield return new Batch("sentinel-physical", "SENTINEL native reviewed patrol ownership and moving cancellation", Mode.Assisted, "native",
+                "sentinel_physical_plan sentinel_physical_approve sentinel_physical_status sentinel_physical_cancel",
+                VerifyPhysicalPatrol, BodyFixture, ArmRuntime, FlightRuntime, "SparkSuperAbilityDirector.Sentinel.cs");
+            yield return new Batch("original-arm-terminal", "Direct native original-hand terminal reach and safe withdrawal", Mode.Manual, "native",
+                "arm.range arm.right arm.retract arm.left", VerifyDirectArms,
+                BodyFixture, ArmRuntime, "SparkTelescopicArmCommands.cs");
         }
 
         private static SparkTelescopicArms RequireOriginalArms(Session session)
@@ -66,8 +75,95 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             if (!arms.TryGetGripPosition(Side.Left, out var left) || !arms.TryGetGripPosition(Side.Right, out var right) ||
                 Vector3.Distance(left, right) < .025f)
                 throw new InvalidOperationException("Both separate original grip points must be available.");
+            var visible = character.GetComponent<SparkFinalRig>();
+            if (!visible || visible.nativeArms != arms || !visible.visualRoot || !visible.face || !visible.face.display ||
+                !visible.left.palmCalibrated || !visible.right.palmCalibrated ||
+                visible.left.wristDriver != character.ResolveOriginalAnchor("Wrist_L") ||
+                visible.right.wristDriver != character.ResolveOriginalAnchor("Wrist_R") ||
+                visible.visualRoot.GetComponentsInChildren<Transform>(true).Count(t => t.name is "Hand.L" or "Hand.R") != 2 ||
+                character.GetComponentsInChildren<ProjectSpark.FlyingRoboReplacement.SparkRobotVisualRig>(true).Length != 0)
+                throw new InvalidOperationException("The saved production visual must use both original native wrist drivers without a legacy visual branch.");
+            var faceMesh = visible.face.display.GetComponent<MeshFilter>();
+            if (!faceMesh || !faceMesh.sharedMesh || faceMesh.sharedMesh.vertexCount != 825)
+                throw new InvalidOperationException("The accepted curved visor was not present on the production character.");
+            bool legacyBuilderBlocked = false;
+            try { ProjectSpark.FinalCharacter.Editor.SparkFinalReleaseGate.RequireLegacyVisualBuilder(); }
+            catch (InvalidOperationException) { legacyBuilderBlocked = true; }
+            if (!legacyBuilderBlocked)
+                throw new InvalidOperationException("The saved final character did not lock legacy visual generation.");
             session.Log("PASS Four authored LOD rigs, both six-joint pairs, distinct original grips, native collision configuration and grounded arm rest.");
+            session.Log("PASS Both final visible hands use the original wrist drivers. Both palms are calibrated, the accepted visor is bound, and the legacy visual branch is absent.");
+            session.Log("PASS Legacy visual generation is locked for the saved production character.");
             return Task.CompletedTask;
+        }
+
+        private static async Task VerifyAtlasCompletion(Session session)
+        {
+            var arms = RequireOriginalArms(session);
+            SelectFixtureResistor(session);
+            var target = session.Executive.ActiveSelectionController.SelectedObject.transform;
+            var director = session.Director;
+            var previousCapture = Field<object>(director, "phoenixLast");
+            try
+            {
+                session.Probe("omega.fusion_auto_reach", "automatic ATLAS owns the original-hand inspection sequence", reply =>
+                    (Field<bool>(director, "FusionBusy") && Field<string>(director, "fusionName") == "ATLAS", reply));
+                if (!await Until(() => arms.IsActive, 16) || !await Until(() => !Field<bool>(director, "FusionBusy"), 45))
+                    throw new InvalidOperationException("ATLAS did not run the original-hand inspection through completion.");
+                var capture = Field<object>(director, "phoenixLast");
+                if (!arms.AreOriginalArmsResting || !Has(Field<string>(director, "motionLast"), "VERIFIED POSE:") ||
+                    !Has(Field<string>(director, "fusionLast"), "COMPLETED:") || capture == null ||
+                    ReferenceEquals(capture, previousCapture) || Field<Transform>(capture, "Target") != target ||
+                    Field<int>(capture, "Numerical") <= 0)
+                    throw new InvalidOperationException("ATLAS did not verify original-hand rest and fresh selected-target diagnosis. " +
+                        Field<string>(director, "fusionLast"));
+                session.Log("PASS ATLAS completed collider-cleared reach, both original hands returned to rest, and PHOENIX captured fresh native diagnosis.");
+            }
+            finally { if (Field<bool>(director, "FusionBusy")) session.Send("omega.fusion_cancel"); }
+        }
+
+        private static async Task VerifyPhysicalPatrol(Session session)
+        {
+            var arms = RequireOriginalArms(session);
+            var flight = session.Executive.GetComponent<SparkV5FlightController>();
+            var director = session.Director;
+            if (!flight || flight.IsFlying) throw new InvalidOperationException("SENTINEL starts from the grounded native body.");
+            try
+            {
+                session.Send("flight.up");
+                if (!await Until(() => flight.IsFlying && !flight.IsMoving && flight.WarpIdle, 24))
+                    throw new InvalidOperationException("Native takeoff did not reach idle hover.");
+                Vector3 start = flight.transform.position;
+                int previousTicket = flight.WarpTicket;
+                session.Probe("omega.sentinel_physical_plan", "binds a patrol preview to the active level while flight remains idle", reply =>
+                    (Field<object>(director, "sentinelPhysicalPlan") != null && flight.WarpTicket == previousTicket &&
+                        !Field<bool>(director, "SentinelPhysicalActive") && Has(reply, "PREVIEW ONLY"), reply));
+                session.Probe("omega.sentinel_physical_approve", "the explicit isolated patrol request consumes the preview and acquires native flight", reply =>
+                    (Field<bool>(director, "SentinelPhysicalActive") && Field<object>(director, "sentinelPhysicalPlan") == null, reply));
+                if (!await Until(() => flight.WarpOwns && flight.IsMoving &&
+                    Vector3.Distance(flight.transform.position, start) > .001f, 12))
+                    throw new InvalidOperationException("SENTINEL never moved with an owned native flight ticket.");
+                int ticket = flight.WarpTicket;
+                session.Probe("omega.sentinel_physical_status", "reports the actual moving native flight ticket and its arrival-pending state", reply =>
+                    (ticket != previousTicket && Field<int>(director, "sentinelPhysicalTicket") == ticket &&
+                        Has(reply, "arrival pending") && Has(reply, flight.FlightStatus), reply));
+                Vector3 interrupted = flight.transform.position;
+                session.Probe("omega.sentinel_physical_cancel", "releases the owned flight ticket without claiming arrival or landing", reply =>
+                    (!Field<bool>(director, "SentinelPhysicalActive") && !flight.WarpOwns && !flight.WarpCompleted(ticket) &&
+                        flight.IsFlying && Has(reply, "CANCELLED:"), reply));
+                await Task.Delay(750);
+                if (flight.WarpTicket != ticket || flight.IsMoving || Vector3.Distance(interrupted, flight.transform.position) > .025f ||
+                    !arms.AreOriginalArmsResting)
+                    throw new InvalidOperationException("The interrupted patrol resumed or failed to hold stable hover.");
+            }
+            finally
+            {
+                if (Field<bool>(director, "SentinelPhysicalActive")) session.Send("omega.sentinel_physical_cancel");
+                if (flight.IsFlying) session.Send("flight.down");
+                if (!await Until(() => !flight.IsFlying && !flight.IsMoving, 30))
+                    session.Log("FAIL Native patrol cleanup could not verify ground. End the isolated replay before other motion tests.");
+            }
+            if (flight.IsFlying || flight.IsMoving) throw new InvalidOperationException("Native patrol recovery did not verify ground.");
         }
 
         private static async Task VerifyDirectArms(Session session)
@@ -122,7 +218,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             var selection = session.Executive.ActiveSelectionController;
             var candidate = layout.GetComponentsInChildren<SparkTerminal>()
                 .OrderBy(item => Vector3.Distance(item.transform.position, arms.transform.position)).FirstOrDefault(item =>
-                    arms.CanReachPoint(item.transform.position, Side.Right) && arms.CanReachPoint(item.transform.position, Side.Left) &&
+                    arms.TryGetInspectionPoint(item.transform, Side.Right, out _) && arms.TryGetInspectionPoint(item.transform, Side.Left, out _) &&
                     selection.SelectLayoutTarget(layout, item) && selection.SelectedObject.transform == item.transform);
             if (!candidate) throw new InvalidOperationException("No authored terminal is reachable by both original hands.");
         }
@@ -169,7 +265,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                         !Has(Field<string>(director, "motionLast"), "VERIFIED POSE:") ||
                         route == "dual" && (!Has(Field<string>(director, "motionLast"), "Right verified pose") ||
                             !Has(Field<string>(director, "motionLast"), "Left verified pose")))
-                        throw new InvalidOperationException("Original-hand cycle " + route + " did not verify contact and rest. " +
+                        throw new InvalidOperationException("Original-hand cycle " + route + " did not verify inspection pose and rest. " +
                             Field<string>(director, "motionLast"));
                 }
                 finally { if (Field<bool>(director, "MotionBusy")) session.Send("omega.motion_cancel"); }

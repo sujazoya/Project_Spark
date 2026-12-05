@@ -24,6 +24,7 @@ namespace ProjectSpark.FlyingRoboReplacement.Editor
         [MenuItem(Menu + "1 - AUTO BUILD AND STAGE EXISTING SPARK V5")]
         public static void BuildAndStage()
         {
+            ProjectSpark.FinalCharacter.Editor.SparkFinalReleaseGate.RequireLegacyVisualBuilder();
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             { Debug.LogError("[Flying Robo v4] Exit Play Mode first."); return; }
             var current = LocateSource();

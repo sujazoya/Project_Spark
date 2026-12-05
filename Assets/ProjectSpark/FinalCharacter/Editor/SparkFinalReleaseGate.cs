@@ -9,6 +9,17 @@ namespace ProjectSpark.FinalCharacter.Editor
 {
     public static class SparkFinalReleaseGate
     {
+        private const string ProductionScene = "Assets/My_Assets/_Project_Spark/Scenes/MainMenu/MainMenu.unity";
+        internal static bool IsFinalCharacterInstalled() => File.Exists(ProductionScene) &&
+            File.ReadLines(ProductionScene).Any(line => line.Trim() ==
+                "m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.FinalCharacter.SparkFinalRig");
+
+        internal static void RequireLegacyVisualBuilder()
+        {
+            if (IsFinalCharacterInstalled())
+                throw new InvalidOperationException("The final Spark character is installed. Legacy visual generation is retired for this project.");
+        }
+
         const string Report="Reports/Spark_Final_Character/R3_ReleaseApproval.txt";
         static readonly string[] Required={"rig and material appearance","both hands and fingers","segment deployment without popping","native wiring and removal","native object pickup rotate and placement","dual hand interactions","face and speech","cancellation and recovery","existing AI regression","Android-oriented Editor performance"};
         static string Fingerprint(){var files=Directory.GetFiles("Assets/ProjectSpark/FinalCharacter","*",SearchOption.AllDirectories).Where(p=>!p.Replace('\\','/').Contains("/Generated/")).OrderBy(p=>p,StringComparer.Ordinal);using(var sha=SHA256.Create()){var b=new StringBuilder();foreach(var p in files)b.Append(p.Replace('\\','/')).Append(':').Append(Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(p)))).Append('\n');var native="Assets/ProjectSpark/SparkV5/Pro/Integration/SparkNativeWireCinematic.cs";if(File.Exists(native))b.Append(Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(native))));return Convert.ToBase64String(sha.ComputeHash(Encoding.UTF8.GetBytes(b.ToString())));}}

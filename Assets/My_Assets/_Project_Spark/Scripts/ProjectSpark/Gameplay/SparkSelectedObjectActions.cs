@@ -1,5 +1,6 @@
 using ProjectSpark.Gameplay.Shelf;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace ProjectSpark.Gameplay
 {
@@ -11,13 +12,24 @@ namespace ProjectSpark.Gameplay
         private static float nextSearch;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Reset() { tools = null; selection = null; nextSearch = 0; }
+        private static void Reset()
+        {
+            SceneManager.activeSceneChanged -= OnSceneChanged;
+            SceneManager.activeSceneChanged += OnSceneChanged;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            ClearReferences();
+        }
+        private static void OnSceneChanged(Scene previous, Scene current) => ClearReferences();
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => ClearReferences();
+        private static void ClearReferences() { tools = null; selection = null; nextSearch = 0; }
         private static void Resolve()
         {
-            if (Time.unscaledTime < nextSearch && tools != null && selection != null) return;
+            if ((tools && tools.isActiveAndEnabled && selection && selection.isActiveAndEnabled) ||
+                Time.unscaledTime < nextSearch) return;
             nextSearch = Time.unscaledTime + .25f;
-            tools = Object.FindFirstObjectByType<SparkToolController>();
-            selection = Object.FindFirstObjectByType<SparkSelectionController>();
+            if (!tools || !tools.isActiveAndEnabled) tools = Object.FindFirstObjectByType<SparkToolController>();
+            if (!selection || !selection.isActiveAndEnabled) selection = Object.FindFirstObjectByType<SparkSelectionController>();
         }
         public static bool SelectToolEnabled
         {

@@ -22,8 +22,17 @@ namespace ProjectSpark.FinalCharacter
         public bool ShowcaseCompleted { get; private set; }
         public bool LeverVerified { get; private set; }
         public bool LeverRunning => leverSequence != null;
+        public bool SharedRunning => sharedSequence != null;
+        public bool SharedBothHolding { get; private set; }
+        public bool SharedPassed { get; private set; }
+        public Transform SharedItem => sharedItem ? sharedItem.transform : null;
         private Coroutine sequence;
         private Coroutine leverSequence;
+        private Coroutine sharedSequence;
+        private Rigidbody sharedItem;
+        private SparkSmartMove sharedMotion;
+        private Transform sharedFocus, priorSharedFocus;
+        private GameObject sharedStation;
         private bool greetingOwned;
         private Transform cameraTarget;
         private int nextView;
@@ -52,7 +61,7 @@ namespace ProjectSpark.FinalCharacter
 
         public bool Play()
         {
-            if (!rig || !rig.character || rig.character.WarningActive || Running || LeverRunning ||
+            if (!rig || !rig.character || rig.character.WarningActive || Running || LeverRunning || SharedRunning ||
                 leftContact && leftContact.Running || rightContact && rightContact.Running ||
                 rig.NativeOwnsArm(false) || rig.NativeOwnsArm(true)) return false;
             ShowcaseCompleted = false;
@@ -74,6 +83,11 @@ namespace ProjectSpark.FinalCharacter
             sequence = null;
             if (leverSequence != null) StopCoroutine(leverSequence);
             leverSequence = null;
+            if (SharedRunning)
+            {
+                StopCoroutine(sharedSequence);
+                FinishShared(false, "Shared transfer cancelled");
+            }
             if (leftContact) leftContact.Cancel();
             if (rightContact) rightContact.Cancel();
             SetPaused(false);
@@ -90,7 +104,7 @@ namespace ProjectSpark.FinalCharacter
 
         public bool StartContact(bool left)
         {
-            if (Running || LeverRunning || !rig) return false;
+            if (Running || LeverRunning || SharedRunning || !rig) return false;
             var fixture = left ? leftContact : rightContact;
             if (!fixture || !fixture.Begin()) return false;
             Status = left ? "Left hand contact fixture" : "Right hand contact fixture";
@@ -100,7 +114,7 @@ namespace ProjectSpark.FinalCharacter
 
         public bool StartDualContact()
         {
-            if (Running || LeverRunning || !leftContact || !rightContact || leftContact.left == rightContact.left ||
+            if (Running || LeverRunning || SharedRunning || !leftContact || !rightContact || leftContact.left == rightContact.left ||
                 leftContact.item == rightContact.item || leftContact.Running || rightContact.Running) return false;
             if (!leftContact.Begin()) return false;
             if (!rightContact.Begin())
@@ -113,9 +127,255 @@ namespace ProjectSpark.FinalCharacter
             return true;
         }
 
+        public bool StartSharedContact()
+        {
+            if (Running || LeverRunning || SharedRunning || !rig || !rig.character || rig.manualPreview || rig.character.WarningActive ||
+                rig.NativeOwnsArm(true) || rig.NativeOwnsArm(false) || !leftContact || !rightContact ||
+                leftContact.Running || rightContact.Running || !leftContact.item || !rightContact.item) return false;
+
+            if (sharedStation) Destroy(sharedStation);
+            SharedPassed = SharedBothHolding = false;
+            Vector3 up = rig.visualRoot.up;
+            Vector3 front = rig.face.display.transform.forward;
+            Vector3 left = leftContact.item.position + up * .105f + front * .055f;
+            Vector3 right = rightContact.item.position + up * .105f + front * .055f;
+            sharedStation = new GameObject("Shared contact station");
+            sharedStation.transform.SetParent(transform, false);
+            var module = new GameObject("Shared insulated training module");
+            module.transform.SetParent(sharedStation.transform, false);
+            module.transform.SetPositionAndRotation((left + right) * .5f, Quaternion.LookRotation(front, up));
+            float span = Vector3.Distance(left, right);
+            var barBounds = new Vector3(span, .035f, .065f);
+            module.AddComponent<BoxCollider>().size = barBounds;
+            var bar = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            bar.name = "Insulated crossbar";
+            bar.transform.SetParent(module.transform, false);
+            bar.transform.localScale = barBounds;
+            Destroy(bar.GetComponent<Collider>());
+            bar.GetComponent<Renderer>().sharedMaterial = leftContact.item.GetComponent<Renderer>().sharedMaterial;
+            foreach (float side in new[] { -.042f, .042f })
+            {
+                var foot = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                foot.name = "Docking foot";
+                foot.transform.SetParent(module.transform, false);
+                foot.transform.localPosition = new Vector3(side, -.025f, 0f);
+                foot.transform.localScale = new Vector3(.028f, .014f, .048f);
+                foot.GetComponent<Renderer>().sharedMaterial = bar.GetComponent<Renderer>().sharedMaterial;
+            }
+            sharedItem = module.AddComponent<Rigidbody>();
+            sharedItem.isKinematic = true;
+            sharedItem.useGravity = false;
+            sharedItem.interpolation = RigidbodyInterpolation.Interpolate;
+            sharedMotion = module.AddComponent<SparkSmartMove>();
+            var handles = new[] { AddHandle(leftContact.item.transform, left), AddHandle(rightContact.item.transform, right) };
+            Vector3 landing = sharedItem.position + front * .23f + up * .045f;
+            AddStand("Pickup support", sharedItem.position);
+            AddStand("Placement support", landing);
+            if (!sharedMotion.TryAcquireHandMotion(this))
+            {
+                Destroy(sharedStation);
+                return false;
+            }
+            View(0);
+            priorSharedFocus = rig.character.FocusTarget;
+            sharedFocus = module.transform;
+            rig.character.FocusOn(sharedFocus);
+            sharedSequence = StartCoroutine(TransferShared(handles, landing));
+            return true;
+
+            Collider AddHandle(Transform authored, Vector3 position)
+            {
+                var handle = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                handle.name = "Original-hand grip surface";
+                handle.transform.SetPositionAndRotation(position, authored.rotation);
+                handle.transform.localScale = authored.lossyScale;
+                handle.transform.SetParent(module.transform, true);
+                handle.GetComponent<Renderer>().sharedMaterial = authored.GetComponent<Renderer>().sharedMaterial;
+                return handle.GetComponent<Collider>();
+            }
+
+            void AddStand(string name, Vector3 position)
+            {
+                const float height = .07f;
+                var stand = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                stand.name = name;
+                stand.transform.SetParent(sharedStation.transform, false);
+                stand.transform.SetPositionAndRotation(position - up * (.034f + height * .5f), module.transform.rotation);
+                stand.transform.localScale = new Vector3(.15f, height, .12f);
+                stand.GetComponent<Renderer>().sharedMaterial = transform.Find("Right loading stand") is Transform loading &&
+                    loading.TryGetComponent(out Renderer surface)
+                    ? surface.sharedMaterial : bar.GetComponent<Renderer>().sharedMaterial;
+            }
+        }
+
+        private IEnumerator TransferShared(Collider[] handles, Vector3 destination)
+        {
+            var arms = new[] { rig.left, rig.right };
+            Vector3 up = rig.visualRoot.up;
+            Vector3 start = sharedItem.position;
+            Quaternion startRotation = sharedItem.rotation;
+            var rotations = new[] { arms[0].hand.rotation, arms[1].hand.rotation };
+            var wristPositions = new Vector3[2];
+            var wristRotations = new Quaternion[2];
+            Quaternion endRotation = Quaternion.AngleAxis(12f, up) * startRotation;
+            const float fitTolerance = .011f;
+            float stable = 0f, elapsed = 0f;
+            float physicsStep = -1f;
+            int stage = 0, carryLeg = 0;
+            var waypoints = new[] { start + up * .08f, destination + up * .08f, destination };
+            rig.PreviewPose(true, SparkFinalRig.HandPose.Open);
+            rig.PreviewPose(false, SparkFinalRig.HandPose.Open);
+            yield return Wait(.22f);
+            while (sharedItem && rig && rig.character && !rig.character.WarningActive &&
+                   !rig.NativeOwnsArm(true) && !rig.NativeOwnsArm(false))
+            {
+                yield return null;
+                if (Paused) continue;
+                float step = Mathf.Min(Time.unscaledDeltaTime, .05f);
+                elapsed += step;
+                if (elapsed > (stage == 3 ? 22f : 12f))
+                {
+                    FinishShared(false, $"Shared transfer timed out at {Status}, leg {carryLeg + 1}, " +
+                        $"module {sharedItem.position:F3}. {ContactDetails(0)}; {ContactDetails(1)}");
+                    yield break;
+                }
+                for (int i = 0; i < arms.Length; i++)
+                {
+                    var arm = arms[i];
+                    Vector3 offset = Quaternion.Inverse(arm.hand.rotation) * (Mid(arm) - arm.hand.position);
+                    Vector3 goal = handles[i].bounds.center;
+                    Quaternion wrist = rotations[i];
+                    if (stage is 0 or 5) goal += up * .07f;
+                    if (stage == 4 && i == 0) goal += up * .06f;
+                    if (stage >= 3) wrist = sharedItem.rotation * Quaternion.Inverse(startRotation) * wrist;
+                    // In custody, maintain each hand's actual contact frame on the single rigidbody.
+                    if (stage == 3 || stage == 4 && i == 1)
+                        rig.SetManualTarget(i == 0, sharedItem.position + sharedItem.rotation * wristPositions[i],
+                            sharedItem.rotation * wristRotations[i]);
+                    else rig.SetManualTarget(i == 0, goal - wrist * offset, wrist);
+                    if (stage is 2 or 3 || stage == 4 && i == 1)
+                        SparkFinalSurfaceGrip.FitManual(arm, handles[i], step: .02f, surfaceClearance: .003f);
+                }
+
+                bool bothAligned = InPlace(0) && InPlace(1);
+                bool leftContact = stage >= 2 && SparkFinalSurfaceGrip.Measure(arms[0], handles[0], fitTolerance).valid;
+                bool rightContact = stage >= 2 && SparkFinalSurfaceGrip.Measure(arms[1], handles[1], fitTolerance).valid;
+                SharedBothHolding = stage is 2 or 3 && leftContact && rightContact;
+                switch (stage)
+                {
+                    case 0:
+                        Status = "Preparing both grips";
+                        if (InPlace(0, .07f) && InPlace(1, .07f)) Next();
+                        break;
+                    case 1:
+                        Status = "Aligning both hands to one module";
+                        if (bothAligned)
+                        {
+                            rig.PreviewPose(true, SparkFinalRig.HandPose.Pinch);
+                            rig.PreviewPose(false, SparkFinalRig.HandPose.Pinch);
+                            Next();
+                        }
+                        break;
+                    case 2:
+                        Status = "Verifying both opposing grips";
+                        stable = SharedBothHolding && bothAligned ? stable + step : 0f;
+                        if (stable > .18f)
+                        {
+                            Quaternion inverse = Quaternion.Inverse(sharedItem.rotation);
+                            for (int i = 0; i < arms.Length; i++)
+                            {
+                                wristPositions[i] = inverse * (arms[i].hand.position - sharedItem.position);
+                                wristRotations[i] = inverse * arms[i].hand.rotation;
+                                foreach (var joint in arms[i].joints)
+                                {
+                                    if (joint.limit <= 0f) continue;
+                                    Quaternion opened = joint.ManualRotation(0f);
+                                    joint.manualCurl = Mathf.Clamp01(Quaternion.Angle(opened, joint.visual.localRotation) / joint.limit);
+                                }
+                            }
+                            Next();
+                        }
+                        break;
+                    case 3:
+                        Status = "Both hands moving and rotating one module";
+                        if (!SharedBothHolding || arms[0].clearanceBlocked || arms[1].clearanceBlocked ||
+                            physicsStep == Time.fixedTime) break;
+                        physicsStep = Time.fixedTime;
+                        Vector3 waypoint = waypoints[carryLeg];
+                        Quaternion waypointRotation = carryLeg == 0 ? startRotation : endRotation;
+                        Vector3 next = Vector3.MoveTowards(sharedItem.position, waypoint, .045f * Time.fixedDeltaTime);
+                        Quaternion turn = Quaternion.RotateTowards(sharedItem.rotation, waypointRotation, 5f * Time.fixedDeltaTime);
+                        if (!sharedMotion.MoveWithHand(this, next, turn, null, out var obstruction))
+                        {
+                            FinishShared(false, $"Shared transfer blocked by {(obstruction ? obstruction.name : "native movement")} " +
+                                $"on leg {carryLeg + 1} at {sharedItem.position:F3}");
+                            yield break;
+                        }
+                        if (Vector3.Distance(sharedItem.position, waypoint) <= .004f && Quaternion.Angle(sharedItem.rotation, waypointRotation) < 1.2f)
+                        {
+                            if (carryLeg + 1 < waypoints.Length) carryLeg++;
+                            else
+                            {
+                                rig.PreviewPose(true, SparkFinalRig.HandPose.Open);
+                                Next();
+                            }
+                        }
+                        break;
+                    case 4:
+                        Status = "Right hand supports the module during left release";
+                        stable = rightContact && !leftContact ? stable + step : 0f;
+                        if (stable > .25f)
+                        {
+                            rig.PreviewPose(false, SparkFinalRig.HandPose.Open);
+                            Next();
+                        }
+                        break;
+                    case 5:
+                        Status = "Both hands withdrawing from the placed module";
+                        if (InPlace(0, .07f) && InPlace(1, .07f))
+                        {
+                            FinishShared(true, "Two hands moved one module and released it in order");
+                            yield break;
+                        }
+                        break;
+                }
+            }
+            FinishShared(false, "Shared transfer interrupted by the native character state");
+
+            bool InPlace(int i, float verticalOffset = 0f) => !arms[i].clearanceBlocked && !arms[i].capacityExceeded &&
+                Vector3.Distance(Mid(arms[i]), handles[i].bounds.center + up * verticalOffset) <= fitTolerance;
+            string ContactDetails(int i)
+            {
+                var contact = SparkFinalSurfaceGrip.Measure(arms[i], handles[i], fitTolerance);
+                return $"{arms[i].side} gaps {contact.indexGap:F3}/{contact.thumbGap:F3}, " +
+                    $"penetration {contact.indexPenetration:F3}/{contact.thumbPenetration:F3}, opposed {contact.opposed}, " +
+                    $"clearance blocked {arms[i].clearanceBlocked}";
+            }
+            static Vector3 Mid(SparkFinalRig.Arm arm) => Vector3.Lerp(arm.indexTip.position, arm.thumbTip.position, .5f);
+            void Next() { stage++; elapsed = stable = 0f; }
+        }
+
+        private void FinishShared(bool passed, string reason)
+        {
+            if (sharedMotion)
+            {
+                if (sharedItem) sharedMotion.MoveWithHand(this, sharedItem.position, sharedItem.rotation, null, out _);
+                sharedMotion.ReleaseHandMotion(this);
+            }
+            if (rig)
+            {
+                rig.ResetManual();
+                if (rig.character && rig.character.FocusTarget == sharedFocus) rig.character.FocusOn(priorSharedFocus);
+            }
+            sharedSequence = null;
+            SharedBothHolding = false;
+            SharedPassed = passed;
+            Status = reason;
+        }
+
         public bool TestLever()
         {
-            if (Running || LeverRunning || leftContact && leftContact.Running || rightContact && rightContact.Running ||
+            if (Running || LeverRunning || SharedRunning || leftContact && leftContact.Running || rightContact && rightContact.Running ||
                 !CanOperateLever() || !isolatedLever.TryGetPressPoint(out var point)) return false;
             LeverVerified = false;
             leverSequence = StartCoroutine(OperateLever(point));
@@ -276,7 +536,7 @@ namespace ProjectSpark.FinalCharacter
         private void OnGUI()
         {
             if (!showControls) return;
-            GUILayout.BeginArea(new Rect(16, 16, 370, 260), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(16, 16, 370, 286), GUI.skin.box);
             GUILayout.Label("Spark Animation Laboratory");
             GUILayout.Label(Status);
             GUILayout.BeginHorizontal();
@@ -293,7 +553,10 @@ namespace ProjectSpark.FinalCharacter
             if (GUILayout.Button("Test right contact")) StartContact(false);
             GUILayout.EndHorizontal();
             if (isolatedLever && GUILayout.Button("Test native switch")) TestLever();
-            if (GUILayout.Button("Test both hands simultaneously")) StartDualContact();
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Separate objects")) StartDualContact();
+            if (GUILayout.Button("Shared module")) StartSharedContact();
+            GUILayout.EndHorizontal();
             if (leftContact) GUILayout.Label($"Left {leftContact.State} · {leftContact.Result}");
             if (rightContact) GUILayout.Label($"Right {rightContact.State} · {rightContact.Result}");
             GUILayout.EndArea();

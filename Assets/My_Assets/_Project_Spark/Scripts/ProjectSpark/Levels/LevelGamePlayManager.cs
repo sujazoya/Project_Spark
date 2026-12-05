@@ -1043,7 +1043,8 @@ if (debugLogging && verboseLogging)
 // EXISTING CODE — DO NOT CHANGE
 // ============================================================
 
-LogVerbose(
+if (debugLogging && verboseLogging)
+    LogVerbose(
     $"EVALUATION | " +
                     $"Status={evaluation.Status} | " +
                     $"Reason={evaluation.FailureReason} | " +
