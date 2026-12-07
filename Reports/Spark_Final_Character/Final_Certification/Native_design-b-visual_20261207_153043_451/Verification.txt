@@ -1,0 +1,39 @@
+Requested isolated gameplay replay of design-b-visual
+Saved MainMenu gameplay replay · design-b-visual
+DESIGN B | Reports/Spark_Final_Character/DesignB_Final\PlayMode_20261207_153104_926
+PASS Six original pivots and two exclusive V5 moving link pools. Reach setting 6.000 m. Moving renderers L/R 64/64.
+LOD audit: 4 original model roots; 4 bound rig groups.
+LOD | LOD0 | active False | instance 2141406
+LOD | LOD1 | active False | instance 2141360
+LOD | LOD2 | active False | instance 2143392
+LOD | LOD3 | active False | instance 2142858
+Signed fold diagnostics enabled on both live sleeves for this replay.
+Orthographic thickness | rest | Design B sleeve L | maximum opposite-ring chord 112.8 mm.
+Orthographic thickness | rest | Design B sleeve R | maximum opposite-ring chord 112.8 mm.
+PASS Renderer fallback and reacquisition preserved both original link pools.
+PASS left short: native contact True, reach 0.458 m, Reach available
+Orthographic thickness | left short | Design B sleeve L | maximum opposite-ring chord 116.5 mm.
+PASS right medium: native contact True, reach 0.643 m, Reach available
+Orthographic thickness | right medium | Design B sleeve R | maximum opposite-ring chord 109.1 mm.
+PASS left upward: native contact True, reach 0.905 m, Reach available
+Orthographic thickness | left upward | Design B sleeve L | maximum opposite-ring chord 109.1 mm.
+PASS right full-reach attempt: native contact True, reach 5.504 m, Reach available
+Orthographic thickness | right full-reach attempt | Design B sleeve R | maximum opposite-ring chord 116.5 mm.
+PASS The fixed maximum-reach camera framed the original shoulder and wrist together.
+PASS the left and right chains start at their original, fixed shoulder collars.
+Native cooperative fixture at (-0.469, 1.331, 1.080); grip spacing 0.450 m; destination (-0.469, 1.331, 0.910).
+PASS mid-lift cancellation returned the same native rigidbody to pickup and retracted both original hands.
+PASS both shoulder seams stayed attached over 154 native motion samples. Maximum seam gap 0.00000 m. Maximum link-length error 0.000000 m.
+Circuit topology revision 2 → 2; connection IDs preserved True; official objective count 2 → 2; checkpoint preserved True.
+PASS two original arms lifted the same collision-owned rigidbody, carried it, rotated it 14 degrees, placed it within 3 mm and transferred support to the right hand.
+PASS the right hand stabilized the placed item while the left reached and withdrew from an independent native inspection target.
+PASS native object ownership released, original arms resting, circuit topology and player checkpoint preserved.
+Native stock Register_Slot_L_TOP: 1 matching stored items, 1 original-hand surfaces. Opening occupant Capacitor_1_kΩ, installed Capacitor_1_kΩ.
+Native stock Capacitor_Slot_01: 0 matching stored items, 0 original-hand surfaces. Opening occupant Capacitor_1000uF_16V, installed Capacitor_1000uF_16V.
+PASS FORGE rejected execution before preview without a native operation revision change.
+PASS wire.approved | the canonical Live command started the exact revision-bound plan in the isolated review fixture.
+FAIL System.InvalidOperationException: The fixed wiring camera clipped an authored terminal.
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.VerifyDesignB (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, System.Action`1[T] log, System.Boolean fixedShots) [0x01b24] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.DesignB.cs:254 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.StateChanged (UnityEditor.PlayModeStateChange state) [0x0044f] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:316 
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

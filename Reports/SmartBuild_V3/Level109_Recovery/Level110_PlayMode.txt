@@ -1,0 +1,82 @@
+VOLTAGE DOMINION / PWR18-EDU-1 / Unity 6000.3.19f1
+PASS Generated campaign prefab and bindings resolve
+PASS Model protection bench observes UVP, OVP, OCP and thermal cutoff
+PASS MainMenu owns the campaign manager and level loader
+PASS Start Level 110 through normal campaign manager
+PASS Empty board starts with zero credited assembly, routing, vias and power
+PASS Board fits the live worktable at 10.13 × 7.51 scene units within 15.79 × 8.54
+PASS Assembled visual reference gives no objective credit
+PASS Wrong shelf part rejected
+PASS Wrong orientation rejected
+PASS Fitting alone gives no solder credit
+PASS First component solder changes native contact state
+PASS Restart through campaign manager
+PASS Saved assembly restores without live certificates
+PASS 130 source parts have real closed solder contacts
+PASS Service cooling hardware mounts after assembly
+PASS Manager confirms 1/6
+PASS First route plates its native barrel before routing
+PASS Native wire gesture resolves both projected pads and commits the segment
+PASS Commissioning jumper closes through native wiring
+PASS All 172 graph wires and 56 actual barrel switches are present
+Native branch reading, solve=True: INPUT_POWER_GROUND=11.9996 V, CPU_VRM_POWER_STAGES=11.9996 V, VOLTAGE_FEEDBACK_CURRENT_SENSE=11.9996 V, CPU_DDR4_POWER=11.9996 V, SEQUENCING_MONITORING=11.9996 V, DIAGNOSTICS_CALIBRATION=11.9996 V, PROTECTION_SAFETY=11.9996 V
+PASS Manager confirms 2/6
+PASS Bench input applies through the verified graph
+PASS Independent VCORE and current probes calibrate
+PASS Load step capture starts
+PASS Measured transient, current sharing, ripple and efficiency pass
+PASS Manager confirms 3/6
+PASS Oscilloscope retains measured sub-display-interval transient peaks and dips
+PASS Fault F1 changes the model
+PASS Unmeasured fault cannot authorize repair
+PASS Load step capture starts
+PASS Seeded fault is detectable in the measured load step
+PASS Powered ESR measurement rejected
+PASS Instrument evidence confirms F1
+PASS Wrong footprint cannot clear the fault
+PASS Correct replacement changes the electrical model
+PASS Bench input applies through the verified graph
+PASS Independent VCORE and current probes calibrate
+PASS Load step capture starts
+PASS Measured transient, current sharing, ripple and efficiency pass
+PASS Fault F2 changes the model
+PASS Unmeasured fault cannot authorize repair
+PASS Load step capture starts
+PASS Seeded fault is detectable in the measured load step
+PASS Instrument evidence confirms F2
+PASS Energized rework rejected
+PASS Wrong footprint cannot clear the fault
+PASS Correct replacement changes the electrical model
+PASS Bench input applies through the verified graph
+PASS Independent VCORE and current probes calibrate
+PASS Load step capture starts
+PASS Measured transient, current sharing, ripple and efficiency pass
+PASS Fault F3 changes the model
+PASS Unmeasured fault cannot authorize repair
+PASS Load step capture starts
+PASS Seeded fault is detectable in the measured load step
+PASS Instrument evidence confirms F3
+PASS Energized rework rejected
+PASS Wrong footprint cannot clear the fault
+PASS Correct replacement changes the electrical model
+PASS Bench input applies through the verified graph
+PASS Independent VCORE and current probes calibrate
+PASS Load step capture starts
+PASS Measured transient, current sharing, ripple and efficiency pass
+PASS Manager confirms 4/6
+PASS Operator validates the four protection cases
+PASS Load step capture starts
+PASS Measured transient, current sharing, ripple and efficiency pass
+PASS Manager confirms 5/6
+PASS W173 opens native edge and independently opens workload path
+PASS Reset rejected while W173 is open
+PASS Reconnect alone cannot reset safety
+PASS Load step capture starts
+PASS Measured transient, current sharing, ripple and efficiency pass
+PASS Fresh evidence permits a separate reset and closes the native interlock
+PASS Load step capture starts
+PASS Measured transient, current sharing, ripple and efficiency pass
+PASS Manager confirms 6/6
+PASS Authoritative live manager completed Level 110
+COMPLETE. Live LevelGamePlayManager confirmed 6/6.
+Returned to Edit Mode.

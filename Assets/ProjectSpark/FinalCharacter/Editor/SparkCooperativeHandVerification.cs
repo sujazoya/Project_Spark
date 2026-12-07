@@ -15,7 +15,8 @@ namespace ProjectSpark.FinalCharacter.Editor
 {
     internal static class SparkCooperativeHandVerification
     {
-        internal static async Task Run(SparkProExecutive executive, string directory, Action<string> log)
+        internal static async Task Run(SparkProExecutive executive, string directory, Action<string> log,
+            Material carrierMaterial = null, Action<Vector3> captureGrip = null)
         {
             var manager = executive.ActiveLevelManager;
             var rig = executive.GetComponent<SparkFinalRig>();
@@ -65,7 +66,7 @@ namespace ProjectSpark.FinalCharacter.Editor
                 var mover = item.AddComponent<SparkSmartMove>();
                 var left = Handle("Left grip", -side);
                 var right = Handle("Right grip", side);
-                AddVisual(item.transform, bodyShape.size);
+                AddVisual(item.transform, bodyShape.size, carrierMaterial);
                 var desired = new Pose(center + forward * .17f, Quaternion.AngleAxis(14f, Vector3.up) * rotation);
                 var support = Child("Placement support", desired.position - Vector3.up * .051f, desired.rotation).AddComponent<BoxCollider>();
                 support.size = new Vector3(span + .08f, .05f, .11f);
@@ -104,12 +105,17 @@ namespace ProjectSpark.FinalCharacter.Editor
                         await Until(() => !arms.OwnsPose(Side.Left));
                     }
                 });
-                bool carried = false;
+                bool carried = false, gripCaptured = false;
                 int motionFrames = 0;
                 float maximumSeamGap = 0f, maximumLinkError = 0f;
                 while (!transfer.IsCompleted)
                 {
                     carried |= operation.BothHolding && body.position.y > center.y + .045f;
+                    if (carried && !gripCaptured && captureGrip != null)
+                    {
+                        gripCaptured = true;
+                        captureGrip(body.position);
+                    }
                     CheckChain(rig.left);
                     CheckChain(rig.right);
                     motionFrames++;
@@ -182,11 +188,12 @@ namespace ProjectSpark.FinalCharacter.Editor
             }
         }
 
-        private static void AddVisual(Transform parent, Vector3 size)
+        private static void AddVisual(Transform parent, Vector3 size, Material material = null)
         {
             var mesh = GameObject.CreatePrimitive(PrimitiveType.Cube);
             mesh.transform.SetParent(parent, false);
             mesh.transform.localScale = size;
+            if (material) mesh.GetComponent<MeshRenderer>().sharedMaterial = material;
             var collider = mesh.GetComponent<Collider>();
             collider.enabled = false;
             Object.Destroy(collider);

@@ -249,7 +249,7 @@ namespace ProjectSpark.SparkV5.Pro
             if(c=="prime clear"){PrimeReset();return primeLast;}
             if(c.StartsWith("prime goal ",StringComparison.Ordinal)){if(!PrimeGoal(c.Substring(11),Selected(),out var p,out var why))return why;primePlan=p;PrimeClearEvidence();primeLast="Goal mapped; review then start/run.";return PrimeReport(false);}
             if(c=="prime goal")return "Use prime goal diagnose, prime goal experiment, or prime goal design lowpass 1000.";
-            if(c.StartsWith("prime add ",StringComparison.Ordinal)){if(!PrimeStepParse(c.Substring(10),out var step))return "Unknown typed step; use prime plan.";var trial=new List<PrimeStep>(primePlan.Steps){step};if(!PrimeValidate(trial,false,out string why))return why;primePlan.Steps.Add(step);primePlan.Goal="custom";PrimeClearEvidence();primeLast="Plan edited.";return PrimeReport(false);}
+            if(c.StartsWith("prime add ",StringComparison.Ordinal)){if(!PrimeStepParse(c.Substring(10).Trim(),out var step))return "Unknown typed step; use prime plan.";var trial=new List<PrimeStep>(primePlan.Steps){step};if(!PrimeValidate(trial,false,out string why))return why;primePlan.Steps.Add(step);primePlan.Goal="custom";PrimeClearEvidence();primeLast="Plan edited.";return PrimeReport(false);}
             if(c=="prime add")return "Use prime add selected/survey/dna/design/verify/twin/variants/blueprint.";
             if(c=="prime remove"){if(primePlan.Steps.Count==0)return "No steps.";primePlan.Steps.RemoveAt(primePlan.Steps.Count-1);primePlan.Goal="custom";PrimeClearEvidence();return PrimeReport(false);}
             if(c is "prime start" or "prime run" or "prime next"){

@@ -16,6 +16,8 @@ namespace ProjectSpark.SparkV5.Pro
         readonly Queue<string> motionLog = new Queue<string>(12);
         SparkAdaptiveBodyOrchestrator motionBody;
         bool motionBodyResolved;
+        // Read-only presentation hint; no ownership or approval logic changes.
+        internal bool HasInspectionMotion => motionRoutine != null || motionRecovery;
         bool MotionBusy { get { if(motionRecovery && (!arms || arms.AreOriginalArmsResting || NativeBusy))motionRecovery=false; return motionRoutine != null || motionRecovery; } }
         bool MotionBodySafe { get { if(!motionBodyResolved){motionBody=GetComponent<SparkAdaptiveBodyOrchestrator>();motionBodyResolved=true;} return !motionBody || !motionBody.SupervisesMotion || (!motionBody.EmergencyLatched && !motionBody.WaitingForRecovery); } }
         static bool MotionCommand(string c) => c.StartsWith("motion ", StringComparison.Ordinal);
@@ -34,7 +36,19 @@ namespace ProjectSpark.SparkV5.Pro
             if (c == "motion assembly preview" || c == "motion assembly start")
                 return hub && (!arms || arms.AreOriginalArmsResting) && (!flight || (!flight.IsFlying && !flight.IsMoving)) ? "" : "Reviewed construction hub or resting body unavailable.";
             if (!MotionSafe || !arms.AreOriginalArmsResting) return "Requires bound, collision-configured, resting original hands and a grounded idle body.";
-            if (!Selected()) return "Select a supported object inside the active layout.";
+            if (!Selected())
+            {
+                var controller = executive.ActiveSelectionController;
+                var raw = controller ? controller.SelectedObject : null;
+                var manager = executive.ActiveLevelManager;
+                var loader = manager ? manager.LayoutLoader : null;
+                var layout = loader ? loader.ActiveLayout : null;
+                if (!controller) return "Selection controller unavailable for the active workbench.";
+                if (!layout) return "No active level layout. Load a campaign level first.";
+                if (!raw) return "No selected object. Select a component on the active circuit board, then retry.";
+                if (!raw.gameObject.activeInHierarchy) return "The selected object is inactive. Select a live component.";
+                return "Selected '" + raw.name + "' is not inside active layout '" + layout.name + "'. Select a component on that workbench.";
+            }
             if (c == "motion plan" || c == "motion right" || c == "motion left" || c == "motion auto" || c == "motion dual") return "";
             return "Unknown motion command.";
         }

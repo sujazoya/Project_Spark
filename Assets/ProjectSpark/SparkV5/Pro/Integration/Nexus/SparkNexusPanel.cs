@@ -477,6 +477,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         public bool Visible => window && window.activeInHierarchy;
         public SparkProExecutive BoundExecutive => executive;
+        internal SparkNexusWorkflow Workflow => workflow;
 
         internal static SparkNexusPanel Create(SparkProExecutive spark, Transform parent)
         {
@@ -494,6 +495,8 @@ namespace ProjectSpark.SparkV5.Pro
             hub = executive.GetComponent<SparkEngineeringControlHub>();
             context = new SparkNexusContext(spark);
             workflow = new SparkNexusWorkflow(spark, context);
+            if (spark.TryGetComponent<ProjectSpark.FinalCharacter.SparkFinalFace>(out var face))
+                face.PlayerWorkflow = this;
             catalog = new SparkNexusCatalog();
             catalog.Register("Spark Live native adapters", SparkNexusCatalog.Native());
             Build();
@@ -548,7 +551,7 @@ namespace ProjectSpark.SparkV5.Pro
             {
                 nextOmegaSample = Time.unscaledTime + .25f;
                 RefreshOmega();
-                if (domain == "OMEGA" || actionQuery.Length > 0) { RefreshRows(); UpdatePreview(); run.interactable = !workflow.Busy && (selected == null || string.IsNullOrEmpty(workflow.Blocker(selected, context.Snapshot))); }
+                if (domain == "OMEGA" || actionQuery.Length > 0) { RefreshRows(); UpdatePreview(); run.interactable = !workflow.Busy; }
             }
             if (!reducedMotion && dial) dial.Rotate(0f, 0f, Time.unscaledDeltaTime * (omega && omega.OmegaVisualActive ? 24f : 7f));
         }
@@ -586,7 +589,7 @@ namespace ProjectSpark.SparkV5.Pro
             fault.gameObject.SetActive(!string.IsNullOrEmpty(snapshot.Fault));
             fault.text = snapshot.Fault;
             UpdatePreview();
-            run.interactable = !workflow.Busy && (selected == null || string.IsNullOrEmpty(workflow.Blocker(selected, snapshot)));
+            run.interactable = !workflow.Busy;
             if (!ReferenceEquals(displayedTargets, snapshot.Targets))
             {
                 displayedTargets = snapshot.Targets;
@@ -637,9 +640,9 @@ namespace ProjectSpark.SparkV5.Pro
             if (!awaiting && lastApprovalVisible) run.Select();
             lastApprovalVisible = awaiting;
             pause.interactable = hub && hub.IsExecuting;
-            stop.interactable = workflow.Busy || workflow.NativeExtractionActive || (hub && hub.IsExecuting) ||
+            stop.interactable = workflow.HasTerminalResult || workflow.Busy || workflow.NativeExtractionActive || (hub && hub.IsExecuting) ||
                 (executive.TryGetComponent<SparkEngineeringDeviceOperator>(out var devices) && devices.IsBusy);
-            run.interactable = !workflow.Busy && (selected == null || string.IsNullOrEmpty(workflow.Blocker(selected, context.Snapshot)));
+            run.interactable = !workflow.Busy;
             RefreshRows();
         }
 
@@ -773,7 +776,9 @@ namespace ProjectSpark.SparkV5.Pro
 
         private void Choose(NexusCommand command)
         {
+            if (workflow.Busy) return;
             selected = command;
+            workflow.ClearTerminalResult();
             if (omegaFavorite)
             {
                 omegaFavorite.interactable = command?.Category == "OMEGA";
@@ -814,9 +819,24 @@ namespace ProjectSpark.SparkV5.Pro
             if (workflow.Busy) return;
             if (selected == null)
             {
-                string question = input.text;
-                input.SetTextWithoutNotify("");
-                executive.AskPlayer(question);
+                string question = input.text.Trim();
+                if (string.IsNullOrWhiteSpace(question)) return;
+                workflow.ClearTerminalResult();
+                try
+                {
+                    // Keep the normal player review router, including confirmation gates.
+                    input.SetTextWithoutNotify("");
+                    if(!executive.TryAskPlayer(question))
+                    {
+                        input.SetTextWithoutNotify(question);
+                        timeline.text="Spark Live is not ready to accept text. Retry or cancel the active request.";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    input.SetTextWithoutNotify(question);
+                    workflow.DispatchException(ex);
+                }
                 return;
             }
             workflow.Start(selected, input.text);
@@ -1034,10 +1054,21 @@ namespace ProjectSpark.SparkV5.Pro
             input.onValueChanged.AddListener(_ => UpdatePreview());
             input.onSubmit.AddListener(_ => Execute());
             var actions = Row(safe, 44);
-            ButtonFor(actions, "Ask", () => Choose(null));
+            ButtonFor(actions, "Ask", () =>
+            {
+                if (workflow.Busy) { timeline.text = "Current request is active. Finish or cancel it first."; return; }
+                Choose(null);
+                input.Select();
+                input.ActivateInputField();
+            });
             run = ButtonFor(actions, "Send", Execute);
             pause = ButtonFor(actions, "Pause / Resume", () => workflow.TogglePause());
-            stop = ButtonFor(actions, "Cancel", () => { if(domain=="OMEGA" && !workflow.Busy && omega && omega.TitanCanCancel) omega.CancelOwned(); else workflow.Cancel(); });
+            stop = ButtonFor(actions, "Cancel", () =>
+            {
+                if(domain=="OMEGA" && !workflow.Busy && omega && omega.TitanCanCancel) omega.CancelOwned();
+                else workflow.Cancel();
+                if (!workflow.Busy && workflow.Stage == NexusStage.Idle) Choose(null);
+            });
             timeline = Label(safe, "", 13, Muted);
             timeline.maxVisibleLines = 3;
             timeline.overflowMode = TextOverflowModes.Ellipsis;

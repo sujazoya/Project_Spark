@@ -1,0 +1,50 @@
+{
+    "steps": [
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Grounded takeoff",
+            "kind": 1,
+            "view": 0,
+            "command": "spark take off",
+            "seconds": 10.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Airborne Joker library",
+            "kind": 4,
+            "view": 0,
+            "command": "",
+            "seconds": 130.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Landing",
+            "kind": 1,
+            "view": 0,
+            "command": "spark land",
+            "seconds": 12.0
+        }
+    ],
+    "game": false,
+    "cinema": true,
+    "audio": false,
+    "rotate": false,
+    "targetKey": "ProjectSpark.Gameplay.SparkResistor:2/1",
+    "fps": 30,
+    "width": 1280,
+    "sampleHz": 20.0,
+    "quality": 2,
+    "restoreTarget": true,
+    "guided": false,
+    "targetName": "Resistor_1 kΩ",
+    "targetLayout": "Level_21_Layout(Clone)"
+}

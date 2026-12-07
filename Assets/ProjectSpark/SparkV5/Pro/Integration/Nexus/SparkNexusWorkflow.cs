@@ -36,6 +36,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         public Guid RequestId { get; private set; }
         public NexusStage Stage { get; private set; }
+        public float StageChangedAt { get; private set; }
         public string Detail { get; private set; } = "";
         public string LastCommandId { get; private set; }
         public bool Busy => Stage != NexusStage.Idle && (int)Stage < (int)NexusStage.Succeeded;
@@ -51,9 +52,32 @@ namespace ProjectSpark.SparkV5.Pro
             signalWire = executive.GetComponent<SparkAINativeSignalWirePort>();
         }
 
+        // Recovery is presentation-only: never reset a running native owner or consent.
+        internal bool HasTerminalResult => (int)Stage >= (int)NexusStage.Succeeded;
+        internal void ClearTerminalResult()
+        {
+            if (!HasTerminalResult) return;
+            command = null; phrase = null; parameter = null; initial = null;
+            plan = null; reviewedRevision = null; consentEvidence = null; reviewedEvidence = null;
+            LastCommandId = null; RequestId = Guid.Empty; stoppingExtraction = false;
+            reviewedWire = 0; deadline = 0f; operationRevision = reviewedOperationRevision = consentModeRevision = 0;
+            Set(NexusStage.Idle, "");
+        }
+
+        internal void DispatchException(Exception ex)
+        {
+            Debug.LogException(ex, executive);
+            // Do not claim that a native operation has stopped. Its owner remains authoritative.
+            Set(NexusStage.Unknown, "Request interrupted by an exception. Check native status, then choose Ask or Cancel. Details are in the Unity Console.");
+        }
+
         private void Set(NexusStage stage, string detail)
         {
-            Stage = stage; Detail = detail ?? ""; Changed?.Invoke();
+            Stage = stage; StageChangedAt = Time.unscaledTime; Detail = detail ?? "";
+            if (stage is NexusStage.Failed or NexusStage.TimedOut or NexusStage.Unknown)
+                Debug.LogWarning("[Spark Command Recovery] " + stage + ": " + (LastCommandId ?? "Ask") + " | " + Detail, executive);
+            try { Changed?.Invoke(); }
+            catch (Exception ex) { Debug.LogException(ex, executive); }
         }
 
         private NexusEvidence? ResolveEvidence(NexusCommand entry) => entry?.Evidence != NexusEvidence.Continue
@@ -81,7 +105,7 @@ namespace ProjectSpark.SparkV5.Pro
                 return "This workbench has no available terminals. Load a wiring level and select a terminal.";
             if (entry.Evidence == NexusEvidence.Wire && (!hub || hub.PendingStep == "None")) return "Which wire should Spark connect? Choose Suggest next wire to review the endpoints.";
             if (entry.Evidence == NexusEvidence.Device && (!devices || devices.Proposal == "None")) return "Propose a device action first.";
-            if (entry.Evidence == NexusEvidence.Continue && hub.IsExecuting && !hub.IsPaused)
+            if (entry.Evidence == NexusEvidence.Continue && hub && hub.IsExecuting && !hub.IsPaused)
                 return "Native construction is already running.";
             if (evidence is NexusEvidence.Plan or NexusEvidence.Suggestion && snapshot?.Layout == null)
                 return "Load a bound layout.";
@@ -111,6 +135,13 @@ namespace ProjectSpark.SparkV5.Pro
         public void Start(NexusCommand entry, string value)
         {
             if (Busy) return;
+            try { StartCore(entry, value); }
+            catch (Exception ex) { DispatchException(ex); }
+        }
+
+        private void StartCore(NexusCommand entry, string value)
+        {
+            ClearTerminalResult();
             context.Tick();
             command = entry; parameter = value?.Trim() ?? ""; initial = context.Snapshot;
             reviewedEvidence = ResolveEvidence(entry);
@@ -136,7 +167,9 @@ namespace ProjectSpark.SparkV5.Pro
 
         public void Confirm()
         {
-            if (Stage == NexusStage.AwaitingApproval) Prepare();
+            if (Stage != NexusStage.AwaitingApproval) return;
+            try { Prepare(); }
+            catch (Exception ex) { DispatchException(ex); }
         }
 
         private bool Validate(out string reason)
@@ -232,6 +265,12 @@ namespace ProjectSpark.SparkV5.Pro
         public void Tick()
         {
             if (Stage != NexusStage.Running) return;
+            try { TickCore(); }
+            catch (Exception ex) { DispatchException(ex); }
+        }
+
+        private void TickCore()
+        {
             if (context.Snapshot?.Epoch != initial.Epoch)
             { Set(NexusStage.Unknown, "Level changed after submission. Check native state."); return; }
             if (command?.Id == "wire.undo" || stoppingExtraction)
@@ -302,12 +341,15 @@ namespace ProjectSpark.SparkV5.Pro
             int previousMode = hub ? hub.ModeAcknowledgement : 0;
             int previousDevice = devices ? devices.OperationRevision : 0;
             int previousWiring = hub ? hub.WiringOperationRevision : 0;
-            Set(NexusStage.Submitted, phrase);
             string reply = null;
             void Receipt(string answer) => reply = answer;
-            executive.AnswerReady += Receipt;
             bool accepted;
-            try { accepted = executive.TrySubmitNexus(phrase); }
+            try
+            {
+                Set(NexusStage.Submitted, phrase);
+                executive.AnswerReady += Receipt;
+                accepted = executive.TrySubmitNexus(phrase);
+            }
             finally
             {
                 executive.AnswerReady -= Receipt;
@@ -369,6 +411,12 @@ namespace ProjectSpark.SparkV5.Pro
 
         public void Cancel()
         {
+            try { CancelCore(); }
+            catch (Exception ex) { DispatchException(ex); }
+        }
+
+        private void CancelCore()
+        {
             if (Stage == NexusStage.AwaitingApproval)
             { Set(NexusStage.Cancelled, "Cancelled before command dispatch."); return; }
             if (NativeExtractionActive)
@@ -390,7 +438,11 @@ namespace ProjectSpark.SparkV5.Pro
                 bool stopped = device ? !devices.IsBusy && devices.Proposal == "None"
                     : !hub.IsExecuting && hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Cancelled;
                 Set(stopped ? NexusStage.Cancelled : NexusStage.Unknown, "Native owner: " + (device ? devices.LastStatus : hub.LastMessage));
+                return;
             }
+            // Terminal UI errors are dismissible without issuing a physical command.
+            // A live unknown owner is never labelled cancelled here.
+            if (HasTerminalResult) ClearTerminalResult();
         }
 
         public void TogglePause()

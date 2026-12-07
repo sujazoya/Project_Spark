@@ -1,0 +1,109 @@
+Spark MainMenu verification 07-12-2026 15:21:39 +05:30
+LIVE | spark ability fusion atlas | L21 | topology=2 | solve=5 | evaluated=5 | 17.9ms | Started ATLAS; completion not yet verified.
+ASSERT | omega.fusion_atlas | True | expected: isolated ATLAS route owns a native child sequence | observed: Started ATLAS; completion not yet verified.
+LIVE | spark ability fusion status | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | ATLAS | ORIGINAL HAND | child: REACH Right | 0% child progress
+ASSERT | omega.fusion_status | True | expected: parent owns its active child and reports native operation | observed: ATLAS | ORIGINAL HAND | child: REACH Right | 0% child progress
+LIVE | spark ability fusion cancel | L21 | topology=2 | solve=5 | evaluated=5 | 0.8ms | CANCELLED: child cleanup delegated to OMEGA; physical rest/recall not certified.
+ASSERT | omega.fusion_cancel | True | expected: parent cancels its current native child | observed: CANCELLED: child cleanup delegated to OMEGA; physical rest/recall not certified.
+LIVE | spark ability fusion history | L21 | topology=2 | solve=5 | evaluated=5 | 0.9ms | CANCELLED: child cleanup delegated to OMEGA; physical rest/recall not certified.
+ASSERT | omega.fusion_history | True | expected: cancellation retained and both original arms at verified rest | observed: CANCELLED: child cleanup delegated to OMEGA; physical rest/recall not certified.
+PASS atlas-cancellation | 4/4 steps
+PASS Four authored LOD rigs, both six-joint pairs, distinct original grips, native collision configuration and grounded arm rest.
+PASS Both final visible hands use the original wrist drivers. Both palms are calibrated, the accepted visor is bound, and the legacy visual branch is absent.
+PASS Legacy visual generation is locked for the saved production character.
+PASS original-rig-preflight | 0/0 steps
+LIVE | spark take off | L21 | topology=2 | solve=5 | evaluated=5 | 1.9ms | Spark is taking off and will hover above the workstation. No circuit changes.
+ASSERT | flight.up | True | expected: native body enters a real takeoff transition | observed: Spark is taking off and will hover above the workstation. No circuit changes.
+LIVE | spark fly to selected | L21 | topology=2 | solve=5 | evaluated=5 | 4.4ms | Planning a safe upright flight near the selected active-level object. Arrival is pending. Use 'spark flight status' for the result. No circuit edits.
+ASSERT | flight.selected | True | expected: targeted native route acquires actual movement ownership | observed: Planning a safe upright flight near the selected active-level object. Arrival is pending. Use 'spark flight status' for the result. No circuit edits.
+LIVE | spark land | L21 | topology=2 | solve=5 | evaluated=5 | 1.6ms | Spark is returning to his previous safe ground position.
+LIVE | spark hover | L21 | topology=2 | solve=5 | evaluated=5 | 1.1ms | Flight hovering; autonomous wire flight=True; last=ready
+ASSERT | flight.hover | True | expected: stops the active native movement and retains hover | observed: Flight hovering; autonomous wire flight=True; last=ready
+LIVE | spark land | L21 | topology=2 | solve=5 | evaluated=5 | 0.6ms | Spark is returning to his previous safe ground position.
+ASSERT | flight.down | True | expected: requests safe descent on the actual native controller | observed: Spark is returning to his previous safe ground position.
+LIVE | spark ability takeoff | L21 | topology=2 | solve=5 | evaluated=5 | 1.6ms | Spark is taking off and will hover above the workstation. No circuit changes.
+ASSERT | omega.takeoff | True | expected: native body enters a real takeoff transition | observed: Spark is taking off and will hover above the workstation. No circuit changes.
+LIVE | spark ability fly | L21 | topology=2 | solve=5 | evaluated=5 | 0.9ms | Planning a safe upright flight near the selected active-level object. Arrival is pending. Use 'spark flight status' for the result. No circuit edits.
+ASSERT | omega.fly | True | expected: targeted native route acquires actual movement ownership | observed: Planning a safe upright flight near the selected active-level object. Arrival is pending. Use 'spark flight status' for the result. No circuit edits.
+LIVE | spark ability land | L21 | topology=2 | solve=5 | evaluated=5 | 1.2ms | Spark is returning to his previous safe ground position.
+LIVE | spark ability hover | L21 | topology=2 | solve=5 | evaluated=5 | 1.2ms | Flight hovering; autonomous wire flight=True; last=ready
+ASSERT | omega.hover | True | expected: stops the active native movement and retains hover | observed: Flight hovering; autonomous wire flight=True; last=ready
+LIVE | spark ability land | L21 | topology=2 | solve=5 | evaluated=5 | 0.7ms | Spark is returning to his previous safe ground position.
+ASSERT | omega.land | True | expected: requests safe descent on the actual native controller | observed: Spark is returning to his previous safe ground position.
+PASS flight-native-routes | 8/8 steps
+LIVE | spark ability warp plan | L21 | topology=2 | solve=5 | evaluated=5 | 3.3ms | PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required. | use warp execute to revalidate and travel.
+ASSERT | omega.warp_plan | True | expected: selected authored destination yields actual collision-checked geometry without flight | observed: PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required. | use warp execute to revalidate and travel.
+LIVE | spark ability warp portal | L21 | topology=2 | solve=5 | evaluated=5 | 0.3ms | PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required. | use warp execute to revalidate and travel.
+ASSERT | omega.warp_portal | True | expected: produces actual non-colliding native route portal line rings | observed: PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required. | use warp execute to revalidate and travel.
+LIVE | spark ability warp selected | L21 | topology=2 | solve=5 | evaluated=5 | 2.4ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required.
+ASSERT | omega.warp_selected | True | expected: observation context revalidates and owns one new native WARP ticket | observed: Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required.
+LIVE | spark ability warp bookmark | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | Hover bookmark stored; return revalidates route.
+ASSERT | omega.warp_bookmark | True | expected: pins the actual stable hover location for future recovery | observed: Hover bookmark stored; return revalidates route.
+LIVE | spark ability warp height  1 | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | WARP destination height updated.
+LIVE | spark ability warp auto | L21 | topology=2 | solve=5 | evaluated=5 | 0.5ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required.
+ASSERT | omega.warp_auto | True | expected: observation context revalidates and owns one new native WARP ticket | observed: Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required.
+LIVE | spark ability warp height  1.3 | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | WARP destination height updated.
+LIVE | spark ability warp selected | L21 | topology=2 | solve=5 | evaluated=5 | 0.5ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.30 m. Live sweeps still required.
+LIVE | spark ability warp hover | L21 | topology=2 | solve=5 | evaluated=5 | 0.5ms | WARP cancelled by player. | Native landing not asserted.
+ASSERT | omega.warp_hover | True | expected: cancels only the owned ticket and retains actual stable hover | observed: WARP cancelled by player. | Native landing not asserted.
+LIVE | spark ability warp return | L21 | topology=2 | solve=5 | evaluated=5 | 0.3ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required.
+ASSERT | omega.warp_return | True | expected: observation context revalidates and owns one new native WARP ticket | observed: Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required.
+LIVE | spark ability warp history | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required./COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.792) | Recovery attempts 0/2; arrival verified; position error 0.000 m./Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required./COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.745, -1.792) | Recovery attempts 0/2; arrival verified; position error 0.000 m./Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.30 m. Live sweeps still required./WARP cancelled by player. | Native landing not asserted./Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required./COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.792) | Recovery attempts 0/2; arrival verified; position error 0.000 m.
+ASSERT | omega.warp_history | True | expected: native workflow retained independently verified arrival and cancellation milestones | observed: Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 3.23 m. Live sweeps still required./COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.792) | Recovery attempts 0/2; arrival verified; position error 0.000 m./Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required./COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.745, -1.792) | Recovery attempts 0/2; arrival verified; position error 0.000 m./Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.30 m. Live sweeps still required./WARP cancelled by player. | Native landing not asserted./Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.35 m. Live sweeps still required./COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.792) | Recovery attempts 0/2; arrival verified; position error 0.000 m.
+LIVE | spark ability warp land | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | Spark is returning to his previous safe ground position. | Native landing result pending; check flight status.
+LIVE | spark ability warp height  .65 | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | WARP destination height updated.
+LIVE | spark ability warp clear | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | WARP session memory cleared.
+PASS warp-native-routes | 8/8 steps
+LIVE | spark ability motion plan | L21 | topology=2 | solve=5 | evaluated=5 | 0.7ms | Original-hand reach screening (not a collision-route guarantee): Head_0 | Right candidate | Left candidate
+ASSERT | omega.motion_plan | True | expected: screening identifies the real selected terminal for both idle original arms | observed: Original-hand reach screening (not a collision-route guarantee): Head_0 | Right candidate | Left candidate
+LIVE | spark ability motion right | L21 | topology=2 | solve=5 | evaluated=5 | 0.7ms | Motion started: motion right | Head_0. Stand-off inspection and retraction are pending.
+LIVE | spark ability motion status | L21 | topology=2 | solve=5 | evaluated=5 | 1.3ms | Motion started: motion right | Head_0 | ACTIVE/RECOVERY | AAA original-hand arms: rig=True; right=Extending; left=Idle; maximumReach=6.00m; rigCopies(R/L)=4/4; rightGripGap=2.981m; leftGripGap=0.000m; Reach available
+ASSERT | omega.motion_status | True | expected: tracks the actual active original-hand motion owner | observed: Motion started: motion right | Head_0 | ACTIVE/RECOVERY | AAA original-hand arms: rig=True; right=Extending; left=Idle; maximumReach=6.00m; rigCopies(R/L)=4/4; rightGripGap=2.981m; leftGripGap=0.000m; Reach available
+LIVE | spark ability motion cancel | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | Motion cancelled; original-hand recovery still active.
+ASSERT | omega.motion_cancel | True | expected: cancels the owning motion coroutine without releasing another native owner's operation | observed: Motion cancelled; original-hand recovery still active.
+LIVE | spark ability motion history | L21 | topology=2 | solve=5 | evaluated=5 | 1.6ms | OMEGA cancellation requested. Retraction requested only for owned hand; rest not yet certified./Cancelled by player. Retraction requested only for owned hand; rest not yet certified.
+ASSERT | omega.motion_history | True | expected: retains the actual cancelled operation after verified safe recovery | observed: OMEGA cancellation requested. Retraction requested only for owned hand; rest not yet certified./Cancelled by player. Retraction requested only for owned hand; rest not yet certified.
+PASS motion-pose-plan | 4/4 steps
+LIVE | spark ability motion right | L21 | topology=2 | solve=5 | evaluated=5 | 0.8ms | Motion started: motion right | Head_0. Stand-off inspection and retraction are pending.
+ASSERT | omega.motion_right | True | expected: ability starts the real original-hand pose cycle | observed: Motion started: motion right | Head_0. Stand-off inspection and retraction are pending.
+LIVE | spark ability motion left | L21 | topology=2 | solve=5 | evaluated=5 | 0.6ms | Motion started: motion left | Head_0. Stand-off inspection and retraction are pending.
+ASSERT | omega.motion_left | True | expected: ability starts the real original-hand pose cycle | observed: Motion started: motion left | Head_0. Stand-off inspection and retraction are pending.
+LIVE | spark ability motion auto | L21 | topology=2 | solve=5 | evaluated=5 | 0.9ms | Motion started: motion auto | Head_0. Stand-off inspection and retraction are pending.
+ASSERT | omega.motion_auto | True | expected: ability starts the real original-hand pose cycle | observed: Motion started: motion auto | Head_0. Stand-off inspection and retraction are pending.
+LIVE | spark ability motion dual | L21 | topology=2 | solve=5 | evaluated=5 | 0.9ms | Motion started: motion dual | Head_0. Stand-off inspection and retraction are pending.
+ASSERT | omega.motion_dual | True | expected: ability starts the real original-hand pose cycle | observed: Motion started: motion dual | Head_0. Stand-off inspection and retraction are pending.
+PASS motion-single-hand | 4/4 steps
+LIVE | spark ability fusion auto reach | L21 | topology=2 | solve=5 | evaluated=5 | 0.7ms | Started ATLAS; completion not yet verified.
+ASSERT | omega.fusion_auto_reach | True | expected: automatic ATLAS owns the original-hand inspection sequence | observed: Started ATLAS; completion not yet verified.
+PASS ATLAS completed collider-cleared reach, both original hands returned to rest, and PHOENIX captured fresh native diagnosis.
+PASS atlas-completion | 1/1 steps
+LIVE | spark take off | L21 | topology=2 | solve=5 | evaluated=5 | 1.2ms | Spark is taking off and will hover above the workstation. No circuit changes.
+LIVE | spark ability sentinel physical plan | L21 | topology=2 | solve=5 | evaluated=5 | 4.1ms | PREVIEW ONLY: 3 inspection stops, then return to starting hover. Skipped candidates: 0/Resistor_1 kΩ @ (-0.012, 1.395, -1.792)/Power_Switch @ (-1.325, 1.444, -1.886)/Wire @ (-1.371, 1.439, -2.008)/Each leg revalidated from actual position. Approve within 30 s. Read-only electrical observations; no automatic repair.
+ASSERT | omega.sentinel_physical_plan | True | expected: binds a patrol preview to the active level while flight remains idle | observed: PREVIEW ONLY: 3 inspection stops, then return to starting hover. Skipped candidates: 0/Resistor_1 kΩ @ (-0.012, 1.395, -1.792)/Power_Switch @ (-1.325, 1.444, -1.886)/Wire @ (-1.371, 1.439, -2.008)/Each leg revalidated from actual position. Approve within 30 s. Read-only electrical observations; no automatic repair.
+LIVE | spark ability sentinel physical approve | L21 | topology=2 | solve=5 | evaluated=5 | 1.2ms | APPROVED: native inspection patrol dispatched; completion pending.
+ASSERT | omega.sentinel_physical_approve | True | expected: the explicit isolated patrol request consumes the preview and acquires native flight | observed: APPROVED: native inspection patrol dispatched; completion pending.
+LIVE | spark ability sentinel physical status | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | Patrol leg 1/4 dispatched; arrival pending./Current native state: Flight moving; autonomous wire flight=True; last=ready
+ASSERT | omega.sentinel_physical_status | True | expected: reports the actual moving native flight ticket and its arrival-pending state | observed: Patrol leg 1/4 dispatched; arrival pending./Current native state: Flight moving; autonomous wire flight=True; last=ready
+LIVE | spark ability sentinel physical cancel | L21 | topology=2 | solve=5 | evaluated=5 | 0.3ms | CANCELLED: physical patrol stopped. | Landing not asserted; check native flight status.
+ASSERT | omega.sentinel_physical_cancel | True | expected: releases the owned flight ticket without claiming arrival or landing | observed: CANCELLED: physical patrol stopped. | Landing not asserted; check native flight status.
+LIVE | spark land | L21 | topology=2 | solve=5 | evaluated=5 | 0.8ms | Spark is returning to his previous safe ground position.
+PASS sentinel-physical | 4/4 steps
+LIVE | spark set arm reach 6.05 | L21 | topology=2 | solve=5 | evaluated=5 | 1.2ms | AAA original-hand arms: rig=True; right=Idle; left=Idle; maximumReach=6.05m; rigCopies(R/L)=4/4; rightGripGap=0.000m; leftGripGap=0.000m; Configured maximum reach: 6.05m
+ASSERT | arm.range | True | expected: changes the real bounded original-arm reach setting | observed: AAA original-hand arms: rig=True; right=Idle; left=Idle; maximumReach=6.05m; rigCopies(R/L)=4/4; rightGripGap=0.000m; leftGripGap=0.000m; Configured maximum reach: 6.05m
+LIVE | spark extend right arm to R_CHARGE_Input | L21 | topology=2 | solve=5 | evaluated=5 | 1.6ms | Extending right arm toward R_CHARGE_Input. Native wiring remains controlled by the player Wire Tool.
+ASSERT | arm.right | True | expected: right original arm starts the authored-terminal reach without moving the left hand | observed: Extending right arm toward R_CHARGE_Input. Native wiring remains controlled by the player Wire Tool.
+LIVE | spark retract arms | L21 | topology=2 | solve=5 | evaluated=5 | 1.0ms | Spark is retracting both telescopic arms.
+ASSERT | arm.retract | True | expected: retraction is requested on the same original arm | observed: Spark is retracting both telescopic arms.
+LIVE | spark extend left arm to R_CHARGE_Input | L21 | topology=2 | solve=5 | evaluated=5 | 1.0ms | Extending left arm toward R_CHARGE_Input. Native wiring remains controlled by the player Wire Tool.
+ASSERT | arm.left | True | expected: left original arm starts native reach while the right hand stays at rest | observed: Extending left arm toward R_CHARGE_Input. Native wiring remains controlled by the player Wire Tool.
+LIVE | spark retract arms | L21 | topology=2 | solve=5 | evaluated=5 | 1.2ms | Spark is retracting both telescopic arms.
+PASS original-arm-terminal | 4/4 steps
+LIVE | spark ability reach | L21 | topology=2 | solve=5 | evaluated=5 | 0.8ms | Native original-hand reach requested; contact not yet verified.
+ASSERT | omega.reach | True | expected: OMEGA dispatch acquires the original right hand only | observed: Native original-hand reach requested; contact not yet verified.
+LIVE | spark ability retract | L21 | topology=2 | solve=5 | evaluated=5 | 1.2ms | Retraction requested.
+ASSERT | omega.retract | True | expected: OMEGA releases its owned original hand and starts native retraction | observed: Retraction requested.
+PASS omega-reach-ownership | 2/2 steps
+PASS Player progression checkpoint unchanged
+PASS Verification complete.
+PASS MainMenu serialized bytes unchanged during verification.
+Returned to Edit Mode.

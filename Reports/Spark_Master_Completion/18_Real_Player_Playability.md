@@ -51,12 +51,12 @@ Unity Play Mode opened the saved production MainMenu and interacted with the exi
 | Category | Player routes | Card opened | Card opened by simulated touch | Ordinary execution evidence |
 | --- | ---: | ---: | ---: | ---: |
 | Construction | 30 | 30 | 30 | 19 |
-| OMEGA | 389 | 389 | 389 | 83 |
+| OMEGA | 389 | 389 | 389 | 265 |
 | Robot | 16 | 16 | 16 | 7 |
 | Session | 8 | 8 | 8 | 3 |
-| Teaching | 29 | 29 | 29 | 11 |
+| Teaching | 29 | 29 | 29 | 17 |
 | Workbench | 19 | 19 | 19 | 14 |
-| Total | 491 | 491 | 491 | 137 |
+| Total | 491 | 491 | 491 | 325 |
 
 The registry keeps one row per command. Alternate phrases share the route's executor and policy. The shared input group describes category, engineering mode and consent. The prior Level 21 Game View replay verified command-scoped Assisted and Automatic operation, restoration to Manual and safe cancellation through the original native hands. It carries no additional direct execution credit. The Editor touch test exercises UI events. Android bench selection and drag use a platform-specific input path and require a device run.
 
@@ -68,15 +68,17 @@ Keyboard search into simulated touch selection passed. Simulated touch scrolling
 
 ## Resumable player execution batches
 
-The current ledger contains all 491 player-facing routes. 134 have a declared Level 21 input recipe. Use **Project Spark → SUPER AI → Verification → Resume Player Execution** for pending recipes or **Retry Unresolved Player Execution** for the remaining bounded retry. Batches preserve the campaign checkpoint and use the saved MainMenu, authored circuit and native evaluator. The test fixture prepares the level and search filter. Mouse events select and submit the player cards. Native approval prompts and disabled controls only receive approval or prerequisite evidence. Existing Smart fixtures retain their own evidence stage. Batches which supply a parameter through fixture preparation log that fact on the route. The native flight scenarios check flight state, original-arm rest and the propulsion renderer. Hologram cases check for the actual rendered projection owner. Teaching projection cases check render-only geometry.
+The current ledger contains all 491 player-facing routes. 323 have a declared Level 21 input recipe. Use **Project Spark → SUPER AI → Verification → Resume Player Execution** for pending recipes or **Retry Unresolved Player Execution** for the remaining bounded retry. Batches preserve the campaign checkpoint and use the saved MainMenu, authored circuit and native evaluator. The test fixture prepares the level and search filter. Mouse events select and submit the player cards. Native approval prompts and disabled controls only receive approval or prerequisite evidence. Existing Smart fixtures retain their own evidence stage. Batches which supply a parameter through fixture preparation log that fact on the route. The native flight scenarios check flight state, original-arm rest and the propulsion renderer. Hologram cases check for the actual rendered projection owner. Teaching projection cases check render-only geometry.
 
 | Current batch status | Routes |
 | --- | ---: |
 | Expected authorization | 5 |
 | Expected prerequisite | 8 |
-| Needs authored execution fixture | 357 |
-| Verified execution | 121 |
+| Needs authored execution fixture | 168 |
+| Verified execution | 310 |
 
-The runner verified 121 routes through Game View, including 53 parameterized Smart-family outcomes submitted through simulated touch. 491/491 cards have simulated-touch selection evidence. Game View Send routed 3 registered natural-language alternatives. The replay records whether Editor key events composed the text or the fixture populated the visible field. There are 137/491 routes with direct ordinary execution evidence across the new and prior replays, and 13 verified expected blocks in the current Level 21 setup. 3 blocked routes also have successful prior execution evidence in a different scenario. Shared Smart evidence, mouse selection, simulated touch, keyboard entry and approval evidence remain independent fields. [Persistent route ledger](Evidence/Player_Execution_Checkpoint.json)
+The runner verified 310 routes through Game View, including 242 parameterized Smart-family outcomes submitted through simulated touch. 491/491 cards have simulated-touch selection evidence. Game View replay verified 3 registered natural-language alternatives. The ledger records text origin and submission for each route. Desktop typing evidence uses Windows input through the focused production text field. The Send-button replay uses a simulated Game View pointer. Fixture-populated text receives routing evidence only. Direct Editor key injection remained unavailable in this configuration. There are 325/491 routes with direct ordinary execution evidence across the new and prior replays, and 13 verified expected blocks in the current Level 21 setup. 3 blocked routes also have successful prior execution evidence in a different scenario. Shared Smart evidence, mouse selection, simulated touch, keyboard entry and approval evidence remain independent fields. [Persistent route ledger](Evidence/Player_Execution_Checkpoint.json)
 
-Routes still needing fixtures are grouped from the existing command metadata. 135 isolated model or session prerequisites, 62 evaluator readback or reviewed preview, 62 render-only or teaching state, 44 consent and route-specific outcome, 32 route-specific prerequisites and evidence, 22 native scene, target and owner.
+10 routes have an expected block as their only direct outcome. 156 routes still lack a successful direct execution or an expected block. The ledger also lists established independent evidence for routes that lack a reusable fixture. Remaining fixture requirements include 39 consent and route-specific outcome, 37 isolated model or session prerequisites, 32 route-specific prerequisites and evidence, 25 evaluator readback or reviewed preview, 20 render-only or teaching state, 15 native scene, target and owner.
+
+This verification run added 30 direct outcomes across FUSION, guided lessons, WARP, SPECTRUM, GENERATOR, and isolated session cleanup. The WARP fixture checks the actual flight transition after an observed command. It verified target arrival, bookmark and return, cancellation into stable hover, landing, and rest for both original hands. The Supervisor inspection again verified command-scoped Automatic mode and restoration of Manual. Every declared fixture has an outcome. The 156 unresolved routes still need route-specific setups, such as authored targets, native tool and consent prerequisites, or isolated state with a measurable outcome. [Final native input batch](Evidence/Player_Execution_Batch_20261206_122526.txt) · [Scoped mode replay](Evidence/Player_Execution_Batch_20261206_121514.txt)

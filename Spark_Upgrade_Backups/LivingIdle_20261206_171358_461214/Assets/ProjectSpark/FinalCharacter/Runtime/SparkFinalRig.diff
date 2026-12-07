@@ -1,0 +1,158 @@
+--- 
++++ 
+@@ -26,12 +26,13 @@
+                 var bend = Quaternion.AngleAxis(Mathf.Clamp01(curl) * limit, axis);
+                 return spreadLimit > 0f ? rest * Quaternion.AngleAxis(manualSpread * spreadLimit, spreadAxis) * bend : rest * bend;
+             }
+-            public void Pose(bool manual, bool relaxed, float dt, float nativeClosure = -1f)
++            public void Pose(bool manual, bool relaxed, float dt, float nativeClosure = -1f, float idleCurl = 0f)
+             {
+                 if (!visual) return;
+                 float a = manual ? manualCurl * limit : driver ? Mathf.Clamp(restBias - driverGain * Mathf.DeltaAngle(0, (Quaternion.Inverse(driverRest)*driver.localRotation).eulerAngles.x), 0, limit) : restBias;
+                 if (!manual && nativeClosure >= 0) a = Mathf.Lerp(a, Mathf.Clamp01(nativeClosure) * limit * (finger == 0 ? .72f : .88f), .65f);
+                 if (relaxed) a = Mathf.Max(a, limit * (finger == 0 ? .08f : .055f + finger * .022f));
++                if (!manual && nativeClosure < 0f && relaxed) a = Mathf.Clamp(a + idleCurl * limit * .19f, 0f, limit);
+                 var desired = manual ? ManualRotation(manualCurl) : rest * Quaternion.AngleAxis(a, axis);
+                 // Fingers and thumb have independent motion rates. Preserve the native grip's closure timing.
+                 float rate = nativeClosure >= 0f ? 16f : finger == 0 ? 11f : 16f - finger;
+@@ -106,6 +107,75 @@
+         private Transform boundSocketModel;
+         private SparkV5FlightController flight;
+         private SparkNativeWireCinematic performer;
++        [Header("Living idle V2")]
++        public bool livingIdleEnabled = true;
++        [Range(.01f,.06f)] public float livingHoverAmplitude = .05f;
++        [Range(0f,12f)] public float livingLookDegrees = 9f;
++        [Range(0f,.04f)] public float livingHandTravel = .03f;
++        [Range(2f,20f)] public float livingIdleGapMin = 6f;
++        [Range(3f,30f)] public float livingIdleGapMax = 15f;
++        private readonly System.Random livingRandom = new System.Random(Guid.NewGuid().GetHashCode());
++        private readonly int[] livingHistory = { -1, -1, -1, -1 };
++        private int livingCursor, livingProfile = -1;
++        private float livingWait = 3f, livingElapsed, livingDuration, livingStrength, livingPeak, livingSign;
++        private float livingYaw, livingLeft, livingRight, livingCurlL, livingCurlR, livingWristL, livingWristR;
++        private static readonly string[] LivingNames = { "Look left", "Look right", "Left hand check", "Right hand check", "Both hands relax", "Room scan", "Left wrist adjustment", "Right wrist adjustment", "Staggered hand check", "Finger articulation", "Curious double glance", "Alternating hand balance" };
++        public string LivingIdleStatus => livingProfile < 0 ? "Relaxed" : LivingNames[livingProfile];
++        private float LivingRange(float lo, float hi) => lo + (hi-lo)*(float)livingRandom.NextDouble();
++        private static float LivingEase(float x) { x = Mathf.Clamp01(x); return x*x*x*(x*(x*6f-15f)+10f); }
++        private static float LivingPulse(float t, float peak) => t <= peak ? LivingEase(t/peak) : LivingEase((1f-t)/(1f-peak));
++        private (Vector3 offset, float throttle) SampleLivingHover(double seconds, float height)
++        {
++            double t = seconds;
++            // No position accumulation. Continuous low-frequency phase modulation.
++            float rise = (float)(.76*Math.Sin(t*1.04719755+.24*Math.Sin(t*.119)) + .24*Math.Sin(t*.5872136));
++            return (Vector3.up*(height*Mathf.Clamp(livingHoverAmplitude,.01f,.06f)*rise), .70f-.052f*rise);
++        }
++        private void TickLivingIdle(bool eligible, bool canLook, float dt)
++        {
++            livingYaw = livingLeft = livingRight = livingCurlL = livingCurlR = livingWristL = livingWristR = 0f;
++            if (!eligible) { livingProfile = -1; livingWait = 3f; return; }
++            if (livingProfile < 0)
++            {
++                livingWait -= dt;
++                if (livingWait > 0f) return;
++                int count = 0;
++                for (int i=0;i<LivingNames.Length;i++) if (LivingEligible(i,canLook)) count++;
++                if (count == 0) { livingWait = 2f; return; }
++                int pick = livingRandom.Next(count);
++                for (int i=0;i<LivingNames.Length;i++) if (LivingEligible(i,canLook) && pick-- == 0) { livingProfile=i; break; }
++                livingHistory[livingCursor++ % livingHistory.Length] = livingProfile;
++                livingDuration=LivingRange(2.4f,5.6f); livingElapsed=0f;
++                livingStrength=LivingRange(.55f,1f); livingPeak=LivingRange(.35f,.65f); livingSign=livingRandom.Next(2)==0?-1f:1f;
++            }
++            if (!canLook && (livingProfile==0 || livingProfile==1 || livingProfile==5 || livingProfile==10)) { livingProfile=-1; livingWait=3f; return; }
++            livingElapsed += dt;
++            float t = Mathf.Clamp01(livingElapsed/livingDuration);
++            float w=LivingPulse(t,livingPeak)*livingStrength;
++            float second=LivingPulse(Mathf.Clamp01((t-.18f)/.82f),livingPeak)*livingStrength;
++            switch(livingProfile)
++            {
++                case 0: livingYaw=-w; break;
++                case 1: livingYaw=w; break;
++                case 2: livingLeft=w; livingCurlL=w; livingWristL=.6f*w; break;
++                case 3: livingRight=w; livingCurlR=w; livingWristR=-.6f*w; break;
++                case 4: livingLeft=.4f*w; livingRight=.4f*w; livingCurlL=-w; livingCurlR=-w; break;
++                case 5: livingYaw=livingSign*w*Mathf.Cos(t*Mathf.PI); break;
++                case 6: livingWristL=livingSign*w; livingCurlL=.25f*w; break;
++                case 7: livingWristR=livingSign*w; livingCurlR=.25f*w; break;
++                case 8: livingLeft=w; livingRight=second; livingCurlL=w; livingCurlR=second; break;
++                case 9: livingCurlL=w; livingCurlR=second; break;
++                case 10: livingYaw=livingSign*w*Mathf.Cos(t*2f*Mathf.PI); break;
++                case 11: livingLeft=w; livingRight=second; livingWristL=.5f*w; livingWristR=-.5f*second; break;
++            }
++            if (t>=1f) { livingProfile=-1; livingWait=LivingRange(Mathf.Max(2f,livingIdleGapMin),Mathf.Max(livingIdleGapMin,livingIdleGapMax)); }
++        }
++        private bool LivingEligible(int i, bool canLook)
++        {
++            if (!canLook && (i==0 || i==1 || i==5 || i==10)) return false;
++            for(int j=0;j<livingHistory.Length;j++) if(livingHistory[j]==i) return false;
++            return true;
++        }
+         internal const float IdleHoverPeriod = 4.5f;
+         internal const float IdleHoverAmplitude = .016f;
+         private float shellHeight = .65f;
+@@ -283,7 +353,7 @@
+             bool quietRest = resting && character.HasRelaxedHands &&
+                 character.State is not SparkState.Observing;
+             bool hovering = resting && flight.IsFlying;
+-            var pose = SampleIdle(Time.unscaledTimeAsDouble, shellHeight);
++            var pose = livingIdleEnabled ? SampleLivingHover(Time.unscaledTimeAsDouble, shellHeight) : SampleIdle(Time.unscaledTimeAsDouble, shellHeight);
+             hoverWeight = contact || manualPreview ? 0f :
+                 Mathf.Lerp(hoverWeight, hovering ? 1f : 0f, 1f - Mathf.Exp(-(hovering ? 5f : 13f) * dt));
+             hoverOffset = pose.offset * hoverWeight;
+@@ -299,6 +369,16 @@
+                 SettleRestPose(quietRest, contact || manualPreview, dt);
+             }
+             bool settledRest = HasStableRestPose;
++            bool idleEligible = livingIdleEnabled && quietRest && settledRest && body && headDriver &&
++                !left.returningToDriver && !right.returningToDriver && !left.wasManual && !right.wasManual &&
++                character.LivingIdleAllowed && Time.timeScale > 0f;
++            TickLivingIdle(idleEligible, hovering && hasShellFrame && left.hasAuthoredSocket && right.hasAuthoredSocket, dt);
++            if (idleEligible && livingYaw != 0f)
++            {
++                Quaternion yaw = Quaternion.AngleAxis(livingYaw * livingLookDegrees, Vector3.up);
++                body.rotation = yaw * body.rotation;
++                restLevelCorrection = yaw * restLevelCorrection;
++            }
+             Apply(left, dt, settledRest);
+             Apply(right, dt, settledRest);
+             if (flight && Application.isPlaying)
+@@ -587,7 +667,12 @@
+             bool blendMotion = manual || a.returningToDriver;
+             float closure = nativeOwned ? nativeArms.VisualGripClosure(side) : -1f;
+             bool relaxed = !manual && !nativeOwned && character.HasRelaxedHands;
+-            if (a.joints != null) foreach (var j in a.joints) if (j != null) j.Pose(manual, relaxed, dt, closure);
++            float idleCurl = a == left ? livingCurlL : livingCurlR;
++            if (a.joints != null) foreach (var j in a.joints) if (j != null)
++            {
++                float stagger = .76f + .06f * Mathf.Clamp(j.finger,0,4);
++                j.Pose(manual, relaxed, dt, closure, nativeOwned || manual ? 0f : idleCurl * stagger);
++            }
+             a.apertureError=0; a.desiredAperture=0;
+             if (fitNativeGrip && nativeOwned && !manual && a.indexTip && a.thumbTip)
+             {
+@@ -605,11 +690,15 @@
+             Quaternion rotation = manual ? visualRoot.rotation * Quaternion.Euler(a.manualEuler) : hoverFacing * a.wristDriver.rotation * a.wristOffset;
+             if (restPoseWeight > 0f)
+                 rotation = Quaternion.Slerp(rotation, restLevelCorrection * transform.rotation * a.hoverWrist.rotation, restPoseWeight);
++            if (!manual && !nativeOwned && settledHover)
++                rotation = Quaternion.AngleAxis((a == left ? livingWristL : livingWristR)*10f, rotation * Vector3.forward) * rotation;
+             a.hand.rotation = blendMotion ? Quaternion.RotateTowards(a.hand.rotation,
+                 Quaternion.Slerp(a.hand.rotation, rotation, 1f - Mathf.Exp(-12f * dt)), 240f * dt) : rotation;
+             Vector3 target = manual ? visualRoot.TransformPoint(a.manualPosition) :
+                 Vector3.Lerp(VisualDriverPoint(a.wristDriver.position, hoverOffset),
+                     RestDriverPoint(a.hoverWrist.position), restPoseWeight);
++            if (!manual && !nativeOwned && settledHover && a.hasAuthoredSocket)
++                target += Vector3.up * (shellHeight * Mathf.Clamp(livingHandTravel,0f,.04f) * (a == left ? livingLeft : livingRight));
+             // Match visible thumb/index midpoint to the existing grip anchor while a native action owns the pose.
+             // This is a presentation correction; the native solver retains gameplay ownership.
+             bool native = !manual && nativeOwned;
+@@ -635,7 +724,7 @@
+             if (wanted.sqrMagnitude < .01f) wanted = Vector3.ProjectOnPlane(-visualRoot.up, dir).normalized;
+             if (wanted.sqrMagnitude < .01f) wanted = Vector3.ProjectOnPlane(visualRoot.right, dir).normalized;
+             a.bend = a.bend.sqrMagnitude < .01f ? wanted : Vector3.Slerp(a.bend, wanted, 1-Mathf.Exp(-10*dt));
+-            SolveLinks(a, origin, a.hand.position, pitch, blendMotion, settledHover);
++            SolveLinks(a, origin, a.hand.position, pitch, blendMotion, settledHover && livingLeft == 0f && livingRight == 0f && livingYaw == 0f);
+             if (a.returningToDriver && !a.clearanceBlocked && Vector3.Distance(a.hand.position, target) < .003f &&
+                 Quaternion.Angle(a.hand.rotation, rotation) < 2f)
+             {

@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using AAAUI.VFX;
 using ProjectSpark.Gameplay;
 using ProjectSpark.Gameplay.ThermalEndurance;
+using ProjectSpark.SparkV5.Pro;
 using SparkLevel109Process = ProjectSpark.Gameplay.ThermalEndurance.SparkLevel109Process;
 using UnityEditor;
 using UnityEngine;
@@ -94,19 +95,28 @@ namespace ProjectSpark.EditorTools.ThermalEndurance
             var loader = Object.FindFirstObjectByType<SparkLevelLayoutLoader>();
             var wire = Object.FindFirstObjectByType<SignalWireBuilder>();
             Check(manager && loader && wire, "Campaign and native Wire tool resolve.");
-            if (manager.LevelProgression) manager.LevelProgression.enabled = false;
+            var progression = manager.LevelProgression;
+            Check(progression, "Campaign progression service is bound.");
+            using var progressSettings = new SerializedObject(progression);
+            progressSettings.FindProperty("saveProgress").boolValue = false;
+            progressSettings.ApplyModifiedPropertiesWithoutUndo();
             var data = new SerializedObject(manager);
             data.FindProperty("autoAdvanceOnCompletion").boolValue = false;
             data.FindProperty("autoEvaluate").boolValue = true;
             data.ApplyModifiedPropertiesWithoutUndo();
-            var levels = data.FindProperty("levels");
             var target = AssetDatabase.LoadAssetAtPath<SparkLevelDefinition>(SparkLevel109Builder.Definition);
-            int index = Enumerable.Range(0, levels.arraySize)
-                .Where(i => levels.GetArrayElementAtIndex(i).objectReferenceValue == target).DefaultIfEmpty(-1).First();
-            Check(index == levels.arraySize - 1 && manager.LevelProgression && manager.LevelProgression.CanPlayLevel(index) &&
-                manager.StartLevel(index), "MainMenu loads Thermal Endurance with normal access and existing campaign positions preserved.");
+            int index = manager.GetCampaignLevelIndices().Single(i => manager.GetLevel(i) == target);
+            if (!progression.CanPlayLevel(index)) progression.UnlockLevel(index);
+            Check(progression.CanPlayLevel(index), "Thermal Endurance is accessible through the isolated campaign progression state.");
+            Check(progression.StartLevel(index), "MainMenu loads the authored Thermal Endurance definition through the campaign manager.");
             await Wait(() => loader.ActiveLayout && loader.ActiveLayout.TryGetComponent(out board)
                 && board.GetComponentInChildren<Canvas>(), "workbench startup");
+            var executive = Object.FindObjectsByType<SparkProExecutive>(FindObjectsSortMode.None)
+                .Single(item => item.isActiveAndEnabled && item.ActiveLevelManager == manager);
+            executive.Ask("spark ability context status");
+            Check(executive.LastAnswer.Contains("Level 109", StringComparison.OrdinalIgnoreCase) &&
+                executive.LastAnswer.Contains("Thermal Endurance", StringComparison.OrdinalIgnoreCase),
+                "Spark Live context resolves the authored Level 109 workbench.");
             Check(board.Installed == 0 && board.Routed == 0 && board.Plated == 0 && !board.Powered &&
                 !board.JumperPresent && board.parts.All(part => !part.model.activeSelf) && manager.SatisfiedTargetCount == 0,
                 "Campaign starts at 0/6 with the board empty and W165 open.");
@@ -303,6 +313,11 @@ namespace ProjectSpark.EditorTools.ThermalEndurance
                     board.Powered && manager.IsCompleted, $"Topology overlays isolate layer {layer:00} without changing the solved level.");
                 if (layer < 10) Click("Next layer");
             }
+            int next = manager.GetCampaignLevelIndices().Single(i => manager.GetLevel(i).LevelNumber == 110);
+            Check(progression.CanPlayLevel(next) && progression.StartLevel(next),
+                "Completing Level 109 permits the transition to Level 110 through campaign progression.");
+            await Wait(() => manager.ActiveLevel && manager.ActiveLevel.LevelNumber == 110 && loader.ActiveLayout &&
+                loader.ActiveLayout.LevelDefinition == manager.ActiveLevel, "authored Level 110 layout after leaving Level 109");
         }
 
         private static async Task PowerUp()

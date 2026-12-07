@@ -71,6 +71,7 @@ namespace ProjectSpark.SparkV5.Pro
         public SparkProHologram Hologram => hologram;
         public SparkState CharacterState => character ? character.State : SparkState.Idle;
         public bool PlaybackActive => playbackSource && playbackSource.isPlaying || tts && tts.NativeSpeaking;
+        internal bool PresentationAudioPending => awaitingAudio;
         public bool IsProcessing => submitting || awaitingAudio || SemanticBusy || (cloud && cloud.Busy);
         public bool SpeechOutputAvailable => voice && tts && tts.IsProviderAvailable;
         public bool SpeakAnswers => speakAnswers;
@@ -264,6 +265,13 @@ namespace ProjectSpark.SparkV5.Pro
 
         internal void AskPlayer(string question) => AskCore(question, true);
 
+        internal bool TryAskPlayer(string question)
+        {
+            if(!isActiveAndEnabled || submitting || string.IsNullOrWhiteSpace(question)) return false;
+            AskCore(question,true); // Retain PlayerReview and native confirmation routing.
+            return true;
+        }
+
         internal Func<NexusCommand, string, bool> PlayerReview { get; set; }
 
         private void AskCore(string question, bool fromPlayer, bool routeReview = true){
@@ -347,8 +355,8 @@ namespace ProjectSpark.SparkV5.Pro
             }
             if(warning){Publish("A current level safety warning is active. Follow official safety instructions first.",false);return;}
             submitting=true;returnState=SparkState.Idle;
-            if (microphone) microphone.YieldForResponse();
             try{
+                if (microphone) microphone.YieldForResponse();
                 if (SparkEngineeringDeviceOperator.TryHandleFrom(this, Regex.Replace(question, @"[,;]\s*", " ").TrimEnd('?', '.', '!'), out string controlResponse) ||
                     SparkEngineeringControlHub.TryHandleFrom(this, question, out controlResponse, playerRequest: fromPlayer))
                 {

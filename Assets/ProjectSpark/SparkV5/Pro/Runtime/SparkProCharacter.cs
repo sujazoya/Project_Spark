@@ -23,7 +23,17 @@ namespace ProjectSpark.SparkV5.Pro
         public SparkState State { get; private set; }
         public bool WarningActive { get; private set; }
         public AudioSource Voice => voice;       
-        internal float VisualEyeOpening { get; private set; } = 1f;
+        private float baseVisualEyeOpening = 1f;
+        private float showcaseEyeMultiplier = 1f;
+        private int showcaseEyeFrame = -100;
+        internal float VisualEyeOpening
+        {
+            get => baseVisualEyeOpening * (LivingIdleAllowed && Time.frameCount-showcaseEyeFrame <= 1 ? showcaseEyeMultiplier : 1f);
+            private set => baseVisualEyeOpening=value;
+        }
+        internal void SetShowcaseEye(float multiplier)
+        { showcaseEyeMultiplier=Mathf.Clamp(multiplier,.64f,1.38f); showcaseEyeFrame=Time.frameCount; }
+        internal string ShowcaseIdleBlockReason => $"Character gate: requested={requested}, state={State}, gesture={gesture}, speaking={(voice && voice.isPlaying)}, walking={walking}, ready={ready}, enabled={isActiveAndEnabled}";
         internal float VisualVoiceOpening => State == SparkState.Speaking
             ? visemeValid && mouth is not (SparkMouth.Rest or SparkMouth.MBP) ? Mathf.Max(.28f, amplitude) : amplitude
             : 0f;
@@ -35,6 +45,14 @@ namespace ProjectSpark.SparkV5.Pro
             State is SparkState.Listening or SparkState.Speaking or SparkState.Observing ? focus : null;
         internal bool HasRelaxedHands => gesture == SparkGesture.None && !walking &&
             State is not (SparkState.Warning or SparkState.Speaking);
+        internal SparkGesture PresentationGesture => gesture;
+        internal float PresentationArmLift { get; private set; }
+        internal bool LivingIdleAllowed => ready && isActiveAndEnabled && !WarningActive && !walking &&
+            gesture == SparkGesture.None && !(voice && voice.isPlaying) &&
+            (requested == SparkState.Idle || requested == SparkState.Waiting) &&
+            (State == SparkState.Idle || State == SparkState.Waiting);
+        [SerializeField] bool livingDoubleBlink = true;
+        bool livingSecondBlink;
         public event Action InterruptRequested;
         public event Action<SparkState> StateChanged;
         public event Action<string> Diagnostic;
@@ -72,7 +90,15 @@ namespace ProjectSpark.SparkV5.Pro
         public void BindVoice(AudioSource source) { voice=source; }
         public void FocusOn(Transform target) { focus=target; }
         public void SetPoseRate(int hz) { poseHz=Mathf.Clamp(hz,15,60); }
-        public void SetState(SparkState value) { if(value==SparkState.Warning) { SetWarning(true); return; } requested=value; }
+        private SparkProExecutive presentationOwner;
+        private float teachingHoldUntil;
+
+        public void SetState(SparkState value)
+        {
+            if (value == SparkState.Warning) { SetWarning(true); return; }
+            requested = value;
+            if (value == SparkState.Teaching) teachingHoldUntil = Time.unscaledTime + .4f;
+        }
         public void SetWarning(bool active) { if(WarningActive==active)return; WarningActive=active; if(active){StopNavigation();ClearGesture();} }
         public void SetViseme(SparkMouth value) { mouth=value;visemeValid=true; }
         public void ClearViseme() { visemeValid=false;mouth=SparkMouth.Rest; }
@@ -106,6 +132,7 @@ namespace ProjectSpark.SparkV5.Pro
         void Awake()
         {
             originalArms = GetComponent<SparkTelescopicArms>();
+            presentationOwner = GetComponent<SparkProExecutive>();
             block = new MaterialPropertyBlock();
             Emission = Shader.PropertyToID("_EmissionColor");
             BaseColor = Shader.PropertyToID("_BaseColor");
@@ -134,12 +161,20 @@ namespace ProjectSpark.SparkV5.Pro
         {
             if(!ready)return;float now=Time.unscaledTime;if(now-lastPose<1f/poseHz)return;float dt=Mathf.Min(.1f,now-lastPose);lastPose=now;float k=1-Mathf.Exp(-13*dt);
             if(walking && (!agent||!agent.isOnNavMesh||(!agent.pathPending&&(!agent.hasPath||agent.remainingDistance<=agent.stoppingDistance+walkArrivalTolerance))))StopNavigation();
-            bool speaking=voice && voice.isPlaying;SparkState next=WarningActive?SparkState.Warning: speaking?SparkState.Speaking:walking?SparkState.Walking:requested;
+            if (now >= gestureEnd) ClearGesture();
+            bool speaking = voice && voice.isPlaying || presentationOwner && presentationOwner.PlaybackActive;
+            if (requested == SparkState.Teaching && now >= teachingHoldUntil && gesture == SparkGesture.None &&
+                !speaking && !(presentationOwner && presentationOwner.PresentationAudioPending))
+                requested = SparkState.Idle;
+            SparkState next=WarningActive?SparkState.Warning: speaking?SparkState.Speaking:walking?SparkState.Walking:requested;
             if(next!=State){State=next;StateChanged?.Invoke(next);}
-            if(now>=gestureEnd)ClearGesture();if(now>=blinkAt){blinkStart=now;blinkAt=now+UnityEngine.Random.Range(2.5f,5.2f);}
+            if(now>=blinkAt){blinkStart=now;
+                if(livingDoubleBlink && LivingIdleAllowed && !livingSecondBlink && UnityEngine.Random.value < .12f)
+                { livingSecondBlink=true; blinkAt=now+.30f; }
+                else { livingSecondBlink=false; blinkAt=now+UnityEngine.Random.Range(2.5f,5.2f); }}
             float bp=(now-blinkStart)/.17f;float blink=bp>=0&&bp<=1?1-.94f*Mathf.Sin(bp*Mathf.PI):1;
             VisualEyeOpening = blink * (State == SparkState.Listening ? 1.12f : 1f);
-            float rms=0;if(speaking){voice.GetOutputData(audio,0);for(int i=0;i<audio.Length;i++)rms+=audio[i]*audio[i];rms=Mathf.Clamp01(Mathf.Sqrt(rms/audio.Length)*10);}
+            float rms=0;if(voice && voice.isPlaying){voice.GetOutputData(audio,0);for(int i=0;i<audio.Length;i++)rms+=audio[i]*audio[i];rms=Mathf.Clamp01(Mathf.Sqrt(rms/audio.Length)*10);}
             amplitude=Mathf.Lerp(amplitude,rms,k);phase+=dt*(walking?9f:2f);
             foreach(var r in rigs)Animate(r,now,k,blink,speaking);
         }
@@ -174,6 +209,7 @@ namespace ProjectSpark.SparkV5.Pro
             SparkGesture active = warn ? SparkGesture.Stop : gesture != SparkGesture.None ? gesture :
                 speaking ? SparkGesture.Explain : SparkGesture.None;
             float arm=active==SparkGesture.Explain?22+10*Mathf.Sin(now*2.7f):active==SparkGesture.Celebrate?60:active==SparkGesture.Stop?42:active==SparkGesture.Wave?55:active==SparkGesture.Think?26:active==SparkGesture.Offer?34:active==SparkGesture.Inspect?30:active==SparkGesture.Count?40:0;
+            PresentationArmLift = arm / 60f;
             bool OwnsArm(int side) => originalArms && originalArms.OwnsPose(side == 0
                 ? SparkTelescopicArms.ManipulatorSide.Left : SparkTelescopicArms.ManipulatorSide.Right);
             for (int side = 0; side < 2; side++)

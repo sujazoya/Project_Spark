@@ -37,7 +37,7 @@ namespace ProjectSpark.Level103.Editor
         private const float TableTargetWidth = 10.13f;
         private const float TableTargetDepth = 7.51f;
 
-        [MenuItem("Tools/Project Spark/Levels/Create Level 103")]
+        [MenuItem("Tools/Project Spark/Automatic Level Generator/103/Build Art Layout")]
         public static void BuildFromLevelMenu() { BuildFull(); }
 
         [MenuItem(Menu + "1. Build FULL Level_103_Layout")]

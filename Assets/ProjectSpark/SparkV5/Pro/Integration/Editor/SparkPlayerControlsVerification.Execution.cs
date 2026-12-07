@@ -26,7 +26,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         private const string MainMenu = "Assets/My_Assets/_Project_Spark/Scenes/MainMenu/MainMenu.unity";
         private const string Pro = "Assets/ProjectSpark/SparkV5/Pro/Integration/";
         private const string Gameplay = "Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/";
-        private const int BatchLimit = 14;
+        private const int BatchLimit = 30;
         private enum ResultKind { Answer, Authorization, Prerequisite, Mode, DemonstrationStart, DemonstrationStep, DemonstrationStop, Hologram, Flight, Derived }
         private sealed class RouteCase
         {
@@ -169,13 +169,21 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 await VerifyNaturalLanguageInput(live, spark, hub, manager, click, checkpointPreserved, log);
                 return;
             }
-            Require(request is "next" or "retry", "Use next or retry for the player execution batch.");
+            if (request == "review")
+            {
+                InspectAuthoredConstructionReviews(log);
+                return;
+            }
+            bool recovering = request == ProjectSpark.AutoQA.Editor.SparkAutoQAStudio.RecoveryFixture;
+            bool comparingMechanical = request == ProjectSpark.AutoQA.Editor.SparkAutoQAStudio.MechanicalComparisonRequest;
+            Require(recovering || comparingMechanical || request is "next" or "retry" or "device" or "animation-certification" or "animation-landing" or "animation-guided" or "animation-personality", "Use a supported player verification request.");
             var catalog = SparkNexusCatalog.Native().Where(command => !command.DeveloperOnly).ToDictionary(command => command.Id);
             var fixtures = ExecutionCases.ToDictionary(item => item.Id);
             Require(fixtures.Keys.All(catalog.ContainsKey), "A player fixture refers to an unavailable catalog route.");
             var ledger = File.Exists(ExecutionLedger) ? JObject.Parse(File.ReadAllText(ExecutionLedger)) : new JObject();
             var results = (JObject)(ledger["results"] ?? (ledger["results"] = new JObject()));
-            int slot = manager.GetCampaignLevelIndices().Single(index => manager.GetLevel(index).LevelNumber == 21);
+            int requestedLevelNumber = recovering ? ProjectSpark.AutoQA.Editor.SparkAutoQAStudio.RequestedRecoveryLevel() : 21;
+            int slot = manager.GetCampaignLevelIndices().Single(index => manager.GetLevel(index).LevelNumber == requestedLevelNumber);
             bool speak = spark.SpeakAnswers;
             var progression = manager.LevelProgression;
             bool progressionEnabled = progression && progression.enabled;
@@ -183,6 +191,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             var enforce = settings.FindProperty("enforceProgressionAccess");
             var advance = settings.FindProperty("autoAdvanceOnCompletion");
             bool previousEnforce = enforce.boolValue, previousAdvance = advance.boolValue;
+            var research = CaptureTestPreferences();
             spark.SetSpeakAnswers(false);
             if (progression) progression.enabled = false;
             enforce.boolValue = false;
@@ -190,9 +199,26 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             settings.ApplyModifiedPropertiesWithoutUndo();
             try
             {
-                Require(manager.StartLevel(slot), "Cannot prepare authored Level 21 without writing player progress.");
-                await Wait(() => manager.ActiveLevel && manager.ActiveLevel.LevelNumber == 21 &&
-                    manager.LayoutLoader.ActiveLayout && manager.HasCurrentElectricalEvaluation, "authored Level 21 evaluator");
+                Require(manager.StartLevel(slot), $"Cannot prepare authored Level {requestedLevelNumber} without writing player progress.");
+                await Wait(() => manager.ActiveLevel && manager.ActiveLevel.LevelNumber == requestedLevelNumber &&
+                    manager.LayoutLoader.ActiveLayout && manager.HasCurrentElectricalEvaluation, $"authored Level {requestedLevelNumber} evaluator");
+                if (recovering)
+                {
+                    await ProjectSpark.AutoQA.Editor.SparkAutoQAStudio.RunRecovery(spark, click, checkpointPreserved, log);
+                    return;
+                }
+                if (comparingMechanical)
+                {
+                    await ProjectSpark.AutoQA.Editor.SparkAutoQAStudio.RunMechanicalComparison(spark, click, checkpointPreserved, log);
+                    return;
+                }
+                if (request is "animation-certification" or "animation-landing" or "animation-guided" or "animation-personality")
+                {
+                    await ProjectSpark.AutoQA.Editor.SparkAutoQAStudio.RunCertification(spark, click, checkpointPreserved, log,
+                        landingRegression: request == "animation-landing", guidedRun: request == "animation-guided",
+                        personalityRun: request == "animation-personality");
+                    return;
+                }
                 if (!live.Visible) await click(Find<Button>("Open Spark Live"), false);
                 await Wait(() => live.Visible, "Spark Live after the authored level transition");
                 if (!live.GetComponentsInChildren<SparkNexusPanel>().Any(item => item.Visible))
@@ -206,7 +232,8 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 string shared = Fingerprint(level, layout, sceneDigest);
                 var cases = ExecutionCases.Concat(DeriveExecutionCases(catalog, fixtures.Keys)).ToArray();
                 var revisions = cases.ToDictionary(item => item.Id, item => RouteRevision(shared, item, catalog[item.Id]));
-                var pending = cases.Where(item => NeedsRun(item, request == "retry")).Take(BatchLimit).ToArray();
+                var pending = cases.Where(item => NeedsRun(item, request == "retry"))
+                    .OrderBy(item => results[item.Id] != null).Take(BatchLimit).ToArray();
                 ledger["run"] = DateTimeOffset.Now.ToString("O");
                 ledger["unity"] = Application.unityVersion;
                 ledger["graphics"] = SystemInfo.graphicsDeviceType.ToString();
@@ -227,6 +254,11 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 var flight = spark.GetComponent<SparkV5FlightController>();
                 var arms = spark.GetComponent<SparkTelescopicArms>();
                 var preview = (TMP_Text)previewField.GetValue(nexus);
+                if (request == "device")
+                {
+                    await VerifyIsolatedDevicePort(spark, manager, hub, nexus, workflow, click, OpenCard, FillParameter, checkpointPreserved, log);
+                    return;
+                }
                 foreach (var item in pending)
                 {
                     string revision = revisions[item.Id];
@@ -246,10 +278,17 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                         Func<string, Task<string>> setup = async (string id) =>
                         {
                             await OpenCard(id);
-                            if (id == "teach.model") FillParameter("resistor");
+                            string parameter = id switch
+                            {
+                                "teach.model" => "resistor", "teach.lesson" => "level 21", "teach.answer" => "the capacitor stores charge",
+                                _ => ContinuationInputs.GetValueOrDefault(id)
+                            };
+                            if (parameter != null) FillParameter(parameter);
                             var control = Find<Button>("Send", nexus.transform);
                             Require(control && control.interactable, "Setup card unavailable: " + id + ". " + preview.text);
                             await click(control, false);
+                            if (workflow.LastCommandId == id && workflow.Stage == NexusStage.AwaitingApproval && IsIsolatedConfirmation(id))
+                                await click(Find<Button>("Confirm", nexus.transform), false);
                             Require(workflow.LastCommandId == id && workflow.Stage == NexusStage.Answered,
                                 "Setup did not complete through the player card: " + id);
                             return workflow.Detail;
@@ -303,6 +342,15 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                             if (simulatedTouch) row["input"] = "Game View simulated touch";
                             row["submit_input"] = true;
                             Require(workflow.LastCommandId == item.Id, "Spark Live routed to a different intent.");
+                            if (item.Kind == ResultKind.Derived && IsIsolatedConfirmation(item.Id))
+                            {
+                                Require(workflow.Stage == NexusStage.AwaitingApproval && !hub.IsExecuting &&
+                                    hub.Mode == originalMode && hub.WiringOperationRevision == operation &&
+                                    manager.CircuitSystem.TopologyVersion == topology,
+                                    "An isolated command ran before the player confirmation.");
+                                await click(Find<Button>("Confirm", nexus.transform), true);
+                                row["confirmation"] = "Simulated touch, isolated gameplay command";
+                            }
                             row["stage"] = workflow.Stage.ToString();
                             row["response"] = workflow.Detail;
                             if (item.Kind == ResultKind.Derived)
@@ -494,6 +542,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             }
             finally
             {
+                RestoreTestPreferences(research);
                 spark.SetSpeakAnswers(speak);
                 if (progression) progression.enabled = progressionEnabled;
                 settings.Update();

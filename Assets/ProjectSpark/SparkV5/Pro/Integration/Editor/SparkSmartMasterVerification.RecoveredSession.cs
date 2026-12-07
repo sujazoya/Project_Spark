@@ -54,7 +54,8 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             var selection = session.Executive.ActiveSelectionController;
             selection.ClearSelection();
             string denied = session.Send("omega.absolute_check", " motion right");
-            if (selection.SelectedObject || !Has(denied, "Select a supported object") || !arms.AreOriginalArmsResting)
+            if (selection.SelectedObject || !Has(denied, "No selected object") || !arms.AreOriginalArmsResting ||
+                Field<bool>(session.Director, "MotionBusy"))
                 throw new InvalidOperationException("ABSOLUTE did not report the live missing-selection blocker. " + denied);
             SelectFixtureResistor(session);
             session.Probe("omega.absolute_check", "the blocker changes when an authored selection becomes available, with no physical dispatch", reply =>

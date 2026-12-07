@@ -36,6 +36,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             SparkGrandOmegaAbsoluteVerification.Audit(Folder);
             SparkMasterTeacherSelfTests.Run();
             SparkMasterTeacherAutoTests.Run();
+            SparkReleaseEditorEvidence.Capture();
         }
 
         internal static async Task Verify(Action<string> log, bool functional = false, bool nativeWarp = false, string smartTrace = null)
@@ -137,8 +138,8 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 var catalog=new SparkNexusCatalog();
                 catalog.Register("Installed", SparkNexusCatalog.Native());
                 var cards=catalog.Commands.Where(c=>c.Capability==NexusCapability.Ability).ToArray();
-                const string prefix="spark ability ";
-                Check(cards.Length==SparkSuperAbilityDirector.Commands.Length&&cards.Select(c=>c.Phrase.Substring(prefix.Length)).ToHashSet(StringComparer.Ordinal).SetEquals(SparkSuperAbilityDirector.Commands),
+                Check(cards.Length == SparkSuperAbilityDirector.Commands.Length &&
+                    cards.Select(DirectorRoute).ToHashSet(StringComparer.Ordinal).SetEquals(SparkSuperAbilityDirector.Commands),
                     $"Live OMEGA and NEXUS registered the same {cards.Length} commands");
                 Check(Has("prime native status", "PRIME")&&Has("generator native status", "GENERATOR"), "Registered native cards have existing runtime routes");
                 Check(Has("supervisor status", "First reported pending objective"), "Mission recommendation reads a pending target from the official evaluator");
@@ -209,6 +210,13 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             if (failures > 0) throw new InvalidOperationException($"{failures} master fixture checks failed. See individual assertions above.");
         }
 
+        private static string DirectorRoute(NexusCommand entry)
+        {
+            const string prefix = "spark ability ";
+            return entry.Phrase.StartsWith(prefix, StringComparison.Ordinal)
+                ? entry.Format("").Substring(prefix.Length).TrimEnd() : "";
+        }
+
         private static void VerifyFunctional(SparkProExecutive executive, LevelGamePlayManager manager,
             SparkLevelLayout layout, SparkEngineeringControlHub hub, Func<string, string> ask, Action<bool, string> check, Action<string> log)
         {
@@ -260,9 +268,14 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 var continueDrawing = commands.Single(entry => entry.Id == "wire.continue");
                 if (hub.GetNexusConstructionPlan(out string noPlan) == null)
                 {
+                    var priorMode = hub.Mode;
                     workflow.Start(continueDrawing, "");
-                    check(workflow.Stage == NexusStage.Failed && workflow.Detail == noPlan,
-                        "NEXUS continue with no paused run uses the reviewed-plan gate: " + workflow.Detail);
+                    bool refusalRetained = !string.IsNullOrWhiteSpace(noPlan) &&
+                        workflow.Detail.StartsWith(noPlan, StringComparison.Ordinal) &&
+                        (workflow.Detail.Length == noPlan.Length || workflow.Detail[noPlan.Length] == '\n');
+                    check(workflow.Stage == NexusStage.Failed && refusalRetained && !hub.IsExecuting &&
+                        hub.Mode == priorMode && hub.WiringOperationRevision == operation,
+                        "NEXUS continue reports the reviewed-plan refusal with no dispatch or mode change.");
                 }
                 long scanStart = System.Diagnostics.Stopwatch.GetTimestamp();
                 long scanBytes = GC.GetAllocatedBytesForCurrentThread();
@@ -270,9 +283,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 string Cell(string value) => "\"" + value.Replace("\"", "\"\"") + "\"";
                 foreach (var entry in commands)
                 {
-                    const string prefix = "spark ability ";
-                    bool valid = entry.Capability != NexusCapability.Ability ||
-                        entry.Phrase.StartsWith(prefix, StringComparison.Ordinal) && routes.Contains(entry.Phrase.Substring(prefix.Length));
+                    bool valid = entry.Capability != NexusCapability.Ability || routes.Contains(DirectorRoute(entry));
                     string blocker = workflow.Blocker(entry, context.Snapshot);
                     rows.Add(string.Join(",", Cell(entry.Id), Cell(entry.Capability.ToString()), Cell(entry.Phrase),
                         entry.Aliases.Count.ToString(), Cell(valid ? "Registered" : "Missing director route"), Cell(blocker)));
@@ -284,7 +295,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 string allocationReadback = allocated > 0 ? $"{allocated} thread bytes" : "thread allocation counter unavailable";
                 log($"AVAILABILITY | {commands.Length} cards | {elapsed:F2} ms | {allocationReadback}; managed heap delta {heapDelta} bytes. Includes CSV row formatting and excludes disk write.");
                 check(rows.Count == 517 && catalog.Commands.Where(entry => entry.Capability == NexusCapability.Ability)
-                    .Select(entry => entry.Phrase.Substring("spark ability ".Length)).ToHashSet(StringComparer.Ordinal).SetEquals(routes),
+                    .Select(DirectorRoute).ToHashSet(StringComparer.Ordinal).SetEquals(routes),
                     "516 individual cards checked against current live availability, including 412 director registrations");
 
                 // These installed self-tests run bounded policy or numerical checks. None requests actuation.

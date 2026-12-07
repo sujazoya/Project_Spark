@@ -1,0 +1,78 @@
+GHOST IN THE CIRCUIT / DFX16-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS MainMenu gameplay and Wire tool resolve.
+PASS Campaign loads Level 108.
+PASS Empty start with W157 and bench power open.
+PASS Board 10.13 × 7.51 centered on 15.79 × 8.54 tabletop.
+PASS Wrong component rejected.
+PASS Fit part is available.
+PASS Solder is available.
+PASS Assembly buttons install a native contact and show the part.
+PASS Manager objective 1/6.
+PASS An open via blocks the route until plated.
+PASS World-space Wire tool connects the highlighted copper pads.
+PASS All routes and vias alone cannot start without W157.
+PASS W157 connects through the native circuit graph.
+PASS Manager objective 2/6.
+PASS Bench disconnect closes.
+PASS Start Standby
+Standby  ·  standby 0.623 A  ·  24 °C  ·  low samples DDR 31 / CLK 31
+PASS Manager objective 3/6.
+PASS Standby symptom alone cannot authorize a repair.
+PASS Start Isolate
+Isolate  ·  standby 0.049 A  ·  24 °C  ·  low samples DDR 0 / CLK 0
+PASS F1 requires and has comparative evidence.
+PASS Energized rework rejected for F1.
+PASS Isolate for component work.
+PASS Wrong repair footprint rejected.
+PASS Correct repair clears F1.
+PASS Reapply bench power.
+PASS Start ColdBoot
+ColdBoot  ·  standby 0.049 A  ·  24 °C  ·  low samples DDR 0 / CLK 0
+PASS Cold boot alone cannot prove the warm DDR4 fault.
+PASS Start WarmMemory
+WarmMemory  ·  standby 0.037 A  ·  68 °C  ·  low samples DDR 34 / CLK 0
+PASS F2 requires and has comparative evidence.
+PASS Energized rework rejected for F2.
+PASS Isolate for component work.
+PASS Wrong repair footprint rejected.
+PASS Correct repair clears F2.
+PASS Reapply bench power.
+PASS Start ColdBoot
+ColdBoot  ·  standby 0.049 A  ·  24 °C  ·  low samples DDR 0 / CLK 0
+PASS Start PCIeClock
+PCIeClock  ·  standby 0.049 A  ·  68 °C  ·  low samples DDR 0 / CLK 7
+PASS PCIe clock contact confirmed with cold/stress evidence.
+PASS Manager objective 4/6.
+PASS F3 requires and has comparative evidence.
+PASS Energized rework rejected for F3.
+PASS Isolate for component work.
+PASS Wrong repair footprint rejected.
+PASS Correct repair clears F3.
+PASS Reapply bench power.
+PASS Start ColdBoot
+ColdBoot  ·  standby 0.049 A  ·  24 °C  ·  low samples DDR 0 / CLK 0
+PASS Start WarmMemory
+WarmMemory  ·  standby 0.049 A  ·  68 °C  ·  low samples DDR 0 / CLK 0
+PASS Start PCIeClock
+PCIeClock  ·  standby 0.049 A  ·  68 °C  ·  low samples DDR 0 / CLK 0
+PASS Cold POST, warm DDR4 and stressed PCIe all qualify.
+PASS Manager objective 5/6.
+PASS Solved protected operation is enabled before W157 interruption.
+PASS Open W157 is available.
+PASS Open W157 removes the graph edge, de-energizes the load, and blocks reset.
+PASS Restore W157 is available.
+PASS Restored W157 requires fresh diagnostic qualification and explicit reset.
+PASS Start ColdBoot
+ColdBoot  ·  standby 0.049 A  ·  24 °C  ·  low samples DDR 0 / CLK 0
+PASS Start WarmMemory
+WarmMemory  ·  standby 0.049 A  ·  68 °C  ·  low samples DDR 0 / CLK 0
+PASS Start PCIeClock
+PCIeClock  ·  standby 0.049 A  ·  68 °C  ·  low samples DDR 0 / CLK 0
+PASS Cold POST, warm DDR4 and stressed PCIe all qualify.
+PASS New cold, warm and PCIe evidence permits explicit reset.
+PASS Manager objective 6/6.
+PASS Native supervisor output and campaign completion agree.
+PASS Diagnostic bench loads remain intact through all fault and recovery tests.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

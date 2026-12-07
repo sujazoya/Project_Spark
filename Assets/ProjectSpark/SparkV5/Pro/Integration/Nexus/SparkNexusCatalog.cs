@@ -502,8 +502,8 @@ namespace ProjectSpark.SparkV5.Pro
             yield return new("omega.matrix_pick_1", "OMEGA", "Select world 1", "spark ability matrix pick 1", NexusCapability.Ability);
             yield return new("omega.matrix_pick_2", "OMEGA", "Select world 2", "spark ability matrix pick 2", NexusCapability.Ability);
             yield return new("omega.matrix_pick_3", "OMEGA", "Select world 3", "spark ability matrix pick 3", NexusCapability.Ability);
-            yield return new("omega.matrix_source", "OMEGA", "Edit world source voltage", "spark ability matrix source", NexusCapability.Ability);
-            yield return new("omega.matrix_resistor", "OMEGA", "Edit world resistor branch", "spark ability matrix resistor", NexusCapability.Ability);
+            yield return new("omega.matrix_source", "OMEGA", "Edit world source voltage", "spark ability matrix source {value}", NexusCapability.Ability, NexusParameter.Text);
+            yield return new("omega.matrix_resistor", "OMEGA", "Edit world resistor branch", "spark ability matrix resistor {value}", NexusCapability.Ability, NexusParameter.Text);
             yield return new("omega.matrix_solve", "OMEGA", "Recalculate selected world", "spark ability matrix solve", NexusCapability.Ability);
             yield return new("omega.matrix_auto", "OMEGA", "Automatic three-world comparison", "spark ability matrix auto", NexusCapability.Ability);
             yield return new("omega.matrix_compare", "OMEGA", "Compare worlds", "spark ability matrix compare", NexusCapability.Ability);
@@ -524,8 +524,8 @@ namespace ProjectSpark.SparkV5.Pro
             yield return new("omega.sentinel_zone_add", "OMEGA", "Add observation zone", "spark ability sentinel zone add", NexusCapability.Ability);
             yield return new("omega.sentinel_zone_clear", "OMEGA", "Clear observation zones", "spark ability sentinel zone clear", NexusCapability.Ability);
             yield return new("omega.sentinel_zone_show", "OMEGA", "Toggle zone rings", "spark ability sentinel zone show", NexusCapability.Ability);
-            yield return new("omega.sentinel_threshold", "OMEGA", "Displacement thresholds", "spark ability sentinel threshold", NexusCapability.Ability);
-            yield return new("omega.sentinel_interval", "OMEGA", "Surveillance interval", "spark ability sentinel interval", NexusCapability.Ability);
+            yield return new("omega.sentinel_threshold", "OMEGA", "Displacement thresholds", "spark ability sentinel threshold {value}", NexusCapability.Ability, NexusParameter.Text);
+            yield return new("omega.sentinel_interval", "OMEGA", "Surveillance interval", "spark ability sentinel interval {value}", NexusCapability.Ability, NexusParameter.Text);
             yield return new("omega.sentinel_report", "OMEGA", "Current observation report", "spark ability sentinel report", NexusCapability.Ability);
             yield return new("omega.sentinel_history", "OMEGA", "Alert transition history", "spark ability sentinel history", NexusCapability.Ability);
             yield return new("omega.sentinel_status", "OMEGA", "Sentinel status", "spark ability sentinel status", NexusCapability.Ability);
@@ -572,7 +572,7 @@ namespace ProjectSpark.SparkV5.Pro
             yield return new("omega.warp_cancel", "OMEGA", "Cancel owned route", "spark ability warp cancel", NexusCapability.Ability);
             yield return new("omega.warp_self_test", "OMEGA", "WARP routing self-test", "spark ability warp self test", NexusCapability.Ability);
             yield return new("omega.warp_portal", "OMEGA", "Holographic route portals", "spark ability warp portal", NexusCapability.Ability);
-            yield return new("omega.warp_height", "OMEGA", "Destination height", "spark ability warp height", NexusCapability.Ability);
+            yield return new("omega.warp_height", "OMEGA", "Destination height", "spark ability warp height {value}", NexusCapability.Ability, NexusParameter.Text);
             yield return new("omega.generator_native_plan", "OMEGA", "GENERATOR native / Plan", "spark ability generator native plan", NexusCapability.Ability);
             yield return new("omega.generator_native_approve", "OMEGA", "GENERATOR native / Approve", "spark ability generator native approve", NexusCapability.Ability);
             yield return new("omega.generator_native_status", "OMEGA", "GENERATOR native / Status", "spark ability generator native status", NexusCapability.Ability);
@@ -596,12 +596,12 @@ namespace ProjectSpark.SparkV5.Pro
             yield return new("omega.generator_clear", "OMEGA", "Clear blueprint", "spark ability generator clear", NexusCapability.Ability);
             yield return new("omega.generator_self_test", "OMEGA", "GENERATOR self-test", "spark ability generator self test", NexusCapability.Ability);
             yield return new("omega.prime_plan", "OMEGA", "Cognitive plan", "spark ability prime plan", NexusCapability.Ability);
-            yield return new("omega.prime_goal", "OMEGA", "Goal help", "spark ability prime goal", NexusCapability.Ability);
+            yield return new("omega.prime_goal", "OMEGA", "Goal help", "spark ability prime goal {value}", NexusCapability.Ability, NexusParameter.Text);
             yield return new("omega.prime_goal_diagnose", "OMEGA", "Auto-route diagnosis", "spark ability prime goal diagnose", NexusCapability.Ability);
             yield return new("omega.prime_goal_experiment", "OMEGA", "Digital twin goal", "spark ability prime goal experiment", NexusCapability.Ability);
             yield return new("omega.prime_goal_demonstrate", "OMEGA", "Science demonstration goal", "spark ability prime goal demonstrate", NexusCapability.Ability);
             yield return new("omega.prime_goal_design_lowpass_1000", "OMEGA", "Design 1 kHz filter goal", "spark ability prime goal design lowpass 1000", NexusCapability.Ability);
-            yield return new("omega.prime_add", "OMEGA", "Add typed operation", "spark ability prime add", NexusCapability.Ability);
+            yield return new("omega.prime_add", "OMEGA", "Add typed operation", "spark ability prime add {value}", NexusCapability.Ability, NexusParameter.Text);
             yield return new("omega.prime_remove", "OMEGA", "Remove last step", "spark ability prime remove", NexusCapability.Ability);
             yield return new("omega.prime_start", "OMEGA", "Start manual plan", "spark ability prime start", NexusCapability.Ability);
             yield return new("omega.prime_next", "OMEGA", "Execute next step", "spark ability prime next", NexusCapability.Ability);
@@ -629,7 +629,7 @@ namespace ProjectSpark.SparkV5.Pro
             yield return new("omega.absolute_assisted", "OMEGA", "Assisted scheduling", "spark ability absolute assisted", NexusCapability.Ability);
             yield return new("omega.absolute_automatic", "OMEGA", "Automatic scheduling", "spark ability absolute automatic", NexusCapability.Ability);
             yield return new("omega.absolute_recommend", "OMEGA", "Recommend next goal", "spark ability absolute recommend", NexusCapability.Ability);
-            yield return new("omega.absolute_add", "OMEGA", "Add prioritized goal", "spark ability absolute add", NexusCapability.Ability);
+            yield return new("omega.absolute_add", "OMEGA", "Add prioritized goal", "spark ability absolute add {value}", NexusCapability.Ability, NexusParameter.Text);
             yield return new("omega.absolute_remove", "OMEGA", "Remove latest goal", "spark ability absolute remove", NexusCapability.Ability);
             yield return new("omega.absolute_next", "OMEGA", "Execute next goal", "spark ability absolute next", NexusCapability.Ability);
             yield return new("omega.absolute_run", "OMEGA", "Run prioritized queue", "spark ability absolute run", NexusCapability.Ability);

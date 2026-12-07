@@ -48,6 +48,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             var mouse = InputSystem.AddDevice<Mouse>();
             var touch = InputSystem.AddDevice<Touchscreen>();
             var keyboard = InputSystem.AddDevice<Keyboard>();
+            AssemblyReloadEvents.beforeAssemblyReload += ReleaseReplayInput;
             try
             {
                 await Click(launcher);
@@ -59,7 +60,11 @@ namespace ProjectSpark.SparkV5.Pro.Editor
 
                 if (File.Exists(ExecutionRequest))
                 {
-                    await VerifyExecutionBatch(panel, executive, hub, manager, mouse, Click,
+                    string request = File.ReadAllText(ExecutionRequest).Trim();
+                    bool interactive = request is "animation-guided" or ProjectSpark.AutoQA.Editor.SparkAutoQAStudio.RecoveryFixture or
+                        ProjectSpark.AutoQA.Editor.SparkAutoQAStudio.MechanicalComparisonRequest;
+                    if (interactive) ReleaseReplayInput();
+                    await VerifyExecutionBatch(panel, executive, hub, manager, mouse, interactive ? ClickWithPlayerHandoff : Click,
                         () => PlayerPrefs.HasKey(saveKey) == checkpointExists && PlayerPrefs.GetString(saveKey) == checkpoint, log);
                     return;
                 }
@@ -185,11 +190,32 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             }
             finally
             {
-                InputSystem.RemoveDevice(keyboard);
-                InputSystem.RemoveDevice(touch);
-                InputSystem.RemoveDevice(mouse);
-                InputSystem.settings = original;
-                Object.Destroy(settings);
+                AssemblyReloadEvents.beforeAssemblyReload -= ReleaseReplayInput;
+                ReleaseReplayInput();
+                if (settings)
+                {
+                    if (Application.isPlaying) Object.Destroy(settings);
+                    else Object.DestroyImmediate(settings);
+                }
+            }
+
+            void ReleaseReplayInput()
+            {
+                if (keyboard.added) InputSystem.RemoveDevice(keyboard);
+                if (touch.added) InputSystem.RemoveDevice(touch);
+                if (mouse.added) InputSystem.RemoveDevice(mouse);
+                if (InputSystem.settings == settings) InputSystem.settings = original;
+            }
+
+            async Task ClickWithPlayerHandoff(Button button, bool touchscreen)
+            {
+                // The simulated pointer exists only for the dispatch. Consent is owned by the player's devices.
+                InputSystem.settings = settings;
+                if (touchscreen) touch = InputSystem.AddDevice<Touchscreen>();
+                else mouse = InputSystem.AddDevice<Mouse>();
+                try { await Click(button, touchscreen); }
+                finally { ReleaseReplayInput(); }
+                log("PASS QA fixture released its input devices and restored the player input settings.");
             }
 
             async Task VerifyActionCards(SparkProLivePanel live)

@@ -1,0 +1,6 @@
+V5 isolated solver A/B: synthetic trajectory only; world collision mask disabled.
+Both variants use the same targets, pitch, turn limit and requested count policy.
+Baseline: frames=360; blocked=0; topology changes=32; continuing samples=3820; >45 degree frames=22; peak swing=104.156 deg; peak endpoint error=0.000463 m; peak length error=0.000000 m; peak bend=85.000 deg
+V5: frames=360; blocked=0; topology changes=32; continuing samples=3820; >45 degree frames=0; peak swing=43.580 deg; peak endpoint error=0.000482 m; peak length error=0.000000 m; peak bend=85.000 deg
+Do not treat fewer rotation spikes alone as a pass. Compare blocked frames, endpoint error, bend and length error.
+Live collisions, actual hand contact, native operation success and visual quality require separate Play Mode evidence.

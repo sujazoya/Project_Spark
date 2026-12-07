@@ -1,0 +1,15 @@
+Requested isolated gameplay replay of design-b
+Saved MainMenu gameplay replay · design-b
+DESIGN B | Reports/Spark_Final_Character/DesignB_Final\PlayMode_20261207_115027_205
+PASS Six original pivots and two exclusive V5 moving link pools. Reach setting 6.000 m. Moving renderers L/R 64/64.
+LOD audit: 4 original model roots; 4 bound rig groups.
+LOD | LOD0 | active False | instance 1368218
+LOD | LOD1 | active False | instance 1368172
+LOD | LOD2 | active False | instance 1370204
+LOD | LOD3 | active False | instance 1369670
+FAIL System.TimeoutException: both authored sleeve attachments Awaiting production rig
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.WaitForFlight (System.Func`1[TResult] ready, System.String action, System.Single seconds, System.Action observe) [0x00046] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:1235 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.VerifyDesignB (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, System.Action`1[T] log) [0x0056e] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.DesignB.cs:116 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.StateChanged (UnityEditor.PlayModeStateChange state) [0x0042d] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:293 
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

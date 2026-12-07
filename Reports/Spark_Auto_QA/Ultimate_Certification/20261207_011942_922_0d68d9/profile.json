@@ -1,0 +1,148 @@
+{
+    "steps": [
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Grounded idle",
+            "kind": 0,
+            "view": 0,
+            "command": "",
+            "seconds": 12.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Speech and return to idle",
+            "kind": 1,
+            "view": 3,
+            "command": "teach me resistor",
+            "seconds": 23.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": true,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Reject missing flight target",
+            "kind": 1,
+            "view": 0,
+            "command": "spark fly to selected",
+            "seconds": 7.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": true,
+            "simulatedTouch": true,
+            "name": "Recovery readback",
+            "kind": 1,
+            "view": 0,
+            "command": "spark flight status",
+            "seconds": 8.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Grounded takeoff",
+            "kind": 1,
+            "view": 0,
+            "command": "spark take off",
+            "seconds": 10.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Airborne idle",
+            "kind": 0,
+            "view": 0,
+            "command": "",
+            "seconds": 30.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Landing",
+            "kind": 1,
+            "view": 0,
+            "command": "spark land",
+            "seconds": 12.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Selected-object flight",
+            "kind": 1,
+            "view": 14,
+            "command": "spark fly to selected",
+            "seconds": 13.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Landing after observation",
+            "kind": 1,
+            "view": 0,
+            "command": "spark land",
+            "seconds": 12.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Left native hand",
+            "kind": 1,
+            "view": 1,
+            "command": "spark ability motion left",
+            "seconds": 17.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Right native hand",
+            "kind": 1,
+            "view": 2,
+            "command": "spark ability motion right",
+            "seconds": 17.0
+        },
+        {
+            "enabled": true,
+            "expectMissingTarget": false,
+            "useNexusAsk": false,
+            "simulatedTouch": false,
+            "name": "Dual native hand",
+            "kind": 1,
+            "view": 8,
+            "command": "spark ability motion dual",
+            "seconds": 28.0
+        }
+    ],
+    "game": true,
+    "cinema": false,
+    "audio": true,
+    "rotate": false,
+    "targetKey": "ProjectSpark.Gameplay.SparkResistor:2/1",
+    "fps": 30,
+    "width": 1280,
+    "sampleHz": 12.0,
+    "quality": 1,
+    "restoreTarget": true,
+    "targetName": "Resistor_1 kΩ",
+    "targetLayout": "Level_21_Layout(Clone)"
+}

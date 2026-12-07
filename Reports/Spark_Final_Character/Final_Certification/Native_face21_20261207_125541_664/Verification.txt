@@ -1,0 +1,10 @@
+Requested isolated gameplay replay of face21
+Saved MainMenu gameplay replay · face21
+PASS native open probes displayed the meter's actual rejected reading cue.
+PASS ordinary Game View controls rendered native confirmation, Back cancellation and unauthorized-build refusal. Mode, operation revision and circuit preserved.
+FAIL System.TimeoutException: authoritative measurement cue
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.<VerifyMeter>g__Wait|37_5 (System.Func`1[TResult] ready, System.String label) [0x0003f] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:902 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.VerifyMeter (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, ProjectSpark.FinalCharacter.SparkFinalRig rig, System.String directory, System.Action`1[T] log, System.String replay) [0x01046] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:872 
+  at ProjectSpark.FinalCharacter.Editor.SparkFinalNativeReplay.StateChanged (UnityEditor.PlayModeStateChange state) [0x00c79] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\FinalCharacter\Editor\SparkFinalNativeReplay.cs:380 
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

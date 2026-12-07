@@ -1,0 +1,116 @@
+{
+    "id": "20261207_111427_481_b5d0796a",
+    "utc": "2026-12-07T11:14:27.4811330Z",
+    "mode": "ReleaseAAB",
+    "result": "PREFLIGHT_BLOCKED",
+    "unity": "6000.3.19f1",
+    "version": "0.1.0",
+    "output": "",
+    "fingerprint": "",
+    "sha256": "",
+    "diagnosis": "",
+    "abilityEvidence": "",
+    "finalEvidence": "",
+    "abilityUtc": "",
+    "finalUtc": "",
+    "versionCode": 1,
+    "errors": 0,
+    "warnings": 0,
+    "testSession": "",
+    "largeSourceAssets": [],
+    "packedAssets": [],
+    "bytes": 0,
+    "seconds": 0.0,
+    "findings": [
+        {
+            "severity": "BLOCK",
+            "code": "DIRTY_SCENE",
+            "message": "There are unsaved open scenes.",
+            "action": "Save the scenes explicitly before continuing."
+        },
+        {
+            "severity": "PASS",
+            "code": "SCENES",
+            "message": "2 enabled scenes; startup: Assets/My_Assets/_Project_Spark/Scenes/Boot/Bootstrap.unity",
+            "action": ""
+        },
+        {
+            "severity": "WARN",
+            "code": "STARTUP",
+            "message": "First scene is not named MainMenu.",
+            "action": "Verify intended startup scene. No automatic reordering."
+        },
+        {
+            "severity": "PASS",
+            "code": "COMPILER",
+            "message": "Compilation watch: Passed",
+            "action": "Request script compilation for fresh evidence if needed."
+        },
+        {
+            "severity": "PASS",
+            "code": "TOOL_SDK",
+            "message": "SDK: C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.19f1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\SDK",
+            "action": ""
+        },
+        {
+            "severity": "PASS",
+            "code": "TOOL_JDK",
+            "message": "JDK: C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.19f1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\OpenJDK",
+            "action": ""
+        },
+        {
+            "severity": "PASS",
+            "code": "TOOL_NDK",
+            "message": "NDK: C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.19f1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\NDK",
+            "action": ""
+        },
+        {
+            "severity": "WARN",
+            "code": "TOOL_Gradle",
+            "message": "Gradle: C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.19f1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\Tools\\gradle",
+            "action": "Check Unity Hub Android modules and Preferences > External Tools. Path discovery is best-effort."
+        },
+        {
+            "severity": "WARN",
+            "code": "DISK",
+            "message": "26 GiB free on project drive.",
+            "action": "Allow at least 30 GiB for large Android/IL2CPP builds; this is a heuristic."
+        },
+        {
+            "severity": "INFO",
+            "code": "RAM",
+            "message": "31865 MiB installed RAM.",
+            "action": "For Entities IL post-processing / IL2CPP OOM, close other apps and check Windows commit/pagefile capacity; no system settings changed."
+        },
+        {
+            "severity": "BLOCK",
+            "code": "SIGNING",
+            "message": "Release mode requires a custom keystore.",
+            "action": "Configure Unity Publishing Settings and enter credentials locally. Never put passwords in reports."
+        },
+        {
+            "severity": "BLOCK",
+            "code": "GATE_ABILITIES",
+            "message": "Ability development approval is missing or stale.",
+            "action": "Record evidence after manual and automatic abilities are complete."
+        },
+        {
+            "severity": "BLOCK",
+            "code": "GATE_FINAL",
+            "message": "Integration/finalization approval is missing or stale.",
+            "action": "Record actual finalization evidence after the ability stage."
+        },
+        {
+            "severity": "BLOCK",
+            "code": "TEST_EVIDENCE",
+            "message": "Could not find file \"D:\\Project_Spark_Master_Project\\Project_Spark\\Builds\\SparkSmartBuild\\Certification\\tests.json\"",
+            "action": "Close Unity and run Tools/Run-Ultimate.ps1 -Action Certify. Requires actual project tests in both modes."
+        }
+    ],
+    "scenes": [
+        "Assets/My_Assets/_Project_Spark/Scenes/Boot/Bootstrap.unity",
+        "Assets/My_Assets/_Project_Spark/Scenes/MainMenu/MainMenu.unity"
+    ],
+    "steps": [],
+    "messages": []
+}

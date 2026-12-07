@@ -286,8 +286,21 @@ namespace ProjectSpark.SparkV5.Pro
             if (!executive || string.IsNullOrWhiteSpace(input.text))
                 return;
             string question = input.text.Trim();
-            input.SetTextWithoutNotify(string.Empty);
-            executive.AskPlayer(question);
+            try
+            {
+                input.SetTextWithoutNotify(string.Empty);
+                if (!executive.TryAskPlayer(question))
+                {
+                    input.SetTextWithoutNotify(question);
+                    transcript.text = "Spark Live is not ready. Your question was retained; retry or cancel the active request.";
+                }
+            }
+            catch (Exception ex)
+            {
+                input.SetTextWithoutNotify(question);
+                Debug.LogException(ex, this);
+                transcript.text = "Request interrupted. Check the Unity Console and native status before retrying.";
+            }
         }
 
         private bool OpenPlayerReview(NexusCommand command, string parameter)

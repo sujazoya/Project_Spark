@@ -25,7 +25,7 @@ using Object = UnityEngine.Object;
 namespace ProjectSpark.FinalCharacter.Editor
 {
     [InitializeOnLoad]
-    internal static class SparkFinalNativeReplay
+    internal static partial class SparkFinalNativeReplay
     {
         private const string Pilot = "Assets/ProjectSpark/FinalCharacter/Generated/Spark Final Pilot.prefab";
         private const string MainMenu = "Assets/My_Assets/_Project_Spark/Scenes/MainMenu/MainMenu.unity";
@@ -45,6 +45,8 @@ namespace ProjectSpark.FinalCharacter.Editor
         private static async Task VerifyProduction(SparkProExecutive executive, string directory, Action<string> log)
         {
             var initial = CheckCharacter(executive, "saved MainMenu startup");
+            bool designBInstalled = initial.TryGetComponent<SparkFinalDesignB>(out var sleeves) && sleeves.isActiveAndEnabled;
+            await CheckSleeves(initial, "saved MainMenu startup");
             var manager = executive.ActiveLevelManager;
             string checkpointKey = manager.LevelProgression ?
                 new SerializedObject(manager.LevelProgression).FindProperty("saveKey")?.stringValue : null;
@@ -62,6 +64,7 @@ namespace ProjectSpark.FinalCharacter.Editor
                     manager.LayoutLoader.ActiveBindings && manager.HasCurrentElectricalEvaluation, "Level " + level);
                 if (CheckCharacter(executive, "Level " + level) != initial)
                     throw new InvalidOperationException("Level loading replaced the production character.");
+                await CheckSleeves(initial, "Level " + level);
                 if (level is 21 or 100)
                     CapturePosition(directory, "Production-level-" + level, initial.face.display.bounds.center,
                         initial.face.display.transform.forward, initial.visualRoot.up, 1.32f, .17f);
@@ -77,6 +80,8 @@ namespace ProjectSpark.FinalCharacter.Editor
             }, "restarted Spark");
             Isolate(restarted.ActiveLevelManager);
             var reloaded = CheckCharacter(restarted, "MainMenu reload");
+            await CheckSleeves(reloaded, "MainMenu reload");
+            if (designBInstalled) await VerifyDesignBQuality(reloaded, log);
             CapturePosition(directory, "Production-reloaded", reloaded.face.display.bounds.center,
                 reloaded.face.display.transform.forward, reloaded.visualRoot.up, 1.15f, .14f);
             if (SavedProgress() != saved) throw new InvalidOperationException("The production replay changed the campaign checkpoint.");
@@ -105,6 +110,19 @@ namespace ProjectSpark.FinalCharacter.Editor
                 $"max {samples.Max()} B/frame; managed heap delta {finishedHeap - startingHeap} B.");
 
             static string Hierarchy(Transform node) => node.parent ? Hierarchy(node.parent) + "/" + node.name : node.name;
+
+            async Task CheckSleeves(SparkFinalRig rig, string stage)
+            {
+                if (!designBInstalled) return;
+                var adapter = rig.GetComponent<SparkFinalDesignB>();
+                if (!adapter || !adapter.isActiveAndEnabled)
+                    throw new InvalidOperationException("Design B configuration missing after " + stage);
+                await WaitForFlight(() => adapter.Left && adapter.Right && adapter.Left.IsValid && adapter.Right.IsValid,
+                    "Design B sleeves after " + stage, 12f);
+                if (rig.GetComponentsInChildren<ProjectSpark.DesignB.SparkDesignBBellows>(true).Length != 2)
+                    throw new InvalidOperationException("Unexpected sleeve count after " + stage);
+                log("PASS Design B after " + stage + ". Both sleeves bound to the original character.");
+            }
 
             SparkFinalRig CheckCharacter(SparkProExecutive candidate, string stage)
             {
@@ -193,7 +211,7 @@ namespace ProjectSpark.FinalCharacter.Editor
                 SparkFinalValidation.MaintainActiveCharacter();
                 return;
             }
-            if (request is not ("wire21" or "commands21" or "stock12" or "cancel12" or "meter21" or "probe21" or "probe21cancel" or "probe21interrupt" or "probe21review" or "unpacked" or "extract21" or "production" or "cooperative" or "film-wire" or "film-stock" or "hardening-before" or "hardening-after" or "idle-hover" or "continuous-thrust" or "player-recovery" or "frame-pacing")) return;
+            if (request is not ("wire21" or "commands21" or "stock12" or "cancel12" or "meter21" or "probe21" or "probe21cancel" or "probe21interrupt" or "probe21review" or "unpacked" or "extract21" or "production" or "cooperative" or "film-wire" or "film-stock" or "hardening-before" or "hardening-after" or "idle-hover" or "continuous-thrust" or "player-recovery" or "frame-pacing" or "frame-pacing120" or "design-b" or "design-b-visual" or "design-b-grip-shot" or "face21")) return;
             File.Delete(Request);
             try { Enter(request); }
             catch (Exception e)
@@ -209,6 +227,11 @@ namespace ProjectSpark.FinalCharacter.Editor
         private static void Enter(string request)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode first.");
+            if (request == "design-b")
+            {
+                EditorApplication.ExecuteMenuItem("Project Spark/Design B/02 - Geometry Self-Test (Edit Mode)");
+                EditorApplication.ExecuteMenuItem("Project Spark/Design B/05 - Advanced Geometry Self-Test");
+            }
             bool useOpenMainMenu = SceneManager.sceneCount == 1 && SceneManager.GetActiveScene().path == MainMenu;
             for (int i = 0; i < SceneManager.sceneCount; i++)
             {
@@ -288,6 +311,16 @@ namespace ProjectSpark.FinalCharacter.Editor
                     await Task.Delay(30);
                 } while (Application.isPlaying);
                 if (!Application.isPlaying || !executive) throw new InvalidOperationException("Isolated replay was interrupted.");
+                if (request is "design-b" or "design-b-visual")
+                {
+                    await VerifyDesignB(executive, Log, fixedShots: request == "design-b-visual");
+                    return;
+                }
+                if (request == "design-b-grip-shot")
+                {
+                    await RecordDesignBGrip(executive, directory, Log);
+                    return;
+                }
                 if (request == "unpacked")
                 {
                     VerifyUnpacked(executive, directory, Log);
@@ -303,9 +336,9 @@ namespace ProjectSpark.FinalCharacter.Editor
                     await VerifyIdleHover(executive, directory, Log);
                     return;
                 }
-                if (request == "frame-pacing")
+                if (request is "frame-pacing" or "frame-pacing120")
                 {
-                    await SparkProductionProfile.RunFramePacing(executive, directory, Log);
+                    await SparkProductionProfile.RunFramePacing(executive, directory, Log, request == "frame-pacing120" ? 120 : 21);
                     return;
                 }
                 if (request is "hardening-before" or "hardening-after")
@@ -330,12 +363,24 @@ namespace ProjectSpark.FinalCharacter.Editor
                 await Task.Delay(250);
                 if (request == "continuous-thrust")
                 {
-                    using var gameView = new SparkNativeCableVisualCapture.MotionRecording("Continuous thrust",
-                        Path.Combine(directory, "Continuous-thrust-gameplay"), capFrameRate: true);
-                    await VerifyHoverFlight(executive, rig, Log);
+                    // Measure quiet hover separately from the normal Joker showcase replay.
+                    bool previousLivingIdle = rig.livingIdleEnabled;
+                    rig.livingIdleEnabled = false;
+                    try
+                    {
+                        await WaitForFlight(() => Mathf.Abs(rig.IdleHoverLift) < .00001f,
+                            "quiet grounded pose before thrust capture", 5f);
+                        using var gameView = new SparkNativeCableVisualCapture.MotionRecording("Continuous thrust",
+                            Path.Combine(directory, "Continuous-thrust-gameplay"), capFrameRate: true);
+                        await VerifyHoverFlight(executive, rig, Log);
+                    }
+                    finally
+                    {
+                        if (rig) rig.livingIdleEnabled = previousLivingIdle;
+                    }
                     return;
                 }
-                if (request is "meter21" or "probe21" or "probe21cancel" or "probe21interrupt" or "probe21review")
+                if (request is "face21" or "meter21" or "probe21" or "probe21cancel" or "probe21interrupt" or "probe21review")
                 {
                     await VerifyMeter(executive, rig, directory, Log, request);
                     return;
@@ -369,6 +414,8 @@ namespace ProjectSpark.FinalCharacter.Editor
                 var stages = new HashSet<SparkNativeWireCinematic.CableStage>();
                 var cues = new HashSet<SparkFinalFace.Activity>();
                 int nativeSamples = 0, blocked = 0, alignedSamples = 0;
+                var designB = rig.GetComponent<SparkFinalDesignB>();
+                int sleeveSamples = 0, sleeveFallbacks = 0, sleeveFrame = -1;
                 float maxGrip = 0f, maxEndpoint = 0f;
                 while (!replay.IsCompleted)
                 {
@@ -377,6 +424,13 @@ namespace ProjectSpark.FinalCharacter.Editor
                     if (performer.IsPerforming && rig.NativeOwnsArm(false) && arm.sampleValid && arm.sampleOwnedByNativeDriver)
                     {
                         nativeSamples++;
+                        if (designB && designB.isActiveAndEnabled && sleeveFrame != Time.frameCount)
+                        {
+                            sleeveFrame = Time.frameCount;
+                            sleeveSamples++;
+                            if (!designB.Right || !designB.Right.IsValid || !designB.Right.SleeveRenderer.enabled)
+                                sleeveFallbacks++;
+                        }
                         if (request == "film-wire") RequireActivePlume(executive.GetComponent<SparkV5FlightController>());
                         if (rig.IdleHoverOffset.sqrMagnitude > .0000001f)
                             throw new InvalidOperationException("Hover was still applied during native wire custody.");
@@ -413,6 +467,8 @@ namespace ProjectSpark.FinalCharacter.Editor
                 Log("Final face observed native activities: " + string.Join(", ", cues.OrderBy(cue => cue)));
                 Log($"Native-owner samples {nativeSamples}; final visual blocked samples {blocked}; " +
                     $"worst visual grip {maxGrip:F4} m, endpoint {maxEndpoint:F4} m; visually aligned insertion samples {alignedSamples}.");
+                if (designB && designB.isActiveAndEnabled)
+                    Log($"Design B native-owner samples {sleeveSamples}; sleeve fallback samples {sleeveFallbacks}.");
                 Log(nativeSamples > 0 && blocked == 0 && (request != "wire21" || alignedSamples > 0) ?
                     "PASS final visual original hand followed the verified native operation." :
                     "FAIL visual acceptance remains open for the completed native operation.");
@@ -681,7 +737,7 @@ namespace ProjectSpark.FinalCharacter.Editor
         private static async Task VerifyMeter(SparkProExecutive executive, SparkFinalRig rig, string directory,
             Action<string> log, string replay)
         {
-            bool physical = replay != "meter21";
+            bool physical = replay is not ("meter21" or "face21");
             bool review = replay == "probe21review";
             bool cancelAfterPickup = replay == "probe21cancel", cancelOnReading = replay == "probe21interrupt";
             var manager = executive.ActiveLevelManager;
@@ -722,7 +778,37 @@ namespace ProjectSpark.FinalCharacter.Editor
                 await Wait(() => meter.CurrentReading.State == SparkMultimeterDisplayState.Open &&
                     rig.face.RenderedActivity == SparkFinalFace.Activity.MeasurementRejected, "actual open-probe readout in the visor");
                 log("PASS native open probes displayed the meter's actual rejected reading cue.");
-                Capture(rig, directory, "Meter-open");
+                if (replay == "face21") CaptureVisor("Meter-open");
+                else Capture(rig, directory, "Meter-open");
+                if (replay == "face21")
+                {
+                    var hub = executive.GetComponent<SparkEngineeringControlHub>();
+                    if (hub.GetNexusConstructionPlan(out _))
+                        throw new InvalidOperationException("The rejection fixture requires an unapproved Level 21 revision.");
+                    using var player = new RecoveryPlayerInput();
+                    await player.Open();
+                    var mode = hub.Mode;
+                    int operation = hub.WiringOperationRevision;
+                    await player.Click("Automatic");
+                    await Wait(() => rig.face.RenderedActivity == SparkFinalFace.Activity.AwaitingConfirmation,
+                        "visor confirmation expression from the native review dialog");
+                    if (hub.IsExecuting || hub.Mode != mode || hub.WiringOperationRevision != operation)
+                        throw new InvalidOperationException("The review changed engineering state before confirmation.");
+                    CaptureVisor("Confirmation");
+                    await player.Click("Back");
+                    await Wait(() => rig.face.RenderedActivity == SparkFinalFace.Activity.Cancelled,
+                        "visor cancellation expression from the Back button");
+                    CaptureVisor("Cancelled");
+                    await player.Click("Build level");
+                    await Wait(() => rig.face.RenderedActivity == SparkFinalFace.Activity.Blocked,
+                        "visor failure expression from the missing reviewed plan");
+                    CaptureVisor("Blocked");
+                    if (hub.IsExecuting || hub.Mode != mode || hub.WiringOperationRevision != operation ||
+                        manager.CircuitSystem.TopologyVersion != topology || !ConnectionIds().SequenceEqual(beforeConnections))
+                        throw new InvalidOperationException("The refused command changed state, circuit or mode.");
+                    log("PASS ordinary Game View controls rendered native confirmation, Back cancellation and unauthorized-build refusal. Mode, operation revision and circuit preserved.");
+                    await player.Close();
+                }
                 if (physical)
                 {
                     if (!manager.LayoutLoader.ActiveBindings.TryGetTerminal("Battery_negative", out var negative) || !negative)
@@ -791,7 +877,8 @@ namespace ProjectSpark.FinalCharacter.Editor
                     throw new InvalidOperationException("Authoritative 5 V source measurement failed. " + reading.Reason);
                 await Wait(() => rig.face.RenderedActivity == SparkFinalFace.Activity.Measuring, "authoritative measurement cue");
                 log($"PASS visor consumed the measurement system's verified {reading.Value:F3} {reading.Unit} reading.");
-                Capture(rig, directory, "Meter-reading");
+                if (replay == "face21") CaptureVisor("Meter-reading");
+                else Capture(rig, directory, "Meter-reading");
                 if (topology != manager.CircuitSystem.TopologyVersion || Campaign() != before)
                     throw new InvalidOperationException("The measurement changed campaign progression or circuit topology.");
                 log("PASS native measurement and visor readback preserved topology and campaign checkpoint.");
@@ -805,6 +892,12 @@ namespace ProjectSpark.FinalCharacter.Editor
                     meter.SetMode(priorMode);
                     meter.SetPower(priorPower);
                 }
+            }
+
+            void CaptureVisor(string name)
+            {
+                var visor = rig.face.display;
+                CapturePosition(directory, name, visor.bounds.center, visor.transform.forward, rig.transform.up, 1.05f, .02f);
             }
 
             ulong[] ConnectionIds()
@@ -884,6 +977,23 @@ namespace ProjectSpark.FinalCharacter.Editor
                 throw new InvalidOperationException("The saved MainMenu did not start grounded.");
             RequireActivePlume(flight);
             character.SetState(SparkState.Idle);
+            await WaitForFlight(() => rig.HasStableRestPose && arms.All(arm => arm.sampleValid && arm.activeLinks == 2),
+                "grounded original hand pose", 5f);
+            float previousTimeScale = Time.timeScale;
+            try
+            {
+                Time.timeScale = 0f;
+                for (int frame = 0; frame < 10; frame++)
+                {
+                    int previousFrame = Time.frameCount;
+                    await WaitForFlight(() => Time.frameCount != previousFrame, "paused display frame", 2f);
+                    if (arms.Any(arm => !arm.sampleValid || arm.activeLinks != 2 || arm.maximumJointChange > 45f))
+                        throw new InvalidOperationException("Pausing the level changed the original resting arm chain.");
+                    RequireActivePlume(flight);
+                }
+            }
+            finally { Time.timeScale = previousTimeScale; }
+            log("PASS The level pause preserved the two-link shoulder pose and visible thrust for both original hands.");
             if (!flight.RequestTakeoff(out string reason)) throw new InvalidOperationException(reason);
             await WaitForFlight(() => flight.IsFlying && !flight.IsMoving && flight.LastOperationSucceeded, "takeoff", 20f);
             await WaitForFlight(() => rig.HasStableRestPose, "shared shell and original-hand hover pose", 5f);
@@ -988,24 +1098,27 @@ namespace ProjectSpark.FinalCharacter.Editor
             await WaitForFlight(() => !flight.IsFlying && !flight.IsMoving && flight.LastOperationSucceeded, "landing", 25f);
             RequireActivePlume(flight);
             log("PASS The native flight controller landed with the downward plume still running.");
+            await WaitForFlight(() => rig.HasStableRestPose, "settled pose after landing", 5f);
             var shoulderDriver = character.ResolveOriginalAnchor("Shoulder_R");
             Quaternion restShoulder = shoulderDriver.localRotation;
+            Vector3 restPalm = rig.body.InverseTransformPoint(rig.right.hand.position);
             character.SetState(SparkState.Teaching);
             character.PlayGesture(SparkGesture.Explain, 1.65f);
             float gestureDeadline = Time.unscaledTime + 1.4f;
-            float teachingMotion = 0f;
+            float teachingMotion = 0f, palmTravel = 0f;
             while (Time.unscaledTime < gestureDeadline)
             {
                 teachingMotion = Mathf.Max(teachingMotion, Quaternion.Angle(restShoulder, shoulderDriver.localRotation));
+                palmTravel = Mathf.Max(palmTravel, Vector3.Distance(restPalm, rig.body.InverseTransformPoint(rig.right.hand.position)));
                 await Task.Delay(32);
             }
-            if (teachingMotion < 7f)
-                throw new InvalidOperationException($"The timed teaching gesture moved the animated shoulder by only {teachingMotion:F2}° ({character.State}).");
+            if (teachingMotion < 7f || palmTravel < .008f)
+                throw new InvalidOperationException($"The timed teaching gesture moved the driver {teachingMotion:F2}° and visible palm {palmTravel:F3} m ({character.State}).");
             await Task.Delay(1000);
-            if (character.State != SparkState.Teaching || !character.HasRelaxedHands ||
+            if (character.State is not (SparkState.Idle or SparkState.Waiting) || !character.HasRelaxedHands ||
                 Quaternion.Angle(restShoulder, shoulderDriver.localRotation) > 1f || manager.CircuitSystem.TopologyVersion != topology)
                 throw new InvalidOperationException("The timed gesture did not settle back to its original resting pose.");
-            log("PASS Timed teaching gesture animated, then returned to the relaxed original hand pose while the teaching state remained active. Circuit topology was preserved.");
+            log($"PASS The timed teaching gesture moved the visible palm {palmTravel:F3} m and returned to idle with the original hands relaxed. Circuit topology was preserved.");
         }
 
         private static void VerifyIdleSampleRates(float height, Action<string> log)
@@ -1328,22 +1441,30 @@ namespace ProjectSpark.FinalCharacter.Editor
             private readonly SparkNativeCableVisualCapture.MotionRecording recording;
             private readonly Func<Vector3> focus;
             private readonly float distance, elevation;
+            private readonly Vector3? viewDirection;
             private Vector3 aim;
             private double sampledAt;
 
             internal ReviewRecording(SparkFinalRig rig, string directory, string name, Func<Vector3> focus, float distance, float elevation,
-                bool capFrameRate = false, bool fixedView = false, int frameRate = 24)
+                bool capFrameRate = false, bool fixedView = false, int frameRate = 24,
+                Vector3? viewDirection = null, float orthographicSize = 0f)
             {
                 this.rig = rig;
                 this.focus = focus;
                 this.distance = distance;
                 this.elevation = elevation;
+                this.viewDirection = viewDirection;
                 camera = new GameObject("Spark review camera").AddComponent<Camera>();
                 if (Camera.main) camera.CopyFrom(Camera.main);
                 texture = new RenderTexture(960, 540, 24);
                 texture.Create();
                 camera.targetTexture = texture;
                 camera.fieldOfView = 43f;
+                if (orthographicSize > 0f)
+                {
+                    camera.orthographic = true;
+                    camera.orthographicSize = orthographicSize;
+                }
                 camera.nearClipPlane = .02f;
                 aim = focus();
                 Tick();
@@ -1360,9 +1481,16 @@ namespace ProjectSpark.FinalCharacter.Editor
                 sampledAt = now;
                 aim = Vector3.Lerp(aim, focus(), 1f - Mathf.Exp(-6f * step));
                 Vector3 up = rig.visualRoot.up;
-                Vector3 forward = rig.face.display.transform.forward;
-                Vector3 position = aim + forward * distance + up * elevation + rig.visualRoot.right * .33f;
+                Vector3 forward = viewDirection ?? rig.face.display.transform.forward;
+                Vector3 offset = viewDirection.HasValue ? Vector3.zero : rig.visualRoot.right * .33f;
+                Vector3 position = aim + forward * distance + up * elevation + offset;
                 camera.transform.SetPositionAndRotation(position, Quaternion.LookRotation(aim - position, up));
+            }
+
+            internal bool Contains(Vector3 point)
+            {
+                Vector3 projected = camera.WorldToViewportPoint(point);
+                return projected.z > camera.nearClipPlane && projected.x is > .02f and < .98f && projected.y is > .02f and < .98f;
             }
 
             public void Dispose()
@@ -1495,11 +1623,16 @@ namespace ProjectSpark.FinalCharacter.Editor
         }
 
         private static void CapturePosition(string path, string stage, Vector3 targetPoint, Vector3 front, Vector3 up,
-            float distance, float elevation)
+            float distance, float elevation, float orthographicSize = 0f)
         {
             var cameraRoot = new GameObject("Native replay evidence camera");
             var camera = cameraRoot.AddComponent<Camera>();
             camera.enabled = false;
+            if (orthographicSize > 0f)
+            {
+                camera.orthographic = true;
+                camera.orthographicSize = orthographicSize;
+            }
             var position = targetPoint + front * distance + up * elevation;
             cameraRoot.transform.SetPositionAndRotation(position, Quaternion.LookRotation(targetPoint - position, up));
             var target = RenderTexture.GetTemporary(960, 540, 24);

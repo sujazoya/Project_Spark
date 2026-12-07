@@ -223,7 +223,7 @@ namespace ProjectSpark.SparkV5.Pro
             if(c=="matrix auto")return MatrixAuto();
             if(c=="matrix transfer"){
                 if(!SparkTranscendenceModels.TrySolve(current.Model.Command,out var copy,out string why))return why;transLast=copy;return "Selected world copied into TRANSCENDENCE; open LAB or ARCHITECT Use last TRANS. Live circuit unchanged.";}
-            string cmd=current.Model.Command;var tokens=c.Split(' ');
+            string cmd=current.Model.Command;var tokens=c.Split(' ',StringSplitOptions.RemoveEmptyEntries);
             if(c.StartsWith("matrix source",StringComparison.Ordinal)){if(tokens.Length!=3||!MatrixParse(tokens[2],out double v)||!MatrixSource(cmd,v,out cmd))return "Use matrix source V (finite -100 to 100; AC >0).";}
             else if(c.StartsWith("matrix resistor",StringComparison.Ordinal)){if(tokens.Length!=4||!int.TryParse(tokens[2],out int b)||!MatrixParse(tokens[3],out double r)||!MatrixResistance(cmd,b,r,out cmd))return "Use matrix resistor branch ohms (1-based resistor branch, 0.01–1e8 ohms).";}
             else if(c!="matrix solve")return "Unsupported MATRIX operation.";

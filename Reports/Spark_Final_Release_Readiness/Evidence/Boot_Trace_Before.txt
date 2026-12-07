@@ -1,0 +1,8 @@
+Spark MainMenu verification 29-11-2026 21:30:50 +05:30
+Table 15.79 × 8.54 at y=0.697. Spark starts at (-0.45, 0.72, 1.34).
+Level 1 terminals Battery_negative (-1.84, 0.80, -2.78), LED_Cathode (1.76, 0.77, -3.03).
+FAIL System.InvalidOperationException: Unreviewed direct AI wiring is blocked by the v14 mode controller. Use Assisted approval or an approved Auto practice plan.
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.Ask (ProjectSpark.SparkV5.Pro.SparkProExecutive executive, System.String question, System.String expected) [0x0001f] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:561 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.Verify () [0x004f4] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:493 
+  at ProjectSpark.SparkV5.Pro.Editor.SparkWorkbenchVerification.OnPlayMode (UnityEditor.PlayModeStateChange state) [0x00b88] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\SparkV5\Pro\Integration\Editor\SparkWorkbenchVerification.cs:372 
+Returned to Edit Mode.

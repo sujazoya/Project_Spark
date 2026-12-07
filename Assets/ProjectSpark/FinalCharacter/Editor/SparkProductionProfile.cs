@@ -25,7 +25,7 @@ namespace ProjectSpark.FinalCharacter.Editor
         private const int SustainedFrames = 240;
         private const int AttributionFrames = 36;
 
-        internal static async Task RunFramePacing(SparkProExecutive executive, string directory, Action<string> log)
+        internal static async Task RunFramePacing(SparkProExecutive executive, string directory, Action<string> log, int level = 21)
         {
             var manager = executive.ActiveLevelManager;
             if (manager.LevelProgression) manager.LevelProgression.enabled = false;
@@ -35,11 +35,14 @@ namespace ProjectSpark.FinalCharacter.Editor
                 config.FindProperty("autoAdvanceOnCompletion").boolValue = false;
                 config.ApplyModifiedPropertiesWithoutUndo();
             }
-            const int level = 21;
             int slot = manager.GetCampaignLevelIndices().Single(index => manager.GetLevel(index).LevelNumber == level);
-            if (!manager.StartLevel(slot)) throw new InvalidOperationException("Cannot load Level 21 for profiling.");
+            var load = Stopwatch.StartNew();
+            long heap = Profiler.GetTotalAllocatedMemoryLong();
+            if (!manager.StartLevel(slot)) throw new InvalidOperationException($"Cannot load Level {level} for profiling.");
             await Wait(() => manager.ActiveLevel && manager.ActiveLevel.LevelNumber == level && manager.HasCurrentElectricalEvaluation &&
                 executive.GetComponent<SparkFinalRig>().HasStableRestPose);
+            log($"Level {level} load to current evaluation and settled rig: {load.Elapsed.TotalMilliseconds:F0} ms. " +
+                $"Unity allocated-memory delta {(Profiler.GetTotalAllocatedMemoryLong() - heap) / 1048576d:F1} MiB in this Editor process.");
             if (Time.captureDeltaTime != 0f) throw new InvalidOperationException("Recording overrides the real frame clock.");
             bool profiler = ProfilerDriver.enabled, editor = ProfilerDriver.profileEditor, deep = ProfilerDriver.deepProfiling;
             var samples = new double[720];
@@ -51,7 +54,7 @@ namespace ProjectSpark.FinalCharacter.Editor
                 var circuit = manager.CircuitSystem;
                 int topology = circuit.TopologyVersion, solve = manager.ElectricalSolver.CompletedSolveRevision;
                 var camera = Camera.main;
-                log($"Level 21, settled grounded idle, {Screen.width}x{Screen.height} Game View, " +
+                log($"Level {level}, settled grounded idle, {Screen.width}x{Screen.height} Game View, " +
                     $"{QualitySettings.names[QualitySettings.GetQualityLevel()]}, vSync {QualitySettings.vSyncCount}, target {Application.targetFrameRate} FPS, " +
                     $"{SystemInfo.graphicsDeviceType} {SystemInfo.graphicsDeviceName}; captures disabled.");
                 for (int i = 0; i < samples.Length; i++)

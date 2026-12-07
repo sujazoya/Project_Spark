@@ -1,0 +1,230 @@
+--- 
++++ 
+@@ -120,7 +120,7 @@
+         private float livingWait = 3f, livingElapsed, livingDuration, livingStrength, livingPeak, livingSign;
+         private float livingYaw, livingLeft, livingRight, livingCurlL, livingCurlR, livingWristL, livingWristR;
+         private static readonly string[] LivingNames = { "Look left", "Look right", "Left hand check", "Right hand check", "Both hands relax", "Room scan", "Left wrist adjustment", "Right wrist adjustment", "Staggered hand check", "Finger articulation", "Curious double glance", "Alternating hand balance" };
+-        public string LivingIdleStatus => livingProfile < 0 ? "Relaxed" : LivingNames[livingProfile];
++        public string LivingIdleStatus => showWasActive ? ExpressiveIdleStatus : livingProfile < 0 || livingProfile >= LivingNames.Length ? "Relaxed" : LivingNames[livingProfile];
+         private float LivingRange(float lo, float hi) => lo + (hi-lo)*(float)livingRandom.NextDouble();
+         private static float LivingEase(float x) { x = Mathf.Clamp01(x); return x*x*x*(x*(x*6f-15f)+10f); }
+         private static float LivingPulse(float t, float peak) => t <= peak ? LivingEase(t/peak) : LivingEase((1f-t)/(1f-peak));
+@@ -175,6 +175,110 @@
+             if (!canLook && (i==0 || i==1 || i==5 || i==10)) return false;
+             for(int j=0;j<livingHistory.Length;j++) if(livingHistory[j]==i) return false;
+             return true;
++        }
++        // EXPRESSIVE_IDLE_V3: presentation only, no gameplay commands or root motion.
++        [Header("Expressive idle V3 - Joker")]
++        [SerializeField] private bool showcaseIdle = true;
++        [SerializeField, Range(.03f,.10f)] private float showcaseHover = .085f;
++        [SerializeField, Range(0f,.065f)] private float showcaseGroundLift = .045f;
++        [SerializeField, Range(10f,40f)] private float showcaseYaw = 32f;
++        [SerializeField, Range(.05f,.28f)] private float showcaseHandTravel = .22f;
++        [SerializeField, Range(1f,8f)] private float showcaseGapMin = 1.5f;
++        [SerializeField, Range(2f,12f)] private float showcaseGapMax = 5f;
++        [SerializeField] private bool showcaseTrace = true;
++        private float showOutL, showOutR, showFrontL, showFrontR, showEye = 1f;
++        private float showGroundWeight;
++        private float showNextTrace;
++        private string showGate;
++        private bool showEligiblePrevious;
++        private readonly int[] showHistory = { -1,-1,-1,-1,-1,-1 };
++        private int showCursor;
++        private float showSide, showTempo, showAccent;
++        private static readonly string[] ShowcaseNames = {
++            "Cheeky double take", "Friendly wave left", "Friendly wave right", "What can I say? shrug",
++            "Invisible orchestra", "Jazz hands", "Curious peek", "Tiny victory dance",
++            "Robot comedian bow", "Mechanical hand inspection", "Finger countdown", "Surprised recoil",
++            "Air drumming", "Dramatic pause", "Showman presentation", "Playful wrist flourish" };
++        public string ExpressiveIdleStatus => !string.IsNullOrEmpty(showGate) ? showGate :
++            livingProfile < 0 ? "Relaxed" : ShowcaseNames[livingProfile];
++        private static float ShowBeat(float t,float start,float end,float peak=.48f) =>
++            t <= start || t >= end ? 0f : LivingPulse((t-start)/(end-start),peak);
++        private void ClearShowPose()
++        {
++            livingYaw=livingLeft=livingRight=livingCurlL=livingCurlR=livingWristL=livingWristR=0f;
++            showOutL=showOutR=showFrontL=showFrontR=0f; showEye=1f;
++        }
++        private bool ShowRecent(int profile)
++        {
++            for(int i=0;i<showHistory.Length;i++) if(showHistory[i]==profile) return true;
++            return false;
++        }
++        private void TickShowcase(bool eligible,bool canLook,float dt)
++        {
++            ClearShowPose();
++            if (!eligible) { livingProfile=-1; livingWait=1.4f; showEligiblePrevious=false; return; }
++            if (!showEligiblePrevious) { livingProfile=-1; livingWait=LivingRange(.8f,1.8f); showEligiblePrevious=true; }
++            if (livingProfile<0)
++            {
++                livingWait-=dt;
++                if(livingWait>0f) return;
++                int count=0;
++                for(int i=0;i<ShowcaseNames.Length;i++) if(!ShowRecent(i)) count++;
++                int pick=livingRandom.Next(count);
++                for(int i=0;i<ShowcaseNames.Length;i++) if(!ShowRecent(i) && pick--==0) { livingProfile=i; break; }
++                showHistory[showCursor]=livingProfile; showCursor=(showCursor+1)%showHistory.Length;
++                livingDuration=LivingRange(3.2f,6.4f); livingElapsed=0f;
++                livingStrength=LivingRange(.72f,1f); livingPeak=LivingRange(.38f,.62f);
++                showSide=livingRandom.Next(2)==0?-1f:1f; showTempo=LivingRange(.85f,1.15f); showAccent=LivingRange(.7f,1f);
++                if(showcaseTrace) Debug.Log("[Spark Joker] Playing "+ShowcaseNames[livingProfile]+" for "+livingDuration.ToString("F2")+" s",this);
++            }
++            livingElapsed+=dt;
++            float t=Mathf.Clamp01(livingElapsed/livingDuration);
++            float s=livingStrength;
++            float w=LivingPulse(t,livingPeak)*s;
++            float a=ShowBeat(t,0f,.34f)*s;
++            float b=ShowBeat(t,.18f,.78f,.48f)*s;
++            float c=ShowBeat(t,.50f,1f,.55f)*s;
++            float rhythm=Mathf.Sin(t*2f*Mathf.PI*2f*showTempo)*w;
++            float reply=Mathf.Sin((t-.17f)*2f*Mathf.PI*2f*showTempo)*w;
++            switch(livingProfile)
++            {
++                case 0: livingYaw=showSide*(.75f*a-.95f*b+.50f*c); showEye=1f+.26f*b-.17f*a; livingLeft=.18f*b; livingRight=.18f*c; break;
++                case 1: livingLeft=w; showOutL=.65f*w; showFrontL=.40f*w; livingWristL=rhythm; livingCurlL=-.65f*w; livingYaw=-.32f*w; showEye=1f+.14f*w; break;
++                case 2: livingRight=w; showOutR=.65f*w; showFrontR=.40f*w; livingWristR=-rhythm; livingCurlR=-.65f*w; livingYaw=.32f*w; showEye=1f+.14f*w; break;
++                case 3: livingLeft=.78f*b; livingRight=.78f*b; showOutL=.62f*b; showOutR=.62f*b; livingWristL=.65f*b; livingWristR=-.65f*b; livingCurlL=-b; livingCurlR=-b; showEye=1f-.20f*b; break;
++                case 4: livingLeft=.42f*w+.25f*rhythm; livingRight=.42f*w-.25f*reply; showFrontL=.40f*w; showFrontR=.40f*w; livingWristL=rhythm; livingWristR=reply; livingYaw=.35f*rhythm; break;
++                case 5: livingLeft=.68f*b; livingRight=.68f*b; showOutL=.48f*b; showOutR=.48f*b; livingCurlL=-b+.20f*rhythm; livingCurlR=-b+.20f*reply; livingWristL=rhythm; livingWristR=-reply; showEye=1f+.17f*b; break;
++                case 6: livingYaw=showSide*(.32f*a+w*.85f); showEye=1f-.24f*w+.25f*c; showFrontL=.28f*b; showFrontR=.28f*b; break;
++                case 7: livingLeft=.50f*w+.30f*rhythm; livingRight=.50f*w-.30f*rhythm; showOutL=.30f*w; showOutR=.30f*w; livingCurlL=.60f*w; livingCurlR=.60f*w; livingYaw=.45f*rhythm; showEye=1f+.18f*w; break;
++                case 8: livingYaw=showSide*.28f*b; livingLeft=.20f*a+.52f*c; livingRight=.20f*a+.52f*c; showFrontL=.65f*b; showFrontR=.65f*b; livingWristL=.50f*b; livingWristR=-.50f*b; showEye=1f-.32f*b; break;
++                case 9: if(showSide<0f){livingLeft=.88f*w;showFrontL=.50f*w;livingWristL=rhythm;livingCurlL=.65f*rhythm;}else{livingRight=.88f*w;showFrontR=.50f*w;livingWristR=reply;livingCurlR=.65f*reply;} livingYaw=showSide*.45f*w; showEye=1f-.19f*b; break;
++                case 10: livingLeft=.65f*w; showFrontL=.42f*w; livingCurlL=.80f*rhythm; livingWristL=.40f*w; livingYaw=-.18f*w; break;
++                case 11: livingLeft=.90f*a; livingRight=.90f*a; showOutL=.65f*a; showOutR=.65f*a; livingCurlL=-a; livingCurlR=-a; livingYaw=showSide*.55f*a; showEye=1f+.38f*a-.15f*c; break;
++                case 12: livingLeft=.48f*w+.34f*rhythm; livingRight=.48f*w+.34f*reply; showFrontL=.56f*w; showFrontR=.56f*w; livingCurlL=.55f*w; livingCurlR=.55f*w; livingYaw=.22f*rhythm; break;
++                case 13: livingYaw=showSide*.40f*b; showEye=1f-.36f*b+.20f*c; livingLeft=.17f*c; livingRight=.55f*c; showOutR=.35f*c; break;
++                case 14: if(showSide<0f){livingLeft=.83f*b;showOutL=.70f*b;showFrontL=.40f*b;livingWristL=.80f*b;livingCurlL=-b;}else{livingRight=.83f*b;showOutR=.70f*b;showFrontR=.40f*b;livingWristR=-.80f*b;livingCurlR=-b;} livingYaw=showSide*.50f*w; showEye=1f+.20f*c; break;
++                case 15: livingLeft=.52f*a+.40f*c; livingRight=.64f*b; livingWristL=rhythm; livingWristR=-reply; showFrontL=.32f*w; showFrontR=.40f*b; livingCurlL=.45f*rhythm; livingCurlR=.45f*reply; break;
++            }
++            livingYaw=canLook?Mathf.Clamp(livingYaw*showAccent,-1f,1f):0f;
++            if(t>=1f) { ClearShowPose(); livingProfile=-1; livingWait=LivingRange(Mathf.Min(showcaseGapMin,showcaseGapMax),Mathf.Max(showcaseGapMin,showcaseGapMax)); }
++        }
++        private (Vector3 offset,float throttle) ShowcaseHover(double seconds,float height)
++        {
++            float rise=(float)(.72*Math.Sin(seconds*1.05+.32*Math.Sin(seconds*.137))+.28*Math.Sin(seconds*.619));
++            return (Vector3.up*(height*Mathf.Clamp(showcaseHover,.03f,.10f)*rise), .70f-.065f*rise);
++        }
++        private bool showWasActive;
++        private void TraceShowcase(string reason)
++        {
++            if (!Application.isPlaying) return;
++            bool changed=showGate!=reason;
++            showGate=reason;
++            if (showcaseTrace && (changed || Time.unscaledTime>=showNextTrace))
++            {
++                showNextTrace=Time.unscaledTime+15f;
++                Debug.Log("[Spark Joker] "+(string.IsNullOrEmpty(reason)?"Idle active: "+ExpressiveIdleStatus+"; calibrated turn="+(hasShellFrame && left.hasAuthoredSocket && right.hasAuthoredSocket)+"; sockets="+left.hasAuthoredSocket+"/"+right.hasAuthoredSocket:reason=="Character state or gesture active" && character?character.ShowcaseIdleBlockReason:reason),this);
++            }
+         }
+         internal const float IdleHoverPeriod = 4.5f;
+         internal const float IdleHoverAmplitude = .016f;
+@@ -344,7 +448,8 @@
+         void LateUpdate() => Evaluate(Mathf.Clamp(Time.unscaledDeltaTime, 0, .05f));
+         public void Evaluate(float dt)
+         {
+-            if (!visualRoot || !character || left == null || right == null) return;
++            if (!visualRoot || !character || left == null || right == null)
++            { TraceShowcase("Missing final rig references"); return; }
+             if (Application.isPlaying && body && boundSocketModel != body)
+                 BindAuthoredSockets();
+             bool contact = NativeOwnsArm(true) || NativeOwnsArm(false);
+@@ -353,10 +458,21 @@
+             bool quietRest = resting && character.HasRelaxedHands &&
+                 character.State is not SparkState.Observing;
+             bool hovering = resting && flight.IsFlying;
+-            var pose = livingIdleEnabled ? SampleLivingHover(Time.unscaledTimeAsDouble, shellHeight) : SampleIdle(Time.unscaledTimeAsDouble, shellHeight);
++            bool expressive = livingIdleEnabled && showcaseIdle;
++            if (expressive != showWasActive)
++            {
++                ClearShowPose(); livingProfile=-1; livingWait=1.4f; showEligiblePrevious=false;
++                showWasActive=expressive;
++            }
++            bool groundedShow = expressive && quietRest && !flight.IsFlying && character.LivingIdleAllowed && Time.timeScale>0f;
++            var pose = expressive ? ShowcaseHover(Time.unscaledTimeAsDouble, shellHeight) :
++                livingIdleEnabled ? SampleLivingHover(Time.unscaledTimeAsDouble, shellHeight) : SampleIdle(Time.unscaledTimeAsDouble, shellHeight);
+             hoverWeight = contact || manualPreview ? 0f :
+                 Mathf.Lerp(hoverWeight, hovering ? 1f : 0f, 1f - Mathf.Exp(-(hovering ? 5f : 13f) * dt));
+-            hoverOffset = pose.offset * hoverWeight;
++            // Grounded visual buoyancy is upward-only; logical position, colliders and flight state remain untouched.
++            showGroundWeight = contact || manualPreview || !resting ? 0f : Mathf.MoveTowards(showGroundWeight,groundedShow?1f:0f,dt*2f);
++            float groundRise = .5f+.5f*(float)(.72*Math.Sin(Time.unscaledTimeAsDouble*1.05)+.28*Math.Sin(Time.unscaledTimeAsDouble*.619));
++            hoverOffset = pose.offset * hoverWeight + Vector3.up*(shellHeight*Mathf.Clamp(showcaseGroundLift,0f,.065f)*groundRise*showGroundWeight);
+             // Preserve logical rig and colliders; only suppress its old rendering.
+             if (enforceLegacySuppression && legacyRenderers != null) foreach (var r in legacyRenderers) if (r) r.forceRenderingOff = true;
+             if (headDriver && body)
+@@ -372,10 +488,25 @@
+             bool idleEligible = livingIdleEnabled && quietRest && settledRest && body && headDriver &&
+                 !left.returningToDriver && !right.returningToDriver && !left.wasManual && !right.wasManual &&
+                 character.LivingIdleAllowed && Time.timeScale > 0f;
+-            TickLivingIdle(idleEligible, hovering && hasShellFrame && left.hasAuthoredSocket && right.hasAuthoredSocket, dt);
++            if (expressive)
++            {
++                string reason = !Application.isPlaying ? "Not in Play Mode" : manualPreview ? "Manual preview owns pose" :
++                    contact ? "Native hand owns pose" : !flight ? "Flight controller missing" : flight.IsMoving ? "Flight moving" :
++                    character.WarningActive ? "Warning active" : performer && performer.IsPerforming ? "Native cinematic active" :
++                    Time.timeScale<=0f ? "Paused" : !character.LivingIdleAllowed ? "Character state or gesture active" :
++                    !quietRest ? "Rest not quiet" : !settledRest ? "Waiting for calibrated rest pose" : !idleEligible ? "Awaiting hand recovery or rig binding" : null;
++                TraceShowcase(reason);
++                TickShowcase(idleEligible, hasShellFrame && left.hasAuthoredSocket && right.hasAuthoredSocket, dt);
++            }
++            else
++            {
++                showGate=null; showOutL=showOutR=showFrontL=showFrontR=0f; showEye=1f;
++                TickLivingIdle(idleEligible, hovering && hasShellFrame && left.hasAuthoredSocket && right.hasAuthoredSocket, dt);
++            }
++            character.SetShowcaseEye(idleEligible && expressive ? showEye : 1f);
+             if (idleEligible && livingYaw != 0f)
+             {
+-                Quaternion yaw = Quaternion.AngleAxis(livingYaw * livingLookDegrees, Vector3.up);
++                Quaternion yaw = Quaternion.AngleAxis(livingYaw * (expressive ? Mathf.Clamp(showcaseYaw,10f,40f) : livingLookDegrees), Vector3.up);
+                 body.rotation = yaw * body.rotation;
+                 restLevelCorrection = yaw * restLevelCorrection;
+             }
+@@ -671,7 +802,7 @@
+             if (a.joints != null) foreach (var j in a.joints) if (j != null)
+             {
+                 float stagger = .76f + .06f * Mathf.Clamp(j.finger,0,4);
+-                j.Pose(manual, relaxed, dt, closure, nativeOwned || manual ? 0f : idleCurl * stagger);
++                j.Pose(manual, relaxed, dt, closure, nativeOwned || manual ? 0f : idleCurl * stagger * (showWasActive ? 2.1f : 1f));
+             }
+             a.apertureError=0; a.desiredAperture=0;
+             if (fitNativeGrip && nativeOwned && !manual && a.indexTip && a.thumbTip)
+@@ -691,14 +822,24 @@
+             if (restPoseWeight > 0f)
+                 rotation = Quaternion.Slerp(rotation, restLevelCorrection * transform.rotation * a.hoverWrist.rotation, restPoseWeight);
+             if (!manual && !nativeOwned && settledHover)
+-                rotation = Quaternion.AngleAxis((a == left ? livingWristL : livingWristR)*10f, rotation * Vector3.forward) * rotation;
++                rotation = Quaternion.AngleAxis((a == left ? livingWristL : livingWristR)*(showWasActive ? 38f : 10f), rotation * Vector3.forward) * rotation;
+             a.hand.rotation = blendMotion ? Quaternion.RotateTowards(a.hand.rotation,
+                 Quaternion.Slerp(a.hand.rotation, rotation, 1f - Mathf.Exp(-12f * dt)), 240f * dt) : rotation;
+             Vector3 target = manual ? visualRoot.TransformPoint(a.manualPosition) :
+                 Vector3.Lerp(VisualDriverPoint(a.wristDriver.position, hoverOffset),
+                     RestDriverPoint(a.hoverWrist.position), restPoseWeight);
+-            if (!manual && !nativeOwned && settledHover && a.hasAuthoredSocket)
+-                target += Vector3.up * (shellHeight * Mathf.Clamp(livingHandTravel,0f,.04f) * (a == left ? livingLeft : livingRight));
++            if (!manual && !nativeOwned && settledHover && (a.hasAuthoredSocket || (showWasActive && body && a.shoulder.IsChildOf(body))))
++            {
++                bool isLeft=a==left;
++                if (showWasActive)
++                {
++                    Vector3 heading=idleForward.sqrMagnitude>.5f ? idleForward : HorizontalHeading(transform.rotation,transform.forward);
++                    Vector3 outward=Vector3.Cross(Vector3.up,heading)*(isLeft?-1f:1f);
++                    Vector3 gestureOffset=Vector3.up*(isLeft?livingLeft:livingRight)+outward*(isLeft?showOutL:showOutR)+heading*(isLeft?showFrontL:showFrontR);
++                    target+=Vector3.ClampMagnitude(gestureOffset,1f)*shellHeight*Mathf.Clamp(showcaseHandTravel,.05f,.28f);
++                }
++                else target+=Vector3.up*(shellHeight*Mathf.Clamp(livingHandTravel,0f,.04f)*(isLeft?livingLeft:livingRight));
++            }
+             // Match visible thumb/index midpoint to the existing grip anchor while a native action owns the pose.
+             // This is a presentation correction; the native solver retains gameplay ownership.
+             bool native = !manual && nativeOwned;
+@@ -724,7 +865,7 @@
+             if (wanted.sqrMagnitude < .01f) wanted = Vector3.ProjectOnPlane(-visualRoot.up, dir).normalized;
+             if (wanted.sqrMagnitude < .01f) wanted = Vector3.ProjectOnPlane(visualRoot.right, dir).normalized;
+             a.bend = a.bend.sqrMagnitude < .01f ? wanted : Vector3.Slerp(a.bend, wanted, 1-Mathf.Exp(-10*dt));
+-            SolveLinks(a, origin, a.hand.position, pitch, blendMotion, settledHover && livingLeft == 0f && livingRight == 0f && livingYaw == 0f);
++            SolveLinks(a, origin, a.hand.position, pitch, blendMotion, settledHover && livingLeft == 0f && livingRight == 0f && livingYaw == 0f && showOutL == 0f && showOutR == 0f && showFrontL == 0f && showFrontR == 0f);
+             if (a.returningToDriver && !a.clearanceBlocked && Vector3.Distance(a.hand.position, target) < .003f &&
+                 Quaternion.Angle(a.hand.rotation, rotation) < 2f)
+             {

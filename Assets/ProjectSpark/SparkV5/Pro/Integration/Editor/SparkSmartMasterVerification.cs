@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 using ProjectSpark.Gameplay;
@@ -90,8 +91,20 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             if (!definition || !layout) throw new InvalidOperationException("Missing authored Level 21 verification dependency.");
             string authored = SparkEngineeringSourceRevision.Capture(definition, layout, Array.Empty<string>());
             if (string.IsNullOrEmpty(authored)) throw new InvalidOperationException("Could not fingerprint authored Level 21 bindings.");
-            string configuration = HashText(string.Join("\n", new[] { MainMenu, "ProjectSettings/ProjectSettings.asset",
-                "Packages/manifest.json", "Packages/packages-lock.json" }.Select(HashFile)));
+            const string sleeveBinding = "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalDesignB.cs";
+            string scene = File.ReadAllText(MainMenu);
+            string presentationFreeScene = WithoutDesignBSleeves(scene);
+            var settings = new[] { "ProjectSettings/ProjectSettings.asset", "Packages/manifest.json",
+                "Packages/packages-lock.json" }.Select(HashFile).ToArray();
+            string configuration = HashText(string.Join("\n", settings.Append(HashText(presentationFreeScene))));
+            string completeConfiguration = HashText(string.Join("\n", settings.Append(HashFile(MainMenu))));
+            var sleeveSources = Directory.GetFiles("Assets/ProjectSpark/DesignB/Runtime", "*.cs")
+                .Select(path => path.Replace('\\', '/')).Append(sleeveBinding);
+            var sleeveAssets = new[] { "Assets/ProjectSpark/DesignB/DesignB_Graphite_Rubber.mat",
+                "Assets/ProjectSpark/FinalCharacter/Runtime/SparkFinalFace.cs" };
+            string nativeConfiguration = HashText(string.Join("\n", new[] { completeConfiguration, HashFile(Robot) }
+                .Concat(sleeveSources.Concat(sleeveAssets).OrderBy(path => path, StringComparer.Ordinal)
+                    .Select(path => path + " " + HashFile(path)))));
             var discoveredPaths = AssetDatabase.GetDependencies(new[] { definitionPath, layoutPath });
             var deps = discoveredPaths.Where(p => File.Exists(p) &&
                 (p.EndsWith(".cs", StringComparison.Ordinal) || p.EndsWith(".asset", StringComparison.Ordinal) || p.EndsWith(".prefab", StringComparison.Ordinal)));
@@ -107,12 +120,42 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     .OrderBy(path => path, StringComparer.Ordinal).Select(path => path + " " + hashes[path]);
                 string dependency = HashText(string.Join("\n", inputs));
                 string fixture = hashes[Common + "Editor/SparkSmartMasterVerification.Batches.cs"];
-                string runtimeConfiguration = b.Scope == "native" ? HashText(configuration + "\n" + HashFile(Robot)) : configuration;
+                string runtimeConfiguration = b.Scope switch
+                {
+                    "native" => nativeConfiguration,
+                    "read-only" or "isolated" or "preview" => configuration,
+                    _ => completeConfiguration
+                };
                 string revision = HashText(string.Join("\n", dependency, runtimeConfiguration, authored, fixture, Application.unityVersion,
                     EditorUserBuildSettings.activeBuildTarget.ToString(), b.Executor, b.Mode.ToString()));
                 return new JObject { ["key"] = revision, ["dependencies"] = dependency, ["configuration"] = runtimeConfiguration,
                     ["authored_level"] = HashText(authored), ["fixture"] = fixture, ["unity"] = Application.unityVersion };
             }, StringComparer.Ordinal);
+        }
+
+        // Retain every scene object and field except the one presentation-only Design B
+        // component and its owner reference. Any unexpected serialization keeps the full input.
+        private static string WithoutDesignBSleeves(string scene)
+        {
+            const string script = "aeb5b182d9a97844aa1f2293f40ffc89";
+            const string type = "Assembly-CSharp::ProjectSpark.FinalCharacter.SparkFinalDesignB";
+            const StringComparison comparison = StringComparison.Ordinal;
+            string identifier = $"m_EditorClassIdentifier: {type}";
+            int at = scene.IndexOf(identifier, comparison);
+            if (at < 0 || scene.IndexOf(identifier, at + identifier.Length, comparison) >= 0) return scene;
+            int start = scene.LastIndexOf("\n--- !u!", at, comparison) + 1;
+            int end = scene.IndexOf("\n--- !u!", at, comparison);
+            if (end < 0) end = scene.Length;
+            else end++;
+            string sleeve = scene.Substring(start, end - start);
+            var header = Regex.Match(sleeve, @"\A--- !u!114 &(?<id>[0-9]+)\r?\nMonoBehaviour:\r?\n");
+            if (!header.Success || !sleeve.Contains($"guid: {script}, type: 3}}", comparison)) return scene;
+            string id = header.Groups["id"].Value;
+            string without = scene.Remove(start, end - start);
+            string component = $@"(?m)^  - component: \{{fileID: {id}\}}\r?\n";
+            if (Regex.Matches(without, $@"fileID: {id}(?=[,}}])").Count != 1 ||
+                !Regex.IsMatch(without, component)) return scene;
+            return Regex.Replace(without, component, "");
         }
 
         internal static bool Prepare(string request)

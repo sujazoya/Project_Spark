@@ -1,0 +1,9 @@
+# Super AI certification
+
+**516/516** current scoped command records and **81/81** recorded passing Smart batches. The fresh functional replay validated all 516 live catalog routes, including 412 director registrations, 19 scoped self-tests, device-review ownership and checkpoint preservation. [Command registry](../Spark_Master_Completion/Ability_Registry.csv) · [Functional replay](../Spark_Master_Completion/Evidence/Functional_PlayMode.txt).
+
+The two legacy failures were test defects. The refusal assertion now accepts guidance after the authoritative reason and requires no actuation or mode change. Parameterized cards now compare their canonical runtime phrase with the actual director registry. The previous pointer fix passed both input cases again. A valid empty-world ray clears selection and an out-of-viewport press preserves it. The intermittent field report still has no matching reproduction. [Pointer investigation](../Spark_Master_Completion/09_Known_Defect_Resolution.md).
+
+Manual, Assisted and Automatic mode evidence comes from the existing scoped player and native fixtures. 71 Smart results used the dependency-equivalence check after the legacy fixture repair. Per-route evidence remains distinct from normal input coverage. [Mode replay](../Spark_Master_Completion/Evidence/Player_Controls_Scoped_Mode_Pass.txt) · [Smart outcomes](../Spark_Master_Completion/Evidence/Smart_Behavior_Compact.txt).
+
+The ten native batches whose configuration hash changed were replayed. The legacy Supervisor fixture passed after sharing the same canonical route check. The resulting ledger contains 468 Smart-verified command IDs and 48 independently evidenced command IDs. [Evidence reconciliation](Evidence/SuperAI_Release_Receipt.json) · [Fresh native regression](../Spark_Master_Completion/Evidence/Smart_Behavior_20261207104423518.txt) · [Supervisor replay](../Spark_Master_Completion/Evidence/Supervisor_PlayMode.txt).

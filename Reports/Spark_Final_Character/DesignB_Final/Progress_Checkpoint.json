@@ -1,0 +1,917 @@
+{
+  "date": "2026-12-07T12:20:12+05:30",
+  "sceneSha256": "96f4c3764b545716bf5875336fdc2b89494d64501fb56b3043c6e501c5ff6576",
+  "configuredReachM": 6.0,
+  "status": "Integrated and verified for sampled Editor cases",
+  "originalNativeRig": "Passed",
+  "savedMainMenuReplay": "Passed",
+  "level12StockPlacement": "Passed",
+  "faceAndJoker": "Passed",
+  "productionWiring": "Pending human authorization",
+  "isolatedLevel21Wiring": "Passed",
+  "sceneAndDistanceQuality": "Passed",
+  "devicePerformance": "Unverified",
+  "geometryAssertions": {
+    "standard": 19,
+    "advanced": 5277
+  },
+  "calibratedGeometry": {
+    "samples": 1090,
+    "nativeOwned": 695,
+    "fallback": 0,
+    "pathM": 5.5736,
+    "vertices": 14092,
+    "measuredDeviationPercent": 24.49,
+    "endRingGapM": 1e-06
+  },
+  "savedSceneGeometry": {
+    "samples": 1112,
+    "nativeOwned": 698,
+    "fallback": 0,
+    "pathM": 5.5884,
+    "vertices": 14131,
+    "measuredDeviationPercent": null,
+    "endRingGapM": 7e-07
+  },
+  "smartBatches": {
+    "original-rig-preflight": "PASS",
+    "motion-pose-plan": "PASS",
+    "motion-single-hand": "PASS",
+    "atlas-completion": "PASS",
+    "original-arm-terminal": "PASS",
+    "prime-auto": "PASS",
+    "supervisor-manual-workflows": "PASS",
+    "supervisor-automatic-workflows": "PASS",
+    "chronos-workspace": "PASS",
+    "field-auto": "PASS",
+    "generator-auto": "PASS",
+    "absolute-auto": "PASS",
+    "matrix-generator": "PASS",
+    "fusion-diagnostics": "PASS",
+    "warp-native-routes": "PASS",
+    "matrix": "PASS",
+    "absolute-scheduler": "PASS"
+  },
+  "verifiedCommandAssertions": 95,
+  "registryTiers": {
+    "Current scoped behavior": 160,
+    "Availability and source only": 349,
+    "Earlier scoped behavior": 7
+  },
+  "report": "Reports/Spark_Final_Character/DesignB_Final/Verification_Report.md",
+  "final_polish": {
+    "updated": "2026-12-07T13:23:26+05:30",
+    "sceneSha256": "96f4c3764b545716bf5875336fdc2b89494d64501fb56b3043c6e501c5ff6576",
+    "productionAuthorization": "Level 21 human approval pending",
+    "device": "Physical Android and standalone PC remain unverified",
+    "visualReview": "Automated and captured review complete for sampled motions. Human acceptance remains pending.",
+    "nativeReachSettingM": 6.0,
+    "baseline": {
+      "samples": 974,
+      "nativeOwned": 616,
+      "fallback": 0,
+      "pathM": 5.6013,
+      "vertices": 14170,
+      "endRingGapM": 7e-07,
+      "trace": "Reports/Spark_Final_Character/Final_Certification/Native_design-b_20261207_124957_148/Verification.txt",
+      "sampleFolder": "Reports/Spark_Final_Character/DesignB_Final/PlayMode_20261207_125022_573",
+      "signed": {
+        "extension": {
+          "p50": 8.07,
+          "p95": 21.62,
+          "p99": 22.54,
+          "max": 24.65
+        },
+        "compression": {
+          "p50": 5.54,
+          "p95": 13.28,
+          "p99": 13.47,
+          "max": 13.53
+        }
+      },
+      "performance": {
+        "left short": {
+          "vertices": 1703,
+          "medianMs": 0.681,
+          "p95Ms": 0.9,
+          "maxMs": 1.212,
+          "allocatedBytes": 0,
+          "calls": 96,
+          "valid": true
+        },
+        "right full-reach attempt": {
+          "vertices": 14170,
+          "medianMs": 5.088,
+          "p95Ms": 5.833,
+          "maxMs": 26.646,
+          "allocatedBytes": 0,
+          "calls": 96,
+          "valid": true
+        }
+      },
+      "wristDeg": null,
+      "passReplay": true,
+      "minimumRadiusM": 0.0675,
+      "meshUploadErrors": 0,
+      "visibleReachM": 5.512
+    },
+    "fixedPitchComparison": {
+      "samples": 1040,
+      "nativeOwned": 651,
+      "fallback": 0,
+      "pathM": 5.578,
+      "vertices": 14105,
+      "endRingGapM": 7e-07,
+      "trace": "Reports/Spark_Final_Character/Final_Certification/Native_design-b_20261207_125500_278/Verification.txt",
+      "sampleFolder": "Reports/Spark_Final_Character/DesignB_Final/PlayMode_20261207_125518_953",
+      "signed": {
+        "extension": {
+          "p50": 2.16,
+          "p95": 20.86,
+          "p99": 22.5,
+          "max": 24.67
+        },
+        "compression": {
+          "p50": 1.58,
+          "p95": 6.99,
+          "p99": 10.82,
+          "max": 10.84
+        }
+      },
+      "performance": {
+        "left short": {
+          "vertices": 1716,
+          "medianMs": 0.511,
+          "p95Ms": 0.541,
+          "maxMs": 0.714,
+          "allocatedBytes": 0,
+          "calls": 96,
+          "valid": true
+        },
+        "right full-reach attempt": {
+          "vertices": 14105,
+          "medianMs": 3.798,
+          "p95Ms": 4.364,
+          "maxMs": 4.489,
+          "allocatedBytes": 0,
+          "calls": 96,
+          "valid": true
+        }
+      },
+      "wristDeg": null,
+      "passReplay": true,
+      "minimumRadiusM": 0.0675,
+      "meshUploadErrors": 0,
+      "visibleReachM": 5.513
+    },
+    "selected": {
+      "samples": 1102,
+      "nativeOwned": 698,
+      "fallback": 0,
+      "pathM": 5.5766,
+      "vertices": 14469,
+      "endRingGapM": 1e-06,
+      "trace": "Reports/Spark_Final_Character/Final_Certification/Native_design-b_20261207_130455_408/Verification.txt",
+      "sampleFolder": "Reports/Spark_Final_Character/DesignB_Final/PlayMode_20261207_130516_981",
+      "signed": {
+        "extension": {
+          "p50": 2.02,
+          "p95": 4.45,
+          "p99": 5.17,
+          "max": 5.98
+        },
+        "compression": {
+          "p50": 5.59,
+          "p95": 11.67,
+          "p99": 12.06,
+          "max": 12.23
+        }
+      },
+      "performance": {
+        "left short": {
+          "vertices": 2041,
+          "medianMs": 0.511,
+          "p95Ms": 0.621,
+          "maxMs": 0.691,
+          "allocatedBytes": 0,
+          "calls": 96,
+          "valid": true
+        },
+        "right full-reach attempt": {
+          "vertices": 14287,
+          "medianMs": 3.428,
+          "p95Ms": 4.116,
+          "maxMs": 4.731,
+          "allocatedBytes": 0,
+          "calls": 96,
+          "valid": true
+        }
+      },
+      "wristDeg": [
+        78.9,
+        64.1
+      ],
+      "passReplay": true,
+      "minimumRadiusM": 0.0675,
+      "meshUploadErrors": 0,
+      "visibleReachM": 5.516
+    },
+    "scopeProjectionEvidence": "Reports/Spark_Final_Character/DesignB_Final/Polish_Scene_Fingerprint.txt",
+    "commandTiers": {
+      "Current scoped behavior": 516
+    },
+    "smartBatches": {
+      "passed": 81
+    },
+    "smartRemaining": {},
+    "independentRouteEvidence": {
+      "smartCurrentRoutes": 468,
+      "fiveCanonicalRoutes": 5,
+      "freshRetainedRoutes": 43,
+      "remainingEarlierRoutes": 0,
+      "replaySuites": {
+        "v304-forge21": {
+          "status": "PASS",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "traceSha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+        },
+        "v304-generator21": {
+          "status": "PASS",
+          "trace": "Reports/Grand_Omega_V30_4/v304-generator21_20261207074635376.txt",
+          "traceSha256": "d9b0c8b92cf1229776e6c78cb03b23c65087267cedc48362e8b891f40c99b4f6"
+        },
+        "v304-prime25": {
+          "status": "PASS",
+          "trace": "Reports/Grand_Omega_V30_4/v304-prime25_20261207074726523.txt",
+          "traceSha256": "5d8f5ae6dd89e6630a9c80a10c917a6bb5dbf1682d01bbc03db0c49f83e92ccc"
+        },
+        "v304-absolute25": {
+          "status": "PASS",
+          "trace": "Reports/Grand_Omega_V30_4/v304-absolute25_20261207074826713.txt",
+          "traceSha256": "4362a44cb70b88db329464f9f221754dd10b7d076caff1b3eb7e9d3c7a0459e1"
+        },
+        "v304-absolute-cancel25": {
+          "status": "PASS",
+          "trace": "Reports/Grand_Omega_V30_4/v304-absolute-cancel25_20261207074926943.txt",
+          "traceSha256": "7eb7c041fdeac2e4bf399bd692b2e39fb74d5b30b7ad4d810ebbb0099b1aaf80"
+        },
+        "v304-field-cancel12": {
+          "status": "PASS",
+          "trace": "Reports/Grand_Omega_V30_4/v304-field-cancel12_20261207074954041.txt",
+          "traceSha256": "fad41125c723918c855c7f4e5d40bb8702e584cb2e204c473bff7762b79f1aa1"
+        },
+        "master-warp21": {
+          "status": "PASS",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+          "traceSha256": "0bade92f963f9cd7ac4c130243060c53e03f61011d4cc4fd1223e51dc7df224d"
+        },
+        "master-nexus-continue21": {
+          "status": "PASS",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Nexus_Continue_PlayMode.txt",
+          "traceSha256": "8c2a717607aeab2ece45dd7c3bf4a043beca9031b313ed7814f099766b9b5231"
+        },
+        "master-functional-play": {
+          "status": "Partial",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Functional_PlayMode.txt",
+          "traceSha256": "d31a3fb6a23d864473b26d78c4b758726cc9393f9b094a1aad7a0dc32d76f66c"
+        },
+        "v30-matrix-native": {
+          "status": "PASS",
+          "trace": "Reports/Grand_Omega_V30_Absolute/Evidence/Native_Matrix_PlayMode.txt",
+          "traceSha256": "5ccd610acb138765218a010edc28ab89973cf031fefc59181c330cf94c7edb3c"
+        },
+        "native-stock": {
+          "status": "PASS",
+          "trace": "Reports/Spark_Final_Character/Final_Certification/Native_stock12_20261207_130709_353/Verification.txt",
+          "traceSha256": "5d73663d6fd576679701df840953c3fb8e6ebd88b23e2067ea1fa82f90d6320a"
+        },
+        "canonical": {
+          "status": "PASS",
+          "trace": "Reports/Spark_Final_Character/Final_Certification/Native_commands21_20261207_131246_104/Verification.txt",
+          "traceSha256": "119ea67d935ff2a2baf20cb1a8dc50a5a84b15efd1fb4219beb8b6739a2107bb"
+        }
+      },
+      "nativeRouteEvidence": {
+        "device.cancel": {
+          "suite": "master-functional-play",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Functional_PlayMode.txt",
+          "outcome": "LIVE | spark cancel device action | L21 | topology=2 | solve=5 | evaluated=5 | 0.7ms | Proposal cancelled. If a native callback was already dispatched, verify the physical device state; no rollback is assumed. | PASS Owner cancellation releases the blocker and permits an Assisted inspection plan"
+        },
+        "device.off": {
+          "suite": "master-functional-play",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Functional_PlayMode.txt",
+          "outcome": "LIVE | spark propose device PowerSupply_01 off | L21 | topology=2 | solve=5 | evaluated=5 | 13.0ms | REVIEW ONLY: PowerSupply_01 -> OFF/OPEN. No operation executed. Say 'spark approve device action' after verifying the actual hardware and schematic. | PASS Blocked supervision preserved the proposal and physical supply state"
+        },
+        "omega.absolute_native_approve": {
+          "suite": "v304-absolute25",
+          "trace": "Reports/Grand_Omega_V30_4/v304-absolute25_20261207074826713.txt",
+          "outcome": "PASS ABSOLUTE rejected execution before preview without a native operation revision change. | PASS ABSOLUTE Live route verified: ABSOLUTE automatic audit recorded. Current check: PRIME VERIFIED 3/3: reviewed blueprint, native construction, live electrical connection audit 8/8; topology 12, solve 17. Native reviewed actions completed; original arms at rest. Level 25, Auto, Completed, 15/15 reviewed actions. None. Hand: Idle. Native tool: Idle. Power: On. | Official evaluator: 5/5 objectives satisfied. | Official mission complete."
+        },
+        "omega.absolute_native_cancel": {
+          "suite": "v304-absolute-cancel25",
+          "trace": "Reports/Grand_Omega_V30_4/v304-absolute-cancel25_20261207074926943.txt",
+          "outcome": "PASS ABSOLUTE cancelled during native original-arm action before first wire commit; no subsequent action during observation, reviewed connections unchanged, isolated power and physical rest verified."
+        },
+        "omega.absolute_native_plan": {
+          "suite": "v304-absolute25",
+          "trace": "Reports/Grand_Omega_V30_4/v304-absolute25_20261207074826713.txt",
+          "outcome": "PASS Mode change invalidated the ABSOLUTE review. | PASS ABSOLUTE preview; explicitly launching reviewed native operation."
+        },
+        "omega.absolute_native_status": {
+          "suite": "v304-absolute25",
+          "trace": "Reports/Grand_Omega_V30_4/v304-absolute25_20261207074826713.txt",
+          "outcome": "PASS ABSOLUTE Live route verified: ABSOLUTE automatic audit recorded. Current check: PRIME VERIFIED 3/3: reviewed blueprint, native construction, live electrical connection audit 8/8; topology 12, solve 17. Native reviewed actions completed; original arms at rest. Level 25, Auto, Completed, 15/15 reviewed actions. None. Hand: Idle. Native tool: Idle. Power: On. | Official evaluator: 5/5 objectives satisfied. | Official mission complete. | PASS automatic audit before status request: ABSOLUTE AUTOMATIC AUDIT VERIFIED | PRIME VERIFIED 3/3: reviewed blueprint, native construction, live electrical connection audit 8/8; topology 12, solve 17. Native reviewed actions completed; original arms at rest. Level 25, Auto, Completed, 15/15 reviewed actions. None. Hand: Idle. Native tool: Idle. Power: On. | Official evaluator: 5/5 objectives satisfied. | Official mission complete."
+        },
+        "omega.field_native_approve": {
+          "suite": "native-stock",
+          "trace": "Reports/Spark_Final_Character/Final_Certification/Native_stock12_20261207_130709_353/Verification.txt",
+          "outcome": "PASS Spark Live accepted the explicitly reviewed native stock transfer. | PASS Level 12 original hand carried existing 220 Ω stock and installed it through the native shelf. Both live terminals belong to that part."
+        },
+        "omega.field_native_cancel": {
+          "suite": "v304-field-cancel12",
+          "trace": "Reports/Grand_Omega_V30_4/v304-field-cancel12_20261207074954041.txt",
+          "outcome": "PASS Held-stock cancellation returned the resistor to storage, cleared the destination, and released the original arm."
+        },
+        "omega.field_native_plan": {
+          "suite": "native-stock",
+          "trace": "Reports/Spark_Final_Character/Final_Certification/Native_stock12_20261207_130709_353/Verification.txt",
+          "outcome": "PASS Native TELEKINETIC requires review before approval. | PASS Cancelled review cannot authorize a native operation."
+        },
+        "omega.field_native_status": {
+          "suite": "native-stock",
+          "trace": "Reports/Spark_Final_Character/Final_Certification/Native_stock12_20261207_130709_353/Verification.txt",
+          "outcome": "TELEKINETIC status: INSTALLED VERIFIED: original hand carried the reviewed item; one native commit; both live terminals belong to the part; arms resting."
+        },
+        "omega.forge_approve": {
+          "suite": "v304-forge21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "outcome": "PASS omega.forge_approve | verified isolated native pair and original hand rest."
+        },
+        "omega.forge_auto": {
+          "suite": "v304-forge21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "outcome": "PASS omega.forge_auto | explicit reviewed Auto dispatch acquired the native hub."
+        },
+        "omega.forge_cancel": {
+          "suite": "v304-forge21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "outcome": "PASS omega.forge_cancel | cancelled the actual paused owner with isolated power, zero new wires and original arms at rest."
+        },
+        "omega.forge_inspect": {
+          "suite": "v304-forge21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "outcome": "PASS omega.forge_inspect | actual authored reviewed requirements and idle native owner."
+        },
+        "omega.forge_inventory": {
+          "suite": "v304-forge21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "outcome": "PASS omega.forge_inventory | actual authored reviewed requirements and idle native owner."
+        },
+        "omega.forge_pause": {
+          "suite": "v304-forge21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "outcome": "PASS omega.forge_pause | native action count held at the safe boundary."
+        },
+        "omega.forge_plan": {
+          "suite": "v304-forge21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "outcome": "PASS Mode change invalidated the FORGE review. | PASS FORGE preview; explicitly launching reviewed native operation."
+        },
+        "omega.forge_repair_preview": {
+          "suite": "v304-forge21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "outcome": "PASS omega.forge_repair_preview | actual authored reviewed requirements and idle native owner."
+        },
+        "omega.forge_resume": {
+          "suite": "v304-forge21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "outcome": "PASS omega.forge_resume | the same reviewed operation resumed."
+        },
+        "omega.forge_suggest": {
+          "suite": "v304-forge21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "outcome": "PASS omega.forge_suggest | exact native pending pair SwitchOutput -> R_CHARGE_Input"
+        },
+        "omega.forge_verify": {
+          "suite": "v304-forge21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "outcome": "PASS FORGE Live route verified: Native reviewed actions completed; original arms at rest. Level 21, Auto, Completed, 11/11 reviewed actions. None. Hand: Idle. Native tool: Idle. Power: On. | Official evaluator: 3/3 objectives satisfied. | Official mission complete."
+        },
+        "omega.generator_native_approve": {
+          "suite": "v304-generator21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-generator21_20261207074635376.txt",
+          "outcome": "PASS GENERATOR rejected execution before preview without a native operation revision change. | PASS GENERATOR Live route verified: Native GENERATOR result | Native reviewed actions completed; original arms at rest. Level 21, Auto, Completed, 11/11 reviewed actions. None. Hand: Idle. Native tool: Idle. Power: On. | Official evaluator: 3/3 objectives satisfied. | Official mission complete."
+        },
+        "omega.generator_native_cancel": {
+          "suite": "v304-generator21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-generator21_20261207074635376.txt",
+          "outcome": "PASS GENERATOR cancelled preview cannot authorize native operation."
+        },
+        "omega.generator_native_plan": {
+          "suite": "v304-generator21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-generator21_20261207074635376.txt",
+          "outcome": "PASS Mode change invalidated the GENERATOR review. | PASS GENERATOR preview; explicitly launching reviewed native operation."
+        },
+        "omega.generator_native_status": {
+          "suite": "v304-generator21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-generator21_20261207074635376.txt",
+          "outcome": "PASS GENERATOR Live route verified: Native GENERATOR result | Native reviewed actions completed; original arms at rest. Level 21, Auto, Completed, 11/11 reviewed actions. None. Hand: Idle. Native tool: Idle. Power: On. | Official evaluator: 3/3 objectives satisfied. | Official mission complete."
+        },
+        "omega.matrix_capture": {
+          "suite": "v30-matrix-native",
+          "trace": "Reports/Grand_Omega_V30_Absolute/Evidence/Native_Matrix_PlayMode.txt",
+          "outcome": "MATRIX CAPTURE | MATRIX | independent hypothetical worlds (not live measurements)/W1 [selected] Output voltage (V): 5 | Source current (A): 0.0198675 | Historical Level 1, topology 3, solve 6; ideal source and piecewise-linear DC model; 13 external devices share no layout nodes/W2 empty/W3 empty | Observed 3/3 native wires. Output ON. Official 1/1. Reviewed wiring and native power passed all 1/1 official objectives. | PASS Hub verified native isolation, original-hand wiring and native output activation. Official 1/1. Campaign checkpoint unchanged. Production review was not written."
+        },
+        "omega.matrix_report": {
+          "suite": "v30-matrix-native",
+          "trace": "Reports/Grand_Omega_V30_Absolute/Evidence/Native_Matrix_PlayMode.txt",
+          "outcome": "MATRIX REPORT | MATRIX | independent hypothetical worlds (not live measurements)/W1 [selected] Output voltage (V): 5 | Source current (A): 0.0198675 | Historical Level 1, topology 3, solve 6; ideal source and piecewise-linear DC model; 13 external devices share no layout nodes/W2 empty/W3 empty/trans dc 5 1 r,2,1,150 d,2,0,2,1/ISOLATED MODEL / KCL and complex or instantaneous power residual checks passed./Piecewise-linear diode DC; zero reverse leakage/breakdown./Final node voltages: 0: 0 V | 1: 5 V | 2: 2.01987 V | MATRIX CAPTURE | MATRIX | independent hypothetical worlds (not live measurements)/W1 [selected] Output voltage (V): 5 | Source current (A): 0.0198675 | Historical Level 1, topology 3, solve 6; ideal source and piecewise-linear DC model; 13 external devices share no layout nodes/W2 empty/W3 empty | PASS Hub verified native isolation, original-hand wiring and native output activation. Official 1/1. Campaign checkpoint unchanged. Production review was not written."
+        },
+        "omega.prime_native_approve": {
+          "suite": "v304-prime25",
+          "trace": "Reports/Grand_Omega_V30_4/v304-prime25_20261207074726523.txt",
+          "outcome": "PASS PRIME rejected execution before preview without a native operation revision change. | PASS PRIME Live route verified: PRIME VERIFIED 3/3: reviewed blueprint, native construction, live electrical connection audit 8/8; topology 12, solve 17. Native reviewed actions completed; original arms at rest. Level 25, Auto, Completed, 15/15 reviewed actions. None. Hand: Idle. Native tool: Idle. Power: On. | Official evaluator: 5/5 objectives satisfied. | Official mission complete."
+        },
+        "omega.prime_native_cancel": {
+          "suite": "v304-prime25",
+          "trace": "Reports/Grand_Omega_V30_4/v304-prime25_20261207074726523.txt",
+          "outcome": "PASS PRIME cancelled preview cannot authorize native operation."
+        },
+        "omega.prime_native_plan": {
+          "suite": "v304-prime25",
+          "trace": "Reports/Grand_Omega_V30_4/v304-prime25_20261207074726523.txt",
+          "outcome": "PASS Mode change invalidated the PRIME review. | PASS PRIME preview; explicitly launching reviewed native operation."
+        },
+        "omega.prime_native_status": {
+          "suite": "v304-prime25",
+          "trace": "Reports/Grand_Omega_V30_4/v304-prime25_20261207074726523.txt",
+          "outcome": "PASS PRIME Live route verified: PRIME VERIFIED 3/3: reviewed blueprint, native construction, live electrical connection audit 8/8; topology 12, solve 17. Native reviewed actions completed; original arms at rest. Level 25, Auto, Completed, 15/15 reviewed actions. None. Hand: Idle. Native tool: Idle. Power: On. | Official evaluator: 5/5 objectives satisfied. | Official mission complete."
+        },
+        "omega.warp_cancel": {
+          "suite": "master-warp21",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+          "outcome": "LIVE | spark ability warp cancel | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | WARP cancelled by player. | Native landing not asserted. | PASS Cancelling an active WARP ticket retained native hover and no arrival was asserted"
+        },
+        "omega.warp_execute": {
+          "suite": "master-warp21",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+          "outcome": "PASS WARP refused execution after native selection was cleared | PASS WARP verified real native movement and arrival with resting original hands"
+        },
+        "omega.warp_height": {
+          "suite": "master-warp21",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+          "outcome": "LIVE | spark ability warp height 1 | L21 | topology=2 | solve=5 | evaluated=5 | 0.2ms | WARP destination height updated."
+        },
+        "omega.warp_land": {
+          "suite": "master-warp21",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+          "outcome": "LIVE | spark ability warp land | L21 | topology=2 | solve=5 | evaluated=5 | 0.9ms | Spark is returning to his previous safe ground position. | Native landing result pending; check flight status. | PASS The native flight owner verified landing and original-hand rest"
+        },
+        "omega.warp_preview": {
+          "suite": "master-warp21",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+          "outcome": "PASS Natural WARP request prepared a preview without launching native flight"
+        },
+        "omega.warp_status": {
+          "suite": "master-warp21",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+          "outcome": "LIVE | spark ability warp status | L21 | topology=2 | solve=5 | evaluated=5 | 0.5ms | COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.342) | Recovery attempts 0/2; arrival verified; position error 0.000 m. | Flight hovering; autonomous wire flight=True; last=completed | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.342) | Recovery attempts 0/2; arrival verified; position error 0.000 m. | PASS WARP verified real native movement and arrival with resting original hands"
+        },
+        "wire.approve": {
+          "suite": "canonical",
+          "trace": "Reports/Spark_Final_Character/Final_Certification/Native_commands21_20261207_131246_104/Verification.txt",
+          "outcome": "The existing canonical fixture submitted “spark approve suggested wire” and verified the new native connection ID, exact original endpoints and restored terminal occupancy."
+        },
+        "wire.continue": {
+          "suite": "master-nexus-continue21",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Nexus_Continue_PlayMode.txt",
+          "outcome": "PASS NEXUS Continue used explicit approval and started the exact reviewed native plan. | PASS NEXUS Continue resumed the existing approved operation without incrementing its owner revision."
+        },
+        "wire.draw": {
+          "suite": "v30-matrix-native",
+          "trace": "Reports/Grand_Omega_V30_Absolute/Evidence/Native_Matrix_PlayMode.txt",
+          "outcome": "The isolated native starter fixture dispatched “hey Spark draw current level”, checked 3/3 native wires, original-hand withdrawal and 1/1 official objectives."
+        },
+        "wire.pause": {
+          "suite": "master-nexus-continue21",
+          "trace": "Reports/Spark_Master_Completion/Evidence/Nexus_Continue_PlayMode.txt",
+          "outcome": "PASS NEXUS Continue resumed the existing approved operation without incrementing its owner revision. | PASS Spark Live resolved the current candidate through the Factory review gate in this isolated session."
+        },
+        "wire.source": {
+          "suite": "v304-forge21",
+          "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+          "outcome": "PASS wire.source | native character points at the exact reviewed source terminal."
+        },
+        "wire.suggest": {
+          "suite": "canonical",
+          "trace": "Reports/Spark_Final_Character/Final_Certification/Native_commands21_20261207_131246_104/Verification.txt",
+          "outcome": "The existing canonical fixture submitted “spark suggest next wire” in Assisted mode and matched the exact authored pair LCD_Terminal_B → C_STORE_Output after extraction."
+        }
+      },
+      "unrefreshedRuntimeEvidence": {},
+      "mainMenuSha256": "96f4c3764b545716bf5875336fdc2b89494d64501fb56b3043c6e501c5ff6576"
+    },
+    "nativeReplays": {
+      "face21": {
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_face21_20261207_130538_808/Verification.txt",
+        "status": "Passed",
+        "verification": [
+          "PASS native open probes displayed the meter's actual rejected reading cue.",
+          "PASS ordinary Game View controls rendered native confirmation, Back cancellation and unauthorized-build refusal. Mode, operation revision and circuit preserved.",
+          "PASS visor consumed the measurement system's verified 5.000 V reading.",
+          "PASS native measurement and visor readback preserved topology and campaign checkpoint.",
+          "PASS MainMenu serialized bytes preserved."
+        ]
+      },
+      "extract21": {
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_extract21_20261207_130603_059/Verification.txt",
+        "status": "Passed",
+        "verification": [
+          "PASS final visual rig bound to the current gameplay executive, original hand driver and active native performer.",
+          "PASS FORGE rejected execution before preview without a native operation revision change.",
+          "PASS Mode change invalidated the FORGE review.",
+          "PASS FORGE preview; explicitly launching reviewed native operation.",
+          "PASS FORGE Live route verified: Native reviewed actions completed; original arms at rest. Level 21, Auto, Completed, 11/11 reviewed actions. None. Hand: Idle. Native tool: Idle. Power: On. | Official evaluator: 3/3 objectives satisfied. | Official mission complete.",
+          "PASS Level 21 native workstation: 0 original-hand placements, 2 authored initial items, 6/6 wires and official 3/3. Review revision 83CD8A437A2BD8A5517291866AB3E1A9D3EB122A534D32ECEA6E4739A10DE0ED.",
+          "PASS cancellation at Prepare preserved the same installed wire and the circuit.",
+          "PASS cancellation at Extracting preserved the same installed wire and the circuit.",
+          "PASS native disconnection, terminal occupancy and every unrelated circuit connection after same-cable transport.",
+          "PASS wire.undo | the canonical Live command extracted the exact installed AI wire with both terminal occupancies and all unrelated connections verified.",
+          "PASS the original-hand Wire Tool reconnected the same authored pair with a fresh native connection ID.",
+          "PASS cancellation during native transport finished safe return with only the extracted connection removed.",
+          "PASS Campaign checkpoint unchanged.",
+          "PASS final visual original hand followed the verified native operation.",
+          "PASS MainMenu serialized bytes preserved."
+        ]
+      },
+      "stock12": {
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_stock12_20261207_130709_353/Verification.txt",
+        "status": "Passed",
+        "verification": [
+          "PASS final visual rig bound to the current gameplay executive, original hand driver and active native performer.",
+          "PASS Cable geometry contract. Normal 1.185 over 1.160, peak segment 1.021. Rejected synthetic 10.540 route, short lead, stale source and backward segment.",
+          "PASS Native TELEKINETIC requires review before approval.",
+          "PASS Cancelled review cannot authorize a native operation.",
+          "PASS Spark Live accepted the explicitly reviewed native stock transfer.",
+          "PASS Level 12 original hand carried existing 220 Ω stock and installed it through the native shelf. Both live terminals belong to that part.",
+          "PASS Native TELEKINETIC fixture preserved the campaign checkpoint.",
+          "PASS final visual original hand followed the verified native operation.",
+          "PASS MainMenu serialized bytes preserved."
+        ]
+      },
+      "probe21review": {
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_probe21review_20261207_130742_285/Verification.txt",
+        "status": "Passed",
+        "verification": [
+          "PASS native open probes displayed the meter's actual rejected reading cue.",
+          "PASS the native meter rejected the red probe held short while the black probe remained connected.",
+          "PASS Spark's live AudioSource played non-silent narration of 5.000 V. Captured 5.68 s of the played clip.",
+          "PASS stable positive native probe measurement and open storage recovery preserved circuit connections and the campaign checkpoint.",
+          "PASS MainMenu serialized bytes preserved."
+        ]
+      },
+      "production": {
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_production_20261207_131155_747/Verification.txt",
+        "status": "Passed",
+        "verification": [
+          "PASS saved MainMenu startup: one gameplay owner, one final visor, two original calibrated palms, no Flying Robo visual branch.",
+          "PASS Design B after saved MainMenu startup. Both sleeves bound to the original character.",
+          "PASS Level 1: one gameplay owner, one final visor, two original calibrated palms, no Flying Robo visual branch.",
+          "PASS Design B after Level 1. Both sleeves bound to the original character.",
+          "PASS Level 12: one gameplay owner, one final visor, two original calibrated palms, no Flying Robo visual branch.",
+          "PASS Design B after Level 12. Both sleeves bound to the original character.",
+          "PASS Level 21: one gameplay owner, one final visor, two original calibrated palms, no Flying Robo visual branch.",
+          "PASS Design B after Level 21. Both sleeves bound to the original character.",
+          "PASS Level 100: one gameplay owner, one final visor, two original calibrated palms, no Flying Robo visual branch.",
+          "PASS Design B after Level 100. Both sleeves bound to the original character.",
+          "PASS Level 21: one gameplay owner, one final visor, two original calibrated palms, no Flying Robo visual branch.",
+          "PASS Design B after Level 21. Both sleeves bound to the original character.",
+          "PASS Level 1: one gameplay owner, one final visor, two original calibrated palms, no Flying Robo visual branch.",
+          "PASS Design B after Level 1. Both sleeves bound to the original character.",
+          "PASS MainMenu reload: one gameplay owner, one final visor, two original calibrated palms, no Flying Robo visual branch.",
+          "PASS Design B after MainMenu reload. Both sleeves bound to the original character.",
+          "PASS Design B radial quality at 2 m: 16/16 segments, both cuffs attached.",
+          "PASS Design B radial quality at 7 m: 16/16 segments, both cuffs attached.",
+          "PASS Design B radial quality at 9 m: 12/12 segments, both cuffs attached.",
+          "PASS Design B radial quality at 7 m: 12/12 segments, both cuffs attached.",
+          "PASS Design B radial quality at 5 m: 16/16 segments, both cuffs attached.",
+          "PASS Design B distance hysteresis preserved sleeve ownership with zero mesh upload errors.",
+          "PASS campaign checkpoint preserved through level changes and MainMenu reload.",
+          "PASS native AudioSource initialized on the reloaded character.",
+          "PASS MainMenu serialized bytes preserved."
+        ]
+      },
+      "commands21": {
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_commands21_20261207_131246_104/Verification.txt",
+        "status": "Passed",
+        "verification": [
+          "PASS final visual rig bound to the current gameplay executive, original hand driver and active native performer.",
+          "PASS FORGE rejected execution before preview without a native operation revision change.",
+          "PASS wire.approved | the canonical Live command started the exact revision-bound plan in the isolated review fixture.",
+          "PASS wire.resume | live resume returned the same native operation to Running at the same action count.",
+          "PASS wire.cancel | canonical stop released native ownership with isolated power, original arms at rest and no wire commit.",
+          "PASS Mode change invalidated the FORGE review.",
+          "PASS FORGE preview; explicitly launching reviewed native operation.",
+          "PASS Level 21 transient woke on the wired and powered circuit: 63 changing native solves, 0.238 V to 4.768 V before completion.",
+          "PASS FORGE Live route verified: Native reviewed actions completed; original arms at rest. Level 21, Auto, Completed, 11/11 reviewed actions. None. Hand: Idle. Native tool: Idle. Power: On. | Official evaluator: 3/3 objectives satisfied. | Official mission complete.",
+          "PASS omega.forge_history | native dispatch and independent official completion are present in live history.",
+          "PASS Level 21 native workstation: 0 original-hand placements, 2 authored initial items, 6/6 wires and official 3/3. Review revision 83CD8A437A2BD8A5517291866AB3E1A9D3EB122A534D32ECEA6E4739A10DE0ED.",
+          "PASS cancellation at Prepare preserved the same installed wire and the circuit.",
+          "PASS cancellation at Extracting preserved the same installed wire and the circuit.",
+          "PASS native disconnection, terminal occupancy and every unrelated circuit connection after same-cable transport.",
+          "PASS wire.undo | the canonical Live command extracted the exact installed AI wire with both terminal occupancies and all unrelated connections verified.",
+          "PASS the original-hand Wire Tool reconnected the same authored pair with a fresh native connection ID.",
+          "PASS cancellation during native transport finished safe return with only the extracted connection removed.",
+          "PASS Campaign checkpoint unchanged.",
+          "PASS final visual original hand followed the verified native operation.",
+          "PASS MainMenu serialized bytes preserved."
+        ]
+      }
+    }
+  },
+  "design_b_fixed_camera_visual_polish": {
+    "updated": "2026-12-07T15:40:26+05:30",
+    "demo": "Reports/Spark_Final_Character/DesignB_Final/PlayMode_20261207_153546_575/Design-B-Visual-Demonstration.mp4",
+    "trace": "Reports/Spark_Final_Character/Final_Certification/Native_design-b-visual_20261207_153523_993/Verification.txt",
+    "photos": [
+      "Reports/Spark_Final_Character/DesignB_Final/PlayMode_20261207_153546_575/Front-orthographic.png",
+      "Reports/Spark_Final_Character/DesignB_Final/PlayMode_20261207_153546_575/Side-orthographic.png",
+      "Reports/Spark_Final_Character/DesignB_Final/PlayMode_20261207_153546_575/Rear-orthographic.png",
+      "Reports/Spark_Final_Character/DesignB_Final/PlayMode_20261207_153546_575/Maximum-reach-side-orthographic.png",
+      "Reports/Spark_Final_Character/DesignB_Final/PlayMode_20261207_153546_575/Native-wiring-contact.png"
+    ],
+    "gripTrace": "Reports/Spark_Final_Character/Final_Certification/Native_design-b-grip-shot_20261207_153928_398/Verification.txt",
+    "gripPhoto": "Reports/Spark_Final_Character/Final_Certification/Native_design-b-grip-shot_20261207_153928_398/Native-dual-grip.png",
+    "materialSha256": "04b5ebe62e19fe3d4bb269a8f4717c8836ddb358941c02e6988286e648937339",
+    "rubberNormalSha256": "4183cb8dcf2141338973d0dc74bbfc013c94a9ff33f144ab8d9d2028f7166e0c",
+    "sceneSha256": "96f4c3764b545716bf5875336fdc2b89494d64501fb56b3043c6e501c5ff6576",
+    "nativeReachSettingM": 6.0,
+    "visibleReachM": 5.502,
+    "armSamples": 5354,
+    "nativeOwnedSamples": 1780,
+    "fallbacks": 0,
+    "meshUploadErrors": 0,
+    "maximumSeamGapM": 1e-06,
+    "signedDeformation": "extension p50 1.36%, p95 4.41%, p99 4.81%, max 6.66% (1780 samples), compression p50 0.97%, p95 11.60%, p99 12.12%, max 12.24% (1780 samples), tightest measured radius 0.0675 m.",
+    "measuredMaximumRingDiameterRangeMm": [
+      109.1,
+      115.8
+    ],
+    "smartBatches": {
+      "unchanged": 71,
+      "rerun": 10,
+      "passed": 81
+    },
+    "commandTiers": {
+      "Current scoped behavior": 516
+    },
+    "independentRoutes": {
+      "retained scoped evidence": 29,
+      "fresh native family": 12,
+      "fresh canonical replay": 7
+    },
+    "independentRouteEvidence": {
+      "device.cancel": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Spark_Master_Completion/Evidence/Functional_PlayMode.txt",
+        "sha256": "d31a3fb6a23d864473b26d78c4b758726cc9393f9b094a1aad7a0dc32d76f66c"
+      },
+      "device.off": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Spark_Master_Completion/Evidence/Functional_PlayMode.txt",
+        "sha256": "d31a3fb6a23d864473b26d78c4b758726cc9393f9b094a1aad7a0dc32d76f66c"
+      },
+      "omega.absolute_native_approve": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-absolute25_20261207074826713.txt",
+        "sha256": "4362a44cb70b88db329464f9f221754dd10b7d076caff1b3eb7e9d3c7a0459e1"
+      },
+      "omega.absolute_native_cancel": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-absolute-cancel25_20261207074926943.txt",
+        "sha256": "7eb7c041fdeac2e4bf399bd692b2e39fb74d5b30b7ad4d810ebbb0099b1aaf80"
+      },
+      "omega.absolute_native_plan": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-absolute25_20261207074826713.txt",
+        "sha256": "4362a44cb70b88db329464f9f221754dd10b7d076caff1b3eb7e9d3c7a0459e1"
+      },
+      "omega.absolute_native_status": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-absolute25_20261207074826713.txt",
+        "sha256": "4362a44cb70b88db329464f9f221754dd10b7d076caff1b3eb7e9d3c7a0459e1"
+      },
+      "omega.field_native_approve": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_stock12_20261207_130709_353/Verification.txt",
+        "sha256": "5d73663d6fd576679701df840953c3fb8e6ebd88b23e2067ea1fa82f90d6320a"
+      },
+      "omega.field_native_cancel": {
+        "kind": "fresh native family",
+        "trace": "Reports/Grand_Omega_V30_4/v304-field-cancel12_20261207100136153.txt",
+        "sha256": "0c0e21a315e8da51b32829978dbf163f8406c129365af7510c1f60a1771558a0"
+      },
+      "omega.field_native_plan": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_stock12_20261207_130709_353/Verification.txt",
+        "sha256": "5d73663d6fd576679701df840953c3fb8e6ebd88b23e2067ea1fa82f90d6320a"
+      },
+      "omega.field_native_status": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_stock12_20261207_130709_353/Verification.txt",
+        "sha256": "5d73663d6fd576679701df840953c3fb8e6ebd88b23e2067ea1fa82f90d6320a"
+      },
+      "omega.forge_approve": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+        "sha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+      },
+      "omega.forge_auto": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+        "sha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+      },
+      "omega.forge_cancel": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+        "sha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+      },
+      "omega.forge_history": {
+        "kind": "fresh canonical replay",
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_design-b-visual_20261207_153523_993/Verification.txt",
+        "sha256": "ee647bf2fd290190cdf3f5c87376ea729ec2a73222c18d222529fd43dce20e5a"
+      },
+      "omega.forge_inspect": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+        "sha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+      },
+      "omega.forge_inventory": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+        "sha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+      },
+      "omega.forge_pause": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+        "sha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+      },
+      "omega.forge_plan": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+        "sha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+      },
+      "omega.forge_repair_preview": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+        "sha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+      },
+      "omega.forge_resume": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+        "sha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+      },
+      "omega.forge_suggest": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+        "sha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+      },
+      "omega.forge_verify": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+        "sha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+      },
+      "omega.generator_native_approve": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-generator21_20261207074635376.txt",
+        "sha256": "d9b0c8b92cf1229776e6c78cb03b23c65087267cedc48362e8b891f40c99b4f6"
+      },
+      "omega.generator_native_cancel": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-generator21_20261207074635376.txt",
+        "sha256": "d9b0c8b92cf1229776e6c78cb03b23c65087267cedc48362e8b891f40c99b4f6"
+      },
+      "omega.generator_native_plan": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-generator21_20261207074635376.txt",
+        "sha256": "d9b0c8b92cf1229776e6c78cb03b23c65087267cedc48362e8b891f40c99b4f6"
+      },
+      "omega.generator_native_status": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-generator21_20261207074635376.txt",
+        "sha256": "d9b0c8b92cf1229776e6c78cb03b23c65087267cedc48362e8b891f40c99b4f6"
+      },
+      "omega.matrix_capture": {
+        "kind": "fresh native family",
+        "trace": "Reports/Grand_Omega_V30_Absolute/Evidence/Native_Matrix_PlayMode.txt",
+        "sha256": "e732dadaec12747da528ed93270659b9fe2d2a9b8ca6c671f8a6e9ab1f210f11"
+      },
+      "omega.matrix_report": {
+        "kind": "fresh native family",
+        "trace": "Reports/Grand_Omega_V30_Absolute/Evidence/Native_Matrix_PlayMode.txt",
+        "sha256": "e732dadaec12747da528ed93270659b9fe2d2a9b8ca6c671f8a6e9ab1f210f11"
+      },
+      "omega.prime_native_approve": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-prime25_20261207074726523.txt",
+        "sha256": "5d8f5ae6dd89e6630a9c80a10c917a6bb5dbf1682d01bbc03db0c49f83e92ccc"
+      },
+      "omega.prime_native_cancel": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-prime25_20261207074726523.txt",
+        "sha256": "5d8f5ae6dd89e6630a9c80a10c917a6bb5dbf1682d01bbc03db0c49f83e92ccc"
+      },
+      "omega.prime_native_plan": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-prime25_20261207074726523.txt",
+        "sha256": "5d8f5ae6dd89e6630a9c80a10c917a6bb5dbf1682d01bbc03db0c49f83e92ccc"
+      },
+      "omega.prime_native_status": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-prime25_20261207074726523.txt",
+        "sha256": "5d8f5ae6dd89e6630a9c80a10c917a6bb5dbf1682d01bbc03db0c49f83e92ccc"
+      },
+      "omega.warp_cancel": {
+        "kind": "fresh native family",
+        "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+        "sha256": "dbf5db65f85d7573e889c6ee453fa8b41e7db2e9ed2fb0dab1f347c6bef86e6e"
+      },
+      "omega.warp_execute": {
+        "kind": "fresh native family",
+        "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+        "sha256": "dbf5db65f85d7573e889c6ee453fa8b41e7db2e9ed2fb0dab1f347c6bef86e6e"
+      },
+      "omega.warp_height": {
+        "kind": "fresh native family",
+        "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+        "sha256": "dbf5db65f85d7573e889c6ee453fa8b41e7db2e9ed2fb0dab1f347c6bef86e6e"
+      },
+      "omega.warp_land": {
+        "kind": "fresh native family",
+        "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+        "sha256": "dbf5db65f85d7573e889c6ee453fa8b41e7db2e9ed2fb0dab1f347c6bef86e6e"
+      },
+      "omega.warp_preview": {
+        "kind": "fresh native family",
+        "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+        "sha256": "dbf5db65f85d7573e889c6ee453fa8b41e7db2e9ed2fb0dab1f347c6bef86e6e"
+      },
+      "omega.warp_status": {
+        "kind": "fresh native family",
+        "trace": "Reports/Spark_Master_Completion/Evidence/Warp_Native_PlayMode.txt",
+        "sha256": "dbf5db65f85d7573e889c6ee453fa8b41e7db2e9ed2fb0dab1f347c6bef86e6e"
+      },
+      "wire.approve": {
+        "kind": "fresh canonical replay",
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_design-b-visual_20261207_153523_993/Verification.txt",
+        "sha256": "ee647bf2fd290190cdf3f5c87376ea729ec2a73222c18d222529fd43dce20e5a"
+      },
+      "wire.approved": {
+        "kind": "fresh canonical replay",
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_design-b-visual_20261207_153523_993/Verification.txt",
+        "sha256": "ee647bf2fd290190cdf3f5c87376ea729ec2a73222c18d222529fd43dce20e5a"
+      },
+      "wire.cancel": {
+        "kind": "fresh canonical replay",
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_design-b-visual_20261207_153523_993/Verification.txt",
+        "sha256": "ee647bf2fd290190cdf3f5c87376ea729ec2a73222c18d222529fd43dce20e5a"
+      },
+      "wire.continue": {
+        "kind": "fresh native family",
+        "trace": "Reports/Spark_Master_Completion/Evidence/Nexus_Continue_PlayMode.txt",
+        "sha256": "a5a15d59469f4570ac7411731ca1ca026e189aa1a3f40d8c8edd610ee1c4ba16"
+      },
+      "wire.draw": {
+        "kind": "fresh native family",
+        "trace": "Reports/Grand_Omega_V30_Absolute/Evidence/Native_Matrix_PlayMode.txt",
+        "sha256": "e732dadaec12747da528ed93270659b9fe2d2a9b8ca6c671f8a6e9ab1f210f11"
+      },
+      "wire.pause": {
+        "kind": "fresh native family",
+        "trace": "Reports/Spark_Master_Completion/Evidence/Nexus_Continue_PlayMode.txt",
+        "sha256": "a5a15d59469f4570ac7411731ca1ca026e189aa1a3f40d8c8edd610ee1c4ba16"
+      },
+      "wire.resume": {
+        "kind": "fresh canonical replay",
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_design-b-visual_20261207_153523_993/Verification.txt",
+        "sha256": "ee647bf2fd290190cdf3f5c87376ea729ec2a73222c18d222529fd43dce20e5a"
+      },
+      "wire.source": {
+        "kind": "retained scoped evidence",
+        "trace": "Reports/Grand_Omega_V30_4/v304-forge21_20261207074541061.txt",
+        "sha256": "03c175c504f819f162f48ee5b8429a063bc5c11eea8865b1bb85f77fbf9a8c59"
+      },
+      "wire.suggest": {
+        "kind": "fresh canonical replay",
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_design-b-visual_20261207_153523_993/Verification.txt",
+        "sha256": "ee647bf2fd290190cdf3f5c87376ea729ec2a73222c18d222529fd43dce20e5a"
+      },
+      "wire.undo": {
+        "kind": "fresh canonical replay",
+        "trace": "Reports/Spark_Final_Character/Final_Certification/Native_design-b-visual_20261207_153523_993/Verification.txt",
+        "sha256": "ee647bf2fd290190cdf3f5c87376ea729ec2a73222c18d222529fd43dce20e5a"
+      }
+    },
+    "productionApproval": "Pending human approval"
+  }
+}

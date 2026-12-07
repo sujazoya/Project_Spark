@@ -1,0 +1,28 @@
+Requested isolated gameplay replay of design-b
+Saved MainMenu gameplay replay · design-b
+DESIGN B | Reports/Spark_Final_Character/DesignB_Final\PlayMode_20261207_115612_469
+PASS Six original pivots and two exclusive V5 moving link pools. Reach setting 6.000 m. Moving renderers L/R 64/64.
+LOD audit: 4 original model roots; 4 bound rig groups.
+LOD | LOD0 | active False | instance 1368218
+LOD | LOD1 | active False | instance 1368172
+LOD | LOD2 | active False | instance 1370204
+LOD | LOD3 | active False | instance 1369670
+PASS Renderer fallback and reacquisition preserved both original link pools.
+PASS left short: native contact True, reach 0.601 m, Reach available
+PASS right medium: native contact True, reach 0.645 m, Reach available
+PASS left upward: native contact True, reach 0.913 m, Reach available
+PASS right long: native contact True, reach 1.118 m, Reach available
+PASS left far: native contact True, reach 2.125 m, Reach available
+PASS right full-reach attempt: native contact True, reach 5.511 m, Reach available
+PASS the left and right chains start at their original, fixed shoulder collars.
+Native cooperative fixture at (-0.472, 1.331, 1.080); grip spacing 0.450 m; destination (-0.472, 1.331, 0.910).
+PASS mid-lift cancellation returned the same native rigidbody to pickup and retracted both original hands.
+PASS both shoulder seams stayed attached over 160 native motion samples. Maximum seam gap 0.00000 m. Maximum link-length error 0.000000 m.
+Circuit topology revision 2 → 2; connection IDs preserved True; official objective count 2 → 2; checkpoint preserved True.
+PASS two original arms lifted the same collision-owned rigidbody, carried it, rotated it 14 degrees, placed it within 3 mm and transferred support to the right hand.
+PASS the right hand stabilized the placed item while the left reached and withdrew from an independent native inspection target.
+PASS native object ownership released, original arms resting, circuit topology and player checkpoint preserved.
+Sleeve evidence: 1090 arm samples, 695 native-owned, 0 fallback. Maximum path 5.5736 m, vertices 14092, sampled meridian deviation 24.49%, end-ring gap 0.0000010 m.
+Sleeve marker (combined per frame): p95 1.979 ms (35 samples). Whole-frame GC: p95 2898395.000 bytes (35 samples).
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

@@ -1,0 +1,48 @@
+Seconds,Frame,Event,Detail
+12.388,379,result,Grounded idle: Review
+12.434,380,selection_ready,Active layout and native state are ready.
+13.014,386,answer,"Voltage, resistance and current. Let’s check what you already know. Which quantity describes opposition to current? Answer with its name."
+13.083,388,gameview_send,teach me resistor
+35.436,1054,result,Speech and return to idle: Passed
+35.488,1055,selection_ready,Active layout and native state are ready.
+35.648,1061,answer,Select an active level terminal or component and ensure flight is safe.
+35.682,1062,gameview_send,spark fly to selected
+42.509,1264,result,Reject missing flight target: Passed
+42.558,1265,selection_ready,Active layout and native state are ready.
+42.848,1275,gameview_ask,Simulated touch
+42.951,1278,answer,Flight landed; autonomous wire flight=True; last=ready
+42.998,1279,gameview_touch_send,spark flight status
+50.863,1513,result,Recovery readback: Passed
+50.895,1514,selection_ready,Active layout and native state are ready.
+51.256,1525,answer,Spark is taking off and will hover above the workstation. No circuit changes.
+51.284,1526,gameview_send,spark take off
+61.087,1818,result,Grounded takeoff: Passed
+91.104,2713,result,Airborne idle: Passed
+91.138,2714,selection_ready,Active layout and native state are ready.
+91.301,2720,answer,Spark is returning to his previous safe ground position.
+91.344,2721,gameview_send,spark land
+103.161,3071,result,Landing: Passed
+103.195,3072,qa_target_restore,Resistor_1 kΩ
+103.195,3072,selection_ready,Resistor_1 kΩ
+103.343,3077,answer,Planning a safe upright flight near the selected active-level object. Arrival is pending. Use 'spark flight status' for the result. No circuit edits.
+103.399,3078,gameview_send,spark fly to selected
+116.240,3459,result,Selected-object flight: Passed
+116.274,3460,selection_ready,Active layout and native state are ready.
+116.454,3465,answer,Spark is returning to his previous safe ground position.
+116.498,3466,gameview_send,spark land
+128.286,3817,result,Landing after observation: Passed
+128.317,3818,selection_ready,Resistor_1 kΩ
+128.528,3824,gameview_send,spark ability motion left
+128.548,3824,qa_approval_gate,omega.motion_left 1475cd22-2677-401d-b127-71e3ff421358: Left original-hand pose cycle
+128.697,3830,qa_approval_cancelled,omega.motion_left 1475cd22-2677-401d-b127-71e3ff421358: Cancelled before command dispatch.
+128.697,3830,result,Left native hand: Blocked
+128.743,3830,selection_ready,Resistor_1 kΩ
+129.105,3842,gameview_send,spark ability motion right
+129.119,3842,qa_approval_gate,omega.motion_right 717492a5-4878-4efc-a568-d0dc890ab2f8: Right original-hand pose cycle
+129.293,3848,qa_approval_cancelled,omega.motion_right 717492a5-4878-4efc-a568-d0dc890ab2f8: Cancelled before command dispatch.
+129.293,3848,result,Right native hand: Blocked
+129.346,3848,selection_ready,Resistor_1 kΩ
+129.759,3861,gameview_send,spark ability motion dual
+129.777,3861,qa_approval_gate,omega.motion_dual f7c8a728-79f0-4a78-bc87-711d4ffaa674: Sequential dual-hand pose cycle
+129.955,3867,qa_approval_cancelled,omega.motion_dual f7c8a728-79f0-4a78-bc87-711d4ffaa674: Cancelled before command dispatch.
+129.955,3867,result,Dual native hand: Blocked

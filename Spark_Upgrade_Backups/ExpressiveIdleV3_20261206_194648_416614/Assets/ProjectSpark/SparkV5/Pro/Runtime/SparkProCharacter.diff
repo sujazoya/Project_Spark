@@ -1,0 +1,21 @@
+--- 
++++ 
+@@ -23,7 +23,17 @@
+         public SparkState State { get; private set; }
+         public bool WarningActive { get; private set; }
+         public AudioSource Voice => voice;       
+-        internal float VisualEyeOpening { get; private set; } = 1f;
++        private float baseVisualEyeOpening = 1f;
++        private float showcaseEyeMultiplier = 1f;
++        private int showcaseEyeFrame = -100;
++        internal float VisualEyeOpening
++        {
++            get => baseVisualEyeOpening * (LivingIdleAllowed && Time.frameCount-showcaseEyeFrame <= 1 ? showcaseEyeMultiplier : 1f);
++            private set => baseVisualEyeOpening=value;
++        }
++        internal void SetShowcaseEye(float multiplier)
++        { showcaseEyeMultiplier=Mathf.Clamp(multiplier,.64f,1.38f); showcaseEyeFrame=Time.frameCount; }
++        internal string ShowcaseIdleBlockReason => $"Character gate: requested={requested}, state={State}, gesture={gesture}, speaking={(voice && voice.isPlaying)}, walking={walking}, ready={ready}, enabled={isActiveAndEnabled}";
+         internal float VisualVoiceOpening => State == SparkState.Speaking
+             ? visemeValid && mouth is not (SparkMouth.Rest or SparkMouth.MBP) ? Mathf.Max(.28f, amplitude) : amplitude
+             : 0f;

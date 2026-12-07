@@ -330400,6 +330400,7 @@ MonoBehaviour:
   faceMaterial: {fileID: 2100000, guid: 409d9202f1ed1b0458c1394bd5dc1727, type: 2}
   poseHz: 60
   animateCrest: 1
+  livingDoubleBlink: 1
 --- !u!114 &533031466798157410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -332079,6 +332080,24 @@ Transform:
   - {fileID: 7918629035815619496}
   m_Father: {fileID: 5218570630752497078}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &911250072605814790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4581416701586743804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb5b182d9a97844aa1f2293f40ffc89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.FinalCharacter.SparkFinalDesignB
+  rubber: {fileID: 2100000, guid: cb6d416683944505887187ada1f3306d, type: 2}
+  qualityCamera: {fileID: 0}
+  innerRadius: 0.035
+  foldContourLength: 0.058
+  maximumFoldDepth: 0.024
+  measureSurface: 0
 --- !u!1 &916689252138190433
 GameObject:
   m_ObjectHideFlags: 0
@@ -359265,6 +359284,7 @@ GameObject:
   - component: {fileID: 2014154201834975040}
   - component: {fileID: 9068592851798950239}
   - component: {fileID: 9068592851798950238}
+  - component: {fileID: 911250072605814790}
   m_Layer: 0
   m_Name: SparkV5Pro
   m_TagString: Untagged
@@ -385809,6 +385829,25 @@ MonoBehaviour:
   nativeGripFit: 0.65
   fitNativeGrip: 1
   checkOtherArm: 1
+  nativeLinkContinuityV5: 1
+  parkInspectionSiblingV5: 1
+  nativeLinkAxialSpeed: 240
+  livingIdleEnabled: 1
+  livingHoverAmplitude: 0.05
+  livingLookDegrees: 9
+  livingHandTravel: 0.03
+  livingIdleGapMin: 6
+  livingIdleGapMax: 15
+  advancedIdleHands: 1
+  idleWristTwist: 26
+  showcaseIdle: 1
+  showcaseHover: 0.085
+  showcaseGroundLift: 0.045
+  showcaseYaw: 32
+  showcaseHandTravel: 0.22
+  showcaseGapMin: 1.5
+  showcaseGapMax: 5
+  showcaseTrace: 1
 --- !u!23 &9071652744162714778
 MeshRenderer:
   m_ObjectHideFlags: 0

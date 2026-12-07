@@ -1,0 +1,10 @@
+Requested isolated gameplay replay of idle-hover
+Saved MainMenu gameplay replay · idle-hover
+PASS The level pause preserved the two-link shoulder pose and visible thrust for both original hands.
+PASS 30 FPS continuous airborne hover. 962 rendered updates, 962 pose samples, 29.8 average wall-clock FPS; root drift 0.000000 m, root turn 0.000°, shell XZ 0.000000 m, orientation 0.000°, lift -0.0176 to 0.0176 m, wrist drift 0.000000 m, palm 0.000°, fingers 0.000°, shoulder gap 0.000000 m, fixed link error 0.000000 m, link changes 0, thrust 0.648 to 0.752, largest step 0.0135, blocked arm samples 0, unlocked pose samples 0.
+PASS 60 FPS continuous airborne hover. 1922 rendered updates, 1922 pose samples, 51.3 average wall-clock FPS; root drift 0.000000 m, root turn 0.000°, shell XZ 0.000000 m, orientation 0.000°, lift -0.0176 to 0.0176 m, wrist drift 0.000000 m, palm 0.000°, fingers 0.000°, shoulder gap 0.000000 m, fixed link error 0.000000 m, link changes 0, thrust 0.648 to 0.752, largest step 0.0041, blocked arm samples 0, unlocked pose samples 0.
+PASS The same runtime curve closed without jumps at 30, 60 and 120 Hz sampling. This check samples the pose curve independent of Editor render throughput.
+PASS The native flight controller landed with the downward plume still running.
+PASS The timed teaching gesture moved the visible palm 0.019 m and returned to idle with the original hands relaxed. Circuit topology was preserved.
+PASS MainMenu serialized bytes preserved.
+Returned to Edit Mode.

@@ -17,7 +17,8 @@ namespace ProjectSpark.FinalCharacter
         public SparkState previewState;
         [Range(0,1)] public float previewMouth=.6f;
         public SparkState RenderedState { get; private set; }
-        public enum Activity { Idle, Listening, Thinking, Teaching, Explaining, Analyzing, Scanning, Working, Gripping, Connecting, Measuring, MeasurementRejected, Blocked, Cancelled, Recovering, Warning, ElectricalFault, Objective, Complete }
+        public enum Activity { Idle, Listening, Thinking, Teaching, Explaining, Analyzing, Scanning, Working, Gripping, Connecting, Measuring, MeasurementRejected, Blocked, Cancelled, Recovering, Warning, ElectricalFault, Objective, Complete, AwaitingConfirmation }
+        internal SparkNexusPanel PlayerWorkflow { get; set; }
         public Activity RenderedActivity { get; private set; }
         public bool RenderedPlayback { get; private set; }
         public float RenderedMouthOpening => mouth;
@@ -37,7 +38,7 @@ namespace ProjectSpark.FinalCharacter
         SparkMultimeter meter;
         SparkLevelDefinition level;
         int objectives;
-        float objectiveUntil, measurementUntil, outcomeUntil;
+        float objectiveUntil, measurementAt, measurementUntil, outcomeUntil;
         bool latestMeasurementValid;
         SparkMultimeterDisplayState lastMeterState;
         SparkEngineeringControlHub.ExecutionPhase previousPhase;
@@ -76,7 +77,8 @@ namespace ProjectSpark.FinalCharacter
         void MeasurementProduced(SparkMeasurementReading reading)
         {
             latestMeasurementValid=reading.Valid;
-            measurementUntil=Time.unscaledTime+1.4f;
+            measurementAt=Time.unscaledTime;
+            measurementUntil=measurementAt+1.4f;
         }
         private void MeterReadingChanged(SparkMultimeterReading reading)
         {
@@ -85,7 +87,8 @@ namespace ProjectSpark.FinalCharacter
             if (!meter || !meter.IsPowered || reading.State is SparkMultimeterDisplayState.Ready or SparkMultimeterDisplayState.Off)
                 return;
             latestMeasurementValid = reading.Valid;
-            measurementUntil = Time.unscaledTime + 1.4f;
+            measurementAt = Time.unscaledTime;
+            measurementUntil = measurementAt + 1.4f;
         }
         Activity ResolveActivity(SparkState state, float now)
         {
@@ -158,6 +161,17 @@ namespace ProjectSpark.FinalCharacter
                 };
             if (level && now < outcomeUntil && previousPhase == SparkEngineeringControlHub.ExecutionPhase.Cancelled) return Activity.Cancelled;
             if (level && now < outcomeUntil && previousPhase == SparkEngineeringControlHub.ExecutionPhase.Failed) return Activity.Blocked;
+            if (!preview && PlayerWorkflow && PlayerWorkflow.Workflow is { } workflow)
+            {
+                if (workflow.Stage == NexusStage.AwaitingApproval) return Activity.AwaitingConfirmation;
+                if (now < workflow.StageChangedAt + 2.2f &&
+                    !(now < measurementUntil && measurementAt > workflow.StageChangedAt))
+                {
+                    if (workflow.Stage == NexusStage.Cancelled) return Activity.Cancelled;
+                    if (workflow.Stage is NexusStage.Failed or NexusStage.TimedOut or NexusStage.Unknown) return Activity.Blocked;
+                }
+            }
+            if (!preview && signals && signals.Current == SparkFinalFaceSignals.Signal.Blocked) return Activity.Blocked;
             if (now < measurementUntil) return latestMeasurementValid ? Activity.Measuring : Activity.MeasurementRejected;
             if (manager && manager.HasCurrentElectricalEvaluation && manager.IsCompleted) return Activity.Complete;
             if (now < objectiveUntil) return Activity.Objective;
@@ -213,7 +227,7 @@ namespace ProjectSpark.FinalCharacter
             {
                 SparkState.Warning => Red,
                 SparkState.Success => Green,
-                _ when RenderedActivity is Activity.Blocked or Activity.MeasurementRejected => Amber,
+                _ when RenderedActivity is Activity.Blocked or Activity.MeasurementRejected or Activity.AwaitingConfirmation or Activity.Cancelled => Amber,
                 _ => Cyan,
             };
             DrawEyesAndBrows(state, now, step, tint);
@@ -303,6 +317,7 @@ namespace ProjectSpark.FinalCharacter
                 SparkState.Listening => 34f,
                 SparkState.Warning => 11f,
                 _ when concerned => 22f,
+                _ when RenderedActivity == Activity.AwaitingConfirmation => 27f,
                 _ => 31f,
             };
             float desiredBrow = state switch
@@ -310,6 +325,7 @@ namespace ProjectSpark.FinalCharacter
                 SparkState.Listening or SparkState.Teaching => 8.5f,
                 SparkState.Warning => 2.5f,
                 _ when concerned => 4.2f,
+                _ when RenderedActivity == Activity.AwaitingConfirmation => 10f,
                 _ => 7f,
             };
             float blend = 1f - Mathf.Exp(-13f * step);
@@ -357,6 +373,16 @@ namespace ProjectSpark.FinalCharacter
                 }
                 return;
             }
+            if (!preview && RenderedActivity is (Activity.MeasurementRejected or Activity.Blocked or Activity.Cancelled))
+            {
+                CurvedBand(80f, mouthCenter, 22f, 2.8f, 3.3f, 0f, tint);
+                return;
+            }
+            if (!preview && RenderedActivity == Activity.AwaitingConfirmation)
+            {
+                RoundedRect(80f, mouthCenter, 10f, 7f, 3.5f, tint);
+                return;
+            }
             if (state is SparkState.Thinking or SparkState.Waiting)
             {
                 int active = Mathf.FloorToInt(now * 3f) % 3;
@@ -365,11 +391,6 @@ namespace ProjectSpark.FinalCharacter
                     float size = active == i ? 4.5f : 3.2f;
                     RoundedRect(72f + i * 8f, mouthCenter, size, size, size * .5f, tint);
                 }
-                return;
-            }
-            if (!preview && RenderedActivity is (Activity.MeasurementRejected or Activity.Blocked or Activity.Cancelled))
-            {
-                CurvedBand(80f, mouthCenter, 22f, 2.8f, 3.3f, 0f, tint);
                 return;
             }
             if (!preview && RenderedActivity == Activity.Measuring)

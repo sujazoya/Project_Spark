@@ -1,11 +1,11 @@
-Spark MainMenu verification 05-12-2026 14:29:24 +05:30
+Spark MainMenu verification 07-12-2026 15:32:33 +05:30
 Native stock Register_Slot_L_TOP: 1 matching stored items, 1 original-hand surfaces. Opening occupant Capacitor_1_kΩ, installed Capacitor_1_kΩ.
 Native stock Capacitor_Slot_01: 0 matching stored items, 0 original-hand surfaces. Opening occupant Capacitor_1000uF_16V, installed Capacitor_1000uF_16V.
 PASS Production Auto rejected the unapproved Level 21 procedure.
-Factory saved draft revision 08659EF9BB19A4974CB0198E2ABEF83C5561A30EEF170B042A14E8A77A6472D0; state Draft; recorded review False; approved False; edited payload False.
-Factory recipe Assets/ProjectSpark/AutoDrawFactory/AuthoringRecipes/Level_021_Recipe.asset (9e319292f29fb16479e8e08b45eb3970); saved plan SHA-256 EEE90C4814AA88F30AA40039D7C3D317A5DB5FEDC23B7541B5CCADA9BCC6A5B0; saved recipe SHA-256 DAE22D44AF6FF3689F567FED78F7AC2F2211A46161B905E0F109E3B929D5C9BE.
-Factory current candidate revision 22245850D923B0769C14D2372DD7995EC1484AA69002284BE47FAB656A500E16; bound layout Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_21_Layout/Level_21_Layout.prefab (6386011849d1ed1409f5a564f6e3f30e); layout revision 741FB3E0ABA9F6A7DE339DE3BE923F9FA8E2B5D6F807A6AAD8A4D42C347D9887; engineering revision D7D2570CACEE3F2C2D8BF3E92F701BDABEC6E931CCF6E3BE42EEDE1CF3DA87B3.
-Factory action digests: saved F7194FDE88D7B16D932FF0337CDCBD1DDA54E10179255FA478CEE53656B19C76; current C5FF1199D5CCBEB0F6097AD6439DC6A3D5B0CC98F2E4A0E023658131A8421683.
+Factory saved draft revision 84106E731CB294B78E1E31329FBDE9E06003BE6193FAE817665ACD85F2EF8474; state Draft; recorded review False; approved False; edited payload False.
+Factory recipe Assets/ProjectSpark/AutoDrawFactory/AuthoringRecipes/Level_021_Recipe.asset (9e319292f29fb16479e8e08b45eb3970); saved plan SHA-256 D70C2114FC3EBB561A9BDD0B935F6224394719083FC48AFC4C3EB51F935E1399; saved recipe SHA-256 CD002040FC67BF3E1A5143E805C04FFB88091C9B9D18AE8F94C24608B0C9A376.
+Factory current candidate revision 84106E731CB294B78E1E31329FBDE9E06003BE6193FAE817665ACD85F2EF8474; bound layout Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_03/Level_21_Layout/Level_21_Layout.prefab (6386011849d1ed1409f5a564f6e3f30e); layout revision 83CD8A437A2BD8A5517291866AB3E1A9D3EB122A534D32ECEA6E4739A10DE0ED; engineering revision 62A936E0DC802BD053FF59660777C9D2BFBCA10A032F5C43EA33A616D0DFEFDD.
+Factory action digests: saved CD70E305A980167EB9CAE9342CD03C8DCFA1EED11D2EE9682BB7E04D13C068B7; current CD70E305A980167EB9CAE9342CD03C8DCFA1EED11D2EE9682BB7E04D13C068B7.
 Factory action isolate-supply IsolatePower; target PowerSupply_01; pair  -> ; dependencies ; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_21_Drawing.asset#supply.
 Factory action stock-R_CHARGE_Component InstallResistor; target Register_Slot_L_TOP; pair R_CHARGE_Input -> R_CHARGE_Output; dependencies isolate-supply; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_21_Drawing.asset#stock.
 Factory action stock-C_STORE_Component PlaceComponent; target Capacitor_Slot_01; pair C_STORE_Input -> C_STORE_Output; dependencies stock-R_CHARGE_Component; evidence Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/AI/Visual-Teaching-System/Runtime/Level Draw System/Levels/Level_21_Drawing.asset#stock.
@@ -30,8 +30,8 @@ Native original-hand wire LCD_Terminal_A to C_STORE_Input registered while isola
 Native original-hand wire LCD_Terminal_B to C_STORE_Output registered while isolated.
 Official evaluator committed 3/3 at solve 74.
 Adaptive Body observed 6 native actions and verified 6 completions.
-PASS Factory Level 21 exact current candidate revision 22245850D923B0769C14D2372DD7995EC1484AA69002284BE47FAB656A500E16. 12 authored actions; 11/11 native steps; switch closed; output active; official 3/3; evaluator revision 75; solver revision 75.
-PASS Level 21 native workstation: 0 original-hand placements, 2 authored initial items, 6/6 wires and official 3/3. Review revision 741FB3E0ABA9F6A7DE339DE3BE923F9FA8E2B5D6F807A6AAD8A4D42C347D9887.
+PASS Factory Level 21 exact current candidate revision 84106E731CB294B78E1E31329FBDE9E06003BE6193FAE817665ACD85F2EF8474. 12 authored actions; 11/11 native steps; switch closed; output active; official 3/3; evaluator revision 75; solver revision 75.
+PASS Level 21 native workstation: 0 original-hand placements, 2 authored initial items, 6/6 wires and official 3/3. Review revision 83CD8A437A2BD8A5517291866AB3E1A9D3EB122A534D32ECEA6E4739A10DE0ED.
 PASS Campaign checkpoint unchanged.
 PASS Saved Factory plan and recipe SHA-256 unchanged. Saved draft remains unapproved.
 PASS Verification complete.

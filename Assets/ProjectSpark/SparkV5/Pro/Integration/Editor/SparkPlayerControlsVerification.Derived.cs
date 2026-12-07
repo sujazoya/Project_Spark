@@ -25,14 +25,14 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         {
             ["diagnosis"] = new[] { "selected", "report", "plan", "verify", "auto", "graph", "clear" },
             ["live-observation-timeline"] = new[] { "capture", "compare", "timeline", "watch", "clear", "graph", "audit", "resistor" },
-            ["spectrum-evidence"] = new[] { "capture", "report", "compare", "clear" },
+            ["spectrum-evidence"] = new[] { "capture", "report", "compare", "clear", "setup" },
             ["spectrum-geometry"] = new[] { "xray", "layers", "cancel" },
-            ["spectrum-native-overlays"] = new[] { "voltage", "current", "power", "thermal" },
-            ["generator-projection"] = new[] { "capture", "demo", "manifest", "next", "back", "assemble", "disassemble", "report", "cancel", "clear", "pause", "resume" },
+            ["spectrum-native-overlays"] = new[] { "voltage", "current", "power", "thermal", "plan", "dna" },
+            ["generator-projection"] = new[] { "capture", "demo", "manifest", "next", "back", "assemble", "disassemble", "report", "cancel", "clear", "pause", "resume", "import" },
             ["generator-auto"] = new[] { "auto" },
             ["teaching-controls"] = new[] { "zoom", "isolate", "view", "hologram" },
             ["infinity-models"] = new[] { "rc", "rcdecay", "rl", "rldecay", "diode", "led", "bjt", "research", "network" },
-            ["genesis-network"] = new[] { "series", "parallel", "bridge", "design", "sweep", "history" }
+            ["genesis-network"] = new[] { "series", "parallel", "bridge", "design", "sweep", "history", "clear" }
         };
 
         private static IEnumerable<RouteCase> DeriveExecutionCases(
@@ -41,7 +41,9 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             if (!File.Exists(SmartEvidence)) yield break;
             var data = JObject.Parse(File.ReadAllText(SmartEvidence));
             var authored = new HashSet<string>(authoredCases, StringComparer.Ordinal);
-            foreach (var pair in AuditedOperations)
+            string additionalRevision = DigestFile(AdditionalFamilySource);
+            string nativeRevision = DigestFile(NativeOutcomeSource);
+            foreach (var pair in AuditedOperations.Concat(AdditionalOperations))
             {
                 var batch = data["batches"]?[pair.Key];
                 if ((string)batch?["status"] != "passed" ||
@@ -52,17 +54,27 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 foreach (var row in batch["steps"])
                 {
                     string id = (string)row["id"];
+                    string operation = OperationFor(pair.Key, id);
                     if ((bool?)row["passed"] != true || !catalog.TryGetValue(id, out var command) || authored.Contains(id) ||
-                        command.Capability != NexusCapability.Ability || command.Parameter != NexusParameter.None ||
-                        command.RequiresPlayerConfirmation || command.ExecutionMode != NexusMode.Retain ||
-                        !pair.Value.Contains(LastOperation(id)))
+                        (command.Capability != NexusCapability.Ability || command.Parameter != NexusParameter.None) && pair.Key != "teacher-session" ||
+                        command.RequiresPlayerConfirmation != IsIsolatedConfirmation(id) ||
+                        command.ExecutionMode != NexusMode.Retain && id != "omega.supervisor_run_inspect" ||
+                        !pair.Value.Contains(operation))
                         continue;
                     bool selected = pair.Key is "live-observation-timeline" or "spectrum-geometry" or "spectrum-native-overlays" ||
-                        id is "omega.phoenix_selected" or "omega.generator_capture";
-                    yield return new RouteCase(id, LastOperation(id), ResultKind.Derived, Selected: selected)
-                        { Family = pair.Key, SmartRevision = revision };
+                        id is "omega.phoenix_selected" or "omega.generator_capture" || NeedsBoardSelection(pair.Key);
+                    string input = id switch { "teach.lesson" => "level 21", "teach.answer" => "the capacitor stores charge", _ => "" };
+                    authored.Add(id);
+                    yield return new RouteCase(id, operation, ResultKind.Derived, Selected: selected, value: input)
+                    {
+                        Family = pair.Key,
+                        SmartRevision = pair.Key is "fusion-diagnostics" or "fusion-survey" or "teacher-session" or "warp-native-routes"
+                            ? revision + ":" + nativeRevision
+                            : AdditionalOperations.ContainsKey(pair.Key) ? revision + ":" + additionalRevision : revision
+                    };
                 }
             }
+            foreach (var recipe in DeriveContinuationCases(data, catalog, authored)) yield return recipe;
         }
 
         private static string LastOperation(string id) => id.Substring(id.LastIndexOf('_') + 1);
@@ -72,6 +84,8 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         {
             var director = spark.GetComponent<SparkSuperAbilityDirector>();
             Require(director, "The live ability owner is missing.");
+            if (recipe.Family.StartsWith("continuation:", StringComparison.Ordinal))
+                return await PrepareContinuation(recipe, spark, director, manager, send);
             string operation = recipe.Expected;
             int topology = manager.CircuitSystem.TopologyVersion;
             int solve = manager.ElectricalSolver.CompletedSolveRevision;
@@ -144,6 +158,13 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 case "spectrum-evidence":
                 case "spectrum-geometry":
                 {
+                    if (operation == "setup") return reply =>
+                    {
+                        Require(Contains(reply, FormattableString.Invariant($"ambient={Observe<float>(director, "spectrumAmbient"):G4} C")) &&
+                            Contains(reply, FormattableString.Invariant($"Rtheta={Observe<float>(director, "spectrumTheta"):G4} K/W")),
+                            "Thermal assumptions did not match the active hypothetical model settings.");
+                        return Task.FromResult("Current hypothetical thermal settings verified.");
+                    };
                     if (operation is "compare" or "report" or "clear") await send("omega.spectrum_capture");
                     if (operation == "cancel") await send("omega.spectrum_xray");
                     var before = ReadState(director, "spectrumLast");
@@ -175,6 +196,14 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 }
                 case "spectrum-native-overlays":
                 {
+                    if (operation is "plan" or "dna") return reply =>
+                    {
+                        Require(!director.OmegaVisualActive && (operation == "plan"
+                            ? Contains(reply, "voltage/current/power/thermal")
+                            : Contains(reply, "native two-terminal graph") && Contains(reply, $"revision {manager.LastEvaluatedSolveRevision}.") &&
+                              Contains(reply, "Parallel pairs:")), "SPECTRUM planning or graph readback did not match its declared scope.");
+                        return Task.FromResult($"SPECTRUM {operation} verified at the current evaluator solve.");
+                    };
                     var resistor = selected ? selected.GetComponentInParent<SparkResistor>() : null;
                     Require(resistor, "The numerical overlay did not have an authored resistor selected.");
                     var electrical = resistor.ElectricalState;
@@ -205,6 +234,19 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 case "generator-projection":
                 case "generator-auto":
                 {
+                    if (operation == "import")
+                    {
+                        await send("omega.trans_ac");
+                        string model = director.TransLastCommand;
+                        return _ =>
+                        {
+                            object plan = ReadState(director, "generatorPlan");
+                            Require(plan != null && (string)ReadState(plan, "Command") == model &&
+                                ((Array)ReadState(plan, "Branches")).Length == 2 && !director.OmegaVisualActive,
+                                "GENERATOR did not import the two validated branches from the active isolated solve.");
+                            return Task.FromResult("GENERATOR imported the active isolated model and retained idle visual ownership.");
+                        };
+                    }
                     if (operation is not ("capture" or "demo")) await send("omega.generator_demo");
                     if (operation is "next" or "back" or "assemble" or "disassemble" or "cancel" or "report" or "pause" or "resume")
                         await send("omega.generator_manifest");
@@ -331,11 +373,17 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 }
                 case "genesis-network":
                 {
-                    if (operation is "history" or "sweep") await send("omega.genesis_series");
+                    if (operation is "history" or "sweep" or "clear") await send("omega.genesis_series");
                     string baseline = director.GenesisModelCommand;
                     var journal = (Queue<string>)ReadState(director, "genesisJournal");
                     return reply =>
                     {
+                        if (operation == "clear")
+                        {
+                            Require(baseline.Length > 0 && journal.Count == 0 && director.GenesisModelCommand.Length == 0,
+                                "Confirmed clearing did not release the isolated model and journal.");
+                            return Task.FromResult("Cleared the session experiment and history after player confirmation.");
+                        }
                         if (operation is "history" or "sweep")
                         {
                             Require(director.GenesisModelCommand == baseline && journal.Count > 0,
@@ -365,7 +413,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     };
                 }
                 default:
-                    throw new InvalidOperationException("Unrecognized audited family: " + recipe.Family);
+                    return await PrepareAdditional(recipe, director, spark, manager, send);
             }
         }
 
@@ -382,6 +430,13 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             SparkEngineeringControlHub hub, LevelGamePlayManager manager, Func<Button, bool, Task> click,
             Func<bool> checkpointPreserved, Action<string> log)
         {
+            if (File.Exists(NativeKeyboardRequest))
+            {
+                await VerifyDesktopKeyboard(panel, spark, hub, manager, click, checkpointPreserved, log);
+                return;
+            }
+            using var focus = FocusGameView();
+            await Wait(() => Application.isFocused, "Unity's player input focus");
             var cues = SparkNexusCatalog.Native();
             int mode = hub.ModeAcknowledgement, topology = manager.CircuitSystem.TopologyVersion;
             int operation = hub.WiringOperationRevision;
@@ -389,6 +444,9 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             var field = panel.GetComponentsInChildren<TMP_InputField>().Single(item => item.isActiveAndEnabled);
             var gameView = EditorWindow.focusedWindow;
             Require(gameView && gameView.GetType().FullName == "UnityEditor.GameView", "The production Game View did not own keyboard focus.");
+            var enqueue = typeof(EditorGUIUtility).GetMethod("QueueGameViewInputEvent",
+                BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic, null, new[] { typeof(Event) }, null);
+            Require(enqueue != null, "This Unity Editor does not expose the Game View input queue.");
             foreach (string id in new[] { "work.connections", "session.chapter", "work.inventory" })
             {
                 var action = cues.Single(item => item.Id == id);
@@ -402,23 +460,41 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 field.Select();
                 field.ActivateInputField();
                 await Wait(() => field.isFocused, "visible Spark Live keyboard field");
-                foreach (char letter in alias)
-                    gameView.SendEvent(new Event { type = EventType.KeyDown, character = letter });
+                Require(string.IsNullOrEmpty(field.text), "The previous submission did not clear the field.");
+                if (id == "work.connections")
+                {
+                    gameView.SendEvent(new Event { type = EventType.KeyDown, character = 'x' });
+                    await Advance();
+                    log($"KEYBOARD TRANSPORT | Game View window SendEvent | characters received: {field.text.Length}");
+                    if (field.text == "x") Queue(KeyCode.Backspace, '\b');
+                    await Advance();
+                }
+                bool enter = id != "work.inventory";
+                foreach (char letter in enter ? alias + "x" : alias) Queue(KeyCode.None, letter);
                 await Advance();
-                bool composed = field.text == alias;
-                if (!composed) field.text = alias;
+                Require(field.text == (enter ? alias + "x" : alias), "Game View key events did not reach the focused production field for " + id);
+                if (enter)
+                {
+                    Queue(KeyCode.Backspace, '\b');
+                    await Advance();
+                    Require(field.text == alias, "Backspace did not edit the production text.");
+                }
                 int start = spark.History.Count;
-                await click(Find<Button>("Send", panel.transform), false);
+                if (enter) Queue(KeyCode.Return, '\n');
+                else await click(Find<Button>("Send", panel.transform), false);
                 await Wait(() => spark.History.Skip(start).Any(turn => turn.Speaker == "You" &&
                     string.Equals(turn.Text.TrimEnd('?', '.', '!'), alias, StringComparison.OrdinalIgnoreCase)) &&
                     spark.History.Skip(start).Any(turn => turn.Speaker == "Spark" && Contains(turn.Text, expected)),
-                    "Game View text composition and Send for " + id);
+                    "production Game View submission for " + id);
                 Require(!hub.IsExecuting && hub.ModeAcknowledgement == mode && hub.WiringOperationRevision == operation &&
                     manager.CircuitSystem.TopologyVersion == topology && checkpointPreserved(),
                     "The natural-language readback changed native ownership or circuit state.");
-                string origin = composed ? "Editor key events" : "fixture-populated text";
-                log($"PASS NATURAL INPUT | {id} | {alias} | {origin}, Game View Send | {spark.LastAnswer.Replace('\n', ' ')}");
+                string submit = enter ? "typed, edited, Enter" : "typed, Game View mouse Send";
+                log($"PASS NATURAL INPUT | {id} | {alias} | Editor Game View keyboard simulation: {submit} | {spark.LastAnswer.Replace('\n', ' ')}");
             }
+
+            void Queue(KeyCode code, char character) => enqueue.Invoke(null, new object[]
+                { new Event { type = EventType.KeyDown, keyCode = code, character = character } });
         }
 
         private static async Task VerifyMissingTouchCards(SparkProLivePanel panel, SparkEngineeringControlHub hub,

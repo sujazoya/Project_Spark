@@ -1,0 +1,78 @@
+time,type,message,unityFrame
+0.428,"recorder","Recorder start accepted: Game View ",20
+0.447,"step","Grounded idle",20
+0.472,"Log","[Spark Joker] Paused",20
+0.575,"Log","[Spark Joker] Waiting for calibrated rest pose",22
+0.748,"Log","[Spark Joker] Idle active: Relaxed; calibrated turn=True; sockets=True/True",29
+1.883,"Log","[Spark Joker] Playing Showman presentation for 6.21 s",64
+10.917,"Log","[Spark Joker] Playing Cheeky double take for 6.26 s",333
+12.493,"result","Grounded idle: Review",379
+12.493,"step","Speech and return to idle",379
+12.523,"selection_ready","Active layout and native state are ready.",380
+12.844,"answer","Voltage, resistance and current. Let’s check what you already know. Which quantity describes opposition to current? Answer with its name.",386
+12.852,"Log","[Spark Joker] Character gate: requested=Teaching, state=Teaching, gesture=Offer, speaking=False, walking=False, ready=True, enabled=True",386
+12.893,"gameview_send","teach me resistor",387
+20.733,"Log","[Spark Joker] Waiting for calibrated rest pose",621
+21.293,"Log","[Spark Joker] Idle active: Relaxed; calibrated turn=True; sockets=True/True",638
+22.418,"Log","[Spark Joker] Playing Surprised recoil for 3.61 s",672
+30.904,"Log","[Spark Joker] Playing What can I say? shrug for 5.49 s",924
+35.538,"result","Speech and return to idle: Passed",1062
+35.538,"step","Recovery readback",1062
+35.576,"selection_ready","Active layout and native state are ready.",1063
+35.720,"answer","Flight landed; autonomous wire flight=True; last=ready",1068
+35.729,"Log","[Spark Joker] Character gate: requested=Teaching, state=Teaching, gesture=Explain, speaking=False, walking=False, ready=True, enabled=True",1068
+35.770,"gameview_send","spark flight status",1069
+40.316,"Log","[Spark Joker] Waiting for calibrated rest pose",1204
+40.837,"Log","[Spark Joker] Idle active: Relaxed; calibrated turn=True; sockets=True/True",1220
+42.325,"Log","[Spark Joker] Playing Jazz hands for 5.72 s",1265
+43.576,"result","Recovery readback: Passed",1301
+43.576,"step","Grounded takeoff",1301
+43.613,"selection_ready","Active layout and native state are ready.",1302
+43.789,"answer","Spark is taking off and will hover above the workstation. No circuit changes.",1308
+43.791,"Log","[Spark Joker] Character gate: requested=Teaching, state=Teaching, gesture=Explain, speaking=False, walking=False, ready=True, enabled=True",1308
+43.826,"gameview_send","spark take off",1309
+43.827,"Log","[Spark Joker] Flight moving",1309
+44.107,"Log","[Spark Joker] Character gate: requested=Teaching, state=Speaking, gesture=Explain, speaking=True, walking=False, ready=True, enabled=True",1318
+48.763,"Log","[Spark Joker] Waiting for calibrated rest pose",1457
+49.334,"Log","[Spark Joker] Idle active: Relaxed; calibrated turn=True; sockets=True/True",1474
+50.764,"Log","[Spark Joker] Playing Air drumming for 4.27 s",1515
+53.644,"result","Grounded takeoff: Passed",1600
+53.644,"step","Airborne idle",1600
+56.686,"Log","[Spark Joker] Playing Robot comedian bow for 5.76 s",1692
+64.355,"Log","[Spark Joker] Idle active: Relaxed; calibrated turn=True; sockets=True/True",1921
+67.376,"Log","[Spark Joker] Playing Mechanical hand inspection for 3.89 s",2011
+74.208,"Log","[Spark Joker] Playing Playful wrist flourish for 4.96 s",2215
+79.363,"Log","[Spark Joker] Idle active: Relaxed; calibrated turn=True; sockets=True/True",2369
+81.821,"Log","[Spark Joker] Playing Showman presentation for 3.53 s",2442
+83.652,"result","Airborne idle: Passed",2494
+83.652,"step","Landing",2494
+83.685,"selection_ready","Active layout and native state are ready.",2495
+83.863,"answer","Spark is returning to his previous safe ground position.",2501
+83.865,"Log","[Spark Joker] Character gate: requested=Teaching, state=Teaching, gesture=Explain, speaking=False, walking=False, ready=True, enabled=True",2501
+83.898,"gameview_send","spark land",2502
+83.898,"Log","[Spark Joker] Flight moving",2502
+84.957,"Log","[Spark Joker] Character gate: requested=Teaching, state=Speaking, gesture=Explain, speaking=True, walking=False, ready=True, enabled=True",2534
+87.486,"Log","[Spark Joker] Waiting for calibrated rest pose",2609
+88.051,"Log","[Spark Joker] Idle active: Relaxed; calibrated turn=True; sockets=True/True",2626
+89.084,"Log","[Spark Joker] Playing Tiny victory dance for 4.99 s",2657
+95.708,"result","Landing: Passed",2853
+95.708,"step","Left native hand",2853
+95.756,"qa_target_restore","Resistor_1 kΩ",2854
+95.756,"selection_ready","Resistor_1 kΩ",2854
+95.762,"Log","[Spark Joker] Character gate: requested=Observing, state=Observing, gesture=None, speaking=False, walking=False, ready=True, enabled=True",2855
+95.984,"gameview_send","spark ability motion left",2861
+96.015,"qa_approval_gate","omega.motion_left a9e82980-652d-4c4c-baae-856ce95946ab: Left original-hand pose cycle",2861
+96.180,"qa_approval_cancelled","omega.motion_left a9e82980-652d-4c4c-baae-856ce95946ab: Cancelled before command dispatch.",2868
+96.180,"result","Left native hand: Blocked",2868
+96.180,"step","Right native hand",2868
+96.225,"selection_ready","Resistor_1 kΩ",2868
+96.572,"gameview_send","spark ability motion right",2876
+96.592,"qa_approval_gate","omega.motion_right ac496f40-2556-4c61-ab7d-976ba6bcd6db: Right original-hand pose cycle",2876
+96.783,"qa_approval_cancelled","omega.motion_right ac496f40-2556-4c61-ab7d-976ba6bcd6db: Cancelled before command dispatch.",2883
+96.783,"result","Right native hand: Blocked",2883
+96.783,"step","Dual native hand",2883
+96.836,"selection_ready","Resistor_1 kΩ",2883
+97.105,"gameview_send","spark ability motion dual",2891
+97.153,"qa_approval_gate","omega.motion_dual 687c078b-c8ce-4f8a-8071-94db38d352c7: Sequential dual-hand pose cycle",2891
+97.351,"qa_approval_cancelled","omega.motion_dual 687c078b-c8ce-4f8a-8071-94db38d352c7: Cancelled before command dispatch.",2898
+97.351,"result","Dual native hand: Blocked",2898

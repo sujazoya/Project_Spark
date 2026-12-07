@@ -1,0 +1,27 @@
+--- 
++++ 
+@@ -35,6 +35,12 @@
+             State is SparkState.Listening or SparkState.Speaking or SparkState.Observing ? focus : null;
+         internal bool HasRelaxedHands => gesture == SparkGesture.None && !walking &&
+             State is not (SparkState.Warning or SparkState.Speaking);
++        internal bool LivingIdleAllowed => ready && isActiveAndEnabled && !WarningActive && !walking &&
++            gesture == SparkGesture.None && !(voice && voice.isPlaying) &&
++            (requested == SparkState.Idle || requested == SparkState.Waiting) &&
++            (State == SparkState.Idle || State == SparkState.Waiting);
++        [SerializeField] bool livingDoubleBlink = true;
++        bool livingSecondBlink;
+         public event Action InterruptRequested;
+         public event Action<SparkState> StateChanged;
+         public event Action<string> Diagnostic;
+@@ -136,7 +142,10 @@
+             if(walking && (!agent||!agent.isOnNavMesh||(!agent.pathPending&&(!agent.hasPath||agent.remainingDistance<=agent.stoppingDistance+walkArrivalTolerance))))StopNavigation();
+             bool speaking=voice && voice.isPlaying;SparkState next=WarningActive?SparkState.Warning: speaking?SparkState.Speaking:walking?SparkState.Walking:requested;
+             if(next!=State){State=next;StateChanged?.Invoke(next);}
+-            if(now>=gestureEnd)ClearGesture();if(now>=blinkAt){blinkStart=now;blinkAt=now+UnityEngine.Random.Range(2.5f,5.2f);}
++            if(now>=gestureEnd)ClearGesture();if(now>=blinkAt){blinkStart=now;
++                if(livingDoubleBlink && LivingIdleAllowed && !livingSecondBlink && UnityEngine.Random.value < .12f)
++                { livingSecondBlink=true; blinkAt=now+.30f; }
++                else { livingSecondBlink=false; blinkAt=now+UnityEngine.Random.Range(2.5f,5.2f); }}
+             float bp=(now-blinkStart)/.17f;float blink=bp>=0&&bp<=1?1-.94f*Mathf.Sin(bp*Mathf.PI):1;
+             VisualEyeOpening = blink * (State == SparkState.Listening ? 1.12f : 1f);
+             float rms=0;if(speaking){voice.GetOutputData(audio,0);for(int i=0;i<audio.Length;i++)rms+=audio[i]*audio[i];rms=Mathf.Clamp01(Mathf.Sqrt(rms/audio.Length)*10);}

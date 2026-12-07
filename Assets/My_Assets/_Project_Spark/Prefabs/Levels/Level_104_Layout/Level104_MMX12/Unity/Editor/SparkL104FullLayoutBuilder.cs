@@ -29,7 +29,7 @@ namespace ProjectSpark.Level104.AutoLayout.Editor
         private const float PcbDepthMeters = 0.185f;
         private const float TablePreviewWidth = 10.13f;
 
-        [MenuItem("Tools/Project Spark/Levels/Create Level 104")]
+        [MenuItem("Tools/Project Spark/Automatic Level Generator/104/Build Art Layout")]
         public static void BuildLevel104Convenience()
         {
             BuildFullLayout();

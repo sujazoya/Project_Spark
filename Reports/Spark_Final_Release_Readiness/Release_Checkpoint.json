@@ -1,0 +1,108 @@
+{
+  "updated": "2026-12-07T16:47:43+05:30",
+  "status": "Editor checks completed where verified. Android release remains gated.",
+  "freeze": {
+    "files": 1129,
+    "archive": "Reports/Spark_Final_Release_Readiness/Spark_Design_B_Release_Baseline.zip",
+    "sha256": "f6c575a13582fc8a3cbc7d4a38de3daf7f91b87f805bb91df1d6f4ea9428b42a",
+    "scene": "96f4c3764b545716bf5875336fdc2b89494d64501fb56b3043c6e501c5ff6576"
+  },
+  "superAI": {
+    "registryTiers": {
+      "Current scoped behavior": 516
+    },
+    "smartPassed": 81,
+    "smartReusedAfterScopeComparison": 71,
+    "functionalPassed": true,
+    "followupEquivalenceReused": 81
+  },
+  "campaign": {
+    "structural": 130,
+    "banners": 130,
+    "guideCount": 732,
+    "coveredGuideLevels": 130,
+    "reviewedPlans": 1,
+    "latestComplexContext": [
+      {
+        "Level": "120",
+        "Layout loaded": "True",
+        "Native selectable components": "557",
+        "Selection verified": "True",
+        "Terminal count": "866",
+        "Solve revision": "2",
+        "Official objectives": "0/6",
+        "Checkpoint matched": "True",
+        "Current official evaluation": "True",
+        "Detail": "Selection verified; initial=[Current electrical evaluation available.; solverAttempt=Solve finished; result current; revision=2; result=True; nodes=538; discoveredDevices=591]; retry=not needed; final=[Current electrical evaluation available.; solverAttempt=Solve finished; result current; revision=2; result=True; nodes=538; discoveredDevices=591]"
+      },
+      {
+        "Level": "129",
+        "Layout loaded": "True",
+        "Native selectable components": "44",
+        "Selection verified": "True",
+        "Terminal count": "26",
+        "Solve revision": "2",
+        "Official objectives": "0/6",
+        "Checkpoint matched": "True",
+        "Current official evaluation": "True",
+        "Detail": "Selection verified; initial=[Current electrical evaluation available.; solverAttempt=Solve finished; result current; revision=2; result=True; nodes=50; discoveredDevices=78]; retry=not needed; final=[Current electrical evaluation available.; solverAttempt=Solve finished; result current; revision=2; result=True; nodes=50; discoveredDevices=78]"
+      },
+      {
+        "Level": "130",
+        "Layout loaded": "True",
+        "Native selectable components": "40",
+        "Selection verified": "True",
+        "Terminal count": "24",
+        "Solve revision": "3",
+        "Official objectives": "0/6",
+        "Checkpoint matched": "True",
+        "Current official evaluation": "True",
+        "Detail": "Selection verified; initial=[Current electrical evaluation available.; solverAttempt=Solve finished; result current; revision=3; result=True; nodes=48; discoveredDevices=70]; retry=not needed; final=[Current electrical evaluation available.; solverAttempt=Solve finished; result current; revision=3; result=True; nodes=48; discoveredDevices=70]"
+      }
+    ]
+  },
+  "gameplay": {
+    "bootstrapPassed": true,
+    "freshProbePassed": true,
+    "supervisorFixturePassed": true
+  },
+  "android": {
+    "deepAudit": true,
+    "preflight": "PREFLIGHT_BLOCKED",
+    "blocks": {
+      "DIRTY_SCENE": 1,
+      "SIGNING": 1,
+      "GATE_ABILITIES": 1,
+      "GATE_FINAL": 1,
+      "TEST_EVIDENCE": 1,
+      "MISSING_SCRIPT": 2,
+      "BROKEN_SERIALIZED_OBJECT": 3
+    },
+    "createdPlayerBuild": false,
+    "deviceVerified": false,
+    "monitorPrefabPairsRepaired": 4,
+    "monitorRepairDeepAuditVerified": true,
+    "legacyPrefabMissingScriptSlots": 6,
+    "legacySceneAndLayoutOverridesChecked": 62,
+    "legacySceneAndLayoutInstancesWithRemainingMissingSlots": 0,
+    "gradleLauncherVerified": "9.1.0 with OpenJDK 17.0.18"
+  },
+  "performance": {
+    "level21": "720 unrecorded frames, 12.3 s. Median 15.53 ms; p95 25.64 ms; p99 30.74 ms; max 68.54 ms; mean 58.46 FPS. Frames over 33 ms 5. Topology preserved.",
+    "level120": "720 unrecorded frames, 13.2 s. Median 16.53 ms; p95 26.67 ms; p99 32.50 ms; max 79.44 ms; mean 54.56 FPS. Frames over 33 ms 6. Topology preserved.",
+    "level120Loading": "Level 120 load to current evaluation and settled rig: 2650 ms. Unity allocated-memory delta 6.0 MiB in this Editor process."
+  },
+  "reviews": {
+    "character": "Pending",
+    "level1": "Pending fresh approval",
+    "level21": "Pending",
+    "level25": "Pending",
+    "level20": "Protected",
+    "level1Revision": "9FCC75FD618ADBE71477FC568CCB673883AE473B527A5E3E2DEBBE7A7407DF39",
+    "level21Revision": "84106E731CB294B78E1E31329FBDE9E06003BE6193FAE817665ACD85F2EF8474",
+    "level25Revision": "C45B6A5C33F8BAA8EFAFBD7E5D0285DAA77584281844512802747AFBAE532B12",
+    "level25Official": "5/5 (isolated Factory review)",
+    "level21Official": "3/3 (isolated Factory review)",
+    "level1Official": "1/1 (isolated native review)"
+  }
+}

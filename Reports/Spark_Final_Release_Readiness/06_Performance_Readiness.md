@@ -1,0 +1,7 @@
+# Performance readiness
+
+**Level 21, matched Editor workload.** 1280×720, High, D3D12, vSync 1 and 720 warmed, unrecorded frames. Prior comparable p95 was 25.00 ms. Current capture: 720 unrecorded frames, 12.3 s. Median 15.53 ms; p95 25.64 ms; p99 30.74 ms; max 68.54 ms; mean 58.46 FPS. Frames over 33 ms 5. Topology preserved. [Current frame pacing](../Spark_Final_Character/Final_Certification/Native_frame-pacing_20261207_160317_456/Verification.txt).
+
+**Level 120, complex motherboard.** 720 unrecorded frames, 13.2 s. Median 16.53 ms; p95 26.67 ms; p99 32.50 ms; max 79.44 ms; mean 54.56 FPS. Frames over 33 ms 6. Topology preserved. Level 120 load to current evaluation and settled rig: 2650 ms. Unity allocated-memory delta 6.0 MiB in this Editor process. [Complex motherboard profiling](../Spark_Final_Character/Final_Certification/Native_frame-pacing120_20261207_160716_385/Verification.txt)
+
+Canvas pre-render consumed **24.819 ms exclusive** on the 62.628 ms sampled player-loop peak. The same captured frame included 15.927 ms of EditorLoop and 3.023 ms of incremental GC. Character, sleeve, physics, and recycle-prompt costs are preserved in the raw trace. The Editor attribution does not establish Android GPU load or device memory. No visual quality reduction was applied. [CPU call sites](../Spark_Final_Character/Final_Certification/Native_frame-pacing_20261207_160317_456/Player-CPU-Peaks.tsv) · [Sleeve benchmark evidence](../Spark_Final_Character/DesignB_Final/Verification_Report.md).

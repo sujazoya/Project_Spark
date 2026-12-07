@@ -31,6 +31,7 @@ namespace ProjectSpark.AutoLevelGenerator.Tests
             runtime = root.AddComponent<SparkAutoLevelRuntime>();
             runtime.Configure(blueprint, false);
             bridge = root.AddComponent<SparkAutoLevelApprovingFixtureBridge>();
+            Assert.IsNotNull(bridge, "Unity must attach the test-only bridge before the safety tests.");
             runtime.BindAuthority(bridge);
         }
 

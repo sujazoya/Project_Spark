@@ -286,9 +286,24 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     session.Probe(up, "native body enters a real takeoff transition", reply => (flight.IsFlying, reply));
                     if (!await Until(() => flight.IsFlying && !flight.IsMoving && flight.transform.position.y > height + .05f, 24))
                         throw new InvalidOperationException("Native takeoff did not reach stable hover: " + flight.FlightStatus);
+                    Vector3 departure = flight.transform.position;
+                    var target = session.Executive.ActiveSelectionController.SelectedObject.transform;
                     session.Probe(go, "targeted native route acquires actual movement ownership", reply =>
                         (flight.IsFlying && Field<Coroutine>(flight, "manualAction") != null &&
-                            Field<Transform>(flight, "trackedSelected") == session.Executive.ActiveSelectionController.SelectedObject.transform, reply));
+                            Field<Transform>(flight, "trackedSelected") == target, reply));
+                    // Dispatch alone is not flight evidence: require actual translation and
+                    // verified arrival before testing a separate cancellation transition.
+                    if (!await Until(() => Field<Coroutine>(flight, "manualAction") == null && !flight.IsMoving, 35) ||
+                        !flight.IsFlying || !flight.LastOperationSucceeded || !target ||
+                        !session.Executive.ActiveSelectionController || !session.Executive.ActiveSelectionController.SelectedObject ||
+                        session.Executive.ActiveSelectionController.SelectedObject.transform != target ||
+                        Vector3.Distance(departure, flight.transform.position) < .075f ||
+                        Vector3.Angle(flight.transform.up, Vector3.up) > 2f)
+                        throw new InvalidOperationException("Selected-object arrival did not verify: " + flight.FlightStatus);
+                    session.Send(down);
+                    if (!await Until(() => flight.IsFlying && flight.IsMoving &&
+                        Field<Coroutine>(flight, "manualAction") != null, 10))
+                        throw new InvalidOperationException("No active landing motion to cancel: " + flight.FlightStatus);
                     session.Probe(hover, "stops the active native movement and retains hover", reply =>
                         (flight.IsFlying && !flight.IsMoving && Field<Coroutine>(flight, "manualAction") == null, reply));
                     session.Probe(down, "requests safe descent on the actual native controller", reply =>

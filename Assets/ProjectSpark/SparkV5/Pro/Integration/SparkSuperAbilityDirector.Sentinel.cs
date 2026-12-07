@@ -530,7 +530,7 @@ namespace ProjectSpark.SparkV5.Pro
             if(c=="sentinel guard on"){sentinelGuard=true;return "SENTINEL guard enabled: cancel OMEGA-owned operations on native warnings when no native owner is busy. No automatic power or physical intervention.";}
             if(c.StartsWith("sentinel zone add",StringComparison.Ordinal))
             {
-                float radius=.25f;var args=c.Split(' ');if(args.Length!=3&&(args.Length!=4||!SentinelNumber(args[3],.05f,2f,out radius)))return "Usage: sentinel zone add [radius in metres, 0.05–2].";
+                float radius=.25f;var args=c.Split(' ', StringSplitOptions.RemoveEmptyEntries);if(args.Length!=3&&(args.Length!=4||!SentinelNumber(args[3],.05f,2f,out radius)))return "Usage: sentinel zone add [radius in metres, 0.05–2].";
                 var target=Selected();if(!target||!SentinelFinite(target.position))return "Select a valid target.";
                 var z=new SentinelZone{Center=root.InverseTransformPoint(target.position),Radius=radius};
                 // Track all initial active models within zone to avoid false entry at creation.
@@ -540,9 +540,9 @@ namespace ProjectSpark.SparkV5.Pro
             if(c=="sentinel zone clear"){sentinelZones.Clear();sentinelShow=false;SentinelHide();return "SENTINEL observation zones removed.";}
             if(c=="sentinel zone show"){if(sentinelZones.Count==0)return "Add an observation zone first.";sentinelShow=!sentinelShow;if(sentinelShow)SentinelDraw(root);else SentinelHide();return sentinelShow?"Zone rings requested; requires compatible line shader.":"Zone rings hidden.";}
             if(c=="sentinel threshold")return $"Usage: sentinel threshold [metres 0.005–1] [degrees 1–180]. Current {sentinelDistance:F3} m / {sentinelAngle:F1} deg.";
-            if(c.StartsWith("sentinel threshold ",StringComparison.Ordinal)){var a=c.Split(' ');if(a.Length!=4||!SentinelNumber(a[2],.005f,1f,out float d)||!SentinelNumber(a[3],1,180,out float ang))return "Invalid thresholds; use sentinel threshold 0.025 12.";sentinelDistance=d;sentinelAngle=ang;return "Displacement thresholds updated.";}
+            if(c.StartsWith("sentinel threshold ",StringComparison.Ordinal)){var a=c.Split(' ', StringSplitOptions.RemoveEmptyEntries);if(a.Length!=4||!SentinelNumber(a[2],.005f,1f,out float d)||!SentinelNumber(a[3],1,180,out float ang))return "Invalid thresholds; use sentinel threshold 0.025 12.";sentinelDistance=d;sentinelAngle=ang;return "Displacement thresholds updated.";}
             if(c=="sentinel interval")return $"Usage: sentinel interval [1–5 seconds]. Current {sentinelInterval:F1} s.";
-            if(c.StartsWith("sentinel interval ",StringComparison.Ordinal)){var a=c.Split(' ');if(a.Length!=3||!SentinelNumber(a[2],1,5,out float delay))return "Invalid interval; use 1–5 seconds.";sentinelInterval=delay;return "Surveillance interval updated.";}
+            if(c.StartsWith("sentinel interval ",StringComparison.Ordinal)){var a=c.Split(' ', StringSplitOptions.RemoveEmptyEntries);if(a.Length!=3||!SentinelNumber(a[2],1,5,out float delay))return "Invalid interval; use 1–5 seconds.";sentinelInterval=delay;return "Surveillance interval updated.";}
             if(c=="sentinel report")return SentinelReport();
             if(c=="sentinel history")return sentinelHistory.Count==0?"No session transitions.":string.Join("\n",sentinelHistory.ToArray());
             if(c=="sentinel acknowledge"){sentinelHistory.Clear();return "Transition history acknowledged; active observations remain.";}

@@ -1,18 +1,18 @@
-Spark MainMenu verification 05-12-2026 12:28:03 +05:30
-LIVE | hey Spark, fly to the selected component | L21 | topology=2 | solve=13 | evaluated=13 | 13.6ms | PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.02 m. Live sweeps still required. | use warp execute to revalidate and travel.
+Spark MainMenu verification 07-12-2026 15:32:00 +05:30
+LIVE | hey Spark, fly to the selected component | L21 | topology=2 | solve=5 | evaluated=5 | 12.0ms | PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.02 m. Live sweeps still required. | use warp execute to revalidate and travel.
 PASS Natural WARP request prepared a preview without launching native flight
-LIVE | spark ability warp execute | L21 | topology=2 | solve=13 | evaluated=13 | 1.2ms | Route context or native ownership changed. Preview again.
+LIVE | spark ability warp execute | L21 | topology=2 | solve=5 | evaluated=5 | 1.7ms | Route context or native ownership changed. Preview again.
 PASS WARP refused execution after native selection was cleared
-LIVE | hey Spark, fly to the selected component | L21 | topology=2 | solve=13 | evaluated=13 | 0.3ms | PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.02 m. Live sweeps still required. | use warp execute to revalidate and travel.
-LIVE | spark ability warp execute | L21 | topology=2 | solve=13 | evaluated=13 | 3.6ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 3.02 m. Live sweeps still required.
-LIVE | spark ability warp status | L21 | topology=2 | solve=42 | evaluated=41 | 0.4ms | COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.342) | Recovery attempts 0/2; arrival verified; position error 0.000 m. | Flight hovering; autonomous wire flight=True; last=completed | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.342) | Recovery attempts 0/2; arrival verified; position error 0.000 m.
+LIVE | hey Spark, fly to the selected component | L21 | topology=2 | solve=5 | evaluated=5 | 0.3ms | PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 3.02 m. Live sweeps still required. | use warp execute to revalidate and travel.
+LIVE | spark ability warp execute | L21 | topology=2 | solve=5 | evaluated=5 | 2.2ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 3.02 m. Live sweeps still required.
+LIVE | spark ability warp status | L21 | topology=2 | solve=5 | evaluated=5 | 0.4ms | COMPLETED: native waypoint arrival verified; Spark is hovering. | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.342) | Recovery attempts 0/2; arrival verified; position error 0.000 m. | Flight hovering; autonomous wire flight=True; last=completed | Native flight dispatched; recovery=enabled; exact destination (-0.012, 1.395, -1.342) | Recovery attempts 0/2; arrival verified; position error 0.000 m.
 PASS WARP verified real native movement and arrival with resting original hands
-LIVE | spark ability warp height 1 | L21 | topology=2 | solve=42 | evaluated=41 | 0.2ms | WARP destination height updated.
-LIVE | hey Spark, fly to the selected component | L21 | topology=2 | solve=42 | evaluated=41 | 0.5ms | PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 0.57 m. Live sweeps still required. | use warp execute to revalidate and travel.
-LIVE | spark ability warp execute | L21 | topology=2 | solve=42 | evaluated=41 | 0.4ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.57 m. Live sweeps still required.
-LIVE | spark ability warp cancel | L21 | topology=2 | solve=42 | evaluated=41 | 0.2ms | WARP cancelled by player. | Native landing not asserted.
+LIVE | spark ability warp height 1 | L21 | topology=2 | solve=5 | evaluated=5 | 0.4ms | WARP destination height updated.
+LIVE | hey Spark, fly to the selected component | L21 | topology=2 | solve=5 | evaluated=5 | 0.6ms | PREVIEW ONLY | Verified candidate: 1 waypoints; weighted cost 0.57 m. Live sweeps still required. | use warp execute to revalidate and travel.
+LIVE | spark ability warp execute | L21 | topology=2 | solve=5 | evaluated=5 | 0.5ms | Dispatched native upright route; arrival pending. Verified candidate: 1 waypoints; weighted cost 0.57 m. Live sweeps still required.
+LIVE | spark ability warp cancel | L21 | topology=2 | solve=5 | evaluated=5 | 0.3ms | WARP cancelled by player. | Native landing not asserted.
 PASS Cancelling an active WARP ticket retained native hover and no arrival was asserted
-LIVE | spark ability warp land | L21 | topology=2 | solve=42 | evaluated=41 | 1.0ms | Spark is returning to his previous safe ground position. | Native landing result pending; check flight status.
+LIVE | spark ability warp land | L21 | topology=2 | solve=5 | evaluated=5 | 1.0ms | Spark is returning to his previous safe ground position. | Native landing result pending; check flight status.
 PASS The native flight owner verified landing and original-hand rest
 PASS WARP left authoritative circuit topology and construction ownership unchanged
 PASS Player progression checkpoint unchanged

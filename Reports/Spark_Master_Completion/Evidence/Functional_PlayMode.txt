@@ -1,57 +1,57 @@
-Spark MainMenu verification 05-12-2026 12:31:40 +05:30
-LIVE | spark propose device PowerSupply_01 off | L21 | topology=2 | solve=23 | evaluated=23 | 12.4ms | REVIEW ONLY: PowerSupply_01 -> OFF/OPEN. No operation executed. Say 'spark approve device action' after verifying the actual hardware and schematic.
+Spark MainMenu verification 07-12-2026 16:39:40 +05:30
+LIVE | spark propose device PowerSupply_01 off | L21 | topology=2 | solve=5 | evaluated=5 | 15.9ms | REVIEW ONLY: PowerSupply_01 -> OFF/OPEN. No operation executed. Say 'spark approve device action' after verifying the actual hardware and schematic.
 PASS NEXUS and the supervisor share the pending device review blocker
-LIVE | hey Spark, plan a supervised inspection | L21 | topology=2 | solve=23 | evaluated=23 | 1.8ms | SUPERVISOR BLOCKED | NATIVE_REVIEW_PENDING | goal=inspect/Review or cancel the existing native proposal using its own controls./No new action dispatched by this gate.
+LIVE | hey Spark, plan a supervised inspection | L21 | topology=2 | solve=5 | evaluated=5 | 1.9ms | SUPERVISOR BLOCKED | NATIVE_REVIEW_PENDING | goal=inspect/Review or cancel the existing native proposal using its own controls./No new action dispatched by this gate.
 PASS Natural inspection request leaves the device review in control
-LIVE | spark ability workflow inspect | L21 | topology=2 | solve=23 | evaluated=23 | 2.0ms | WORKFLOW BLOCKED: NATIVE_REVIEW_PENDING. Review or cancel the existing native proposal using its own controls.
+LIVE | spark ability workflow inspect | L21 | topology=2 | solve=5 | evaluated=5 | 2.4ms | WORKFLOW BLOCKED: NATIVE_REVIEW_PENDING. Review or cancel the existing native proposal using its own controls.
 PASS Direct workflow inspection respects the same native review owner
 PASS Blocked supervision preserved the proposal and physical supply state
-LIVE | spark cancel device action | L21 | topology=2 | solve=23 | evaluated=23 | 0.7ms | Proposal cancelled. If a native callback was already dispatched, verify the physical device state; no rollback is assumed.
-LIVE | spark ability workflow clear | L21 | topology=2 | solve=23 | evaluated=23 | 0.1ms | Workflow planning metadata cleared. No native preview or physical operation cancelled; use its own cancel command.
-LIVE | hey Spark, plan a supervised inspection | L21 | topology=2 | solve=23 | evaluated=23 | 2.2ms | SUPERVISOR | INSPECT | Assisted/WORKFLOW PLAN ONLY: no diagnostic or native operation dispatched./WORKFLOW | Level 21 | INSPECT | Target: Resistor_1 kΩ | topology 2/1. PHOENIX fresh diagnostic snapshot: pending/2. WARP native route preview — pending. Native approval remains separate./Remaining planning window: 90 s. Send spark ability workflow next for the next stage./CONTEXT | Level 21 · Capacitor Charge - Store the Energy | Playing/Evidence: CURRENT; topology=2; current solve=23; last evaluated=23./Authored objectives: 3 | Official current result: 2/3/1. 5 V Supply — passed/2. Capacitor Charged — pending/3. Charging Resistor Settled — passed/Supervisor ended; no physical approval or execution command issued. Native preview may remain pending.
+LIVE | spark cancel device action | L21 | topology=2 | solve=5 | evaluated=5 | 0.8ms | Proposal cancelled. If a native callback was already dispatched, verify the physical device state; no rollback is assumed.
+LIVE | spark ability workflow clear | L21 | topology=2 | solve=5 | evaluated=5 | 0.1ms | Workflow planning metadata cleared. No native preview or physical operation cancelled; use its own cancel command.
+LIVE | hey Spark, plan a supervised inspection | L21 | topology=2 | solve=5 | evaluated=5 | 2.2ms | SUPERVISOR | INSPECT | Assisted/WORKFLOW PLAN ONLY: no diagnostic or native operation dispatched./WORKFLOW | Level 21 | INSPECT | Target: Resistor_1 kΩ | topology 2/1. PHOENIX fresh diagnostic snapshot: pending/2. WARP native route preview — pending. Native approval remains separate./Remaining planning window: 91 s. Send spark ability workflow next for the next stage./CONTEXT | Level 21 · Capacitor Charge - Store the Energy | Playing/Evidence: CURRENT; topology=2; current solve=5; last evaluated=5./Authored objectives: 3 | Official current result: 2/3/1. 5 V Supply — passed/2. Capacitor Charged — pending/3. Charging Resistor Settled — passed/Supervisor ended; no physical approval or execution command issued. Native preview may remain pending.
 PASS Owner cancellation releases the blocker and permits an Assisted inspection plan
-LIVE | spark ability workflow clear | L21 | topology=2 | solve=23 | evaluated=23 | 0.1ms | Workflow planning metadata cleared. No native preview or physical operation cancelled; use its own cancel command.
+LIVE | spark ability workflow clear | L21 | topology=2 | solve=5 | evaluated=5 | 0.1ms | Workflow planning metadata cleared. No native preview or physical operation cancelled; use its own cancel command.
 Device port context: Temporary fixture binding to the authored supply.
-PASS NEXUS continue with no paused run uses the reviewed-plan gate: No unique approved, unchanged practice plan matches this level/layout.
-AVAILABILITY | 516 cards | 16.76 ms | thread allocation counter unavailable; managed heap delta 1740800 bytes. Includes CSV row formatting and excludes disk write.
+PASS NEXUS continue reports the reviewed-plan refusal with no dispatch or mode change.
+AVAILABILITY | 516 cards | 20.36 ms | thread allocation counter unavailable; managed heap delta 24576 bytes. Includes CSV row formatting and excludes disk write.
 PASS 516 individual cards checked against current live availability, including 412 director registrations
-LIVE | spark ability phoenix self test | L21 | topology=2 | solve=23 | evaluated=23 | 7.5ms | PHOENIX resistor classifier self-test: 10/10 PASS. Does not test native bindings or runtime.
+LIVE | spark ability phoenix self test | L21 | topology=2 | solve=5 | evaluated=5 | 10.2ms | PHOENIX resistor classifier self-test: 10/10 PASS. Does not test native bindings or runtime.
 PASS Live phoenix scoped self-test
-LIVE | spark ability generator self test | L21 | topology=2 | solve=23 | evaluated=23 | 1.7ms | GENERATOR self-test 12/12 PASS (format and interpolation only).
+LIVE | spark ability generator self test | L21 | topology=2 | solve=5 | evaluated=5 | 2.0ms | GENERATOR self-test 12/12 PASS (format and interpolation only).
 PASS Live generator scoped self-test
-LIVE | spark ability absolute self test | L21 | topology=2 | solve=23 | evaluated=23 | 2.1ms | ABSOLUTE scheduling self-test 12/12 PASS (routing only).
+LIVE | spark ability absolute self test | L21 | topology=2 | solve=5 | evaluated=5 | 2.8ms | ABSOLUTE scheduling self-test 12/12 PASS (routing only).
 PASS Live absolute scoped self-test
-LIVE | spark ability warp self test | L21 | topology=2 | solve=23 | evaluated=23 | 0.9ms | WARP self-test 10/10 PASS (routing and input limits; not native flight tests).
+LIVE | spark ability warp self test | L21 | topology=2 | solve=5 | evaluated=5 | 1.0ms | WARP self-test 10/10 PASS (routing and input limits; not native flight tests).
 PASS Live warp scoped self-test
-LIVE | spark ability matrix self test | L21 | topology=2 | solve=23 | evaluated=23 | 12.4ms | MATRIX self-test 12/12 PASS. Isolated model checks only.
+LIVE | spark ability matrix self test | L21 | topology=2 | solve=5 | evaluated=5 | 16.6ms | MATRIX self-test 12/12 PASS. Isolated model checks only.
 PASS Live matrix scoped self-test
-LIVE | spark ability chronos self test | L21 | topology=2 | solve=23 | evaluated=23 | 2.8ms | CHRONOS index/timing self-test 10/10. Does not verify Unity rigid-body restore, scene isolation or rendering.
+LIVE | spark ability chronos self test | L21 | topology=2 | solve=5 | evaluated=5 | 3.2ms | CHRONOS index/timing self-test 10/10. Does not verify Unity rigid-body restore, scene isolation or rendering.
 PASS Live chronos scoped self-test
-LIVE | spark ability chronos lab self test | L21 | topology=2 | solve=23 | evaluated=23 | 5.2ms | CHRONOS LAB self-test 12/12. Isolated numerical history only; not native time restoration.
+LIVE | spark ability chronos lab self test | L21 | topology=2 | solve=5 | evaluated=5 | 7.2ms | CHRONOS LAB self-test 12/12. Isolated numerical history only; not native time restoration.
 PASS Live chronos lab scoped self-test
-LIVE | spark ability prime self test | L21 | topology=2 | solve=23 | evaluated=23 | 2.9ms | PRIME planner self-test 12/12 PASS (routing/dependencies only).
+LIVE | spark ability prime self test | L21 | topology=2 | solve=5 | evaluated=5 | 5.2ms | PRIME planner self-test 12/12 PASS (routing/dependencies only).
 PASS Live prime scoped self-test
-LIVE | spark ability genesis self test | L21 | topology=2 | solve=23 | evaluated=23 | 2.4ms | GENESIS numerical self-test 6/6 | series True | parallel True | balanced bridge True | unbalanced bridge True | zero source True | negative source True. No native circuit modified.
+LIVE | spark ability genesis self test | L21 | topology=2 | solve=5 | evaluated=5 | 2.8ms | GENESIS numerical self-test 6/6 | series True | parallel True | balanced bridge True | unbalanced bridge True | zero source True | negative source True. No native circuit modified.
 PASS Live genesis scoped self-test
-LIVE | spark ability infinity self test | L21 | topology=2 | solve=23 | evaluated=23 | 9.5ms | INFINITY numerical self-test: 10/10 PASS
+LIVE | spark ability infinity self test | L21 | topology=2 | solve=5 | evaluated=5 | 19.4ms | INFINITY numerical self-test: 10/10 PASS
 PASS Live infinity scoped self-test
-LIVE | spark ability trans self test | L21 | topology=2 | solve=23 | evaluated=23 | 5.3ms | TRANSCENDENCE numerical self-test 11/11 PASS
+LIVE | spark ability trans self test | L21 | topology=2 | solve=5 | evaluated=5 | 5.0ms | TRANSCENDENCE numerical self-test 11/11 PASS
 PASS Live trans scoped self-test
-LIVE | spark ability forge self test | L21 | topology=2 | solve=23 | evaluated=23 | 1.0ms | FORGE self-test 10/10 PASS (routing and review identity only; no physical execution).
+LIVE | spark ability forge self test | L21 | topology=2 | solve=5 | evaluated=5 | 1.2ms | FORGE self-test 10/10 PASS (routing and review identity only; no physical execution).
 PASS Live forge scoped self-test
-LIVE | spark ability field self test | L21 | topology=2 | solve=23 | evaluated=23 | 3.9ms | TELEKINETIC model self-test 8/8. Does not test Unity collision, rendering or live motion.
+LIVE | spark ability field self test | L21 | topology=2 | solve=5 | evaluated=5 | 4.1ms | TELEKINETIC model self-test 8/8. Does not test Unity collision, rendering or live motion.
 PASS Live field scoped self-test
-LIVE | spark ability spectrum self test | L21 | topology=2 | solve=23 | evaluated=23 | 3.0ms | SPECTRUM model self-test 10/10 PASS. Does not test native graph or rendering.
+LIVE | spark ability spectrum self test | L21 | topology=2 | solve=5 | evaluated=5 | 3.6ms | SPECTRUM model self-test 10/10 PASS. Does not test native graph or rendering.
 PASS Live spectrum scoped self-test
-LIVE | spark ability creator self test | L21 | topology=2 | solve=23 | evaluated=23 | 8.1ms | CREATOR self-test: 16/16 PASS (actual isolated model calls; not physical execution).
+LIVE | spark ability creator self test | L21 | topology=2 | solve=5 | evaluated=5 | 11.4ms | CREATOR self-test: 16/16 PASS (actual isolated model calls; not physical execution).
 PASS Live creator scoped self-test
-LIVE | spark ability fusion self test | L21 | topology=2 | solve=23 | evaluated=23 | 1.8ms | Fusion routing self-test: 10/10 PASS. Does not exercise native movement or solver.
+LIVE | spark ability fusion self test | L21 | topology=2 | solve=5 | evaluated=5 | 2.6ms | Fusion routing self-test: 10/10 PASS. Does not exercise native movement or solver.
 PASS Live fusion scoped self-test
-LIVE | spark ability sentinel self test | L21 | topology=2 | solve=23 | evaluated=23 | 2.4ms | SENTINEL model self-test 12/12 PASS. Runtime monitoring, ownership and visual tests are separate.
+LIVE | spark ability sentinel self test | L21 | topology=2 | solve=5 | evaluated=5 | 2.7ms | SENTINEL model self-test 12/12 PASS. Runtime monitoring, ownership and visual tests are separate.
 PASS Live sentinel scoped self-test
-LIVE | spark ability intent self test | L21 | topology=2 | solve=23 | evaluated=23 | 1.1ms | INTENT policy self-test 32/32. Bounded phrase classification only; not native movement or approval tests.
+LIVE | spark ability intent self test | L21 | topology=2 | solve=5 | evaluated=5 | 1.2ms | INTENT policy self-test 32/32. Bounded phrase classification only; not native movement or approval tests.
 PASS Live intent scoped self-test
-LIVE | spark ability selection self test | L21 | topology=2 | solve=23 | evaluated=23 | 0.8ms | ABILITY SELECTION self-test 24/24. Pure route policy; not runtime preview, motion or authorization tests.
+LIVE | spark ability selection self test | L21 | topology=2 | solve=5 | evaluated=5 | 0.9ms | ABILITY SELECTION self-test 24/24. Pure route policy; not runtime preview, motion or authorization tests.
 PASS Live selection scoped self-test
 LIVE EXECUTION | 19 individually submitted scoped self-tests.
 PASS Capability scan did not dispatch a native device or wiring operation

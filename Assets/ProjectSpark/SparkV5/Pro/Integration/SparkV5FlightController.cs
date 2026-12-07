@@ -57,6 +57,9 @@ namespace ProjectSpark.SparkV5.Pro
         private bool lastSucceeded;
         private bool driveBlocked;
         private Transform trackedSelected;
+        private bool manualSelectionActive;
+        private const float ObservationMinimumTravel = .08f;
+        private const int ObservationCandidateCount = 18;
 
         public bool IsFlying => airborne;
         public bool IsMoving => moving;
@@ -67,7 +70,9 @@ namespace ProjectSpark.SparkV5.Pro
         public float WireFlightTimeBudgetSeconds => motionTimeoutSeconds * 2f + 8f;
         public string FlightStatus => "Flight " + (airborne ? (moving ? "moving" : "hovering") : "landed") +
             "; autonomous wire flight=" + allowAutoWiringFlight +
-            "; last=" + (string.IsNullOrEmpty(lastError) ? (lastSucceeded ? "completed" : "ready") : lastError);
+            "; last=" + (manualSelectionActive
+                ? (moving ? "selected-object flight in progress" : "planning selected-object observation route")
+                : string.IsNullOrEmpty(lastError) ? (lastSucceeded ? "completed" : "ready") : lastError);
 
         private void Awake()
         {
@@ -134,6 +139,12 @@ namespace ProjectSpark.SparkV5.Pro
         }
         public void StopMotionAndHover()
         {
+            if (manualSelectionActive)
+            {
+                manualSelectionActive = false;
+                lastSucceeded = false;
+                lastError = "Selected-object flight cancelled; arrival not verified.";
+            }
             if (manualAction != null)
             {
                 StopCoroutine(manualAction);
@@ -1009,51 +1020,157 @@ namespace ProjectSpark.SparkV5.Pro
         }
         public bool RequestFlyToSelected(out string response)
         {
-            if (manualAction != null || moving ||
-                (GetComponent<SparkNativeWireCinematic>() is SparkNativeWireCinematic performer && performer.IsPerforming))
-            { response = "Flight is busy. Wait for the current wiring or flight operation."; return false; }
+            if (manualAction != null || moving)
+            { response = "Flight is busy. Wait for the current operation or request hover."; return false; }
             if (!IsSafeToFly() || !executive.ActiveSelectionController ||
                 !executive.ActiveSelectionController.SelectedObject)
-            { response = "Select an active level terminal or component before requesting flight."; return false; }
+            { response = "Select an active level terminal or component and ensure flight is safe."; return false; }
             var manager = executive.ActiveLevelManager;
             var level = manager ? SparkAILevelContext.Capture(manager) : default;
             Transform target = executive.ActiveSelectionController.SelectedObject.transform;
             if (!level.Layout || !target || !target.gameObject.activeInHierarchy ||
                 !target.IsChildOf(level.Layout.transform))
             { response = "Selected target is not within the active practice level."; return false; }
-            Transform shoulder = character.GetAnchor("Shoulder_R");
-            Transform elbow = character.GetAnchor("Elbow_R");
-            Transform wrist = character.GetAnchor("Wrist_R");
-            if (!shoulder || !elbow || !wrist)
-            { response = "Right arm rig is not bound. Fly-to-selected needs the runtime character rig."; return false; }
-            float reach = Vector3.Distance(shoulder.position, elbow.position) +
-                Vector3.Distance(elbow.position, wrist.position) - .095f;
-            trackedSelected = target;
-            Func<bool> stillValid = () => IsSafeToFly() && executive.ActiveLevelManager == manager &&
-                target && target.gameObject.activeInHierarchy &&
+
+            // Observation flight does not need a precise hand-contact pose. Do not borrow
+            // a native wiring, device or original-arm operation for this visual request.
+            var performer = GetComponent<SparkNativeWireCinematic>();
+            var wire = GetComponent<SparkNativeWireDirector>();
+            var hub = GetComponent<SparkEngineeringControlHub>();
+            var device = GetComponent<SparkEngineeringDeviceOperator>();
+            var arms = GetComponent<SparkTelescopicArms>();
+            bool OwnershipClear() => (!performer || !performer.IsPerforming) &&
+                (!wire || !wire.IsBusy) && (!hub || !hub.IsExecuting) &&
+                (!device || !device.IsBusy) && (!arms || arms.AreOriginalArmsResting) &&
+                character.State != SparkState.Walking;
+            if (!OwnershipClear())
+            { response = "Spark's native tools, hands or navigation are busy. Finish or cancel that operation first."; return false; }
+
+            Vector3 targetOrigin = target.position;
+            Func<bool> stillValid = () => IsSafeToFly() && OwnershipClear() && manager &&
+                executive.ActiveLevelManager == manager && target && target.gameObject.activeInHierarchy &&
+                Vector3.Distance(target.position, targetOrigin) <= .015f &&
                 executive.ActiveSelectionController && executive.ActiveSelectionController.SelectedObject &&
                 executive.ActiveSelectionController.SelectedObject.transform == target &&
                 SparkAILevelContext.Capture(manager).Layout == level.Layout;
-            manualAction = StartCoroutine(ManualFlyToSelected(target, shoulder, reach, stillValid));
-            response = "Spark is flying toward the selected active-level object. No circuit edits.";
+            trackedSelected = target;
+            lastSucceeded = false;
+            lastError = null;
+            manualSelectionActive = true;
+            manualAction = StartCoroutine(ManualFlyToSelected(target, stillValid));
+            response = "Planning a safe upright flight near the selected active-level object. " +
+                "Arrival is pending. Use 'spark flight status' for the result. No circuit edits.";
             return true;
         }
-        private IEnumerator ManualFlyToSelected(Transform target, Transform shoulder, float reach, Func<bool> valid)
+
+        // Only the ordinary fly-to-selected command uses this route. The original
+        // FlyToArmReach contact solver, cache, precise reach and recovery are unchanged.
+        private IEnumerator ManualFlyToSelected(Transform target, Func<bool> valid)
         {
-            yield return null;
-            var origin = airborne ? new FlightPose(home, homeRotation) : CurrentPose;
-            string ReturnBlocker(Vector3 position, Quaternion rotation)
+            try
             {
-                // A manual hover uses the animated idle rig. Keep it upright rather than
-                // accepting a banked contact pose intended for a native wiring action.
-                if (Vector3.Dot(rotation * Vector3.up, workspace.Up) < .94f)
-                    return "Manual hover requires an upright body pose.";
-                var candidate = new FlightPose(position, rotation);
-                return TryApproachRoute(candidate, origin, out _, out string obstacle)
-                    ? null : "Return corridor: " + obstacle;
+                yield return null; // The coroutine handle is assigned before possible failure.
+                if (!valid()) { Fail("Selected-object flight cancelled: context or ownership changed."); yield break; }
+                if (!RefreshWorkspace(true)) yield break;
+                Physics.SyncTransforms();
+                CaptureBody();
+                var origin = CurrentPose;
+                var returnPose = airborne ? new FlightPose(home, homeRotation) : origin;
+                float started = Time.realtimeSinceStartup;
+                // A component's pivot is not necessarily at its physical center.
+                Bounds bounds = new Bounds(target.position, Vector3.zero);
+                bool hasBounds = false;
+                foreach (var collider in target.GetComponentsInChildren<Collider>())
+                {
+                    if (!collider || !collider.enabled || collider.isTrigger || IsOwn(collider)) continue;
+                    if (!hasBounds) { bounds = collider.bounds; hasBounds = true; }
+                    else bounds.Encapsulate(collider.bounds);
+                }
+                Vector3 up = workspace.Up;
+                Vector3 outward = Vector3.ProjectOnPlane(origin.Position - bounds.center, up);
+                if (outward.sqrMagnitude < .001f) outward = Vector3.ProjectOnPlane(-transform.forward, up);
+                if (outward.sqrMagnitude < .001f)
+                    outward = Vector3.ProjectOnPlane(workspace.LocalToWorld.MultiplyVector(Vector3.forward), up);
+                if (outward.sqrMagnitude < .001f) { Fail("No valid tabletop heading for observation flight."); yield break; }
+                outward.Normalize();
+                float top = Mathf.Abs(up.x) * bounds.extents.x + Mathf.Abs(up.y) * bounds.extents.y +
+                    Mathf.Abs(up.z) * bounds.extents.z;
+                float radius = .45f;
+                foreach (var probe in bodyProbes) radius = Mathf.Max(radius, probe.Radius * 1.8f);
+                bool found = false;
+                string blocker = "no distinct destination within the tabletop flight volume";
+                int waypointCount = 0;
+                FlightPose goal = default;
+                for (int i = 0; i < ObservationCandidateCount; i++)
+                {
+                    // Budget planning across rendered frames; never disable a collider.
+                    if (i > 0 && i % 3 == 0) { yield return null; Physics.SyncTransforms(); }
+                    if (!valid() || !workspace.IsCurrent ||
+                        Vector3.Distance(origin.Position, transform.position) > .015f ||
+                        Quaternion.Angle(origin.Rotation, transform.rotation) > 2f ||
+                        Time.realtimeSinceStartup - started >= motionTimeoutSeconds)
+                    { Fail("Observation planning interrupted: selection, pose, workspace, ownership or time limit changed."); yield break; }
+                    int side = i % 9;
+                    Vector3 radial = Quaternion.AngleAxis(side * 45f, up) * outward;
+                    Quaternion facing = Quaternion.LookRotation(-radial, up);
+                    // Keep the lowest conservative body probe above the selected object.
+                    float lowest = float.PositiveInfinity;
+                    foreach (var probe in bodyProbes)
+                        lowest = Mathf.Min(lowest, Vector3.Dot(facing * probe.Offset, up) - probe.Radius);
+                    float lift = top + Mathf.Max(takeoffRise, .10f - lowest) + (i / 9) * .32f;
+                    var candidate = new FlightPose(bounds.center + (side == 8 ? Vector3.zero : radial * radius) + up * lift, facing);
+                    if (!workspace.Contains(candidate.Position) ||
+                        Vector3.Distance(origin.Position, candidate.Position) < ObservationMinimumTravel) continue;
+                    if (!CanOccupy(candidate, out string why)) { blocker = why; continue; }
+                    // Verify the home corridor FIRST: TryApproachRoute reuses trialRoute.
+                    // Never claim arrival at a destination that lacks a checked return path.
+                    if (!CanTravel(candidate, returnPose, out why) &&
+                        !TryApproachRoute(candidate, returnPose, out _, out why))
+                    { blocker = "return corridor: " + why; continue; }
+                    if (CanTravel(origin, candidate, out why))
+                    {
+                        selectedRoute[0] = candidate;
+                        waypointCount = 1;
+                    }
+                    else if (TryApproachRoute(origin, candidate, out waypointCount, out why))
+                        Array.Copy(trialRoute, selectedRoute, waypointCount);
+                    else { blocker = "outbound corridor: " + why; continue; }
+                    goal = candidate;
+                    found = true;
+                    break;
+                }
+                if (!found) { Fail("No safe upright observation route to " + target.name + ": " + blocker + "."); yield break; }
+                if (!valid() || !workspace.IsCurrent || !BeginFlight())
+                { if (string.IsNullOrEmpty(lastError)) Fail("Observation flight authorization ended before launch."); yield break; }
+                // Preserve existing landing/recovery diagnostics without populating the
+                // native contact cache or marking a hand-contact approach successful.
+                approach = goal;
+                approachDeparture = origin;
+                approachedContact = null;
+                selectedApproach = true;
+                diagnosticStart = origin.Position;
+                diagnosticTarget = bounds.center;
+                diagnosticWaypointCount = waypointCount;
+                Array.Copy(selectedRoute, diagnosticRoute, waypointCount);
+                lastApproachReport = "Selected-object observation route: " + waypointCount + " swept waypoint(s), destination " + goal.Position.ToString("F3") + ".";
+                lastError = null;
+                Debug.Log("[Spark Flight] " + lastApproachReport, this);
+                yield return Follow(selectedRoute, waypointCount, valid, target, started, easeMotion: true);
+                if (!string.IsNullOrEmpty(lastError)) yield break;
+                if (!valid() || !workspace.IsCurrent || !airborne ||
+                    Vector3.Distance(transform.position, goal.Position) > .025f ||
+                    Quaternion.Angle(transform.rotation, goal.Rotation) > 2f ||
+                    Vector3.Distance(origin.Position, transform.position) < ObservationMinimumTravel - .005f)
+                { Fail("Selected-object flight arrival was not verified."); yield break; }
+                lastSucceeded = true;
+                Debug.Log("[Spark Flight] Selected-object arrival verified: " + target.name + " at " + transform.position.ToString("F3") + ".", this);
             }
-            yield return FlyToArmReach(target, shoulder, reach, valid, recoveryBlocker: ReturnBlocker, easeMotion: true);
-            manualAction = null;
+            finally
+            {
+                moving = false;
+                manualSelectionActive = false;
+                manualAction = null;
+            }
         }
 
         public bool RequestLanding(out string response)
