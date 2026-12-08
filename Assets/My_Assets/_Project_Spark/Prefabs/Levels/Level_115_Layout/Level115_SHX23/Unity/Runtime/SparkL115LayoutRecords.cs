@@ -76,14 +76,6 @@ namespace ProjectSpark.Level115
     }
 
     [DisallowMultipleComponent]
-    public sealed class SparkL115VisualOnly : MonoBehaviour
-    {
-        [TextArea(2, 4)] public string notice =
-            "VISUAL ONLY / NOT CERTIFIABLE. Artwork is not solder, copper connectivity, real cryptographic verification, or gameplay evidence.";
-        public bool IsAuthoritative => false;
-    }
-
-    [DisallowMultipleComponent]
     public sealed class SparkL115LayoutMarker : MonoBehaviour
     {
         public const int LevelNumber = 115;

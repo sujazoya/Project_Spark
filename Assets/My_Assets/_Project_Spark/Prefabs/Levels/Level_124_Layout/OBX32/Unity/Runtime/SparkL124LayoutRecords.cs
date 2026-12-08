@@ -73,14 +73,6 @@ namespace ProjectSpark.Level124
     }
 
     [DisallowMultipleComponent]
-    public sealed class SparkL124VisualOnly : MonoBehaviour
-    {
-        [TextArea(2, 4)] public string notice =
-            "VISUAL ONLY / NOT CERTIFIABLE. Artwork cannot prove spacecraft avionics and actuator electrical continuity or safety, or game objective completion.";
-        public bool IsAuthoritative => false;
-    }
-
-    [DisallowMultipleComponent]
     public sealed class SparkL124LayoutMarker : MonoBehaviour
     {
         public const int LevelNumber = 124;

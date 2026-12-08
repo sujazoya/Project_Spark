@@ -31,19 +31,24 @@ namespace ProjectSpark.SmartBuild
         }
         private static void Batch(Action action)
         {
-            int code = 1; try { action(); code = 0; } catch (Exception e) { Debug.LogError("[Spark V2] " + e); }
+            int code = 1; try { action(); code = 0; } catch (Exception e) { Debug.LogError("[Spark V3] " + e); }
             if (Application.isBatchMode) EditorApplication.Exit(code);
         }
         public static void BeginTests() => Batch(() => {
-            var dir = SessionPath(Arg("-sparkSession")); Directory.CreateDirectory(dir);
-            var settings = SmartBuild.Load();
             if (!Enum.TryParse<BuildMode>(Arg("-sparkMode"),true,out var mode) || !Enum.IsDefined(typeof(BuildMode),mode)) throw new ArgumentException("Invalid mode");
+            BeginTestSession(Arg("-sparkSession"), mode);
+        });
+        public static void BeginTestSession(string session, BuildMode mode)
+        {
+            var dir = SessionPath(session);
+            Directory.CreateDirectory(dir);
+            var settings = SmartBuild.Load();
             settings.mode = mode;
             var r = SmartBuild.Preflight(settings, false, false); r.result = r.HasErrors ? "TEST_BASELINE_BLOCKED" : "TEST_BASELINE_READY"; SmartBuild.WriteReport(r);
             if (r.HasErrors || string.IsNullOrEmpty(r.fingerprint)) throw new InvalidOperationException("Environment not ready for test certification: " + r.id);
             var path = Path.Combine(dir,"source.txt"); if (File.Exists(path)) throw new IOException("Session already exists.");
             File.WriteAllText(path,r.fingerprint);
-        });
+        }
         private static int Passed(string path)
         {
             var doc = new XmlDocument { XmlResolver = null };
@@ -53,15 +58,17 @@ namespace ProjectSpark.SmartBuild
             if (!int.TryParse(root.GetAttribute("passed"),out int passed) || passed <= 0 || !int.TryParse(root.GetAttribute("failed"),out int failed) || failed != 0) throw new InvalidDataException("No passing tests or failures present: " + path);
             return passed;
         }
-        public static void FinishTests() => Batch(() => {
-            string session = Arg("-sparkSession"), dir = SessionPath(session);
+        public static void FinishTests() => Batch(() => FinishTestSession(Arg("-sparkSession")));
+        public static void FinishTestSession(string session)
+        {
+            string dir = SessionPath(session);
             string before = File.ReadAllText(Path.Combine(dir,"source.txt")).Trim(), after = SmartBuild.Fingerprint();
             if (before != after) throw new InvalidOperationException("Project changed during tests. Run a new session.");
             string edit = Path.Combine(dir,"EditMode.xml"), play = Path.Combine(dir,"PlayMode.xml");
             var e = new TestEvidence { session = session, fingerprint = after, utc = DateTime.UtcNow.ToString("o"), editPassed = Passed(edit), playPassed = Passed(play), editSha = SmartBuild.HashFile(edit), playSha = SmartBuild.HashFile(play) };
             Directory.CreateDirectory(Path.GetDirectoryName(EvidencePath)); File.WriteAllText(EvidencePath,JsonUtility.ToJson(e,true));
-            Debug.Log("[Spark V2] Certified test evidence: " + e.editPassed + " EditMode / " + e.playPassed + " PlayMode tests passed.");
-        });
+            Debug.Log("[Spark V3] Certified test evidence: " + e.editPassed + " EditMode / " + e.playPassed + " PlayMode tests passed.");
+        }
         public static void CheckTests(BuildRecord r)
         {
             try {
@@ -72,14 +79,23 @@ namespace ProjectSpark.SmartBuild
                 r.Add("PASS","TEST_EVIDENCE",e.editPassed + " EditMode / " + e.playPassed + " PlayMode passed; " + e.utc); r.testSession = e.session;
             } catch (Exception ex) { r.Add("BLOCK","TEST_EVIDENCE",ex.Message,"Close Unity and run Tools/Run-Ultimate.ps1 -Action Certify. Requires actual project tests in both modes."); }
         }
-        private static void ScanTree(GameObject root, string path, string severity, BuildRecord report)
+        private static void AddAssetFinding(BuildRecord report, string severity, string code, string asset,
+            string scope, string detail, string action = null, string guid = null)
+        {
+            report.findings.Add(new Finding { severity = severity, code = code, asset = asset, scope = scope,
+                message = asset + ": " + detail, action = action, guid = guid });
+        }
+
+        private static void ScanTree(GameObject root, string path, string scope, BuildRecord report)
         {
             int scripts = 0, instances = 0, references = 0;
             foreach (var node in root.GetComponentsInChildren<Transform>(true))
             {
                 var owner = node.gameObject;
                 scripts += GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(owner);
-                if (PrefabUtility.IsAnyPrefabInstanceRoot(owner) && PrefabUtility.IsPrefabAssetMissing(owner)) instances++;
+                if (PrefabUtility.GetPrefabInstanceStatus(owner) == PrefabInstanceStatus.MissingAsset &&
+                    (!node.parent || PrefabUtility.GetPrefabInstanceStatus(node.parent.gameObject) != PrefabInstanceStatus.MissingAsset))
+                    instances++;
                 foreach (var component in owner.GetComponents<Component>())
                 {
                     if (!component || component is Transform) continue;
@@ -92,15 +108,16 @@ namespace ProjectSpark.SmartBuild
                     }
                 }
             }
-            if (scripts > 0) report.Add(severity, "MISSING_SCRIPT", $"{path}: {scripts}");
-            if (instances > 0) report.Add(severity, "MISSING_PREFAB_INSTANCE", $"{path}: {instances}");
-            if (references > 0) report.Add(severity, "BROKEN_SERIALIZED_OBJECT", $"{path}: {references}");
+            string severity = scope == "UNCLASSIFIED" ? "WARN" : "BLOCK";
+            if (scripts > 0) AddAssetFinding(report, severity, "MISSING_SCRIPT", path, scope, scripts.ToString());
+            if (instances > 0) AddAssetFinding(report, "BLOCK", "MISSING_PREFAB_INSTANCE", path, scope, instances.ToString());
+            if (references > 0) AddAssetFinding(report, severity, "BROKEN_SERIALIZED_OBJECT", path, scope, references.ToString());
         }
 
         private static readonly Regex SourcePrefab = new(@"^\s*m_SourcePrefab: \{fileID: -?\d+, guid: ([0-9a-f]{32}), type: \d+\}",
             RegexOptions.CultureInvariant);
 
-        private static bool ScanPrefabSources(string path, string severity, BuildRecord report, Dictionary<string, bool> known)
+        private static bool ScanPrefabSources(string path, string scope, BuildRecord report, Dictionary<string, bool> known)
         {
             var missing = new HashSet<string>(StringComparer.Ordinal);
             using var source = new StreamReader(path);
@@ -116,8 +133,8 @@ namespace ProjectSpark.SmartBuild
                 if (!resolves) missing.Add(guid);
             }
             foreach (var guid in missing.OrderBy(value => value, StringComparer.Ordinal))
-                report.Add(severity, "MISSING_PREFAB_GUID", path + " | GUID " + guid,
-                    "Restore the original asset and metadata or verify the source identity and all local IDs before remapping.");
+                AddAssetFinding(report, "BLOCK", "MISSING_PREFAB_GUID", path, scope, "GUID " + guid,
+                    "Restore the original asset and metadata or verify source identity and local IDs before remapping.", guid);
             return missing.Count > 0;
         }
 
@@ -126,7 +143,10 @@ namespace ProjectSpark.SmartBuild
             var roots = new HashSet<string>(record.scenes, StringComparer.Ordinal);
             foreach (var path in assets)
             {
-                if (path.StartsWith("Assets/StreamingAssets/", StringComparison.Ordinal)) continue;
+                if (path.StartsWith("Assets/StreamingAssets/", StringComparison.Ordinal) ||
+                    path.StartsWith("Assets/", StringComparison.Ordinal) &&
+                    !AssetDatabase.IsValidFolder(path) && !string.IsNullOrEmpty(AssetDatabase.GetImplicitAssetBundleName(path)))
+                    roots.Add(path);
                 if (path.Contains("/Resources/", StringComparison.Ordinal) && !path.Contains("/Editor/", StringComparison.Ordinal) &&
                     !AssetDatabase.IsValidFolder(path)) roots.Add(path);
                 if (!path.StartsWith("Assets/", StringComparison.Ordinal) || !path.EndsWith(".asset", StringComparison.Ordinal)) continue;
@@ -157,6 +177,7 @@ namespace ProjectSpark.SmartBuild
         {
             string[] assets = AssetDatabase.GetAllAssetPaths();
             var reachable = RuntimeDependencies(r, assets);
+            var sceneDependencies = new HashSet<string>(AssetDatabase.GetDependencies(r.scenes.ToArray(), true), StringComparer.Ordinal);
             var paths = new HashSet<string>(reachable, StringComparer.Ordinal);
             if (all) paths.UnionWith(assets.Where(path => path.StartsWith("Assets/", StringComparison.Ordinal)));
             var modelGuids = new Dictionary<string, bool>(StringComparer.Ordinal);
@@ -165,22 +186,22 @@ namespace ProjectSpark.SmartBuild
             try {
                 for(int i=0;i<sorted.Count;i++) {
                     var p=sorted[i]; if(!p.StartsWith("Assets/",StringComparison.Ordinal)) continue;
-                    string severity = reachable.Contains(p) ? "BLOCK" : "WARN";
-                    if(interactive && !Application.isBatchMode && i%50==0 && EditorUtility.DisplayCancelableProgressBar("Spark V2 deep audit",p,(float)i/Math.Max(1,sorted.Count))) { r.Add("BLOCK","AUDIT_CANCELLED","Deep audit cancelled."); return; }
+                    string scope = r.scenes.Contains(p) ? "ENABLED_SCENE" : sceneDependencies.Contains(p) ? "SCENE_DEPENDENCY" :
+                        reachable.Contains(p) ? "RUNTIME_CANDIDATE" : "UNCLASSIFIED";
+                    if(interactive && !Application.isBatchMode && i%50==0 && EditorUtility.DisplayCancelableProgressBar("Spark V3 deep audit",p,(float)i/Math.Max(1,sorted.Count))) { r.Add("BLOCK","AUDIT_CANCELLED","Deep audit cancelled."); return; }
                     string full=Path.Combine(SmartBuild.Root,p); if(File.Exists(full)) files.Add(new SizeEntry{path=p,bytes=new FileInfo(full).Length});
                     if(AssetImporter.GetAtPath(p) is TextureImporter tex) { textureCount++; var android=tex.GetPlatformTextureSettings("Android"); int size=android.overridden?android.maxTextureSize:tex.maxTextureSize; if(size>2048) largeTextures++; if(tex.isReadable) readable++; }
                     if(p.EndsWith(".prefab",StringComparison.OrdinalIgnoreCase)) {
                         prefabCount++;
-                        ScanPrefabSources(p, severity, r, modelGuids);
-                        var root=AssetDatabase.LoadAssetAtPath<GameObject>(p); if(root==null) { r.Add(severity,"PREFAB_LOAD",p); continue; }
-                        ScanTree(root, p, severity, r);
+                        ScanPrefabSources(p, scope, r, modelGuids);
+                        var root=AssetDatabase.LoadAssetAtPath<GameObject>(p);
+                        if(root==null) { AddAssetFinding(r, "BLOCK", "PREFAB_LOAD", p, scope, "Unity could not load the prefab."); continue; }
+                        ScanTree(root, p, scope, r);
                     }
                     if(p.EndsWith(".unity",StringComparison.OrdinalIgnoreCase)) {
                         sceneCount++;
-                        if (ScanPrefabSources(p, severity, r, modelGuids)) continue;
-                        Scene scene=default; try { scene=EditorSceneManager.OpenPreviewScene(p); if(!scene.IsValid()) throw new IOException("Invalid preview scene"); foreach(var root in scene.GetRootGameObjects()) ScanTree(root, p, severity, r); }
-                        catch(Exception ex) { r.Add(severity,"SCENE_AUDIT_FAILED",p+": "+ex.Message); }
-                        finally { if(scene.IsValid()) EditorSceneManager.ClosePreviewScene(scene); }
+                        ScanPrefabSources(p, scope, r, modelGuids);
+                        ScanScene(p, scope, r);
                     }
                 }
                 files.Sort((a,b)=>b.bytes.CompareTo(a.bytes)); if(files.Count>50) files.RemoveRange(50,files.Count-50); r.largeSourceAssets=files;
@@ -188,6 +209,32 @@ namespace ProjectSpark.SmartBuild
                     "Confirmed runtime roots: enabled scenes, Resources and Addressables. Other inspected assets have unconfirmed runtime reachability. Review those findings before discarding content.");
                 r.Add("INFO","OPTIMIZATION",largeTextures+" textures with max size >2048; "+readable+" readable textures.","Review Android overrides and CPU readability needs. No automatic quality reduction. Source file sizes are not runtime memory or installed size.");
             } finally { if(interactive && !Application.isBatchMode) EditorUtility.ClearProgressBar(); }
+        }
+
+        private static void ScanScene(string path, string scope, BuildRecord report)
+        {
+            Scene preview = default;
+            var errors = new HashSet<string>(StringComparer.Ordinal);
+            void RecordLoadError(string message, string stack, LogType type)
+            {
+                if (type is LogType.Error or LogType.Exception or LogType.Assert ||
+                    message.IndexOf("Missing Prefab", StringComparison.OrdinalIgnoreCase) >= 0)
+                    errors.Add(message);
+            }
+
+            try
+            {
+                Application.logMessageReceived += RecordLoadError;
+                try { preview = EditorSceneManager.OpenPreviewScene(path); }
+                finally { Application.logMessageReceived -= RecordLoadError; }
+                if (!preview.IsValid()) throw new IOException("Invalid preview scene");
+                foreach (var root in preview.GetRootGameObjects()) ScanTree(root, path, scope, report);
+            }
+            catch (Exception error) { AddAssetFinding(report, "BLOCK", "SCENE_AUDIT_FAILED", path, scope, error.Message); }
+            finally { if (preview.IsValid()) EditorSceneManager.ClosePreviewScene(preview); }
+
+            foreach (string error in errors.OrderBy(message => message, StringComparer.Ordinal))
+                AddAssetFinding(report, "BLOCK", "SCENE_LOAD_ERROR", path, scope, error);
         }
         public static void CapturePacked(BuildReport report, BuildRecord r)
         {

@@ -1,0 +1,174 @@
+THERMAL ENDURANCE / TRX17-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Saved MainMenu resolves for checkpoint-safe testing.
+PASS Campaign and native Wire tool resolve.
+PASS Campaign progression service is bound.
+PASS Thermal Endurance is accessible through the isolated campaign progression state.
+PASS MainMenu loads the authored Thermal Endurance definition through the campaign manager.
+PASS Spark Live context resolves the authored Level 109 workbench.
+PASS Campaign starts at 0/6 with the board empty and W165 open.
+PASS Serialized board has 328 route endpoints, ten layers and 54 native via barrels.
+PASS W165 maps to the intended U18 and U19 terminals.
+PASS Board art fits 10.13 × 7.43 on the 15.79 × 8.54 table.
+PASS Authored footprint markings are visible at the original placements.
+PASS The graphite board uses the current TRX-17 base and normal maps.
+INFO Background fixture skipped screenshot Level109Opening.
+PASS Wrong component is rejected.
+PASS Wrong orientation and incomplete placement cannot be soldered.
+PASS Fit part is available.
+PASS Fit preview leaves the solder contact open.
+PASS Precision solder is blocked before contact inspection.
+PASS Inspect contacts is available.
+PASS Solder is available.
+PASS Assembly controls close a real contact.
+PASS Reload Thermal Endurance for checkpoint verification.
+PASS Resume is available.
+PASS Resume restores the solder contact with power isolated and training cleared.
+PASS All electronic parts alone cannot satisfy the assembly objective.
+PASS CPU heatsink is available.
+PASS The physical heatsink installs separately from the board components.
+PASS VRM spreader is available.
+PASS Both source cooling assemblies mount at their original locations.
+PASS Manager objective 1/6.
+PASS Wrong-layer copper and via actions are blocked.
+PASS An open barrel blocks its required copper.
+PASS Native Wire tool connects the exact pair of highlighted pads.
+INFO Background fixture skipped screenshot Level109Copper.
+PASS An assembled 164-route network still requires W165.
+PASS W165 connected through the native circuit graph.
+PASS Manager objective 2/6.
+PASS All seven native training continuity branches conduct.
+PASS Unpowered calibration and endurance are blocked.
+PASS Enable isolated bench power.
+PASS Hot cooling service and uncalibrated endurance are blocked.
+PASS Start a fresh cold-idle fan and sensor calibration.
+PASS Manager objective 3/6.
+PASS Cold-idle CPU and heatsink samples are distinct and the fan response is solved.
+PASS Start the fixed-step workload and thermal cycle.
+Run 1 · CPU peak 52.7 °C · TIM Δ 10.6 °C
+Phase 3 Δ 0.0 °C · 0/49,152 observed bit errors
+Warm opens 0, cool recoveries 0, warm/cold errors 0/0. Phase loss ratio 1.00.
+PASS Manager objective 4/6.
+PASS A 48-second cold/warm cycle verifies thermal response and 49,152 memory bits.
+PASS Fault trial is available.
+PASS Fault injection revokes earlier data and blocks diagnosis without measurement.
+PASS Start a fresh cold-idle fan and sensor calibration.
+PASS Start the fixed-step workload and thermal cycle.
+Run 2 · CPU peak 53.5 °C · TIM Δ 11.0 °C
+Phase 3 Δ 6.3 °C · 0/49,152 observed bit errors
+Warm opens 0, cool recoveries 0, warm/cold errors 0/0. Phase loss ratio 9.08.
+PASS The fault prevents current endurance qualification.
+PASS Q05 adds native phase 3 loss and heat under equivalent loads.
+PASS Locate fault is available.
+PASS The measured fault is localized and energized rework is rejected.
+INFO Background fixture skipped screenshot Level109Fault1.
+PASS Bench power is available.
+PASS Selecting the wrong component cannot clear the fault.
+PASS Apply rework is available.
+PASS Enable isolated bench power.
+PASS Start a fresh cold-idle fan and sensor calibration.
+PASS Start the fixed-step workload and thermal cycle.
+Run 3 · CPU peak 53.0 °C · TIM Δ 10.8 °C
+Phase 3 Δ 0.0 °C · 0/49,152 observed bit errors
+Warm opens 0, cool recoveries 0, warm/cold errors 0/0. Phase loss ratio 1.00.
+PASS The same fresh endurance test passes after the targeted repair.
+PASS Fault trial is available.
+PASS Fault injection revokes earlier data and blocks diagnosis without measurement.
+PASS Start a fresh cold-idle fan and sensor calibration.
+PASS Start the fixed-step workload and thermal cycle.
+Run 4 · CPU peak 61.9 °C · TIM Δ 23.4 °C
+Phase 3 Δ 0.0 °C · 0/49,152 observed bit errors
+Warm opens 0, cool recoveries 0, warm/cold errors 0/0. Phase loss ratio 1.00.
+PASS The fault prevents current endurance qualification.
+PASS With the heatsink mounted, its defective interface produces excess junction-to-sink delta.
+PASS Locate fault is available.
+PASS The measured fault is localized and energized rework is rejected.
+INFO Background fixture skipped screenshot Level109Fault2.
+PASS Bench power is available.
+PASS Selecting the wrong component cannot clear the fault.
+PASS TIM service requires physical heatsink removal.
+PASS CPU heatsink is available.
+PASS The heatsink is removable, and the open cooling mount blocks bench power.
+PASS Apply rework is available.
+PASS CPU heatsink is available.
+PASS Renewed TIM and retention require remounting the original heatsink.
+PASS Enable isolated bench power.
+PASS Start a fresh cold-idle fan and sensor calibration.
+PASS Start the fixed-step workload and thermal cycle.
+Run 5 · CPU peak 53.2 °C · TIM Δ 10.9 °C
+Phase 3 Δ 0.0 °C · 0/49,152 observed bit errors
+Warm opens 0, cool recoveries 0, warm/cold errors 0/0. Phase loss ratio 1.00.
+PASS The same fresh endurance test passes after the targeted repair.
+PASS Fault trial is available.
+PASS Fault injection revokes earlier data and blocks diagnosis without measurement.
+PASS Start a fresh cold-idle fan and sensor calibration.
+PASS Start the fixed-step workload and thermal cycle.
+Run 6 · CPU peak 53.4 °C · TIM Δ 10.9 °C
+Phase 3 Δ 0.0 °C · 279/49,152 observed bit errors
+Warm opens 2, cool recoveries 2, warm/cold errors 228/0. Phase loss ratio 1.00.
+PASS The fault prevents current endurance qualification.
+PASS U3 loses its actual receive path across repeat warm cycles and recovers in cold samples while DDR remains powered.
+PASS Locate fault is available.
+PASS The measured fault is localized and energized rework is rejected.
+INFO Background fixture skipped screenshot Level109Fault3.
+PASS Bench power is available.
+PASS Selecting the wrong component cannot clear the fault.
+PASS Apply rework is available.
+PASS Bench power is locked out during U3 BGA rework.
+PASS Enable isolated bench power.
+PASS Start a fresh cold-idle fan and sensor calibration.
+PASS Start the fixed-step workload and thermal cycle.
+Run 7 · CPU peak 52.7 °C · TIM Δ 10.7 °C
+Phase 3 Δ 0.0 °C · 0/49,152 observed bit errors
+Warm opens 0, cool recoveries 0, warm/cold errors 0/0. Phase loss ratio 1.00.
+PASS The same fresh endurance test passes after the targeted repair.
+PASS Manager objective 5/6.
+PASS Open W165 is available.
+PASS W165 physically opens, U19 inhibits peak operation, and independent diagnostics stay powered.
+PASS Restore W165 is available.
+PASS W165 reconnection alone cannot reset the latch.
+PASS Start a fresh cold-idle fan and sensor calibration.
+PASS Start the fixed-step workload and thermal cycle.
+Run 8 · CPU peak 52.9 °C · TIM Δ 10.8 °C
+Phase 3 Δ 0.0 °C · 0/49,152 observed bit errors
+Warm opens 0, cool recoveries 0, warm/cold errors 0/0. Phase loss ratio 1.00.
+PASS Fresh pre-reset qualification alone keeps the protected relay open.
+PASS Reset safety is available.
+PASS Explicit reset requires another new cooling and endurance result.
+PASS Start a fresh cold-idle fan and sensor calibration.
+PASS Start the fixed-step workload and thermal cycle.
+Run 9 · CPU peak 52.9 °C · TIM Δ 10.8 °C
+Phase 3 Δ 0.0 °C · 0/49,152 observed bit errors
+Warm opens 0, cool recoveries 0, warm/cold errors 0/0. Phase loss ratio 1.00.
+PASS Manager objective 6/6.
+PASS Post-reset evidence restores the native protected peak relay.
+PASS Board overview is available.
+PASS The sampled thermal traces render.
+INFO Background fixture skipped screenshot Level109Complete.
+PASS Thermal camera is available.
+PASS Thermal camera displays measured locations on the board.
+INFO Background fixture skipped screenshot Level109Thermal.
+PASS Layer view is available.
+INFO Background fixture skipped screenshot Level109LayerView.
+PASS Topology overlays isolate layer 01 without changing the solved level.
+PASS Next layer is available.
+PASS Topology overlays isolate layer 02 without changing the solved level.
+PASS Next layer is available.
+PASS Topology overlays isolate layer 03 without changing the solved level.
+PASS Next layer is available.
+PASS Topology overlays isolate layer 04 without changing the solved level.
+PASS Next layer is available.
+PASS Topology overlays isolate layer 05 without changing the solved level.
+PASS Next layer is available.
+PASS Topology overlays isolate layer 06 without changing the solved level.
+PASS Next layer is available.
+PASS Topology overlays isolate layer 07 without changing the solved level.
+PASS Next layer is available.
+PASS Topology overlays isolate layer 08 without changing the solved level.
+PASS Next layer is available.
+PASS Topology overlays isolate layer 09 without changing the solved level.
+PASS Next layer is available.
+PASS Topology overlays isolate layer 10 without changing the solved level.
+PASS Completing Level 109 permits the transition to Level 110 through campaign progression.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

@@ -49,7 +49,7 @@ namespace ProjectSpark.SmartBuild
             var title = new GUIStyle(EditorStyles.boldLabel) { fontSize = 21, normal = { textColor = Color.white } };
             var sub = new GUIStyle(EditorStyles.label) { normal = { textColor = Cyan } };
             GUI.Label(new Rect(header.x+14,header.y+10,header.width-28,29), "SPARK  /  SMART BUILD", title);
-            GUI.Label(new Rect(header.x+14,header.y+42,header.width-28,20), "ANDROID COMMAND CENTER  •  V2.0 ULTIMATE  •  UNITY " + Application.unityVersion, sub);
+            GUI.Label(new Rect(header.x+14,header.y+42,header.width-28,20), "ANDROID COMMAND CENTER  •  V3.0 RECOVERY  •  UNITY " + Application.unityVersion, sub);
             scroll = EditorGUILayout.BeginScrollView(scroll);
             EditorGUILayout.LabelField("Active target", EditorUserBuildSettings.activeBuildTarget.ToString());
             EditorGUILayout.LabelField("Compilation", CompileWatch.State + " / " + CompileWatch.Errors + " errors");
@@ -73,7 +73,7 @@ namespace ProjectSpark.SmartBuild
                 settings.mode = (BuildMode)EditorGUILayout.EnumPopup("Pipeline", settings.mode);
                 settings.cleanBuild = EditorGUILayout.ToggleLeft("Clean build cache (slower; for confirmed cache issues)", settings.cleanBuild);
                 settings.strictWarnings = EditorGUILayout.ToggleLeft("Strict policy (block preflight warnings and enable Unity StrictMode)", settings.strictWarnings);
-                settings.auditAllAssets = EditorGUILayout.ToggleLeft("Deep audit all project assets (may be slow)", settings.auditAllAssets);
+                settings.auditAllAssets = EditorGUILayout.ToggleLeft("Include all assets in investigation audits (always included for builds)", settings.auditAllAssets);
                 settings.autoCacheRetry = EditorGUILayout.ToggleLeft("Allow one clean-cache retry for explicit corruption signatures", settings.autoCacheRetry);
                 settings.checkMissingScripts = EditorGUILayout.ToggleLeft("Fail on missing scripts detected in processed build scenes", settings.checkMissingScripts);
                 if (EditorGUI.EndChangeCheck()) SmartBuild.Save(settings);
@@ -144,7 +144,15 @@ namespace ProjectSpark.SmartBuild
                 showMessages = EditorGUILayout.Foldout(showMessages, "Build messages (first 2000 stored)");
                 if (showMessages) foreach (var msg in record.messages) EditorGUILayout.LabelField(msg, EditorStyles.wordWrappedLabel);
             }
-            Section("06  /  OFFLINE ERROR ANALYZER");
+            Section("06  /  ASSET RECOVERY");
+            EditorGUILayout.HelpBox("Close Unity and run Tools/Run-Ultimate.ps1 with Investigate to locate missing identities. Heal restores exact original prefab and metadata pairs from a trusted backup.", MessageType.Info);
+            ActionButton("Open recovery reports", () =>
+            {
+                var directory = Path.Combine(SmartBuild.OutputRoot, "Recovery");
+                Directory.CreateDirectory(directory);
+                EditorUtility.RevealInFinder(directory);
+            });
+            Section("07  /  OFFLINE ERROR ANALYZER");
             EditorGUILayout.LabelField("Paste the first error or a log excerpt (no network requests).", EditorStyles.wordWrappedLabel);
             diagnostic = EditorGUILayout.TextArea(diagnostic, GUILayout.MinHeight(70));
             ActionButton("Analyze pasted error", () => { status = SmartBuild.Diagnose(diagnostic); });

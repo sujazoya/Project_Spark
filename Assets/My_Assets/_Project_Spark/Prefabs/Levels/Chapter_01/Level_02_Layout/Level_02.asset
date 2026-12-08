@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level_02
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.SparkLevelDefinition
   levelId: LEVEL_02
-  displayName: LIGHT THE BULB
+  displayName: Use of Register
   description: POWER SSUPPLY POSETIVE TO LED ANODE. AND POWER SUPPLY NEGATIVE TO
     LED CATHHODE. LIGHT SHOULD BE ON
   completionMode: 0
@@ -47,7 +47,15 @@ MonoBehaviour:
     requireElectricalEnabled: 1
     requireConduction: 0
     inverted: 0
+    useMaximumVoltage: 0
+    maximumVoltage: 0
+    useMaximumCurrent: 0
+    maximumCurrent: 0
+    useMaximumPower: 0
+    maximumPower: 0
   failureMode: 1
+  requiredHealthyResistorIds: []
+  requireHealthyInstalledResistors: 0
   successOutputIds: []
   failureOutputIds: []
   unlockNextLevelOnCompletion: 1

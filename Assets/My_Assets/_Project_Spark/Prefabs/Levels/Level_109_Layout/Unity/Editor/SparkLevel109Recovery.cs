@@ -59,13 +59,21 @@ namespace ProjectSpark.EditorTools.ThermalEndurance
             {
                 if (operation == "audit") RunSmartAudit();
                 else if (operation == "recover") Run();
+                else if (operation == "verify")
+                {
+                    var inputs = JsonUtility.FromJson<Inputs>(File.ReadAllText(Folder + "/Model_Recovery_Inputs.json"));
+                    Require(inputs?.models?.Length == 161, "The original recovered model manifest is required.");
+                    ValidateScene(inputs);
+                    AuditCampaign();
+                    SparkAutoDrawEditModeTests.VerifyInOpenEditor(Folder);
+                }
                 else if (operation == "edit-tests")
                 {
                     Require(Enumerable.Range(0, SceneManager.sceneCount).All(index => !SceneManager.GetSceneAt(index).isDirty),
                         "The Unity Test Runner can save dirty scenes before testing. Use a clean Editor session to preserve the current scene edits.");
                     SparkAutoDrawEditModeTests.RunEditMode();
                 }
-                else throw new InvalidDataException("Expected a recover, audit or edit-tests request.");
+                else throw new InvalidDataException("Expected a recover, audit, verify or edit-tests request.");
             }
             catch (Exception failure)
             {

@@ -1,8 +1,9 @@
-// Project Spark Smart Build 2.0 - Unity 6.3, Editor only.
+// Project Spark Smart Build 3.0 - Unity 6.3, Editor only.
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
@@ -18,10 +19,11 @@ using UnityEngine.SceneManagement;
 namespace ProjectSpark.SmartBuild
 {
     public enum BuildMode { DevelopmentAPK, ReleaseAPK, ReleaseAAB }
-    [Serializable] public sealed class Finding { public string severity, code, message, action; }
+    [Serializable] public sealed class Finding { public string severity, code, message, action, scope, asset, guid; }
     [Serializable] public sealed class BuildRecord
     {
         public string id, utc, mode, result, unity, version, output, fingerprint, sha256, diagnosis;
+        public int auditProtocol;
         public string abilityEvidence, finalEvidence, abilityUtc, finalUtc;
         public int versionCode, errors, warnings;
         public string testSession;
@@ -168,6 +170,8 @@ namespace ProjectSpark.SmartBuild
         {
             string path = ToolPath(property, bundled);
             bool ok = Directory.Exists(path) && (string.IsNullOrEmpty(marker) || File.Exists(Path.Combine(path, marker)) || Directory.Exists(Path.Combine(path, marker)));
+            if (!ok && label == "Gradle" && Directory.Exists(Path.Combine(path, "lib")))
+                ok = Directory.EnumerateFiles(Path.Combine(path, "lib"), "gradle-launcher-*.jar").Any();
             r.Add(ok ? "PASS" : "WARN", "TOOL_" + label, label + ": " + path, ok ? "" : "Check Unity Hub Android modules and Preferences > External Tools. Path discovery is best-effort.");
         }
         public static BuildRecord Preflight(LocalSettings settings, bool includeGate = true, bool deep = true)
@@ -188,7 +192,15 @@ namespace ProjectSpark.SmartBuild
                 else r.scenes.Add(s.path);
             }
             if (r.scenes.Count == 0) r.Add("BLOCK", "NO_SCENES", "No enabled build scenes.", "Configure the authoritative scene list in File > Build Profiles.");
-            else { r.Add("PASS", "SCENES", r.scenes.Count + " enabled scenes; startup: " + r.scenes[0]); if (!Path.GetFileNameWithoutExtension(r.scenes[0]).Equals("MainMenu", StringComparison.OrdinalIgnoreCase)) r.Add("WARN", "STARTUP", "First scene is not named MainMenu.", "Verify intended startup scene. No automatic reordering."); }
+            else
+            {
+                r.Add("PASS", "SCENES", r.scenes.Count + " enabled scenes; startup: " + r.scenes[0]);
+                bool startsAtMainMenu = Path.GetFileNameWithoutExtension(r.scenes[0]).Equals("MainMenu", StringComparison.OrdinalIgnoreCase);
+                bool usesBootstrap = Path.GetFileNameWithoutExtension(r.scenes[0]).Equals("Bootstrap", StringComparison.OrdinalIgnoreCase) &&
+                    r.scenes.Count > 1 && Path.GetFileNameWithoutExtension(r.scenes[1]).Equals("MainMenu", StringComparison.OrdinalIgnoreCase);
+                if (!startsAtMainMenu && !usesBootstrap)
+                    r.Add("WARN", "STARTUP", "The enabled scene order uses a custom startup.", "Verify the startup and intended scene transition in Play Mode.");
+            }
             if (CompileWatch.Errors > 0 || CompileWatch.State == "Failed" || CompileWatch.State == "Running") r.Add("BLOCK", "COMPILER", CompileWatch.Errors + " observed compilation errors.", "Repair Console errors and request recompilation.");
             else r.Add(CompileWatch.State == "Passed" ? "PASS" : "WARN", "COMPILER", "Compilation watch: " + CompileWatch.State, "Request script compilation for fresh evidence if needed.");
             CheckTool(r, "SDK", "sdkRootPath", "SDK", "platform-tools"); CheckTool(r, "JDK", "jdkRootPath", "OpenJDK", "bin");
@@ -206,7 +218,7 @@ namespace ProjectSpark.SmartBuild
             if (PlayerSettings.Android.bundleVersionCode < 1) r.Add("BLOCK", "VERSION", "Android version code must be positive.");
             if (settings.mode != BuildMode.ReleaseAAB && PlayerSettings.Android.buildApkPerCpuArchitecture) r.Add("BLOCK", "SPLIT_APK", "Split APK per architecture is enabled.", "Disable split APKs for this single-artifact pipeline.");
             ScanAssets(r);
-            if (deep && !Busy && !DirtyScenes() && r.scenes.Count > 0) { try { SmartBuildAdvanced.Audit(r, settings.auditAllAssets); } catch (Exception ex) { r.Add("BLOCK", "DEEP_AUDIT_FAILED", ex.Message); } }
+            if (deep && !Busy && !DirtyScenes() && r.scenes.Count > 0) { try { SmartBuildAdvanced.Audit(r, includeGate || settings.auditAllAssets); } catch (Exception ex) { r.Add("BLOCK", "DEEP_AUDIT_FAILED", ex.Message); } }
             if (!Busy && !DirtyScenes())
             {
                 try { r.fingerprint = Fingerprint(); } catch (Exception ex) { r.Add("BLOCK", "FINGERPRINT", ex.Message, "Check file access and wait for asset changes to settle."); }

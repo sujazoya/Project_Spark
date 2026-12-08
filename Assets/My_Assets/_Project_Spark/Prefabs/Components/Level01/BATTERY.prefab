@@ -122,12 +122,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 911510254526389409}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70627365a703a2b4599b73d5dd5700e4, type: 3}
+  m_Script: {fileID: 11500000, guid: 762878f80e44dc34aa104297c8035f4a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Electronics.Pin
-  connectorType: 1
-  allowMultipleConnections: 1
-  connectionPoint: {fileID: 8511389640015949274}
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.SparkTerminal
+  owner: {fileID: 8036385521727692049}
+  kind: 1
+  polarity: 1
+  acceptsInput: 1
+  providesOutput: 1
+  connectionKind: 0
+  maxConnections: 2147483647
 --- !u!1 &4555367706285326280
 GameObject:
   m_ObjectHideFlags: 0
@@ -250,12 +254,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 4555367706285326280}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70627365a703a2b4599b73d5dd5700e4, type: 3}
+  m_Script: {fileID: 11500000, guid: 762878f80e44dc34aa104297c8035f4a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.Wiring.WireConnector
-  connectorType: 2
-  allowMultipleConnections: 1
-  connectionPoint: {fileID: 1071073900062769932}
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.SparkTerminal
+  owner: {fileID: 8036385521727692049}
+  kind: 2
+  polarity: 2
+  acceptsInput: 1
+  providesOutput: 1
+  connectionKind: 0
+  maxConnections: 2147483647
 --- !u!1 &7290443591876957009
 GameObject:
   m_ObjectHideFlags: 0
@@ -425,18 +433,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 4394618107515876301}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 663b2c10558559c49980d37d86d2804e, type: 3}
+  m_Script: {fileID: 11500000, guid: 72f2428e53391414c8d5856d37e6cfca, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.Electronics.BatteryComponent
-  componentId: 
-  componentType: 0
-  pins: []
-  Prefab: {fileID: 0}
-  Icon: {fileID: 0}
-  DefaultVoltage: 0
-  DefaultResistance: 0
-  MaxCurrent: 0
-  voltage: 9
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.SparkBattery
+  objectId: legacy_level01_battery
+  displayName: Battery
+  interactionsEnabled: 1
+  componentFamily: Battery
+  electricalModelId: battery
+  electricalEnabled: 1
+  positiveTerminal: {fileID: 6947240659491992389}
+  negativeTerminal: {fileID: 1420884911316233213}
+  nominalVoltage: 9
+  internalResistance: 0.000001
+  outputEnabled: 1
 --- !u!114 &6293860645566173968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -465,4 +475,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.Flashlight.BatteryInteractable
   interactable: 1
-  compartment: {fileID: 0}

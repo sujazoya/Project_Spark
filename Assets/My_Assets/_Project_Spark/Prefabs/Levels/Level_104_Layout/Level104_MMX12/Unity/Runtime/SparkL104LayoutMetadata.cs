@@ -100,10 +100,4 @@ namespace ProjectSpark.Level104.AutoLayout
         public bool completed = false;
     }
 
-    [DisallowMultipleComponent]
-    public sealed class SparkL104VisualReference : MonoBehaviour
-    {
-        public bool visualOnly = true;
-        public bool participatesInGameplay = false;
-    }
 }

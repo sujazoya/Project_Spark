@@ -8,6 +8,7 @@ using ProjectSpark.Gameplay.ThermalEndurance;
 using ProjectSpark.SparkV5.Pro;
 using SparkLevel109Process = ProjectSpark.Gameplay.ThermalEndurance.SparkLevel109Process;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -36,12 +37,22 @@ namespace ProjectSpark.EditorTools.ThermalEndurance
         {
             if (!File.Exists(Request) || EditorApplication.isPlayingOrWillChangePlaymode ||
                 EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+            bool useSavedMainMenu = File.ReadAllText(Request).Trim() == "saved-main-menu";
             File.Delete(Request);
             File.WriteAllText(Report, "THERMAL ENDURANCE / TRX17-EDU-1\n");
             try
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<SparkLevelLayout>(SparkLevel109Builder.Prefab);
                 Check(prefab && prefab.LevelDefinition && prefab.SceneBindings, "Serialized campaign prefab resolves.");
+                if (useSavedMainMenu)
+                {
+                    var startScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(SparkLevel109Builder.Scene);
+                    Check(startScene, "Saved MainMenu resolves for checkpoint-safe testing.");
+                    SessionState.SetString(Session + ".previousStart", AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene) ?? "");
+                    SessionState.SetBool(Session + ".restoreStart", true);
+                    SessionState.SetBool(Session + ".background", true);
+                    EditorSceneManager.playModeStartScene = startScene;
+                }
                 SessionState.SetBool(Session, true);
                 EditorApplication.EnterPlaymode();
             }
@@ -54,6 +65,14 @@ namespace ProjectSpark.EditorTools.ThermalEndurance
             if (state == PlayModeStateChange.EnteredEditMode)
             {
                 SessionState.EraseBool(Session);
+                SessionState.EraseBool(Session + ".background");
+                if (SessionState.GetBool(Session + ".restoreStart", false))
+                {
+                    EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(
+                        SessionState.GetString(Session + ".previousStart", ""));
+                    SessionState.EraseString(Session + ".previousStart");
+                    SessionState.EraseBool(Session + ".restoreStart");
+                }
                 if (SessionState.GetBool(Session + ".checkpointCaptured", false))
                 {
                     if (SessionState.GetBool(Session + ".hadCheckpoint", false))
@@ -86,6 +105,31 @@ namespace ProjectSpark.EditorTools.ThermalEndurance
                 Application.runInBackground = background;
                 Debug.unityLogger.filterLogType = filter;
                 EditorApplication.ExitPlaymode();
+            }
+        }
+
+        internal static async Task VerifyFromTestRunner()
+        {
+            const string key = SparkLevel109Process.CheckpointKey;
+            bool hadCheckpoint = PlayerPrefs.HasKey(key);
+            string checkpoint = PlayerPrefs.GetString(key);
+            bool background = Application.runInBackground;
+            Application.runInBackground = true;
+            SessionState.SetBool(Session + ".background", true);
+            PlayerPrefs.DeleteKey(key);
+            File.WriteAllText(Report, "THERMAL ENDURANCE / UNITY TEST RUNNER\n");
+            try
+            {
+                await Run();
+                Log("COMPLETE. Live LevelGamePlayManager evaluated all six objectives.");
+            }
+            finally
+            {
+                if (hadCheckpoint) PlayerPrefs.SetString(key, checkpoint);
+                else PlayerPrefs.DeleteKey(key);
+                PlayerPrefs.Save();
+                Application.runInBackground = background;
+                SessionState.EraseBool(Session + ".background");
             }
         }
 
@@ -344,6 +388,11 @@ namespace ProjectSpark.EditorTools.ThermalEndurance
 
         private static async Task Screenshot(string name)
         {
+            if (SessionState.GetBool(Session + ".background", false))
+            {
+                Log("INFO Background fixture skipped screenshot " + name + ".");
+                return;
+            }
             string path = Path.GetFullPath("Logs/" + name + ".png");
             File.Delete(path);
             ScreenCapture.CaptureScreenshot(path);
