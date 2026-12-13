@@ -6,9 +6,8 @@ namespace ProjectSpark.GlobalServices.NativeIdentity
     {
         public static bool StagingAllowed(bool developmentAndroid, bool adapterCompiled, bool approved, bool staging, bool identityLive, string package, string expectedPackage, string expectedProject)
         {
-            return developmentAndroid && adapterCompiled && approved && staging && identityLive &&
-                package == AbsoluteV13.SparkV13RemoteClient.StagingPackage && package == expectedPackage &&
-                expectedProject == "project-spark-v13-staging";
+            return adapterCompiled && identityLive && Identity.SparkIdentityRules.CanUseCloud(
+                approved, developmentAndroid, staging, expectedPackage, package, expectedProject);
         }
         public static bool Allows(IdentityAction action, bool gate, bool busy, bool ready, bool signed, bool anonymous, bool platformEnabled, bool platformSigned, bool confirmed)
         {

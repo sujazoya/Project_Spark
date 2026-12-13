@@ -36,13 +36,13 @@ namespace ProjectSpark.GlobalServices.GuardianV105
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
         internal static void PrepareStagingProvider()
         {
-            if (factoryPrepared || !Debug.isDebugBuild || Application.identifier != GuardianV105Policy.StagingPackage) return;
+            if (factoryPrepared) return;
             var core=Resources.Load<SparkGlobalServicesSettings>("SparkGlobalServicesSettings");
             var config=Resources.Load<SparkIdentitySettings>("SparkIdentitySettings");
-            if (!core || core.environment != SparkEnvironment.Staging ||
-                core.ModeFor(ServiceId.Integrity) != ServiceMode.Live ||
-                !config || !config.enableStagingAndroid || config.expectedPackage != GuardianV105Policy.StagingPackage ||
-                config.expectedFirebaseProject != GuardianV105Policy.StagingFirebaseProject) return;
+            if (!core || !config || core.ModeFor(ServiceId.Integrity) != ServiceMode.Live ||
+                !SparkIdentityRules.CanUseCloud(config.enableStagingAndroid, Debug.isDebugBuild && Application.platform == RuntimePlatform.Android,
+                    core.environment == SparkEnvironment.Staging && core.ModeFor(ServiceId.Identity) == ServiceMode.Live,
+                    config.expectedPackage, Application.identifier, config.expectedFirebaseProject)) return;
             try
             {
                 FirebaseAppCheck.SetAppCheckProviderFactory(PlayIntegrityProviderFactory.Instance);

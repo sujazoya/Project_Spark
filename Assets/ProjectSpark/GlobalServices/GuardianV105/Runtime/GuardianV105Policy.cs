@@ -4,8 +4,8 @@ namespace ProjectSpark.GlobalServices.GuardianV105
     public static class GuardianV105Policy
     {
         public const string Package = "com.sarabix.spark";
-        public const string StagingPackage = ProjectSpark.AbsoluteV13.SparkV13RemoteClient.StagingPackage;
-        internal const string StagingFirebaseProject = "project-spark-v13-staging";
+        public const string StagingPackage = Identity.SparkIdentityRules.StagingPackage;
+        internal const string StagingFirebaseProject = Identity.SparkIdentityRules.StagingProject;
         public static bool ValidEndpoint(string value)
         {
             return Uri.TryCreate(value, UriKind.Absolute, out var u) && u.Scheme == "https" &&
@@ -13,7 +13,7 @@ namespace ProjectSpark.GlobalServices.GuardianV105
                 u.Query.Length == 0 && u.Fragment.Length == 0 && u.AbsolutePath == "/" && u.Port == 443;
         }
         public static bool Gate(bool enabled, bool android, bool staging, string package, string project, string production, string uid, string endpoint, long number)
-            => enabled && android && staging && package == StagingPackage && project == StagingFirebaseProject && DistinctProjects(project,production) &&
+            => Identity.SparkIdentityRules.CanUseCloud(enabled, android, staging, StagingPackage, package, project) && DistinctProjects(project,production) &&
                !string.IsNullOrEmpty(uid) && uid.Length<=128 && ValidEndpoint(endpoint) && number > 0;
         public static bool DistinctProjects(string staging,string production) => Project(staging) && Project(production) && staging!=production;
         static bool Project(string s) => s!=null && System.Text.RegularExpressions.Regex.IsMatch(s, @"\A[a-z][a-z0-9-]{4,28}[a-z0-9]\z");

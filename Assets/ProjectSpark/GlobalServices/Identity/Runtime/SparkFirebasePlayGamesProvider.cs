@@ -37,11 +37,11 @@ namespace ProjectSpark.GlobalServices.Identity
         {
 #if SPARK_IDENTITY_PLAY_GAMES || SPARK_IDENTITY_FIREBASE_PGS
             var settings = allowPlayGames ? PlayGamesSettings.LoadInstance() : null;
-            this.allowPlayGames = settings && settings.AppId == SparkPlayGamesResourceMap.AppId &&
-                SparkPlayGamesResourceMap.Load() != null;
-            canExchangeServerCode = this.allowPlayGames &&
+            canExchangeServerCode = settings && settings.AppId == SparkPlayGamesResourceMap.AppId &&
+                SparkPlayGamesResourceMap.Load() != null &&
                 (settings.WebClientId ?? "").StartsWith(settings.AppId + "-", StringComparison.Ordinal) &&
                 settings.WebClientId.EndsWith(".apps.googleusercontent.com", StringComparison.Ordinal);
+            this.allowPlayGames = canExchangeServerCode;
 #endif
         }
         public async Task InitializeAsync(string expectedProject)
@@ -51,7 +51,9 @@ namespace ProjectSpark.GlobalServices.Identity
             if (await FirebaseApp.CheckAndFixDependenciesAsync() != DependencyStatus.Available) throw new IdentityRejected("Firebase dependencies unavailable.");
             EnsureAlive();
             var app = FirebaseApp.DefaultInstance;
-            if (!string.Equals(app.Options.ProjectId, expectedProject, StringComparison.Ordinal)) throw new IdentityRejected("Firebase project mismatch.");
+            if (!string.Equals(app.Options.ProjectId, expectedProject, StringComparison.Ordinal) ||
+                app.Options.ProjectId != SparkIdentityRules.StagingProject || app.Options.AppId != SparkIdentityRules.StagingAppId)
+                throw new IdentityRejected("Firebase staging project or Android app registration does not match.");
             auth = FirebaseAuth.DefaultInstance;
             auth.StateChanged += OnStateChanged;
         }

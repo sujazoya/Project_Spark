@@ -17,7 +17,6 @@ namespace ProjectSpark.GlobalServices.NativeIdentity.EditorTools
     public sealed class SparkNativeIdentityWindow : EditorWindow
     {
         const string Package = "com.sarabix.spark";
-        const string ReviewedManagerHash = "7ecd2d8a770f7912aaa88bb179513a99a8f1cc95b15e6f76d4dd1241ef4efe97";
         const string NativeRoot = "Assets/ProjectSpark/GlobalServices/Identity/Runtime/";
         static string ReportRoot => Path.GetFullPath(Path.Combine(Application.dataPath,"../Reports/SparkGlobalServices/NativeIdentityV102"));
         [Serializable] public sealed class Check { public string name; public bool passed; }
@@ -47,7 +46,7 @@ namespace ProjectSpark.GlobalServices.NativeIdentity.EditorTools
                 if(GUILayout.Button("Run native policy self-tests")) Tests();
             }
             using(new EditorGUI.DisabledScope(!EditorApplication.isPlaying)) {
-                if(GUILayout.Button("Run offline manager smoke test")) Smoke();
+                if(GUILayout.Button("Open current offline identity review")) SparkIdentityV133OfflineReview.Open();
                 if(GUILayout.Button("Create temporary account preview")) Preview();
                 if(GUILayout.Button("Close temporary preview") && preview) { Destroy(preview); preview=null; }
             }
@@ -81,7 +80,7 @@ namespace ProjectSpark.GlobalServices.NativeIdentity.EditorTools
             a.managerSha256=Hash(NativeRoot+"SparkIdentityManager.cs");a.providerSha256=Hash(NativeRoot+"SparkFirebasePlayGamesProvider.cs");
             var checks=new List<Check>(); void C(string n,bool b){checks.Add(new Check{name=n,passed=b});}
             var app=FindType("Firebase.FirebaseApp");var auth=FindType("Firebase.Auth.FirebaseAuth");var user=FindType("Firebase.Auth.FirebaseUser");var cred=FindType("Firebase.Auth.Credential");var pgs=FindType("GooglePlayGames.PlayGamesPlatform");var status=FindType("GooglePlayGames.BasicApi.SignInStatus");
-            C("Reviewed native manager fingerprint",a.managerSha256==ReviewedManagerHash);C("Native provider source",a.providerSha256.Length==64);
+            C("Current offline source review baseline",SparkIdentityV133OfflineReview.MatchesReviewedSources());
             C("Firebase dependency check",Method(app,"CheckAndFixDependenciesAsync"));C("Firebase default app",Property(app,"DefaultInstance"));C("Firebase Auth default instance",Property(auth,"DefaultInstance"));C("Current user",Property(auth,"CurrentUser"));
             C("Anonymous sign-in",Method(auth,"SignInAnonymouslyAsync"));C("Credential sign-in",Method(auth,"SignInWithCredentialAsync",cred)||Method(auth,"SignInAndRetrieveDataWithCredentialAsync",cred));C("Link credential",Method(user,"LinkWithCredentialAsync",cred));C("Firebase sign-out",Method(auth,"SignOut"));C("Firebase user identity",Property(user,"UserId")&&Property(user,"IsAnonymous"));
             C("Play Games instance",Property(pgs,"Instance"));C("Play Games authentication",status!=null&&Method(pgs,"ManuallyAuthenticate",typeof(Action<>).MakeGenericType(status)));C("Play Games auth code",Method(pgs,"RequestServerSideAccess",typeof(bool),typeof(Action<string>)));C("Play Games credential",Method(FindType("Firebase.Auth.PlayGamesAuthProvider"),"GetCredential",typeof(string)));C("Platform signed-in check",Method(pgs,"IsAuthenticated"));
@@ -185,16 +184,6 @@ namespace ProjectSpark.GlobalServices.NativeIdentity.EditorTools
             {
                 type?.GetMethod("ClearForDeletion",BindingFlags.Static | BindingFlags.NonPublic)?.Invoke(null,new object[]{uid});
             }
-        }
-        [Serializable] class SmokeResult {public string schema="spark.identity.smoke.v102",authority="EDITOR_OFFLINE_ONLY";public bool sameManager,validGuest,cloudGuardRejected,cloudReady,guestUnchanged,buildPerformed,sdkInitialized,nativeSaveChanged;}
-        async void Smoke()
-        {
-            if(!EditorApplication.isPlaying)return;
-            if(Hash(NativeRoot+"SparkIdentityManager.cs")!=ReviewedManagerHash){message="Native manager source differs from reviewed export; smoke test refused until source review.";return;}
-            var m=SparkIdentityManager.GetOrCreate();if(m.Busy||m.CloudReady){message="Existing session busy or cloud-ready; smoke test refused.";return;}
-            string before=m.LocalGuestId;var r=new SmokeResult{sameManager=m==SparkIdentityManager.GetOrCreate(),validGuest=SparkIdentityRules.ValidGuest(before)};
-            r.cloudGuardRejected=!await m.InitializeCloudAsync();if(!m||!EditorApplication.isPlaying)return;r.cloudReady=m.CloudReady;r.guestUnchanged=before==m.LocalGuestId;
-            message=Write("OfflineSmoke",JsonUtility.ToJson(r,true));Debug.Log("Spark identity offline smoke: "+message);Repaint();
         }
         void Preview()
         {

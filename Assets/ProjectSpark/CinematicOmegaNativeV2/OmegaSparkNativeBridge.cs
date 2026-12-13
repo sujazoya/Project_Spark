@@ -26,13 +26,19 @@ namespace ProjectSpark.CinematicOmega
         public static string RecipePath(string id) => Path.Combine(RecipeRoot,OmegaIO.Safe(id)+"_"+OmegaIO.Hash(id)+".json");
         public static bool IsIsolated(out string reason)
         {
-            // This is an operator-attested isolation gate, NOT a save sandbox implementation.
             if (!Application.isPlaying) {reason="Enter Play Mode first.";return false;}
             if (string.Equals(ProjectRoot,@"D:\Project_Spark_Master_Project\Project_Spark",StringComparison.OrdinalIgnoreCase)) {reason="Original project is prohibited. Use disposable clone.";return false;}
             if (!Application.productName.EndsWith("-OMEGA-SANDBOX",StringComparison.Ordinal)) {reason="Clone must have a distinct Product Name ending -OMEGA-SANDBOX.";return false;}
-            if (Environment.GetEnvironmentVariable("SPARK_OMEGA_ISOLATED")!="YES") {reason="Launch this isolated offline clone with SPARK_OMEGA_ISOLATED=YES after verifying separate user/save/account scope.";return false;}
-            reason="Operator-attested disposable offline clone; not an independently verified save sandbox.";return true;
+            if (Environment.GetEnvironmentVariable("SPARK_OMEGA_ISOLATED")!="YES" ||
+                !SamePath(Environment.GetEnvironmentVariable("SPARK_OMEGA_PROJECT"),ProjectRoot) ||
+                !SamePath(Environment.GetEnvironmentVariable("SPARK_OMEGA_SAVE_ROOT"),Application.persistentDataPath) ||
+                Application.companyName!="Project Spark Cinematic QA")
+            {reason="Launch the offline clone with its own verified project and save paths using Start-IsolatedProduction.ps1.";return false;}
+            reason="Dedicated Cinematic QA project and Unity save scope verified.";return true;
         }
+        static bool SamePath(string expected,string actual) => !string.IsNullOrWhiteSpace(expected) &&
+            string.Equals(Path.GetFullPath(expected).TrimEnd(Path.DirectorySeparatorChar),
+                Path.GetFullPath(actual).TrimEnd(Path.DirectorySeparatorChar),StringComparison.OrdinalIgnoreCase);
         public static T Unique<T>() where T:MonoBehaviour
         {
             T found=null;

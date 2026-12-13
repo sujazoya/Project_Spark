@@ -77,17 +77,22 @@ namespace ProjectSpark.GlobalServices.Identity
             if (provider != null) return;
             var config = Resources.Load<SparkIdentitySettings>("SparkIdentitySettings");
             var core = Resources.Load<SparkGlobalServicesSettings>("SparkGlobalServicesSettings");
-            if (config == null || core == null || !SparkIdentityRules.CanUseCloud(config.enableStagingAndroid, !Application.isEditor && Application.platform == RuntimePlatform.Android, core.environment == SparkEnvironment.Staging && core.ModeFor(ServiceId.Identity) == ServiceMode.Live, config.expectedPackage, Application.identifier, config.expectedFirebaseProject))
+            bool developmentAndroid = !Application.isEditor && Application.platform == RuntimePlatform.Android && Debug.isDebugBuild;
+            if (config == null || core == null || !SparkIdentityRules.CanUseCloud(config.enableStagingAndroid, developmentAndroid,
+                core.environment == SparkEnvironment.Staging && core.ModeFor(ServiceId.Identity) == ServiceMode.Live,
+                config.expectedPackage, Application.identifier, config.expectedFirebaseProject))
                 throw new IdentityRejected("Staging identity disabled or application identity mismatch.");
-#if UNITY_ANDROID && (SPARK_IDENTITY_FIREBASE || SPARK_IDENTITY_FIREBASE_PGS)
-#if !UNITY_EDITOR && SPARK_V105_ATTEST && DEVELOPMENT_BUILD
-            if (core.ModeFor(ServiceId.Integrity) == ServiceMode.Live &&
-                !GuardianV105.SparkGuardianV105.StagingProviderPrepared)
-                throw new IdentityRejected("The staging Play Integrity provider did not start.");
+#if UNITY_ANDROID && !UNITY_EDITOR && DEVELOPMENT_BUILD && (SPARK_IDENTITY_FIREBASE || SPARK_IDENTITY_FIREBASE_PGS)
+            if (core.ModeFor(ServiceId.Integrity) == ServiceMode.Live)
+            {
+#if SPARK_V105_ATTEST
+                if (!GuardianV105.SparkGuardianV105.StagingProviderPrepared)
+                    throw new IdentityRejected("The staging Play Integrity provider did not start.");
+#else
+                throw new IdentityRejected("The staging Play Integrity adapter is unavailable.");
 #endif
-            bool playGamesApproved = config.expectedPackage == AbsoluteV13.SparkV13RemoteClient.StagingPackage &&
-                config.expectedFirebaseProject == "project-spark-v13-staging" && core.ModeFor(ServiceId.PlayGames) == ServiceMode.Live;
-            var candidate = new SparkFirebasePlayGamesProvider(playGamesApproved);
+            }
+            var candidate = new SparkFirebasePlayGamesProvider(core.ModeFor(ServiceId.PlayGames) == ServiceMode.Live);
             try { await candidate.InitializeAsync(config.expectedFirebaseProject); } catch { candidate.Dispose(); throw; }
             if (!alive) { candidate.Dispose(); return; }
             provider = candidate;

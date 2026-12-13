@@ -1,5 +1,25 @@
 # Project Spark V13.2 gate closure
 
+## Staging gate repair and verification
+
+14 December 2026, IST
+
+The existing identity policy now requires the exact staging Android package and Firebase project, explicit approval, a development runtime and the applicable live service mode. The Firebase provider additionally checks the registered Android app ID before acquiring Firebase Auth. The account panel, Guardian and signed remote client use the same staging target policy. The offline review retains its historical pins, records the scoped repair pins and distinguishes the Play Games SDK define from live service adapters. The legacy auditor uses the current pins.
+
+| Check | Result |
+| --- | --- |
+| Unity 6000.3.19f1 | Recompiled in the open Editor. Targeted managed compilation passed for Editor, Android release, Android staging development and Firebase-only development. |
+| Native Identity Edit Mode | **38/38** policy checks passed. Legacy audit returned **EDITOR_IDENTITY_EVIDENCE_ONLY** with no failed API checks. [Policy tests](../../SparkGlobalServices/NativeIdentityV102/PolicyTests_20261213_200545_802_fdbb2ae8.json) · [Legacy audit](../../SparkGlobalServices/NativeIdentityV102/IdentityAudit_20261213_200545_994_bd92ae54.json) |
+| Offline review and official resources | **15/15** current source pins and **145/145** exact IDs matched. The authoritative XML contained 147 unique names. All 130 campaign mappings matched by name and ID. Unity and the backend catalog matched their prior hashes. Decision **OFFLINE_REVIEW_ONLY**. [Unity review](../../SparkGlobalServices/NativeIdentityV133OfflineReview/IdentityV133_20261213_200506_079_dd4f9ce8.json) |
+| Staging credentials | Firebase Authentication lists Play Games as **Enabled**. The staging Android credential is a Play Games draft and its SHA-1 matches the existing local Android QA certificate. Firebase returned both registered fingerprints for the staging app. Play Console lists the existing Game Server credential as a draft. |
+| Production signing | Firebase returned SHA-1 and SHA-256 for all three Play App Signing certificates and retained the earlier pair. Google Cloud lists corresponding Android OAuth clients for all three Play signers. The production Play Games draft still references the earlier SHA-1 `5E96…0445`. The classical Play App Signing client already exists with SHA-1 `6E81…DDA2`. Production draft rebinding remains open. [Google credential setup](https://developer.android.com/games/pgs/console/setup) |
+| Protected inputs | Official XML, both catalogs, the staged policy and notification files, the publisher, the revision 2 approval and all **11/11** Level 1 input hashes matched. The current saved MainMenu already differed from the historical hash before this repair. The open scene had unsaved changes and was left open. |
+| Verification limits | The offline Play Mode smoke can create a guest identity. The existing scene was unsaved and available memory was below the 8 GiB isolated Editor launch gate, so the smoke was deferred. Native gameplay and local backend results below are earlier evidence. Live token exchange, App Check, cloud progression, deletion, and Google acknowledgement require a signed staging Android session. |
+
+The Windows source backup is at `%TEMP%\Spark-Existing-Staging-Repair-8635f6e6b195440f9b95bf24d8f84855`. The Android package and project settings remain on the production baseline, with live Identity disabled and Identity and Play Games in Mock. The seven scoring policies remain unapproved and Motherboard Master remains locked. Only a separately authorized staging configuration, backend deployment where needed and Android QA build can provide live verification. [Scoring policies](Leaderboard_Policy_Review.md) · [Android QA checklist](../Play_Console/Finalization/Android_QA_Readiness.md)
+
+## Previous gate closure
+
 13 December 2026, IST
 
 ## Verification
@@ -28,7 +48,7 @@ The staging service exchanges a single-use Game Server code, verifies it with Go
 
 All **seven leaderboard policies are unapproved**. The review includes the formats, directions, proposed bounds, formulas, positive and negative vectors, and prerequisites. No competitive scores were submitted. [Leaderboard policy review](Leaderboard_Policy_Review.md)
 
-## External gates and actions
+## External gates at the time of the previous verification
 
 1. **Staging Authentication.** The approved Game Server link was saved as draft `CgkIw_2b_fANEAIQkgE`. Firebase staging's Authentication page still shows **Get started**. Open **SPARK STAGING → Authentication → Get started → Sign-in method → Play Games** and configure the same Web client. Enter its secret privately in Firebase Auth and put it in the existing staging backend secret store only during separately authorized deployment. Unity now contains the public client ID. [Google setup](https://developer.android.com/games/pgs/console/setup) · [Firebase setup](https://firebase.google.com/docs/auth/unity/play-games)
 2. **Production signing.** Verified the public certificates from **Protected with Play → Play Store protection → Manage Play app signing**. The linked Android OAuth SHA-1, `5E96D39DF0FFE65787104B66545FC04057350445`, matches Firebase's existing pair. Neither fingerprint in that pair matches any of the three Play App Signing certificates below. Authorize additive registration for the actual Play signers and keep the current credentials until their role is confirmed. Cloud Android OAuth and Play Games linking use the applicable SHA-1. Firebase should register the corresponding SHA-1 and SHA-256. [Play signing certificate requirements](https://support.google.com/googleplay/android-developer/answer/9842756)

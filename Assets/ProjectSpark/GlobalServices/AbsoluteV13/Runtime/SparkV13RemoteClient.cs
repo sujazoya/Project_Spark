@@ -7,6 +7,8 @@ using UnityEngine;
 using UnityEngine.Networking;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using ProjectSpark.GlobalServices;
+using ProjectSpark.GlobalServices.Identity;
 using ProjectSpark.GlobalServices.Advertising;
 
 namespace ProjectSpark.AbsoluteV13
@@ -49,7 +51,7 @@ namespace ProjectSpark.AbsoluteV13
         public string Status { get; private set; }="Disabled";
         Coroutine loop; bool refresh;
         static long Now => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-        public const string StagingPackage = "com.sarabix.spark.staging";
+        public const string StagingPackage = SparkIdentityRules.StagingPackage;
         public static SparkV13RemoteClient Active { get; private set; }
         public static bool BlocksAds => Active && (Active.RestrictAds || Active.Maintenance);
         public static bool BlocksStore => Active && (Active.RestrictStore || Active.Maintenance);
@@ -58,7 +60,21 @@ namespace ProjectSpark.AbsoluteV13
         public bool Maintenance => CurrentPolicy != null && CurrentPolicy.expiresUtc > Now && CurrentPolicy.maintenance;
         public bool UpdateRecommended => CurrentPolicy != null && CurrentPolicy.expiresUtc > Now && VersionCode > 0 && VersionCode < CurrentPolicy.recommendedVersion;
         public static string StoreUrl => "https://play.google.com/store/apps/details?id=com.sarabix.spark";
-        public bool StagingAllowed => stagingEnabled && (Application.isEditor || Debug.isDebugBuild && Application.identifier == StagingPackage);
+        public bool StagingAllowed
+        {
+            get
+            {
+                if (!stagingEnabled) return false;
+                if (Application.isEditor) return true;
+                if (!Debug.isDebugBuild || Application.platform != RuntimePlatform.Android || Application.identifier != StagingPackage)
+                    return false;
+                var identity = Resources.Load<SparkIdentitySettings>("SparkIdentitySettings");
+                var services = Resources.Load<SparkGlobalServicesSettings>("SparkGlobalServicesSettings");
+                return identity && services && SparkIdentityRules.CanUseCloud(identity.enableStagingAndroid, true,
+                    services.environment == SparkEnvironment.Staging, identity.expectedPackage, Application.identifier,
+                    identity.expectedFirebaseProject);
+            }
+        }
         public int VersionCode {
             get {
 #if UNITY_ANDROID && !UNITY_EDITOR

@@ -129,14 +129,15 @@ namespace ProjectSpark.GlobalServices.Identity.EditorTools
         {
             int total=0,passed=0;var s=new StringBuilder();
             void Check(string name,bool result){total++;if(result)passed++;s.AppendLine((result?"PASS ":"FAIL ")+name);}
-            const string p="com.projectspark.game";
-            Check("Disabled blocks cloud",!SparkIdentityRules.CanUseCloud(false,true,true,p,p,"stage"));
-            Check("Editor blocks cloud",!SparkIdentityRules.CanUseCloud(true,false,true,p,p,"stage"));
-            Check("Non-staging blocks cloud",!SparkIdentityRules.CanUseCloud(true,true,false,p,p,"stage"));
-            Check("Package mismatch blocks cloud",!SparkIdentityRules.CanUseCloud(true,true,true,p,"com.example.other","stage"));
-            Check("Template package blocked",!SparkIdentityRules.CanUseCloud(true,true,true,"com.UnityTechnologies.template","com.UnityTechnologies.template","stage"));
+            const string p="com.sarabix.spark.staging", project="project-spark-v13-staging";
+            Check("Disabled blocks cloud",!SparkIdentityRules.CanUseCloud(false,true,true,p,p,project));
+            Check("Editor or release blocks cloud",!SparkIdentityRules.CanUseCloud(true,false,true,p,p,project));
+            Check("Non-staging blocks cloud",!SparkIdentityRules.CanUseCloud(true,true,false,p,p,project));
+            Check("Package mismatch blocks cloud",!SparkIdentityRules.CanUseCloud(true,true,true,p,"com.example.other",project));
+            Check("Template package blocked",!SparkIdentityRules.CanUseCloud(true,true,true,"com.UnityTechnologies.template","com.UnityTechnologies.template",project));
             Check("Missing Firebase project blocked",!SparkIdentityRules.CanUseCloud(true,true,true,p,p,""));
-            Check("Matching staging rules allowed",SparkIdentityRules.CanUseCloud(true,true,true,p,p,"stage"));
+            Check("Wrong Firebase project blocked",!SparkIdentityRules.CanUseCloud(true,true,true,p,p,"stage"));
+            Check("Only approved staging rules allowed",SparkIdentityRules.CanUseCloud(true,true,true,p,p,project));
             Check("Active cloud account blocks sign-in",!SparkIdentityRules.CanSignIn("uid"));
             Check("Empty cloud account allows explicit sign-in",SparkIdentityRules.CanSignIn(""));
             Check("Only anonymous cloud account links",SparkIdentityRules.CanLink("uid",true)&&!SparkIdentityRules.CanLink("uid",false)&&!SparkIdentityRules.CanLink("",true));

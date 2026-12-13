@@ -1,5 +1,5 @@
 """Offline synthetic media fixture; NOT game evidence. Requires FFmpeg with libx264."""
-import json, shutil, struct, subprocess, sys, tempfile, zlib
+import json, os, shutil, struct, subprocess, sys, tempfile, zlib
 from pathlib import Path
 
 def png(p,w,h,phase):
@@ -10,7 +10,7 @@ def png(p,w,h,phase):
         rows.append((b'\x00'+row)*45)
     p.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows)))+chunk(b'IEND',b''))
 def main():
-    ff=shutil.which('ffmpeg');assert ff,'FFmpeg missing'
+    ff=os.environ.get('SPARK_OMEGA_TEST_FFMPEG') or shutil.which('ffmpeg');assert ff,'FFmpeg missing'
     tool=Path(__file__).resolve().parents[1]/'produce.py'
     with tempfile.TemporaryDirectory(prefix='omega_SYNTHETIC_TEST_') as tmp:
         root=Path(tmp);(root/'plan.json').write_text(json.dumps({'jobs':[]}));jobs=root/'jobs';jobs.mkdir()
@@ -24,8 +24,9 @@ def main():
             (attempt/'frames.jsonl').write_text('\n'.join(map(json.dumps,rows)))
         subprocess.run([sys.executable,str(tool),'--run',str(root),'--ffmpeg',ff],check=True)
         pointer=json.loads((root/'Marketing_Export'/'report.json').read_text());report=json.loads(Path(pointer['report']).read_text())
-        assert report['status']=='exported',report['errors'];assert len(report['videos'])==1;assert report['videos'][0]['id']=='fixture_pass';assert report['play_console_candidate_count']==3;assert len(report['cuts'])==5;assert (Path(pointer['latest_export'])/'Press_Kit'/'feature_graphic_candidate_1024x500.png').is_file()
+        assert report['status']=='exported',report['errors'];assert len(report['videos'])==1;assert report['videos'][0]['id']=='fixture_pass';assert report['play_console_candidate_count']==3;assert len(report['cuts'])==7;assert all(x['short_of_target'] for x in report['cuts']);assert (Path(pointer['latest_export'])/'Feature_Graphics'/'feature_graphic_candidate_1024x500.png').is_file()
         subprocess.run([sys.executable,str(tool),'--run',str(root),'--ffmpeg',ff,'--include-manual','--no-cuts'],check=True)
         pointer=json.loads((root/'Marketing_Export'/'report.json').read_text());report=json.loads(Path(pointer['report']).read_text());assert len(report['videos'])==2;assert report['play_console_candidate_count']==3
-        print('PASS: native fixture encoded, blocked/manual excluded by default, 5 cuts decoded, 3 store screenshots, feature graphic, explicit manual opt-in. No Unity/game test performed.')
+        assert report['blocked_jobs'][0]['status']=='Blocked'
+        print('PASS: legacy frame fixture encoded, blocked/manual excluded by default, seven cuts decoded, three store screenshot candidates, feature graphic, explicit manual opt-in. No Unity/game action in this fixture.')
 if __name__=='__main__':main()

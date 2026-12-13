@@ -1,0 +1,145 @@
+{
+    "schema": "spark.identity.v133.offline-review",
+    "authority": "EDITOR_OFFLINE_ONLY",
+    "production": "BLOCKED",
+    "liveAuth": "NOT_VERIFIED",
+    "generatedUtc": "2026-12-13T19:53:49.2489188Z",
+    "unity": "6000.3.19f1",
+    "package": "com.sarabix.spark",
+    "expectedPackage": "com.sarabix.spark",
+    "expectedProject": "project-spark-e2eec",
+    "environment": "Development",
+    "identityMode": "Mock",
+    "playGamesMode": "Mock",
+    "decision": "REVIEW_REQUIRED",
+    "identityApproved": false,
+    "cloudDefinesPresent": true,
+    "smokeAttempted": false,
+    "smokePassed": false,
+    "sourceFiles": 13,
+    "sourceMatches": 13,
+    "officialIdsMatched": 145,
+    "firebaseConfigCount": 1,
+    "checks": [
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/AbsoluteV13/Runtime/SparkV13RemoteClient.cs",
+            "passed": true,
+            "detail": "aad4b8eb6628d9679b8c9d14c80b2bb2e2bc667b40b18a5452fd641bc4e87cf9"
+        },
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/GuardianV105/Editor/SparkGuardianV105Window.cs",
+            "passed": true,
+            "detail": "8a8daa43bb6b57de937a0062b115dd5f9360e01aeca661891d403071c5d1480f"
+        },
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/GuardianV105/Runtime/SparkGuardianV105.cs",
+            "passed": true,
+            "detail": "99fde2936305e0babfca10220d8047b98d9cf247d9e0b570d80a33b954e3d368"
+        },
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/Identity/Runtime/SparkFirebasePlayGamesProvider.cs",
+            "passed": true,
+            "detail": "a9ab0a93085151f34c2ef94e59640b1c9e08a5a69cd173afc6c1aadfed214896"
+        },
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/Identity/Runtime/SparkIdentityManager.PlayGames.cs",
+            "passed": true,
+            "detail": "b130e64cbe3bdc53b20828b856e26c08402627cf22cb73d6b2ab28ac0fa5195f"
+        },
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/Identity/Runtime/SparkIdentityManager.cs",
+            "passed": true,
+            "detail": "62b3865a8bdc1a3fcb7129dfce1d1d71ffa8db7458e29de07eaebcebd251098c"
+        },
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/Identity/Runtime/SparkIdentitySettings.cs",
+            "passed": true,
+            "detail": "a6a35a3e23d12699c8b2e0620a021059ffa4d4242facf5c71f86e80ec28751de"
+        },
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/Identity/Runtime/SparkPlayGamesPending.cs",
+            "passed": true,
+            "detail": "c862dfc6694c3650d95f23261c09beadcaf39146c95cbc98a790faf72142ad8a"
+        },
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/Identity/Runtime/SparkPlayGamesResourceMap.cs",
+            "passed": true,
+            "detail": "5a9b5c4b801b6a5465ff93de2953b36d3acd1a622319df58c3d2578efd35a477"
+        },
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/NativeIdentity/Editor/SparkNativeIdentityWindow.cs",
+            "passed": true,
+            "detail": "cfbdd27255e51e06771f5955edaa6c1f0850942ad0829de2f2881a335d525b54"
+        },
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/NativeIdentity/Runtime/SparkNativeIdentityPanel.cs",
+            "passed": true,
+            "detail": "6b42dfb65030e7041a7f89732beda25e21abd209c105de991b68d80ba4c1d645"
+        },
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/NativeIdentity/Runtime/SparkNativeIdentityPolicy.cs",
+            "passed": true,
+            "detail": "1c5ca7faba70a08019d5f647ce5644e327fcf73f1bcf026e549315407a0ba28a"
+        },
+        {
+            "name": "Source: Assets/ProjectSpark/GlobalServices/Runtime/SparkGlobalServicesSettings.cs",
+            "passed": true,
+            "detail": "32e4ef93d849a8eae261a26a8103f4cfeb99283c10deeef08e1c343faf002e10"
+        },
+        {
+            "name": "No identity/authority activation defines",
+            "passed": false,
+            "detail": ""
+        },
+        {
+            "name": "Staging approval remains off",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Android active",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Compilation clean",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Identity and global settings present",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Firebase config: Assets/google-services.json",
+            "passed": true,
+            "detail": "project=project-spark-e2eec; active package present=True"
+        },
+        {
+            "name": "Exactly one matching Firebase config",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Exact official ID mapping",
+            "passed": true,
+            "detail": "145/145"
+        },
+        {
+            "name": "Runtime gate rejects Editor",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Runtime gate rejects production",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Runtime gate rejects arbitrary non-production package/project",
+            "passed": false,
+            "detail": ""
+        }
+    ]
+}

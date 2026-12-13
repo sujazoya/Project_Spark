@@ -16,29 +16,41 @@ namespace ProjectSpark.CinematicOmega
         void OnGUI(){
             EditorGUILayout.LabelField("CINEMATIC OMEGA // AUTONOMOUS INTELLIGENCE",EditorStyles.boldLabel);
             EditorGUILayout.HelpBox(status,MessageType.Info);
-            EditorGUILayout.HelpBox("Level 1 typed rule is a candidate, not a certified solution. Other levels need current authored or recorded native plans. Never run in original project.",MessageType.Warning);
+            EditorGUILayout.HelpBox("Automatic capture requires a current approved Engineering Control plan or a reviewed native replay. Unavailable levels remain visible as blocked.",MessageType.Info);
             using(new EditorGUI.DisabledScope(!EditorApplication.isPlaying||OmegaRunner.Active)){
                 first=Mathf.Max(1,EditorGUILayout.IntField("First level number",first));last=Mathf.Max(first,EditorGUILayout.IntField("Last level number",last));
                 angles=EditorGUILayout.Toggle("Replay validated recipes at angles",angles);questions=EditorGUILayout.Toggle("Include native teaching demos",questions);
                 if(GUILayout.Button("AUDIT ALL CAMPAIGN LEVELS"))Guard(Audit);
                 if(GUILayout.Button("Import reviewed plan batch (JSON)"))Guard(Import);
-                if(GUILayout.Button("Create V3 adapter for selected range",GUILayout.Height(34)))Guard(Attach);
+                if(GUILayout.Button("Open Command Center for selected range",GUILayout.Height(34)))Guard(Attach);
             }
             if(GUILayout.Button("Open V3 plan library")){Directory.CreateDirectory(OmegaV3PlanLibrary.Root);EditorUtility.RevealInFinder(OmegaV3PlanLibrary.Root);}
-            EditorGUILayout.LabelField("Then Command Center > Discover live adapter > Start Full Auto Production. Use native angle for first trial.",EditorStyles.wordWrappedLabel);
+            EditorGUILayout.LabelField("Discover the adapter in Command Center, then start Full Auto Production. Begin at 720p with the native angle.",EditorStyles.wordWrappedLabel);
         }
         void Guard(Action a){try{a();}catch(Exception e){status=e.Message;Debug.LogWarning("OMEGA V3: "+e.Message);}}
         void RequireIsolation(){if(!OmegaNativeSafety.IsIsolated(out var why))throw new InvalidOperationException(why);if(OmegaNativeSafety.IndependentWorkActive())throw new InvalidOperationException("Independent assessment active.");}
         Dictionary<string,string> Revisions(LevelGamePlayManager m){var d=new Dictionary<string,string>(StringComparer.Ordinal);foreach(int i in m.GetCampaignLevelIndices()){var l=m.GetLevel(i);if(l)d.Add(l.LevelId,OmegaNativeSafety.Revision(m,l));}return d;}
         void Audit(){
-            var m=OmegaNativeSafety.Unique<LevelGamePlayManager>();var lines=new List<string>{"Level ID | Name | Access | Asset revision | Candidate readiness (not completion)"};int count=0,plan=0,rule=0;
-            foreach(int i in m.GetCampaignLevelIndices()){
-                var l=m.GetLevel(i);if(!l)continue;count++;var rev=OmegaNativeSafety.Revision(m,l);string p=OmegaV3PlanLibrary.PathFor(l.LevelId);if(!File.Exists(p))p=OmegaNativeSafety.RecipePath(l.LevelId);string readiness="BLOCKED: no approved current plan";
-                if(File.Exists(p)){try{var r=OmegaIO.ReadJson<OmegaWireRecipe>(p);if(r!=null&&r.levelId==l.LevelId&&r.levelRevision==rev&&!string.IsNullOrEmpty(rev)&&r.steps!=null&&r.steps.Length>0&&r.steps.Length<=1000){readiness="CURRENT PLAN: native verification pending";plan++;}}catch(Exception e){readiness="BLOCKED: invalid plan: "+e.Message;}}
-                if(readiness.StartsWith("BLOCKED",StringComparison.Ordinal)&&l.LevelNumber==1&&!string.IsNullOrEmpty(rev)){readiness="TYPED RULE CANDIDATE: live validation pending";rule++;}
-                lines.Add(l.LevelId+" | "+l.DisplayName+" | "+(m.CanStartLevel(i)?"accessible":"locked")+" | "+rev+" | "+readiness);
+            var root=new GameObject("[OMEGA catalogue scan]"){hideFlags=HideFlags.HideAndDontSave};
+            root.SetActive(false);
+            try
+            {
+                var scan = root.AddComponent<OmegaSparkV3Bridge>();
+                scan.FirstLevel=1;scan.LastLevel=130;scan.EnableQuestions=false;
+                var items=scan.Discover();
+                var lines=new List<string>{"Level ID | Name | Capture revision | Discovery result"};
+                int blocked=0;
+                foreach(var item in items)
+                {
+                    if(!string.IsNullOrEmpty(item.blockedReason))blocked++;
+                    lines.Add($"{item.id} | {item.title} | {item.revision} | {item.blockedReason ?? "Candidate; live verification required"}");
+                }
+                Directory.CreateDirectory(OmegaV3PlanLibrary.Root);
+                string path=Path.Combine(OmegaV3PlanLibrary.Root,"catalog_"+OmegaIO.NewId()+".txt");
+                File.WriteAllLines(path,lines);
+                status=$"{items.Length} levels, {blocked} blocked. {path}";
             }
-            Directory.CreateDirectory(OmegaV3PlanLibrary.Root);File.WriteAllLines(Path.Combine(OmegaV3PlanLibrary.Root,"catalog_v3.txt"),lines);status=$"{count} levels, {plan} current plans, {rule} typed-rule candidates. See catalog_v3.txt.";
+            finally { DestroyImmediate(root); }
         }
         void Import(){
             RequireIsolation();var m=OmegaNativeSafety.Unique<LevelGamePlayManager>();var revs=Revisions(m);
@@ -51,7 +63,23 @@ namespace ProjectSpark.CinematicOmega
             catch{foreach(var f in written)File.Delete(f);throw;}
             status="Imported "+written.Count+" candidate plans. Native replay certification pending.";
         }
-        void Attach(){RequireIsolation();var existing=UnityEngine.Object.FindObjectsByType<OmegaNativeBridge>(FindObjectsInactive.Exclude,FindObjectsSortMode.None);if(existing.Length!=0)throw new InvalidOperationException("An adapter already exists. Restart Play Mode to remove temporary V2/V3 adapters.");var go=new GameObject("[OMEGA V3 Native - temporary]");go.hideFlags=HideFlags.DontSave;UnityEngine.Object.DontDestroyOnLoad(go);var b=go.AddComponent<OmegaSparkV3Bridge>();b.FirstLevel=first;b.LastLevel=last;b.EnableDirectedAngles=angles;b.EnableQuestions=questions;status="V3 adapter ready for selected range. Open Command Center and discover live adapter.";}
+        void Attach()
+        {
+            RequireIsolation();
+            var existing=UnityEngine.Object.FindObjectsByType<OmegaNativeBridge>(FindObjectsInactive.Exclude,FindObjectsSortMode.None);
+            OmegaSparkV3Bridge bridge;
+            if (existing.Length==1 && existing[0] is OmegaSparkV3Bridge current) bridge=current;
+            else
+            {
+                if(existing.Length!=0)throw new InvalidOperationException("A different native adapter is already active.");
+                var go=new GameObject("[OMEGA V3 Native - temporary]"){hideFlags=HideFlags.DontSave};
+                UnityEngine.Object.DontDestroyOnLoad(go);
+                bridge=go.AddComponent<OmegaSparkV3Bridge>();
+            }
+            bridge.FirstLevel=first;bridge.LastLevel=last;bridge.EnableDirectedAngles=angles;bridge.EnableQuestions=questions;
+            status="Selected range is ready for discovery.";
+            Editor.OmegaWindow.Open();
+        }
     }
 }
 #endif
