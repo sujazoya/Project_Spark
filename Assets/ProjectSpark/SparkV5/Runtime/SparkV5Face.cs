@@ -14,7 +14,7 @@ namespace ProjectSpark.SparkV5
         readonly Dictionary<string, Transform> joints = new Dictionary<string, Transform>(StringComparer.Ordinal);
         readonly Dictionary<Transform, Vector3> restScale = new Dictionary<Transform, Vector3>();
         readonly Dictionary<Transform, Quaternion> restRotation = new Dictionary<Transform, Quaternion>();
-        readonly float[] audio = new float[256];
+        new readonly float[] audio = new float[256];
         float nextBlink, blinkStart = -10f, speech;
         public void SetMood(SparkV5Mood value) => mood = value;
         public void SetVoice(AudioSource value) => voice = value;

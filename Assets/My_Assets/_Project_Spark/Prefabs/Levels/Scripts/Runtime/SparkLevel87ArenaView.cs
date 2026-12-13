@@ -10,7 +10,7 @@ namespace ProjectSpark.Gameplay
     public sealed class SparkLevel87ArenaView : MonoBehaviour
     {
         private Transform arena;
-        private Camera camera;
+        private new Camera camera;
         private Transform room;
         private readonly System.Collections.Generic.Dictionary<Renderer,bool> covered=new();
         private Vector3 originalPosition;

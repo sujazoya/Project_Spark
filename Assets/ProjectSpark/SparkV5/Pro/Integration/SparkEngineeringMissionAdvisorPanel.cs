@@ -17,21 +17,74 @@ namespace ProjectSpark.SparkV5.Pro
         private TMP_Text reportText;
         private TMP_Text feedbackText;
         private ScrollRect scroll;
+        private RectTransform drawerTab, safeArea;
+        private bool visible, visibleBeforeBoard, boardWorkspace;
+        public bool IsExpanded => visible;
+        public event Action<bool> VisibilityChanged;
         private readonly Color titleColor = new Color(.31f, .89f, .97f);
         private readonly Color textColor = new Color(.91f, .96f, .99f);
 
-        private void Awake() { advisor = GetComponent<SparkEngineeringMissionAdvisor>(); }
+        private void Awake() { advisor = GetComponent<SparkEngineeringMissionAdvisor>(); visible = openAtStart; }
         private void OnEnable()
         {
             if (!advisor) advisor = GetComponent<SparkEngineeringMissionAdvisor>();
             if (advisor) advisor.ReportChanged += Refresh;
+            if (boardWorkspace) Canvas.preWillRenderCanvases += ApplyBoardSafeArea;
         }
         private void OnDisable()
         {
             if (advisor) advisor.ReportChanged -= Refresh;
+            Canvas.preWillRenderCanvases -= ApplyBoardSafeArea;
         }
         private void Start() { Build(); Refresh(); }
         private void OnDestroy() { if (canvasObject) Destroy(canvasObject); }
+
+        public void SetExpanded(bool value)
+        {
+            if (visible == value) return;
+            visible = value;
+            if (drawer) drawer.SetActive(value);
+            VisibilityChanged?.Invoke(value);
+        }
+
+        public void SetBoardWorkspace(bool enabled)
+        {
+            if (boardWorkspace == enabled) return;
+            boardWorkspace = enabled;
+            if (enabled)
+            {
+                visibleBeforeBoard = visible;
+                if (isActiveAndEnabled) Canvas.preWillRenderCanvases += ApplyBoardSafeArea;
+            }
+            else
+            {
+                Canvas.preWillRenderCanvases -= ApplyBoardSafeArea;
+                if (safeArea)
+                {
+                    safeArea.anchorMin = Vector2.zero;
+                    safeArea.anchorMax = Vector2.one;
+                }
+            }
+            ApplyWorkspacePosition();
+            SetExpanded(!enabled && visibleBeforeBoard);
+        }
+
+        private void ApplyWorkspacePosition()
+        {
+            if (drawerTab) drawerTab.anchoredPosition = new Vector2(-18, boardWorkspace ? -84 : -125);
+            if (drawer) ((RectTransform)drawer.transform).anchoredPosition =
+                new Vector2(-18, boardWorkspace ? -126 : -167);
+        }
+
+        private void ApplyBoardSafeArea()
+        {
+            if (!safeArea || Screen.width <= 0 || Screen.height <= 0) return;
+            var safe = Screen.safeArea;
+            var min = new Vector2(safe.xMin / Screen.width, safe.yMin / Screen.height);
+            var max = new Vector2(safe.xMax / Screen.width, safe.yMax / Screen.height);
+            if (safeArea.anchorMin != min) safeArea.anchorMin = min;
+            if (safeArea.anchorMax != max) safeArea.anchorMax = max;
+        }
 
         private static GameObject UI(string name, Transform parent, Vector2 anchors, Vector2 pivot,
             Vector2 position, Vector2 dimensions)
@@ -56,7 +109,7 @@ namespace ProjectSpark.SparkV5.Pro
             t.color = color;
             t.text = content;
             t.raycastTarget = false;
-            t.enableWordWrapping = true;
+            t.textWrappingMode = TMPro.TextWrappingModes.Normal;
             return t;
         }
 
@@ -92,8 +145,13 @@ namespace ProjectSpark.SparkV5.Pro
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             scaler.matchWidthOrHeight = .5f;
 
-            var tab = UI("MISSION INSPECTOR", canvasObject.transform, new Vector2(1, 1),
+            safeArea = (RectTransform)UI("MissionSafeArea", canvasObject.transform, Vector2.zero,
+                new Vector2(.5f, .5f), Vector2.zero, Vector2.zero).transform;
+            safeArea.anchorMax = Vector2.one;
+            safeArea.offsetMin = safeArea.offsetMax = Vector2.zero;
+            var tab = UI("MISSION INSPECTOR", safeArea, new Vector2(1, 1),
                 new Vector2(1, 1), new Vector2(-18, -125), new Vector2(184, 36));
+            drawerTab = (RectTransform)tab.transform;
             var tabImage = tab.AddComponent<Image>();
             tabImage.color = new Color(.07f, .25f, .32f, .97f);
             var toggle = tab.AddComponent<Button>();
@@ -106,7 +164,7 @@ namespace ProjectSpark.SparkV5.Pro
             tabText.rectTransform.offsetMin = Vector2.zero;
             tabText.rectTransform.offsetMax = Vector2.zero;
 
-            drawer = UI("MissionInspectorDrawer", canvasObject.transform, new Vector2(1, 1),
+            drawer = UI("MissionInspectorDrawer", safeArea, new Vector2(1, 1),
                 new Vector2(1, 1), new Vector2(-18, -167), new Vector2(460, 510));
             var bg = drawer.AddComponent<Image>();
             bg.color = new Color(.015f, .055f, .10f, .98f);
@@ -117,7 +175,7 @@ namespace ProjectSpark.SparkV5.Pro
             Button(drawer.transform, "EXPORT REPORT", new Vector2(164, -49), new Vector2(140, 36),
                 () => { feedbackText.text = advisor.ExportLastReport(); });
             Button(drawer.transform, "CLOSE", new Vector2(312, -49), new Vector2(132, 36),
-                () => drawer.SetActive(false));
+                () => SetExpanded(false));
             feedbackText = Text(drawer.transform, "Feedback", "Read-only. Does not perform wiring.",
                 new Vector2(14, -94), new Vector2(430, 28), 11, titleColor);
 
@@ -138,8 +196,9 @@ namespace ProjectSpark.SparkV5.Pro
             scroll.vertical = true;
             scroll.movementType = ScrollRect.MovementType.Clamped;
             scroll.scrollSensitivity = 30f;
-            toggle.onClick.AddListener(() => drawer.SetActive(!drawer.activeSelf));
-            drawer.SetActive(openAtStart);
+            toggle.onClick.AddListener(() => SetExpanded(!visible));
+            ApplyWorkspacePosition();
+            drawer.SetActive(visible);
             EnsureInput();
         }
 

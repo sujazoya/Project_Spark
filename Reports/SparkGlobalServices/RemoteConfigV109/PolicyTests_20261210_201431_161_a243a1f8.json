@@ -1,0 +1,125 @@
+{
+    "schema": "spark.remote.cert.v109",
+    "kind": "PolicyTests",
+    "status": "PASS",
+    "authority": "EDITOR_LOCAL_ONLY",
+    "production": "BLOCKED",
+    "remoteDelivery": "NOT_IMPLEMENTED",
+    "generatedUtc": "2026-12-10T20:14:31.1615377Z",
+    "total": 28,
+    "passed": 28,
+    "checks": [
+        {
+            "name": "Defaults conservative",
+            "passed": true
+        },
+        {
+            "name": "Valid candidate",
+            "passed": true
+        },
+        {
+            "name": "Unknown key denied",
+            "passed": true
+        },
+        {
+            "name": "Duplicate key denied",
+            "passed": true
+        },
+        {
+            "name": "Missing key denied",
+            "passed": true
+        },
+        {
+            "name": "Wrong schema denied",
+            "passed": true
+        },
+        {
+            "name": "Zero revision denied",
+            "passed": true
+        },
+        {
+            "name": "Oversized revision denied",
+            "passed": true
+        },
+        {
+            "name": "Refresh bounds",
+            "passed": true
+        },
+        {
+            "name": "Frame bounds",
+            "passed": true
+        },
+        {
+            "name": "Notice bounds",
+            "passed": true
+        },
+        {
+            "name": "Boolean strict",
+            "passed": true
+        },
+        {
+            "name": "Oversized input denied",
+            "passed": true
+        },
+        {
+            "name": "Canonical numeric syntax",
+            "passed": true
+        },
+        {
+            "name": "CRLF accepted",
+            "passed": true
+        },
+        {
+            "name": "Activation monotonic",
+            "passed": true
+        },
+        {
+            "name": "Replay denied",
+            "passed": true
+        },
+        {
+            "name": "Next revision",
+            "passed": true
+        },
+        {
+            "name": "Rollback preserves watermark",
+            "passed": true
+        },
+        {
+            "name": "Rollback replay denied",
+            "passed": true
+        },
+        {
+            "name": "Rollback consumed",
+            "passed": true
+        },
+        {
+            "name": "Cache roundtrip",
+            "passed": true
+        },
+        {
+            "name": "Wrong cache schema rejected",
+            "passed": true
+        },
+        {
+            "name": "Tampered payload rejected",
+            "passed": true
+        },
+        {
+            "name": "Actual backup preserved",
+            "passed": true
+        },
+        {
+            "name": "Corrupt primary backup read-only",
+            "passed": true
+        },
+        {
+            "name": "Recovery cannot silently overwrite",
+            "passed": true
+        },
+        {
+            "name": "Live and Guardian gates closed",
+            "passed": true
+        }
+    ]
+}

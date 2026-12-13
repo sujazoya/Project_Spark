@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 18:46:36Z" end-time="2026-12-12 18:46:44Z" duration="8.1073826">
+  <test-suite type="TestSuite" id="1007" name="Sentinel-ad5fcaaa036241f3a709d78e9f4c515c" fullname="Sentinel-ad5fcaaa036241f3a709d78e9f4c515c" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-12 18:46:36Z" end-time="2026-12-12 18:46:44Z" duration="8.107383" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1003" name="Spark.PreBuild.PlayMode.Tests.dll" fullname="D:/Project_Spark_Master_Project/SparkCertificationSandbox/Sentinel-ad5fcaaa036241f3a709d78e9f4c515c/Library/ScriptAssemblies/Spark.PreBuild.PlayMode.Tests.dll" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-12 18:46:36Z" end-time="2026-12-12 18:46:44Z" duration="8.099944" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9384" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1001" name="SparkPreBuildVfxTests" fullname="SparkPreBuildVfxTests" classname="SparkPreBuildVfxTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-12 18:46:36Z" end-time="2026-12-12 18:46:44Z" duration="8.097775" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1002" name="RepairedDisplayPlaysBothOriginalGraphs" fullname="SparkPreBuildVfxTests.RepairedDisplayPlaysBothOriginalGraphs" methodname="RepairedDisplayPlaysBothOriginalGraphs" classname="SparkPreBuildVfxTests" runstate="Runnable" seed="2034677529" result="Failed" start-time="2026-12-12 18:46:36Z" end-time="2026-12-12 18:46:44Z" duration="8.083690" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  sci-fi-TEXTURE must emit via the prefab's default OnPlay event.
+  Expected: greater than 0
+  But was:  0
+]]></message>
+            <stack-trace><![CDATA[at SparkPreBuildVfxTests+<RepairedDisplayPlaysBothOriginalGraphs>d__1.MoveNext () [0x0033f] in D:\Project_Spark_Master_Project\SparkCertificationSandbox\Sentinel-ad5fcaaa036241f3a709d78e9f4c515c\Assets\SparkTemporaryTVRepair\PlayModeTests\SparkPreBuildVfxTests.cs:56
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Saving results to: C:/Users/sujau/AppData/LocalLow/Project Spark Sentinel QA/Sentinel-ad5fcaaa036241f3a709d78e9f4c515c\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

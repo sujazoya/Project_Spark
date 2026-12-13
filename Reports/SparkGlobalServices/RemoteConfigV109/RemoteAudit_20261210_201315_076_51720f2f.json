@@ -1,0 +1,49 @@
+{
+    "schema": "spark.remote.cert.v109",
+    "kind": "RemoteAudit",
+    "status": "PASS",
+    "authority": "EDITOR_LOCAL_ONLY",
+    "production": "BLOCKED",
+    "remoteDelivery": "NOT_IMPLEMENTED",
+    "generatedUtc": "2026-12-10T20:13:15.0737527Z",
+    "total": 9,
+    "passed": 9,
+    "checks": [
+        {
+            "name": "Unity version",
+            "passed": true
+        },
+        {
+            "name": "Android target",
+            "passed": true
+        },
+        {
+            "name": "Expected package",
+            "passed": true
+        },
+        {
+            "name": "No compilation failure",
+            "passed": true
+        },
+        {
+            "name": "Firebase Core API visible",
+            "passed": true
+        },
+        {
+            "name": "Firebase Remote Config API visible",
+            "passed": true
+        },
+        {
+            "name": "RemoteConfig catalog present and not mock-enabled",
+            "passed": true
+        },
+        {
+            "name": "Guardian gates closed",
+            "passed": true
+        },
+        {
+            "name": "Live delivery blocked",
+            "passed": true
+        }
+    ]
+}

@@ -149,7 +149,7 @@ private void DebugElectricalState()
         this);
 }
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             forwardVoltage =
                 Mathf.Max(

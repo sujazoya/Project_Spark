@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-07T16:47:43+05:30",
-  "status": "Editor checks completed where verified. Android release remains gated.",
+  "status": "MainMenu and TV verification passed. Android preflight remains gated.",
   "freeze": {
     "files": 1129,
     "archive": "Reports/Spark_Final_Release_Readiness/Spark_Design_B_Release_Baseline.zip",
@@ -104,5 +104,35 @@
     "level25Official": "5/5 (isolated Factory review)",
     "level21Official": "3/3 (isolated Factory review)",
     "level1Official": "1/1 (isolated native review)"
+  },
+  "latestPracticalPreBuild": {
+    "dateLocal": "2026-12-13",
+    "mainMenu": {
+      "spriteAssetsRestored": 3,
+      "referencesRestored": 4,
+      "editModePassed": 1,
+      "unresolvedSceneObjectReferences": 0
+    },
+    "tv": {
+      "playModePassed": 1,
+      "authoredGraphsEmitting": 2
+    },
+    "android": {
+      "mode": "DevelopmentAPK",
+      "result": "PREFLIGHT_BLOCKED",
+      "fingerprint": "660cc1a3cbd202f1d5a0ad943e09c91363df8f918f40eea7e548cb376238e329",
+      "audit": "Builds/SparkSmartBuild/Reports/20261212_185539_910_a04bb6a3.json",
+      "blockers": [
+        "GATE_ABILITIES",
+        "GATE_FINAL",
+        "TEST_EVIDENCE"
+      ],
+      "warningCount": 10,
+      "keystoreAliasListsKeyEntry": true,
+      "authenticatedSigningCheckPassed": false,
+      "playerBuildCreated": false
+    },
+    "productionSaveHashesMatch": true,
+    "report": "Reports/Spark_Final_Release_Readiness/PreBuild/Final_PreBuild_Verification.md"
   }
 }

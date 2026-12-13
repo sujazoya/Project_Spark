@@ -320,6 +320,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     await Wait(() => hub.IsPaused && !supply.IsOutputActive, 35, "canonical drawing pause with isolated power");
                     int completed = hub.CompletedSteps;
                     Require(wired == 0 && arms.AreOriginalArmsResting, "The pause must occur before any wires are committed.");
+                    log("PASS wire.pause | the active owner paused at the isolation boundary before a wire commit.");
                     executive.Ask("spark resume drawing");
                     Require(hub.IsExecuting && hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Running &&
                         hub.WiringOperationRevision == prior + 1 && hub.CompletedSteps == completed,
@@ -357,7 +358,9 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                         log("PASS " + ability + " cancelled preview cannot authorize native operation.");
                         executive.Ask(preview);
                         Require(executive.LastAnswer.Contains("PREVIEW ONLY", StringComparison.Ordinal) && !hub.IsExecuting, executive.LastAnswer);
+                        log($"PASS omega.{ability.ToLowerInvariant()}_native_cancel | cancelled review could not execute; the native owner remained idle.");
                     }
+                    log($"PASS omega.{(ability == "FORGE" ? "forge_plan" : ability.ToLowerInvariant() + "_native_plan")} | reviewed native preview did not acquire the tool.");
                     log("PASS " + ability + " preview; explicitly launching reviewed native operation.");
                 }
                 if (forge) arms.ResetRetractionAudit();
@@ -520,6 +523,9 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                             "FORGE did not independently report native and official completion: " + executive.LastAnswer);
                         if (prime || absolute) Require(executive.LastAnswer.Contains("PRIME VERIFIED 3/3", StringComparison.Ordinal) && executive.LastAnswer.Contains($"live electrical connection audit {pairs.Length}/{pairs.Length}", StringComparison.Ordinal), "PRIME independent circuit audit failed: " + executive.LastAnswer);
                         log("PASS " + ability + " Live route verified: " + executive.LastAnswer);
+                        log($"PASS omega.{(ability == "FORGE" ? "forge_verify" : ability.ToLowerInvariant() + "_native_status")} | current official objective and owner evidence.");
+                        if (generator || prime || absolute)
+                            log($"PASS omega.{ability.ToLowerInvariant()}_native_approve | reviewed dispatch completed the authored native recipe.");
                     }
                     if (canonicalCommands)
                     {
@@ -665,7 +671,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             resume.Confirm();
             Require(resume.Stage == NexusStage.Running && hub.IsExecuting && !hub.IsPaused && hub.WiringOperationRevision == original + 1,
                 "Continue did not resume the same paused native owner. " + resume.Detail);
-            log("PASS NEXUS Continue resumed the existing approved operation without incrementing its owner revision.");
+            log("PASS wire.continue | NEXUS required consent both before start and before resuming the same paused native owner.");
         }
 
         private static string ProcedureDigest(System.Collections.Generic.IEnumerable<SparkAutoDrawStep> steps) =>

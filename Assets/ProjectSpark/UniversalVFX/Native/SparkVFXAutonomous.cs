@@ -22,6 +22,7 @@ namespace ProjectSpark.UniversalVFX.Native {
         LevelGamePlayManager manager; SparkLevelLayoutLoader loader; SparkLevelLayout currentLayout;
         float next; bool dirty=true, ownsBindings; string lastStatus;
         IEnumerator discovery;
+        int reportedBoundSources = -1;
         public string Status {get;private set;}="Awaiting gameplay";
         public int BoundSources=>events?events.BoundSourceCount:0;
         public int TrackedDevices=>devices?devices.TrackedCount:0;
@@ -48,7 +49,7 @@ namespace ProjectSpark.UniversalVFX.Native {
         void Loaded(SparkLevelLayout layout){currentLayout=layout;devices.Clear();dirty=true;}
         void Unloaded(){currentLayout=null;devices.Clear();service.StopAll();dirty=true;}
         void SetLoader(SparkLevelLayoutLoader value){if(loader==value)return;if(loader){loader.LayoutLoaded-=Loaded;loader.LayoutUnloaded-=Unloaded;}loader=value;currentLayout=loader?loader.ActiveLayout:null;if(loader){loader.LayoutLoaded+=Loaded;loader.LayoutUnloaded+=Unloaded;}}
-        void Release(){if(events)events.enabled=false;if(wires)wires.enabled=false;if(devices){devices.enabled=false;devices.Clear();}if(hud)hud.enabled=false;if(service)service.StopAll();SetLoader(null);manager=null;currentLayout=null;ownsBindings=false;}
+        void Release(){if(events)events.enabled=false;if(wires)wires.enabled=false;if(devices){devices.enabled=false;devices.Clear();}if(hud)hud.enabled=false;if(service)service.StopAll();SetLoader(null);manager=null;currentLayout=null;ownsBindings=false;reportedBoundSources=-1;}
         static bool Valid<T>(T x) where T:Behaviour=>x&&x.isActiveAndEnabled&&x.gameObject.scene.IsValid()&&x.gameObject.scene.isLoaded;
         static T Unique<T>(Scene preferred) where T:Behaviour {
             T local=null,global=null;int lc=0,gc=0;
@@ -108,7 +109,12 @@ namespace ProjectSpark.UniversalVFX.Native {
             service.observer=selection&&selection.SelectionCamera&&selection.SelectionCamera.isActiveAndEnabled?selection.SelectionCamera:Camera.main;
             hud.enabled=settings.screenFeedback||settings.voiceFeedback;hud.showStatus=settings.screenFeedback;hud.showVoice=settings.voiceFeedback;hud.BindCharacter(character);
             devices.enabled=true;devices.Reconcile(solver,currentLayout,scene);ownsBindings=true;
-            Report("Automatic gameplay binding active; sources="+events.BoundSourceCount+"; unresolved or ambiguous optional channels remain quiet.");
+            int boundSources = events.BoundSourceCount;
+            if (reportedBoundSources != boundSources)
+            {
+                reportedBoundSources = boundSources;
+                Report("Automatic gameplay binding active; sources="+boundSources+"; unresolved or ambiguous optional channels remain quiet.");
+            }
         }
     }
 }

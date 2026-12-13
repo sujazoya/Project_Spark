@@ -1,0 +1,91 @@
+{
+    "schema": "spark.master.tests.v1010",
+    "authority": "ISOLATED_SYNTHETIC_ONLY",
+    "production": "BLOCKED",
+    "generatedUtc": "2026-12-10T21:11:10.8081404Z",
+    "status": "PASS",
+    "total": 20,
+    "passed": 20,
+    "checks": [
+        {
+            "name": "Valid local report",
+            "passed": true
+        },
+        {
+            "name": "Wrong schema denied",
+            "passed": true
+        },
+        {
+            "name": "Wrong kind denied",
+            "passed": true
+        },
+        {
+            "name": "Wrong authority denied",
+            "passed": true
+        },
+        {
+            "name": "Open production denied",
+            "passed": true
+        },
+        {
+            "name": "Fabricated totals denied",
+            "passed": true
+        },
+        {
+            "name": "Missing checks denied",
+            "passed": true
+        },
+        {
+            "name": "Duplicate check denied",
+            "passed": true
+        },
+        {
+            "name": "False pass count denied",
+            "passed": true
+        },
+        {
+            "name": "Reported failure retained",
+            "passed": true
+        },
+        {
+            "name": "Failure status retained",
+            "passed": true
+        },
+        {
+            "name": "Absent manager is not disabled",
+            "passed": true
+        },
+        {
+            "name": "Mock is not live ready",
+            "passed": true
+        },
+        {
+            "name": "Ready does not confer authority",
+            "passed": true
+        },
+        {
+            "name": "Catalog 24 unique service IDs",
+            "passed": true
+        },
+        {
+            "name": "Guardian gates closed",
+            "passed": true
+        },
+        {
+            "name": "Missing report distinct",
+            "passed": true
+        },
+        {
+            "name": "Local report read and digest",
+            "passed": true
+        },
+        {
+            "name": "Newest failed report not hidden",
+            "passed": true
+        },
+        {
+            "name": "Oversized newest report denied",
+            "passed": true
+        }
+    ]
+}

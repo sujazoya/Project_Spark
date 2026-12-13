@@ -70,7 +70,7 @@ namespace ProjectSpark.Gameplay
                  to == positiveTerminal);
         }
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             startupVoltage =
                 Mathf.Max(

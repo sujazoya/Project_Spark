@@ -2,6 +2,8 @@ using System;
 using ProjectSpark.Cameras;
 using ProjectSpark.AI.Tutorial;
 using ProjectSpark.HolographicViewer;
+using ProjectSpark.SparkV5.Pro;
+using ProjectSpark.UnifiedEngineering;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -23,6 +25,14 @@ namespace ProjectSpark.Gameplay.AxisForge
         private readonly Image[] axisTabs = new Image[6];
         private GameObject faultControls, safetyControls;
         private GameObject assemblyControls, copperControls, diagnosticControls;
+        private GameObject boardConsole;
+        private Canvas boardOverlay;
+        private Rect boardSafeArea;
+        private Vector2Int boardScreenSize;
+        private float boardScale;
+        private SparkEngineeringControlPanel engineeringPanel;
+        private SparkEngineeringMissionAdvisorPanel missionPanel;
+        private SparkUnifiedEngineeringCoordinator engineeringStatus;
         private Button resumeButton;
         private Camera boardCamera;
         private CinemachineBrain brain;
@@ -83,6 +93,7 @@ namespace ProjectSpark.Gameplay.AxisForge
 
         private void RestoreView()
         {
+            ReleaseBoardConsole();
             if (generalCoach) generalCoach.enabled = true;
             if (addedRaycaster) Destroy(addedRaycaster);
             if (!viewOwned || !boardCamera) return;
@@ -94,6 +105,78 @@ namespace ProjectSpark.Gameplay.AxisForge
             boardCamera.orthographicSize = oldSize;
             boardCamera.nearClipPlane = oldNearClip;
             viewOwned = false;
+        }
+
+        private void ClaimBoardConsole()
+        {
+            engineeringPanel = FindFirstObjectByType<SparkEngineeringControlPanel>();
+            missionPanel = FindFirstObjectByType<SparkEngineeringMissionAdvisorPanel>();
+            engineeringStatus = FindFirstObjectByType<SparkUnifiedEngineeringCoordinator>();
+            if (engineeringPanel)
+            {
+                engineeringPanel.SetBoardWorkspace(true);
+                engineeringPanel.VisibilityChanged += EngineeringVisibilityChanged;
+            }
+            if (missionPanel)
+            {
+                missionPanel.SetBoardWorkspace(true);
+                missionPanel.VisibilityChanged += MissionVisibilityChanged;
+            }
+            if (engineeringStatus) engineeringStatus.BoardWorkspaceActive = true;
+        }
+
+        private void ReleaseBoardConsole()
+        {
+            Canvas.preWillRenderCanvases -= PositionBoardConsole;
+            if (engineeringPanel)
+            {
+                engineeringPanel.VisibilityChanged -= EngineeringVisibilityChanged;
+                engineeringPanel.SetBoardWorkspace(false);
+                engineeringPanel = null;
+            }
+            if (missionPanel)
+            {
+                missionPanel.VisibilityChanged -= MissionVisibilityChanged;
+                missionPanel.SetBoardWorkspace(false);
+                missionPanel = null;
+            }
+            if (engineeringStatus) engineeringStatus.BoardWorkspaceActive = false;
+            if (boardConsole) boardConsole.SetActive(false);
+        }
+
+        private void PositionBoardConsole()
+        {
+            if (!boardConsole || !boardOverlay || boardOverlay.scaleFactor <= 0f) return;
+            var safe = Screen.safeArea;
+            var screen = new Vector2Int(Screen.width, Screen.height);
+            float scale = boardOverlay.scaleFactor;
+            if (screen == boardScreenSize && safe == boardSafeArea && Mathf.Approximately(scale, boardScale)) return;
+            boardScreenSize = screen;
+            boardSafeArea = safe;
+            boardScale = scale;
+            var console = (RectTransform)boardConsole.transform;
+            console.anchoredPosition = new Vector2(20 + safe.xMin / scale, -128 - (screen.y - safe.yMax) / scale);
+            float heightFit = (safe.height / scale - 136) / console.rect.height;
+            float widthFit = (safe.width / scale - 40) / console.rect.width;
+            console.localScale = Vector3.one * Mathf.Clamp(Mathf.Min(heightFit, widthFit), .1f, 1f);
+        }
+
+        private void EngineeringVisibilityChanged(bool open)
+        {
+            if (open && missionPanel) missionPanel.SetExpanded(false);
+            RefreshConsoleOwnership();
+        }
+
+        private void MissionVisibilityChanged(bool open)
+        {
+            if (open && engineeringPanel) engineeringPanel.SetExpanded(false);
+            RefreshConsoleOwnership();
+        }
+
+        private void RefreshConsoleOwnership()
+        {
+            if (boardConsole) boardConsole.SetActive(
+                !(engineeringPanel && engineeringPanel.IsExpanded) && !(missionPanel && missionPanel.IsExpanded));
         }
 
         public void BoardView()
@@ -170,14 +253,16 @@ namespace ProjectSpark.Gameplay.AxisForge
             var overlay = new GameObject("RAX-28 service console", typeof(RectTransform), typeof(Canvas),
                 typeof(CanvasScaler), typeof(GraphicRaycaster));
             overlay.transform.SetParent(transform, false);
-            var canvas = overlay.GetComponent<Canvas>();
+            var canvas = boardOverlay = overlay.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 47;
             var scaler = overlay.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1600, 900);
-            scaler.matchWidthOrHeight = .5f;
-            var panel = Panel((RectTransform)overlay.transform, "Service console", 20, 58, 370, 663, Ink);
+            scaler.referenceResolution = new Vector2(1600, 960);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            var console = Panel((RectTransform)overlay.transform, "Axis Forge workspace", 20, 128, 370, 823, Color.clear);
+            boardConsole = console.gameObject;
+            var panel = Panel(console, "Service console", 0, 0, 370, 663, Ink);
             panel.GetComponent<Image>().raycastTarget = true;
             Panel(panel, "Accent", 0, 0, 370, 3, Accent);
             Label(panel, "THE AXIS FORGE", 15, 13, 340, 38, 27, Color.white);
@@ -246,7 +331,7 @@ namespace ProjectSpark.Gameplay.AxisForge
                 ("Reset U48", () => ResetSafety()), ("W353 pad view", () => { SelectRoute(routes.Length); PadView(); })
             }, 539);
             hintText = Label(panel, "", 16, 611, 338, 52, 13, new Color(.71f, .85f, .90f));
-            var scopePanel = Panel((RectTransform)overlay.transform, "Axis current and workcell", 20, 732, 370, 149, Ink);
+            var scopePanel = Panel(console, "Axis current and workcell", 0, 674, 370, 149, Ink);
             axisCaption = Label(scopePanel, "", 12, 7, 196, 20, 13, Accent);
             Label(scopePanel, "VIRTUAL POSE", 239, 7, 120, 20, 13, Accent);
             scope = Box(scopePanel, "Selected U, V, W current and tracking error", 12, 31, 217, 107)
@@ -254,6 +339,8 @@ namespace ProjectSpark.Gameplay.AxisForge
             scope.raycastTarget = false;
             posePlot = Box(scopePanel, "Measured tool pose", 239, 31, 119, 107).gameObject.AddComponent<SparkLevel120PosePlot>();
             posePlot.raycastTarget = false;
+            ClaimBoardConsole();
+            Canvas.preWillRenderCanvases += PositionBoardConsole;
         }
 
         public void SelectAxis(int axis)
@@ -292,15 +379,22 @@ namespace ProjectSpark.Gameplay.AxisForge
         {
             if (!progressText) return;
             if (addedRaycaster) addedRaycaster.enabled = stage != 1;
+            bool copperAvailable = stage == 1 || stage is >= 2 and <= 5 && !Construction && !powered;
+            var route = Selected;
+            if (boardConsole.activeInHierarchy) RefreshConsoleReadouts(copperAvailable, route);
+            UpdateBoardMarkers(copperAvailable, route);
+        }
+
+        private void RefreshConsoleReadouts(bool copperAvailable, Route route)
+        {
             assemblyControls.SetActive(stage == 0);
-            copperControls.SetActive(stage == 1 || stage is >= 2 and <= 5 && !Construction && !powered);
-            diagnosticControls.SetActive(stage >= 2 && !copperControls.activeSelf);
+            copperControls.SetActive(copperAvailable);
+            diagnosticControls.SetActive(stage >= 2 && !copperAvailable);
             faultControls.SetActive(stage == 4 && diagnosticControls.activeSelf);
             safetyControls.SetActive(stage >= 5 && diagnosticControls.activeSelf);
             if (assemblyControls.activeSelf) resumeButton.interactable = installed == 0 && PlayerPrefs.HasKey(CheckpointKey);
             progressText.text = $"{stage}/6 OBJECTIVES\n{installed}/{PartCount} parts    {routed}/{RouteCount} routes    {plated}/{ViaCount} vias";
             progressFill.rectTransform.sizeDelta = new Vector2(338f * stage / 6f, 4f);
-            var route = Selected;
             statusText.text = stage == 0 ? "ASSEMBLY" : copperControls.activeSelf ? "COPPER & VIAS" : benchState;
             statusText.color = activeFault >= 0 && !reworked || interrupted && !safetyReset ? Amber : Accent;
 
@@ -318,8 +412,16 @@ namespace ProjectSpark.Gameplay.AxisForge
             axisCaption.text = $"{(char)('A' + selectedAxis)}  U/V/W ±{CurrentScale:F1} A  ·  ERR ±{TrackingScale:F1}°";
             posePlot.Present(robot.Actual, robot.Goal.position, TorqueOn);
             for (int axis = 0; axis < axisTabs.Length; axis++)
-            {
                 axisTabs[axis].color = axis == selectedAxis ? new Color(.16f, .35f, .41f) : new Color(.035f, .11f, .14f);
+            hintText.text = copperAvailable ? $"{route.from.name} → {route.to.name}\nGold start / cyan destination" : evidence;
+            if (diagnosticControls.activeSelf && routingView && !focused)
+                hintText.text = $"Copper layer L{layer:00} of {LayerCount}\n" + hintText.text;
+        }
+
+        private void UpdateBoardMarkers(bool copperAvailable, Route route)
+        {
+            for (int axis = 0; axis < axisTabs.Length; axis++)
+            {
                 var marker = axisMarkers[axis];
                 marker.enabled = powered && !routingView;
                 if (!marker.enabled) continue;
@@ -329,12 +431,9 @@ namespace ProjectSpark.Gameplay.AxisForge
                 lampBlock.SetColor("_EmissionColor", color * .32f);
                 marker.SetPropertyBlock(lampBlock);
             }
-            hintText.text = copperControls.activeSelf ? $"{route.from.name} → {route.to.name}\nGold start / cyan destination" : evidence;
-            if (diagnosticControls.activeSelf && routingView && !focused)
-                hintText.text = $"Copper layer L{layer:00} of {LayerCount}\n" + hintText.text;
             locationMarker.enabled = stage == 0 && installed < PartCount;
             if (locationMarker.enabled) locationMarker.transform.position = parts[footprint].footprint.position + Vector3.up * .17f;
-            bool highlight = routingView && layer == route.layer && (copperControls.activeSelf || route == jumper);
+            bool highlight = routingView && layer == route.layer && (copperAvailable || route == jumper);
             startMarker.enabled = endMarker.enabled = highlight;
             if (highlight)
             {

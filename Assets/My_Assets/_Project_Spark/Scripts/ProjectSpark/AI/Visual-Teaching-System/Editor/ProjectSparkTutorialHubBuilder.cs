@@ -181,7 +181,7 @@ public static class ProjectSparkTutorialHubBuilder
         tmp.enableAutoSizing = true;
         tmp.fontSizeMin = 11;
         tmp.fontSizeMax = size;
-        tmp.enableWordWrapping = true;
+        tmp.textWrappingMode = TMPro.TextWrappingModes.Normal;
         tmp.raycastTarget = false;
         return tmp;
     }

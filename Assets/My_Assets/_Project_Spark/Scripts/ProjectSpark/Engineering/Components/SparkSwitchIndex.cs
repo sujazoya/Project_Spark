@@ -376,7 +376,7 @@ private int lastNotifiedIndex = -1;
         // UNITY VALIDATION
         // ============================================================
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             positionCount =
                 Mathf.Max(

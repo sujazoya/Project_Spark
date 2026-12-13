@@ -8,7 +8,7 @@ namespace ProjectSpark.Gameplay
     public sealed class SparkLevel86ArenaView : MonoBehaviour
     {
         private Transform arena;
-        private Camera camera;
+        private new Camera camera;
         private ProjectSpark.Cameras.SparkGameCameraRig sharedRig;
         private Vector3 originalPosition;
         private Quaternion originalRotation;

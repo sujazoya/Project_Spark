@@ -10,10 +10,14 @@ namespace ProjectSpark.Gameplay.AxisForge
         private Vector3 requested;
         private bool driving;
 
+        private static bool SamePoint(Vector3 first, Vector3 second) =>
+            (first - second).sqrMagnitude < .0001f * .0001f;
+
         internal void Present(SparkLevel120Robot.Geometry current, Vector3 target, bool active)
         {
-            if (Vector3.Distance(measured.Tip.position, current.Tip.position) < .0001f &&
-                Vector3.Distance(requested, target) < .0001f && driving == active) return;
+            if (SamePoint(measured.Shoulder, current.Shoulder) && SamePoint(measured.Elbow, current.Elbow) &&
+                SamePoint(measured.Wrist, current.Wrist) && SamePoint(measured.Tip.position, current.Tip.position) &&
+                SamePoint(requested, target) && driving == active) return;
             measured = current;
             requested = target;
             driving = active;

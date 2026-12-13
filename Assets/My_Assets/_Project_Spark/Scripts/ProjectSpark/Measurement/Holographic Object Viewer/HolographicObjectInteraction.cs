@@ -139,7 +139,10 @@ namespace ProjectSpark.HolographicViewer
         private void Update()
         {
             if (Mouse.current == null)
+            {
+                SetHovered(null);
                 return;
+            }
 
             if (viewerCamera == null)
             {
@@ -156,11 +159,21 @@ namespace ProjectSpark.HolographicViewer
                 return;
             }
 
-            UpdateHover();
-            UpdateSelection();
+            Vector2 pointer = Mouse.current.position.ReadValue();
+            if (float.IsNaN(pointer.x) || float.IsInfinity(pointer.x) ||
+                float.IsNaN(pointer.y) || float.IsInfinity(pointer.y) ||
+                !global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryCreate(
+                    viewerCamera, pointer, out Ray ray))
+            {
+                SetHovered(null);
+                return; // Invalid input is not an empty-space click.
+            }
+
+            UpdateHover(ray);
+            UpdateSelection(ray);
         }
 
-        private void UpdateHover()
+        private void UpdateHover(Ray ray)
         {
             if (blockWorldInteractionOverUI &&
                 IsPointerOverUI())
@@ -169,11 +182,8 @@ namespace ProjectSpark.HolographicViewer
                 return;
             }
 
-            Vector2 mousePosition =
-                Mouse.current.position.ReadValue();
-
             if (!TryRaycastComponent(
-                    mousePosition,
+                    ray,
                     out HolographicComponentVisual visual,
                     out _))
             {
@@ -184,7 +194,7 @@ namespace ProjectSpark.HolographicViewer
             SetHovered(visual);
         }
 
-        private void UpdateSelection()
+        private void UpdateSelection(Ray ray)
         {
             if (measurement != null &&
                 measurement.IsActive)
@@ -201,11 +211,8 @@ namespace ProjectSpark.HolographicViewer
                 return;
             }
 
-            Vector2 mousePosition =
-                Mouse.current.position.ReadValue();
-
             if (TryRaycastComponent(
-                    mousePosition,
+                    ray,
                     out HolographicComponentVisual visual,
                     out HolographicComponentData data))
             {
@@ -218,7 +225,7 @@ namespace ProjectSpark.HolographicViewer
         }
 
         private bool TryRaycastComponent(
-            Vector2 mousePosition,
+            Ray ray,
             out HolographicComponentVisual visual,
             out HolographicComponentData data)
         {
@@ -227,9 +234,6 @@ namespace ProjectSpark.HolographicViewer
 
             if (viewerCamera == null)
                 return false;
-
-            Ray ray =
-                viewerCamera.ScreenPointToRay(mousePosition);
 
             if (!Physics.Raycast(
                     ray,

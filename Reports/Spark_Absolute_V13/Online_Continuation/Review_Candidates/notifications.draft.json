@@ -1,0 +1,93 @@
+{
+  "config": {
+    "schema": 1,
+    "package": "com.sarabix.spark.staging",
+    "revision": 1,
+    "issuedUtc": 1797139434,
+    "expiresUtc": 1797225834,
+    "enabled": false,
+    "campaigns": [
+      {
+        "id": "app_update",
+        "enabled": false,
+        "title": "App update available",
+        "message": "A new version of Project Spark is available. Would you like to update?",
+        "delivery": "BOTH",
+        "startUtc": 1797139434,
+        "endUtc": 1797146634,
+        "maxVersionCode": 1,
+        "buttons": [
+          {
+            "text": "Update now",
+            "action": "UPDATE_APP"
+          },
+          {
+            "text": "Later",
+            "action": "DISMISS"
+          }
+        ]
+      },
+      {
+        "id": "rate_app",
+        "enabled": false,
+        "title": "Enjoying Project Spark?",
+        "message": "Would you like to rate Project Spark on Google Play?",
+        "delivery": "IN_APP",
+        "startUtc": 1797139434,
+        "endUtc": 1797146634,
+        "maxVersionCode": 0,
+        "buttons": [
+          {
+            "text": "Yes, rate app",
+            "action": "RATE_APP"
+          },
+          {
+            "text": "No, thanks",
+            "action": "DISMISS"
+          }
+        ]
+      },
+      {
+        "id": "event_notice",
+        "enabled": false,
+        "title": "Engineering event",
+        "message": "A new engineering challenge is ready. Open Project Spark to explore.",
+        "delivery": "BOTH",
+        "startUtc": 1797139434,
+        "endUtc": 1797146634,
+        "maxVersionCode": 0,
+        "buttons": [
+          {
+            "text": "Play now",
+            "action": "OPEN_GAME"
+          },
+          {
+            "text": "Later",
+            "action": "DISMISS"
+          }
+        ]
+      },
+      {
+        "id": "announcement",
+        "enabled": false,
+        "title": "SPARK announcement",
+        "message": "Important news from SARABIX Interactive.",
+        "delivery": "PUSH",
+        "startUtc": 1797139434,
+        "endUtc": 1797143034,
+        "maxVersionCode": 0,
+        "buttons": [
+          {
+            "text": "Open game",
+            "action": "OPEN_GAME"
+          },
+          {
+            "text": "Dismiss",
+            "action": "DISMISS"
+          }
+        ]
+      }
+    ]
+  },
+  "digest": "028020b6dd82262ca30318267fba7b2e37a965e73c9b20390f98411774c7e252"
+}

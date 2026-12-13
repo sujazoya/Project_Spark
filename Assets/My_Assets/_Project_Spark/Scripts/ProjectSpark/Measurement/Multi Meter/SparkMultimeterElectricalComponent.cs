@@ -115,7 +115,7 @@ namespace ProjectSpark.Measurement
             SetCurrentMeasurementEnabled(false);
         }
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             shuntResistanceOhms =
                 Mathf.Max(

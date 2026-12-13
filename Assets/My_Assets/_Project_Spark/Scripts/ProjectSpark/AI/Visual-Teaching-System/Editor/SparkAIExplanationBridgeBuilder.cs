@@ -193,7 +193,7 @@ public static class SparkAIExplanationBridgeBuilder
 
         TextMeshProUGUI entry = (TextMeshProUGUI)Text(viewport.transform, "InputText",
             "", 16, White, 0, 0, w - 24, h - 6);
-        entry.enableWordWrapping = false;
+        entry.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
         TextMeshProUGUI placeholder = (TextMeshProUGUI)Text(viewport.transform, "Placeholder",
             "Why is this component behaving this way?", 15, Muted, 0, 0, w - 24, h - 6);
         placeholder.fontStyle = FontStyles.Italic;

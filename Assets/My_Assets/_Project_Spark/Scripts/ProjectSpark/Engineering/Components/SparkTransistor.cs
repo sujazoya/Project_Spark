@@ -116,7 +116,7 @@ namespace ProjectSpark.Gameplay
                  to == baseTerminal);
         }
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             baseThreshold =
                 Mathf.Max(

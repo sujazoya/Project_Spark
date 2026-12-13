@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "name": "Verified Console XML versus 138 achievement and seven leaderboard mappings",
+      "status": "PASS",
+      "negativeFixturesPassed": 6
+    },
+    {
+      "name": "Node targeted tests",
+      "status": "PASS",
+      "passed": 13,
+      "failed": 0,
+      "transcript": "Node_Verification.txt"
+    },
+    {
+      "name": "Local Firestore emulator",
+      "status": "PASS",
+      "passed": 5,
+      "failed": 0,
+      "transcript": "Firestore_Emulator.txt"
+    },
+    {
+      "name": "Unity Roslyn target matrix",
+      "status": "PASS",
+      "targets": [
+        "Editor",
+        "AndroidRelease",
+        "StagingDevelopment",
+        "FirebaseOnlyDevelopment"
+      ],
+      "transcript": "Unity_Managed_Compile.txt"
+    },
+    {
+      "name": "Master Handler isolated Electron smoke and installed file hash checks",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual Unity resource map parser under standalone .NET",
+      "status": "PASS",
+      "passed": 7,
+      "transcript": "Managed_Registry_Verification.txt"
+    },
+    {
+      "name": "Unity native Edit Mode policy window and Play Mode",
+      "status": "NOT TESTED",
+      "detail": "Existing Editor accessibility was unavailable after an evidence-based retry. No additional Unity process was started."
+    },
+    {
+      "name": "Physical Android and Google account operations",
+      "status": "NOT TESTED"
+    },
+    {
+      "name": "Android build authorization",
+      "status": "REQUIRES DEVELOPER APPROVAL"
+    }
+  ]
+}

@@ -34,7 +34,7 @@ namespace ProjectSpark.AAAArchitecture
         private Action<SparkAAALevel> selected;
         private SparkAAALevel item;
         private Action missionSelected;
-        private Coroutine animation;
+        private new Coroutine animation;
 
         private void OnEnable()
         {

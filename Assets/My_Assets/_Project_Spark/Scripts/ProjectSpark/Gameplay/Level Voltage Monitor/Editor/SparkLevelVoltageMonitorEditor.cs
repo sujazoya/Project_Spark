@@ -386,7 +386,7 @@ namespace ProjectSpark.EditorTools
             text.color = Hex(foreground);
             text.fontSize = fontSize;
             text.enableAutoSizing = false;
-            text.enableWordWrapping = true;
+            text.textWrappingMode = TMPro.TextWrappingModes.Normal;
             text.margin = new Vector4(4f, 6f, 4f, 6f);
         }
 
@@ -456,7 +456,7 @@ namespace ProjectSpark.EditorTools
             tmp.color = color;
             tmp.richText = true;
             tmp.raycastTarget = false;
-            tmp.enableWordWrapping = true;
+            tmp.textWrappingMode = TMPro.TextWrappingModes.Normal;
             tmp.overflowMode = TextOverflowModes.Overflow;
             return tmp;
         }
@@ -497,7 +497,7 @@ namespace ProjectSpark.EditorTools
             ContentSizeFitter fitter = text.gameObject.AddComponent<ContentSizeFitter>();
             fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            text.enableWordWrapping = true;
+            text.textWrappingMode = TMPro.TextWrappingModes.Normal;
             text.overflowMode = TextOverflowModes.Overflow;
 
             ScrollRect scroll = frame.gameObject.AddComponent<ScrollRect>();

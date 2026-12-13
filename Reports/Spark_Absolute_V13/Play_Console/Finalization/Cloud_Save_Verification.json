@@ -1,0 +1,32 @@
+{
+  "firestoreEmulator": {
+    "status": "PASS",
+    "passed": 5,
+    "failed": 0,
+    "project": "demo-spark-v13-staging"
+  },
+  "accountDeletionFixtures": {
+    "status": "PASS",
+    "passed": 2
+  },
+  "authority": "Local emulator and isolated test fixtures",
+  "checks": [
+    {
+      "name": "Owner-scoped reads and writes, revisions, stale deletion sessions",
+      "status": "PASS"
+    },
+    {
+      "name": "Direct access to legacy saves and scheduler documents rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Physical Firebase account-linked save, restore, and reconciliation",
+      "status": "NOT TESTED"
+    },
+    {
+      "name": "Production cloud save and guest migration",
+      "status": "BLOCKED",
+      "detail": "Current staged Cloud Vault is synthetic and no production migration is authorized."
+    }
+  ]
+}

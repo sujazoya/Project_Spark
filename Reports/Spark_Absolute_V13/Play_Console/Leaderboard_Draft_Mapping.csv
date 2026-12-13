@@ -1,0 +1,8 @@
+InternalId,Name,ProposalFormat,ProposalOrder,Unit,RequiredEvidence,PlayGamesId,DraftStatus
+campaign_verified,Verified Campaign Progress,NUMERIC,LARGER_IS_BETTER,distinct levels,Account-bound set of eligible evaluator-confirmed level completions,,BLOCKED_VERIFIED_SCORE_AUTHORITY
+circuit_accuracy,Circuit Accuracy,FIXED_POINT_2,LARGER_IS_BETTER,percentage points,Versioned circuit accuracy rubric with an authoritative denominator and a confirmed result,,BLOCKED_SCORE_DEFINITION
+verified_time,Verified Completion Time,TIME,SMALLER_IS_BETTER,milliseconds,Start and verified completion for one specified level and revision with a common timing policy,,BLOCKED_SCORE_DEFINITION
+measurement_precision,Measurement Precision,FIXED_POINT_2,SMALLER_IS_BETTER,percentage error,Published measurement challenge and solver-backed target with a defined zero-target rule,,BLOCKED_SCORE_DEFINITION
+motherboard,Motherboard Mastery,NUMERIC,LARGER_IS_BETTER,qualification points,Independent Level 120 certification and approved qualification scoring rubric,,BLOCKED_CERTIFICATION_SCORE
+independent_engineer,Independent Engineering,NUMERIC,LARGER_IS_BETTER,distinct levels,Verified independent-mode completions with confirmed assistance restrictions,,BLOCKED_VERIFIED_SCORE_AUTHORITY
+weekly_challenge,Weekly Circuit Challenge,NUMERIC,LARGER_IS_BETTER,challenge points,One shared signed challenge revision and an approved evaluator-based scoring formula,,BLOCKED_SCORE_DEFINITION

@@ -101,6 +101,7 @@ namespace ProjectSpark.Gameplay
         private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
 
         private MaterialPropertyBlock block;
+        private readonly List<Material> sharedMaterialScratch = new List<Material>();
         private Material[][] originalMaterials;
         private Color[][] originalSlotColors;
         private bool[][] supportsBaseColor;
@@ -398,7 +399,10 @@ namespace ProjectSpark.Gameplay
                 {
                     Renderer r = heatedRenderers[i];
                     if (r == null || originalMaterials == null || originalMaterials[i] == null) continue;
-                    int slots = Mathf.Min(r.sharedMaterials.Length, originalMaterials[i].Length);
+                    sharedMaterialScratch.Clear();
+                    r.GetSharedMaterials(sharedMaterialScratch);
+                    int slots = Mathf.Min(sharedMaterialScratch.Count, originalMaterials[i].Length);
+                    sharedMaterialScratch.Clear();
                     for (int slot = 0; slot < slots; slot++)
                     {
                         r.GetPropertyBlock(block, slot);

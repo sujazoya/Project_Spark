@@ -1,0 +1,337 @@
+{
+    "schema": "spark.master.local.v1010",
+    "authority": "EDITOR_READ_ONLY",
+    "production": "BLOCKED",
+    "remoteAdministration": "NOT_IMPLEMENTED",
+    "generatedUtc": "2026-12-10T21:13:31.2642422Z",
+    "unity": "6000.3.19f1",
+    "package": "com.sarabix.spark",
+    "cacheStatus": "PRIMARY_VALID",
+    "ledgerStatus": "UNINITIALIZED",
+    "playing": true,
+    "managerAvailable": false,
+    "managerRunning": false,
+    "guardianGatesClosed": true,
+    "healthAvailable": true,
+    "healthMapValidated": true,
+    "healthManagerBound": true,
+    "healthServiceBound": false,
+    "compilationFailed": false,
+    "activeRevision": 2,
+    "cacheHigh": 3,
+    "persistentHigh": 0,
+    "frameCount": 2048,
+    "observerFaults": 0,
+    "verifiedCompletions": 1,
+    "serviceChanges": 0,
+    "fps": 61.78160858154297,
+    "services": [
+        {
+            "id": "LocalProfile",
+            "observedState": "UNAVAILABLE",
+            "provider": "Local sandbox",
+            "mockAllowed": true,
+            "dependencies": []
+        },
+        {
+            "id": "LocalSave",
+            "observedState": "UNAVAILABLE",
+            "provider": "Local sandbox",
+            "mockAllowed": true,
+            "dependencies": [
+                "LocalProfile"
+            ]
+        },
+        {
+            "id": "Identity",
+            "observedState": "UNAVAILABLE",
+            "provider": "Firebase Authentication / game identity",
+            "mockAllowed": true,
+            "dependencies": []
+        },
+        {
+            "id": "PlayGames",
+            "observedState": "UNAVAILABLE",
+            "provider": "Google Play Games v2",
+            "mockAllowed": true,
+            "dependencies": []
+        },
+        {
+            "id": "Backend",
+            "observedState": "UNAVAILABLE",
+            "provider": "Cloud Functions / Cloud Run",
+            "mockAllowed": false,
+            "dependencies": [
+                "Identity"
+            ]
+        },
+        {
+            "id": "Integrity",
+            "observedState": "UNAVAILABLE",
+            "provider": "Play Integrity + backend",
+            "mockAllowed": false,
+            "dependencies": [
+                "Backend"
+            ]
+        },
+        {
+            "id": "Achievements",
+            "observedState": "UNAVAILABLE",
+            "provider": "Play Games",
+            "mockAllowed": true,
+            "dependencies": [
+                "PlayGames"
+            ]
+        },
+        {
+            "id": "Leaderboards",
+            "observedState": "UNAVAILABLE",
+            "provider": "Play Games + verified scores",
+            "mockAllowed": false,
+            "dependencies": [
+                "PlayGames",
+                "Integrity"
+            ]
+        },
+        {
+            "id": "CloudSave",
+            "observedState": "UNAVAILABLE",
+            "provider": "Firestore",
+            "mockAllowed": true,
+            "dependencies": [
+                "Identity"
+            ]
+        },
+        {
+            "id": "Billing",
+            "observedState": "UNAVAILABLE",
+            "provider": "Unity IAP",
+            "mockAllowed": false,
+            "dependencies": [
+                "Backend",
+                "Integrity"
+            ]
+        },
+        {
+            "id": "Subscriptions",
+            "observedState": "UNAVAILABLE",
+            "provider": "Google Play Billing",
+            "mockAllowed": false,
+            "dependencies": [
+                "Billing"
+            ]
+        },
+        {
+            "id": "Entitlements",
+            "observedState": "UNAVAILABLE",
+            "provider": "Verified backend",
+            "mockAllowed": false,
+            "dependencies": [
+                "Billing",
+                "Backend"
+            ]
+        },
+        {
+            "id": "Consent",
+            "observedState": "UNAVAILABLE",
+            "provider": "Google UMP / privacy policy",
+            "mockAllowed": false,
+            "dependencies": []
+        },
+        {
+            "id": "Advertising",
+            "observedState": "UNAVAILABLE",
+            "provider": "AdMob",
+            "mockAllowed": false,
+            "dependencies": [
+                "Consent"
+            ]
+        },
+        {
+            "id": "Analytics",
+            "observedState": "UNAVAILABLE",
+            "provider": "Firebase Analytics",
+            "mockAllowed": false,
+            "dependencies": [
+                "Consent"
+            ]
+        },
+        {
+            "id": "CrashReports",
+            "observedState": "UNAVAILABLE",
+            "provider": "Firebase Crashlytics",
+            "mockAllowed": false,
+            "dependencies": [
+                "Consent"
+            ]
+        },
+        {
+            "id": "Performance",
+            "observedState": "UNAVAILABLE",
+            "provider": "Local Unity metrics",
+            "mockAllowed": true,
+            "dependencies": []
+        },
+        {
+            "id": "RemoteConfig",
+            "observedState": "UNAVAILABLE",
+            "provider": "Firebase Remote Config",
+            "mockAllowed": false,
+            "dependencies": []
+        },
+        {
+            "id": "Notifications",
+            "observedState": "UNAVAILABLE",
+            "provider": "FCM",
+            "mockAllowed": false,
+            "dependencies": [
+                "Consent"
+            ]
+        },
+        {
+            "id": "Content",
+            "observedState": "UNAVAILABLE",
+            "provider": "Addressables / CDN",
+            "mockAllowed": false,
+            "dependencies": []
+        },
+        {
+            "id": "Updates",
+            "observedState": "UNAVAILABLE",
+            "provider": "Google Play In-App Updates",
+            "mockAllowed": false,
+            "dependencies": []
+        },
+        {
+            "id": "Reviews",
+            "observedState": "UNAVAILABLE",
+            "provider": "Google Play In-App Review",
+            "mockAllowed": false,
+            "dependencies": []
+        },
+        {
+            "id": "Support",
+            "observedState": "UNAVAILABLE",
+            "provider": "Support backend",
+            "mockAllowed": false,
+            "dependencies": [
+                "Identity"
+            ]
+        },
+        {
+            "id": "Administration",
+            "observedState": "UNAVAILABLE",
+            "provider": "Master Handler gateway",
+            "mockAllowed": false,
+            "dependencies": [
+                "Backend"
+            ]
+        }
+    ],
+    "evidence": [
+        {
+            "module": "Identity policy",
+            "file": "PolicyTests_20261210_112149_909_26637415.json",
+            "sha256": "6fcd9c590163d6aa755ffeaa74762caf251bb7126774249d57af710cb0e8e884",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 24,
+            "passed": 24
+        },
+        {
+            "module": "Progression policy",
+            "file": "PolicyTests_20261210_100453_921_34d518e0.json",
+            "sha256": "0174a011f2040b77d03eb90fdedd418faca0828bb24f3e771649bdcb3c62aa86",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 34,
+            "passed": 34
+        },
+        {
+            "module": "Vault policy",
+            "file": "PolicyTests_20261210_111613_278_517aeacc.json",
+            "sha256": "fb9b32742a463a47e405eeb6350ea62a56fffe3c4f0db362b5ae6ed4b95457cf",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 45,
+            "passed": 45
+        },
+        {
+            "module": "Guardian policy",
+            "file": "PolicyTests_20261210_134208_074_67c2d1a8.json",
+            "sha256": "7cbc743c2963fa5e78c0a2e64e8a00a5e57d08e0a3c94983faa0f17e76b350e7",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 32,
+            "passed": 32
+        },
+        {
+            "module": "Commerce policy",
+            "file": "PolicyTests_20261210_154534_849_5328ab69.json",
+            "sha256": "a7b7176cdeb9aaa33bdd6d4a75fa865937a2b70749e428db3be8ec7f9bb3f48f",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 33,
+            "passed": 33
+        },
+        {
+            "module": "Advertising policy",
+            "file": "PolicyTests_20261210_171941_512_b1eeb004.json",
+            "sha256": "0f025355268c8eaeacbe3aed1cc4bebe02f72e5a247ecf27582eee929324d145",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 43,
+            "passed": 43
+        },
+        {
+            "module": "Health environment",
+            "file": "HealthAudit_20261210_173355_458_04daace4.json",
+            "sha256": "ed1bb5386aee2b80705b09ba0b33ef59f9b0ce5c2f8b521712540d4b85082277",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 12,
+            "passed": 12
+        },
+        {
+            "module": "Health policy",
+            "file": "PolicyTests_20261210_173355_460_26f3d3c8.json",
+            "sha256": "8ec4cd2ee59af7ac5a5e990204bd8eb821ab97aa792dc314561cc36cfd27c629",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 26,
+            "passed": 26
+        },
+        {
+            "module": "Native health policy",
+            "file": "PolicyTests_20261210_195743_147_ede2c764.json",
+            "sha256": "b316a975c464ac6f9dccb78a4564fe23edc00918f0c4d9add679025e1a6cc611",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 15,
+            "passed": 15
+        },
+        {
+            "module": "Remote environment",
+            "file": "RemoteAudit_20261210_201315_076_51720f2f.json",
+            "sha256": "a7a1cebd4d8252e6ebb1e9a70fb1c89a050b7cfa881746d75832bd4287a26ea8",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 9,
+            "passed": 9
+        },
+        {
+            "module": "Remote policy",
+            "file": "PolicyTests_20261210_201431_161_a243a1f8.json",
+            "sha256": "a0a51f153cc25150d37aba6d2fe97037dd58d783042da239dbbe4639a7acc488",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 28,
+            "passed": 28
+        },
+        {
+            "module": "RSA regression",
+            "file": "",
+            "sha256": "",
+            "status": "MISSING",
+            "total": 0,
+            "passed": 0
+        },
+        {
+            "module": "Revision ledger",
+            "file": "LedgerTests_20261210_210041_900_90c9a3a5.json",
+            "sha256": "2f74559f2aea686d2917d9d779a6603acd41e122cf827f54d9d4b17c5e178a3f",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 12,
+            "passed": 12
+        }
+    ]
+}

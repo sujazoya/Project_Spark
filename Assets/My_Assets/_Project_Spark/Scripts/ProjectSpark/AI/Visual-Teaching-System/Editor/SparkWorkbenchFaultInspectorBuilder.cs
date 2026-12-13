@@ -206,7 +206,7 @@ namespace ProjectSpark.EditorTools
             text.fontSize = size;
             text.alignment = alignment;
             text.raycastTarget = false;
-            text.enableWordWrapping = true;
+            text.textWrappingMode = TMPro.TextWrappingModes.Normal;
             return text;
         }
 

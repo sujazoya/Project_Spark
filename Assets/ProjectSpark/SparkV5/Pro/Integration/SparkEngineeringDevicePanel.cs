@@ -48,7 +48,7 @@ namespace ProjectSpark.SparkV5.Pro
             t.text = value;
             t.fontSize = font;
             t.color = color;
-            t.enableWordWrapping = true;
+            t.textWrappingMode = TMPro.TextWrappingModes.Normal;
             t.raycastTarget = false;
             return t;
         }

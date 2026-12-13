@@ -25,7 +25,7 @@ namespace ProjectSpark.SparkV5.Pro.Editor
 
         private static async Task VerifyReviewedCommissioning(int slot, LevelGamePlayManager manager, SparkProExecutive executive,
             SparkEngineeringControlHub hub, SparkAINativeSignalWirePort port, Action<string> log, bool verifyMatrix,
-            bool verifyProductionCandidate)
+            bool verifyProductionCandidate, bool captureAuthorityReplay)
         {
             foreach (var reward in Object.FindObjectsByType<SparkLevelRewardBridge>(FindObjectsSortMode.None)) reward.enabled = false;
             using var progression = new SerializedObject(manager.LevelProgression);
@@ -104,6 +104,12 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 log($"PASS Original right hand retracted {arms.CompletedRightRetractions} times with " +
                     $"{arms.TableRetractionSamples} tabletop samples, zero penetrations and minimum clearance {arms.MinimumRetractionClearance:F4} m.");
                 log("PASS Hub verified native isolation, original-hand wiring and native output activation. Official 1/1. Campaign checkpoint unchanged. Production review was not written.");
+                if (captureAuthorityReplay)
+                {
+                    Require(ProjectSpark.GlobalServices.Identity.SparkIdentityManager.TryCaptureLevelOneReplay(manager, out var replay),
+                        "The staging adapter could not read the completed native circuit.");
+                    log("NATIVE LEVEL 1 REPLAY | " + replay.ToString(Newtonsoft.Json.Formatting.None));
+                }
                 if (verifyMatrix)
                 {
                     int topology = manager.CircuitSystem.TopologyVersion;
@@ -156,10 +162,11 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             settings.FindProperty("autoAdvanceOnCompletion").boolValue = false;
             settings.ApplyModifiedPropertiesWithoutUndo();
             int Slot(int number) => manager.GetCampaignLevelIndices().Single(index => manager.GetLevel(index).LevelNumber == number);
-            if (cableCase is "v32-power1" or "v30-matrix-native" or "master-blueprint1")
+            if (cableCase is "v32-power1" or "v30-matrix-native" or "master-blueprint1" or "v132-replay1")
             {
                 await VerifyReviewedCommissioning(Slot(1), manager, executive, hub, port, log,
-                    verifyMatrix: cableCase != "v32-power1", verifyProductionCandidate: cableCase == "master-blueprint1");
+                    verifyMatrix: cableCase is "v30-matrix-native" or "master-blueprint1",
+                    verifyProductionCandidate: cableCase == "master-blueprint1", captureAuthorityReplay: cableCase == "v132-replay1");
                 return;
             }
             if (cableCase is "v213-board100-auto" or "v213-board100-commissioning")

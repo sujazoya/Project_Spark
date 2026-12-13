@@ -1,0 +1,1651 @@
+--- a/Assets/ProjectSpark/SparkV5/Pro/Integration/SparkEngineeringControlPanel.cs
++++ b/Assets/ProjectSpark/SparkV5/Pro/Integration/SparkEngineeringControlPanel.cs
+@@ -26,13 +26,39 @@
+         private Button autoButton;
+         private Button hideButton;
+         private RectTransform screenArea;
++        private RectTransform workspaceTab, workspacePanel;
+         private Rect lastSafeArea;
+         private Vector2Int lastScreenSize;
+         private readonly Color textColor = new Color(.85f, .95f, 1f, 1f);
+         private readonly Color mutedColor = new Color(.53f, .70f, .80f, 1f);
+         private readonly Color accentColor = new Color(.02f, .74f, .94f, 1f);
+         private readonly Color panelColor = new Color(.025f, .065f, .10f, .96f);
+-        private bool expanded;
++        private bool expanded, boardWorkspace, expandedBeforeBoard;
++        public bool IsExpanded => expanded;
++        public event Action<bool> VisibilityChanged;
++
++        public void SetExpanded(bool value)
++        {
++            if (expanded == value) return;
++            expanded = value;
++            if (panelObject) panelObject.SetActive(value);
++            VisibilityChanged?.Invoke(value);
++        }
++
++        public void SetBoardWorkspace(bool enabled)
++        {
++            if (boardWorkspace == enabled) return;
++            boardWorkspace = enabled;
++            if (enabled) expandedBeforeBoard = expanded;
++            ApplyWorkspacePosition();
++            SetExpanded(!enabled && expandedBeforeBoard);
++        }
++
++        private void ApplyWorkspacePosition()
++        {
++            if (workspaceTab) workspaceTab.anchoredPosition = new Vector2(16, boardWorkspace ? -60 : -125);
++            if (workspacePanel) workspacePanel.anchoredPosition = new Vector2(16, boardWorkspace ? -102 : -167);
++        }
+ 
+         private void Awake()
+         {
+@@ -142,23 +168,19 @@
+             ApplySafeArea();
+ 
+             GameObject toggle = UI("SparkEngineering_Toggle");
+-            Rect(toggle, screenArea, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1),
++            workspaceTab = Rect(toggle, screenArea, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1),
+                 new Vector2(16, -125), new Vector2(178, 36));
+             Image toggleImage = toggle.AddComponent<Image>();
+             toggleImage.color = new Color(.07f, .25f, .32f, .97f);
+             Button tb = toggle.AddComponent<Button>();
+             tb.targetGraphic = toggleImage;
+-            tb.onClick.AddListener(() =>
+-            {
+-                expanded = !expanded;
+-                if (panelObject) panelObject.SetActive(expanded);
+-            });
++            tb.onClick.AddListener(() => SetExpanded(!expanded));
+             var label = Label(toggle.transform, "Label", "SPARK AI  •  MODES", 15f,
+                 new Vector2(8, -7), new Vector2(164, 25), textColor, FontStyles.Bold);
+             label.alignment = TextAlignmentOptions.Center;
+ 
+             panelObject = UI("SparkEngineering_ControlPanel");
+-            Rect(panelObject, screenArea, new Vector2(0, 1), new Vector2(0, 1),
++            workspacePanel = Rect(panelObject, screenArea, new Vector2(0, 1), new Vector2(0, 1),
+                 new Vector2(0, 1), new Vector2(16, -167), new Vector2(404, 455));
+             Image panelBackground = panelObject.AddComponent<Image>();
+             panelBackground.color = panelColor;
+@@ -196,6 +218,7 @@
+                 new Vector2(15, -345), new Vector2(375, 18), accentColor);
+             logText = Label(panelObject.transform, "ActionLog", "No actions yet", 12f,
+                 new Vector2(15, -371), new Vector2(374, 76), mutedColor);
++            ApplyWorkspacePosition();
+             panelObject.SetActive(expanded);
+             EnsureEventSystem();
+         }
+--- a/Assets/ProjectSpark/SparkV5/Pro/Integration/SparkEngineeringMissionAdvisorPanel.cs
++++ b/Assets/ProjectSpark/SparkV5/Pro/Integration/SparkEngineeringMissionAdvisorPanel.cs
+@@ -17,21 +17,74 @@
+         private TMP_Text reportText;
+         private TMP_Text feedbackText;
+         private ScrollRect scroll;
++        private RectTransform drawerTab, safeArea;
++        private bool visible, visibleBeforeBoard, boardWorkspace;
++        public bool IsExpanded => visible;
++        public event Action<bool> VisibilityChanged;
+         private readonly Color titleColor = new Color(.31f, .89f, .97f);
+         private readonly Color textColor = new Color(.91f, .96f, .99f);
+ 
+-        private void Awake() { advisor = GetComponent<SparkEngineeringMissionAdvisor>(); }
++        private void Awake() { advisor = GetComponent<SparkEngineeringMissionAdvisor>(); visible = openAtStart; }
+         private void OnEnable()
+         {
+             if (!advisor) advisor = GetComponent<SparkEngineeringMissionAdvisor>();
+             if (advisor) advisor.ReportChanged += Refresh;
++            if (boardWorkspace) Canvas.preWillRenderCanvases += ApplyBoardSafeArea;
+         }
+         private void OnDisable()
+         {
+             if (advisor) advisor.ReportChanged -= Refresh;
++            Canvas.preWillRenderCanvases -= ApplyBoardSafeArea;
+         }
+         private void Start() { Build(); Refresh(); }
+         private void OnDestroy() { if (canvasObject) Destroy(canvasObject); }
++
++        public void SetExpanded(bool value)
++        {
++            if (visible == value) return;
++            visible = value;
++            if (drawer) drawer.SetActive(value);
++            VisibilityChanged?.Invoke(value);
++        }
++
++        public void SetBoardWorkspace(bool enabled)
++        {
++            if (boardWorkspace == enabled) return;
++            boardWorkspace = enabled;
++            if (enabled)
++            {
++                visibleBeforeBoard = visible;
++                if (isActiveAndEnabled) Canvas.preWillRenderCanvases += ApplyBoardSafeArea;
++            }
++            else
++            {
++                Canvas.preWillRenderCanvases -= ApplyBoardSafeArea;
++                if (safeArea)
++                {
++                    safeArea.anchorMin = Vector2.zero;
++                    safeArea.anchorMax = Vector2.one;
++                }
++            }
++            ApplyWorkspacePosition();
++            SetExpanded(!enabled && visibleBeforeBoard);
++        }
++
++        private void ApplyWorkspacePosition()
++        {
++            if (drawerTab) drawerTab.anchoredPosition = new Vector2(-18, boardWorkspace ? -84 : -125);
++            if (drawer) ((RectTransform)drawer.transform).anchoredPosition =
++                new Vector2(-18, boardWorkspace ? -126 : -167);
++        }
++
++        private void ApplyBoardSafeArea()
++        {
++            if (!safeArea || Screen.width <= 0 || Screen.height <= 0) return;
++            var safe = Screen.safeArea;
++            var min = new Vector2(safe.xMin / Screen.width, safe.yMin / Screen.height);
++            var max = new Vector2(safe.xMax / Screen.width, safe.yMax / Screen.height);
++            if (safeArea.anchorMin != min) safeArea.anchorMin = min;
++            if (safeArea.anchorMax != max) safeArea.anchorMax = max;
++        }
+ 
+         private static GameObject UI(string name, Transform parent, Vector2 anchors, Vector2 pivot,
+             Vector2 position, Vector2 dimensions)
+@@ -92,8 +145,13 @@
+             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+             scaler.matchWidthOrHeight = .5f;
+ 
+-            var tab = UI("MISSION INSPECTOR", canvasObject.transform, new Vector2(1, 1),
++            safeArea = (RectTransform)UI("MissionSafeArea", canvasObject.transform, Vector2.zero,
++                new Vector2(.5f, .5f), Vector2.zero, Vector2.zero).transform;
++            safeArea.anchorMax = Vector2.one;
++            safeArea.offsetMin = safeArea.offsetMax = Vector2.zero;
++            var tab = UI("MISSION INSPECTOR", safeArea, new Vector2(1, 1),
+                 new Vector2(1, 1), new Vector2(-18, -125), new Vector2(184, 36));
++            drawerTab = (RectTransform)tab.transform;
+             var tabImage = tab.AddComponent<Image>();
+             tabImage.color = new Color(.07f, .25f, .32f, .97f);
+             var toggle = tab.AddComponent<Button>();
+@@ -106,7 +164,7 @@
+             tabText.rectTransform.offsetMin = Vector2.zero;
+             tabText.rectTransform.offsetMax = Vector2.zero;
+ 
+-            drawer = UI("MissionInspectorDrawer", canvasObject.transform, new Vector2(1, 1),
++            drawer = UI("MissionInspectorDrawer", safeArea, new Vector2(1, 1),
+                 new Vector2(1, 1), new Vector2(-18, -167), new Vector2(460, 510));
+             var bg = drawer.AddComponent<Image>();
+             bg.color = new Color(.015f, .055f, .10f, .98f);
+@@ -117,7 +175,7 @@
+             Button(drawer.transform, "EXPORT REPORT", new Vector2(164, -49), new Vector2(140, 36),
+                 () => { feedbackText.text = advisor.ExportLastReport(); });
+             Button(drawer.transform, "CLOSE", new Vector2(312, -49), new Vector2(132, 36),
+-                () => drawer.SetActive(false));
++                () => SetExpanded(false));
+             feedbackText = Text(drawer.transform, "Feedback", "Read-only. Does not perform wiring.",
+                 new Vector2(14, -94), new Vector2(430, 28), 11, titleColor);
+ 
+@@ -138,8 +196,9 @@
+             scroll.vertical = true;
+             scroll.movementType = ScrollRect.MovementType.Clamped;
+             scroll.scrollSensitivity = 30f;
+-            toggle.onClick.AddListener(() => drawer.SetActive(!drawer.activeSelf));
+-            drawer.SetActive(openAtStart);
++            toggle.onClick.AddListener(() => SetExpanded(!visible));
++            ApplyWorkspacePosition();
++            drawer.SetActive(visible);
+             EnsureInput();
+         }
+ 
+--- a/Assets/ProjectSpark/UnifiedEngineering/Runtime/SparkUnifiedEngineeringCoordinator.cs
++++ b/Assets/ProjectSpark/UnifiedEngineering/Runtime/SparkUnifiedEngineeringCoordinator.cs
+@@ -27,6 +27,7 @@
+         private string message = "Not initialized";
+         private string statusHeading = "SPARK UNIFIED ENGINEERING  |  Inactive";
+         private string diagnosticText;
++        public bool BoardWorkspaceActive { get; set; }
+         private (bool hasExecutive, SparkEngineeringControlHub.ExecutionPhase? phase, bool hasAdvanced,
+             bool hasFactory, SparkAdaptiveBodyOrchestrator.State? bodyState, bool exam) diagnosticState;
+ 
+@@ -115,7 +116,7 @@
+ 
+         private void OnGUI()
+         {
+-            if (!showRuntimeDiagnostics) return;
++            if (!showRuntimeDiagnostics || BoardWorkspaceActive) return;
+             GUILayout.BeginArea(new Rect(15, Screen.height - 130, Mathf.Min(570, Screen.width - 30), 115), GUI.skin.box);
+             GUILayout.Label(statusHeading);
+             GUILayout.Label(message);
+--- a/Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_120_Layout/RAX28/Unity/Gameplay/SparkLevel120Controls.cs
++++ b/Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_120_Layout/RAX28/Unity/Gameplay/SparkLevel120Controls.cs
+@@ -2,6 +2,8 @@
+ using ProjectSpark.Cameras;
+ using ProjectSpark.AI.Tutorial;
+ using ProjectSpark.HolographicViewer;
++using ProjectSpark.SparkV5.Pro;
++using ProjectSpark.UnifiedEngineering;
+ using Unity.Cinemachine;
+ using UnityEngine;
+ using UnityEngine.EventSystems;
+@@ -23,6 +25,14 @@
+         private readonly Image[] axisTabs = new Image[6];
+         private GameObject faultControls, safetyControls;
+         private GameObject assemblyControls, copperControls, diagnosticControls;
++        private GameObject boardConsole;
++        private Canvas boardOverlay;
++        private Rect boardSafeArea;
++        private Vector2Int boardScreenSize;
++        private float boardScale;
++        private SparkEngineeringControlPanel engineeringPanel;
++        private SparkEngineeringMissionAdvisorPanel missionPanel;
++        private SparkUnifiedEngineeringCoordinator engineeringStatus;
+         private Button resumeButton;
+         private Camera boardCamera;
+         private CinemachineBrain brain;
+@@ -83,6 +93,7 @@
+ 
+         private void RestoreView()
+         {
++            ReleaseBoardConsole();
+             if (generalCoach) generalCoach.enabled = true;
+             if (addedRaycaster) Destroy(addedRaycaster);
+             if (!viewOwned || !boardCamera) return;
+@@ -94,6 +105,78 @@
+             boardCamera.orthographicSize = oldSize;
+             boardCamera.nearClipPlane = oldNearClip;
+             viewOwned = false;
++        }
++
++        private void ClaimBoardConsole()
++        {
++            engineeringPanel = FindFirstObjectByType<SparkEngineeringControlPanel>();
++            missionPanel = FindFirstObjectByType<SparkEngineeringMissionAdvisorPanel>();
++            engineeringStatus = FindFirstObjectByType<SparkUnifiedEngineeringCoordinator>();
++            if (engineeringPanel)
++            {
++                engineeringPanel.SetBoardWorkspace(true);
++                engineeringPanel.VisibilityChanged += EngineeringVisibilityChanged;
++            }
++            if (missionPanel)
++            {
++                missionPanel.SetBoardWorkspace(true);
++                missionPanel.VisibilityChanged += MissionVisibilityChanged;
++            }
++            if (engineeringStatus) engineeringStatus.BoardWorkspaceActive = true;
++        }
++
++        private void ReleaseBoardConsole()
++        {
++            Canvas.preWillRenderCanvases -= PositionBoardConsole;
++            if (engineeringPanel)
++            {
++                engineeringPanel.VisibilityChanged -= EngineeringVisibilityChanged;
++                engineeringPanel.SetBoardWorkspace(false);
++                engineeringPanel = null;
++            }
++            if (missionPanel)
++            {
++                missionPanel.VisibilityChanged -= MissionVisibilityChanged;
++                missionPanel.SetBoardWorkspace(false);
++                missionPanel = null;
++            }
++            if (engineeringStatus) engineeringStatus.BoardWorkspaceActive = false;
++            if (boardConsole) boardConsole.SetActive(false);
++        }
++
++        private void PositionBoardConsole()
++        {
++            if (!boardConsole || !boardOverlay || boardOverlay.scaleFactor <= 0f) return;
++            var safe = Screen.safeArea;
++            var screen = new Vector2Int(Screen.width, Screen.height);
++            float scale = boardOverlay.scaleFactor;
++            if (screen == boardScreenSize && safe == boardSafeArea && Mathf.Approximately(scale, boardScale)) return;
++            boardScreenSize = screen;
++            boardSafeArea = safe;
++            boardScale = scale;
++            var console = (RectTransform)boardConsole.transform;
++            console.anchoredPosition = new Vector2(20 + safe.xMin / scale, -128 - (screen.y - safe.yMax) / scale);
++            float heightFit = (safe.height / scale - 136) / console.rect.height;
++            float widthFit = (safe.width / scale - 40) / console.rect.width;
++            console.localScale = Vector3.one * Mathf.Clamp(Mathf.Min(heightFit, widthFit), .1f, 1f);
++        }
++
++        private void EngineeringVisibilityChanged(bool open)
++        {
++            if (open && missionPanel) missionPanel.SetExpanded(false);
++            RefreshConsoleOwnership();
++        }
++
++        private void MissionVisibilityChanged(bool open)
++        {
++            if (open && engineeringPanel) engineeringPanel.SetExpanded(false);
++            RefreshConsoleOwnership();
++        }
++
++        private void RefreshConsoleOwnership()
++        {
++            if (boardConsole) boardConsole.SetActive(
++                !(engineeringPanel && engineeringPanel.IsExpanded) && !(missionPanel && missionPanel.IsExpanded));
+         }
+ 
+         public void BoardView()
+@@ -170,14 +253,16 @@
+             var overlay = new GameObject("RAX-28 service console", typeof(RectTransform), typeof(Canvas),
+                 typeof(CanvasScaler), typeof(GraphicRaycaster));
+             overlay.transform.SetParent(transform, false);
+-            var canvas = overlay.GetComponent<Canvas>();
++            var canvas = boardOverlay = overlay.GetComponent<Canvas>();
+             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+             canvas.sortingOrder = 47;
+             var scaler = overlay.GetComponent<CanvasScaler>();
+             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+-            scaler.referenceResolution = new Vector2(1600, 900);
+-            scaler.matchWidthOrHeight = .5f;
+-            var panel = Panel((RectTransform)overlay.transform, "Service console", 20, 58, 370, 663, Ink);
++            scaler.referenceResolution = new Vector2(1600, 960);
++            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
++            var console = Panel((RectTransform)overlay.transform, "Axis Forge workspace", 20, 128, 370, 823, Color.clear);
++            boardConsole = console.gameObject;
++            var panel = Panel(console, "Service console", 0, 0, 370, 663, Ink);
+             panel.GetComponent<Image>().raycastTarget = true;
+             Panel(panel, "Accent", 0, 0, 370, 3, Accent);
+             Label(panel, "THE AXIS FORGE", 15, 13, 340, 38, 27, Color.white);
+@@ -246,7 +331,7 @@
+                 ("Reset U48", () => ResetSafety()), ("W353 pad view", () => { SelectRoute(routes.Length); PadView(); })
+             }, 539);
+             hintText = Label(panel, "", 16, 611, 338, 52, 13, new Color(.71f, .85f, .90f));
+-            var scopePanel = Panel((RectTransform)overlay.transform, "Axis current and workcell", 20, 732, 370, 149, Ink);
++            var scopePanel = Panel(console, "Axis current and workcell", 0, 674, 370, 149, Ink);
+             axisCaption = Label(scopePanel, "", 12, 7, 196, 20, 13, Accent);
+             Label(scopePanel, "VIRTUAL POSE", 239, 7, 120, 20, 13, Accent);
+             scope = Box(scopePanel, "Selected U, V, W current and tracking error", 12, 31, 217, 107)
+@@ -254,6 +339,8 @@
+             scope.raycastTarget = false;
+             posePlot = Box(scopePanel, "Measured tool pose", 239, 31, 119, 107).gameObject.AddComponent<SparkLevel120PosePlot>();
+             posePlot.raycastTarget = false;
++            ClaimBoardConsole();
++            Canvas.preWillRenderCanvases += PositionBoardConsole;
+         }
+ 
+         public void SelectAxis(int axis)
+@@ -292,15 +379,22 @@
+         {
+             if (!progressText) return;
+             if (addedRaycaster) addedRaycaster.enabled = stage != 1;
++            bool copperAvailable = stage == 1 || stage is >= 2 and <= 5 && !Construction && !powered;
++            var route = Selected;
++            if (boardConsole.activeInHierarchy) RefreshConsoleReadouts(copperAvailable, route);
++            UpdateBoardMarkers(copperAvailable, route);
++        }
++
++        private void RefreshConsoleReadouts(bool copperAvailable, Route route)
++        {
+             assemblyControls.SetActive(stage == 0);
+-            copperControls.SetActive(stage == 1 || stage is >= 2 and <= 5 && !Construction && !powered);
+-            diagnosticControls.SetActive(stage >= 2 && !copperControls.activeSelf);
++            copperControls.SetActive(copperAvailable);
++            diagnosticControls.SetActive(stage >= 2 && !copperAvailable);
+             faultControls.SetActive(stage == 4 && diagnosticControls.activeSelf);
+             safetyControls.SetActive(stage >= 5 && diagnosticControls.activeSelf);
+             if (assemblyControls.activeSelf) resumeButton.interactable = installed == 0 && PlayerPrefs.HasKey(CheckpointKey);
+             progressText.text = $"{stage}/6 OBJECTIVES\n{installed}/{PartCount} parts    {routed}/{RouteCount} routes    {plated}/{ViaCount} vias";
+             progressFill.rectTransform.sizeDelta = new Vector2(338f * stage / 6f, 4f);
+-            var route = Selected;
+             statusText.text = stage == 0 ? "ASSEMBLY" : copperControls.activeSelf ? "COPPER & VIAS" : benchState;
+             statusText.color = activeFault >= 0 && !reworked || interrupted && !safetyReset ? Amber : Accent;
+ 
+@@ -318,8 +412,16 @@
+             axisCaption.text = $"{(char)('A' + selectedAxis)}  U/V/W ±{CurrentScale:F1} A  ·  ERR ±{TrackingScale:F1}°";
+             posePlot.Present(robot.Actual, robot.Goal.position, TorqueOn);
+             for (int axis = 0; axis < axisTabs.Length; axis++)
+-            {
+                 axisTabs[axis].color = axis == selectedAxis ? new Color(.16f, .35f, .41f) : new Color(.035f, .11f, .14f);
++            hintText.text = copperAvailable ? $"{route.from.name} → {route.to.name}\nGold start / cyan destination" : evidence;
++            if (diagnosticControls.activeSelf && routingView && !focused)
++                hintText.text = $"Copper layer L{layer:00} of {LayerCount}\n" + hintText.text;
++        }
++
++        private void UpdateBoardMarkers(bool copperAvailable, Route route)
++        {
++            for (int axis = 0; axis < axisTabs.Length; axis++)
++            {
+                 var marker = axisMarkers[axis];
+                 marker.enabled = powered && !routingView;
+                 if (!marker.enabled) continue;
+@@ -329,12 +431,9 @@
+                 lampBlock.SetColor("_EmissionColor", color * .32f);
+                 marker.SetPropertyBlock(lampBlock);
+             }
+-            hintText.text = copperControls.activeSelf ? $"{route.from.name} → {route.to.name}\nGold start / cyan destination" : evidence;
+-            if (diagnosticControls.activeSelf && routingView && !focused)
+-                hintText.text = $"Copper layer L{layer:00} of {LayerCount}\n" + hintText.text;
+             locationMarker.enabled = stage == 0 && installed < PartCount;
+             if (locationMarker.enabled) locationMarker.transform.position = parts[footprint].footprint.position + Vector3.up * .17f;
+-            bool highlight = routingView && layer == route.layer && (copperControls.activeSelf || route == jumper);
++            bool highlight = routingView && layer == route.layer && (copperAvailable || route == jumper);
+             startMarker.enabled = endMarker.enabled = highlight;
+             if (highlight)
+             {
+--- a/Assets/ProjectSpark/StabilitySentinel/Editor/SparkSentinelR65.cs
++++ b/Assets/ProjectSpark/StabilitySentinel/Editor/SparkSentinelR65.cs
+@@ -4,6 +4,7 @@
+ using System.Globalization;
+ using System.IO;
+ using System.IO.Compression;
++using System.Linq;
+ using System.Reflection;
+ using System.Runtime.InteropServices;
+ using System.Security.Cryptography;
+@@ -188,9 +189,9 @@
+             new Source(@"Assets\ProjectSpark\PCBVirtualStudio\Assets\ProjectSpark\PCBVirtualStudio\Runtime\SparkPCBStudioFactory.cs","e3454bf28ed21ae7ef6e1b972041cb143a66a4643e2613acbbf6fb6b6d2a5fcf"),
+             new Source(@"Assets\ProjectSpark\SparkV5\Pro\Integration\Nexus\SparkNexusPanel.cs","7f440d87acb8f84f07988be3d07a9aa05bd53a0e48e4c3c2f49431bbff84fac2"),
+             new Source(@"Assets\ProjectSpark\SparkV5\Pro\Integration\Nexus\SparkNexusWorkflow.cs","75aa2cf8301ef35d5e1461659b43c7206555ead5ec2774321d82812798b79e10"),
+-            new Source(@"Assets\ProjectSpark\SparkV5\Pro\Integration\SparkEngineeringControlPanel.cs","8ff8864ae057e6e1ed9fad9074f94b8df2551239fa034ec1ed46ddf4b8414782"),
++            new Source(@"Assets\ProjectSpark\SparkV5\Pro\Integration\SparkEngineeringControlPanel.cs","8ff8864ae057e6e1ed9fad9074f94b8df2551239fa034ec1ed46ddf4b8414782","5f47afc8c3e8740a4a0bf6c101f42b15ecca6b55ccd7b87afc8638880e09c306"),
+             new Source(@"Assets\ProjectSpark\SparkV5\Pro\Integration\SparkEngineeringDevicePanel.cs","68e471cbc843eb74836d440e5d938da9c2d76fedfe4fd5366620142ace6b4a93"),
+-            new Source(@"Assets\ProjectSpark\SparkV5\Pro\Integration\SparkEngineeringMissionAdvisorPanel.cs","1c8687e4651e6f7a6a1d2be4055d1128be263d3e63236de5a0a98623662f1972"),
++            new Source(@"Assets\ProjectSpark\SparkV5\Pro\Integration\SparkEngineeringMissionAdvisorPanel.cs","1c8687e4651e6f7a6a1d2be4055d1128be263d3e63236de5a0a98623662f1972","2516e8e3eeb350d7f6e3f7b3b82739f5852740e3533a5e3857144059d0345472"),
+             new Source(@"Assets\ProjectSpark\SparkV5\Pro\Integration\SparkLabBeaconVisual.cs","f6875778423bbeabbdf124105af7b2601cfa799e20b5dd9bbe38625ef474a194"),
+             new Source(@"Assets\ProjectSpark\SparkV5\Pro\Integration\SparkSuperAbilityDirector.cs","30a15610b6a269046a29eb82817a49255bb02efa6ab64a8a27bfaf76c802809c","780ba27e50373e7de086f2471fefcac7ce5eb5ead8fb073057edfa496b98fbe7"),
+             new Source(@"Assets\ProjectSpark\SparkV5\Pro\Runtime\SparkProCharacter.cs","5a0dda284792f11663028c17a4fe5470a2aa82bbf41a53268983f435b3c4f733"),
+@@ -204,7 +205,8 @@
+             new Source(@"Assets\ProjectSpark\FinalCharacter\Runtime\SparkFinalDesignB.cs","a7429a3a0b8ed1ca11e25b60f45e62aad81e476fe2924624a3819d4b82887d90"),
+             new Source(@"Assets\ProjectSpark\FinalCharacter\Runtime\SparkFinalFace.cs","55a8a66aeda19ab7d74dfaea56f4a081daa375e068d0bb37bd20c3efe31d6dfd"),
+             new Source(@"Assets\ProjectSpark\FinalCharacter\Runtime\SparkFinalRig.cs","fa9e04fed2025d7e814534a2c4e16d21cc62ecaf59e68b05681484e2b7301e95"),
+-            new Source(@"Assets\ProjectSpark\UnifiedEngineering\Runtime\SparkUnifiedEngineeringCoordinator.cs","351a1ff19b5480921d14e9d57d02308dbab2999fcbf5d939ce17cff0d9dfd0d3"),
++            new Source(@"Assets\ProjectSpark\UnifiedEngineering\Runtime\SparkUnifiedEngineeringCoordinator.cs","351a1ff19b5480921d14e9d57d02308dbab2999fcbf5d939ce17cff0d9dfd0d3","67af0b4c72c99e50805791f0103e1d00a6acce88f363d05f19b8758639ed1499"),
++            new Source(@"Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_120_Layout\RAX28\Unity\Gameplay\SparkLevel120Controls.cs","7d6ee7e34c8b1b7dc8aeeffa6cb1ccd25d69dc1a33892b726d610327539de6ee","cf5467b747df0317ceb4aeffddff649ff0e44f3f914f3ffe88de4e6a30cdc7c4"),
+             new Source(@"Assets\ProjectSpark\UniversalVFX\Native\SparkVFXAutoDevices.cs","8b3002de26080f9642730f874f82ef93be868c956f8054dfc97eaa84d5e012e8","bbf0bb8b8ce0d95129f178675ea6062d41c5a93353e26c4c084b2e6171c048e1"),
+             new Source(@"Assets\ProjectSpark\UniversalVFX\Native\SparkVFXAutonomous.cs","107aae1cce6cfe722efcc91ffa726a1f211682e6fb83af39df1e19076ba84581","ca75211aaf97445fa24cb1af52596b713e0c96df4c2c517c7641ca0085cea026"),
+             new Source(@"Assets\My_Assets\_Project_Spark\Scripts\ProjectSpark\Gameplay\BurnSystem\SparkResistorBurn.cs","b63f642ff023d35bd261fcd590d56512e51d5df57ffda64f3858a45cd15283e2"),
+@@ -230,6 +232,8 @@
+         static Mesh mesh;
+         static float ambient;
+         static readonly List<string> images=new List<string>();
++        static readonly Dictionary<(string Message,string Origin),int> warningDetails=new();
++        static int selectedHotspotLevel;
+         static readonly string[] PerfLabels={"MainMenu_Idle","Level21_Idle","Level21_NativeSelectionProbe","Level120_Idle","Level120_NativeSelectionProbe"};
+         // Exact R6.1.4 evidence from 2026-12-11. Raw values and source settings are bundled separately.
+         static readonly string[] HotFiles={"Session.txt","Completion.txt","Hierarchy.csv","Frames.csv","TopCPU.csv","TopGC.csv"};
+@@ -332,11 +336,14 @@
+             File.WriteAllLines(Path.Combine(folder,"Preflight.csv"),rows);
+             if(blocked.Count>0)throw new InvalidOperationException("Preflight blocked: "+string.Join("; ",blocked)+". See Preflight.csv.");
+         }
+-        static string RunMode => preflightOnlyRun ? "PREFLIGHT_ONLY" : diagnosticsOnlyRun ? "THERMAL_AND_HOTSPOTS" : "AUTOMATIC_SUITE";
+-        static void Begin(bool screenshots,bool preflightOnly=false,bool diagnosticsOnly=false){
++        static string RunMode => preflightOnlyRun ? "PREFLIGHT_ONLY" : selectedHotspotLevel != 0
++            ? "ISOLATED_LEVEL_" + selectedHotspotLevel + "_HOTSPOT" : diagnosticsOnlyRun ? "THERMAL_AND_HOTSPOTS" : "AUTOMATIC_SUITE";
++        static void Begin(bool screenshots,bool preflightOnly=false,bool diagnosticsOnly=false,int hotspotLevel=0){
+             if(running||ending)return;
+             if(!preflightOnly&&!SparkSentinelProfile.Verified){status="BLOCKED: verified temporary profile required.";return;}
+             diagnosticsOnlyRun = diagnosticsOnly;
++            selectedHotspotLevel = hotspotLevel;
++            warningDetails.Clear();
+             checks=new Check[Tests.Length];for(int i=0;i<checks.Length;i++)checks[i]=new Check();
+             folder="";desktopZip="";phase=-1;images.Clear();errors=warnings=0;ownPerf=ownHot=hookInstalled=backgroundSaved=false;manager=null;approved=null;fixture=null;burn=null;meshRenderer=null;original=burned=null;mesh=null;captureImages=screenshots&&!preflightOnly;preflightOnlyRun=preflightOnly;perfType=hotType=r60Type=standaloneHotType=null;
+             perfFolder=hotFolder="";startTime=EditorApplication.timeSinceStartup;
+@@ -394,7 +401,8 @@
+         static string Get(Dictionary<string,string> d,string key)=>d.TryGetValue(key,out string v)?v:"";
+         static void StartHot(){
+             if(!Identity(expectedHotIndex,expectedHotId))throw new InvalidOperationException("Native identity changed before hotspot");
+-            if(Free()<5*GiB){Mark(currentHotCheck,"BLOCKED","R6.2 requires >=5 GiB free RAM");AdvanceHot();return;}
++            ulong available=Free();
++            if(available<5*GiB){Mark(currentHotCheck,"BLOCKED","R6.2 requires >=5 GiB free RAM; observed "+N(available/(double)GiB)+" GiB");AdvanceHot();return;}
+             if(Busy(hotType,"active")||Busy(standaloneHotType,"active")||Busy(perfType,"running")||ProfilerDriver.enabled)throw new InvalidOperationException("Competing profiler");
+             RemoveHook();string previous=ChildFolder(hotType);ownHot=true;
+             Call(hotType,"Begin",new[]{typeof(string)},currentHotLabel);
+@@ -408,6 +416,7 @@
+             Mark(currentHotCheck,ok?"PASS":"FAIL","Native identity before/after; owned hotspot: "+Get(c,"Reason")+"; frames="+Get(c,"ProfiledFrames")+"; CPU observed="+Get(c,"CPUObservedDuringCapture"));if(Get(c,"CleanupOK")!="True"||ProfilerDriver.enabled){Finish("HOTSPOT_CLEANUP_FAILED");return;}InstallHook();AdvanceHot();
+         }
+         static void AdvanceHot(){
++            if(selectedHotspotLevel!=0){Finish("SUPPORTED_RUN_FINISHED");return;}
+             if(currentHotCheck==8||currentHotCheck==14){
+                 bool level120=currentHotCheck==8;
+                 var b=Binding(level120?120:21);
+@@ -469,7 +478,8 @@
+                     case 0:
+                         if(beats>=10&&Identity(initialIndex,initialId))
+                         {
+-                            if(diagnosticsOnlyRun) StartThermal();
++                            if(selectedHotspotLevel!=0) StartSelectedHotspot();
++                            else if(diagnosticsOnlyRun) StartThermal();
+                             else StartPerf();
+                         }
+                         break;
+@@ -483,7 +493,32 @@
+                 }
+             }catch(Exception e){status=e.GetType().Name+": "+e.Message;Finish("RUNNER_EXCEPTION_"+e.GetType().Name);}
+         }
+-        static void Log(string msg,string stack,LogType type){if(!running||ending)return;if(type==LogType.Warning)warnings++;if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert||msg.IndexOf("Screen position out of view frustum",StringComparison.OrdinalIgnoreCase)>=0||msg.IndexOf("CompareApproximately(SqrMagnitude(result)",StringComparison.Ordinal)>=0)errors++;}
++        static void StartSelectedHotspot()
++        {
++            var binding=Binding(selectedHotspotLevel);
++            int check=selectedHotspotLevel==120?14:15;
++            if(!manager.CanStartLevel(binding.nativeIndex)||!manager.StartLevel(binding.nativeIndex))
++            {
++                Mark(check,"BLOCKED","Selected native level start rejected");
++                Finish("SUPPORTED_RUN_FINISHED_WITH_OPEN_TESTS");
++                return;
++            }
++            StartWarm("Level"+selectedHotspotLevel+"_Idle",check,binding.nativeIndex,binding.stableId);
++        }
++        static void Log(string msg,string stack,LogType type)
++        {
++            if(!running||ending)return;
++            if(type==LogType.Warning)
++            {
++                warnings++;
++                string origin=stack.Split('\n').FirstOrDefault(line=>line.StartsWith("ProjectSpark",StringComparison.Ordinal));
++                var key=(msg,origin??"Unity or external system");
++                warningDetails[key]=warningDetails.TryGetValue(key,out int count)?count+1:1;
++            }
++            if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert||
++                msg.IndexOf("Screen position out of view frustum",StringComparison.OrdinalIgnoreCase)>=0||
++                msg.IndexOf("CompareApproximately(SqrMagnitude(result)",StringComparison.Ordinal)>=0)errors++;
++        }
+         static void PlayChanged(PlayModeStateChange s){if(running&&s==PlayModeStateChange.ExitingPlayMode)Finish("PLAY_MODE_EXIT");}
+         static void Reload(){if(running)Finish("ASSEMBLY_RELOAD");}
+         static void Quit(){if(running)Finish("EDITOR_QUIT");}
+@@ -502,7 +537,14 @@
+                     if(pending>=0&&pending<checks.Length&&checks[pending].state=="NOT_RUN")Mark(pending,"OPEN","Interrupted: "+reason);
+                 }
+                 int valid=0;foreach(var image in images)if(ImageValid(image))valid++;
+-                Mark(18,!captureImages||phase<0?"NOT_RUN":valid==3?"PASS":"OPEN",valid+"/3 valid PNG headers; visual quality requires review");
++                int expectedImages=selectedHotspotLevel==0?3:1;
++                Mark(18,!captureImages||phase<0?"NOT_RUN":valid==expectedImages?"PASS":"OPEN",valid+"/"+expectedImages+" valid PNG headers; visual quality requires review");
++                using(var writer=new StreamWriter(Path.Combine(folder,"Warnings.csv")))
++                {
++                    writer.WriteLine("Message,Origin,Occurrences");
++                    foreach(var warning in warningDetails.OrderBy(w=>w.Key.Origin,StringComparer.Ordinal).ThenBy(w=>w.Key.Message,StringComparer.Ordinal))
++                        writer.WriteLine(Q(warning.Key.Message)+","+Q(warning.Key.Origin)+","+warning.Value);
++                }
+                 bool integrity=Audit("IntegrityAfter.csv");Mark(19,integrity?"PASS":"FAIL",Sources.Length+" expected file fingerprints checked");
+                 bool gates=RemoteV1091Signed.GatesClosed;Mark(20,cleanup&&gates?"PASS":"FAIL","Owned hooks, fixture and background setting cleanup; guardian gates closed="+gates);
+                 int passed=0,failed=0,blocked=0,open=0,notRun=0;for(int i=0;i<checks.Length;i++){switch(checks[i].state){case "PASS":passed++;break;case "FAIL":failed++;break;case "BLOCKED":blocked++;break;case "OPEN":open++;break;default:notRun++;break;}}
+--- a/Assets/ProjectSpark/StabilitySentinel/Editor/SparkSentinelNativeChecks.cs
++++ b/Assets/ProjectSpark/StabilitySentinel/Editor/SparkSentinelNativeChecks.cs
+@@ -7,12 +7,17 @@
+ using System.Threading.Tasks;
+ using AAAUI.VFX;
+ using ProjectSpark.Circuit;
++using ProjectSpark.AutoDrawFactory;
++using ProjectSpark.Gameplay.AxisForge;
+ using ProjectSpark.Gameplay;
+ using ProjectSpark.Measurement;
+ using ProjectSpark.SparkV5.Pro;
+ using ProjectSpark.SparkV5.Pro.Editor;
+ using UnityEditor;
+ using UnityEngine;
++using UnityEngine.EventSystems;
++using UnityEngine.UI;
++using System.Reflection;
+ using Object = UnityEngine.Object;
+ 
+ namespace ProjectSpark.Stability.Sentinel.Editor
+@@ -38,6 +43,59 @@
+             }
+             var manager = Object.FindObjectsByType<LevelGamePlayManager>(FindObjectsSortMode.None)
+                 .Single(m => m.isActiveAndEnabled);
++            if (job is "workstation21" or "workstation25" or "forge21" or "warp-replay" or
++                "axis-forge-ui" or "axis-forge-ui-before" or "field12" or "field-cancel12" or "matrix" or
++                "generator21" or "prime21" or "absolute21" or "factory21" or "device-replay" or "undo-replay" or "campaign-authorized")
++            {
++                string trace = Path.Combine(folder, "V31_Replay.txt");
++                void Record(string line) => File.AppendAllText(trace, line + Environment.NewLine);
++                Guard();
++                try
++                {
++                    if (job is "axis-forge-ui" or "axis-forge-ui-before")
++                        await VerifyAxisForgeUi(manager, folder, job.EndsWith("-before", StringComparison.Ordinal), Guard, Record);
++                    else if (job == "warp-replay")
++                        await VerifyWarpRoutes(manager, Guard, Record);
++                    else if (job == "device-replay")
++                        await VerifyDeviceControls(Record);
++                    else if (job == "undo-replay")
++                        await VerifyNativeUndo(manager, Guard, Record);
++                    else if (job == "campaign-authorized")
++                        await ReplayAuthorizedCampaign(manager, folder, Guard);
++                    else if (job is "field12" or "field-cancel12" or "matrix")
++                    {
++                        await SparkFlightLevel20Verification.Verify(Record, job == "matrix" ? "v30-matrix-native" : "v304-" + job);
++                        if (job == "field12")
++                        {
++                            Record("PASS omega.field_native_plan | source and placement preview passed without ownership.");
++                            Record("PASS omega.field_native_approve | explicit approval acquired and completed the native transfer.");
++                            Record("PASS omega.field_native_status | authoritative stock, terminal registration and hand rest verified.");
++                        }
++                        else if (job == "field-cancel12")
++                            Record("PASS omega.field_native_cancel | cancelled while held and returned stock to the original slot.");
++                        else
++                        {
++                            Record("PASS wire.draw | the canonical Spark Live command completed the isolated authored Level 1 recipe and official 1/1.");
++                            Record("PASS omega.matrix_capture | captured the powered native starter circuit into an isolated world.");
++                            Record("PASS omega.matrix_report | reported that actual world while preserving native topology and objectives.");
++                        }
++                    }
++                    else
++                        await SparkWorkstationVerification.Verify(job == "workstation25" ? 25 : 21, Record,
++                            forge: job != "factory21", canonicalCommands: job == "workstation21", forgeControls: job == "forge21",
++                            generator: job == "generator21", prime: job == "prime21", absolute: job == "absolute21",
++                            factoryCandidate: job == "factory21", nexusContinue: job == "factory21");
++                    Guard();
++                    File.AppendAllText(checks, $"{Quote(job)},PASS,{Quote("See scoped fixture trace")}\n");
++                }
++                catch (OperationCanceledException) { throw; }
++                catch (Exception error)
++                {
++                    File.AppendAllText(checks, $"{Quote(job)},FAIL,{Quote(error.GetBaseException().Message)}\n");
++                    Record(error.ToString());
++                }
++                return;
++            }
+             if (campaignOnly)
+             {
+                 Guard();
+@@ -417,6 +475,292 @@
+             }
+         }
+ 
++        static async Task VerifyDeviceControls(Action<string> log)
++        {
++            const string request = "Logs/SparkWorkbench/player-execution.request";
++            Require(!File.Exists(request), "An interrupted player-input fixture request already exists");
++            Directory.CreateDirectory(Path.GetDirectoryName(request));
++            File.WriteAllText(request, "device");
++            try { await SparkPlayerControlsVerification.Verify(log); }
++            finally { File.Delete(request); }
++        }
++
++        static async Task VerifyNativeUndo(LevelGamePlayManager manager, Action guard, Action<string> log)
++        {
++            await SparkFlightLevel20Verification.Verify(log, "v32-power1");
++            guard();
++            var executive = Object.FindObjectsByType<SparkProExecutive>(FindObjectsSortMode.None).Single(x => x.isActiveAndEnabled);
++            var director = executive.GetComponent<SparkNativeWireDirector>();
++            var arm = executive.GetComponent<SparkTelescopicArms>();
++            var port = executive.GetComponent<SparkAINativeSignalWirePort>();
++            var layout = manager.LayoutLoader.ActiveLayout;
++            var supply = layout.GetComponentsInChildren<SparkPowerSupply>().Single(s => s.IsOutputActive);
++            var circuit = manager.CircuitSystem;
++            int count = circuit.ConnectionCount;
++            ulong id = port.LastAIConnectionId;
++            Require(id != 0 && circuit.HasConnection(id), "No owned native connection is available to extract");
++            executive.Ask("undo last AI wire");
++            Require(circuit.ConnectionCount == count && !director.IsBusy &&
++                executive.LastAnswer.Contains("power supply", StringComparison.OrdinalIgnoreCase),
++                "A powered extraction was not rejected before native dispatch");
++            supply.SetOutput(false, ToolContext(manager, supply));
++            await Until(() => !supply.IsOutputActive, 8, guard, "Virtual power did not isolate");
++            executive.Ask("undo last AI wire");
++            Require(director.IsBusy, executive.LastAnswer);
++            await Until(() => !director.IsBusy && arm.AreOriginalArmsResting, 90, guard, "Native extraction did not return the hand to rest");
++            Require(!circuit.HasConnection(id) && circuit.ConnectionCount == count - 1 &&
++                director.LastStatus.Contains("returned and released", StringComparison.Ordinal) && !supply.IsOutputActive,
++                director.LastStatus);
++            log("PASS wire.undo | powered request rejected; isolated original hand extracted and returned the exact native connector.");
++        }
++
++        static async Task ReplayAuthorizedCampaign(LevelGamePlayManager manager, string folder, Action guard)
++        {
++            var executive = Object.FindObjectsByType<SparkProExecutive>(FindObjectsSortMode.None).Single(x => x.isActiveAndEnabled);
++            var hub = executive.GetComponent<SparkEngineeringControlHub>();
++            var native = Resources.LoadAll<SparkNativeWiringPlan>("SparkNativeWirePlans").ToLookup(p => p.LevelNumber);
++            var factory = Resources.LoadAll<SparkAutoDrawPlan>("SparkAutoDrawFactory").ToLookup(p => p.LevelNumber);
++            string ledger = Path.Combine(folder, "CampaignAuthorization.csv");
++            File.WriteAllText(ledger, "Level,Authorization,OfficialReplay,Detail\n");
++            void Row(int number, string authorization, string replay, string detail) =>
++                File.AppendAllText(ledger, $"{number},{Quote(authorization)},{Quote(replay)},{Quote(detail)}\n");
++            foreach (int slot in manager.GetCampaignLevelIndices())
++            {
++                guard();
++                var definition = manager.GetLevel(slot);
++                int number = definition.LevelNumber;
++                if (number == 20)
++                {
++                    Row(number, "PROTECTED", "NOT_RUN", "Read-only evaluator verification remains in the V2 ledger");
++                    continue;
++                }
++                if (number == 1)
++                {
++                    Row(number, "V2_EVIDENCE_REUSED", "NOT_RUN", "V2 full native objective pass retained");
++                    continue;
++                }
++                var layout = manager.LayoutLoader.GetAuthoredPrefab(definition);
++                int approvals = native[number].Count(p => p.IsApproved && p.MatchesReviewedLayout(definition, layout, out _) &&
++                    p.ValidateStoredAuthoredRevision(out _)) + factory[number].Count(p => p.TryGetExecution(definition, layout, out _, out _));
++                if (approvals != 1)
++                {
++                    Row(number, approvals == 0 ? "NO_CURRENT_APPROVAL" : "AMBIGUOUS", "NOT_RUN",
++                        "Requires one current saved plan for the exact authored layout");
++                    continue;
++                }
++                try
++                {
++                    await StartLevel(manager, number, guard);
++                    await Until(() => executive.ActiveLevelManager == manager, 15, guard, "Spark Live manager did not bind");
++                    hub.SelectMode(SparkEngineeringControlHub.OperatingMode.Auto);
++                    executive.Ask("hey Spark draw current level");
++                    Require(hub.IsExecuting, executive.LastAnswer);
++                    await Until(() => !hub.IsExecuting, 420, guard, "Native construction did not finish within the fixture budget");
++                    Require(manager.IsCompleted && manager.HasCurrentElectricalEvaluation &&
++                        manager.SatisfiedTargetCount == definition.TargetCount, hub.LastMessage);
++                    Row(number, "CURRENT_SAVED_PLAN", "PASS", $"{manager.SatisfiedTargetCount}/{definition.TargetCount} official objectives");
++                }
++                catch (OperationCanceledException) { throw; }
++                catch (Exception error) { Row(number, "CURRENT_SAVED_PLAN", "BLOCKED", error.GetBaseException().Message); }
++                finally
++                {
++                    if (hub.IsExecuting)
++                    {
++                        hub.CancelAutomation();
++                        await Until(() => !hub.IsExecuting, 30, guard, "Native recovery blocked; further construction stopped");
++                    }
++                }
++            }
++        }
++
++        static async Task VerifyWarpRoutes(LevelGamePlayManager manager, Action guard, Action<string> log)
++        {
++            await StartLevel(manager, 21, guard);
++            var executive = Object.FindObjectsByType<SparkProExecutive>(FindObjectsSortMode.None).Single(x => x.isActiveAndEnabled);
++            var hub = executive.GetComponent<SparkEngineeringControlHub>();
++            var flight = executive.GetComponent<SparkV5FlightController>();
++            var arm = executive.GetComponent<SparkTelescopicArms>();
++            await Until(() => executive.ActiveLevelManager == manager && executive.ActiveSelectionController &&
++                arm && arm.AreOriginalArmsResting && flight && !flight.IsFlying, 35, guard, "WARP fixture not grounded and ready");
++            var layout = manager.LayoutLoader.ActiveLayout;
++            var resistor = layout.GetComponentsInChildren<SparkResistor>().First(r => r.name.Contains("1 kΩ"));
++            Require(executive.ActiveSelectionController.SelectLayoutTarget(layout, resistor), "Authored WARP target not selected");
++            var priorMode = hub.Mode;
++            bool previousSpeech = executive.SpeakAnswers;
++            executive.SetSpeakAnswers(false);
++            hub.SelectMode(SparkEngineeringControlHub.OperatingMode.Auto);
++            string Ask(string command)
++            {
++                executive.Ask("spark ability warp " + command);
++                return executive.LastAnswer ?? "";
++            }
++            void Passed(string id, string detail) => log($"PASS omega.warp_{id} | {detail}");
++            try
++            {
++                int startTicket = flight.WarpTicket;
++                Ask("clear");
++                Require(Ask("execute").Contains("Preview a route first", StringComparison.Ordinal) &&
++                    !flight.WarpOwns && flight.WarpTicket == startTicket, "WARP accepted an unreviewed trajectory");
++                string oldHeight = Ask("height");
++                Require(Ask("height 2").Contains("Height must be finite", StringComparison.Ordinal) &&
++                    Ask("height") == oldHeight, "WARP accepted an out-of-bounds height");
++                Ask("height 1");
++                Require(Ask("height").Contains("Height 1.00 m", StringComparison.Ordinal) &&
++                    flight.WarpTicket == startTicket, "WARP did not apply the bounded configuration without moving");
++                Passed("height", "Invalid height rejected; valid height held without acquiring flight");
++                Require(Ask("preview").Contains("PREVIEW ONLY", StringComparison.Ordinal) &&
++                    layout.transform.Find("WARP spatial route preview") &&
++                    flight.WarpTicket == startTicket && !flight.IsFlying, "Preview failed or acquired flight");
++                Passed("preview", "Collision-checked visual route appeared without a native flight ticket");
++                Ask("execute");
++                int ticket = flight.WarpTicket;
++                Require(flight.WarpOwns && ticket == startTicket + 1, "WARP execute never acquired one native ticket");
++                await Until(() => !flight.WarpOwns, 55, guard, "Native WARP arrival did not settle");
++                Require(flight.WarpCompleted(ticket) && flight.IsFlying, "Native WARP did not verify arrival");
++                Passed("execute", "Real native ticket arrived at the previewed destination");
++                Require(Ask("status").Contains("arrival verified", StringComparison.OrdinalIgnoreCase) &&
++                    executive.LastAnswer.Contains(flight.FlightStatus, StringComparison.Ordinal), "Status disagrees with native flight");
++                Passed("status", "Status reflects verified native arrival and the flight controller");
++                Ask("height 1.3");
++                Require(Ask("preview").Contains("PREVIEW ONLY", StringComparison.Ordinal), "Cancellation route not previewed");
++                Ask("execute");
++                int interrupted = flight.WarpTicket;
++                Require(flight.WarpOwns && interrupted > ticket, "Cancellation requires the active WARP-owned ticket");
++                Ask("cancel");
++                await Until(() => !flight.WarpOwns && !flight.IsMoving, 20, guard, "WARP cancellation did not return to idle hover");
++                Require(flight.IsFlying && !flight.WarpCompleted(interrupted), "Cancellation reported arrival or left native hover");
++                Passed("cancel", "Interrupted the actual owned ticket and held native hover");
++                Ask("land");
++                await Until(() => !flight.IsFlying && !flight.IsMoving, 40, guard, "WARP land did not return to ground");
++                Require(arm.AreOriginalArmsResting, "Native landing did not restore original hand rest");
++                Passed("land", "Native flight returned to ground with the original hands at rest");
++            }
++            finally
++            {
++                if (flight && flight.WarpOwns) Ask("cancel");
++                if (flight && flight.IsFlying) Ask("land");
++                Ask("height .65");
++                Ask("clear");
++                hub.SelectMode(priorMode);
++                executive.SetSpeakAnswers(previousSpeech);
++            }
++            Require(hub.Mode == priorMode, "WARP fixture did not restore the previous session mode");
++        }
++
++        static async Task StartLevel(LevelGamePlayManager manager, int number, Action guard)
++        {
++            int index = manager.GetCampaignLevelIndices().Single(i => manager.GetLevel(i).LevelNumber == number);
++            if (!manager.CanStartLevel(index)) manager.LevelProgression.UnlockLevel(index);
++            Require(manager.CanStartLevel(index) && manager.StartLevel(index), "Native level start was rejected");
++            await Until(() => manager.ActiveLevel && manager.ActiveLevel.LevelNumber == number &&
++                manager.LayoutLoader.ActiveLayout && manager.HasCurrentElectricalEvaluation, 40, guard, "Level did not reach a current evaluator");
++        }
++
++        static async Task VerifyAxisForgeUi(LevelGamePlayManager manager, string folder, bool before, Action guard, Action<string> log)
++        {
++            Require(!Application.isBatchMode, "Axis Forge screenshots require a real Game View");
++            await StartLevel(manager, 120, guard);
++            var process = manager.LayoutLoader.ActiveLayout.GetComponentInChildren<SparkLevel120Process>();
++            Require(process && process.Stage == 0, "The isolated Level 120 board did not start at assembly");
++            var editor = typeof(EditorWindow).Assembly;
++            var viewType = editor.GetType("UnityEditor.GameView", true);
++            var view = EditorWindow.GetWindow(viewType);
++            var flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
++            var focusedPart = typeof(SparkLevel120Process).GetField("footprint", flags);
++            var selected = viewType.GetProperty("selectedSizeIndex", flags);
++            int previous = (int)selected.GetValue(view);
++            var sizesType = editor.GetType("UnityEditor.GameViewSizes", true);
++            var sizes = typeof(ScriptableSingleton<>).MakeGenericType(sizesType)
++                .GetProperty("instance", BindingFlags.Public | BindingFlags.Static).GetValue(null);
++            object groupType = sizesType.GetProperty("currentGroupType", flags).GetValue(sizes);
++            object group = sizesType.GetMethod("GetGroup", flags).Invoke(sizes, new[] { groupType });
++            Type groupClass = group.GetType();
++            var sizeType = editor.GetType("UnityEditor.GameViewSize", true);
++            var fixedResolution = Enum.Parse(editor.GetType("UnityEditor.GameViewSizeType", true), "FixedResolution");
++            int builtin = (int)groupClass.GetMethod("GetBuiltinCount", flags).Invoke(group, null);
++            var remove = groupClass.GetMethod("RemoveCustomSize", flags);
++            Button FindButton(string name) => Object.FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None)
++                .Single(b => b.name == name && (!b.transform.parent || name != "Next target" ||
++                    b.GetComponentInParent<SparkLevel120Process>(true) == process));
++            Vector2 Center(Button button) => RectTransformUtility.WorldToScreenPoint(null,
++                ((RectTransform)button.transform).TransformPoint(((RectTransform)button.transform).rect.center));
++            GameObject Hit(Vector2 screen)
++            {
++                var hits = new List<RaycastResult>();
++                EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = screen }, hits);
++                return hits.FirstOrDefault().gameObject;
++            }
++            void Click(Button button)
++            {
++                Vector2 position = Center(button);
++                var hit = Hit(position);
++                Require(hit && ExecuteEvents.GetEventHandler<IPointerClickHandler>(hit) == button.gameObject,
++                    $"Raycast did not dispatch to {button.name}");
++                ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current)
++                    { position = position, button = PointerEventData.InputButton.Left }, ExecuteEvents.pointerClickHandler);
++                Canvas.ForceUpdateCanvases();
++            }
++            view.Focus();
++            foreach (var viewport in new[] { (Width: 1920, Height: 1080, Name: "Desktop"),
++                (Width: 2340, Height: 1080, Name: "AndroidLandscape") })
++            {
++                int count = (int)groupClass.GetMethod("GetCustomCount", flags).Invoke(group, null);
++                object resolution = Activator.CreateInstance(sizeType, flags, null,
++                    new[] { fixedResolution, (object)viewport.Width, viewport.Height, "Sentinel " + viewport.Name }, null);
++                groupClass.GetMethod("AddCustomSize", flags).Invoke(group, new[] { resolution });
++                try
++                {
++                    selected.SetValue(view, builtin + count);
++                    view.Repaint();
++                    await Until(() => Screen.width == viewport.Width && Screen.height == viewport.Height, 15, guard,
++                        "Requested Game View size was not applied");
++                    process.BoardView();
++                    Canvas.ForceUpdateCanvases();
++                    await Snapshot($"{viewport.Name}_{(before ? "Before" : "Board")}.png");
++                    var next = FindButton("Next target");
++                    var auto = FindButton("SparkEngineering_Toggle");
++                    var mission = FindButton("MISSION INSPECTOR");
++                    var boardSpot = Center(next);
++                    if (before)
++                    {
++                        var hit = Hit(boardSpot);
++                        log($"{viewport.Name} before | Next target center hit {hit?.name ?? "<none>"}");
++                        continue;
++                    }
++                    int previousTarget = (int)focusedPart.GetValue(process);
++                    Click(next);
++                    Require((int)focusedPart.GetValue(process) != previousTarget, "Board control did not change the authored target");
++                    Click(auto);
++                    Require(!next.gameObject.activeInHierarchy && FindButton("MANUALButton").gameObject.activeInHierarchy,
++                        "Auto Draw did not own the workspace exclusively");
++                    await Snapshot($"{viewport.Name}_AutoDraw.png");
++                    Click(mission);
++                    Require(!next.gameObject.activeInHierarchy && !FindButton("MANUALButton").gameObject.activeInHierarchy &&
++                        FindButton("INSPECT LEVEL_button").gameObject.activeInHierarchy, "Mission panel did not release Auto Draw and hide board controls");
++                    Click(FindButton("INSPECT LEVEL_button"));
++                    await Snapshot($"{viewport.Name}_Mission.png");
++                    Click(FindButton("CLOSE_button"));
++                    previousTarget = (int)focusedPart.GetValue(process);
++                    Click(next);
++                    Require((int)focusedPart.GetValue(process) != previousTarget &&
++                        process.Stage == 0 && process.Installed == 0, "Board control, assembly and construction state after closing Mission were inconsistent");
++                    log($"{viewport.Name} PASS | board, Auto Draw and Mission toggles, effective raycasts and board return");
++                }
++                finally
++                {
++                    selected.SetValue(view, previous);
++                    remove.Invoke(group, new object[] { count });
++                }
++            }
++            async Task Snapshot(string name)
++            {
++                string path = Path.Combine(folder, name);
++                if (File.Exists(path)) File.Delete(path);
++                ScreenCapture.CaptureScreenshot(Path.GetFullPath(path));
++                await Until(() => File.Exists(path) && new FileInfo(path).Length > 1000, 12, guard, "Game View capture failed");
++            }
++        }
++
+         static async Task Until(Func<bool> predicate, int seconds, Action guard, string message)
+         {
+             var timer = Stopwatch.StartNew();
+--- a/Assets/ProjectSpark/StabilitySentinel/Editor/SparkSentinelProfile.cs
++++ b/Assets/ProjectSpark/StabilitySentinel/Editor/SparkSentinelProfile.cs
+@@ -38,11 +38,12 @@
+         [Serializable]
+         sealed class Session
+         {
+-            public string job, phase, startedUtc, endedUtc, reportPath, checkerResult, note;
++            public string job, phase, startedUtc, endedUtc, reportPath, checkerResult, note, evidenceLabel;
+             public string ramWaitStartedUtc;
+             public double availableRamGiB;
+             public string originalBefore, originalAfter, mainMenuBefore, mainMenuAfter;
+             public bool playerPrefsIsolated, persistentPathIsolated, originalDataUnchanged, buildPerformed;
++            public bool editCleanupRequested, playCleanupRequested;
+         }
+ 
+         static Session session;
+@@ -148,6 +149,12 @@
+                                 RunJob();
+                             else
+                             {
++                                if (session.job != "baseline" && !session.playCleanupRequested)
++                                {
++                                    session.playCleanupRequested = true;
++                                    Resources.UnloadUnusedAssets();
++                                    Transition("BOOTING");
++                                }
+                                 Require(DateTimeOffset.UtcNow - DateTimeOffset.Parse(session.startedUtc,
+                                     System.Globalization.CultureInfo.InvariantCulture) < TimeSpan.FromMinutes(3),
+                                     $"The game started but RAM did not reach {startThreshold / (double)GiB:0.0} GiB before the checker (last sample {session.availableRamGiB:0.000} GiB)");
+@@ -181,7 +188,7 @@
+         static void Start()
+         {
+             Require(IsSandbox && File.Exists(Journal), "Launch requires its own project and test product");
+-            Require(IsNativeJob || session.job is "baseline" or "sentinel" or "hotspots", "Unknown certification job");
++            Require(IsNativeJob || IsDiagnosticJob || session.job is "baseline" or "sentinel", "Unknown certification job");
+             Require(!EditorApplication.isPlayingOrWillChangePlaymode && !EditorUtility.scriptCompilationFailed,
+                 "Idle Edit Mode and successful compilation required");
+             ulong free = (ulong)Call(typeof(SparkSentinelR65), "Free");
+@@ -219,6 +226,11 @@
+             }
+             if (string.IsNullOrEmpty(session.ramWaitStartedUtc))
+                 session.ramWaitStartedUtc = DateTime.UtcNow.ToString("O");
++            if (session.job != "baseline" && !session.editCleanupRequested)
++            {
++                session.editCleanupRequested = true;
++                EditorUtility.UnloadUnusedAssetsImmediate();
++            }
+             session.note = FormattableString.Invariant(
+                 $"Waiting for {threshold / 1073741824UL} GiB before Play Mode; available {session.availableRamGiB:F2} GiB.");
+             Transition("WAITING_FOR_RAM");
+@@ -277,7 +289,8 @@
+             var runner = session.job == "baseline" ? Checker : typeof(SparkSentinelR65);
+             string previousReport = ReportOf(runner);
+             if (session.job == "baseline") Call(runner, "Begin", true);
+-            else Call(runner, "Begin", true, false, session.job == "hotspots");
++            else Call(runner, "Begin", true, false, IsDiagnosticJob,
++                session.job == "hotspot21" ? 21 : session.job == "hotspot120" ? 120 : 0);
+             session.reportPath = ReportOf(runner);
+             Require(!string.IsNullOrEmpty(session.reportPath) && session.reportPath != previousReport,
+                 "Existing checker did not start or produce a fresh report");
+@@ -316,7 +329,11 @@
+         }
+ 
+         static bool IsNativeJob => session?.job is "native" or "native-retry" or "mission-retry" or
+-            "fault-retry" or "ability-replay" or "campaign-retry";
++            "fault-retry" or "ability-replay" or "campaign-retry" or "workstation21" or "workstation25" or "forge21" or "warp-replay" or
++            "axis-forge-ui" or "axis-forge-ui-before" or "field12" or "field-cancel12" or "matrix" or "generator21" or
++            "prime21" or "absolute21" or "factory21" or "device-replay" or "undo-replay" or "campaign-authorized";
++
++        static bool IsDiagnosticJob => session?.job is "hotspots" or "hotspot21" or "hotspot120";
+ 
+         static void StartNativeChecks()
+         {
+@@ -339,7 +356,7 @@
+             Transition("FINISHED");
+             Export();
+             if (quitAfter || Environment.GetCommandLineArgs().Contains("-sparkSentinelAutoExit"))
+-                EditorApplication.delayCall += () => EditorApplication.Exit(0);
++                EditorApplication.Exit(0);
+         }
+ 
+         static void Transition(string phase)
+@@ -359,7 +376,11 @@
+             Require(File.Exists(Path.Combine(origin, "ProjectSettings", "ProjectVersion.txt")) &&
+                 (chosen.Length == 0 || chosen.StartsWith(reportRoot, StringComparison.OrdinalIgnoreCase)),
+                 "Unexpected report destination or checker output");
+-            string destination = Path.Combine(origin, "Reports", "Spark_Master_Certification", Product, session.job);
++            string label = session.evidenceLabel;
++            Require(string.IsNullOrEmpty(label) || System.Text.RegularExpressions.Regex.IsMatch(label, @"\A[a-z0-9-]+\z"),
++                "Unexpected certification evidence label");
++            string folderName = string.IsNullOrEmpty(label) ? session.job : session.job + "-" + label;
++            string destination = Path.Combine(origin, "Reports", "Spark_Master_Certification", Product, folderName);
+             Directory.CreateDirectory(destination);
+             File.Copy(Journal, Path.Combine(destination, JournalName), true);
+             string campaign = Path.Combine(Evidence, "CampaignStructure.csv");
+@@ -396,6 +417,8 @@
+                         session.originalAfter = HashOriginalProfile();
+                         session.originalDataUnchanged = session.originalBefore == session.originalAfter;
+                     }
++                    if (!string.IsNullOrEmpty(session.mainMenuBefore))
++                        session.mainMenuAfter = HashFile(Path.Combine(Root, MainMenu));
+                     Transition("BLOCKED");
+                     Export();
+                 }
+--- a/Tools/Invoke-SparkCertification.ps1
++++ b/Tools/Invoke-SparkCertification.ps1
+@@ -1,12 +1,16 @@
+ [CmdletBinding()]
+ param(
+-    [ValidateSet('baseline', 'sentinel', 'native', 'native-retry', 'mission-retry', 'fault-retry', 'ability-replay', 'campaign-retry', 'hotspots')]
++    [ValidateSet('baseline', 'sentinel', 'native', 'native-retry', 'mission-retry', 'fault-retry', 'ability-replay', 'campaign-retry', 'hotspots',
++        'hotspot21', 'hotspot120', 'workstation21', 'workstation25', 'forge21', 'warp-replay', 'axis-forge-ui', 'axis-forge-ui-before',
++        'field12', 'field-cancel12', 'matrix', 'generator21', 'prime21', 'absolute21', 'factory21', 'device-replay', 'undo-replay', 'campaign-authorized')]
+     [string]$Job = 'baseline',
+     [string]$Sandbox,
+     [switch]$WarmCache,
+     [switch]$UsePrepared,
+     [switch]$PrepareOnly,
+     [switch]$BatchNative,
++    [ValidatePattern('^[a-z0-9-]+$')]
++    [string]$EvidenceLabel,
+     [int]$WaitForEditorPid
+ )
+ 
+@@ -15,7 +19,9 @@
+ $sparkParent = Join-Path (Split-Path -Parent $sparkSource) 'SparkCertificationSandbox'
+ $sparkReports = Join-Path $sparkSource 'Reports/Spark_Master_Certification'
+ $sparkUnity = 'C:/Program Files/Unity/Hub/Editor/6000.3.19f1/Editor/Unity.exe'
+-if ($BatchNative -and $Job -notin @('native', 'native-retry', 'mission-retry', 'fault-retry', 'ability-replay', 'campaign-retry')) {
++if ($BatchNative -and $Job -notin @('native', 'native-retry', 'mission-retry', 'fault-retry', 'ability-replay', 'campaign-retry',
++    'workstation21', 'workstation25', 'forge21', 'warp-replay', 'field12', 'field-cancel12', 'matrix', 'generator21',
++    'prime21', 'absolute21', 'factory21', 'undo-replay', 'campaign-authorized')) {
+     throw 'Batch mode is limited to independent native checks.'
+ }
+ 
+@@ -71,6 +77,24 @@
+ }
+ if ($WarmCache) { Copy-SparkDirectory 'Library' }
+ 
++# Benchmark series trials share the pre-UI and pre-driver runtime inputs,
++# even when the integration advances in the source workspace between trials.
++if ($UsePrepared -and $Job -eq 'baseline' -and $EvidenceLabel -match '^v3-1-[0-9]{2}-') {
++    $frozen = Join-Path $sparkReports 'Continuation_V3_1/Benchmarks/FrozenSources.csv'
++    if (Test-Path -LiteralPath $frozen) {
++        foreach ($entry in Import-Csv -LiteralPath $frozen) {
++            if ($entry.Path -notmatch '^Assets[\\/]' -or $entry.Path -match '(?:^|[\\/])\.\.(?:[\\/]|$)') {
++                throw 'Unexpected frozen benchmark source path.'
++            }
++            $inputFile = Join-Path $sparkSource $entry.Backup
++            if ((Get-FileHash -LiteralPath $inputFile).Hash -ne $entry.SHA256) {
++                throw "Frozen benchmark source changed: $($entry.Path)."
++            }
++            Copy-Item -LiteralPath $inputFile -Destination (Join-Path $Sandbox $entry.Path) -Force
++        }
++    }
++}
++
+ $sparkPlayerSettings = Join-Path $Sandbox 'ProjectSettings/ProjectSettings.asset'
+ $sparkSettings = Get-Content -Raw -LiteralPath $sparkPlayerSettings
+ $sparkSettings = $sparkSettings -creplace '(?m)^  companyName:[^\r\n]*', '  companyName: Project Spark Sentinel QA'
+@@ -88,7 +112,7 @@
+ if ($sparkSettings -cnotmatch '(?m)^  enableStagingAndroid: 0\r?$') {
+     throw 'The copied Identity configuration permits staging. Use a sandbox with live authentication disabled.'
+ }
+-Write-SparkText $sparkJournal (@{ job = $Job; phase = 'READY'; buildPerformed = $false } | ConvertTo-Json)
++Write-SparkText $sparkJournal (@{ job = $Job; evidenceLabel = $EvidenceLabel; phase = 'READY'; buildPerformed = $false } | ConvertTo-Json)
+ Write-SparkText (Join-Path $sparkReports 'ActiveSandbox.txt') $Sandbox
+ 
+ if ($PrepareOnly) { Write-Output $Sandbox; return }
+@@ -101,6 +125,10 @@
+ $sparkDrive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($Sandbox))
+ if ($sparkDrive.AvailableFreeSpace -lt 5GB) { throw 'Certification needs at least 5 GiB of free sandbox disk space.' }
+ $sparkArgs = "-projectPath `"$Sandbox`" -buildTarget Android -force-d3d11 -logFile `"$Sandbox/Unity.log`" -sparkSentinelSession -sparkSentinelAutoExit"
++if ($Job -ne 'baseline') {
++    # Release idle import workers during disposable verification sessions.
++    $sparkArgs += ' -desiredWorkerCount 1 -standbyWorkerCount 0 -idleWorkerShutdownDelay 10000'
++}
+ if ($BatchNative) {
+     Start-Process -FilePath $sparkUnity -ArgumentList "$sparkArgs -batchmode" -WindowStyle Hidden -PassThru |
+         Select-Object Id, ProcessName
+--- a/Assets/ProjectSpark/SparkV5/Pro/Integration/Editor/SparkWorkstationVerification.cs
++++ b/Assets/ProjectSpark/SparkV5/Pro/Integration/Editor/SparkWorkstationVerification.cs
+@@ -320,6 +320,7 @@
+                     await Wait(() => hub.IsPaused && !supply.IsOutputActive, 35, "canonical drawing pause with isolated power");
+                     int completed = hub.CompletedSteps;
+                     Require(wired == 0 && arms.AreOriginalArmsResting, "The pause must occur before any wires are committed.");
++                    log("PASS wire.pause | the active owner paused at the isolation boundary before a wire commit.");
+                     executive.Ask("spark resume drawing");
+                     Require(hub.IsExecuting && hub.Phase == SparkEngineeringControlHub.ExecutionPhase.Running &&
+                         hub.WiringOperationRevision == prior + 1 && hub.CompletedSteps == completed,
+@@ -357,7 +358,9 @@
+                         log("PASS " + ability + " cancelled preview cannot authorize native operation.");
+                         executive.Ask(preview);
+                         Require(executive.LastAnswer.Contains("PREVIEW ONLY", StringComparison.Ordinal) && !hub.IsExecuting, executive.LastAnswer);
++                        log($"PASS omega.{ability.ToLowerInvariant()}_native_cancel | cancelled review could not execute; the native owner remained idle.");
+                     }
++                    log($"PASS omega.{(ability == "FORGE" ? "forge_plan" : ability.ToLowerInvariant() + "_native_plan")} | reviewed native preview did not acquire the tool.");
+                     log("PASS " + ability + " preview; explicitly launching reviewed native operation.");
+                 }
+                 if (forge) arms.ResetRetractionAudit();
+@@ -520,6 +523,9 @@
+                             "FORGE did not independently report native and official completion: " + executive.LastAnswer);
+                         if (prime || absolute) Require(executive.LastAnswer.Contains("PRIME VERIFIED 3/3", StringComparison.Ordinal) && executive.LastAnswer.Contains($"live electrical connection audit {pairs.Length}/{pairs.Length}", StringComparison.Ordinal), "PRIME independent circuit audit failed: " + executive.LastAnswer);
+                         log("PASS " + ability + " Live route verified: " + executive.LastAnswer);
++                        log($"PASS omega.{(ability == "FORGE" ? "forge_verify" : ability.ToLowerInvariant() + "_native_status")} | current official objective and owner evidence.");
++                        if (generator || prime || absolute)
++                            log($"PASS omega.{ability.ToLowerInvariant()}_native_approve | reviewed dispatch completed the authored native recipe.");
+                     }
+                     if (canonicalCommands)
+                     {
+@@ -665,7 +671,7 @@
+             resume.Confirm();
+             Require(resume.Stage == NexusStage.Running && hub.IsExecuting && !hub.IsPaused && hub.WiringOperationRevision == original + 1,
+                 "Continue did not resume the same paused native owner. " + resume.Detail);
+-            log("PASS NEXUS Continue resumed the existing approved operation without incrementing its owner revision.");
++            log("PASS wire.continue | NEXUS required consent both before start and before resuming the same paused native owner.");
+         }
+ 
+         private static string ProcedureDigest(System.Collections.Generic.IEnumerable<SparkAutoDrawStep> steps) =>
+--- a/Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_120_Layout/RAX28/Unity/Gameplay/SparkLevel120PosePlot.cs
++++ b/Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_120_Layout/RAX28/Unity/Gameplay/SparkLevel120PosePlot.cs
+@@ -10,10 +10,14 @@
+         private Vector3 requested;
+         private bool driving;
+ 
++        private static bool SamePoint(Vector3 first, Vector3 second) =>
++            (first - second).sqrMagnitude < .0001f * .0001f;
++
+         internal void Present(SparkLevel120Robot.Geometry current, Vector3 target, bool active)
+         {
+-            if (Vector3.Distance(measured.Tip.position, current.Tip.position) < .0001f &&
+-                Vector3.Distance(requested, target) < .0001f && driving == active) return;
++            if (SamePoint(measured.Shoulder, current.Shoulder) && SamePoint(measured.Elbow, current.Elbow) &&
++                SamePoint(measured.Wrist, current.Wrist) && SamePoint(measured.Tip.position, current.Tip.position) &&
++                SamePoint(requested, target) && driving == active) return;
+             measured = current;
+             requested = target;
+             driving = active;
+--- a/Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_120_Layout/RAX28/Unity/Editor/SparkLevel120Acceptance.cs
++++ b/Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_120_Layout/RAX28/Unity/Editor/SparkLevel120Acceptance.cs
+@@ -7,6 +7,8 @@
+ using AAAUI.VFX;
+ using ProjectSpark.Gameplay;
+ using ProjectSpark.Gameplay.AxisForge;
++using ProjectSpark.SparkV5.Pro;
++using ProjectSpark.UnifiedEngineering;
+ using SparkLevel120Process = ProjectSpark.Gameplay.AxisForge.SparkLevel120Process;
+ using UnityEditor;
+ using UnityEditor.SceneManagement;
+@@ -33,6 +35,63 @@
+ 
+         [MenuItem("Tools/Project Spark/Levels/120/Run Gameplay Acceptance")]
+         public static void RequestRun() => File.WriteAllText(Request, "");
++
++        public static void VerifyPresentationInBatch()
++        {
++            Directory.CreateDirectory("Logs");
++            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
++            using var report = File.CreateText("Logs/Level120PresentationEditMode.txt");
++            void Assert(bool condition, string label)
++            {
++                if (!condition) throw new InvalidOperationException(label);
++                report.WriteLine("PASS " + label);
++            }
++            void Invoke(object component, string method) =>
++                component.GetType().GetMethod(method, System.Reflection.BindingFlags.Instance |
++                    System.Reflection.BindingFlags.NonPublic).Invoke(component, null);
++
++            var pose = new GameObject("Pose fixture", typeof(RectTransform), typeof(CanvasRenderer))
++                .AddComponent<SparkLevel120PosePlot>();
++            int rebuilds = 0;
++            pose.RegisterDirtyVerticesCallback(() => rebuilds++);
++            var tip = new Pose(new Vector3(.7f, .3f, .15f), Quaternion.identity);
++            var target = new Vector3(.7f, .35f, .15f);
++            var start = new SparkLevel120Robot.Geometry(Vector3.up * .2f, Vector3.up * .3f, Vector3.right * .6f, tip);
++            pose.Present(start, target, true);
++            int firstRebuild = rebuilds;
++            pose.Present(start, target, true);
++            Assert(firstRebuild == 1 && rebuilds == firstRebuild, "Identical pose avoids a redundant mesh rebuild");
++            var bend = new SparkLevel120Robot.Geometry(start.Shoulder, start.Elbow + Vector3.right * .2f, start.Wrist, tip);
++            pose.Present(bend, target, true);
++            Assert(rebuilds == firstRebuild + 1, "Elbow movement redraws the plot while the tool tip holds position");
++
++            var menus = new GameObject("Board menu fixture");
++            menus.AddComponent<SparkEngineeringControlHub>();
++            menus.AddComponent<SparkEngineeringMissionAdvisor>();
++            var engineering = menus.AddComponent<SparkEngineeringControlPanel>();
++            var mission = menus.AddComponent<SparkEngineeringMissionAdvisorPanel>();
++            var status = menus.AddComponent<SparkUnifiedEngineeringCoordinator>();
++            Invoke(engineering, "Awake");
++            Invoke(mission, "Awake");
++            Invoke(engineering, "Build");
++            Invoke(mission, "Build");
++            engineering.SetExpanded(true);
++            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SparkLevel120Builder.Prefab);
++            var process = ((GameObject)PrefabUtility.InstantiatePrefab(prefab)).GetComponent<SparkLevel120Process>();
++            Invoke(process, "BuildControls");
++            var console = process.transform.Find("RAX-28 service console/Axis Forge workspace").gameObject;
++            Assert(console.activeInHierarchy && !engineering.IsExpanded && !mission.IsExpanded && status.BoardWorkspaceActive,
++                "Axis Forge opens on its own console and claims the shared status area");
++            engineering.SetExpanded(true);
++            Assert(!console.activeInHierarchy && !mission.IsExpanded, "Opening Auto Draw releases the board's UI hierarchy");
++            mission.SetExpanded(true);
++            Assert(!console.activeInHierarchy && !engineering.IsExpanded, "Opening Mission closes Auto Draw");
++            mission.SetExpanded(false);
++            Assert(console.activeInHierarchy, "Closing Mission restores the board's UI hierarchy");
++            Invoke(process, "ReleaseBoardConsole");
++            Assert(!status.BoardWorkspaceActive && !console.activeInHierarchy && engineering.IsExpanded,
++                "Leaving Axis Forge restores the prior Auto Draw state and releases the shared status area");
++        }
+ 
+         private static void Poll()
+         {
+--- /dev/null
++++ b/Tools/Invoke-SparkCertificationBenchmarks.ps1
+@@ -0,0 +1,100 @@
++[CmdletBinding()]
++param([Parameter(Mandatory)][string]$Sandbox)
++
++$ErrorActionPreference = 'Stop'
++$project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
++$report = Join-Path $project 'Reports/Spark_Master_Certification/Continuation_V3_1/Benchmarks'
++$supervisor = Join-Path $PSScriptRoot 'Invoke-SparkCertification.ps1'
++$manifest = Get-Content -Raw -LiteralPath (Join-Path $project 'Reports/Spark_Master_Certification/ChangeManifest.json') | ConvertFrom-Json
++$patches = @($manifest | Where-Object { $_.path.EndsWith('.cs') -and $_.backup -match 'SentinelCertification-20261212.*(TutorialResistorStateBridge|BurnedResistorRecyclePrompt|VFXAutoDevices|VFXAutonomous)\.cs$' })
++if ($patches.Count -ne 4) { throw 'The reviewed optimization manifest must identify the four original patches.' }
++$runs = [ordered]@{
++    '01-clean' = 'All'
++    '02-candidate' = ''
++    '03-candidate' = ''
++    '04-clean' = 'All'
++    '05-without-tutorial' = 'SparkTutorialResistorStateBridge.cs'
++    '06-without-recycle' = 'SparkBurnedResistorRecyclePrompt.cs'
++    '07-without-vfx-discovery' = 'SparkVFXAutoDevices.cs'
++    '08-without-vfx-update' = 'SparkVFXAutonomous.cs'
++}
++$Sandbox = [IO.Path]::GetFullPath($Sandbox)
++$scenePath = 'Assets/My_Assets/_Project_Spark/Scenes/MainMenu/MainMenu.unity'
++$frozenInputs = [ordered]@{ SceneSHA256 = (Get-FileHash -LiteralPath (Join-Path $project $scenePath)).Hash }
++foreach ($patch in $patches) {
++    $beforeHash = (Get-FileHash -LiteralPath (Join-Path $project $patch.backup)).Hash
++    $afterHash = (Get-FileHash -LiteralPath (Join-Path $project $patch.path)).Hash
++    if ($beforeHash -ne $patch.before -or $afterHash -ne $patch.after) {
++        throw "Optimization inputs changed since the reviewed matched pair: $($patch.path)."
++    }
++    $frozenInputs[$patch.path] = @{ Before = $beforeHash; After = $afterHash }
++}
++[IO.Directory]::CreateDirectory($report) | Out-Null
++$inputReceipt = Join-Path $report 'Inputs.json'
++$inputJson = $frozenInputs | ConvertTo-Json -Depth 3
++if ((Test-Path -LiteralPath $inputReceipt) -and (Get-Content -Raw -LiteralPath $inputReceipt).Trim() -ne $inputJson.Trim()) {
++    throw 'Benchmark inputs changed since this series started.'
++}
++Set-Content -LiteralPath $inputReceipt -Value $inputJson
++
++foreach ($run in $runs.GetEnumerator()) {
++    $destination = Join-Path $report $run.Key
++    if (Test-Path -LiteralPath (Join-Path $destination 'Completed.json')) { continue }
++    if (@(Get-Process Unity -ErrorAction SilentlyContinue).Count) { throw 'Another Unity instance is still open.' }
++    if ((Get-FileHash -LiteralPath (Join-Path $project $scenePath)).Hash -ne $frozenInputs.SceneSHA256) {
++        throw 'MainMenu changed during the matched series.'
++    }
++    [IO.Directory]::CreateDirectory($destination) | Out-Null
++    $journalPath = Join-Path $Sandbox 'SparkSentinelSession.json'
++    $label = "v3-1-$($run.Key)"
++    $previous = if (Test-Path -LiteralPath $journalPath) {
++        Get-Content -Raw -LiteralPath $journalPath | ConvertFrom-Json
++    }
++    $recover = $previous.phase -eq 'FINISHED' -and $previous.checkerResult -eq 'SUITE_FINISHED' -and
++        $previous.evidenceLabel -eq $label -and (Test-Path -LiteralPath (Join-Path $destination 'PatchVariant.csv'))
++    if ($recover) {
++        "Recovered completed benchmark $($run.Key) from the isolated journal"
++    } else {
++        & $supervisor -Job baseline -Sandbox $Sandbox -PrepareOnly | Out-Null
++        $patchReceipt = foreach ($patch in $patches) {
++            $path = Join-Path $Sandbox $patch.path
++            if ((Get-FileHash -LiteralPath $path).Hash -ne $patch.after) { throw "Candidate patch changed: $($patch.path)." }
++            $useOriginal = $run.Value -eq 'All' -or (Split-Path -Leaf $path) -eq $run.Value
++            if ($useOriginal) { Copy-Item -LiteralPath (Join-Path $project $patch.backup) -Destination $path -Force }
++            $expected = if ($useOriginal) { $patch.before } else { $patch.after }
++            $actual = (Get-FileHash -LiteralPath $path).Hash
++            if ($actual -ne $expected) { throw "Prepared patch hash mismatch: $($patch.path)." }
++            [pscustomobject]@{ Path = $patch.path; Candidate = !$useOriginal; SHA256 = $actual }
++        }
++        $patchReceipt | Export-Csv -LiteralPath (Join-Path $destination 'PatchVariant.csv')
++        $memory = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory
++        [pscustomobject]@{
++            AvailableRAMBytes = $memory.AvailableBytes
++            CommitHeadroomBytes = [int64]$memory.CommitLimit - [int64]$memory.CommittedBytes
++        } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $destination 'LaunchMemory.json')
++        $editor = & $supervisor -Job baseline -Sandbox $Sandbox -UsePrepared -EvidenceLabel $label
++        "Started $($run.Key) in Unity process $($editor.Id)"
++        Wait-Process -Id $editor.Id -Timeout 1200 -ErrorAction Stop
++    }
++    $session = Get-Content -Raw -LiteralPath $journalPath | ConvertFrom-Json
++    Copy-Item -LiteralPath $journalPath -Destination $destination -Force
++    if (!$session.reportPath) {
++        Copy-Item -LiteralPath $journalPath -Destination (Join-Path $destination ("Blocked-" + (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + ".json"))
++        throw "Benchmark $($run.Key) did not start: $($session.note)"
++    }
++    $runReport = [IO.Path]::GetFullPath([string]$session.reportPath)
++    $sandboxReports = (Join-Path $Sandbox 'Reports') + [IO.Path]::DirectorySeparatorChar
++    if (!$runReport.StartsWith($sandboxReports, [StringComparison]::OrdinalIgnoreCase)) { throw 'Invalid checker evidence path.' }
++    foreach ($file in Get-ChildItem -LiteralPath $runReport -Recurse -File) {
++        if ($file.Extension -notin '.csv','.txt','.png','.json','.md') { continue }
++        $relative = $file.FullName.Substring($runReport.Length).TrimStart('\','/')
++        $target = Join-Path $destination "Checker/$relative"
++        [IO.Directory]::CreateDirectory((Split-Path -Parent $target)) | Out-Null
++        Copy-Item -LiteralPath $file.FullName -Destination $target -Force
++    }
++    if ($session.phase -ne 'FINISHED' -or $session.checkerResult -ne 'SUITE_FINISHED' -or
++        !$session.originalDataUnchanged -or !$session.playerPrefsIsolated -or !$session.persistentPathIsolated -or
++        $session.mainMenuBefore -ne $session.mainMenuAfter) { throw "Incomplete benchmark $($run.Key)." }
++    $session | Select-Object phase,checkerResult,originalDataUnchanged,mainMenuAfter |
++        ConvertTo-Json | Set-Content -LiteralPath (Join-Path $destination 'Completed.json')
++}
+--- /dev/null
++++ b/Tools/Invoke-SparkCertificationContinuation.ps1
+@@ -0,0 +1,86 @@
++[CmdletBinding()]
++param(
++    [Parameter(Mandatory)][string]$Sandbox,
++    [string[]]$Only,
++    [switch]$RetryFailed
++)
++
++$ErrorActionPreference = 'Stop'
++$project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
++$reports = Join-Path $project 'Reports/Spark_Master_Certification'
++$destination = Join-Path $reports 'Continuation_V3_1/Verification'
++$supervisor = Join-Path $PSScriptRoot 'Invoke-SparkCertification.ps1'
++$product = Split-Path -Leaf $Sandbox
++$backup = Join-Path $project 'SparkLocalBackups/SentinelCertification-V3_1-20261212'
++$queue = @('hotspot21','hotspot120','axis-forge-ui-before','axis-forge-ui','campaign-authorized',
++    'warp-replay','device-replay','field12','field-cancel12','matrix','workstation21','forge21',
++    'workstation25','generator21','prime21','absolute21','factory21','undo-replay')
++if ($Only) {
++    if (@($Only | Where-Object { $_ -notin $queue }).Count) { throw 'Unknown pending certification job.' }
++    $queue = @($queue | Where-Object { $_ -in $Only })
++}
++
++foreach ($job in $queue) {
++    $jobFolder = Join-Path $destination $job
++    $receipt = Join-Path $jobFolder 'Latest.json'
++    if (Test-Path -LiteralPath $receipt) {
++        $prior = Get-Content -Raw -LiteralPath $receipt | ConvertFrom-Json
++        if ($prior.Result -eq 'PASS' -or !$RetryFailed) { continue }
++    }
++    if (@(Get-Process Unity -ErrorAction SilentlyContinue).Count) { throw 'A Unity Editor has not exited normally.' }
++    [IO.Directory]::CreateDirectory($jobFolder) | Out-Null
++    $label = 'v3-1-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
++    $graphical = $job -in @('hotspot21','hotspot120','axis-forge-ui-before','axis-forge-ui','device-replay')
++    $launch = @{ Job = $job; Sandbox = $Sandbox; EvidenceLabel = $label; BatchNative = !$graphical }
++    if ($job -eq 'axis-forge-ui-before') {
++        & $supervisor -Job $job -Sandbox $Sandbox -PrepareOnly | Out-Null
++        $beforeUi = 'SparkEngineeringControlPanel.cs','SparkEngineeringMissionAdvisorPanel.cs',
++            'SparkLevel120Controls.cs','SparkUnifiedEngineeringCoordinator.cs'
++        foreach ($relative in Get-Content -LiteralPath (Join-Path $backup 'Targets.txt')) {
++            $name = Split-Path -Leaf $relative
++            if ($name -in $beforeUi) {
++                Copy-Item -LiteralPath (Join-Path $backup "Before/$name") -Destination (Join-Path $Sandbox $relative) -Force
++            }
++        }
++        $launch.UsePrepared = $true
++    }
++    $editor = & $supervisor @launch
++    "Started $job in Unity process $($editor.Id)"
++    Wait-Process -Id $editor.Id -Timeout 1800 -ErrorAction Stop
++    $export = Join-Path $reports "$product/$job-$label"
++    if (!(Test-Path -LiteralPath (Join-Path $export 'SparkSentinelSession.json'))) {
++        throw "No checkpoint was exported for $job. Inspect the isolated Editor log before recovering."
++    }
++    $session = Get-Content -Raw -LiteralPath (Join-Path $export 'SparkSentinelSession.json') | ConvertFrom-Json
++    Copy-Item -LiteralPath $export -Destination (Join-Path $jobFolder $label) -Recurse
++    $preflightBlocked = $session.phase -eq 'BLOCKED' -and !$session.startedUtc -and !$session.originalBefore
++    if (!$preflightBlocked -and (!$session.originalDataUnchanged -or $session.mainMenuBefore -ne $session.mainMenuAfter)) {
++        throw "The $job integrity receipt needs review."
++    }
++    $checker = Join-Path $export 'Checker'
++    $checks = Join-Path $checker 'Native/Verification.csv'
++    $result = 'BLOCKED'
++    $detail = $session.note
++    if ($session.phase -eq 'FINISHED') {
++        if (Test-Path -LiteralPath $checks) {
++            $assertions = @(Import-Csv -LiteralPath $checks)
++            $results = @($assertions | Select-Object -ExpandProperty Result)
++        } else {
++            $checks = Join-Path $checker 'Verification.csv'
++            $assertions = if (Test-Path -LiteralPath $checks) {
++                @(Import-Csv -LiteralPath $checks | Where-Object { $_.Check -match 'HS-00[23]' -and $_.Status -ne 'NOT_RUN' })
++            } else { @() }
++            $results = @($assertions | Select-Object -ExpandProperty Status)
++        }
++        if ($results -and @($results | Where-Object { $_ -ne 'PASS' }).Count -eq 0) { $result = 'PASS' }
++        elseif ('FAIL' -in $results) { $result = 'FAIL' }
++        if (!$detail) { $detail = ($assertions | Select-Object -ExpandProperty Detail) -join ' | ' }
++    }
++    $item = [ordered]@{ Job = $job; Evidence = $label; Result = $result; Reason = $detail }
++    $next = $receipt + '.next'
++    $item | ConvertTo-Json | Set-Content -LiteralPath $next
++    Move-Item -LiteralPath $next -Destination $receipt -Force
++    "$job $result"
++    python (Join-Path $PSScriptRoot 'SparkCertificationV31Evidence.py')
++    if ($LASTEXITCODE) { throw "Evidence export failed after $job. The checkpoint is saved." }
++}
+--- /dev/null
++++ b/Tools/SparkCertificationV31Evidence.py
+@@ -0,0 +1,204 @@
++"""Refresh V3.1 evidence from closed, fingerprinted Sentinel sessions."""
++import csv
++import hashlib
++import json
++import re
++import shutil
++import statistics
++from difflib import unified_diff
++from pathlib import Path
++from zipfile import ZIP_DEFLATED, ZipFile
++
++from SparkCertificationCompare import compare, read_capture
++
++
++PROJECT = Path(__file__).resolve().parent.parent
++REPORTS = PROJECT / "Reports/Spark_Master_Certification"
++OUTPUT = REPORTS / "Continuation_V3_1"
++BACKUP = PROJECT / "SparkLocalBackups/SentinelCertification-V3_1-20261212"
++METRICS = (
++    ("Level21_NativeSelectionProbe", "GC Allocated In Frame", "P95"),
++    ("Level120_Idle", "Main Thread", "P95"),
++    ("Level120_Idle", "FrameDeltaMs", "P95"),
++    ("Level120_NativeSelectionProbe", "FrameDeltaMs", "P50"),
++)
++
++
++def records(path):
++    with path.open(encoding="utf-8-sig", newline="") as stream:
++        return list(csv.DictReader(stream))
++
++
++def save_table(path, columns, rows):
++    with path.open("w", encoding="utf-8", newline="") as stream:
++        writer = csv.writer(stream)
++        writer.writerow(columns)
++        writer.writerows(rows)
++
++
++def benchmarks():
++    benchmark_root = OUTPUT / "Benchmarks"
++    runs = {}
++    for marker in sorted(benchmark_root.glob("*/Completed.json")):
++        run = marker.parent
++        runs[run.name] = read_capture(run)
++    if not runs:
++        return {}
++    controls = [capture for name, capture in runs.items() if name.endswith("-clean")]
++    candidates = [capture for name, capture in runs.items() if name.endswith("-candidate")]
++    reference = next(iter(runs.values()))
++    for capture in runs.values():
++        list(compare(reference, capture, "validation", True))
++    captured = []
++    for workload, metric, percentile in METRICS:
++        def samples(group):
++            return [float(run[2][workload, metric][percentile]) for run in group]
++
++        control_values, candidate_values = samples(controls), samples(candidates)
++        control = statistics.median(control_values) if control_values else None
++        candidate = statistics.median(candidate_values) if candidate_values else None
++        for name, run in runs.items():
++            value = samples([run])[0]
++            captured.append((workload, metric, percentile, name, value,
++                             control, candidate, (value / control - 1) * 100 if control else None,
++                             (value / candidate - 1) * 100 if candidate else None,
++                             len(controls), len(candidates)))
++    save_table(OUTPUT / "Repeated_Threshold_Comparisons.csv",
++               ("Workload", "Metric", "Statistic", "Run", "Value", "Median of clean runs",
++                "Median of candidate runs", "Percent vs clean median", "Percent vs candidate median",
++                "Clean repeats", "Candidate repeats"), captured)
++    return runs
++
++
++def verification():
++    results = {}
++    for receipt in sorted((OUTPUT / "Verification").glob("*/Latest.json")):
++        item = json.loads(receipt.read_text(encoding="utf-8-sig"))
++        job = item["Job"]
++        root = receipt.parent / item["Evidence"]
++        session = json.loads((root / "SparkSentinelSession.json").read_text(encoding="utf-8-sig"))
++        preflight_blocked = (session["phase"] == "BLOCKED" and not session.get("startedUtc")
++                             and not session.get("originalBefore"))
++        if not preflight_blocked and (not session["originalDataUnchanged"]
++                or session["originalBefore"] != session["originalAfter"]
++                or session["mainMenuBefore"] != session["mainMenuAfter"]):
++            raise ValueError(f"Unverified save or scene integrity: {job}")
++        results[job] = item, root
++    return results
++
++
++def ledgers(results):
++    direct, closed = {}, set()
++    for job, (item, root) in results.items():
++        trace = root / "Checker/Native/V31_Replay.txt"
++        if not trace.exists():
++            continue
++        for match in re.finditer(r"(?m)^PASS (?:DEVICE FIXTURE \| )?([\w.]+)(?: \+ device.approve)? \| (.+)$",
++                                 trace.read_text(encoding="utf-8-sig")):
++            command, evidence = match.groups()
++            direct.setdefault(command, []).append(f"{job} [{item['Result']}]: {evidence}")
++            if item["Result"] == "PASS":
++                closed.add(command)
++    v2 = records(REPORTS / "V2SmartBatchEvidence.csv")
++    save_table(OUTPUT / "Command_Verification_516.csv",
++               ("Command ID", "Category", "Current V2 Smart assertions", "V3.1 scoped assertions", "State"), (
++                   (r["Command ID"], r["Category"], cached := r["Current replay batch assertions"],
++                    fresh := " | ".join(direct.get(r["Command ID"], ())),
++                    "V3.1_SCOPED_PASS" if r["Command ID"] in closed else "RETAINED_V2_SCOPED" if cached
++                    else "INCOMPLETE_FIXTURE" if fresh else "UNRESOLVED")
++                   for r in v2
++               ))
++    original = records(REPORTS / "V2CampaignEvidence.csv")
++    authorized = {}
++    if "campaign-authorized" in results:
++        path = results["campaign-authorized"][1] / "Checker/Native/CampaignAuthorization.csv"
++        if path.is_file():
++            authorized = {p["Level"]: p for p in records(path)}
++    fixture = {}
++    for job, (item, root) in results.items():
++        path = root / "Checker/Native/V31_Replay.txt"
++        if item["Result"] != "PASS" or not path.is_file():
++            continue
++        for number, score in re.findall(r"PASS Level (\d+) native workstation: .* official (\d+/\d+)",
++                                       path.read_text(encoding="utf-8-sig")):
++            fixture[number] = score + " via " + job + " (isolated review)"
++    save_table(OUTPUT / "Campaign_Objective_Replay_130.csv",
++               ("Level", "Level ID", "V2 transition", "V2 current evaluator", "V2 full replay",
++                "Saved plan authorization", "V3.1 authorized replay", "V3.1 isolated recipe evidence"), (
++                    (r["CatalogLevel"], r["LevelId"], r["LayoutTransition"], r["CurrentEvaluator"],
++                     r["FullObjectiveReplay"], review.get("Authorization", "PROTECTED" if r["CatalogLevel"] == "20" else "PENDING"),
++                     review.get("OfficialReplay", "NOT_RUN"), fixture.get(r["CatalogLevel"], ""))
++                    for r in original if (review := authorized.get(r["CatalogLevel"], {})) is not None
++               ))
++    return len(v2), len(original), closed
++
++
++def source_archive():
++    files = (BACKUP / "Targets.txt").read_text(encoding="utf-8-sig").splitlines()
++    files.extend(("Tools/Invoke-SparkCertificationBenchmarks.ps1",
++                  "Tools/Invoke-SparkCertificationContinuation.ps1", "Tools/SparkCertificationV31Evidence.py"))
++    manifest, patches = [], []
++    for name in dict.fromkeys(files):
++        original = BACKUP / "V2" / Path(name).name
++        if not original.is_file():
++            original = BACKUP / "Before" / Path(name).name
++        path = PROJECT / name
++        if not path.is_file() or original.is_file() and original.read_bytes() == path.read_bytes():
++            continue
++        after = OUTPUT / "Source/After" / name
++        after.parent.mkdir(parents=True, exist_ok=True)
++        shutil.copyfile(path, after)
++        before = None
++        if original.is_file():
++            before = OUTPUT / "Source/Before" / name
++            before.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copyfile(original, before)
++        manifest.append({"path": name, "before": digest(before) if before else None,
++                         "after": digest(after), "meta": digest(Path(str(path) + ".meta"))
++                         if Path(str(path) + ".meta").is_file() else None})
++        patches.extend(unified_diff(before.read_text(encoding="utf-8-sig").splitlines(keepends=True) if before else [],
++                                    after.read_text(encoding="utf-8-sig").splitlines(keepends=True),
++                                    fromfile="a/" + name if before else "/dev/null", tofile="b/" + name))
++    (OUTPUT / "SHA256_Change_Manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
++    (OUTPUT / "Source/Changes.diff").write_text("".join(patches), encoding="utf-8")
++
++
++def digest(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def main():
++    OUTPUT.mkdir(parents=True, exist_ok=True)
++    runs, jobs = benchmarks(), verification()
++    n_commands, n_levels, direct = ledgers(jobs)
++    source_archive()
++    before = (REPORTS / "Sentinel-ad5fcaaa036241f3a709d78e9f4c515c/hotspots/Checker/GameView_Level120_Idle.png")
++    if before.is_file():
++        shutil.copyfile(before, OUTPUT / "Level120_Desktop_Before_V2.png")
++    save_table(OUTPUT / "Save_Isolation.csv",
++               ("Session", "Original data matches", "Saved MainMenu matches", "PlayerPrefs isolated", "Files isolated"), (
++                   (name, session.get("originalDataUnchanged"),
++                    bool(session.get("mainMenuBefore")) and session.get("mainMenuBefore") == session.get("mainMenuAfter"),
++                    session.get("playerPrefsIsolated"), session.get("persistentPathIsolated"))
++                   for name, session in (
++                       [(key, capture[3]) for key, capture in runs.items()] +
++                       [(key, json.loads((value[1] / "SparkSentinelSession.json").read_text(encoding="utf-8-sig")))
++                        for key, value in jobs.items()]
++                   )
++               ))
++    archive = REPORTS / "Certification_Continuation_V3_1.zip"
++    pending = archive.with_suffix(".next")
++    with ZipFile(pending, "w", ZIP_DEFLATED) as destination:
++        for path in sorted(OUTPUT.rglob("*")):
++            if path.is_file() and path.suffix.lower() in {".csv", ".txt", ".json", ".png", ".md", ".cs", ".py", ".ps1", ".diff"}:
++                destination.write(path, path.relative_to(OUTPUT))
++    with ZipFile(pending) as result:
++        if result.testzip() is not None:
++            raise ValueError("Certification evidence archive failed verification")
++        print(f"{len(runs)} benchmark runs, {len(jobs)} verification jobs, {n_commands} commands, "
++              f"{n_levels} levels, {len(direct)} command IDs with new assertions, {len(result.namelist())} archived files")
++    pending.replace(archive)
++
++
++if __name__ == "__main__":
++    main()

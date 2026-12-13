@@ -29,6 +29,7 @@ namespace ProjectSpark.UI.Animation.Editor
         private bool showLoop;
 
         private bool previewPlaying;
+        private string previewStatus = "Edit Mode preview; stop restores original pose.";
         private bool previewEntering = true;
 
         private float previewTime;
@@ -110,6 +111,7 @@ namespace ProjectSpark.UI.Animation.Editor
         private void SetAnimator(
             UIAnimator target)
         {
+            StopPreview();
             animator = target;
 
             preset =
@@ -142,12 +144,13 @@ namespace ProjectSpark.UI.Animation.Editor
                 EditorGUILayout.BeginScrollView(
                     scrollPosition);
 
+            try
+            {
             DrawTargetSection();
 
             if (animator == null)
             {
                 DrawNoTarget();
-                EditorGUILayout.EndScrollView();
                 return;
             }
 
@@ -156,7 +159,6 @@ namespace ProjectSpark.UI.Animation.Editor
             if (preset == null)
             {
                 DrawNoPreset();
-                EditorGUILayout.EndScrollView();
                 return;
             }
 
@@ -180,7 +182,8 @@ namespace ProjectSpark.UI.Animation.Editor
 
             EditorGUILayout.Space(20);
 
-            EditorGUILayout.EndScrollView();
+            }
+            finally { EditorGUILayout.EndScrollView(); }
         }
 
         // ============================================================
@@ -343,6 +346,7 @@ namespace ProjectSpark.UI.Animation.Editor
         private void SetPreset(
             UIAnimationPreset value)
         {
+            StopPreview();
             preset = value;
 
             RefreshSerializedObject();
@@ -1047,171 +1051,53 @@ namespace ProjectSpark.UI.Animation.Editor
         private void DrawPreviewControls()
         {
             EditorGUILayout.Space(8);
-
-            EditorGUILayout.BeginVertical(
-                EditorStyles.helpBox);
-
-            EditorGUILayout.LabelField(
-                "PREVIEW",
-                EditorStyles.boldLabel);
-
-            EditorGUILayout.BeginHorizontal();
-
-            GUI.enabled =
-                animator != null &&
-                preset != null;
-
-            if (GUILayout.Button(
-                    "▶ SHOW",
-                    GUILayout.Height(
-                        ButtonHeight)))
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
             {
-                PlayPreview(true);
+                EditorGUILayout.LabelField("PREVIEW", EditorStyles.boldLabel);
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    using (new EditorGUI.DisabledScope(animator == null || preset == null || EditorApplication.isPlayingOrWillChangePlaymode))
+                    {
+                        if (GUILayout.Button("SHOW", GUILayout.Height(ButtonHeight))) PlayPreview(true);
+                        if (GUILayout.Button("HIDE", GUILayout.Height(ButtonHeight))) PlayPreview(false);
+                    }
+                    if (GUILayout.Button("STOP", GUILayout.Height(ButtonHeight))) StopPreview();
+                    if (GUILayout.Button("RESET", GUILayout.Height(ButtonHeight))) ResetPreview();
+                }
+                EditorGUILayout.HelpBox(previewStatus, MessageType.Info);
             }
-
-            if (GUILayout.Button(
-                    "▶ HIDE",
-                    GUILayout.Height(
-                        ButtonHeight)))
-            {
-                PlayPreview(false);
-            }
-
-            if (GUILayout.Button(
-                    "■ STOP",
-                    GUILayout.Height(
-                        ButtonHeight)))
-            {
-                StopPreview();
-            }
-
-            if (GUILayout.Button(
-                    "RESET",
-                    GUILayout.Height(
-                        ButtonHeight)))
-            {
-                ResetPreview();
-            }
-
-            GUI.enabled = true;
-
-            EditorGUILayout.EndHorizontal();
-
-            if (previewPlaying)
-            {
-                EditorGUILayout.Space(5);
-
-                EditorGUILayout.LabelField(
-                    previewEntering
-                        ? "Playing SHOW"
-                        : "Playing HIDE",
-                    EditorStyles.boldLabel);
-            }
-
-            EditorGUILayout.EndVertical();
         }
-
-        private void PlayPreview(
-            bool entering)
+        private void PlayPreview(bool entering)
         {
-            if (animator == null ||
-                preset == null)
-                return;
-
             StopPreview();
-
-            previewEntering =
-                entering;
-
-            previewPlaying = true;
-
-            previewTime = 0f;
-
-            lastPreviewTime =
-                EditorApplication
-                    .timeSinceStartup;
-
-            animator.EditorPreview(
-                0f,
-                entering);
-
-            Repaint();
+            if (animator == null || preset == null) { previewStatus = "Select a UI target and preset."; return; }
+            if (!animator.TryBeginEditorPreview(this, out previewStatus)) return;
+            previewEntering = entering; previewPlaying = true; previewTime = 0f;
+            lastPreviewTime = EditorApplication.timeSinceStartup;
+            previewStatus = "Preview active. Stop restores the original pose.";
+            EditorUpdate();
         }
-
         private void StopPreview()
         {
-            previewPlaying = false;
-            previewTime = 0f;
-
+            previewPlaying = false; previewTime = 0f;
+            if (animator != null) animator.EndEditorPreview(this);
+            previewStatus = "Preview stopped; original pose restored.";
             Repaint();
         }
-
-        private void ResetPreview()
-        {
-            StopPreview();
-
-            if (animator == null)
-                return;
-
-            Undo.RecordObject(
-                animator.transform,
-                "Reset UI Animation Preview");
-
-            animator.EditorPreviewReset();
-
-            EditorUtility.SetDirty(
-                animator);
-        }
-
-        // ============================================================
-        // PREVIEW UPDATE
-        // ============================================================
-
+        private void ResetPreview() { StopPreview(); }
         private void EditorUpdate()
         {
-            if (!previewPlaying ||
-                animator == null ||
-                preset == null)
-                return;
-
-            double now =
-                EditorApplication
-                    .timeSinceStartup;
-
-            float delta =
-                Mathf.Clamp(
-                    (float)(
-                        now -
-                        lastPreviewTime),
-                    0f,
-                    0.1f);
-
+            if (!previewPlaying) return;
+            if (animator == null || preset == null) { StopPreview(); return; }
+            double now = EditorApplication.timeSinceStartup;
+            previewTime += Mathf.Clamp((float)(now - lastPreviewTime), 0f, 0.1f);
             lastPreviewTime = now;
-
-            previewTime += delta;
-
-            float duration =
-                GetPreviewDuration();
-
-            float normalized =
-                duration > 0f
-                    ? previewTime / duration
-                    : 1f;
-
-            normalized =
-                Mathf.Clamp01(
-                    normalized);
-
-            animator.EditorPreview(
-                normalized,
-                previewEntering);
-
-            Repaint();
-
-            if (normalized >= 1f)
-            {
-                StopPreview();
-            }
+            float normalized = Mathf.Clamp01(previewTime / animator.EditorPreviewDuration(this));
+            if (!animator.TrySampleEditorPreview(this, normalized, previewEntering, out string reason))
+            { StopPreview(); previewStatus = reason; }
+            else if (normalized >= 1f)
+            { previewPlaying = false; previewStatus = "Preview finished. STOP or RESET restores the original pose."; }
+            Repaint(); SceneView.RepaintAll();
         }
 
         private float GetPreviewDuration()

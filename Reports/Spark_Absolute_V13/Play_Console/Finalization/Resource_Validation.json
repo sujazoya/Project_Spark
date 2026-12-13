@@ -1,0 +1,39 @@
+{
+  "positiveCases": {
+    "eligibleAchievementIds": 138,
+    "leaderboardIds": 7,
+    "officialIdentity": "477003972291 / com.sarabix.spark"
+  },
+  "negativeCases": [
+    {
+      "name": "Missing Level 001",
+      "status": "PASS",
+      "detail": "Unexpected campaign, milestone or leaderboard coverage"
+    },
+    {
+      "name": "Duplicate Google achievement ID",
+      "status": "PASS",
+      "detail": "Missing, duplicate or malformed Google resource ID"
+    },
+    {
+      "name": "Swapped achievement IDs rejected by Console titles",
+      "status": "PASS",
+      "detail": "Console achievement title-to-ID mismatch"
+    },
+    {
+      "name": "Missing leaderboard ID rejected by exact XML inventory",
+      "status": "PASS",
+      "detail": "Console XML disagrees with the exact CSV resource inventory"
+    },
+    {
+      "name": "Mismatched Android package rejected",
+      "status": "PASS",
+      "detail": "Duplicate resource names or wrong Google application identity"
+    },
+    {
+      "name": "Mismatched Play Games app ID rejected",
+      "status": "PASS",
+      "detail": "Duplicate resource names or wrong Google application identity"
+    }
+  ]
+}

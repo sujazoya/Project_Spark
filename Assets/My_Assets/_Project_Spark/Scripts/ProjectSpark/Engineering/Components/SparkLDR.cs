@@ -23,7 +23,7 @@ namespace ProjectSpark.Gameplay
             illumination = value;
             NotifyElectricalConfigurationChanged();
         }
-        private void OnValidate()
+        private new void OnValidate()
         {
             darkResistanceOhms = Mathf.Max(1f, darkResistanceOhms);
             brightResistanceOhms = Mathf.Max(1f, brightResistanceOhms);

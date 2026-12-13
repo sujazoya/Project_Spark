@@ -100,6 +100,7 @@ namespace ProjectSpark.GlobalServices.PlayerUniverse
         }
         public static bool ShowLeaderboards(SparkUniverseSettings s)
         {
+            if (ProjectSpark.AbsoluteV13.SparkV13RemoteClient.BlocksRanks) return false;
 #if UNITY_ANDROID && SPARK_UNIVERSE_PGS
             if(CanBrowse(s)){PlayGamesPlatform.Instance.ShowLeaderboardUI();return true;}
 #endif

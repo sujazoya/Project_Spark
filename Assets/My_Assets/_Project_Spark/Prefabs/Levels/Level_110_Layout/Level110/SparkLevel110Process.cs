@@ -75,7 +75,7 @@ namespace ProjectSpark.Gameplay
         private bool protectedCapture, coolingMounted;
         private string message = "Select the matching shelf part, align it, fit it, then flux and solder.";
         private string lastReading = "No trace captured.";
-        private Camera camera;
+        private new Camera camera;
         public int Stage => stage;
         public int Installed => soldered.Count;
         public int Routed => routed;

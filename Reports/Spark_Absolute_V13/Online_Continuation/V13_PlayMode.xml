@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-13 05:25:30Z" end-time="2026-12-13 05:25:31Z" duration="0.2118372">
+  <test-suite type="TestSuite" id="1010" name="Sentinel-ad5fcaaa036241f3a709d78e9f4c515c" fullname="Sentinel-ad5fcaaa036241f3a709d78e9f4c515c" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-13 05:25:30Z" end-time="2026-12-13 05:25:31Z" duration="0.211837" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1006" name="Spark.V13.PlayMode.Tests.dll" fullname="D:/Project_Spark_Master_Project/SparkCertificationSandbox/Sentinel-ad5fcaaa036241f3a709d78e9f4c515c/Library/ScriptAssemblies/Spark.V13.PlayMode.Tests.dll" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-13 05:25:30Z" end-time="2026-12-13 05:25:31Z" duration="0.204120" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="4440" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1004" name="SparkV13PlayMode" fullname="SparkV13PlayMode" classname="SparkV13PlayMode" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-13 05:25:30Z" end-time="2026-12-13 05:25:31Z" duration="0.202191" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1005" name="SignedRevisionsAndOfflineRestore" fullname="SparkV13PlayMode.SignedRevisionsAndOfflineRestore" methodname="SignedRevisionsAndOfflineRestore" classname="SparkV13PlayMode" runstate="Runnable" seed="1026060505" result="Failed" label="Error" start-time="2026-12-13 05:25:30Z" end-time="2026-12-13 05:25:31Z" duration="0.190393" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[System.Reflection.TargetInvocationException : Exception has been thrown by the target of an invocation.
+  ----> System.FormatException : One of the identified items was in an invalid format.]]></message>
+            <stack-trace><![CDATA[  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at SparkV13PlayMode+<>c__DisplayClass1_0.<SignedRevisionsAndOfflineRestore>g__Apply|4 (System.String signed, System.Boolean notifications) [0x00000] in D:\Project_Spark_Master_Project\SparkCertificationSandbox\Sentinel-ad5fcaaa036241f3a709d78e9f4c515c\Assets\SparkTemporaryTVRepair\V13PlayTests\SparkV13PlayMode.cs:52 
+  at SparkV13PlayMode+<SignedRevisionsAndOfflineRestore>d__1.MoveNext () [0x001c7] in D:\Project_Spark_Master_Project\SparkCertificationSandbox\Sentinel-ad5fcaaa036241f3a709d78e9f4c515c\Assets\SparkTemporaryTVRepair\V13PlayTests\SparkV13PlayMode.cs:60 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44 
+--FormatException
+  at ProjectSpark.AbsoluteV13.SparkV13RemoteClient.VerifiedPayload (System.String raw, System.String prefix, System.String modulus) [0x00101] in D:\Project_Spark_Master_Project\SparkCertificationSandbox\Sentinel-ad5fcaaa036241f3a709d78e9f4c515c\Assets\ProjectSpark\GlobalServices\AbsoluteV13\Runtime\SparkV13RemoteClient.cs:177 
+  at ProjectSpark.AbsoluteV13.SparkV13RemoteClient.ApplyEnvelope (System.String envelope, System.Boolean notification) [0x00017] in D:\Project_Spark_Master_Project\SparkCertificationSandbox\Sentinel-ad5fcaaa036241f3a709d78e9f4c515c\Assets\ProjectSpark\GlobalServices\AbsoluteV13\Runtime\SparkV13RemoteClient.cs:134 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <41d29b352f6a475ab1bf7c6628b82790>:0 ]]></stack-trace>
+          </failure>
+          <output><![CDATA[Saving results to: C:/Users/sujau/AppData/LocalLow/Project Spark Sentinel QA/Sentinel-ad5fcaaa036241f3a709d78e9f4c515c\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

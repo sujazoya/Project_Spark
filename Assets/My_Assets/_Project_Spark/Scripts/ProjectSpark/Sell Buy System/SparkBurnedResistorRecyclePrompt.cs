@@ -43,19 +43,26 @@ namespace ProjectSpark.Gameplay
                 nextRefresh = Time.unscaledTime + Mathf.Max(.1f, refreshSeconds);
                 Refresh();
             }
-            Camera cam = viewingCamera != null ? viewingCamera : Camera.main;
+            if (prompts.Count == 0) return;
+            if (viewingCamera == null) viewingCamera = Camera.main;
             foreach (var entry in prompts)
             {
                 if (entry.Key == null || entry.Value == null) continue;
-                entry.Value.transform.position = entry.Key.transform.position + worldOffset;
-                if (cam != null)
-                    entry.Value.transform.rotation = cam.transform.rotation;
+                var prompt = entry.Value.transform;
+                var position = entry.Key.transform.position + worldOffset;
+                var rotation = viewingCamera != null ? viewingCamera.transform.rotation : prompt.rotation;
+                if (!prompt.position.Equals(position) || !prompt.rotation.Equals(rotation))
+                    prompt.SetPositionAndRotation(position, rotation);
             }
         }
         private void Refresh()
         {
-            Resolve();
-            if (recycleBin == null) return;
+            if (recycleBin == null) recycleBin = FindFirstObjectByType<SparkRecycleBin>();
+            if (recycleBin == null || !recycleBin.IsRecycleBinActive)
+            {
+                if (prompts.Count != 0) ClearPrompts();
+                return;
+            }
             stale.Clear();
             foreach (var entry in prompts)
             {
@@ -79,11 +86,10 @@ namespace ProjectSpark.Gameplay
         }
         private bool ShouldShow(SparkResistor item)
         {
-            if (item == null || !item.gameObject.activeInHierarchy) return false;
-            if (recycleBin == null || !recycleBin.IsRecycleBinActive) return false;
+            if (item == null || !item.gameObject.activeInHierarchy || !item.IsBurned) return false;
             SparkShelfItem shelfItem = item.GetComponentInParent<SparkShelfItem>();
             if (shelfItem != null && shelfItem.IsMoving) return false;
-            return item.IsBurned;
+            return true;
         }
         private void CreatePrompt(SparkResistor item)
         {
@@ -133,6 +139,7 @@ namespace ProjectSpark.Gameplay
             foreach (var entry in prompts)
                 if (entry.Value != null) Destroy(entry.Value.gameObject);
             prompts.Clear();
+            stale.Clear();
         }
     }
 }

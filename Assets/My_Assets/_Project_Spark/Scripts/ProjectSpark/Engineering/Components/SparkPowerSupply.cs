@@ -59,7 +59,7 @@ namespace ProjectSpark.Gameplay
         public bool IsShortCircuit =>
             IsOutputActive && IsCurrentLimited;
 
-        private void Awake()
+        private new void Awake()
         {
             CaptureValidationSnapshot();
         }
@@ -190,7 +190,7 @@ namespace ProjectSpark.Gameplay
             IsCurrentLimited = value;
         }
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             outputVoltage = IsFiniteNonNegative(outputVoltage)
                 ? outputVoltage

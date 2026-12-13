@@ -342,7 +342,7 @@ namespace ProjectSpark.EditorTools
             tmp.fontStyle = style;
             tmp.color = color;
             tmp.alignment = align;
-            tmp.enableWordWrapping = false;
+            tmp.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
             tmp.overflowMode = TextOverflowModes.Overflow;
             tmp.raycastTarget = false;
             tmp.margin = Vector4.zero;

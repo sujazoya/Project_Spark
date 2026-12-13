@@ -93,6 +93,9 @@ shownAlpha = canvasGroup.alpha;
 
         private void OnDestroy()
         {
+#if UNITY_EDITOR
+            EndEditorPreview(editorPreviewOwner);
+#endif
             Kill();
         }
 
@@ -586,162 +589,116 @@ shownAlpha = canvasGroup.alpha;
     DOTween.Kill(this);
 }
         #if UNITY_EDITOR
+// Preview-only state. Never read or overwrite the runtime authored-state cache.
+private object editorPreviewOwner;
+private RectTransform editorPreviewTarget;
+private CanvasGroup editorPreviewGroup;
+private UIAnimationPreset editorPreviewPreset;
+private Vector2 editorPreviewPosition;
+private Vector3 editorPreviewScale;
+private Quaternion editorPreviewRotation;
+private Vector3 editorPreviewEuler;
+private float editorPreviewAlpha;
 
-/// <summary>
-/// Editor-only visual preview.
-/// Does not use DOTween.
-/// Allows the custom Project Spark Animation Editor
-/// to scrub/preview animation safely in edit mode.
-/// </summary>
-public void EditorPreview(
-    float normalizedTime,
-    bool entering)
+public bool TryBeginEditorPreview(object owner, out string reason)
 {
-    if (preset == null)
-        return;
-
-    EnsureReferences();
-
-    normalizedTime =
-        Mathf.Clamp01(normalizedTime);
-
-    float delayNormalized = 0f;
-
-    if (preset.Delay > 0f)
-    {
-        delayNormalized =
-            Mathf.Clamp01(
-                preset.Delay /
-                GetEditorPreviewDuration());
-    }
-
-    float t =
-        normalizedTime <= delayNormalized
-            ? 0f
-            : Mathf.InverseLerp(
-                delayNormalized,
-                1f,
-                normalizedTime);
-
-    if (!entering)
-        t = 1f - t;
-
-    ApplyEditorPreview(t);
+    reason = "";
+    if (owner == null || UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode ||
+        UnityEditor.EditorUtility.IsPersistent(this) || !gameObject.scene.IsValid())
+    { reason = "Preview requires a scene UI object in Edit Mode."; return false; }
+    if (editorPreviewOwner != null && !ReferenceEquals(editorPreviewOwner, owner))
+    { reason = "Another window owns this preview. Stop it first."; return false; }
+    EndEditorPreview(owner);
+    var rect = target != null ? target : transform as RectTransform;
+    var group = canvasGroup != null ? canvasGroup : GetComponent<CanvasGroup>();
+    if (rect == null || group == null || preset == null)
+    { reason = "Assign a RectTransform, CanvasGroup and animation preset."; return false; }
+    if (!rect.gameObject.activeInHierarchy || !group.gameObject.activeInHierarchy ||
+        UnityEditor.EditorUtility.IsPersistent(rect) || UnityEditor.EditorUtility.IsPersistent(group) ||
+        rect.gameObject.scene != gameObject.scene || group.gameObject.scene != gameObject.scene)
+    { reason = "Use active scene-local UI references; preview does not activate objects."; return false; }
+    if (preset.UseScale && (Mathf.Approximately(rect.localScale.x, 0f) || Mathf.Approximately(rect.localScale.y, 0f)))
+    { reason = "Authored scale is zero. Set the intended visible scale before preview."; return false; }
+    editorPreviewTarget = rect;
+    editorPreviewGroup = group;
+    editorPreviewPreset = preset;
+    editorPreviewPosition = rect.anchoredPosition;
+    editorPreviewScale = rect.localScale;
+    editorPreviewRotation = rect.localRotation;
+    editorPreviewEuler = rect.localEulerAngles;
+    editorPreviewAlpha = group.alpha;
+    editorPreviewOwner = owner;
+    UnityEditor.EditorApplication.playModeStateChanged += OnEditorPreviewPlayMode;
+    UnityEditor.AssemblyReloadEvents.beforeAssemblyReload += OnEditorPreviewReload;
+    UnityEditor.SceneManagement.EditorSceneManager.sceneSaving += OnEditorPreviewSceneSaving;
+    return true;
 }
 
-/// <summary>
-/// Resets the target to its authored visible state.
-/// </summary>
-public void EditorPreviewReset()
+private void OnEditorPreviewPlayMode(UnityEditor.PlayModeStateChange state) { if (state == UnityEditor.PlayModeStateChange.ExitingEditMode) EndEditorPreview(editorPreviewOwner); }
+private void OnEditorPreviewReload() { EndEditorPreview(editorPreviewOwner); }
+private void OnEditorPreviewSceneSaving(UnityEngine.SceneManagement.Scene scene, string path) { EndEditorPreview(editorPreviewOwner); }
+
+public float EditorPreviewDuration(object owner)
 {
-    EnsureReferences();
-
-    transform.localScale = shownScale;
-    transform.localRotation =
-        Quaternion.Euler(shownRotation);
-
-    target.anchoredPosition = shownPosition;
-    canvasGroup.alpha = 1f;
-
-    IsVisible = true;
+    if (!ReferenceEquals(editorPreviewOwner, owner) || editorPreviewPreset == null) return 0.01f;
+    var p = editorPreviewPreset;
+    float d = 0f;
+    if (p.UsePosition) d = Mathf.Max(d, p.PositionDuration);
+    if (p.UseScale) d = Mathf.Max(d, p.ScaleDuration);
+    if (p.UseRotation) d = Mathf.Max(d, p.RotationDuration);
+    if (p.UseAlpha) d = Mathf.Max(d, p.FadeDuration);
+    return Mathf.Max(d + p.Delay, 0.01f);
 }
 
-/// <summary>
-/// Calculates the longest active animation channel.
-/// </summary>
-private float GetEditorPreviewDuration()
+public bool TrySampleEditorPreview(object owner, float normalizedTime, bool entering, out string reason)
 {
-    float duration = 0f;
-
-    if (preset.UsePosition)
-        duration =
-            Mathf.Max(
-                duration,
-                preset.PositionDuration);
-
-    if (preset.UseScale)
-        duration =
-            Mathf.Max(
-                duration,
-                preset.ScaleDuration);
-
-    if (preset.UseRotation)
-        duration =
-            Mathf.Max(
-                duration,
-                preset.RotationDuration);
-
-    if (preset.UseAlpha)
-        duration =
-            Mathf.Max(
-                duration,
-                preset.FadeDuration);
-
-    return Mathf.Max(
-        duration + preset.Delay,
-        0.01f);
+    reason = "";
+    if (owner == null || !ReferenceEquals(editorPreviewOwner, owner))
+    { reason = "Preview session is no longer active."; return false; }
+    if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || editorPreviewTarget == null ||
+        editorPreviewGroup == null || editorPreviewPreset == null || preset != editorPreviewPreset ||
+        !editorPreviewTarget.gameObject.activeInHierarchy || !editorPreviewGroup.gameObject.activeInHierarchy)
+    { EndEditorPreview(owner); reason = "Preview target or preset changed."; return false; }
+    var p = editorPreviewPreset;
+    float delay = Mathf.Clamp01(p.Delay / EditorPreviewDuration(owner));
+    float t = normalizedTime <= delay ? 0f : Mathf.InverseLerp(delay, 1f, Mathf.Clamp01(normalizedTime));
+    if (!entering) t = 1f - t;
+    try
+    {
+        if (p.UsePosition) editorPreviewTarget.anchoredPosition = Vector2.LerpUnclamped(editorPreviewPosition + p.HiddenPositionOffset, editorPreviewPosition, EaseEditor(t, p.PositionEase));
+        if (p.UseScale) editorPreviewTarget.localScale = Vector3.LerpUnclamped(p.HiddenScale, editorPreviewScale, EaseEditor(t, p.ScaleEase));
+        if (p.UseRotation) editorPreviewTarget.localRotation = Quaternion.Euler(Vector3.LerpUnclamped(editorPreviewEuler + p.HiddenRotation, editorPreviewEuler, EaseEditor(t, p.RotationEase)));
+        if (p.UseAlpha) editorPreviewGroup.alpha = Mathf.LerpUnclamped(p.HiddenAlpha, editorPreviewAlpha, EaseEditor(t, p.FadeEase));
+        return true;
+    }
+    catch (System.Exception ex)
+    { EndEditorPreview(owner); reason = "Preview stopped: " + ex.GetType().Name + ": " + ex.Message; return false; }
 }
 
-/// <summary>
-/// Applies the editor preview state.
-/// </summary>
-private void ApplyEditorPreview(float t)
+public void EndEditorPreview(object owner)
 {
-    if (preset.UsePosition)
+    if (owner == null || !ReferenceEquals(editorPreviewOwner, owner)) return;
+    editorPreviewOwner = null;
+    UnityEditor.EditorApplication.playModeStateChanged -= OnEditorPreviewPlayMode;
+    UnityEditor.AssemblyReloadEvents.beforeAssemblyReload -= OnEditorPreviewReload;
+    UnityEditor.SceneManagement.EditorSceneManager.sceneSaving -= OnEditorPreviewSceneSaving;
+    if (editorPreviewTarget != null)
     {
-        Vector2 hidden =
-            shownPosition +
-            preset.HiddenPositionOffset;
-
-        target.anchoredPosition =
-            Vector2.LerpUnclamped(
-                hidden,
-                shownPosition,
-                EaseEditor(
-                    t,
-                    preset.PositionEase));
+        editorPreviewTarget.anchoredPosition = editorPreviewPosition;
+        editorPreviewTarget.localScale = editorPreviewScale;
+        editorPreviewTarget.localRotation = editorPreviewRotation;
     }
-
-    if (preset.UseScale)
-    {
-        transform.localScale =
-            Vector3.LerpUnclamped(
-                preset.HiddenScale,
-                shownScale,
-                EaseEditor(
-                    t,
-                    preset.ScaleEase));
-    }
-
-    if (preset.UseRotation)
-    {
-        Vector3 hiddenRotation =
-            shownRotation +
-            preset.HiddenRotation;
-
-        Vector3 rotation =
-            Vector3.LerpUnclamped(
-                hiddenRotation,
-                shownRotation,
-                EaseEditor(
-                    t,
-                    preset.RotationEase));
-
-        transform.localRotation =
-            Quaternion.Euler(rotation);
-    }
-
-    if (preset.UseAlpha)
-    {
-        canvasGroup.alpha =
-            Mathf.LerpUnclamped(
-                preset.HiddenAlpha,
-                1f,
-                EaseEditor(
-                    t,
-                    preset.FadeEase));
-    }
+    if (editorPreviewGroup != null) editorPreviewGroup.alpha = editorPreviewAlpha;
+    editorPreviewTarget = null; editorPreviewGroup = null; editorPreviewPreset = null;
 }
+
+// Keep public compatibility entry points for other editor integrations.
+public void EditorPreview(float normalizedTime, bool entering)
+{
+    if (!ReferenceEquals(editorPreviewOwner, this) && !TryBeginEditorPreview(this, out _)) return;
+    TrySampleEditorPreview(this, normalizedTime, entering, out _);
+}
+public void EditorPreviewReset() { EndEditorPreview(this); }
 
 /// <summary>
 /// Converts DOTween ease values to an editor-preview approximation.

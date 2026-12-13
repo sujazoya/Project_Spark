@@ -62,7 +62,7 @@ namespace ProjectSpark.EditorTools
                 tmp.text = "SPARK LCD READY\nCONNECT A AND B";
                 tmp.fontSize = 4.5f;
                 tmp.alignment = TextAlignmentOptions.MidlineLeft;
-                tmp.enableWordWrapping = false;
+                tmp.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
                 tmp.color = new Color(0.84f, 0.96f, 1f, 1f);
                 tmp.rectTransform.sizeDelta = new Vector2(25f, 9f);
                 text = tmp;

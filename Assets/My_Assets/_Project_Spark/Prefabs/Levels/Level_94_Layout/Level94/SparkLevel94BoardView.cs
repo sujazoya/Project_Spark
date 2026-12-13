@@ -20,7 +20,7 @@ namespace ProjectSpark.Gameplay
             "L94_BenchDigitalMultimeter", "L94_ProtectedBenchPowerSupply", "L94_FourChannelLogicAnalyzer",
             "L94_PCBAssemblySCADAPanel"
         };
-        private Camera camera;
+        private new Camera camera;
         private Transform room;
         private readonly System.Collections.Generic.Dictionary<Renderer,bool> covered=new();
         private Vector3 originalPosition;

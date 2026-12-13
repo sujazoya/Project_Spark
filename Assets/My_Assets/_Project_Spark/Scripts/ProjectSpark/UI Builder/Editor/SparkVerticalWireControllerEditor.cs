@@ -255,7 +255,7 @@ namespace ProjectSpark.Gameplay.Editor
 
         private static Transform FindSceneObjectNamed(string name)
         {
-            foreach (Transform t in UnityEngine.Object.FindObjectsOfType<Transform>(true))
+            foreach (Transform t in UnityEngine.Object.FindObjectsByType<Transform>(UnityEngine.FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.InstanceID))
             {
                 if (t.gameObject.scene.IsValid() && t.name == name)
                     return t;

@@ -16,6 +16,7 @@ namespace ProjectSpark.GlobalServices.Commerce
         public int Selected { get; private set; } = -1;
         public SparkCommerceCatalog Catalog { get => catalog; set => catalog=value; }
         TextMeshProUGUI detail;
+        Canvas previewCanvas;
         CommerceProduct[] products;
         void Start()
         {
@@ -24,7 +25,9 @@ namespace ProjectSpark.GlobalServices.Commerce
             if (!SparkCommercePolicy.ValidCatalog(products)) { Debug.LogWarning("[Spark Commerce] Invalid preview catalog.",this); return; }
             var c = new GameObject("Commerce Canvas",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));
             c.transform.SetParent(transform,false);
-            c.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;
+            previewCanvas = c.GetComponent<Canvas>();
+            previewCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            ApplyPresentationRestriction();
             var scaler=c.GetComponent<CanvasScaler>(); scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution=new Vector2(1280,720); scaler.matchWidthOrHeight=0.5f;
             var root=Panel(c.transform,"Shell",new Color(.025f,.065f,.10f)); Stretch(root,0,0,1,1,16);
             var vertical=root.gameObject.AddComponent<VerticalLayoutGroup>(); vertical.padding=new RectOffset(18,18,14,14); vertical.spacing=8; vertical.childControlWidth=true; vertical.childControlHeight=true; vertical.childForceExpandHeight=false; vertical.childForceExpandWidth=true;
@@ -47,6 +50,13 @@ namespace ProjectSpark.GlobalServices.Commerce
             Button(actions,"BUY / BLOCKED",null,44); Button(actions,"RESTORE / BLOCKED",null,44); Button(actions,"CLEAR SIMULATION",()=>{State=PreviewState.Locked; Refresh();},44);
             Label(root,"PREVIEW ONLY  /  No purchases, no real entitlements, no player-save changes",16,30,accent);
             ProductCount=products.Length; Built=true; Select(0);
+        }
+        void LateUpdate() => ApplyPresentationRestriction();
+        void ApplyPresentationRestriction()
+        {
+            if (!previewCanvas) return;
+            bool visible = !ProjectSpark.AbsoluteV13.SparkV13RemoteClient.BlocksStore;
+            if (previewCanvas.enabled != visible) previewCanvas.enabled = visible;
         }
         void Select(int i){Selected=i;State=PreviewState.Locked;Refresh();}
         void Simulate(PreviewState s){if(Selected>=0){State=s;Refresh();}}

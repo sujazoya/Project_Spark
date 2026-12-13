@@ -527,9 +527,10 @@ namespace ProjectSpark.Gameplay
                 return false;
             }
 
-            Ray ray =
-                selectionCamera.ScreenPointToRay(
-                    screenPosition);
+            if (float.IsNaN(screenPosition.x) || float.IsInfinity(screenPosition.x) ||
+                float.IsNaN(screenPosition.y) || float.IsInfinity(screenPosition.y) ||
+                !SparkSafeScreenRay.TryCreate(selectionCamera, screenPosition, out Ray ray))
+                return false;
 
             if (!Physics.Raycast(
                     ray,

@@ -1,0 +1,150 @@
+{
+    "generatedUtc": "2026-12-09T18:25:21.8355968Z",
+    "unity": "6000.3.19f1",
+    "androidIdentifier": "com.sarabix.spark",
+    "authority": "LOCAL_EVIDENCE_ONLY",
+    "production": "BLOCKED",
+    "device": "NOT_VERIFIED",
+    "edm": "LEGACY MARKER",
+    "operation": "Registry returned 22 stable 5.x versions; verify compatibility before selecting.",
+    "buildPerformed": false,
+    "sdks": [
+        {
+            "name": "Firebase Core",
+            "state": "EDITOR TYPE FOUND",
+            "package": "com.google.firebase.app",
+            "version": "unknown",
+            "type": "Firebase.FirebaseApp",
+            "assembly": "Firebase.App, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "artifact": "Preserve existing",
+            "dlls": [
+                "Assets/Firebase/Plugins/Firebase.App.dll",
+                "Assets/Firebase/Plugins/iOS/Firebase.App.dll"
+            ]
+        },
+        {
+            "name": "Firebase Auth",
+            "state": "EDITOR TYPE FOUND",
+            "package": "com.google.firebase.auth",
+            "version": "unknown",
+            "type": "Firebase.Auth.FirebaseAuth",
+            "assembly": "Firebase.Auth, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "artifact": "Preserve existing",
+            "dlls": [
+                "Assets/Firebase/Plugins/Firebase.Auth.dll",
+                "Assets/Firebase/Plugins/iOS/Firebase.Auth.dll"
+            ]
+        },
+        {
+            "name": "Play Games",
+            "state": "EDITOR TYPE FOUND",
+            "package": "com.google.play.games",
+            "version": "unknown",
+            "type": "GooglePlayGames.PlayGamesPlatform",
+            "assembly": "Google.Play.Games, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "artifact": "Preserve existing",
+            "dlls": []
+        },
+        {
+            "name": "Firestore",
+            "state": "NOT DETECTED / REVIEW",
+            "package": "com.google.firebase.firestore",
+            "version": "unknown",
+            "type": "Firebase.Firestore.FirebaseFirestore",
+            "assembly": "",
+            "artifact": "FirebaseFirestore.unitypackage",
+            "dlls": []
+        },
+        {
+            "name": "App Check",
+            "state": "NOT DETECTED / REVIEW",
+            "package": "com.google.firebase.app-check",
+            "version": "unknown",
+            "type": "Firebase.AppCheck.FirebaseAppCheck",
+            "assembly": "",
+            "artifact": "FirebaseAppCheck.unitypackage",
+            "dlls": []
+        },
+        {
+            "name": "Play Integrity V2",
+            "state": "NOT DETECTED / REVIEW",
+            "package": "com.google.play.integrity",
+            "version": "unknown",
+            "type": "Google.Play.Integrity.StandardIntegrityManagerV2",
+            "assembly": "",
+            "artifact": "Official Integrity plugin V2 or later",
+            "dlls": []
+        },
+        {
+            "name": "Unity IAP 5",
+            "state": "NOT DETECTED / REVIEW",
+            "package": "com.unity.purchasing",
+            "version": "unknown",
+            "type": "UnityEngine.Purchasing.StoreController",
+            "assembly": "",
+            "artifact": "Approved exact 5.x UPM version",
+            "dlls": []
+        },
+        {
+            "name": "Mobile Ads",
+            "state": "NOT DETECTED / REVIEW",
+            "package": "com.google.ads.mobile",
+            "version": "unknown",
+            "type": "GoogleMobileAds.Api.MobileAds",
+            "assembly": "",
+            "artifact": "Official Google Mobile Ads plugin",
+            "dlls": []
+        },
+        {
+            "name": "UMP",
+            "state": "NOT DETECTED / REVIEW",
+            "package": "com.google.ads.mobile",
+            "version": "unknown",
+            "type": "GoogleMobileAds.Ump.Api.ConsentInformation",
+            "assembly": "",
+            "artifact": "Included in compatible Mobile Ads SDK",
+            "dlls": []
+        },
+        {
+            "name": "Analytics",
+            "state": "NOT DETECTED / REVIEW",
+            "package": "com.google.firebase.analytics",
+            "version": "unknown",
+            "type": "Firebase.Analytics.FirebaseAnalytics",
+            "assembly": "",
+            "artifact": "FirebaseAnalytics.unitypackage",
+            "dlls": []
+        },
+        {
+            "name": "Crashlytics",
+            "state": "NOT DETECTED / REVIEW",
+            "package": "com.google.firebase.crashlytics",
+            "version": "unknown",
+            "type": "Firebase.Crashlytics.Crashlytics",
+            "assembly": "",
+            "artifact": "FirebaseCrashlytics.unitypackage",
+            "dlls": []
+        },
+        {
+            "name": "Remote Config",
+            "state": "NOT DETECTED / REVIEW",
+            "package": "com.google.firebase.remote-config",
+            "version": "unknown",
+            "type": "Firebase.RemoteConfig.FirebaseRemoteConfig",
+            "assembly": "",
+            "artifact": "FirebaseRemoteConfig.unitypackage",
+            "dlls": []
+        }
+    ],
+    "warnings": [
+        "Repeated DLL basename (may be platform-specific): Assets/Firebase/Plugins/Firebase.App.dll | Assets/Firebase/Plugins/iOS/Firebase.App.dll",
+        "Repeated DLL basename (may be platform-specific): Assets/Firebase/Plugins/Firebase.Auth.dll | Assets/Firebase/Plugins/iOS/Firebase.Auth.dll"
+    ],
+    "defines": [
+        "SPARK_IDENTITY_FIREBASE_PGS: DISABLED",
+        "SPARK_GUARDIAN_SDK: DISABLED",
+        "SPARK_COMMERCE_IAP5: DISABLED",
+        "SPARK_ADMOB_TEST: DISABLED",
+        "SPARK_LIVE_REMOTE_CONFIG: DISABLED"
+    ]
+}

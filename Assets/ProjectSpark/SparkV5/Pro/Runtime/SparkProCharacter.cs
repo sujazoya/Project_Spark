@@ -57,7 +57,7 @@ namespace ProjectSpark.SparkV5.Pro
         public event Action<SparkState> StateChanged;
         public event Action<string> Diagnostic;
         readonly List<Rig> rigs = new List<Rig>();
-        readonly float[] audio = new float[256];
+        new readonly float[] audio = new float[256];
         // Unity native objects and shader IDs must be initialized on the main thread.
         MaterialPropertyBlock block;
         SparkTelescopicArms originalArms;

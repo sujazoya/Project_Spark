@@ -1,0 +1,122 @@
+{
+    "schema": "spark.health.cert.v108",
+    "kind": "PolicyTests",
+    "generatedUtc": "2026-12-10T17:31:57.6514000Z",
+    "status": "LOCAL_CHECKS_PASS",
+    "authority": "ISOLATED_SYNTHETIC_ONLY",
+    "package": "com.sarabix.spark",
+    "unity": "6000.3.19f1",
+    "production": "BLOCKED",
+    "remoteDelivery": "NOT_IMPLEMENTED",
+    "nativeBindings": "NOT_CERTIFIED",
+    "sdkInitialized": false,
+    "buildPerformed": false,
+    "total": 26,
+    "passed": 26,
+    "checks": [
+        {
+            "name": "Empty buffer",
+            "passed": true
+        },
+        {
+            "name": "Invalid capacity",
+            "passed": true
+        },
+        {
+            "name": "Valid sample",
+            "passed": true
+        },
+        {
+            "name": "Negative values denied",
+            "passed": true
+        },
+        {
+            "name": "Negative time denied",
+            "passed": true
+        },
+        {
+            "name": "Invalid source denied",
+            "passed": true
+        },
+        {
+            "name": "Invalid event denied",
+            "passed": true
+        },
+        {
+            "name": "No health objective spoofing",
+            "passed": true
+        },
+        {
+            "name": "Wrong native source denied",
+            "passed": true
+        },
+        {
+            "name": "Valid native schema (synthetic)",
+            "passed": true
+        },
+        {
+            "name": "Level zero denied",
+            "passed": true
+        },
+        {
+            "name": "Level 131 denied",
+            "passed": true
+        },
+        {
+            "name": "Native sequence required",
+            "passed": true
+        },
+        {
+            "name": "Duplicate sequence denied",
+            "passed": true
+        },
+        {
+            "name": "Stale sequence denied",
+            "passed": true
+        },
+        {
+            "name": "Backward time denied",
+            "passed": true
+        },
+        {
+            "name": "Bounded FIFO order",
+            "passed": true
+        },
+        {
+            "name": "Rate limit and reset",
+            "passed": true
+        },
+        {
+            "name": "Snapshot isolation",
+            "passed": true
+        },
+        {
+            "name": "Invalid service ID denied",
+            "passed": true
+        },
+        {
+            "name": "Invalid reachability denied",
+            "passed": true
+        },
+        {
+            "name": "Log counters drain",
+            "passed": true
+        },
+        {
+            "name": "Invalid log category ignored",
+            "passed": true
+        },
+        {
+            "name": "Remote delivery blocked",
+            "passed": true
+        },
+        {
+            "name": "Native observer gate denies",
+            "passed": true
+        },
+        {
+            "name": "Closed schema contains no raw payload",
+            "passed": true
+        }
+    ]
+}

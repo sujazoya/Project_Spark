@@ -70,7 +70,7 @@ namespace ProjectSpark.UI.VisualTeaching
                 item.label = labelGo.GetComponent<TextMeshProUGUI>();
                 item.label.text = command.text;
                 item.label.fontSize = command.fontSize;
-                item.label.enableWordWrapping = true;
+                item.label.textWrappingMode = TMPro.TextWrappingModes.Normal;
                 item.label.alignment = TextAlignmentOptions.Center;
                 item.label.raycastTarget = false;
                 if (command.from.liveTarget)

@@ -73,7 +73,7 @@ namespace ProjectSpark.Gameplay
             ElectricalState.Conduction ==
                 SparkConductionState.Conducting;
 
-        private void Awake()
+        private new void Awake()
         {
             ResolveReferences();
         }
@@ -250,7 +250,7 @@ namespace ProjectSpark.Gameplay
             circuitSystem?.RequestElectricalReevaluation();
         }
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             resistance =
                 Mathf.Max(0.000001f, resistance);

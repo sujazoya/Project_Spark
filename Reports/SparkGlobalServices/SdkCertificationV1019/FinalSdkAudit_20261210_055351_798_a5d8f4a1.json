@@ -1,0 +1,1717 @@
+{
+    "schema": "spark.sdk.certification.v1019",
+    "generatedUtc": "2026-12-10T05:53:51.5711225Z",
+    "unity": "6000.3.19f1",
+    "androidIdentifier": "com.sarabix.spark",
+    "target": "Android",
+    "scriptingBackend": "IL2CPP",
+    "architectures": "ARM64",
+    "editorState": "IDLE_AT_SCAN",
+    "authority": "LOCAL_EVIDENCE_ONLY",
+    "production": "BLOCKED",
+    "device": "NOT_VERIFIED",
+    "androidResolution": "NOT_INDEPENDENTLY_VERIFIED",
+    "gradleGraph": "NOT_EVALUATED",
+    "buildPerformed": false,
+    "sdkInitialized": false,
+    "definesChanged": false,
+    "compilationFailed": false,
+    "modernEdmRegistered": false,
+    "modernEdmManifest": false,
+    "modernEdmLock": false,
+    "legacyEdmUpm": false,
+    "legacyEdmFilesPresent": true,
+    "detected": 12,
+    "total": 12,
+    "minApi": 25,
+    "targetApi": 36,
+    "assetPaths": 75948,
+    "localDecision": "EDITOR_EVIDENCE_ONLY",
+    "sdks": [
+        {
+            "name": "Firebase Core",
+            "package": "com.google.firebase.app",
+            "expectedType": "Firebase.FirebaseApp",
+            "expectedVersion": "14.2.0",
+            "observedVersion": "14.2.0",
+            "versionEvidence": "No release marker / native filename",
+            "assembly": "Firebase.App, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "state": "EDITOR_TYPE_FOUND",
+            "typeFound": true
+        },
+        {
+            "name": "Firebase Auth",
+            "package": "com.google.firebase.auth",
+            "expectedType": "Firebase.Auth.FirebaseAuth",
+            "expectedVersion": "14.2.0",
+            "observedVersion": "14.2.0",
+            "versionEvidence": "No release marker / release manifest",
+            "assembly": "Firebase.Auth, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "state": "EDITOR_TYPE_FOUND",
+            "typeFound": true
+        },
+        {
+            "name": "Firestore",
+            "package": "com.google.firebase.firestore",
+            "expectedType": "Firebase.Firestore.FirebaseFirestore",
+            "expectedVersion": "14.2.0",
+            "observedVersion": "14.2.0",
+            "versionEvidence": "No release marker / release manifest",
+            "assembly": "Firebase.Firestore, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "state": "EDITOR_TYPE_FOUND",
+            "typeFound": true
+        },
+        {
+            "name": "App Check",
+            "package": "com.google.firebase.app-check",
+            "expectedType": "Firebase.AppCheck.FirebaseAppCheck",
+            "expectedVersion": "14.2.0",
+            "observedVersion": "14.2.0",
+            "versionEvidence": "No release marker / release manifest",
+            "assembly": "Firebase.AppCheck, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "state": "EDITOR_TYPE_FOUND",
+            "typeFound": true
+        },
+        {
+            "name": "Analytics",
+            "package": "com.google.firebase.analytics",
+            "expectedType": "Firebase.Analytics.FirebaseAnalytics",
+            "expectedVersion": "14.2.0",
+            "observedVersion": "14.2.0",
+            "versionEvidence": "No release marker / release manifest",
+            "assembly": "Firebase.Analytics, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "state": "EDITOR_TYPE_FOUND",
+            "typeFound": true
+        },
+        {
+            "name": "Crashlytics",
+            "package": "com.google.firebase.crashlytics",
+            "expectedType": "Firebase.Crashlytics.Crashlytics",
+            "expectedVersion": "14.2.0",
+            "observedVersion": "14.2.0",
+            "versionEvidence": "No release marker / release manifest",
+            "assembly": "Firebase.Crashlytics, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "state": "EDITOR_TYPE_FOUND",
+            "typeFound": true
+        },
+        {
+            "name": "Remote Config",
+            "package": "com.google.firebase.remote-config",
+            "expectedType": "Firebase.RemoteConfig.FirebaseRemoteConfig",
+            "expectedVersion": "14.2.0",
+            "observedVersion": "14.2.0",
+            "versionEvidence": "No release marker / release manifest",
+            "assembly": "Firebase.RemoteConfig, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "state": "EDITOR_TYPE_FOUND",
+            "typeFound": true
+        },
+        {
+            "name": "Play Games",
+            "package": "com.google.play.games",
+            "expectedType": "GooglePlayGames.PlayGamesPlatform",
+            "expectedVersion": "2.3.0",
+            "observedVersion": "2.3.0",
+            "versionEvidence": "No release marker / Assets package.json",
+            "assembly": "Google.Play.Games, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "state": "EDITOR_TYPE_FOUND",
+            "typeFound": true
+        },
+        {
+            "name": "Play Integrity V2",
+            "package": "com.google.play.integrity",
+            "expectedType": "Google.Play.Integrity.StandardIntegrityManagerV2",
+            "expectedVersion": "2.0.0",
+            "observedVersion": "2.0.0",
+            "versionEvidence": "No release marker / Assets package.json",
+            "assembly": "Google.Play.Integrity, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "state": "EDITOR_TYPE_FOUND",
+            "typeFound": true
+        },
+        {
+            "name": "Unity IAP 5",
+            "package": "com.unity.purchasing",
+            "expectedType": "UnityEngine.Purchasing.StoreController",
+            "expectedVersion": "5.6.2",
+            "observedVersion": "5.6.2",
+            "versionEvidence": "UPM",
+            "assembly": "Unity.Purchasing, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "state": "EDITOR_TYPE_FOUND",
+            "typeFound": true
+        },
+        {
+            "name": "Mobile Ads",
+            "package": "com.google.ads.mobile",
+            "expectedType": "GoogleMobileAds.Api.MobileAds",
+            "expectedVersion": "11.5.0",
+            "observedVersion": "11.5.0",
+            "versionEvidence": "No release marker / release manifest",
+            "assembly": "GoogleMobileAds, Version=11.5.0.0, Culture=neutral, PublicKeyToken=null",
+            "state": "EDITOR_TYPE_FOUND",
+            "typeFound": true
+        },
+        {
+            "name": "UMP",
+            "package": "com.google.ads.mobile",
+            "expectedType": "GoogleMobileAds.Ump.Api.ConsentInformation",
+            "expectedVersion": "11.5.0",
+            "observedVersion": "11.5.0",
+            "versionEvidence": "No release marker / release manifest",
+            "assembly": "GoogleMobileAds.Ump, Version=11.5.0.0, Culture=neutral, PublicKeyToken=null",
+            "state": "EDITOR_TYPE_FOUND",
+            "typeFound": true
+        }
+    ],
+    "plugins": [
+        {
+            "path": "Assets/ExternalDependencyManager/Editor/1.2.190/Google.PackageManagerResolver.dll",
+            "basename": "Google.PackageManagerResolver.dll",
+            "guid": "20eb0b4dea0b49e0b5ce465bfb194348",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 74240
+        },
+        {
+            "path": "Assets/ExternalDependencyManager/Editor/1.2.190/Google.IOSResolver.dll",
+            "basename": "Google.IOSResolver.dll",
+            "guid": "e088059a26b745e5aa5826dde118a8e4",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 87040
+        },
+        {
+            "path": "Packages/com.unity.dt.app-ui/Runtime/Core/Platform/Linux/Plugins/x86_64/libAppUINativePlugin.so",
+            "basename": "libAppUINativePlugin.so",
+            "guid": "e04deb358e206e8bb92dbc35439da26c",
+            "kind": "SO",
+            "importer": "PluginImporter",
+            "editorCpu": "x86_64",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 17120
+        },
+        {
+            "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppFirestore.dll",
+            "basename": "FirebaseCppFirestore.dll",
+            "guid": "f07768654ca046879bf8e2e0b8b3efec",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 14700544
+        },
+        {
+            "path": "Assets/Firebase/Plugins/iOS/Firebase.AppCheck.dll",
+            "basename": "Firebase.AppCheck.dll",
+            "guid": "11bf1ad4bd3a4140a8d619ca62dd1299",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 35328
+        },
+        {
+            "path": "Assets/Firebase/Plugins/Firebase.Analytics.dll",
+            "basename": "Firebase.Analytics.dll",
+            "guid": "816270c2a2a348e59cb9b7b096a24f50",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": false,
+            "bytes": 31232
+        },
+        {
+            "path": "Assets/GoogleMobileAds/GoogleMobileAds.Common.dll",
+            "basename": "GoogleMobileAds.Common.dll",
+            "guid": "91a5b07cc3384f86a88d7c29698e058b",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": true,
+            "bytes": 37888
+        },
+        {
+            "path": "Assets/GoogleMobileAds/GoogleMobileAds.Ump.iOS.dll",
+            "basename": "GoogleMobileAds.Ump.iOS.dll",
+            "guid": "d18ea87e83804d1eadf467931aabe099",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 11776
+        },
+        {
+            "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppFirestore.so",
+            "basename": "FirebaseCppFirestore.so",
+            "guid": "32cf7cf5c81a4437b9335b413b98d5e5",
+            "kind": "SO",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 786800
+        },
+        {
+            "path": "Assets/Firebase/Plugins/iOS/Firebase.Analytics.dll",
+            "basename": "Firebase.Analytics.dll",
+            "guid": "52718a3a80d44aacb368bcc9d62dd804",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 31232
+        },
+        {
+            "path": "Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-auth-unity/14.2.0/firebase-auth-unity-14.2.0.aar",
+            "basename": "firebase-auth-unity-14.2.0.aar",
+            "guid": "92bd1ec3c1df28e47b6cb6739c0245bf",
+            "kind": "AAR",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 955794
+        },
+        {
+            "path": "Assets/GoogleMobileAds/GoogleMobileAds.dll",
+            "basename": "GoogleMobileAds.dll",
+            "guid": "b251d35e618a42e085fb4a5a888d05cd",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": true,
+            "bytes": 45568
+        },
+        {
+            "path": "Assets/ExternalDependencyManager/Editor/Google.VersionHandler.dll",
+            "basename": "Google.VersionHandler.dll",
+            "guid": "e2c97f7cb0534972a32514c0bf4b4f48",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 15360
+        },
+        {
+            "path": "Assets/Firebase/Plugins/Firebase.App.dll",
+            "basename": "Firebase.App.dll",
+            "guid": "7311924048bd457bac6d713576c952da",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": false,
+            "bytes": 80896
+        },
+        {
+            "path": "Assets/GoogleMobileAds/GoogleMobileAds.iOS.dll",
+            "basename": "GoogleMobileAds.iOS.dll",
+            "guid": "735ca9cf259f453abac02f4573d8a420",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 99328
+        },
+        {
+            "path": "Assets/Plugins/Android/GoogleMobileAdsPlugin.androidlib",
+            "basename": "GoogleMobileAdsPlugin.androidlib",
+            "guid": "d3db230e97afc2348baacc80c9bceadd",
+            "kind": "ANDROIDLIB",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": false,
+            "android": true,
+            "any": false,
+            "bytes": 0
+        },
+        {
+            "path": "Assets/ExternalDependencyManager/Editor/1.2.190/Google.VersionHandlerImpl.dll",
+            "basename": "Google.VersionHandlerImpl.dll",
+            "guid": "14696762254e43bda376abf12cbd27c8",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 119296
+        },
+        {
+            "path": "Assets/Plugins/Android/GooglePlayGamesManifest.androidlib",
+            "basename": "GooglePlayGamesManifest.androidlib",
+            "guid": "44f4150f398dc4f22b230f8c74866383",
+            "kind": "ANDROIDLIB",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "ARMv7",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": true,
+            "bytes": 0
+        },
+        {
+            "path": "Packages/com.unity.recorder/Plugins/Linux/libGIFWrapper.so",
+            "basename": "libGIFWrapper.so",
+            "guid": "54ecff5cf40d5b6e39857bdb2dd6224a",
+            "kind": "SO",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 6677336
+        },
+        {
+            "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppAuth.so",
+            "basename": "FirebaseCppAuth.so",
+            "guid": "a4d0f2c2a6ca44528c55eb26d36f25d6",
+            "kind": "SO",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 509920
+        },
+        {
+            "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppAppCheck.dll",
+            "basename": "FirebaseCppAppCheck.dll",
+            "guid": "b45f6eb22b224bd4a0a45d3ddc8b9c7d",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 1051136
+        },
+        {
+            "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppAnalytics.dll",
+            "basename": "FirebaseCppAnalytics.dll",
+            "guid": "c48626ae27ed478483ba85fd7c81c04b",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 157184
+        },
+        {
+            "path": "Assets/Firebase/Plugins/iOS/Firebase.RemoteConfig.dll",
+            "basename": "Firebase.RemoteConfig.dll",
+            "guid": "e4e117cd773848c7afb1ac8885146629",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 33792
+        },
+        {
+            "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppAuth.dll",
+            "basename": "FirebaseCppAuth.dll",
+            "guid": "05faff41310d42b1b623c09a22aa53ff",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 1385984
+        },
+        {
+            "path": "Assets/Firebase/Plugins/iOS/Firebase.Firestore.dll",
+            "basename": "Firebase.Firestore.dll",
+            "guid": "153ea3bf2adc4ebd843e94004af375f2",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 170496
+        },
+        {
+            "path": "Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-config-unity/14.2.0/firebase-config-unity-14.2.0.aar",
+            "basename": "firebase-config-unity-14.2.0.aar",
+            "guid": "553673b793016384b95c85c4e7a70319",
+            "kind": "AAR",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 440584
+        },
+        {
+            "path": "Assets/Firebase/Plugins/Firebase.TaskExtension.dll",
+            "basename": "Firebase.TaskExtension.dll",
+            "guid": "f5d4069c578548ba9f199b46d61bf06d",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": false,
+            "bytes": 7680
+        },
+        {
+            "path": "Assets/GoogleMobileAds/GoogleMobileAds.Core.dll",
+            "basename": "GoogleMobileAds.Core.dll",
+            "guid": "36487fa6a5984d3a80bc98eca8a2b9e6",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": true,
+            "bytes": 14848
+        },
+        {
+            "path": "Packages/com.unity.bindings.openimageio/Plugins/Linux/libOIIOBindings.so",
+            "basename": "libOIIOBindings.so",
+            "guid": "463def677815a3a408a3f8435fef7057",
+            "kind": "SO",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 14215056
+        },
+        {
+            "path": "Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-firestore-unity/14.2.0/firebase-firestore-unity-14.2.0.aar",
+            "basename": "firebase-firestore-unity-14.2.0.aar",
+            "guid": "c64e5430914363c459618319bfe9dc43",
+            "kind": "AAR",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 1636915
+        },
+        {
+            "path": "Assets/GooglePlayPlugins/com.google.play.integrity/Runtime/Plugins/com.google.play.integrity.metadata.jar",
+            "basename": "com.google.play.integrity.metadata.jar",
+            "guid": "e6413aec18cc543bca134a6ea0715d89",
+            "kind": "JAR",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": false,
+            "android": true,
+            "any": false,
+            "bytes": 388
+        },
+        {
+            "path": "Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-appcheck-unity/14.2.0/firebase-appcheck-unity-14.2.0.aar",
+            "basename": "firebase-appcheck-unity-14.2.0.aar",
+            "guid": "07493a5987d436147925a8cf883fbfc2",
+            "kind": "AAR",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 415373
+        },
+        {
+            "path": "Assets/Firebase/Plugins/Firebase.Auth.dll",
+            "basename": "Firebase.Auth.dll",
+            "guid": "275bd6b96a28470986154b9a995e191c",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": false,
+            "bytes": 91136
+        },
+        {
+            "path": "Assets/Firebase/Editor/Firebase.Crashlytics.Editor.dll",
+            "basename": "Firebase.Crashlytics.Editor.dll",
+            "guid": "3781f2218eef4d5a823dba406baa434b",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 30208
+        },
+        {
+            "path": "Packages/com.unity.entities/Unity.Core.Editor/Compression/lz4-1.9.1/liblz4.so",
+            "basename": "liblz4.so",
+            "guid": "77532b09d05b997d48c8688e9d1c2161",
+            "kind": "SO",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 129248
+        },
+        {
+            "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppAppCheck.so",
+            "basename": "FirebaseCppAppCheck.so",
+            "guid": "97216acd9a6147259ea13b994ccb9fa2",
+            "kind": "SO",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 272392
+        },
+        {
+            "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-firestore-unity/14.2.0/firebase-firestore-unity-14.2.0.srcaar",
+            "basename": "firebase-firestore-unity-14.2.0.srcaar",
+            "guid": "a7fbf69002294ae68069b2d2309dfc90",
+            "kind": "SOURCE_AAR",
+            "importer": "NOT_PLUGIN_IMPORTER",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": false,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 1636915
+        },
+        {
+            "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-config-unity/14.2.0/firebase-config-unity-14.2.0.srcaar",
+            "basename": "firebase-config-unity-14.2.0.srcaar",
+            "guid": "48f48c6e77334966ac8a507fa0baa759",
+            "kind": "SOURCE_AAR",
+            "importer": "NOT_PLUGIN_IMPORTER",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": false,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 440584
+        },
+        {
+            "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-appcheck-unity/14.2.0/firebase-appcheck-unity-14.2.0.srcaar",
+            "basename": "firebase-appcheck-unity-14.2.0.srcaar",
+            "guid": "58b2676b3b594286b05baea35a520ba1",
+            "kind": "SOURCE_AAR",
+            "importer": "NOT_PLUGIN_IMPORTER",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": false,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 415373
+        },
+        {
+            "path": "Assets/ExternalDependencyManager/Editor/1.2.190/Google.JarResolver.dll",
+            "basename": "Google.JarResolver.dll",
+            "guid": "882b0171ac71421bad63ab9ce0b127c9",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 364544
+        },
+        {
+            "path": "Assets/GoogleMobileAds/GoogleMobileAds.Ump.Unity.dll",
+            "basename": "GoogleMobileAds.Ump.Unity.dll",
+            "guid": "a86d988d5f444cd9a999bd434cef8a51",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 9728
+        },
+        {
+            "path": "Assets/GooglePlayGames/com.google.play.games/Runtime/Plugins/Android/gpgs-plugin-support.aar",
+            "basename": "gpgs-plugin-support.aar",
+            "guid": "e8a78cd322b64d8a1be992cc8bc18ea4",
+            "kind": "AAR",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": false,
+            "android": true,
+            "any": false,
+            "bytes": 32105
+        },
+        {
+            "path": "Packages/com.unity.ai.inference/Editor/ONNX/Google.Protobuf_Packed.dll",
+            "basename": "Google.Protobuf_Packed.dll",
+            "guid": "e8e9f46dcd583d645874f05e1aee2c04",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": true,
+            "bytes": 809472
+        },
+        {
+            "path": "Assets/GoogleMobileAds/GoogleMobileAds.Ump.dll",
+            "basename": "GoogleMobileAds.Ump.dll",
+            "guid": "f84de9af142947eeb3522e42d9487838",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": true,
+            "bytes": 9728
+        },
+        {
+            "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppAnalytics.so",
+            "basename": "FirebaseCppAnalytics.so",
+            "guid": "590090df30d142acba7e7be939fd2988",
+            "kind": "SO",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 256504
+        },
+        {
+            "path": "Assets/Firebase/Plugins/iOS/Firebase.Auth.dll",
+            "basename": "Firebase.Auth.dll",
+            "guid": "d98038090b9740a08a3877529f9ea69d",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 91136
+        },
+        {
+            "path": "Assets/Firebase/Plugins/Firebase.Crashlytics.dll",
+            "basename": "Firebase.Crashlytics.dll",
+            "guid": "4a712f6ef12f441e9d8b053a3c30ad55",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": false,
+            "bytes": 32768
+        },
+        {
+            "path": "Assets/Plugins/Android/googlemobileads-unity.aar",
+            "basename": "googlemobileads-unity.aar",
+            "guid": "cae514165f5d4bbbbd9c4bbceb947a28",
+            "kind": "AAR",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": false,
+            "bytes": 250211
+        },
+        {
+            "path": "Assets/GoogleMobileAds/GoogleMobileAds.Unity.dll",
+            "basename": "GoogleMobileAds.Unity.dll",
+            "guid": "3bce71ee5c7c4e0fbbb4d836c01a35a2",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 41984
+        },
+        {
+            "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-crashlytics-unity/14.2.0/firebase-crashlytics-unity-14.2.0.srcaar",
+            "basename": "firebase-crashlytics-unity-14.2.0.srcaar",
+            "guid": "6b98440426a74f10bfd18ff16c8d011d",
+            "kind": "SOURCE_AAR",
+            "importer": "NOT_PLUGIN_IMPORTER",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": false,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 267048
+        },
+        {
+            "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-auth-unity/14.2.0/firebase-auth-unity-14.2.0.srcaar",
+            "basename": "firebase-auth-unity-14.2.0.srcaar",
+            "guid": "7b7c29e66812478c8a4e31815b408279",
+            "kind": "SOURCE_AAR",
+            "importer": "NOT_PLUGIN_IMPORTER",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": false,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 955794
+        },
+        {
+            "path": "Assets/Firebase/Plugins/Firebase.Firestore.dll",
+            "basename": "Firebase.Firestore.dll",
+            "guid": "9bbe20a4d3384138ba2bb7a01a78dfd2",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": false,
+            "bytes": 170496
+        },
+        {
+            "path": "Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-app-unity/14.2.0/firebase-app-unity-14.2.0.aar",
+            "basename": "firebase-app-unity-14.2.0.aar",
+            "guid": "0c51180d3ee3b5d4ab58314395561dd1",
+            "kind": "AAR",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 22127861
+        },
+        {
+            "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-analytics-unity/14.2.0/firebase-analytics-unity-14.2.0.srcaar",
+            "basename": "firebase-analytics-unity-14.2.0.srcaar",
+            "guid": "0cba1182bbdf4babb97a092ae0a5a926",
+            "kind": "SOURCE_AAR",
+            "importer": "NOT_PLUGIN_IMPORTER",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": false,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 317142
+        },
+        {
+            "path": "Assets/Firebase/Plugins/Firebase.AppCheck.dll",
+            "basename": "Firebase.AppCheck.dll",
+            "guid": "0c5ed333710d4b75be4ba64948387242",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": false,
+            "bytes": 35328
+        },
+        {
+            "path": "Assets/Firebase/Plugins/iOS/Firebase.Crashlytics.dll",
+            "basename": "Firebase.Crashlytics.dll",
+            "guid": "3c83c9a9845245cfbbab5a52932b5045",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 30720
+        },
+        {
+            "path": "Assets/Plugins/Android/FirebaseApp.androidlib",
+            "basename": "FirebaseApp.androidlib",
+            "guid": "4c12110c089d78e4c8ad935e07952303",
+            "kind": "ANDROIDLIB",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": false,
+            "android": true,
+            "any": false,
+            "bytes": 0
+        },
+        {
+            "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppApp-14_2_0.dll",
+            "basename": "FirebaseCppApp-14_2_0.dll",
+            "guid": "1db1b4ba9e22411981feaaef07f5e69d",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 16667648
+        },
+        {
+            "path": "Assets/Firebase/Plugins/Firebase.Platform.dll",
+            "basename": "Firebase.Platform.dll",
+            "guid": "7d3eec03d7e241a48941e038118c5e6a",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": false,
+            "bytes": 28672
+        },
+        {
+            "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppRemoteConfig.dll",
+            "basename": "FirebaseCppRemoteConfig.dll",
+            "guid": "9d9ab4f839364d958d9cd704e26316e3",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 1135616
+        },
+        {
+            "path": "Assets/GoogleMobileAds/GoogleMobileAds.Android.dll",
+            "basename": "GoogleMobileAds.Android.dll",
+            "guid": "9daf61812a464faa90dec7f977094a88",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": false,
+            "android": true,
+            "any": false,
+            "bytes": 120832
+        },
+        {
+            "path": "Assets/Firebase/Plugins/Firebase.RemoteConfig.dll",
+            "basename": "Firebase.RemoteConfig.dll",
+            "guid": "bd957c2d83f9492ea77f2254904699b5",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": false,
+            "bytes": 33792
+        },
+        {
+            "path": "Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-crashlytics-unity/14.2.0/firebase-crashlytics-unity-14.2.0.aar",
+            "basename": "firebase-crashlytics-unity-14.2.0.aar",
+            "guid": "cdd2943d82253f244ae1075077caa407",
+            "kind": "AAR",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 267048
+        },
+        {
+            "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppRemoteConfig.so",
+            "basename": "FirebaseCppRemoteConfig.so",
+            "guid": "cd5d4f4283b54c33a3ab5d64428cccd4",
+            "kind": "SO",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 352304
+        },
+        {
+            "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppApp-14_2_0.so",
+            "basename": "FirebaseCppApp-14_2_0.so",
+            "guid": "1e87ad1c581c4bb9bdf8bd25e5ddd52f",
+            "kind": "SO",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 79096232
+        },
+        {
+            "path": "Assets/Firebase/Plugins/Google.MiniJson.dll",
+            "basename": "Google.MiniJson.dll",
+            "guid": "3ebb289656f1477fa263e62d36c6e329",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": true,
+            "any": false,
+            "bytes": 9216
+        },
+        {
+            "path": "Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-analytics-unity/14.2.0/firebase-analytics-unity-14.2.0.aar",
+            "basename": "firebase-analytics-unity-14.2.0.aar",
+            "guid": "be05b920af18dc2418a5d722de460aca",
+            "kind": "AAR",
+            "importer": "PluginImporter",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 317142
+        },
+        {
+            "path": "Assets/Firebase/Plugins/iOS/Firebase.App.dll",
+            "basename": "Firebase.App.dll",
+            "guid": "5f3feda1a91343759b7eb58a29b492b7",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 80896
+        },
+        {
+            "path": "Assets/Firebase/Editor/Firebase.Editor.dll",
+            "basename": "Firebase.Editor.dll",
+            "guid": "9f2edbf81053418f879076c05f816dc2",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": true,
+            "android": false,
+            "any": false,
+            "bytes": 84992
+        },
+        {
+            "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-app-unity/14.2.0/firebase-app-unity-14.2.0.srcaar",
+            "basename": "firebase-app-unity-14.2.0.srcaar",
+            "guid": "afa895f59ac44a60a71675015085ce60",
+            "kind": "SOURCE_AAR",
+            "importer": "NOT_PLUGIN_IMPORTER",
+            "editorCpu": "",
+            "androidCpu": "",
+            "flagsKnown": false,
+            "editor": false,
+            "android": false,
+            "any": false,
+            "bytes": 22127861
+        },
+        {
+            "path": "Assets/GoogleMobileAds/GoogleMobileAds.Ump.Android.dll",
+            "basename": "GoogleMobileAds.Ump.Android.dll",
+            "guid": "bf90317f8c2e41979b0be47e1b17c528",
+            "kind": "DLL",
+            "importer": "PluginImporter",
+            "editorCpu": "AnyCPU",
+            "androidCpu": "AnyCPU",
+            "flagsKnown": true,
+            "editor": false,
+            "android": true,
+            "any": false,
+            "bytes": 14848
+        }
+    ],
+    "coordinates": [
+        {
+            "source": "Assets/GooglePlayGames/com.google.play.games/Editor/GooglePlayGamesPluginDependencies.xml",
+            "groupArtifact": "com.google.android.gms:play-services-games-v2",
+            "version": "22.1.0"
+        },
+        {
+            "source": "Assets/GooglePlayGames/com.google.play.games/Editor/GooglePlayGamesPluginDependencies.xml",
+            "groupArtifact": "com.google.android.gms:play-services-nearby",
+            "version": "18.5.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/RemoteConfigDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-config",
+            "version": "24.0.1"
+        },
+        {
+            "source": "Assets/Firebase/Editor/RemoteConfigDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-analytics",
+            "version": "24.0.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/RemoteConfigDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-config-unity",
+            "version": "14.2.0"
+        },
+        {
+            "source": "Assets/GooglePlayPlugins/com.google.play.core/Editor/Dependencies.xml",
+            "groupArtifact": "com.google.android.play:core-common",
+            "version": "2.0.4"
+        },
+        {
+            "source": "Assets/GoogleMobileAds/Editor/GoogleUmpDependencies.xml",
+            "groupArtifact": "com.google.android.ump:user-messaging-platform",
+            "version": "4.0.0"
+        },
+        {
+            "source": "Assets/GooglePlayPlugins/com.google.play.integrity/Editor/Dependencies.xml",
+            "groupArtifact": "com.google.android.play:integrity",
+            "version": "1.6.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AuthDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-auth",
+            "version": "25.0.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AuthDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-analytics",
+            "version": "24.0.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AuthDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-auth-unity",
+            "version": "14.2.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/FirestoreDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-firestore",
+            "version": "26.6.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/FirestoreDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-analytics",
+            "version": "24.0.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/FirestoreDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-firestore-unity",
+            "version": "14.2.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AppCheckDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-appcheck",
+            "version": "20.1.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AppCheckDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-appcheck-debug",
+            "version": "20.1.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AppCheckDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-appcheck-playintegrity",
+            "version": "20.1.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AppCheckDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-analytics",
+            "version": "24.0.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AppCheckDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-appcheck-unity",
+            "version": "14.2.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AppDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-common",
+            "version": "23.0.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AppDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-analytics",
+            "version": "24.0.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AppDependencies.xml",
+            "groupArtifact": "com.google.android.gms:play-services-base",
+            "version": "18.11.1"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AppDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-app-unity",
+            "version": "14.2.0"
+        },
+        {
+            "source": "Assets/GoogleMobileAds/Editor/GoogleMobileAdsDependencies.xml",
+            "groupArtifact": "com.google.android.gms:play-services-ads",
+            "version": "25.4.0"
+        },
+        {
+            "source": "Assets/GoogleMobileAds/Editor/GoogleMobileAdsDependencies.xml",
+            "groupArtifact": "androidx.constraintlayout:constraintlayout",
+            "version": "2.1.4"
+        },
+        {
+            "source": "Assets/GoogleMobileAds/Editor/GoogleMobileAdsDependencies.xml",
+            "groupArtifact": "androidx.lifecycle:lifecycle-process",
+            "version": "2.6.2"
+        },
+        {
+            "source": "Assets/GoogleMobileAds/Editor/GoogleMobileAdsDependencies.xml",
+            "groupArtifact": "androidx.fragment:fragment",
+            "version": "1.7.1"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AnalyticsDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-analytics",
+            "version": "24.0.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/AnalyticsDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-analytics-unity",
+            "version": "14.2.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/CrashlyticsDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-crashlytics-ndk",
+            "version": "21.1.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/CrashlyticsDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-analytics",
+            "version": "24.0.0"
+        },
+        {
+            "source": "Assets/Firebase/Editor/CrashlyticsDependencies.xml",
+            "groupArtifact": "com.google.firebase:firebase-crashlytics-unity",
+            "version": "14.2.0"
+        }
+    ],
+    "fingerprints": [
+        {
+            "path": "Packages/manifest.json",
+            "sha256": "5f4e697ab58ae791f1147228ef859371a5ffa893b915c807d3362dbc91ba2026",
+            "present": true
+        },
+        {
+            "path": "Packages/packages-lock.json",
+            "sha256": "6cca2569fb478103204f8e09cef622c9b2d0ecb14e80379ee4b6c1f59160ed98",
+            "present": true
+        },
+        {
+            "path": "ProjectSettings/ProjectSettings.asset",
+            "sha256": "ceeab49487b62b245b7c96c1d22cc184f2f63b9e615f33303f5ba09b0cffb467",
+            "present": true
+        },
+        {
+            "path": "Assets/Plugins/Android/mainTemplate.gradle",
+            "sha256": "f01ed7e418a6f4ecc155b778708478bd9cb0b963666f43076a6c598157073376",
+            "present": true
+        },
+        {
+            "path": "Assets/Plugins/Android/baseProjectTemplate.gradle",
+            "sha256": "",
+            "present": false
+        },
+        {
+            "path": "Assets/Plugins/Android/settingsTemplate.gradle",
+            "sha256": "f8fd39e71459dfe6362c35ae15b3d860046f5253bd87588f58e38a5c34b94d6c",
+            "present": true
+        },
+        {
+            "path": "Assets/Plugins/Android/launcherTemplate.gradle",
+            "sha256": "",
+            "present": false
+        },
+        {
+            "path": "Assets/Plugins/Android/gradleTemplate.properties",
+            "sha256": "70e1d2b9c796272c6c4304cbef3219981a2611df45ec18dcb4094a9963021c3b",
+            "present": true
+        },
+        {
+            "path": "ProjectSettings/AndroidResolverDependencies.xml",
+            "sha256": "f105d81b753d79e1f24e81f1936c5a100d9bf7b9964307c03548928336d5c2e4",
+            "present": true
+        }
+    ],
+    "packages": [
+        {
+            "name": "com.unity.2d.sprite",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.addressables",
+            "version": "2.9.1"
+        },
+        {
+            "name": "com.unity.ai.inference",
+            "version": "2.6.1"
+        },
+        {
+            "name": "com.unity.ai.navigation",
+            "version": "2.0.13"
+        },
+        {
+            "name": "com.unity.cinemachine",
+            "version": "3.1.7"
+        },
+        {
+            "name": "com.unity.collab-proxy",
+            "version": "2.12.4"
+        },
+        {
+            "name": "com.unity.entities",
+            "version": "1.4.7"
+        },
+        {
+            "name": "com.unity.ide.rider",
+            "version": "3.0.40"
+        },
+        {
+            "name": "com.unity.ide.visualstudio",
+            "version": "2.0.26"
+        },
+        {
+            "name": "com.unity.inputsystem",
+            "version": "1.19.0"
+        },
+        {
+            "name": "com.unity.localization",
+            "version": "1.5.12"
+        },
+        {
+            "name": "com.unity.multiplayer.center",
+            "version": "1.0.1"
+        },
+        {
+            "name": "com.unity.postprocessing",
+            "version": "3.5.4"
+        },
+        {
+            "name": "com.unity.probuilder",
+            "version": "6.1.2"
+        },
+        {
+            "name": "com.unity.purchasing",
+            "version": "5.6.2"
+        },
+        {
+            "name": "com.unity.recorder",
+            "version": "5.1.6"
+        },
+        {
+            "name": "com.unity.render-pipelines.universal",
+            "version": "17.3.0"
+        },
+        {
+            "name": "com.unity.splines",
+            "version": "2.9.0"
+        },
+        {
+            "name": "com.unity.test-framework",
+            "version": "1.6.0"
+        },
+        {
+            "name": "com.unity.timeline",
+            "version": "1.8.12"
+        },
+        {
+            "name": "com.unity.ugui",
+            "version": "2.0.0"
+        },
+        {
+            "name": "com.unity.visualeffectgraph",
+            "version": "17.3.0"
+        },
+        {
+            "name": "com.unity.visualscripting",
+            "version": "1.9.11"
+        },
+        {
+            "name": "com.unity.modules.accessibility",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.adaptiveperformance",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.ai",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.androidjni",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.animation",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.assetbundle",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.audio",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.cloth",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.director",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.imageconversion",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.imgui",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.jsonserialize",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.particlesystem",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.physics",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.physics2d",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.screencapture",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.terrain",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.terrainphysics",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.tilemap",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.ui",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.uielements",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.umbra",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.unityanalytics",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.unitywebrequest",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.unitywebrequestassetbundle",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.unitywebrequestaudio",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.unitywebrequesttexture",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.unitywebrequestwww",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.vectorgraphics",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.vehicles",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.video",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.vr",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.wind",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.xr",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.subsystems",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.modules.hierarchycore",
+            "version": "1.0.0"
+        },
+        {
+            "name": "com.unity.shadergraph",
+            "version": "17.3.0"
+        },
+        {
+            "name": "com.unity.render-pipelines.core",
+            "version": "17.3.0"
+        },
+        {
+            "name": "com.unity.ext.nunit",
+            "version": "2.0.5"
+        },
+        {
+            "name": "com.unity.mathematics",
+            "version": "1.3.3"
+        },
+        {
+            "name": "com.unity.settings-manager",
+            "version": "2.1.1"
+        },
+        {
+            "name": "com.unity.render-pipelines.universal-config",
+            "version": "17.0.3"
+        },
+        {
+            "name": "com.unity.bindings.openimageio",
+            "version": "1.0.2"
+        },
+        {
+            "name": "com.unity.services.core",
+            "version": "1.19.1"
+        },
+        {
+            "name": "com.unity.services.deployment",
+            "version": "1.7.2"
+        },
+        {
+            "name": "com.unity.nuget.newtonsoft-json",
+            "version": "3.2.2"
+        },
+        {
+            "name": "com.unity.burst",
+            "version": "1.8.29"
+        },
+        {
+            "name": "com.unity.collections",
+            "version": "2.6.7"
+        },
+        {
+            "name": "com.unity.serialization",
+            "version": "3.1.3"
+        },
+        {
+            "name": "com.unity.profiling.core",
+            "version": "1.0.3"
+        },
+        {
+            "name": "com.unity.nuget.mono-cecil",
+            "version": "1.11.6"
+        },
+        {
+            "name": "com.unity.scriptablebuildpipeline",
+            "version": "2.6.1"
+        },
+        {
+            "name": "com.unity.test-framework.performance",
+            "version": "3.5.0"
+        },
+        {
+            "name": "com.unity.dt.app-ui",
+            "version": "2.1.1"
+        },
+        {
+            "name": "com.unity.searcher",
+            "version": "4.9.4"
+        },
+        {
+            "name": "com.unity.services.deployment.api",
+            "version": "1.1.3"
+        }
+    ],
+    "blockers": [],
+    "review": [],
+    "notes": [
+        "EDM loaded assembly Google.VersionHandler: True",
+        "EDM loaded assembly Google.VersionHandlerImpl: True",
+        "EDM loaded assembly Google.JarResolver: True",
+        "Prior Firestore post-import blockers require manual reconciliation; no automatic waiver.",
+        "No Gradle graph, device, token, ad, purchase or cloud validation performed. Manual EDM Resolve evidence required.",
+        "Separate platform flags: Firebase.AppCheck.dll | Editor=1 Android=1 unknown=0 | Assets/Firebase/Plugins/iOS/Firebase.AppCheck.dll ; Assets/Firebase/Plugins/Firebase.AppCheck.dll",
+        "Separate platform flags: Firebase.Analytics.dll | Editor=1 Android=1 unknown=0 | Assets/Firebase/Plugins/Firebase.Analytics.dll ; Assets/Firebase/Plugins/iOS/Firebase.Analytics.dll",
+        "Separate platform flags: Firebase.App.dll | Editor=1 Android=1 unknown=0 | Assets/Firebase/Plugins/Firebase.App.dll ; Assets/Firebase/Plugins/iOS/Firebase.App.dll",
+        "Separate platform flags: Firebase.RemoteConfig.dll | Editor=1 Android=1 unknown=0 | Assets/Firebase/Plugins/iOS/Firebase.RemoteConfig.dll ; Assets/Firebase/Plugins/Firebase.RemoteConfig.dll",
+        "Separate platform flags: Firebase.Firestore.dll | Editor=1 Android=1 unknown=0 | Assets/Firebase/Plugins/iOS/Firebase.Firestore.dll ; Assets/Firebase/Plugins/Firebase.Firestore.dll",
+        "Separate platform flags: Firebase.Auth.dll | Editor=1 Android=1 unknown=0 | Assets/Firebase/Plugins/Firebase.Auth.dll ; Assets/Firebase/Plugins/iOS/Firebase.Auth.dll",
+        "Separate platform flags: Firebase.Crashlytics.dll | Editor=1 Android=1 unknown=0 | Assets/Firebase/Plugins/Firebase.Crashlytics.dll ; Assets/Firebase/Plugins/iOS/Firebase.Crashlytics.dll"
+    ],
+    "defines": [
+        "SPARK_IDENTITY_FIREBASE_PGS: DISABLED",
+        "SPARK_GUARDIAN_SDK: DISABLED",
+        "SPARK_COMMERCE_IAP5: DISABLED",
+        "SPARK_ADMOB_TEST: DISABLED",
+        "SPARK_LIVE_REMOTE_CONFIG: DISABLED"
+    ],
+    "edmFiles": [
+        "PRESENT: Assets/ExternalDependencyManager/Editor/Google.VersionHandler.dll",
+        "PRESENT: Assets/ExternalDependencyManager/Editor/1.2.190/Google.VersionHandlerImpl.dll",
+        "PRESENT: Assets/ExternalDependencyManager/Editor/1.2.190/Google.JarResolver.dll",
+        "PRESENT: Assets/ExternalDependencyManager/Editor/1.2.190/Google.IOSResolver.dll",
+        "PRESENT: Assets/ExternalDependencyManager/Editor/1.2.190/Google.PackageManagerResolver.dll"
+    ]
+}

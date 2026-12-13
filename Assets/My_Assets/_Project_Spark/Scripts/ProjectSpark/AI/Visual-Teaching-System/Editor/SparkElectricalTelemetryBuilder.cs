@@ -75,7 +75,7 @@ public static class SparkElectricalTelemetryBuilder
         TMP_Text resistance = Text(card.transform,"Resistance", "— Ω",21,White,137,-184,216,29);
         TMP_Text condition = Text(card.transform,"Condition", "WAITING",18,Gold,14,-224,348,28);
         TMP_Text info = Text(card.transform,"Information", "Connect verified values from your solver.",13,Muted,14,-252,348,31);
-        info.enableWordWrapping = true;
+        info.textWrappingMode = TMPro.TextWrappingModes.Normal;
 
         Button showButton = Button(card.transform,"ShowWorldButton","SHOW 3D",14,-300,80,32,Blue);
         Button hideButton = Button(card.transform,"HideWorldButton","HIDE 3D",102,-300,80,32,Panel);

@@ -35,12 +35,15 @@ namespace ProjectSpark.HolographicViewer
             ReadCurrentRotation();
         }
 
+        private static bool IsFinite(float value) =>
+            !float.IsNaN(value) && !float.IsInfinity(value);
+
         private void ReadCurrentRotation()
         {
             Vector3 euler = rotationTarget.localEulerAngles;
 
-            yaw = NormalizeAngle(euler.y);
-            pitch = NormalizeAngle(euler.x);
+            yaw = IsFinite(euler.y) ? NormalizeAngle(euler.y) : 0f;
+            pitch = IsFinite(euler.x) ? NormalizeAngle(euler.x) : 0f;
         }
 
         public void BeginDrag()
@@ -62,6 +65,13 @@ namespace ProjectSpark.HolographicViewer
             if (rotationTarget == null)
                 rotationTarget = transform;
 
+            if (!IsFinite(delta.x) || !IsFinite(delta.y) ||
+                !IsFinite(rotationSensitivity))
+                return;
+
+            if (!IsFinite(yaw) || !IsFinite(pitch))
+                ReadCurrentRotation();
+
             float x = delta.x;
             float y = delta.y;
 
@@ -71,10 +81,17 @@ namespace ProjectSpark.HolographicViewer
             if (invertY)
                 y = -y;
 
-            yaw += x * rotationSensitivity;
-            pitch += y * rotationSensitivity;
+            float nextYaw = yaw + x * rotationSensitivity;
+            float nextPitch = pitch + y * rotationSensitivity;
+            if (!IsFinite(nextYaw) || !IsFinite(nextPitch))
+                return;
 
-            if (clampVerticalRotation)
+            // Keep the accumulated angles bounded without changing orientation.
+            yaw = NormalizeAngle(nextYaw);
+            pitch = clampVerticalRotation ? nextPitch : NormalizeAngle(nextPitch);
+
+            if (clampVerticalRotation && IsFinite(minVerticalAngle) &&
+                IsFinite(maxVerticalAngle) && minVerticalAngle <= maxVerticalAngle)
             {
                 pitch = Mathf.Clamp(
                     pitch,
@@ -87,10 +104,13 @@ namespace ProjectSpark.HolographicViewer
 
         private void ApplyRotation()
         {
+            if (rotationTarget == null || !IsFinite(pitch) || !IsFinite(yaw))
+                return;
+
             Quaternion rotation =
                 Quaternion.Euler(
-                    pitch,
-                    yaw,
+                    NormalizeAngle(pitch),
+                    NormalizeAngle(yaw),
                     0f);
 
             if (useWorldSpace)
@@ -104,10 +124,14 @@ namespace ProjectSpark.HolographicViewer
             if (rotationTarget == null)
                 rotationTarget = transform;
 
+            if (!IsFinite(eulerAngles.x) || !IsFinite(eulerAngles.y))
+                return;
+
             yaw = NormalizeAngle(eulerAngles.y);
             pitch = NormalizeAngle(eulerAngles.x);
 
-            if (clampVerticalRotation)
+            if (clampVerticalRotation && IsFinite(minVerticalAngle) &&
+                IsFinite(maxVerticalAngle) && minVerticalAngle <= maxVerticalAngle)
             {
                 pitch = Mathf.Clamp(
                     pitch,

@@ -534,7 +534,7 @@ private void UpdateCardOwnedCounts()
             TextMeshProUGUI entry = textGO.GetComponent<TextMeshProUGUI>();
             entry.fontSize = 21; entry.color = Color.white;
             entry.alignment = TextAlignmentOptions.MidlineLeft;
-            entry.enableWordWrapping = false;
+            entry.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
             GameObject hintGO = new GameObject("Placeholder", typeof(RectTransform), typeof(TextMeshProUGUI));
             hintGO.transform.SetParent(fieldGO.transform, false);
             RectTransform hintRT = (RectTransform)hintGO.transform;

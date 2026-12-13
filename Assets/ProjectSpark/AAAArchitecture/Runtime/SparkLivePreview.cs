@@ -102,7 +102,7 @@ namespace ProjectSpark.AAAArchitecture
         {
             if (!screen || !settings || !requested || level < 1 || !selectedDefinition) { ReleaseStage(); UpdateControls(); return; }
             layer=LayerMask.NameToLayer(SparkLivePreviewSettings.LayerName);
-            if (layer < 8 || layer > 30 || !SystemInfo.supportsRenderTextures || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+            if (layer < 8 || layer > 30 || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null || !SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGB32))
             { ReleaseStage(); UpdateControls(); return; }
             if (!asset) asset=Resources.Load<SparkLivePreviewAsset>(SparkLivePreviewSettings.Root+"Levels/PS-L"+level.ToString("000"));
             int budget=Application.isMobilePlatform?settings.mobileDrawBudget:settings.desktopDrawBudget;

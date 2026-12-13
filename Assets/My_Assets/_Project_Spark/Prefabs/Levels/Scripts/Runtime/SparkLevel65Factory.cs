@@ -39,7 +39,7 @@ namespace ProjectSpark.Gameplay
         private int stage,topology=-1,kind,classification,spawned,finished,correct,lost,escapes,batchSize,encoder;
         private float accumulator,elapsed,itemTime,position,travel,belt,vacuum,air,gate,confidence,scanTravel;
         private Vector3 routeStart;
-        private bool power=true,door=true,stop=false,curtain=true,ready,controls,commissioned,calibrated,camera,homed,homing,services,
+        private bool power=true,door=true,stop=false,curtain=true,ready,controls,commissioned,calibrated; private new bool camera; private bool homed,homing,services,
             fastBelt,fastRobot,observedEntry,attached,faultArmed,faultObserved,resetAfterRepair;
         private Job job;
         private Motion motion;

@@ -981,7 +981,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8548566
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3825,10 +3825,22 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 30597683}
+  m_TargetGraphic: {fileID: 164517602}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8570788760503519887}
+        m_TargetAssemblyTypeName: ProjectSpark.Gameplay.SparkToolController, Assembly-CSharp
+        m_MethodName: OnScanButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &30597682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9348,6 +9360,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &66573018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13178,6 +13192,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &93936371
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14497,6 +14513,112 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 98949334}
   m_CullTransparentMesh: 1
+--- !u!1 &100400321
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 100400322}
+  - component: {fileID: 100400326}
+  - component: {fileID: 100400325}
+  - component: {fileID: 100400324}
+  - component: {fileID: 100400323}
+  m_Layer: 16
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &100400322
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100400321}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1978417466}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &100400323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100400321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 543e3168416ad1845bd8162aaa089a12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.Animation.UIAnimator
+  target: {fileID: 100400322}
+  canvasGroup: {fileID: 100400324}
+  preset: {fileID: 11400000, guid: c50410ac95295324fb3541d4bc501411, type: 2}
+  startHidden: 0
+  useUnscaledTime: 1
+--- !u!225 &100400324
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100400321}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &100400325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100400321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &100400326
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100400321}
+  m_CullTransparentMesh: 1
 --- !u!1 &100600903
 GameObject:
   m_ObjectHideFlags: 0
@@ -15139,10 +15261,10 @@ RectTransform:
   - {fileID: 411772590}
   m_Father: {fileID: 1341313254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 46.999847, y: -130.48753}
+  m_SizeDelta: {x: 93.999695, y: 86.99169}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &102882020
 CanvasGroup:
@@ -25675,10 +25797,10 @@ RectTransform:
   - {fileID: 960978606}
   m_Father: {fileID: 1341313254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 46.999847, y: -565.446}
+  m_SizeDelta: {x: 93.999695, y: 86.99169}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &164517600
 CanvasGroup:
@@ -46002,7 +46124,7 @@ GameObject:
   - component: {fileID: 310578544}
   - component: {fileID: 310578543}
   - component: {fileID: 310578542}
-  - component: {fileID: 310578541}
+  - component: {fileID: 310578545}
   m_Layer: 0
   m_Name: MeasureButton
   m_TagString: Untagged
@@ -46032,50 +46154,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -375}
   m_SizeDelta: {x: -18, y: 50}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &310578541
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 310578539}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 310578543}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &310578542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46129,6 +46207,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 310578539}
   m_CullTransparentMesh: 1
+--- !u!114 &310578545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310578539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 310578543}
+  toggleTransition: 1
+  graphic: {fileID: 0}
+  m_Group: {fileID: 0}
+  onValueChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_IsOn: 0
 --- !u!1 &311337232
 GameObject:
   m_ObjectHideFlags: 0
@@ -53263,6 +53389,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &366058778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59376,6 +59504,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &407454903
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62680,6 +62810,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &428579179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65032,7 +65164,6 @@ GameObject:
   - component: {fileID: 447988944}
   - component: {fileID: 447988943}
   - component: {fileID: 447988942}
-  - component: {fileID: 447988941}
   m_Layer: 16
   m_Name: ResetScene
   m_TagString: Untagged
@@ -65055,23 +65186,11 @@ RectTransform:
   - {fileID: 705685374}
   m_Father: {fileID: 1341313254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 46.999847, y: -739.4294}
+  m_SizeDelta: {x: 93.999695, y: 86.99169}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &447988941
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 447988939}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e294933d8ddc4194e98faa1f012f32da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.SparkSceneReset
 --- !u!225 &447988942
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -65128,7 +65247,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 447988941}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ProjectSpark.Gameplay.SparkSceneReset, Assembly-CSharp
         m_MethodName: ResetScene
         m_Mode: 1
@@ -66565,6 +66684,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &456682593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69425,6 +69546,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &471026588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71424,6 +71547,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &482042773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71579,6 +71704,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &482806082
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73466,6 +73593,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &494148649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74005,6 +74134,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &501665135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -76339,6 +76470,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &518706817
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -97443,10 +97576,10 @@ RectTransform:
   - {fileID: 1296274639}
   m_Father: {fileID: 1341313254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 46.999847, y: -826.4211}
+  m_SizeDelta: {x: 93.999695, y: 86.99169}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &640692444
 MonoBehaviour:
@@ -111382,6 +111515,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &738368535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112874,6 +113009,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &749979792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120477,8 +120614,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bed26eda09c28f14fb389d65b42dc5e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.HolographicViewer.HolographicMeasurementInput
-  measurement: {fileID: 0}
-  toggle: {fileID: 0}
+  measurement: {fileID: 800773873}
+  toggle: {fileID: 310578545}
 --- !u!225 &800773875
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -122153,6 +122290,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &811855028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126894,6 +127033,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &834595348
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141266,6 +141407,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &926035720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144715,6 +144858,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &944038273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145978,10 +146123,10 @@ RectTransform:
   - {fileID: 558313150}
   m_Father: {fileID: 1341313254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 46.999847, y: -478.4543}
+  m_SizeDelta: {x: 93.999695, y: 86.99169}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &951531053
 CanvasGroup:
@@ -153970,10 +154115,10 @@ RectTransform:
   - {fileID: 1460520596}
   m_Father: {fileID: 1341313254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 46.999847, y: -217.47923}
+  m_SizeDelta: {x: 93.999695, y: 86.99169}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &1007034450
 CanvasGroup:
@@ -154771,10 +154916,10 @@ RectTransform:
   - {fileID: 1697540990}
   m_Father: {fileID: 1341313254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 46.999847, y: -43.495846}
+  m_SizeDelta: {x: 93.999695, y: 86.99169}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &1011044598
 CanvasGroup:
@@ -158155,6 +158300,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &1036096683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158498,6 +158645,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &1039820960
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164059,10 +164208,10 @@ RectTransform:
   - {fileID: 990295463}
   m_Father: {fileID: 1341313254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 46.999847, y: -391.46262}
+  m_SizeDelta: {x: 93.999695, y: 86.99169}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &1074097344
 CanvasGroup:
@@ -179804,10 +179953,10 @@ RectTransform:
   - {fileID: 1389640038}
   m_Father: {fileID: 1341313254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 46.999847, y: -652.4377}
+  m_SizeDelta: {x: 93.999695, y: 86.99169}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &1169850870
 CanvasGroup:
@@ -195511,6 +195660,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &1277033839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200958,6 +201109,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &1305891888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203284,6 +203437,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &1321062137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204662,6 +204817,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &1334535330
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215321,6 +215478,7 @@ GameObject:
   - component: {fileID: 1407572872}
   - component: {fileID: 1407572871}
   - component: {fileID: 1407572870}
+  - component: {fileID: 1407572874}
   m_Layer: 0
   m_Name: ResetSceneButton
   m_TagString: Untagged
@@ -215393,7 +215551,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1407572872}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1407572874}
+        m_TargetAssemblyTypeName: ProjectSpark.Gameplay.SparkSceneReset, Assembly-CSharp
+        m_MethodName: ResetScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1407572871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215447,6 +215617,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1407572868}
   m_CullTransparentMesh: 1
+--- !u!114 &1407572874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407572868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e294933d8ddc4194e98faa1f012f32da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.SparkSceneReset
 --- !u!1 &1407785813
 GameObject:
   m_ObjectHideFlags: 0
@@ -221289,6 +221471,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &1444371131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222646,10 +222830,10 @@ RectTransform:
   - {fileID: 2016202850}
   m_Father: {fileID: 1341313254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 46.999847, y: -913.4128}
+  m_SizeDelta: {x: 93.999695, y: 86.99169}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1454852601
 MonoBehaviour:
@@ -230992,7 +231176,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1502691302
 RectTransform:
   m_ObjectHideFlags: 0
@@ -231139,10 +231323,10 @@ RectTransform:
   - {fileID: 1479512262}
   m_Father: {fileID: 1341313254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 46.999847, y: -304.47092}
+  m_SizeDelta: {x: 93.999695, y: 86.99169}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &1504244615
 CanvasGroup:
@@ -241101,10 +241285,23 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 1564524930}
+  m_TargetGraphic: {fileID: 1169850872}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5444976882540803937}
+        m_TargetAssemblyTypeName: ProjectSpark.HolographicViewer.HolographicViewerMouseInput,
+          Assembly-CSharp
+        m_MethodName: ToggleControlScreenSpace
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1564524929
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250039,6 +250236,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &1616172251
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -265531,6 +265730,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &1714298268
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -282650,6 +282851,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &1818853454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284304,7 +284507,7 @@ MonoBehaviour:
   - {fileID: 1994618917}
   - {fileID: 354953748}
   - {fileID: 962077487}
-  - {fileID: 310578541}
+  - {fileID: 0}
   - {fileID: 30597681}
   - {fileID: 1564524928}
   - {fileID: 1407572870}
@@ -286159,6 +286362,8 @@ MonoBehaviour:
   m_Script: {fileID: 1884185297}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.SparkAILearningHoverHint
+  owner: {fileID: 0}
+  actionId: 
 --- !u!114 &1848069956
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -304147,6 +304352,7 @@ RectTransform:
   - {fileID: 391726959}
   - {fileID: 1831476651}
   - {fileID: 8548566}
+  - {fileID: 100400322}
   m_Father: {fileID: 1565662869}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

@@ -98,7 +98,7 @@ namespace ProjectSpark.Gameplay
         }
 
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             EnsureTerminals();
         }

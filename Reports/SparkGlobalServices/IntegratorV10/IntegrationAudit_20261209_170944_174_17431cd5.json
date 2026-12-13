@@ -1,0 +1,195 @@
+{
+    "generatedUtc": "2026-12-09T17:09:30.8450921Z",
+    "unity": "6000.3.19f1",
+    "androidIdentifier": "com.sarabix.spark",
+    "authority": "LOCAL_AUDIT_ONLY",
+    "production": "BLOCKED",
+    "device": "NOT_VERIFIED",
+    "buildPerformed": false,
+    "modules": [
+        {
+            "name": "V1 / Foundation",
+            "state": "BASELINE MATCH",
+            "detail": "TEST TOTAL UNPARSED | environment found"
+        },
+        {
+            "name": "V1.5 / Platform",
+            "state": "PRESENT / CHANGED",
+            "detail": "TEST TOTAL UNPARSED | environment found"
+        },
+        {
+            "name": "V2 / Identity",
+            "state": "PRESENT / CHANGED",
+            "detail": "TEST TOTAL UNPARSED | environment found"
+        },
+        {
+            "name": "V3 / Player Universe",
+            "state": "BASELINE MATCH",
+            "detail": "REPORTED 15 passed / 0 failed | environment found"
+        },
+        {
+            "name": "V3.1 / Native progression",
+            "state": "BASELINE MATCH",
+            "detail": "REPORTED 14 passed / 0 failed | environment found"
+        },
+        {
+            "name": "V3.2 / Cloud Vault",
+            "state": "BASELINE MATCH",
+            "detail": "REPORTED 18 passed / 0 failed | environment found"
+        },
+        {
+            "name": "V3.3.1 / Command Center",
+            "state": "BASELINE MATCH",
+            "detail": "REPORTED 19 passed / 0 failed | environment found"
+        },
+        {
+            "name": "V4 / Guardian",
+            "state": "BASELINE MATCH",
+            "detail": "REPORTED 14 passed / 0 failed | environment found"
+        },
+        {
+            "name": "V4.1 / Sentinel",
+            "state": "BASELINE MATCH",
+            "detail": "REPORTED 20 passed / 0 failed | environment found"
+        },
+        {
+            "name": "V5 / Commerce",
+            "state": "BASELINE MATCH",
+            "detail": "REPORTED 18 passed / 0 failed | environment found"
+        },
+        {
+            "name": "V6 / Advertising",
+            "state": "BASELINE MATCH",
+            "detail": "REPORTED 24 passed / 0 failed | environment found"
+        },
+        {
+            "name": "V7 / Health",
+            "state": "BASELINE MATCH",
+            "detail": "REPORTED 24 passed / 0 failed | environment found"
+        },
+        {
+            "name": "V8 / Live Control",
+            "state": "BASELINE MATCH",
+            "detail": "REPORTED 24 passed / 0 failed | environment found"
+        }
+    ],
+    "sdks": [
+        {
+            "name": "Firebase core",
+            "state": "EDITOR TYPE FOUND",
+            "detail": "Firebase.FirebaseApp | Runtime not verified"
+        },
+        {
+            "name": "Firebase Auth",
+            "state": "EDITOR TYPE FOUND",
+            "detail": "Firebase.Auth.FirebaseAuth | Runtime not verified"
+        },
+        {
+            "name": "Firestore",
+            "state": "NOT FOUND IN EDITOR",
+            "detail": "Firebase.Firestore.FirebaseFirestore | Runtime not verified"
+        },
+        {
+            "name": "App Check",
+            "state": "NOT FOUND IN EDITOR",
+            "detail": "Firebase.AppCheck.FirebaseAppCheck | Runtime not verified"
+        },
+        {
+            "name": "Play Integrity V2",
+            "state": "NOT FOUND IN EDITOR",
+            "detail": "Google.Play.Integrity.StandardIntegrityManagerV2 | Runtime not verified"
+        },
+        {
+            "name": "Google Play Games",
+            "state": "EDITOR TYPE FOUND",
+            "detail": "GooglePlayGames.PlayGamesPlatform | Runtime not verified"
+        },
+        {
+            "name": "Unity IAP 5",
+            "state": "NOT FOUND IN EDITOR",
+            "detail": "UnityEngine.Purchasing.StoreController | Runtime not verified"
+        },
+        {
+            "name": "Google Mobile Ads",
+            "state": "NOT FOUND IN EDITOR",
+            "detail": "GoogleMobileAds.Api.MobileAds | Runtime not verified"
+        },
+        {
+            "name": "UMP consent",
+            "state": "NOT FOUND IN EDITOR",
+            "detail": "GoogleMobileAds.Ump.Api.ConsentInformation | Runtime not verified"
+        },
+        {
+            "name": "Firebase Analytics",
+            "state": "NOT FOUND IN EDITOR",
+            "detail": "Firebase.Analytics.FirebaseAnalytics | Runtime not verified"
+        },
+        {
+            "name": "Crashlytics",
+            "state": "NOT FOUND IN EDITOR",
+            "detail": "Firebase.Crashlytics.Crashlytics | Runtime not verified"
+        },
+        {
+            "name": "Remote Config",
+            "state": "NOT FOUND IN EDITOR",
+            "detail": "Firebase.RemoteConfig.FirebaseRemoteConfig | Runtime not verified"
+        }
+    ],
+    "checks": [
+        {
+            "name": "Android identifier",
+            "state": "MATCH",
+            "detail": "com.sarabix.spark"
+        },
+        {
+            "name": "Active build target",
+            "state": "Android",
+            "detail": "Inspection only; no platform switch"
+        },
+        {
+            "name": "Android minimum API",
+            "state": "AndroidApiLevel25",
+            "detail": "Review against intended minimum 25"
+        },
+        {
+            "name": "Android target API",
+            "state": "AndroidApiLevel36",
+            "detail": "Review against release requirements"
+        },
+        {
+            "name": "Android scripting backend",
+            "state": "IL2CPP",
+            "detail": "Expected IL2CPP"
+        },
+        {
+            "name": "SPARK_IDENTITY_FIREBASE_PGS",
+            "state": "NOT ENABLED",
+            "detail": "Never changed automatically"
+        },
+        {
+            "name": "SPARK_GUARDIAN_SDK",
+            "state": "NOT ENABLED",
+            "detail": "Never changed automatically"
+        },
+        {
+            "name": "SPARK_COMMERCE_IAP5",
+            "state": "NOT ENABLED",
+            "detail": "Never changed automatically"
+        },
+        {
+            "name": "SPARK_ADMOB_TEST",
+            "state": "NOT ENABLED",
+            "detail": "Never changed automatically"
+        },
+        {
+            "name": "SPARK_LIVE_REMOTE_CONFIG",
+            "state": "NOT ENABLED",
+            "detail": "Never changed automatically"
+        },
+        {
+            "name": "Production permissions",
+            "state": "BLOCKED",
+            "detail": "This tool does not grant or enforce runtime permissions"
+        }
+    ]
+}

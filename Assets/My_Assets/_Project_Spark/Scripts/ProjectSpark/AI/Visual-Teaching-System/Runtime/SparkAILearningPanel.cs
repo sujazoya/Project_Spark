@@ -138,7 +138,7 @@ namespace ProjectSpark.UI
         private readonly Dictionary<string, bool> availability =
             new Dictionary<string, bool>(StringComparer.Ordinal);
         private DrawerMode currentMode;
-        private Coroutine animation;
+        private new Coroutine animation;
         private float nextRefresh;
 
         // Rest positions are captured once from the already-generated scene.

@@ -1,0 +1,105 @@
+!!  emulators: firebase-tools will drop support for Java version < 25 soon in firebase-tools@16. Please install a JDK at version 25 or above to get a compatible runtime.
+i  emulators: Starting emulators: firestore
+i  emulators: Detected demo project ID "demo-spark-v13-staging", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
++  firestore: Firestore Emulator was started in standard edition.
++  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node --test functions/*.test.mjs rules-tests/cloud-vault.emulator.mjs
+✔ only recent authenticated ownership and explicit confirmation are accepted (1.0741ms)
+✔ partial data cleanup preserves Auth and can resume through the same owner-scoped steps (1.1087ms)
+✔ scheduled staging delivery accepts one signed campaign and emits only its ID (4.0502ms)
+✔ rejects production identity, expired campaign and changed digest (1.5752ms)
+✔ rejects unsigned changes, disabled delivery and revision mismatch (1.2446ms)
+✔ only a fixed HTTPS path on the selected staging Firebase host is allowed (0.3155ms)
+✔ receipt signing requires its dedicated private key and trusted public pin (2.0442ms)
+✔ callable core rejects production, unapproved and client-supplied inputs before opening Firestore (0.7831ms)
+✔ Firestore serializes duplicate issuance and refuses unbound, changed and deleted records (4646.369ms)
+✔ receipt creation rejects unauthorized environments, accounts and unverified achievement attempts (1.8511ms)
+✔ valid evaluator evidence yields one signed audit row across retries and prevents conflicting replay (2.5703ms)
+✔ campaign counts distinct eligible levels and rejects unsupported levels (1.5111ms)
+✔ inactive, cross-account, wrong source, expired, and stale rule evidence is rejected (0.2401ms)
+✔ circuit accuracy uses reviewed positive denominator and fixed-point percentage encoding (0.2107ms)
+✔ time is an integer in milliseconds for one approved level and timing policy (0.1982ms)
+✔ measurement uses the solver target and requires explicit approval for a zero target (0.1166ms)
+✔ motherboard scores require independent Level 120 certification (0.8755ms)
+✔ independent performance excludes assistance and AI-generated solutions (0.1327ms)
+✔ weekly submissions must match the active shared formula and time window (0.1413ms)
+[2026-12-13T15:28:00.876Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae472 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, evaluation error at L35:24 for 'update' @ L35, false for 'update' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:00.909Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae473 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, evaluation error at L35:24 for 'update' @ L35, false for 'update' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:00.940Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae474 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, evaluation error at L35:24 for 'update' @ L35, false for 'update' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:00.948Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae475 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L44
+✔ V104 owner can read absent state, transact first save, and advance by one (1363.2281ms)
+[2026-12-13T15:28:01.084Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae476 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, false for 'update' @ L35, false for 'update' @ L44
+✔ owners cannot impersonate other users, enumerate, or use anonymous or ordinary sessions (234.1747ms)
+[2026-12-13T15:28:01.213Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae47c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:01.225Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae47d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:01.242Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae47e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:01.256Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae47f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:01.271Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae480 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:01.294Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae481 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, evaluation error at L35:24 for 'update' @ L35, false for 'update' @ L44, false for 'create' @ L33, false for 'create' @ L44
+[2026-12-13T15:28:01.318Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae482 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:01.335Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae483 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:01.348Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae484 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:01.366Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae485 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:01.380Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae486 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:01.395Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae487 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, false for 'update' @ L35, false for 'update' @ L44
+✔ exact Cloud Vault payload and level bounds are enforced (237.644ms)
+[2026-12-13T15:28:01.446Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae489 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L44, false for 'update' @ L44
+[2026-12-13T15:28:01.453Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae48a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L44, false for 'update' @ L44
+[2026-12-13T15:28:01.469Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae48b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L44, false for 'update' @ L44
+[2026-12-13T15:28:01.485Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae48c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L44, false for 'update' @ L44
+[2026-12-13T15:28:01.492Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae48d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L44, false for 'update' @ L44
+✔ legacy saves and scheduler records are unavailable to all direct clients (71.1383ms)
+[2026-12-13T15:28:01.513Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae48e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L44, false for 'update' @ L44
+[2026-12-13T15:28:01.549Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae490 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L44, false for 'update' @ L44
+[2026-12-13T15:28:01.579Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae491 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L44, false for 'update' @ L44
+[2026-12-13T15:28:02.880Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae492 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L44, false for 'update' @ L44
+✔ Play Games owner and reviewer cannot read or write authority, outcome, policy or receipt records (1398.1301ms)
+[2026-12-13T15:28:02.924Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae493 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L44, false for 'update' @ L44
+[2026-12-13T15:28:02.978Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae496 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L33, false for 'create' @ L44, evaluation error at L35:24 for 'update' @ L35, false for 'update' @ L44, false for 'update' @ L35, false for 'update' @ L44
+[2026-12-13T15:28:02.987Z]  @firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x4b7ae497 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L44
+✔ an outstanding deletion blocks old authenticated sessions without affecting another owner (122.8767ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5345.6511
++  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+!  Firestore Emulator has exited upon receiving signal: SIGINT
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+!  emulators: firebase-tools will drop support for Java version < 25 soon in firebase-tools@16. Please install a JDK at version 25 or above to get a compatible runtime.

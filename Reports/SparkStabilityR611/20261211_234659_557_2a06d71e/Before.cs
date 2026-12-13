@@ -1,0 +1,218 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Runtime.InteropServices;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.Rendering;
+using Unity.Profiling;
+using ProjectSpark.Gameplay;
+using ProjectSpark.GlobalServices.NativeProgression;
+using Object = UnityEngine.Object;
+
+namespace ProjectSpark.Stability.R61.Editor
+{
+    public sealed class SparkR61AutoChecker : EditorWindow
+    {
+        const int WarmSeconds = 30, CaptureSeconds = 60;
+        const ulong GiB = 1073741824UL;
+        static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
+        static readonly string[] Labels = {"MainMenu_Idle", "Level21_Idle", "Level21_NativeSelectionProbe", "Level120_Idle", "Level120_NativeSelectionProbe"};
+        static readonly int[] Catalog = {0,21,21,120,120};
+        static readonly bool[] Probe = {false,false,true,false,true};
+        static readonly string[] Names = {"Main Thread","Render Thread","GC Allocated In Frame","GC Used Memory","GC Reserved Memory","Total Used Memory","Total Reserved Memory","Draw Calls Count","SetPass Calls Count","Triangles Count","Vertices Count"};
+        static readonly ProfilerCategory[] Categories = {ProfilerCategory.Internal,ProfilerCategory.Internal,ProfilerCategory.Memory,ProfilerCategory.Memory,ProfilerCategory.Memory,ProfilerCategory.Memory,ProfilerCategory.Memory,ProfilerCategory.Render,ProfilerCategory.Render,ProfilerCategory.Render,ProfilerCategory.Render};
+        [StructLayout(LayoutKind.Sequential)] struct MemoryStatus
+        {
+            public uint length, load;
+            public ulong totalPhys, availPhys, totalPageFile, availPageFile, totalVirtual, availVirtual, availExtendedVirtual;
+        }
+        [DllImport("kernel32.dll", SetLastError=true)] [return: MarshalAs(UnmanagedType.Bool)] static extern bool GlobalMemoryStatusEx(ref MemoryStatus status);
+        sealed class Counter : IDisposable
+        {
+            public ProfilerRecorder recorder;
+            public bool opened;
+            public string state="NOT_STARTED", unit="";
+            public void Open(int i) { try { recorder=ProfilerRecorder.StartNew(Categories[i],Names[i],1); opened=true; state=recorder.Valid?"AVAILABLE":"UNAVAILABLE"; if(recorder.Valid) unit=recorder.UnitType.ToString(); } catch(Exception e){state="UNAVAILABLE_"+e.GetType().Name;} }
+            public long? Read(){return opened && recorder.Valid && recorder.Count>0 ? recorder.LastValue : (long?)null;}
+            public void Dispose(){if(opened){opened=false;recorder.Dispose();}}
+        }
+        sealed class Result
+        {
+            public string label, levelId="", status="NOT_RUN", reason="";
+            public int nativeIndex=-1, samples, probes, hits, startFrame, lastFrame;
+            public double seconds;
+            public ulong minimumFree=ulong.MaxValue;
+            public List<double>[] values;
+            public Result(string l){label=l;values=new List<double>[Names.Length+1];for(int i=0;i<values.Length;i++)values[i]=new List<double>(64);}
+        }
+        static bool running, capturing, suite, ending;
+        static string folder="", status="Idle", initialScene="", currentScene="", expectedId="";
+        static int step, expectedIndex=-1, width,height,quality,lastFrame,errorCount,warningCount,frustumCount,quaternionCount;
+        static int lastCatalog=-1;
+        static double deadline, captureStart, nextSample, nextProbe, nextMemory;
+        static ulong freeBytes;
+        static Counter[] counters;
+        static StreamWriter samplesWriter;
+        static Result[] results;
+        static LevelGamePlayManager manager;
+        static SparkNativeCampaignMap approved;
+        static SparkSelectionController selector;
+        static Camera probeCamera;
+        static int baselineIndex;
+        static string baselineId="";
+        bool acknowledge;
+        [MenuItem("Project Spark/Stability/R6.1 Auto Checker")]
+        static void OpenWindow(){GetWindow<SparkR61AutoChecker>("Spark Auto Checker");}
+        void OnGUI()
+        {
+            EditorGUILayout.LabelField("SPARK | R6.1 AUTOMATIC PERFORMANCE CHECKER",EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("D3D11 only. Start in MainMenu Play Mode on a disposable local test profile with services blocked. Native level starts can trigger normal game save listeners. Use a separate Windows test account or backed-up disposable saves; a project copy alone does not isolate PlayerPrefs. No unlock or completion APIs are called.",MessageType.Info);
+            using(new EditorGUI.DisabledScope(running)){
+                acknowledge=EditorGUILayout.ToggleLeft("I am using an isolated test profile and production services are blocked",acknowledge);
+                using(new EditorGUI.DisabledScope(!acknowledge||!EditorApplication.isPlaying||EditorApplication.isPaused||EditorApplication.isCompiling)){
+                    if(GUILayout.Button("AUTO RUN — 5 workloads")) Begin(true);
+                    if(GUILayout.Button("Observe current workload — no level starts")) Begin(false);
+                }
+            }
+            EditorGUILayout.LabelField("Graphics",SystemInfo.graphicsDeviceType.ToString());
+            EditorGUILayout.LabelField("Status",status);
+            if(running){EditorGUILayout.LabelField("Stage",(step+1)+" / "+results.Length+" — "+results[step].label);EditorGUILayout.LabelField("Free RAM (GiB)",(freeBytes/(double)GiB).ToString("F2",Inv));if(GUILayout.Button("STOP AND SAVE")) Finish("MANUAL_STOP");}
+            if(!string.IsNullOrEmpty(folder)&&Directory.Exists(folder)&&GUILayout.Button("Open report folder"))EditorUtility.RevealInFinder(folder);
+        }
+        void OnInspectorUpdate(){if(running)Repaint();}
+        static string Q(string v){return "\""+(v??"").Replace("\"","\"\"").Replace("\r"," ").Replace("\n"," ")+"\"";}
+        static string N(double v){return v.ToString("F4",Inv);}
+        static bool Finite(float v){return !float.IsNaN(v)&&!float.IsInfinity(v);}
+        static bool ReadMemory(out ulong free){free=0;if(Application.platform!=RuntimePlatform.WindowsEditor)return false;var m=new MemoryStatus();m.length=(uint)Marshal.SizeOf(typeof(MemoryStatus));if(!GlobalMemoryStatusEx(ref m))return false;free=m.availPhys;return true;}
+        static T UniqueActive<T>() where T:Behaviour
+        {
+            T found=null;foreach(var item in Object.FindObjectsByType<T>(FindObjectsSortMode.None)){if(!item.isActiveAndEnabled||!item.gameObject.scene.IsValid())continue;if(found)throw new InvalidOperationException("Multiple active "+typeof(T).Name+" objects");found=item;}if(!found)throw new InvalidOperationException("Missing active "+typeof(T).Name);return found;
+        }
+        static SparkNativeCampaignMap ResolveMap(LevelGamePlayManager m)
+        {
+            var actual=NativeProjectionRules.Capture(m,out string campaign);SparkNativeCampaignMap found=null;
+            foreach(var guid in AssetDatabase.FindAssets("t:SparkNativeCampaignMap")){
+                var candidate=AssetDatabase.LoadAssetAtPath<SparkNativeCampaignMap>(AssetDatabase.GUIDToAssetPath(guid));
+                if(!candidate||string.IsNullOrEmpty(candidate.approvedFingerprint)||candidate.approvedFingerprint!=NativeProjectionRules.Fingerprint(candidate.campaignId,candidate.entries))continue;
+                if(!NativeProjectionRules.Validate(candidate.campaignId,candidate.entries,campaign,actual,out _))continue;
+                if(found)throw new InvalidOperationException("Multiple approved matching campaign maps");found=candidate;
+            }
+            if(!found)throw new InvalidOperationException("No approved campaign map matches the live campaign");return found;
+        }
+        static NativeLevelBinding Binding(int number){foreach(var b in approved.entries)if(b.catalogLevel==number)return b;throw new InvalidOperationException("Missing catalog level "+number);}
+        static void Begin(bool all)
+        {
+            if(running||ending)return;
+            try{
+                if(!EditorApplication.isPlaying||EditorApplication.isPaused||EditorApplication.isCompiling)throw new InvalidOperationException("Enter unpaused Play Mode first");
+                if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Direct3D11)throw new InvalidOperationException("Launch using R5.2 Direct3D11 Safe Editor");
+                if(!ReadMemory(out freeBytes)||freeBytes<4*GiB)throw new InvalidOperationException("At least 4 GiB available physical RAM required at start");
+                suite=all;initialScene=SceneManager.GetActiveScene().path;
+                if(all&&!string.Equals(SceneManager.GetActiveScene().name,"MainMenu",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Full suite must begin in MainMenu");
+                width=Screen.width;height=Screen.height;quality=QualitySettings.GetQualityLevel();if(width<1||height<1)throw new InvalidOperationException("Invalid Game View resolution");
+                manager=null;approved=null;selector=null;probeCamera=null;baselineIndex=-1;baselineId="";
+                if(all){manager=UniqueActive<LevelGamePlayManager>();approved=ResolveMap(manager);baselineIndex=manager.ActiveLevelIndex;baselineId=manager.ActiveLevel?manager.ActiveLevel.LevelId:"";}
+                else { // Observation does not require a campaign manager.
+                    var active=Object.FindObjectsByType<LevelGamePlayManager>(FindObjectsSortMode.None);if(active.Length==1&&active[0].isActiveAndEnabled){manager=active[0];baselineIndex=manager.ActiveLevelIndex;baselineId=manager.ActiveLevel?manager.ActiveLevel.LevelId:"";}
+                }
+                folder=Path.Combine(Path.GetFullPath(Path.Combine(Application.dataPath,"..")),"Reports","SparkStabilityR61",DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff",Inv)+"_"+Guid.NewGuid().ToString("N").Substring(0,8));
+                Directory.CreateDirectory(folder);results=new Result[all?Labels.Length:1];for(int i=0;i<results.Length;i++)results[i]=new Result(all?Labels[i]:"Current_Observed");
+                File.WriteAllLines(Path.Combine(folder,"Session.txt"),new[]{"Schema=Spark.R61.AutoChecker.v1","StartUtc="+DateTime.UtcNow.ToString("o"),"Mode="+(all?"AUTO_NATIVE_PROBE_SUITE":"OBSERVE_ONLY"),"Unity="+Application.unityVersion,"GraphicsAPI="+SystemInfo.graphicsDeviceType,"Screen="+width+"x"+height,"Quality="+quality,"Scene="+initialScene,"Campaign="+(approved?approved.campaignId:""),"ApprovedMap="+(approved?approved.approvedFingerprint:""),"InitialNativeIndex="+baselineIndex,"InitialLevelId="+baselineId,"WarmupSeconds="+WarmSeconds,"CaptureSeconds="+CaptureSeconds,"Scope=Editor sampled metrics; synthetic native selection probes, not full gameplay completion","SaveIsolation=USER_ATTESTED_NOT_VERIFIED","BuildPerformed=false"});
+                cleanupOk=true;errorCount=warningCount=frustumCount=quaternionCount=0;step=0;lastCatalog=-1;capturing=false;running=true;nextMemory=0;
+                EditorApplication.update+=Tick;EditorApplication.playModeStateChanged+=PlayState;AssemblyReloadEvents.beforeAssemblyReload+=Reload;EditorApplication.quitting+=Quit;Application.logMessageReceived+=Log;
+                Prepare();
+            }catch(Exception e){if(running)Finish("START_FAILED_"+e.GetType().Name+": "+e.Message);else status="BLOCKED: "+e.Message;}
+        }
+        static bool IsProbe(){return suite&&Probe[step];}
+        static void Prepare()
+        {
+            while(step<results.Length){
+                var r=results[step];int cat=suite?Catalog[step]:-1;
+                if(suite&&cat>0){
+                    var b=Binding(cat);r.nativeIndex=b.nativeIndex;r.levelId=b.stableId;
+                    if(!manager||!manager.isActiveAndEnabled)throw new InvalidOperationException("Level manager unavailable");
+                    var definition=manager.GetLevel(b.nativeIndex);
+                    if(!definition||definition.LevelId!=b.stableId||!manager.IsCampaignLevel(b.nativeIndex))throw new InvalidOperationException("Native level identity mismatch");
+                    if(!manager.CanStartLevel(b.nativeIndex)){r.status="BLOCKED";r.reason="Native progression gate: locked or unavailable";step++;continue;}
+                    if(lastCatalog!=cat){if(!manager.StartLevel(b.nativeIndex)){r.status="BLOCKED";r.reason="Native StartLevel rejected";Finish("NATIVE_START_REJECTED");return;}lastCatalog=cat;}
+                    expectedIndex=b.nativeIndex;expectedId=b.stableId;
+                }else{expectedIndex=manager?manager.ActiveLevelIndex:-1;expectedId=manager&&manager.ActiveLevel?manager.ActiveLevel.LevelId:"";r.nativeIndex=expectedIndex;r.levelId=expectedId;}
+                currentScene=SceneManager.GetActiveScene().path;r.status="WARMUP";r.reason="";selector=null;probeCamera=null;capturing=false;
+                deadline=EditorApplication.timeSinceStartup+WarmSeconds;status="Warmup: "+r.label;WriteSummary();return;
+            }
+            Finish("SUITE_FINISHED");
+        }
+        static bool IdentityMatches(){if(SceneManager.GetActiveScene().path!=currentScene)return false;if(!manager)return expectedIndex<0;return manager.isActiveAndEnabled&&manager.ActiveLevelIndex==expectedIndex&&(manager.ActiveLevel?manager.ActiveLevel.LevelId:"")==expectedId;}
+        static void StartCapture(double now)
+        {
+            if(IsProbe()){
+                selector=UniqueActive<SparkSelectionController>();probeCamera=selector.SelectionCamera;
+                if(!probeCamera||!probeCamera.isActiveAndEnabled||probeCamera.targetTexture)throw new InvalidOperationException("No unambiguous active screen selection camera");
+            }
+            var r=results[step];var dir=Path.Combine(folder,(step+1).ToString("00",Inv)+"_"+r.label);Directory.CreateDirectory(dir);
+            counters=new Counter[Names.Length];for(int i=0;i<counters.Length;i++){counters[i]=new Counter();counters[i].Open(i);}
+            using(var w=new StreamWriter(Path.Combine(dir,"CounterAvailability.csv"))){w.WriteLine("Counter,State,Unit");for(int i=0;i<counters.Length;i++)w.WriteLine(Q(Names[i])+","+Q(counters[i].state)+","+Q(counters[i].unit));}
+            samplesWriter=new StreamWriter(Path.Combine(dir,"Samples.csv"));samplesWriter.Write("ElapsedSeconds,FrameCount,Scene,NativeIndex,LevelId,UnscaledDeltaSeconds,AvailableRAMBytes,ProbeCalls,ProbeHits");foreach(var n in Names)samplesWriter.Write(","+Q(n));samplesWriter.WriteLine();samplesWriter.Flush();
+            r.startFrame=lastFrame=Time.frameCount;r.lastFrame=lastFrame;r.status="CAPTURING";captureStart=now;deadline=now+CaptureSeconds;nextSample=now+1;nextProbe=now;capturing=true;status="Capturing: "+r.label;
+        }
+        static void RunProbe(Result r)
+        {
+            if(!selector||!selector.isActiveAndEnabled||!probeCamera||selector.SelectionCamera!=probeCamera||!probeCamera.isActiveAndEnabled||probeCamera.targetTexture)throw new InvalidOperationException("Selection camera changed");
+            Rect rect=probeCamera.pixelRect;if(!Finite(rect.x)||!Finite(rect.y)||!Finite(rect.width)||!Finite(rect.height)||rect.width<=1||rect.height<=1)throw new InvalidOperationException("Invalid camera viewport");
+            int n=r.probes%25;float x=rect.x+rect.width*(0.15f+0.175f*(n%5));float y=rect.y+rect.height*(0.15f+0.175f*(n/5));
+            if(x<0||y<0||x>=Screen.width||y>=Screen.height)throw new InvalidOperationException("Probe outside Game View");
+            if(selector.TryGetSelectableUnderPointer(new Vector2(x,y),out _,out _))r.hits++;r.probes++;
+        }
+        static void Tick()
+        {
+            if(!running||ending)return;
+            try{
+                if(!EditorApplication.isPlaying||EditorApplication.isPaused||EditorApplication.isCompiling){Finish("PLAY_STOP_PAUSE_OR_COMPILE");return;}
+                if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Direct3D11||Screen.width!=width||Screen.height!=height||QualitySettings.GetQualityLevel()!=quality){Finish("ENVIRONMENT_CHANGED");return;}
+                if(errorCount>0||frustumCount>0||quaternionCount>0){Finish("RUNTIME_ERROR_DETECTED");return;}
+                if(!IdentityMatches()){Finish("SCENE_OR_LEVEL_CHANGED");return;}
+                if(suite&&Catalog[step]>0&&(manager.IsCompleted||manager.IsFailed)){Finish("NATIVE_LEVEL_ENDED_UNEXPECTEDLY");return;}
+                double now=EditorApplication.timeSinceStartup;var r=results[step];
+                if(now>=nextMemory){nextMemory=now+1;if(!ReadMemory(out freeBytes)){Finish("MEMORY_UNAVAILABLE");return;}r.minimumFree=Math.Min(r.minimumFree,freeBytes);if(freeBytes<3*GiB){Finish("LOW_PHYSICAL_RAM");return;}}
+                if(!capturing){if(now>=deadline)StartCapture(now);return;}
+                if(now>=deadline){r.seconds=now-captureStart;CloseCapture();r.status=r.samples>=45&&r.values[0].Count>=45&&r.values[1].Count>=45&&r.values[3].Count>=45&&r.values[6].Count>=45&&(!IsProbe()||(r.probes>=300&&r.hits>0))?"CAPTURE_COMPLETE":"INSUFFICIENT_EVIDENCE";r.reason="Requires 45 frame/CPU/GC/used-memory samples and, for probes, 300 calls with at least one hit; not gameplay certification";step++;WriteSummary();Prepare();return;}
+                if(Time.frameCount==lastFrame)return;
+                lastFrame=Time.frameCount;
+                if(IsProbe()&&now>=nextProbe){nextProbe=now+0.1;RunProbe(r);}
+                if(now<nextSample)return;nextSample=now+1;
+                r.lastFrame=lastFrame;r.samples++;r.seconds=now-captureStart;
+                float delta=Time.unscaledDeltaTime;if(Finite(delta)&&delta>=0)r.values[0].Add(delta*1000.0);
+                samplesWriter.Write(N(r.seconds)+","+lastFrame+","+Q(currentScene)+","+expectedIndex+","+Q(expectedId)+","+(Finite(delta)?N(delta):"")+","+freeBytes.ToString(Inv)+","+r.probes+","+r.hits);
+                for(int i=0;i<counters.Length;i++){long? v=counters[i].Read();samplesWriter.Write(","+(v.HasValue?v.Value.ToString(Inv):""));if(v.HasValue)r.values[i+1].Add(v.Value);}
+                samplesWriter.WriteLine();samplesWriter.Flush();
+            }catch(Exception e){Finish("CAPTURE_FAILED_"+e.GetType().Name+": "+e.Message);}
+        }
+        static void Log(string condition,string stack,LogType type){if(!running)return;if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert)errorCount++;if(type==LogType.Warning)warningCount++;if(condition.IndexOf("Screen position out of view frustum",StringComparison.OrdinalIgnoreCase)>=0)frustumCount++;if(condition.IndexOf("CompareApproximately(SqrMagnitude(result)",StringComparison.Ordinal)>=0)quaternionCount++;}
+        static void CloseCapture(){capturing=false;try{if(samplesWriter!=null)samplesWriter.Dispose();}finally{samplesWriter=null;if(counters!=null){foreach(var c in counters)if(c!=null)try{c.Dispose();}catch{cleanupOk=false;}counters=null;}}}
+        static bool cleanupOk=true;
+        static string Stat(List<double> v,double p){if(v.Count==0)return "";var a=v.ToArray();Array.Sort(a);int i=Math.Max(0,(int)Math.Ceiling(p*a.Length)-1);return N(a[i]);}
+        static void WriteSummary(){if(results==null||string.IsNullOrEmpty(folder))return;using(var w=new StreamWriter(Path.Combine(folder,"Workloads.csv"))){w.WriteLine("Workload,NativeIndex,LevelId,Status,Reason,Samples,Seconds,ProbeCalls,ProbeHits,MinimumAvailableRAMBytes,StartFrame,LastFrame");foreach(var r in results)w.WriteLine(Q(r.label)+","+r.nativeIndex+","+Q(r.levelId)+","+Q(r.status)+","+Q(r.reason)+","+r.samples+","+N(r.seconds)+","+r.probes+","+r.hits+","+(r.minimumFree==ulong.MaxValue?"":r.minimumFree.ToString(Inv))+","+r.startFrame+","+r.lastFrame);}
+            using(var w=new StreamWriter(Path.Combine(folder,"Statistics.csv"))){w.WriteLine("Workload,Metric,SampleCount,P50,P95,Max");foreach(var r in results)for(int i=0;i<r.values.Length;i++){var v=r.values[i];w.WriteLine(Q(r.label)+","+Q(i==0?"FrameDeltaMs":Names[i-1])+","+v.Count+","+Stat(v,.5)+","+Stat(v,.95)+","+Stat(v,1));}}}
+        static void Finish(string reason)
+        {
+            if(!running||ending)return;ending=true;running=false;
+            EditorApplication.update-=Tick;EditorApplication.playModeStateChanged-=PlayState;AssemblyReloadEvents.beforeAssemblyReload-=Reload;EditorApplication.quitting-=Quit;Application.logMessageReceived-=Log;
+            try{CloseCapture();}catch{cleanupOk=false;}
+            try{
+                if(step<results.Length&&(results[step].status=="CAPTURING"||results[step].status=="WARMUP")){results[step].status="INTERRUPTED";results[step].reason=reason;}
+                WriteSummary();int complete=0;foreach(var r in results)if(r.status=="CAPTURE_COMPLETE")complete++;
+                File.WriteAllLines(Path.Combine(folder,"Completion.txt"),new[]{"Reason="+reason,"CompletedCaptures="+complete,"RequestedCaptures="+results.Length,"CleanupOK="+cleanupOk,"RuntimeErrorMentions="+errorCount,"WarningMentions="+warningCount,"FrustumMentions="+frustumCount,"QuaternionAssertionMentions="+quaternionCount,"EndUtc="+DateTime.UtcNow.ToString("o"),"FullGameplayCertification=false","FullProjectCompilationCertified=false","AndroidPerformanceCertified=false","BuildPerformed=false","SaveIsolationVerified=false"});
+                status=reason+" | "+complete+"/"+results.Length+" captures";
+            }catch(Exception e){status="Report failure: "+e.Message;}
+            finally{selector=null;probeCamera=null;manager=null;approved=null;ending=false;}
+        }
+        static void PlayState(PlayModeStateChange s){if(s==PlayModeStateChange.ExitingPlayMode)Finish("PLAY_MODE_EXIT");}
+        static void Reload(){Finish("ASSEMBLY_RELOAD");}
+        static void Quit(){Finish("EDITOR_QUIT");}
+    }
+}
+#endif

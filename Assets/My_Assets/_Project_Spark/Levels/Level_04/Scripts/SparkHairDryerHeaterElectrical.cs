@@ -145,7 +145,7 @@ namespace ProjectSpark.Gameplay
         // VALIDATION
         // ============================================================
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             resistance =
                 Mathf.Max(0.000001f, resistance);

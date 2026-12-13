@@ -471,7 +471,7 @@ public void SetState(SparkSwitchState newState)
 
         #region Validation
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             closedResistance =
                 Mathf.Max(

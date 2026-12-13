@@ -1,0 +1,71 @@
+{
+    "schema": "spark.remote.ledger.tests.v1093",
+    "authority": "ISOLATED_SYNTHETIC_ONLY",
+    "production": "BLOCKED",
+    "generatedUtc": "2026-12-10T20:56:22.6765071Z",
+    "status": "PASS",
+    "total": 12,
+    "passed": 12,
+    "checks": [
+        {
+            "name": "Fresh ledger",
+            "detail": "",
+            "passed": true
+        },
+        {
+            "name": "Commit revision 4",
+            "detail": "",
+            "passed": true
+        },
+        {
+            "name": "Reopen watermark",
+            "detail": "",
+            "passed": true
+        },
+        {
+            "name": "Same revision denied",
+            "detail": "",
+            "passed": true
+        },
+        {
+            "name": "Older revision denied",
+            "detail": "",
+            "passed": true
+        },
+        {
+            "name": "Next revision accepted",
+            "detail": "",
+            "passed": true
+        },
+        {
+            "name": "Reopened next watermark",
+            "detail": "",
+            "passed": true
+        },
+        {
+            "name": "Invalid digest denied",
+            "detail": "",
+            "passed": true
+        },
+        {
+            "name": "Exclusive access denies write",
+            "detail": "",
+            "passed": true
+        },
+        {
+            "name": "Corruption fails closed",
+            "detail": "",
+            "passed": true
+        },
+        {
+            "name": "Corrupt journal cannot be overwritten",
+            "detail": "",
+            "passed": true
+        },
+        {
+            "name": "Production gates remain closed",
+            "detail": "",
+            "passed": true
+        }
+    ]
+}

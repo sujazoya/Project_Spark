@@ -440,7 +440,7 @@ public void RemovePhysicalContact()
 }
 
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             if (maxConnectionsPerTerminal < 1)
             {

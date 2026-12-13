@@ -106,7 +106,7 @@ namespace ProjectSpark.EditorTools
             TextMeshProUGUI label = go.AddComponent<TextMeshProUGUI>();
             label.text = value; label.fontSize = size; label.color = color;
             label.alignment = TextAlignmentOptions.MidlineLeft;
-            label.enableWordWrapping = true;
+            label.textWrappingMode = TMPro.TextWrappingModes.Normal;
             label.raycastTarget = false;
             return label;
         }

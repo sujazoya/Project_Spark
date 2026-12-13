@@ -16,12 +16,24 @@ namespace ProjectSpark.UniversalVFX.Native {
         readonly HashSet<SparkResistorBurn> seenBurns=new HashSet<SparkResistorBurn>();
         readonly List<SparkElectricalComponent> dead=new List<SparkElectricalComponent>();
         readonly List<SparkResistorBurn> deadBurns=new List<SparkResistorBurn>();
+        readonly List<SparkResistorBurn> discoveredBurns = new();
         float next;
         public int TrackedCount=>devices.Count+burns.Count;
         public void Reconcile(SparkElectricalSolver solver,SparkLevelLayout layout,Scene scene){
             seen.Clear();seenBurns.Clear();
             if(solver&&solver.ElectricalComponents!=null)foreach(var component in solver.ElectricalComponents)if(component&&component.isActiveAndEnabled&&component.ElectricalEnabled){seen.Add(component);if(!devices.ContainsKey(component))devices.Add(component,new Device{state=component.OperationalState});}
-            if(layout)foreach(var b in layout.GetComponentsInChildren<SparkResistorBurn>(false))if(b&&b.isActiveAndEnabled){seenBurns.Add(b);if(!burns.ContainsKey(b))burns.Add(b,new Burn{state=SparkResistorBurn.BurnState.Normal,native=HasNativeVisual(b)});}
+            if (layout)
+            {
+                layout.GetComponentsInChildren(false, discoveredBurns);
+                foreach (var b in discoveredBurns)
+                {
+                    if (!b || !b.isActiveAndEnabled) continue;
+                    seenBurns.Add(b);
+                    if (!burns.ContainsKey(b))
+                        burns.Add(b, new Burn { state = SparkResistorBurn.BurnState.Normal, native = HasNativeVisual(b) });
+                }
+                discoveredBurns.Clear();
+            }
             dead.Clear();foreach(var p in devices)if(!p.Key||!seen.Contains(p.Key)){p.Value.fault.Stop();dead.Add(p.Key);}foreach(var d in dead)devices.Remove(d);
             deadBurns.Clear();foreach(var p in burns)if(!p.Key||!seenBurns.Contains(p.Key)){p.Value.smoke.Stop();deadBurns.Add(p.Key);}foreach(var b in deadBurns)burns.Remove(b);
         }

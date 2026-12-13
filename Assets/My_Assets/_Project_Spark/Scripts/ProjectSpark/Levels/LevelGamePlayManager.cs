@@ -336,6 +336,20 @@ namespace ProjectSpark.Gameplay
 
         public event Action<SparkLevelDefinition> LevelCompleted;
 
+        // V10.3: local diagnostic observers only; never called by public manual completion.
+        public event Action<SparkLevelDefinition> SparkV103EvaluatorCompleted;
+
+        private void SparkV103PublishEvaluatorCompletion(SparkLevelDefinition level)
+        {
+            var observers = SparkV103EvaluatorCompleted;
+            if (observers == null) return;
+            foreach (Action<SparkLevelDefinition> observer in observers.GetInvocationList())
+            {
+                try { observer(level); }
+                catch (Exception ex) { Debug.LogException(ex, this); }
+            }
+        }
+
         public event Action<SparkLevelDefinition, string> LevelFailed;
 
         public event Action<SparkLevelDefinition> LevelReset;
@@ -1068,7 +1082,10 @@ if (debugLogging && verboseLogging)
 
                 if (evaluation.IsCompleted)
                 {
-                    CompleteCurrentLevel(evaluation);
+                    bool sparkV103NewCompletion = !currentLevelCompleted;
+                    if (CompleteCurrentLevel(evaluation) && sparkV103NewCompletion &&
+                        ActiveLevel == level && IsCompleted)
+                        SparkV103PublishEvaluatorCompletion(level);
                 }
                 else if (evaluation.IsFailed)
                 {

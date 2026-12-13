@@ -75,7 +75,8 @@ namespace ProjectSpark.SparkV5.Pro
         private bool initialized;
         private bool positionLoaded;
         internal bool PersistLayout { get; set; } = true;
-        private bool dragging;
+        private SparkLiveWindowPointer pointerOwner;
+        private int activePointerId;
         private bool pendingSave;
         private float nextSaveTime;
         private bool dirtyBounds = true;
@@ -281,8 +282,11 @@ namespace ProjectSpark.SparkV5.Pro
             if (pendingSave && Time.unscaledTime >= nextSaveTime) SaveLayout();
         }
 
-        private void OnDisable() { if (initialized) SaveLayout(); }
-        private void OnDestroy() { if (initialized) SaveLayout(); }
+        private void OnDisable()
+        {
+            pointerOwner = null;
+            if (initialized) SaveLayout();
+        }
 
         private void QueueSave()
         {
@@ -307,14 +311,30 @@ namespace ProjectSpark.SparkV5.Pro
             PlayerPrefs.Save();
         }
 
-        public void BeginPointer() { dragging = true; }
-        public void EndPointer()
+        internal void BeginPointer(SparkLiveWindowPointer owner, int pointerId)
         {
-            if (!dragging) return;
-            dragging = false;
+            if (!initialized || !isActiveAndEnabled || locked || pointerOwner) return;
+            pointerOwner = owner;
+            activePointerId = pointerId;
+        }
+
+        internal bool OwnsPointer(SparkLiveWindowPointer owner, int pointerId) =>
+            pointerOwner == owner && activePointerId == pointerId;
+
+        internal void EndPointer(SparkLiveWindowPointer owner, int pointerId)
+        {
+            if (!OwnsPointer(owner, pointerId)) return;
+            pointerOwner = null;
             if (snap && !locked) SnapToEdge();
             ClampTargets();
             SaveLayout();
+        }
+
+        internal void ReleasePointer(SparkLiveWindowPointer owner)
+        {
+            if (pointerOwner != owner) return;
+            pointerOwner = null;
+            QueueSave();
         }
 
         private Vector2 ScreenToCanvasDelta(Vector2 screenDelta)
@@ -692,17 +712,21 @@ namespace ProjectSpark.SparkV5.Pro
 
         public void OnBeginDrag(PointerEventData e)
         {
-            if (e.button == PointerEventData.InputButton.Left && window) window.BeginPointer();
+            if (e.button == PointerEventData.InputButton.Left && window) window.BeginPointer(this, e.pointerId);
         }
         public void OnDrag(PointerEventData e)
         {
-            if (e.button != PointerEventData.InputButton.Left || !window) return;
+            if (e.button != PointerEventData.InputButton.Left || !window || !window.OwnsPointer(this, e.pointerId)) return;
             if (mode == Mode.Move) window.Move(e.delta);
             else window.Resize(e.delta, x, y);
         }
         public void OnEndDrag(PointerEventData e)
         {
-            if (e.button == PointerEventData.InputButton.Left && window) window.EndPointer();
+            if (e.button == PointerEventData.InputButton.Left && window) window.EndPointer(this, e.pointerId);
+        }
+        private void OnDisable()
+        {
+            if (window) window.ReleasePointer(this);
         }
         public void OnPointerClick(PointerEventData e)
         {

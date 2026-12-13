@@ -68,7 +68,7 @@ namespace ProjectSpark.Labels.Editor
             TextMeshPro text = Undo.AddComponent<TextMeshPro>(go);
             text.text = value;
             text.alignment = TextAlignmentOptions.Center;
-            text.enableWordWrapping = false;
+            text.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
             text.overflowMode = TextOverflowModes.Overflow;
             text.color = color;
             text.fontStyle = FontStyles.Bold;

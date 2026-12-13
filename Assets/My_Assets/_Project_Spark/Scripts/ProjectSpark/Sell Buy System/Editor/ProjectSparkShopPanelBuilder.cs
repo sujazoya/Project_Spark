@@ -209,7 +209,7 @@ namespace ProjectSpark.EditorTools
             label.color = color;
             label.alignment = align;
             label.fontStyle = style;
-            label.enableWordWrapping = true;
+            label.textWrappingMode = TMPro.TextWrappingModes.Normal;
             label.raycastTarget = false;
             return label;
         }

@@ -91,7 +91,7 @@ namespace ProjectSpark.Gameplay
             NotifyElectricalConfigurationChanged();
         }
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             internalResistance =
                 Mathf.Max(

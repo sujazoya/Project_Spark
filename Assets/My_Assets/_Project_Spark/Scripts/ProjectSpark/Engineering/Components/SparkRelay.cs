@@ -127,7 +127,7 @@ namespace ProjectSpark.Gameplay
                 (from == b && to == a);
         }
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             pickupVoltage =
                 Mathf.Max(

@@ -1,0 +1,899 @@
+{
+  "resolverVersion": "10.1.8",
+  "reviewedExceptions": [
+    {
+      "path": "Assets/Plugins/iOS/Firebase/libFirebaseCppApp.xcframework/ios-arm64_x86_64-simulator/libFirebaseCppApp.a",
+      "decision": "PRESERVE_REVIEWED_FRAMEWORK_INTERNAL"
+    },
+    {
+      "path": "Assets/Plugins/tvOS/Firebase/libFirebaseCppApp.xcframework/Info.plist",
+      "decision": "PRESERVE_REVIEWED_FRAMEWORK_INTERNAL"
+    },
+    {
+      "path": "Assets/Plugins/iOS/Firebase/libFirebaseCppApp.xcframework/Info.plist",
+      "decision": "PRESERVE_REVIEWED_FRAMEWORK_INTERNAL"
+    },
+    {
+      "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-app-unity/14.2.0/firebase-app-unity-14.2.0.pom",
+      "decision": "PRESERVE_REVIEWED_LOCAL_SRCAAR_POM"
+    },
+    {
+      "path": "Assets/Plugins/tvOS/Firebase/libFirebaseCppApp.xcframework/tvos-arm64_x86_64-simulator/libFirebaseCppApp.a",
+      "decision": "PRESERVE_REVIEWED_FRAMEWORK_INTERNAL"
+    },
+    {
+      "path": "Assets/Plugins/iOS/Firebase/libFirebaseCppApp.xcframework/ios-arm64/libFirebaseCppApp.a",
+      "decision": "PRESERVE_REVIEWED_FRAMEWORK_INTERNAL"
+    },
+    {
+      "path": "Assets/Plugins/tvOS/Firebase/libFirebaseCppApp.xcframework/tvos-arm64/libFirebaseCppApp.a",
+      "decision": "PRESERVE_REVIEWED_FRAMEWORK_INTERNAL"
+    }
+  ],
+  "authority": "LOCAL_REVIEW_ONLY",
+  "production": "BLOCKED",
+  "buildPerformed": false,
+  "module": "Crashlytics",
+  "version": "14.2.0",
+  "archiveSha256": "d46c061096943ffdd39f682e9e8c078f0e4566ea9d8e0692b8b8224e3421c186",
+  "pom": {
+    "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-app-unity/14.2.0/firebase-app-unity-14.2.0.pom",
+    "localSha256": "d8ed32c8902288e68c5335ebac8e67bfe6bfdfa97262ead989b3a53119c6bce4",
+    "incomingSha256": "4e1deac93658f19b05c0b79cda166d04f3481e1307677cba5cfb76270a482ace",
+    "localText": "﻿<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<project xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://maven.apache.org/POM/4.0.0\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 \\&#xD;&#xA;http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n  <groupId>com.google.firebase</groupId>\n  <artifactId>firebase-app-unity</artifactId>\n  <version>14.2.0</version>\n  <packaging>srcaar</packaging>\n  <dependencies></dependencies>\n</project>",
+    "incomingText": "<project xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n         xmlns=\"http://maven.apache.org/POM/4.0.0\"\r\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 \\\r\nhttp://maven.apache.org/xsd/maven-4.0.0.xsd\">\r\n  <modelVersion>4.0.0</modelVersion>\r\n  <groupId>com.google.firebase</groupId>\r\n  <artifactId>firebase-app-unity</artifactId>\r\n  <version>14.2.0</version>\r\n  <packaging>aar</packaging>\r\n  <dependencies>\r\n\r\n  </dependencies>\r\n</project>\r\n",
+    "equivalent": false,
+    "comparison": "UTF-8 BOM and CRLF normalization only"
+  },
+  "guids": {
+    "scanned": 51879,
+    "conflicts": []
+  },
+  "rows": [
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_crashlytics.png",
+      "guid": "008a5e76206e49f9b06d8ba144aabb38",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "8aa576ffef7b7a86a0a50f9f530a1b1d4557d11cbd4c389e32b3dee3312028aa",
+      "metaSha256": "4f1564742425d40e426f41fc2055f15572ef3032fc0effa8cbf9abb099e236fb",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_config_dark.png",
+      "guid": "0ad9ef5fff5524355a9670c90a99cbba",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "aba975eac308f5bfe209fd93cf96129221c7df12e457941b5f0adb08b9a90036",
+      "metaSha256": "1a944bc8e7922efb94e1cb18a5427113b4634b5d613963e326551ec331aa104b",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppApp-14_2_0.bundle",
+      "guid": "115df363b31447ebbb37772767100ebb",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "c2991cdc337984e617bc87e40ca3ae3d96c7f9da8411b47325a8a643b0993f88",
+      "metaSha256": "1306fffe1004822bfe56d5b84cc5766b9f0edd1375f83fa856dcf4d272192c3f",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-crashlytics-unity/14.2.0/firebase-crashlytics-unity-14.2.0.pom",
+      "guid": "131c0dc3868240bdac6775b16ec32788",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "f97fbf7e238a1ce918145a636ed858d3978008278f6ca1641f836a9873ea0f21",
+      "metaSha256": "f5d6f12822d6d20e041a874d74d99844feba696367563f974360e6782c164954",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/1.2.190/Google.VersionHandlerImpl.dll",
+      "guid": "14696762254e43bda376abf12cbd27c8",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "bbd72cc7552ff2d258b42bae7a1698982f3ba4721944f01cc3833fe1da688d48",
+      "metaSha256": "1fd17945c94611acedbd103efaea7871fc6bc53e93a17fc7eab812235b1fa2c2",
+      "localGuid": "14696762254e43bda376abf12cbd27c8",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Firebase/FirebaseApp/Internal/link.xml",
+      "guid": "178c4b1924574f9c95f7a7f28adfd218",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "fb58fc8502dc4f8bed25533a5dc4442e34921e17ee3cfa43370c26d2e769b7f6",
+      "metaSha256": "aed3ccc3d43a49c97bc9e2c8b03737864272f584f701e273ac065633d8ef53bf",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/CHANGELOG.md",
+      "guid": "17d37049d12b45d0a17e662ecc76869b",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "d779ea677b24f3984e82cc751caabe99b103ee42e54668b09df0f7c9435b6885",
+      "metaSha256": "913afd2bcb628cfeb6549315768273ad10985207698643a92ae78ecc037d8cd7",
+      "localGuid": "17d37049d12b45d0a17e662ecc76869b",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Plugins/iOS/Firebase/libFirebaseCppApp.xcframework/ios-arm64_x86_64-simulator/libFirebaseCppApp.a",
+      "guid": "1ab83a0d00fe4594b1b92ac9f8901264",
+      "asset": "IDENTICAL",
+      "metadata": "NEW",
+      "assetSha256": "462e8a7f0ed2fe06ef268f19ebac1e9e4426203261cfcbe8f65de982012810df",
+      "metaSha256": "77f121039c59cecd3ca9b88572ba0ef4b260c0edea01a9889894105c873306d1",
+      "localGuid": null,
+      "decision": "PRESERVE_REVIEWED_FRAMEWORK_INTERNAL"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppApp-14_2_0.dll",
+      "guid": "1db1b4ba9e22411981feaaef07f5e69d",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "fe2dcf4aaf564048b57d774de9b22d34b2308e0c3f057bdd90a79c3a20bf71c2",
+      "metaSha256": "da80ce9381d0d6e5bb63123b4fea34b516c495a5850171ce97384b246a05cbb4",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/x86_64/FirebaseCppApp-14_2_0.so",
+      "guid": "1e87ad1c581c4bb9bdf8bd25e5ddd52f",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "b244c43cefab03fb41a619f18f83f8de575a9fb4a1ae68dd530af8b9aa2af2a4",
+      "metaSha256": "ef01c75deab855c28d87574496c695f566f45dabf55dca0a2bda152b1bb70e81",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_cloud_messaging_dark.png",
+      "guid": "20c5b8a1f82cb4aadb77ca20683d2a6e",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "a7a05ff455f634ef48621f53504efce76a660d6b8ef0a846dbbbb13b1861f375",
+      "metaSha256": "1ba6683e367b5a6772ded6f9720bed1d89f0e074a26022a09b044d758b52a4a2",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/1.2.190/Google.PackageManagerResolver.dll",
+      "guid": "20eb0b4dea0b49e0b5ce465bfb194348",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "41ab4d76b4d8b8ade0a9a935c5c70e66ad1f8f3b56650a530208567d1cadb282",
+      "metaSha256": "89a4eb982714a7e6cbd2c64cc259cdfa2f96fc9acdf530d377fa23f5acd2961a",
+      "localGuid": "20eb0b4dea0b49e0b5ce465bfb194348",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_crashlytics_dark.png",
+      "guid": "214009068900439da4a9cded17d58090",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "2e240ba7086f66de28606bfbd1fb0ca7f3dc0d8a34f45754ec3cdc23a6b5bdd2",
+      "metaSha256": "df1510e90052f372e666277c26191623c1b3167d6539247aaea1f8ea00998138",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Plugins/tvOS/Firebase/libFirebaseCppCrashlytics.xcframework/tvos-arm64_x86_64-simulator/libFirebaseCppCrashlytics.a",
+      "guid": "22d05b7cbe8649d18a7a1f10d1eb1731",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "8409e8bbcf8388e33ed95d7ec13a6618f294e02aa9c5cd15da65d3244ceb6355",
+      "metaSha256": "7140a9ed4fec72652b8e45ddfe5faef2f515153b7aa1b33b4681cf3fff812f9c",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/external-dependency-manager_version-1.2.190_manifest.txt",
+      "guid": "243098ff432c4b56b56b29a7aa2d3b91",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "a0afbbca3cf16f4bdf2e8099342104b17a77fedc04909a8364446122559904c7",
+      "metaSha256": "51622e53ae54974887bb7b69fea786c6df45a984d65d8b565edec3e090479bfd",
+      "localGuid": "243098ff432c4b56b56b29a7aa2d3b91",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_storage_dark.png",
+      "guid": "2955864b938094f579ea9902b65ac10c",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "e6611343baa5339dc8dccc7d2ab0d1a57e8ca0be1a5f8cc84a553b8863b3dc22",
+      "metaSha256": "96ac9edc69b926bc32b116fee3fef63756170c90cc68db0e11fbdd68b8d79ac8",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/Google.VersionHandler.dll",
+      "guid": "321fa7a891d84f159480759a69083b2d",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "75e3e7ff4de58fe12cb7f2ffaf93f844540a3377210c480e016d7a950e357afd",
+      "metaSha256": "cbe1fc4ab38977bc06a5123b362c4ddbce064686debf8f227132b2c30d9eff2b",
+      "localGuid": "321fa7a891d84f159480759a69083b2d",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Firebase/Editor/Firebase.Crashlytics.Editor.dll",
+      "guid": "3781f2218eef4d5a823dba406baa434b",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "171b6c86f1cbc136b0dae839931aca3dd0be601f8893454a1d103695304664fa",
+      "metaSha256": "871d72e85ab4b08c42025a7c8df3cb249f997ab0c1dc832635d9e073d831b26a",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_auth.png",
+      "guid": "394b3ec4d60c24476a12e4ba696d9e5d",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "bbcc73ff5543aa9d3b3ea7aaa5d8b805f3c2ddce56be2e728b129baef44fca38",
+      "metaSha256": "e31acc05c3589ca8ef5693d9dd11f25aa8991067f4d4dd695414f5897560d147",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_auth_dark.png",
+      "guid": "3a9e1ef6287664c389bb09e2ac1b23b7",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "b37da7cc954fa80f837fb7b79c8aa9d04c7d39424179b6a3f64fd7551cbeb310",
+      "metaSha256": "122de55e7cb42463d6c2202bf5642ff96bae66865966af9107f1544424be6863",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/iOS/Firebase.Crashlytics.dll",
+      "guid": "3c83c9a9845245cfbbab5a52932b5045",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "f4fad54559912523cd740ee4d11c1ec97b47f03efbbb54d94cd87bfee676c82e",
+      "metaSha256": "c83cf75d9b92f20286030ca79195cb7e008ed28cb0859fadcba1da74b0a25c65",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/Google.MiniJson.dll",
+      "guid": "3ebb289656f1477fa263e62d36c6e329",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "7ca080cc334e217e906ad2542da15ed4c8de363335e779ddf1e0365db5aa1a3d",
+      "metaSha256": "52d0eafa8e5b4b36608d08e3005498315526218a7f97bf31ebff26b6f3c9f440",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_database.png",
+      "guid": "3eea7b558c67b48e18acf3c278392e3d",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "568b168296163a7b99af21b83877e783a90aab1dba3320bfc18678f6f39b3fbf",
+      "metaSha256": "854618e87d2388d8186cb7373294b64da9c4b74a44fae009b62701630871cac8",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Plugins/iOS/Firebase/libFirebaseCppCrashlytics.xcframework/ios-arm64_x86_64-simulator/libFirebaseCppCrashlytics.a",
+      "guid": "3fd51ef9123948ea825ea33abd56eba8",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "9c180fb7b409fced5e8766deed63122da2db99ff8fca63772d0bd2db97e79a89",
+      "metaSha256": "c46f8246bbccd94829b267f8f28c83a02c9d6252ab1f5558200a879985d8b42c",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Plugins/tvOS/Firebase/libFirebaseCppApp.xcframework/Info.plist",
+      "guid": "40695b8f57924cfba07ecc87640338c8",
+      "asset": "IDENTICAL",
+      "metadata": "NEW",
+      "assetSha256": "ebbaec4110760bdb814ae2f0da930c40d19a3e17a85330a67c2f8d4104d9478e",
+      "metaSha256": "13fecd81a133f7ef46b64b9cbea422b1fa988d29ba15a31611f3cf4172804192",
+      "localGuid": null,
+      "decision": "PRESERVE_REVIEWED_FRAMEWORK_INTERNAL"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_config.png",
+      "guid": "415eaec414af14d11955222a282aca08",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "fbf234c21c616f5cfa9df5ae349eb6513e68eac63c85d0c07086fa5a517baa4f",
+      "metaSha256": "3f4294ddc8751953a14150c4e3f06aa174ea1588fdd9212e075ed7c323b210be",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Plugins/iOS/Firebase/libFirebaseCppCrashlytics.xcframework",
+      "guid": "420dc8bd62314736acabcd558840365f",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "",
+      "metaSha256": "89b9be20cb01ff95fef331f65153c42820984380bb8379bd3beca55caeef12bf",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/Firebase.App.pdb",
+      "guid": "44907853a9e64be4a31076a763ae13b3",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "ede4895f2cdad539c1fb9ffd91fc2da7c238575ea43a72e3fef058e3a9b59c38",
+      "metaSha256": "577dc8f9dcc5a2ba0fdeba952b39a72837eccf9e00528c711008f942c1d6f477",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/Firebase.Crashlytics.dll",
+      "guid": "4a712f6ef12f441e9d8b053a3c30ad55",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "d2fa43fbc04f354c6749f7facae0b9bf8376a156e340b9811344c6774e4c57e1",
+      "metaSha256": "5d248031457c94480744c0d298bc5861a1d2eeccf44dcb12f1f616a0e17a1025",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Plugins/iOS/Firebase/libFirebaseCppApp.xcframework/Info.plist",
+      "guid": "4cf776c4706e46bf8a15af5204b03046",
+      "asset": "IDENTICAL",
+      "metadata": "NEW",
+      "assetSha256": "4d6aed0378b0fed7c60e6f5a42d7ecae6eb83ccef91351f19744d16e5ff5d2b5",
+      "metaSha256": "02813078d2e189c117ee78c2bff5e41e8997442b8e913a9fc912dde56476f728",
+      "localGuid": null,
+      "decision": "PRESERVE_REVIEWED_FRAMEWORK_INTERNAL"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/Google.VersionHandler.pdb",
+      "guid": "507151db33dd4e4cb3268848527c5e45",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "a017c0405627ff353864e1e9cff36473afa0d7ebcef56d838c8c112b1c641cd6",
+      "metaSha256": "3ec95afd06b00e02c999add810b5918a825afdfe56b38f9bb4ecd7a8ca086a5d",
+      "localGuid": "507151db33dd4e4cb3268848527c5e45",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_storage.png",
+      "guid": "573eb851c99f948f4bf2de49322bfd53",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "e110376715263fad9eef45daa1f092a7e828bdbf58601e4bd41e97f390af1e5a",
+      "metaSha256": "45ba016075d362b903c91c98c815c4d8bd0059e0847a0f192676fcf9b8148d40",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Plugins/iOS/Firebase/libFirebaseCppCrashlytics.xcframework/ios-arm64/libFirebaseCppCrashlytics.a",
+      "guid": "599aa59134ee4ce5a8c5cfa337743913",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "0aec79ee3130dffb705dbed6d2b34ed818c16ca1fc9c82cd4331f4addd76934e",
+      "metaSha256": "0dde390838d4ddde2034ff90c229da254d9772b797ee5c7d635bfd4312b37b05",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/1.2.190/Google.JarResolver.pdb",
+      "guid": "5d59a7f74cc94e739731e671ea235980",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "9b513206911c41fd3fb4d43f0e34af7f715e7edeb08972b2b6a26e58ca1a5644",
+      "metaSha256": "ad54e9572f1f796f0c5afb027ded8b0e7727f0a205aabb0fb7a24665fe33b521",
+      "localGuid": "5d59a7f74cc94e739731e671ea235980",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/iOS/Firebase.App.dll",
+      "guid": "5f3feda1a91343759b7eb58a29b492b7",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "decd0340f93e329257cacfbba9827f2569989ccfd9aa1193c791c49813b428d1",
+      "metaSha256": "f99f485558ae40e785b3bdb8b4ae2eabd2d4d9e2d4e71806b0538f2cb58809c4",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-crashlytics-unity/14.2.0/firebase-crashlytics-unity-14.2.0.srcaar",
+      "guid": "6b98440426a74f10bfd18ff16c8d011d",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "15418bdd4d64a2d872cbf1d830180bcb168628b696c652b2bff0460a6e730957",
+      "metaSha256": "09c97955402105817acba059e071a6186237da241d7c01c861f2965fd57ac6b7",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/Firebase.App.dll",
+      "guid": "7311924048bd457bac6d713576c952da",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "bdbbeb7dede49f19d1042e2e4196f1b4426e89bd24ca597da54073403c544e3f",
+      "metaSha256": "ade465d10985cdfe6fc106a9858bcd5c85398b8f0a4d58729b765c2ff8d14a48",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/Firebase.TaskExtension.pdb",
+      "guid": "736717de9e57417d930d929ac556b287",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "f9fdd2d7cbb2eb48e1381fc4eaef8347217f9afb1502318924ad9b3a2db34dd7",
+      "metaSha256": "cd409e1ec5a1f24c2e62ec0d751de550dd72b41988f45ce28f3d33eef3b22590",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/Editor/Firebase.Crashlytics.Editor.pdb",
+      "guid": "78466de0dce747f9bf1d009be141cf6f",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "41845cb83214498398febd2fa498b0d251efa78986869b0930e9d35cc18e1ba2",
+      "metaSha256": "68fed5cab5c2c55d1b3b44cc2158424fcb1a94c806db44260cc24a1dfff4aa49",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/Firebase.Platform.dll",
+      "guid": "7d3eec03d7e241a48941e038118c5e6a",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "b1a82dc5c38968ade287883e8c84959125b84d3563475ee4131e989e46fc4a5d",
+      "metaSha256": "32c5c9f7581ad758dd2cfa3bef2ceb552cc0b7aa4c9d2d823af106443aeda1b3",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-app-unity/14.2.0/firebase-app-unity-14.2.0.pom",
+      "guid": "82ca9d4423bc477fa530aad627db391d",
+      "asset": "CONFLICT",
+      "metadata": "IDENTICAL",
+      "assetSha256": "4e1deac93658f19b05c0b79cda166d04f3481e1307677cba5cfb76270a482ace",
+      "metaSha256": "16b14f03d69a71db4e3a635a766fc8187f8be0cb2b60e8edc5e9a2c8f2e70465",
+      "localGuid": "82ca9d4423bc477fa530aad627db391d",
+      "decision": "PRESERVE_REVIEWED_LOCAL_SRCAAR_POM"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/1.2.190/Google.PackageManagerResolver.pdb",
+      "guid": "831fffa1ce0b48b997a2bca69806c1d2",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "55ab14008ce8dc4a9a791bc10cfb43d64b3e11251f68ddb03d5369d7c5f097d6",
+      "metaSha256": "a484a95c76e6b99057b2047e73489ca660a4d0ec2b961d9d48b7397b68e5ca68",
+      "localGuid": "831fffa1ce0b48b997a2bca69806c1d2",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_cloud_messaging.png",
+      "guid": "837e8e1f35e334e81931d0857680cebf",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "56f3a48757a445f33ab136e3a0ee556a07b72502a0adb95b4400bae054016b3c",
+      "metaSha256": "fc697493095415e0e737729581bc1ff7e10e95246ca15525fd3bc07897c4d7b3",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Plugins/tvOS/Firebase/libFirebaseCppApp.xcframework/tvos-arm64_x86_64-simulator/libFirebaseCppApp.a",
+      "guid": "87dd20397c9c4698842ae9947a8db086",
+      "asset": "IDENTICAL",
+      "metadata": "NEW",
+      "assetSha256": "6ad22536c71791611cc87563436e1258ab66149e8d33dfa3b92cfa4e66949b14",
+      "metaSha256": "9742be5accd57f75f354cfa631aa869945ddf6677def2e4b3c11d75440cbfa06",
+      "localGuid": null,
+      "decision": "PRESERVE_REVIEWED_FRAMEWORK_INTERNAL"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/1.2.190/Google.IOSResolver.pdb",
+      "guid": "881335d96ef842c3a49fcaa779ab4418",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "95c626121bc96d5e65e0b8d5c187c59e0673e26872906b8617a4bcaba908c154",
+      "metaSha256": "36b038a05f4ba33639fd7771968f6f25c56c451acc3e3ca7aa568752d53e41b0",
+      "localGuid": "881335d96ef842c3a49fcaa779ab4418",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/1.2.190/Google.JarResolver.dll",
+      "guid": "882b0171ac71421bad63ab9ce0b127c9",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "4e2505ada8d6c11bcf0b536e45bc3d02cc72b717f8440cb6c3e319410ac4dcb8",
+      "metaSha256": "d536dd813f6ea3e01b469ff4c7a1e0e427b23aeef61054e20ba4ee3cd124865e",
+      "localGuid": "882b0171ac71421bad63ab9ce0b127c9",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Plugins/tvOS/Firebase/libFirebaseCppCrashlytics.xcframework/tvos-arm64/libFirebaseCppCrashlytics.a",
+      "guid": "8b0a37411c934127a2567166237ef30f",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "278145116997be43c7a75d58f8f69789ef66c0f935cb6b4837da94ed7ae7caff",
+      "metaSha256": "73920c343ea0fa86022bc98fdbf284b756a76bf8a4da5ecc0c191be3f2be8bec",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Firebase/Editor/generate_xml_from_google_services_json.py",
+      "guid": "8f18ed76c0f04ce0a65736104f913ef8",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "839967ad018ae3bdaaa37e9248d72b6e22d263702c9d69e70d0858982c6278ab",
+      "metaSha256": "dd951e9c9335e80b94bf4197b9fab9c331c862c596ddf6477def2fe6a45e64b7",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_functions.png",
+      "guid": "953367231f9e3e22e70e5d1c91a40fe5",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "44da005b6fd1a209c39b74422ffc369e43cff46e852ac19cf093a8359a11c754",
+      "metaSha256": "2d490d5c963d35cda99f7160f2ddad33dd17ca15a9a7823e21835313fe42f5ce",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-app-unity/maven-metadata.xml",
+      "guid": "96337775a7c941d88ea15f8026ad6f8e",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "74537c825f72131ffc4a80a29c7fe4a1b80d679a986412f8036f4a370e89d8d6",
+      "metaSha256": "09faf7cff3c346b7bd7eba141ead91ae74e874f334f0e4f16a292c40a0f1565d",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/FirebaseApp/Internal/Firebase.App.Internal.asmdef",
+      "guid": "9b4ce77d2be44f25af03d4cbf9bee9f9",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "05abb2058ed1b0ec7d5d6afdf0ad81a93466bfca98307b4b5b70be81764ecaa7",
+      "metaSha256": "d197f3db8dc2472a9a6cba60bc5b38a9b9544c181b5d9772b830ef30f38ffa5e",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/Editor/AppDependencies.xml",
+      "guid": "9b63af95d9364af4a3d8ce58738b6223",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "d11f2e800eca9d2a177f18870aeb82807e6e43efebf7325e3980adaa72ce6477",
+      "metaSha256": "bb71ceaf939fdde3df223a6736b8d470c434d6943cec7a0a01e80e5dbf90bb08",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Plugins/iOS/Firebase/libFirebaseCppApp.xcframework/ios-arm64/libFirebaseCppApp.a",
+      "guid": "9ca27d506c38410dac36d04e43e41c82",
+      "asset": "IDENTICAL",
+      "metadata": "NEW",
+      "assetSha256": "e4dce54ac6309e1e3f38b9e88fc4990f9596812b570b752e965d58217adec5e4",
+      "metaSha256": "1eb4a5fa7618f0cc5a178213bf2acca62eafc80f1ca6c64802601085c011ca51",
+      "localGuid": null,
+      "decision": "PRESERVE_REVIEWED_FRAMEWORK_INTERNAL"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/firebase_lockup.png",
+      "guid": "9f058f25e8e2d47cfb894951d4d7e48a",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "91cfc83b08844d40a1ec2ecb649c2dfd401d41a33c810e655781c92af859bb84",
+      "metaSha256": "0d8e67bd3ba97f7332aed5b8f9d24409aa470c302cbd6393ffea30df34382de9",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/Editor/Firebase.Editor.dll",
+      "guid": "9f2edbf81053418f879076c05f816dc2",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "79c43ed5d4d3549c45c64d8aa714dbc3823ce7102fd8ba75d0cdd42b3f468e6b",
+      "metaSha256": "25c40e2bf2e45cbbb39e128284f7236eb88a1ef066247303b9924322d09d1346",
+      "localGuid": "9f2edbf81053418f879076c05f816dc2",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_database_dark.png",
+      "guid": "9f6bfa9d8aefb40dc92461c372c73b0f",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "5f08de9c4208097a034a28eb92c3bd858bb4f49728391d6fbeb6b18a774d98a9",
+      "metaSha256": "41948c9a7bf0cfc6f9ac6d0f4741db6584f24a48da3c3df10e61cfcea85ef866",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_analytics_dark.png",
+      "guid": "9fe4b3bd3b7d2477dac92fb7429d1d1b",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "e164b3e6912be03d19c72ac914652a59651e702a0b18e79dd1f6f2ea1aa85ddd",
+      "metaSha256": "29f1815ae7d804d8a2f93a08603bbd0f29e73baa64a0f15759becf59d97a4a79",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Plugins/iOS/Firebase/libFirebaseCppCrashlytics.xcframework/Info.plist",
+      "guid": "a5fd864cbe6344ceb5667c579056a9e3",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "2c06693770cd8e59bffeaa1cb9da757d46c9c2798336b77cddeb0b984d21e2a8",
+      "metaSha256": "ded569ffca5ee313dcad47bbf0769ae7cb899490aacaefad629ab9d520ac5bd1",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Firebase/Editor/FirebaseCrashlytics_version-14.2.0_manifest.txt",
+      "guid": "aa2f9c48ba584ac297d937798bcfa900",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "47f0a8bb7e88e1c5c9a716a9f515e3dcb9a3821c3bfd80f0bf4f34b28d34c425",
+      "metaSha256": "4d239aaf4df2225c87246cdba6d05284815082fd318a610555685e44e488fb23",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Firebase/Editor/generate_xml_from_google_services_json.exe",
+      "guid": "ae88c0972b7448b5b36def1716f1d711",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "fa9be34894fc37e28f973b284d3d8cd8faa70a43c09b877440c724c558985026",
+      "metaSha256": "f650258c7eecbda18efbed8e7d770379c760e5a576d613cb34354af9b609456d",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/Firebase.Platform.pdb",
+      "guid": "af8fc0c835824578b855d4c0ed7b16ab",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "fc3a7d582edc1b90f454443fc844826e987cd58b7eccf11fe6ae65f77cdb8bfb",
+      "metaSha256": "ffc91e79254ef531294281e87f69a6db877a43425da3b5d65fadb82e2cee7147",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-app-unity/14.2.0/firebase-app-unity-14.2.0.srcaar",
+      "guid": "afa895f59ac44a60a71675015085ce60",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "9940bb9e0f9d65e49c1d8f9cc62ff6b414aca5a29120e5cdba156587e10a8d22",
+      "metaSha256": "4b5b9bbed2966c14774159919a756eeaad1b385c554c63cc3da2b3a43a3978d6",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Plugins/tvOS/Firebase/libFirebaseCppApp.xcframework",
+      "guid": "b35da7824009441780071110ce0b4137",
+      "asset": "EXISTING_DIRECTORY",
+      "metadata": "IDENTICAL",
+      "assetSha256": "",
+      "metaSha256": "1986cd80cf21eae5ac4bffe64f4517bb2e47eaaea60969d57b32b9f94b681d3b",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_functions_dark.png",
+      "guid": "b5aa3e4f7432e1c5698417cc13f85271",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "3c9eafa81d3fda26dc06ccdfb8a1961a728bbd701ce3ed2cc3ba32ae2c626d63",
+      "metaSha256": "fd7cef594f88366cfd3310ae987703d9d2d6991a2587356a90d731351fa54bf1",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Plugins/tvOS/Firebase/libFirebaseCppCrashlytics.xcframework",
+      "guid": "b80ece87d13841d5885b188643dc5a38",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "",
+      "metaSha256": "b839788cbaf9345a06c0abe5965be6ee3cb68657e41ddf8cefa12c8fcc1b85cd",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/firebase_lockup_dark.png",
+      "guid": "b93330fc8ea08407dbc514b5101afa14",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "b82d951e1ca8e944039a3673a415e7293c0a27d106b52fd7329b83de6b8dc2bb",
+      "metaSha256": "8519b26650801460db1fc423bac7a60fa7a558aa79ca87a04f7f50d000788dc2",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/FirebaseApp/Internal/FirebaseInterops.cs",
+      "guid": "bc30602676ea492eab91b6ff7cd6ba3b",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "9aa797d97dee2ad5e37f7180fbc5a14e634bb9639a937144953e895306a9a1da",
+      "metaSha256": "246b50165699f009c045a8fadd67547bd9bc226832273d3c94ca6eb7096ec111",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/1.2.190/Google.VersionHandlerImpl.pdb",
+      "guid": "bd3aada7888f4ca889d39cd8808f72ab",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "75ffb4ef7e15a6315a561872252b4203fe86758ecef058efe277369eddfb4b2e",
+      "metaSha256": "cdf75c4ea5599d68b54c4ab86dee87bd1d658c6a1812e3b0c9076fe9f4cc4a8f",
+      "localGuid": "bd3aada7888f4ca889d39cd8808f72ab",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Firebase/Editor/CrashlyticsDependencies.xml",
+      "guid": "be690db6bda046a89e38b20ef9bfe06c",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "78aa686378967bc49a62c834da1fc43a4d92c42528c173685b6a1051109b5bfe",
+      "metaSha256": "21022997dbfab7fdfc997d93ffb59173c087c2efd9cad671e2ecef5fae9508ff",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Plugins/tvOS/Firebase/libFirebaseCppApp.xcframework/tvos-arm64/libFirebaseCppApp.a",
+      "guid": "c1838a347acd4c48bca20cc25d4c0e37",
+      "asset": "IDENTICAL",
+      "metadata": "NEW",
+      "assetSha256": "1f5ac49967e1dbd8da695393a223ddb4628d9380fd8f3acae41d429992c151da",
+      "metaSha256": "30402df03f400da789e607e727a67c5d8134400701e73e91aeb6c08eeabe71db",
+      "localGuid": null,
+      "decision": "PRESERVE_REVIEWED_FRAMEWORK_INTERNAL"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/LICENSE",
+      "guid": "c7484ac71efc4700918ecc7cdef69b18",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "f76f18185c04ec80175330572b38e40772dccda80f4bf0868e042e4e5b0b58a5",
+      "metaSha256": "1b9ee96e1d976525cce0964e3d6f3d306eeb7657f37d17429163fc16e84c2693",
+      "localGuid": "c7484ac71efc4700918ecc7cdef69b18",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/Firebase.Crashlytics.pdb",
+      "guid": "cf098bb37bd1464083da05173619936e",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "fc12177564f2cf5b0d359fcf4bb9efbe391b5d5813bb012b2f5d322baebbc826",
+      "metaSha256": "942c69703242e8dd8fec03056d8d2d426169e27af90c6199fb18bafed995053b",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Plugins/iOS/Firebase/libFirebaseCppApp.xcframework",
+      "guid": "cf1d80d40e3c40ea8491ea7ec2381fb9",
+      "asset": "EXISTING_DIRECTORY",
+      "metadata": "IDENTICAL",
+      "assetSha256": "",
+      "metaSha256": "4509d6d87ff1af5ae5b405dfb0629a0eac28de2ad1dd61659301d4c94b81d5ee",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/README.md",
+      "guid": "cf2917bf881c4d4ebb17ff5e42f66cd3",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "198b9990e1f878d5eda32b0d7693832efc1f632bad497dfd2d619405f4ad055d",
+      "metaSha256": "bb194f60732fe946411246fd8598461c87c340f3415177e5caebea9531ecac73",
+      "localGuid": "cf2917bf881c4d4ebb17ff5e42f66cd3",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Firebase/FirebaseApp/Internal/AssemblyInfo.cs",
+      "guid": "d640bc2403824e5599315e0050b99aeb",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "4dfd05d31f698feaffe6c0e68f8e9fee8e42e54ce1396e49335385aedbe9973d",
+      "metaSha256": "8a32466172ad2d27778abb75bd141fffad59b1e2ac44b80cd528f7f5e6e4046e",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Editor Default Resources/Firebase/fb_analytics.png",
+      "guid": "dc218b335b1d14cd5ae532f65042d829",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "99c18461e140481172a003b6119f38efb70d27aa7be095c6711e4793b4b28706",
+      "metaSha256": "3c86cb5ec792fb580a5bf3bf9001e61f7fc226f6ef35efd797e9a276f853d38c",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/ExternalDependencyManager/Editor/1.2.190/Google.IOSResolver.dll",
+      "guid": "e088059a26b745e5aa5826dde118a8e4",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "4fa2366a90725fcbca87816d6ce66dadf7b8024e017c998324aae2445a20ec48",
+      "metaSha256": "9339443ceeb63899b943cadb0a30f17592956bb549443a1a04e3ce0dc5c8a242",
+      "localGuid": "e088059a26b745e5aa5826dde118a8e4",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/iOS/Firebase.App.pdb",
+      "guid": "e96748f6edd2467b95622dee98523c65",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "05971b30c109203221af32170885615989aedc7deb58271e7bc35b1e4f6833aa",
+      "metaSha256": "a68dd2646bd5046ded325eaebfe908431b0a0402e6a732624f582261e1fad0a5",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/m2repository/com/google/firebase/firebase-crashlytics-unity/maven-metadata.xml",
+      "guid": "eda65244fc1b407e8948b25b31c17991",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "4a7dc9e2d9f2da05bf451e71adf30bebfaee36891723ba0a97a71f55c304c86a",
+      "metaSha256": "fb9f914754cd28d5acd844df41ff01c364b648fd22456a41dbb29a3648c33a17",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Firebase/FirebaseApp/Internal/HttpHelpers.cs",
+      "guid": "edaf55a8a9944057852d797b4558bf8a",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "f4b603aa31e29305da823518d920d4c2d46b8326c11b3dd66c72a434b7772484",
+      "metaSha256": "c3340c5a086b2dd8f1ff4fc07fbe8382b55818087f02a9bee73134f5ecbbf480",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/Editor/Firebase.Editor.pdb",
+      "guid": "f2ceb9c446ee4196b6476d4978a416b6",
+      "asset": "IDENTICAL",
+      "metadata": "CONFLICT",
+      "assetSha256": "3180e75b4c2b433023151e04d96b59928e7ea57b8213beeee711d5df3547f39d",
+      "metaSha256": "712e97551867a690a78b541423f474c25316fa8116f34c27a50c717b8acb7c0a",
+      "localGuid": "f2ceb9c446ee4196b6476d4978a416b6",
+      "decision": "PRESERVE_EXISTING_METADATA"
+    },
+    {
+      "path": "Assets/Plugins/tvOS/Firebase/libFirebaseCppCrashlytics.xcframework/Info.plist",
+      "guid": "f41e6d62d288460d832bdf5e95fde428",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "80ab68c197c3b585b6f0aaa15429faa14fa1a0c28ff1fae3f70d000833883bfb",
+      "metaSha256": "a2a811cc3e54bda74907ea9f46125620803b0def52ee7b419d9d2d9dac6e1679",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/Firebase.TaskExtension.dll",
+      "guid": "f5d4069c578548ba9f199b46d61bf06d",
+      "asset": "IDENTICAL",
+      "metadata": "IDENTICAL",
+      "assetSha256": "c08c6f562697c1d9eec7e2b1b9fb596b5314bf75b2706cd78701f45630059e36",
+      "metaSha256": "f68837c9214fe845774ac392f7b37ad004931807be546b525402974e03e868d6",
+      "localGuid": null,
+      "decision": "PRESERVE_IDENTICAL"
+    },
+    {
+      "path": "Assets/Firebase/Plugins/iOS/Firebase.Crashlytics.pdb",
+      "guid": "fc067b050957416ea05be8e76ac98a69",
+      "asset": "NEW",
+      "metadata": "NEW",
+      "assetSha256": "0fbfa3bd3946bc7856f93cf48b7bafa2fc2cdc1c520dc6366b0b40662d7ea84b",
+      "metaSha256": "aeef0286289e98a31bb185a32cee6745962634b928b8ca4a7cb0a9b4cc2fab65",
+      "localGuid": null,
+      "decision": "ADD_NEW"
+    }
+  ],
+  "blocked": 0,
+  "newRecords": 19,
+  "decision": "FILTERED_CANDIDATE_READY_FOR_MANUAL_IMPORT",
+  "filteredPath": "D:\\Project_Spark_Master_Project\\Project_Spark\\Reports\\SparkGlobalServices\\SdkAutoV1013\\ResolverV1018\\FirebaseCrashlytics_14.2.0_Selective_1796851072525_3947c420.unitypackage",
+  "filteredSha256": "6bd869ebda32354a2c1c7d4948d409da71ac1e06326607610e9eb53703efec29"
+}

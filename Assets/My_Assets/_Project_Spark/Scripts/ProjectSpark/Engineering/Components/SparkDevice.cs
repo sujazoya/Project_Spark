@@ -112,7 +112,7 @@ namespace ProjectSpark.Gameplay
 
         #region Validation
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             voltageThreshold =
                 Mathf.Max(

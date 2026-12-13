@@ -11,7 +11,9 @@ namespace ProjectSpark.GlobalServices.Identity
     public static class SparkIdentityRules
     {
         public static bool CanUseCloud(bool approved, bool androidPlayer, bool staging, string expected, string actual, string project)
-            => approved && androidPlayer && staging && !string.IsNullOrWhiteSpace(expected) && expected == actual && !expected.StartsWith("com.UnityTechnologies", System.StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(project);
+            => approved && androidPlayer && staging && !string.IsNullOrWhiteSpace(expected) && expected == actual &&
+                expected != "com.sarabix.spark" && !expected.StartsWith("com.UnityTechnologies", System.StringComparison.OrdinalIgnoreCase) &&
+                !string.IsNullOrWhiteSpace(project) && project != "project-spark-e2eec";
         public static bool CanSignIn(string uid) => string.IsNullOrEmpty(uid);
         public static bool CanLink(string uid, bool anonymous) => !string.IsNullOrEmpty(uid) && anonymous;
         public static bool SameAccount(string before, string after) => !string.IsNullOrEmpty(before) && before == after;

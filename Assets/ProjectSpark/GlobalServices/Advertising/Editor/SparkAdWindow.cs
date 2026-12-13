@@ -25,7 +25,7 @@ namespace ProjectSpark.GlobalServices.Advertising
                 if(GUILayout.Button("Generate isolated preview scene"))Generate();
                 if(GUILayout.Button("Open preview scene")&&AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath)!=null&&EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())EditorSceneManager.OpenScene(ScenePath);
             }
-            if(GUILayout.Button("Run 24 local policy tests"))RunTests();
+            if(GUILayout.Button("Run local ad and consent policy tests"))RunTests();
             if(GUILayout.Button("Export environment audit"))Audit();
             using(new EditorGUI.DisabledScope(!EditorApplication.isPlaying)){if(GUILayout.Button("Export Play Mode preview evidence"))Evidence();}
             if(GUILayout.Button("Open reports folder")){Directory.CreateDirectory(Reports);EditorUtility.RevealInFinder(Reports);}}
@@ -52,6 +52,26 @@ namespace ProjectSpark.GlobalServices.Advertising
             foreach(var c in new[]{SparkAdContext.Unknown,SparkAdContext.Construction,SparkAdContext.Measurement,SparkAdContext.Teaching,SparkAdContext.RobotMotion,SparkAdContext.Warning})T("protect "+c,()=>Reject(x=>x.context=c,SparkAdDecision.UnsafeContext));
             T("unknown entitlement",()=>Reject(x=>x.entitlementKnown=false,SparkAdDecision.EntitlementUnknown));T("ad free",()=>Reject(x=>x.adFree=true,SparkAdDecision.AdFree));T("reward requires opt in",()=>Reject(x=>{x.format=SparkAdFormat.Rewarded;x.optIn=false;},SparkAdDecision.OptIn));T("app open blocked",()=>Reject(x=>x.format=SparkAdFormat.AppOpen,SparkAdDecision.Unsupported));T("interstitial not menu",()=>Reject(x=>x.context=SparkAdContext.Menu,SparkAdDecision.UnsafeContext));T("banner needs space",()=>Reject(x=>{x.format=SparkAdFormat.Banner;x.context=SparkAdContext.Menu;x.bannerSpaceReserved=false;},SparkAdDecision.UnsafeContext));T("banner only menu",()=>Reject(x=>x.format=SparkAdFormat.Banner,SparkAdDecision.UnsafeContext));
             T("reservation busy",()=>{var s=new SparkAdSession();return s.TryReserve(Good(),0)&&s.Evaluate(Good(),200)==SparkAdDecision.Busy;});T("cooldown boundary",()=>{var s=new SparkAdSession();s.TryReserve(Good(),0);s.Finish();return s.Evaluate(Good(),179)==SparkAdDecision.Cooldown&&s.Evaluate(Good(),180)==SparkAdDecision.Eligible;});T("interstitial cap",()=>{var s=new SparkAdSession();for(int i=0;i<3;i++){if(!s.TryReserve(Good(),i*180))return false;s.Finish();}return s.Evaluate(Good(),900)==SparkAdDecision.Cap;});T("reward cap",()=>{var s=new SparkAdSession();var x=Good();x.format=SparkAdFormat.Rewarded;for(int i=0;i<5;i++){if(!s.TryReserve(x,i*30))return false;s.Finish();}return s.Evaluate(x,900)==SparkAdDecision.Cap;});T("invalid time and production gates",()=>new SparkAdSession().Evaluate(Good(),double.NaN)==SparkAdDecision.Invalid&&!SparkAdSession.RealAdsAllowed&&!SparkAdSession.RealRewardsAllowed);
+            T("rewarded interstitial requires completion",()=>Reject(x=>{x.format=SparkAdFormat.RewardedInterstitial;x.context=SparkAdContext.Menu;},SparkAdDecision.UnsafeContext));
+            T("rewarded interstitial requires opt in",()=>Reject(x=>{x.format=SparkAdFormat.RewardedInterstitial;x.optIn=false;},SparkAdDecision.OptIn));
+            T("rewarded formats share cooldown",()=>{
+                var session=new SparkAdSession();
+                var request=Good();request.format=SparkAdFormat.RewardedInterstitial;
+                if(!session.TryReserve(request,0))return false;
+                session.Finish();request.format=SparkAdFormat.Rewarded;
+                return session.Evaluate(request,29)==SparkAdDecision.Cooldown && session.Evaluate(request,30)==SparkAdDecision.Eligible;
+            });
+            T("age and UMP decision required for samples",()=>{
+                var ready=SparkPrivacyConsent.Phase.Ready;
+                return SparkPrivacyConsent.AllowsSampleRequests(true,ready,true) &&
+                    !SparkPrivacyConsent.AllowsSampleRequests(false,ready,true) &&
+                    !SparkPrivacyConsent.AllowsSampleRequests(true,ready,false);
+            });
+            T("in-flight, restricted, and failed consent cannot request samples",()=>{
+                foreach(SparkPrivacyConsent.Phase phase in Enum.GetValues(typeof(SparkPrivacyConsent.Phase)))
+                    if(phase!=SparkPrivacyConsent.Phase.Ready && SparkPrivacyConsent.AllowsSampleRequests(true,phase,true))return false;
+                return true;
+            });
             b.AppendLine($"TOTAL {pass} passed, {fail} failed");Write("AdvertisingTests.txt",b.ToString());}
     }
 }

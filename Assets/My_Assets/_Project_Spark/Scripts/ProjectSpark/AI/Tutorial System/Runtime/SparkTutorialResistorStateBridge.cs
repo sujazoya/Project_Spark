@@ -54,6 +54,7 @@ namespace ProjectSpark.AI.Tutorial
 
         private SparkShelfSlot cachedSlot;
         private SparkLevelLayout searchedLayout;
+        private float nextLayoutSearch;
         private float nextSlotFallback;
         private readonly List<SparkShelfSlot> layoutSlots = new();
         private SparkResistor lastResistor;
@@ -61,6 +62,7 @@ namespace ProjectSpark.AI.Tutorial
         private float lastSpeechTime = -999f;
         private string lastLevelId;
         private bool hasSnapshot;
+        private (float volts, float amps, float watts, float ohms, bool occupied) lastReading;
 
         private void Awake() => ResolveReferences();
 
@@ -96,7 +98,7 @@ namespace ProjectSpark.AI.Tutorial
         {
             if (director == null) director = FindFirstObjectByType<SparkTutorialDirector>();
             if (levelManager == null) levelManager = FindFirstObjectByType<LevelGamePlayManager>();
-            if (voice == null) voice = FindFirstObjectByType<SparkAIVoiceController>();
+            if (narrateStageChanges && voice == null) voice = FindFirstObjectByType<SparkAIVoiceController>();
         }
 
         private void Update()
@@ -110,6 +112,7 @@ namespace ProjectSpark.AI.Tutorial
         {
             cachedSlot = null;
             searchedLayout = null;
+            nextLayoutSearch = 0f;
             nextSlotFallback = 0f;
             lastResistor = null;
             hasSnapshot = false;
@@ -134,10 +137,14 @@ namespace ProjectSpark.AI.Tutorial
 
             var loader = levelManager.LayoutLoader;
             var layout = loader ? loader.ActiveLayout : null;
-            if (layout)
+            if (searchedLayout != layout)
             {
-                if (searchedLayout != layout) nextSlotFallback = 0f;
                 searchedLayout = layout;
+                nextLayoutSearch = nextSlotFallback = 0f;
+            }
+            if (layout && Time.unscaledTime >= nextLayoutSearch)
+            {
+                nextLayoutSearch = Time.unscaledTime + refreshInterval;
                 layout.GetComponentsInChildren(false, layoutSlots);
                 foreach (var slot in layoutSlots)
                     if (Matches(slot)) return cachedSlot = slot;
@@ -187,18 +194,14 @@ namespace ProjectSpark.AI.Tutorial
             }
 
             ElectricalStage stage;
-            string explanation;
+            float volts = 0, amps = 0, watts = 0, ohms = 0;
             if (slot == null)
             {
                 stage = ElectricalStage.NoWorkstation;
-                explanation = "The active level's resistor workstation is not available yet.";
             }
             else if (resistor == null)
             {
                 stage = ElectricalStage.Empty;
-                explanation = occupant == null
-                    ? "Choose a resistor from the shelf and place it in the workstation."
-                    : "This workstation contains a different type of component.";
             }
             else
             {
@@ -217,41 +220,56 @@ namespace ProjectSpark.AI.Tutorial
                 int connectionsB = circuit != null && resistor.TerminalB != null
                     ? circuit.GetConnectionCount(resistor.TerminalB) : 0;
 
-                float volts = IsFinite(resistor.Voltage) ? resistor.Voltage : 0f;
-                float amps = IsFinite(resistor.Current) ? resistor.Current : 0f;
-                float watts = IsFinite(resistor.Power) ? resistor.Power : 0f;
-                float ohms = resistor.ResistanceOhms;
-
+                amps = IsFinite(resistor.Current) ? Mathf.Abs(resistor.Current) : 0f;
+                ohms = resistor.ResistanceOhms;
                 SparkResistorBurn burn = resistor.GetComponent<SparkResistorBurn>();
                 if (burn != null && burn.IsFailed)
                 {
                     stage = ElectricalStage.Burned;
-                    explanation = $"The {ohms:0.##} ohm resistor has burned out. Disconnect power and replace it before continuing.";
                 }
                 else if (connectionsA == 0 && connectionsB == 0)
                 {
                     stage = ElectricalStage.PlacedUnwired;
-                    explanation = $"{ohms:0.##} ohm resistor installed. Neither terminal has a wire. Connect both terminals into the circuit.";
                 }
                 else if (connectionsA == 0 || connectionsB == 0)
                 {
                     stage = ElectricalStage.PartiallyWired;
-                    explanation = $"{ohms:0.##} ohm resistor installed. Only one side is wired. Complete the path through its other terminal.";
                 }
-                else if (Mathf.Abs(amps) >= meaningfulCurrentAmps &&
+                else if (amps >= meaningfulCurrentAmps &&
                     (!requireClosedReturnForConducting || levelManager.ClosedReturn))
                 {
                     stage = ElectricalStage.Conducting;
-                    explanation = $"{ohms:0.##} ohm resistor conducting: {volts:0.###} volts, {Mathf.Abs(amps):0.####} amps, {Mathf.Max(0f, watts):0.####} watts. The resistor limits current and dissipates electrical energy as heat.";
+                    volts = IsFinite(resistor.Voltage) ? resistor.Voltage : 0f;
+                    watts = IsFinite(resistor.Power) ? Mathf.Max(0f, resistor.Power) : 0f;
                 }
                 else
                 {
                     stage = ElectricalStage.WiredNoCurrent;
-                    explanation = $"{ohms:0.##} ohm resistor has wires on both terminals, but the solver reports {Mathf.Abs(amps):0.####} amps. Check the source, switch, and return path. Two connected wires alone do not guarantee a closed circuit.";
                 }
             }
 
             bool stageChanged = !hasSnapshot || stage != CurrentStage;
+            if (stage != ElectricalStage.Conducting && stage != ElectricalStage.WiredNoCurrent) amps = 0f;
+            var reading = (volts, amps, watts, ohms, occupied: occupant != null);
+            if (!stageChanged && reading.Equals(lastReading)) return;
+            lastReading = reading;
+            string explanation = stage switch
+            {
+                ElectricalStage.Empty => reading.occupied
+                    ? "This workstation contains a different type of component."
+                    : "Choose a resistor from the shelf and place it in the workstation.",
+                ElectricalStage.Burned =>
+                    $"The {ohms:0.##} ohm resistor has burned out. Disconnect power and replace it before continuing.",
+                ElectricalStage.PlacedUnwired =>
+                    $"{ohms:0.##} ohm resistor installed. Neither terminal has a wire. Connect both terminals into the circuit.",
+                ElectricalStage.PartiallyWired =>
+                    $"{ohms:0.##} ohm resistor installed. Only one side is wired. Complete the path through its other terminal.",
+                ElectricalStage.Conducting =>
+                    $"{ohms:0.##} ohm resistor conducting: {volts:0.###} volts, {amps:0.####} amps, {watts:0.####} watts. The resistor limits current and dissipates electrical energy as heat.",
+                ElectricalStage.WiredNoCurrent =>
+                    $"{ohms:0.##} ohm resistor has wires on both terminals, but the solver reports {amps:0.####} amps. Check the source, switch, and return path. Two connected wires alone do not guarantee a closed circuit.",
+                _ => "The active level's resistor workstation is not available yet."
+            };
             bool changed = stageChanged || explanation != CurrentExplanation;
             CurrentStage = stage;
             CurrentExplanation = explanation;

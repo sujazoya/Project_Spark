@@ -7,6 +7,8 @@ using System.Threading.Tasks;
 using AAAUI.VFX;
 using ProjectSpark.Gameplay;
 using ProjectSpark.Gameplay.AxisForge;
+using ProjectSpark.SparkV5.Pro;
+using ProjectSpark.UnifiedEngineering;
 using SparkLevel120Process = ProjectSpark.Gameplay.AxisForge.SparkLevel120Process;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -33,6 +35,63 @@ namespace ProjectSpark.EditorTools.AxisForge
 
         [MenuItem("Tools/Project Spark/Levels/120/Run Gameplay Acceptance")]
         public static void RequestRun() => File.WriteAllText(Request, "");
+
+        public static void VerifyPresentationInBatch()
+        {
+            Directory.CreateDirectory("Logs");
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            using var report = File.CreateText("Logs/Level120PresentationEditMode.txt");
+            void Assert(bool condition, string label)
+            {
+                if (!condition) throw new InvalidOperationException(label);
+                report.WriteLine("PASS " + label);
+            }
+            void Invoke(object component, string method) =>
+                component.GetType().GetMethod(method, System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic).Invoke(component, null);
+
+            var pose = new GameObject("Pose fixture", typeof(RectTransform), typeof(CanvasRenderer))
+                .AddComponent<SparkLevel120PosePlot>();
+            int rebuilds = 0;
+            pose.RegisterDirtyVerticesCallback(() => rebuilds++);
+            var tip = new Pose(new Vector3(.7f, .3f, .15f), Quaternion.identity);
+            var target = new Vector3(.7f, .35f, .15f);
+            var start = new SparkLevel120Robot.Geometry(Vector3.up * .2f, Vector3.up * .3f, Vector3.right * .6f, tip);
+            pose.Present(start, target, true);
+            int firstRebuild = rebuilds;
+            pose.Present(start, target, true);
+            Assert(firstRebuild == 1 && rebuilds == firstRebuild, "Identical pose avoids a redundant mesh rebuild");
+            var bend = new SparkLevel120Robot.Geometry(start.Shoulder, start.Elbow + Vector3.right * .2f, start.Wrist, tip);
+            pose.Present(bend, target, true);
+            Assert(rebuilds == firstRebuild + 1, "Elbow movement redraws the plot while the tool tip holds position");
+
+            var menus = new GameObject("Board menu fixture");
+            menus.AddComponent<SparkEngineeringControlHub>();
+            menus.AddComponent<SparkEngineeringMissionAdvisor>();
+            var engineering = menus.AddComponent<SparkEngineeringControlPanel>();
+            var mission = menus.AddComponent<SparkEngineeringMissionAdvisorPanel>();
+            var status = menus.AddComponent<SparkUnifiedEngineeringCoordinator>();
+            Invoke(engineering, "Awake");
+            Invoke(mission, "Awake");
+            Invoke(engineering, "Build");
+            Invoke(mission, "Build");
+            engineering.SetExpanded(true);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SparkLevel120Builder.Prefab);
+            var process = ((GameObject)PrefabUtility.InstantiatePrefab(prefab)).GetComponent<SparkLevel120Process>();
+            Invoke(process, "BuildControls");
+            var console = process.transform.Find("RAX-28 service console/Axis Forge workspace").gameObject;
+            Assert(console.activeInHierarchy && !engineering.IsExpanded && !mission.IsExpanded && status.BoardWorkspaceActive,
+                "Axis Forge opens on its own console and claims the shared status area");
+            engineering.SetExpanded(true);
+            Assert(!console.activeInHierarchy && !mission.IsExpanded, "Opening Auto Draw releases the board's UI hierarchy");
+            mission.SetExpanded(true);
+            Assert(!console.activeInHierarchy && !engineering.IsExpanded, "Opening Mission closes Auto Draw");
+            mission.SetExpanded(false);
+            Assert(console.activeInHierarchy, "Closing Mission restores the board's UI hierarchy");
+            Invoke(process, "ReleaseBoardConsole");
+            Assert(!status.BoardWorkspaceActive && !console.activeInHierarchy && engineering.IsExpanded,
+                "Leaving Axis Forge restores the prior Auto Draw state and releases the shared status area");
+        }
 
         private static void Poll()
         {

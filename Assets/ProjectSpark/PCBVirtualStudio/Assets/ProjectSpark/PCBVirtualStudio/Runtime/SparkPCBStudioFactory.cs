@@ -109,7 +109,7 @@ namespace ProjectSpark.PCBVirtualStudio
 
         private static void EnsureEventSystem()
         {
-            if (UnityEngine.Object.FindObjectOfType<EventSystem>() != null) return;
+            if (UnityEngine.Object.FindFirstObjectByType<EventSystem>(FindObjectsInactive.Exclude) != null) return;
             var obj = new GameObject("PCB_UI_EventSystem", typeof(EventSystem));
             Type newModuleType = Type.GetType("UnityEngine.InputSystem.UI.InputSystemUIInputModule, Unity.InputSystem");
             if (newModuleType != null && typeof(BaseInputModule).IsAssignableFrom(newModuleType))

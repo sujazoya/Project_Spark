@@ -46,7 +46,7 @@ namespace ProjectSpark.Gameplay
             negativeTerminal = negative;
         }
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             capacitanceFarads = Mathf.Max(
                 0.000000001f,

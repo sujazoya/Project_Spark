@@ -335,7 +335,7 @@ namespace ProjectSpark.Gameplay
 
         #region Validation
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             resistance =
                 Mathf.Max(

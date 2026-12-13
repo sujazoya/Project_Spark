@@ -27,6 +27,7 @@ namespace ProjectSpark.UnifiedEngineering
         private string message = "Not initialized";
         private string statusHeading = "SPARK UNIFIED ENGINEERING  |  Inactive";
         private string diagnosticText;
+        public bool BoardWorkspaceActive { get; set; }
         private (bool hasExecutive, SparkEngineeringControlHub.ExecutionPhase? phase, bool hasAdvanced,
             bool hasFactory, SparkAdaptiveBodyOrchestrator.State? bodyState, bool exam) diagnosticState;
 
@@ -115,7 +116,7 @@ namespace ProjectSpark.UnifiedEngineering
 
         private void OnGUI()
         {
-            if (!showRuntimeDiagnostics) return;
+            if (!showRuntimeDiagnostics || BoardWorkspaceActive) return;
             GUILayout.BeginArea(new Rect(15, Screen.height - 130, Mathf.Min(570, Screen.width - 30), 115), GUI.skin.box);
             GUILayout.Label(statusHeading);
             GUILayout.Label(message);

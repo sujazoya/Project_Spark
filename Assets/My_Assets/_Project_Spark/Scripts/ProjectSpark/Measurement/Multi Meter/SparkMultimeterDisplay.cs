@@ -36,7 +36,7 @@ namespace ProjectSpark.Measurement
         [Header("Animation")]
 
         [SerializeField]
-        private SparkMultimeterAnimation animation;
+        private new SparkMultimeterAnimation animation;
 
 
         private void Awake()

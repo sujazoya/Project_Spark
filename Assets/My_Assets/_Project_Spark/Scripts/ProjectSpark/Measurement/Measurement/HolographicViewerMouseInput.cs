@@ -60,6 +60,7 @@ namespace ProjectSpark.HolographicViewer
         private bool panning;
         private bool componentRotating;
         private bool waitForWirePointerRelease;
+        private bool waitForValidPointerRelease;
 
         private Vector2 rotationStartPosition;
         private Vector2 lastPanPosition;
@@ -101,6 +102,23 @@ namespace ProjectSpark.HolographicViewer
                 return;
             }
 
+#if ENABLE_INPUT_SYSTEM
+            var mouse = Mouse.current;
+            if (mouse == null || !IsFinite(mouse.position.ReadValue()))
+            {
+                StopComponentRotation(true);
+                StopScreenManipulation();
+                waitForValidPointerRelease = true;
+                return;
+            }
+            if (waitForValidPointerRelease)
+            {
+                if (mouse.leftButton.isPressed || mouse.middleButton.isPressed)
+                    return;
+                waitForValidPointerRelease = false;
+                return;
+            }
+#endif
             HandleZoom();
 
             /*
@@ -391,6 +409,13 @@ private bool TryBeginComponentRotation(Vector2 pointer)
                 pointer -
                 rotationStartPosition;
 
+            if (!IsFinite(delta) || objectController == null)
+            {
+                StopRotation();
+                waitForValidPointerRelease = true;
+                return;
+            }
+
             if (delta.sqrMagnitude <
                 rotationDeadZone *
                 rotationDeadZone)
@@ -449,8 +474,15 @@ private bool TryBeginComponentRotation(Vector2 pointer)
 
             Vector2 delta = pointer - lastPanPosition;
             lastPanPosition = pointer;
+            Vector2 movement = -delta * panSensitivity;
+            if (!IsFinite(movement))
+            {
+                panning = false;
+                waitForValidPointerRelease = true;
+                return;
+            }
             if (delta != Vector2.zero)
-                viewerCamera.Pan(-delta * panSensitivity);
+                viewerCamera.Pan(movement);
 #endif
         }
 
@@ -474,6 +506,9 @@ private bool TryBeginComponentRotation(Vector2 pointer)
 
             Vector2 scroll =
                 Mouse.current.scroll.ReadValue();
+
+            if (!IsFinite(scroll))
+                return;
 
             if (Mathf.Approximately(
                     scroll.y,
@@ -614,10 +649,16 @@ private bool TryBeginComponentRotation(Vector2 pointer)
         // DISABLE
         // ============================================================
 
+        private static bool IsFinite(Vector2 value) =>
+            !float.IsNaN(value.x) && !float.IsInfinity(value.x) &&
+            !float.IsNaN(value.y) && !float.IsInfinity(value.y);
+
         private void OnApplicationFocus(bool hasFocus)
         {
             if (hasFocus)
                 return;
+
+            waitForValidPointerRelease = true;
 
             StopComponentRotation(true);
             StopScreenManipulation();

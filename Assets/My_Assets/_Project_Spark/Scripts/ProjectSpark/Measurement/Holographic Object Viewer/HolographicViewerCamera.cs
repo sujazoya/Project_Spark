@@ -29,6 +29,12 @@ namespace ProjectSpark.HolographicViewer
 
         private Vector3 targetOffset;
 
+        private static bool IsFinite(float value) =>
+            !float.IsNaN(value) && !float.IsInfinity(value);
+
+        private static bool IsFinite(Vector3 value) =>
+            IsFinite(value.x) && IsFinite(value.y) && IsFinite(value.z);
+
         private void Awake()
         {
             targetDistance =
@@ -70,17 +76,18 @@ namespace ProjectSpark.HolographicViewer
             Vector3 center =
                 target.position + targetOffset;
 
-            transform.position =
-                center -
-                transform.forward *
-                currentDistance;
+            Vector3 nextPosition = center - transform.forward * currentDistance;
+            if (IsFinite(nextPosition))
+                transform.position = nextPosition;
         }
 
         public void Zoom(float wheelDelta)
         {
             if (!isActiveAndEnabled) return;
-            targetDistance -=
-                wheelDelta * wheelZoomSpeed;
+            if (!IsFinite(wheelDelta) || !IsFinite(wheelZoomSpeed)) return;
+            float nextDistance = targetDistance - wheelDelta * wheelZoomSpeed;
+            if (!IsFinite(nextDistance)) return;
+            targetDistance = nextDistance;
 
             targetDistance =
                 Mathf.Clamp(
@@ -129,9 +136,13 @@ namespace ProjectSpark.HolographicViewer
         public void Pan(Vector2 delta)
         {
             if (!isActiveAndEnabled) return;
+            if (!IsFinite(delta.x) || !IsFinite(delta.y) || !IsFinite(panLimit)) return;
             Vector3 movement = transform.right * delta.x + transform.up * delta.y;
-            targetOffset = defaultOffset + Vector3.ClampMagnitude(
-                targetOffset - defaultOffset + movement, Mathf.Max(0f, panLimit));
+            Vector3 candidate = targetOffset - defaultOffset + movement;
+            if (!IsFinite(candidate) || !IsFinite(candidate.sqrMagnitude)) return;
+            Vector3 nextOffset = defaultOffset + Vector3.ClampMagnitude(
+                candidate, Mathf.Max(0f, panLimit));
+            if (IsFinite(nextOffset)) targetOffset = nextOffset;
         }
 
         public void ResetView()

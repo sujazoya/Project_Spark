@@ -1,0 +1,218 @@
+{
+    "schema": "spark.final.local.v1012",
+    "authority": "EDITOR_READ_ONLY_LOCAL_EVIDENCE",
+    "production": "BLOCKED",
+    "release": "NOT_CERTIFIED",
+    "generatedUtc": "2026-12-11T05:59:29.3000341Z",
+    "status": "LOCAL_EVIDENCE_PASS_WITH_RELEASE_BLOCKERS",
+    "sourceTotal": 30,
+    "sourceMatched": 30,
+    "policyCategories": 15,
+    "policyPassedCategories": 15,
+    "reportedChecks": 374,
+    "reportedPassed": 374,
+    "localChecks": 12,
+    "localPassed": 12,
+    "checks": [
+        {
+            "name": "Expected Editor and Android package",
+            "status": "PASS",
+            "detail": "6000.3.19f1 / Android / com.sarabix.spark"
+        },
+        {
+            "name": "No current compilation failure",
+            "status": "PASS",
+            "detail": "Does not certify Console or player runtime"
+        },
+        {
+            "name": "Guardian gates closed",
+            "status": "PASS",
+            "detail": "Production remains blocked"
+        },
+        {
+            "name": "Protected source fingerprints",
+            "status": "PASS",
+            "detail": "30 / 30 reviewed sources; not full project coverage"
+        },
+        {
+            "name": "Latest policy evidence",
+            "status": "PASS",
+            "detail": "15 / 15 categories; reported historical results, not fresh execution"
+        },
+        {
+            "name": "Latest queue report is valid",
+            "status": "PASS",
+            "detail": "QueueEvidence_20261210_213426_226_d6ea7431.json"
+        },
+        {
+            "name": "Queue creation and duplicate pair",
+            "status": "PASS",
+            "detail": "QueueEvidence_20261210_213335_320_9eb841b6.json"
+        },
+        {
+            "name": "Queued CSV SHA-256",
+            "status": "PASS",
+            "detail": "61d6dccc831b261b69b46ae992f1863057df2c90e8f9ee43e865ea73d3fb42b5"
+        },
+        {
+            "name": "Latest Master snapshot contract",
+            "status": "PASS",
+            "detail": "Validated using existing Sheets projection; not a live read"
+        },
+        {
+            "name": "Historical native gameplay observation",
+            "status": "PASS",
+            "detail": "MasterEvidence_20261210_211331_267_29ff1a3f.json"
+        },
+        {
+            "name": "Historical safe sandbox observation",
+            "status": "PASS",
+            "detail": "MasterEvidence_20261210_212153_006_71b8c321.json"
+        },
+        {
+            "name": "CSV exactly matches original snapshot projection",
+            "status": "PASS",
+            "detail": "MasterEvidence_20261210_212153_006_71b8c321.json"
+        }
+    ],
+    "policies": [
+        {
+            "module": "Identity policy",
+            "file": "PolicyTests_20261210_112149_909_26637415.json",
+            "sha256": "6fcd9c590163d6aa755ffeaa74762caf251bb7126774249d57af710cb0e8e884",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 24,
+            "passed": 24
+        },
+        {
+            "module": "Progression policy",
+            "file": "PolicyTests_20261210_100453_921_34d518e0.json",
+            "sha256": "0174a011f2040b77d03eb90fdedd418faca0828bb24f3e771649bdcb3c62aa86",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 34,
+            "passed": 34
+        },
+        {
+            "module": "Vault policy",
+            "file": "PolicyTests_20261210_111613_278_517aeacc.json",
+            "sha256": "fb9b32742a463a47e405eeb6350ea62a56fffe3c4f0db362b5ae6ed4b95457cf",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 45,
+            "passed": 45
+        },
+        {
+            "module": "Guardian policy",
+            "file": "PolicyTests_20261210_134208_074_67c2d1a8.json",
+            "sha256": "7cbc743c2963fa5e78c0a2e64e8a00a5e57d08e0a3c94983faa0f17e76b350e7",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 32,
+            "passed": 32
+        },
+        {
+            "module": "Commerce policy",
+            "file": "PolicyTests_20261210_154534_849_5328ab69.json",
+            "sha256": "a7b7176cdeb9aaa33bdd6d4a75fa865937a2b70749e428db3be8ec7f9bb3f48f",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 33,
+            "passed": 33
+        },
+        {
+            "module": "Advertising policy",
+            "file": "PolicyTests_20261210_171941_512_b1eeb004.json",
+            "sha256": "0f025355268c8eaeacbe3aed1cc4bebe02f72e5a247ecf27582eee929324d145",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 43,
+            "passed": 43
+        },
+        {
+            "module": "Health environment",
+            "file": "HealthAudit_20261210_173355_458_04daace4.json",
+            "sha256": "ed1bb5386aee2b80705b09ba0b33ef59f9b0ce5c2f8b521712540d4b85082277",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 12,
+            "passed": 12
+        },
+        {
+            "module": "Health policy",
+            "file": "PolicyTests_20261210_173355_460_26f3d3c8.json",
+            "sha256": "8ec4cd2ee59af7ac5a5e990204bd8eb821ab97aa792dc314561cc36cfd27c629",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 26,
+            "passed": 26
+        },
+        {
+            "module": "Native health policy",
+            "file": "PolicyTests_20261210_195743_147_ede2c764.json",
+            "sha256": "b316a975c464ac6f9dccb78a4564fe23edc00918f0c4d9add679025e1a6cc611",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 15,
+            "passed": 15
+        },
+        {
+            "module": "Remote environment",
+            "file": "RemoteAudit_20261210_201315_076_51720f2f.json",
+            "sha256": "a7a1cebd4d8252e6ebb1e9a70fb1c89a050b7cfa881746d75832bd4287a26ea8",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 9,
+            "passed": 9
+        },
+        {
+            "module": "Remote policy",
+            "file": "PolicyTests_20261210_201431_161_a243a1f8.json",
+            "sha256": "a0a51f153cc25150d37aba6d2fe97037dd58d783042da239dbbe4639a7acc488",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 28,
+            "passed": 28
+        },
+        {
+            "module": "RSA regression",
+            "file": "PolicyTests_20261210_211734_432_4b2444c0.json",
+            "sha256": "d0d81e00ce74d69d39e242281a8bd7c3ef0b93d5dfc382813b6472ddb4a3e37d",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 20,
+            "passed": 20
+        },
+        {
+            "module": "Revision ledger",
+            "file": "LedgerTests_20261210_210041_900_90c9a3a5.json",
+            "sha256": "2f74559f2aea686d2917d9d779a6603acd41e122cf827f54d9d4b17c5e178a3f",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 12,
+            "passed": 12
+        },
+        {
+            "module": "Master Handler policy",
+            "file": "MasterTests_20261210_211110_808_a3484780.json",
+            "sha256": "558a08b4a50f8226e8a9530facdf7511e156bca8edc6022c504a9379396e9a1e",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 20,
+            "passed": 20
+        },
+        {
+            "module": "Sheets export policy",
+            "file": "SheetsTests_20261210_213230_034_9840d0da.json",
+            "sha256": "1e35adfe6b2179e8ac982fe57b1072a5031bc147430e182e4ae1b8a13438d3a3",
+            "status": "REPORTED_LOCAL_PASS",
+            "total": 21,
+            "passed": 21
+        }
+    ],
+    "releaseBlockers": [
+        "Live identity, cloud save, Play Games, integrity and commerce providers not end-to-end certified",
+        "Consent-controlled live ads, analytics and crash delivery not certified",
+        "Firebase Remote Config fetching and trusted signing key provisioning not certified",
+        "Live signed activation and hostile-storage rollback resistance not certified",
+        "Authenticated remote administration not implemented",
+        "Actual authorized Google Sheets import and automated synchronization not certified",
+        "Native health reset/failure coverage, completion rejection diagnostics and CPU/thermal monitoring remain open",
+        "Previous Unity Console error requires inspection; full runtime log review not performed",
+        "Android player build, device tests, performance and release certification not performed"
+    ],
+    "gameplayFile": "MasterEvidence_20261210_211331_267_29ff1a3f.json",
+    "serviceFile": "MasterEvidence_20261210_212153_006_71b8c321.json",
+    "queueBatch": "b_a6c75c3a40b4070edbc0bb74561e8293b728aaeeaccce196a9bbbcdff9c4d70d",
+    "queueSha256": "61d6dccc831b261b69b46ae992f1863057df2c90e8f9ee43e865ea73d3fb42b5",
+    "queueSnapshotFile": "MasterEvidence_20261210_212153_006_71b8c321.json",
+    "queueCreatedFile": "QueueEvidence_20261210_213335_320_9eb841b6.json",
+    "queueDuplicateFile": "QueueEvidence_20261210_213426_226_d6ea7431.json"
+}

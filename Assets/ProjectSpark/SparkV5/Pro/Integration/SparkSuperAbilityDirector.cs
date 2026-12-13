@@ -146,15 +146,27 @@ namespace ProjectSpark.SparkV5.Pro
             if (!context.Manager.HasCurrentElectricalEvaluation)
                 return "Level " + context.Definition.LevelNumber + " | " + context.Definition.TargetCount +
                     " authored objectives await a current official evaluation.";
-            int passed=0,pendingCount=0,unknown=0; string next="None";
+            int passed = context.Manager.SatisfiedTargetCount;
+            int diagnosticPasses = 0;
+            int unknown = 0;
+            string next = null;
             foreach(var objective in context.Definition.Targets){
                 if(objective==null)continue;
                 bool? state=context.Status(objective);
-                if(state==true)passed++;
-                else if(state==false){pendingCount++;if(next=="None")next=SparkAILevelContext.TargetName(objective);}
+                if(state==true)diagnosticPasses++;
+                else if(state==false)next ??= SparkAILevelContext.TargetName(objective);
                 else unknown++;
             }
-            return "Level "+context.Definition.LevelNumber+" | evaluator passed "+passed+", pending "+pendingCount+", unverified "+unknown+" | next pending: "+next+". Evaluator status only; not a new measurement.";
+            // Diagnostic component checks can succeed before the evaluator reaches its target pass.
+            if (!context.Manager.HasValidPowerSource || diagnosticPasses != passed)
+            {
+                next = context.Manager.LastEvaluationMessage;
+                unknown = 0;
+            }
+            int pendingCount = Mathf.Max(0, context.Manager.ActiveTargetCount - passed - unknown);
+            return $"Level {context.Definition.LevelNumber} | evaluator passed {passed}, pending {pendingCount}, " +
+                $"unverified {unknown} | next pending: {(string.IsNullOrWhiteSpace(next) ? "None" : next.TrimEnd('.'))}. " +
+                "Official evaluator status.";
         }
         string Plan(Transform target) {
             if(!target)return "Select an active level object.";
@@ -677,7 +689,7 @@ namespace ProjectSpark.SparkV5.Pro
         void GenesisWorldText(Transform root,Vector3 pos,string value,float size){
             if(!TMPro.TMP_Settings.defaultFontAsset)return;
             var go=new GameObject("GENESIS annotation",typeof(RectTransform));go.layer=2;go.transform.SetParent(root,false);go.transform.localPosition=pos;
-            var text=go.AddComponent<TMPro.TextMeshPro>();text.text=value;text.fontSize=size;text.color=new Color(.67f,.95f,1f);text.alignment=TMPro.TextAlignmentOptions.Center;text.enableWordWrapping=false;text.richText=false;text.rectTransform.sizeDelta=new Vector2(4.0f,.5f);
+            var text=go.AddComponent<TMPro.TextMeshPro>();text.text=value;text.fontSize=size;text.color=new Color(.67f,.95f,1f);text.alignment=TMPro.TextAlignmentOptions.Center;text.textWrappingMode = TMPro.TextWrappingModes.NoWrap;text.richText=false;text.rectTransform.sizeDelta=new Vector2(4.0f,.5f);
         }
         void GenesisWorldCard(Transform root,GenesisNetwork model,GenesisNetwork.Result result,List<GenesisPulse> pulses){
             var p=model.Parameters;bool bridge=model.Kind=="bridge",parallel=model.Kind=="parallel";

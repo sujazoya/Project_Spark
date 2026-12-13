@@ -1,0 +1,36 @@
+{
+  "dateIst": "2026-12-13",
+  "applicationId": "477003972291",
+  "productionPackage": "com.sarabix.spark",
+  "productionFirebase": "project-spark-e2eec",
+  "stagingPackage": "com.sarabix.spark.staging",
+  "stagingFirebase": "project-spark-v13-staging",
+  "checks": [
+    {
+      "name": "Console Android draft credential and OAuth consent screen",
+      "status": "PASS"
+    },
+    {
+      "name": "Production Unity app ID and Android manifest binding",
+      "status": "PASS"
+    },
+    {
+      "name": "Matched Play App Signing certificate to OAuth SHA-1",
+      "status": "BLOCKED",
+      "detail": "Exact certificate match not available from the inspected credential page."
+    },
+    {
+      "name": "Linked Game server web OAuth credential",
+      "status": "BLOCKED",
+      "detail": "Console game-server section has no credentials."
+    },
+    {
+      "name": "Staging Android and separate certificate",
+      "status": "BLOCKED"
+    },
+    {
+      "name": "Automatic authentication, manual retry, cancellation and account switching on Android",
+      "status": "NOT TESTED"
+    }
+  ]
+}

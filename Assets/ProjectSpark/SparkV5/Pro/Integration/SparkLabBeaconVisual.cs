@@ -66,7 +66,7 @@ namespace ProjectSpark.SparkV5.Pro
             label.fontSize = 2.1f;
             label.alignment = TextAlignmentOptions.Center;
             label.color = new Color(.64f, 1f, 1f, 1f);
-            label.enableWordWrapping = false;
+            label.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
             label.transform.localScale = Vector3.one * .065f;
             label.gameObject.SetActive(false);
             return true;

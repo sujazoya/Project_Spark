@@ -166,7 +166,7 @@ namespace ProjectSpark.EditorTools
             rt.anchoredPosition=new Vector2(x,-y);rt.sizeDelta=new Vector2(w,h);
             var t=rt.gameObject.AddComponent<TextMeshProUGUI>();
             t.font=font;t.text=content;t.fontSize=size;t.color=color;t.fontStyle=FontStyles.Bold;
-            t.enableWordWrapping=false;t.overflowMode=TextOverflowModes.Ellipsis;t.raycastTarget=false;
+            t.textWrappingMode = TMPro.TextWrappingModes.NoWrap;t.overflowMode=TextOverflowModes.Ellipsis;t.raycastTarget=false;
             return t;
         }
         private static Color C(string hex) { ColorUtility.TryParseHtmlString("#"+hex,out Color c);return c; }

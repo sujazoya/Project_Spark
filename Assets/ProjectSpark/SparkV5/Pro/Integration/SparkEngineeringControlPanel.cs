@@ -26,13 +26,39 @@ namespace ProjectSpark.SparkV5.Pro
         private Button autoButton;
         private Button hideButton;
         private RectTransform screenArea;
+        private RectTransform workspaceTab, workspacePanel;
         private Rect lastSafeArea;
         private Vector2Int lastScreenSize;
         private readonly Color textColor = new Color(.85f, .95f, 1f, 1f);
         private readonly Color mutedColor = new Color(.53f, .70f, .80f, 1f);
         private readonly Color accentColor = new Color(.02f, .74f, .94f, 1f);
         private readonly Color panelColor = new Color(.025f, .065f, .10f, .96f);
-        private bool expanded;
+        private bool expanded, boardWorkspace, expandedBeforeBoard;
+        public bool IsExpanded => expanded;
+        public event Action<bool> VisibilityChanged;
+
+        public void SetExpanded(bool value)
+        {
+            if (expanded == value) return;
+            expanded = value;
+            if (panelObject) panelObject.SetActive(value);
+            VisibilityChanged?.Invoke(value);
+        }
+
+        public void SetBoardWorkspace(bool enabled)
+        {
+            if (boardWorkspace == enabled) return;
+            boardWorkspace = enabled;
+            if (enabled) expandedBeforeBoard = expanded;
+            ApplyWorkspacePosition();
+            SetExpanded(!enabled && expandedBeforeBoard);
+        }
+
+        private void ApplyWorkspacePosition()
+        {
+            if (workspaceTab) workspaceTab.anchoredPosition = new Vector2(16, boardWorkspace ? -60 : -125);
+            if (workspacePanel) workspacePanel.anchoredPosition = new Vector2(16, boardWorkspace ? -102 : -167);
+        }
 
         private void Awake()
         {
@@ -91,7 +117,7 @@ namespace ProjectSpark.SparkV5.Pro
             t.color = color;
             t.fontStyle = style;
             t.alignment = TextAlignmentOptions.TopLeft;
-            t.enableWordWrapping = true;
+            t.textWrappingMode = TMPro.TextWrappingModes.Normal;
             t.raycastTarget = false;
             return t;
         }
@@ -142,23 +168,19 @@ namespace ProjectSpark.SparkV5.Pro
             ApplySafeArea();
 
             GameObject toggle = UI("SparkEngineering_Toggle");
-            Rect(toggle, screenArea, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1),
+            workspaceTab = Rect(toggle, screenArea, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1),
                 new Vector2(16, -125), new Vector2(178, 36));
             Image toggleImage = toggle.AddComponent<Image>();
             toggleImage.color = new Color(.07f, .25f, .32f, .97f);
             Button tb = toggle.AddComponent<Button>();
             tb.targetGraphic = toggleImage;
-            tb.onClick.AddListener(() =>
-            {
-                expanded = !expanded;
-                if (panelObject) panelObject.SetActive(expanded);
-            });
+            tb.onClick.AddListener(() => SetExpanded(!expanded));
             var label = Label(toggle.transform, "Label", "SPARK AI  •  MODES", 15f,
                 new Vector2(8, -7), new Vector2(164, 25), textColor, FontStyles.Bold);
             label.alignment = TextAlignmentOptions.Center;
 
             panelObject = UI("SparkEngineering_ControlPanel");
-            Rect(panelObject, screenArea, new Vector2(0, 1), new Vector2(0, 1),
+            workspacePanel = Rect(panelObject, screenArea, new Vector2(0, 1), new Vector2(0, 1),
                 new Vector2(0, 1), new Vector2(16, -167), new Vector2(404, 455));
             Image panelBackground = panelObject.AddComponent<Image>();
             panelBackground.color = panelColor;
@@ -196,6 +218,7 @@ namespace ProjectSpark.SparkV5.Pro
                 new Vector2(15, -345), new Vector2(375, 18), accentColor);
             logText = Label(panelObject.transform, "ActionLog", "No actions yet", 12f,
                 new Vector2(15, -371), new Vector2(374, 76), mutedColor);
+            ApplyWorkspacePosition();
             panelObject.SetActive(expanded);
             EnsureEventSystem();
         }

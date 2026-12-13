@@ -75,7 +75,7 @@ namespace ProjectSpark.Gameplay
             return IsForwardConducting;
         }
 
-        private void OnValidate()
+        private new void OnValidate()
         {
             forwardVoltage =
                 Mathf.Max(

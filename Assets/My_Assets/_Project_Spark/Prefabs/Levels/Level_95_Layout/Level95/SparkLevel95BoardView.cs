@@ -20,7 +20,7 @@ namespace ProjectSpark.Gameplay
             "L95_MicroscopeFocusLens", "L95_PartsAndReworkTray", "L95_Protected5VBenchSupply",
             "L95_PrecisionDigitalMultimeter", "L95_FourChannelOscilloscope", "L95_DigitalLogicAnalyzer"
         };
-        private Camera camera;
+        private new Camera camera;
         private Transform room;
         private readonly System.Collections.Generic.Dictionary<Renderer,bool> covered=new();
         private Vector3 originalPosition;

@@ -12,7 +12,7 @@ namespace ProjectSpark.Gameplay
     {
         private Transform arena;
         private float frameScale=1f;
-        private Camera camera;
+        private new Camera camera;
         private Transform room;
         private readonly System.Collections.Generic.Dictionary<Renderer,bool> covered=new();
         private Vector3 originalPosition;

@@ -387,10 +387,11 @@ namespace ProjectSpark.HolographicViewer
             Vector2 mousePosition =
                 Mouse.current.position.ReadValue();
 
-            Ray ray =
-                viewerCamera.ScreenPointToRay(
-                    mousePosition
-                );
+            if (float.IsNaN(mousePosition.x) || float.IsInfinity(mousePosition.x) ||
+                float.IsNaN(mousePosition.y) || float.IsInfinity(mousePosition.y) ||
+                !global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryCreate(
+                    viewerCamera, mousePosition, out Ray ray))
+                return;
 
             if (!Physics.Raycast(
                     ray,

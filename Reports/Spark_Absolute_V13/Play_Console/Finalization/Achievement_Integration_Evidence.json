@@ -1,0 +1,35 @@
+{
+  "eligibleCampaignLevels": 130,
+  "milestones": [
+    1,
+    5,
+    10,
+    25,
+    50,
+    75,
+    100,
+    130
+  ],
+  "exactConsoleIds": 138,
+  "motherboardMaster": "BLOCKED independent Level 120 certification",
+  "checks": [
+    {
+      "name": "Archive, CSV and official XML title-to-ID cross-check",
+      "status": "PASS"
+    },
+    {
+      "name": "Signed receipt ownership, expiry and idempotence offline fixtures",
+      "status": "PASS"
+    },
+    {
+      "name": "Evaluator-confirmed account-linked issuer installation",
+      "status": "BLOCKED",
+      "detail": "Native V103 evaluator records apply to local guest progress. Backend helper lacks a deployed authority for account-bound attempts."
+    },
+    {
+      "name": "Staging receipt replay and native unlockImmediate confirmation",
+      "status": "NOT TESTED",
+      "detail": "Source compiles. Native Play Games delivery needs an authorized staging build and credentials."
+    }
+  ]
+}
