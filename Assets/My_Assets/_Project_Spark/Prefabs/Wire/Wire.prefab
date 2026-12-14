@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 5208545127467516089}
   - component: {fileID: 9140186552639554469}
   - component: {fileID: 4840556070238208242}
+  - component: {fileID: 4840556070238208244}
+  - component: {fileID: 4840556070238208243}
   - component: {fileID: 1304893735042108610}
   m_Layer: 10
   m_Name: Cube
@@ -101,14 +103,54 @@ MonoBehaviour:
   m_GameObject: {fileID: 2839474318749029807}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fa2427893a226b0429f490999143f3e6, type: 3}
+  m_Script: {fileID: 11500000, guid: 762878f80e44dc34aa104297c8035f4a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Electronics.Pin
-  interactionType: 1
-  interactable: 1
-  data: {fileID: 11400000, guid: 1bec97989fdc4ed41b9ccee2c35b5627, type: 2}
-  owner: {fileID: 0}
-  allowMultipleConnections: 0
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.SparkTerminal
+  owner: {fileID: 1175470892254141437}
+  kind: 0
+  polarity: 0
+  acceptsInput: 1
+  providesOutput: 1
+  connectionKind: 0
+  maxConnections: 1
+--- !u!65 &4840556070238208244
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2839474318749029807}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.3, y: 1.2, z: 1.2}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4840556070238208243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2839474318749029807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adaa493952d2a9d44b5b1fd7d0875780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.SparkWireContact
+  wire: {fileID: 1175470892254141437}
+  contactCollider: {fileID: 4840556070238208244}
+  detectionLayers:
+    serializedVersion: 2
+    m_Bits: 32768
 --- !u!135 &1304893735042108610
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -365,12 +407,38 @@ MonoBehaviour:
   m_GameObject: {fileID: 3880858432347686491}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 241f7174825c6ad439b0b008e3ecd152, type: 3}
+  m_Script: {fileID: 11500000, guid: 7877a5a7c1e935640b2d66bdd538250b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Electronics.Wire
-  data: {fileID: 11400000, guid: 318d2cb4b66b45b46bcb1274411ed07a, type: 2}
-  startPin: {fileID: 4840556070238208242}
-  endPin: {fileID: 4552850751631174090}
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.SparkSingleWire
+  objectId: SingleWire
+  displayName: Single Wire
+  interactionsEnabled: 1
+  operationalState: 1
+  componentFamily: Generic
+  electricalModelId: generic
+  electricalEnabled: 1
+  terminalA: {fileID: 4840556070238208242}
+  terminalB: {fileID: 4552850751631174090}
+  maxConnectionsPerTerminal: 1
+  terminalKind: 0
+  wireResistance: 0.001
+  wireRenderers:
+  - {fileID: 4651762864604948069}
+  neutralMaterial: {fileID: 2100000, guid: 35b9aa3fbe6c40d4392d6bd8680baf46, type: 2}
+  positiveVoltageMaterial: {fileID: 2100000, guid: cf6ac813ad15cbc44940831bc4ba936b, type: 2}
+  negativeVoltageMaterial: {fileID: 2100000, guid: 855a3536c4f5f754387a7399449ee056, type: 2}
+  positiveCurrentMaterial: {fileID: 2100000, guid: caea44f0a0f2ac7488cf57ecaaa1bf7a, type: 2}
+  negativeCurrentMaterial: {fileID: 2100000, guid: 14494623cc89b664899eeac35dde166f, type: 2}
+  shortCircuitMaterial: {fileID: 2100000, guid: e84e72ff53e352243aad8e45f8c7719e, type: 2}
+  circuitSystem: {fileID: 0}
+  voltageVisualThreshold: 0.001
+  currentVisualThreshold: 0.001
+  enableFlowShader: 1
+  flowIntensity: 1
+  flowSpeed: 1
+  flowDirectionPositive: 1
+  contactA: {fileID: 4840556070238208243}
+  contactB: {fileID: 4552850751631174091}
 --- !u!1 &6598733959825730826
 GameObject:
   m_ObjectHideFlags: 0
@@ -383,6 +451,8 @@ GameObject:
   - component: {fileID: 9084226274471839007}
   - component: {fileID: 7280197007514058853}
   - component: {fileID: 4552850751631174090}
+  - component: {fileID: 4552850751631174092}
+  - component: {fileID: 4552850751631174091}
   - component: {fileID: 717162132401834313}
   m_Layer: 10
   m_Name: Cube (1)
@@ -472,14 +542,54 @@ MonoBehaviour:
   m_GameObject: {fileID: 6598733959825730826}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fa2427893a226b0429f490999143f3e6, type: 3}
+  m_Script: {fileID: 11500000, guid: 762878f80e44dc34aa104297c8035f4a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Electronics.Pin
-  interactionType: 1
-  interactable: 1
-  data: {fileID: 11400000, guid: 088e504ca4a24aa4db00c26e57a61d8b, type: 2}
-  owner: {fileID: 0}
-  allowMultipleConnections: 0
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.SparkTerminal
+  owner: {fileID: 1175470892254141437}
+  kind: 0
+  polarity: 0
+  acceptsInput: 1
+  providesOutput: 1
+  connectionKind: 0
+  maxConnections: 1
+--- !u!65 &4552850751631174092
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6598733959825730826}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.3, y: 1.2, z: 1.2}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4552850751631174091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6598733959825730826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adaa493952d2a9d44b5b1fd7d0875780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.Gameplay.SparkWireContact
+  wire: {fileID: 1175470892254141437}
+  contactCollider: {fileID: 4552850751631174092}
+  detectionLayers:
+    serializedVersion: 2
+    m_Bits: 32768
 --- !u!135 &717162132401834313
 SphereCollider:
   m_ObjectHideFlags: 0

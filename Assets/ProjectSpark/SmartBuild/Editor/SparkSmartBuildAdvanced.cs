@@ -13,10 +13,12 @@ using UnityEngine.SceneManagement;
 namespace ProjectSpark.SmartBuild
 {
     [Serializable] public sealed class SizeEntry { public string path; public long bytes; }
-    [Serializable] public sealed class TestEvidence { public string fingerprint, utc, session, editSha, playSha; public int editPassed, playPassed; }
+    [Serializable] public sealed class TestEvidence { public string fingerprint, utc, session, editSha, playSha, profile, assemblySha; public int editPassed, playPassed; }
     public static class SmartBuildAdvanced
     {
         public static string EvidencePath => Path.Combine(SmartBuild.OutputRoot, "Certification", "tests.json");
+        internal static string Receipt(string profile) => profile == SmartBuild.Internal.ToString()
+            ? Path.Combine(SmartBuild.OutputRoot, "Certification", "baseline-tests.json") : EvidencePath;
         public static string SessionRoot => Path.Combine(SmartBuild.OutputRoot, "Certification", "Sessions");
         private static string SessionPath(string session)
         {
@@ -36,6 +38,23 @@ namespace ProjectSpark.SmartBuild
         }
         public static void BeginTests() => Batch(() => {
             if (!Enum.TryParse<BuildMode>(Arg("-sparkMode"),true,out var mode) || !Enum.IsDefined(typeof(BuildMode),mode)) throw new ArgumentException("Invalid mode");
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            if (SmartBuild.Busy || SmartBuild.DirtyScenes()) throw new InvalidOperationException("Wait for imports or unsaved scenes.");
+            if (mode == SmartBuild.Internal || mode == BuildMode.ReleaseAAB && Array.IndexOf(Environment.GetCommandLineArgs(), "-sparkCompileReleaseScripts") >= 0)
+            {
+                string output = Path.Combine(SessionPath(Arg("-sparkSession")), "AndroidScripts");
+                if (Directory.Exists(output)) throw new IOException("Use a fresh certification session for Android scripts.");
+                Directory.CreateDirectory(output);
+                var settings = new UnityEditor.Build.Player.ScriptCompilationSettings
+                {
+                    target = BuildTarget.Android, group = BuildTargetGroup.Android,
+                    options = UnityEditor.Build.Player.ScriptCompilationOptions.None
+                };
+                var result = UnityEditor.Build.Player.PlayerBuildInterface.CompilePlayerScripts(settings, output);
+                if (result.assemblies == null || !File.Exists(Path.Combine(output, "Assembly-CSharp.dll")))
+                    throw new InvalidOperationException("Android release script compilation failed. See compiler log.");
+                Debug.Log("[Spark Build] Android release scripts compiled: " + result.assemblies.Count);
+            }
             BeginTestSession(Arg("-sparkSession"), mode);
         });
         public static void BeginTestSession(string session, BuildMode mode)
@@ -44,9 +63,16 @@ namespace ProjectSpark.SmartBuild
             Directory.CreateDirectory(dir);
             var settings = SmartBuild.Load();
             settings.mode = mode;
-            var r = SmartBuild.Preflight(settings, false, false); r.result = r.HasErrors ? "TEST_BASELINE_BLOCKED" : "TEST_BASELINE_READY"; SmartBuild.WriteReport(r);
+            var r = SmartBuild.Preflight(settings, false, false, Path.Combine(dir,"before.sha256"));
+            if (mode == SmartBuild.Internal)
+            {
+                SmartBuild.Revision(out _,out _,Path.Combine(dir,"level1.txt"));
+                SmartBuild.InternalChecks(settings,r,false);
+            }
+            r.result = r.HasErrors ? "TEST_BASELINE_BLOCKED" : "TEST_BASELINE_READY"; SmartBuild.WriteReport(r);
             if (r.HasErrors || string.IsNullOrEmpty(r.fingerprint)) throw new InvalidOperationException("Environment not ready for test certification: " + r.id);
             var path = Path.Combine(dir,"source.txt"); if (File.Exists(path)) throw new IOException("Session already exists.");
+            File.WriteAllText(Path.Combine(dir,"mode.txt"),mode.ToString());
             File.WriteAllText(path,r.fingerprint);
         }
         private static int Passed(string path)
@@ -62,19 +88,52 @@ namespace ProjectSpark.SmartBuild
         public static void FinishTestSession(string session)
         {
             string dir = SessionPath(session);
-            string before = File.ReadAllText(Path.Combine(dir,"source.txt")).Trim(), after = SmartBuild.Fingerprint();
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            var mode = (BuildMode)Enum.Parse(typeof(BuildMode),File.ReadAllText(Path.Combine(dir,"mode.txt")));
+            string before = File.ReadAllText(Path.Combine(dir,"source.txt")).Trim(), after = SmartBuild.Fingerprint(mode,Path.Combine(dir,"after.sha256"));
+            File.WriteAllText(Path.Combine(dir,"final.txt"),after);
+            if (before != after)
+            {
+                var original = File.ReadAllLines(Path.Combine(dir,"before.sha256"));
+                var current = File.ReadAllLines(Path.Combine(dir,"after.sha256"));
+                File.WriteAllLines(Path.Combine(dir,"changes.txt"),original.Except(current).Select(x=>"- "+x).Concat(current.Except(original).Select(x=>"+ "+x)));
+            }
             if (before != after) throw new InvalidOperationException("Project changed during tests. Run a new session.");
             string edit = Path.Combine(dir,"EditMode.xml"), play = Path.Combine(dir,"PlayMode.xml");
             var e = new TestEvidence { session = session, fingerprint = after, utc = DateTime.UtcNow.ToString("o"), editPassed = Passed(edit), playPassed = Passed(play), editSha = SmartBuild.HashFile(edit), playSha = SmartBuild.HashFile(play) };
-            Directory.CreateDirectory(Path.GetDirectoryName(EvidencePath)); File.WriteAllText(EvidencePath,JsonUtility.ToJson(e,true));
+            e.profile = mode.ToString();
+            if (mode==SmartBuild.Internal)
+            {
+                e.assemblySha = SmartBuild.HashFile(Path.Combine(dir,"AndroidScripts","Assembly-CSharp.dll"));
+                ValidateBaseline(e,dir);
+            }
+            var receipt = Receipt(e.profile);
+            File.WriteAllText(Path.Combine(dir,"receipt.json"),JsonUtility.ToJson(e,true));
+            File.Copy(Path.Combine(dir,"receipt.json"),receipt,true);
             Debug.Log("[Spark V3] Certified test evidence: " + e.editPassed + " EditMode / " + e.playPassed + " PlayMode tests passed.");
+        }
+        static void ValidateBaseline(TestEvidence e,string dir)
+        {
+            if (e.profile != SmartBuild.Internal.ToString() || e.assemblySha != SmartBuild.HashFile(Path.Combine(dir,"AndroidScripts","Assembly-CSharp.dll")) ||
+                e.fingerprint != File.ReadAllText(Path.Combine(dir,"source.txt")) || e.fingerprint != File.ReadAllText(Path.Combine(dir,"final.txt")))
+                throw new InvalidDataException("Missing release compilation or matching snapshots.");
+            foreach (var suite in new[] {"EditMode","PlayMode"})
+            {
+                var doc = new XmlDocument {XmlResolver=null};
+                doc.Load(Path.Combine(dir,suite+".xml"));
+                var required = suite=="EditMode" ? new[]{"BaselineDefineOrderIsCanonical","BaselineMeaningfulChangesInvalidate","BaselineRestoresOnlyPendingSentisWrite"} : new[]{"LevelOneCircuitIsIsolatedAndReversible"};
+                if (doc.SelectSingleNode("//test-case[@result!='Passed']") != null ||
+                    required.Any(name=>doc.SelectSingleNode("//test-case[@result='Passed' and @name='"+name+"']")==null))
+                    throw new InvalidDataException("Incomplete internal suite: "+suite);
+            }
         }
         public static void CheckTests(BuildRecord r)
         {
             try {
-                var e = JsonUtility.FromJson<TestEvidence>(File.ReadAllText(EvidencePath));
+                var e = JsonUtility.FromJson<TestEvidence>(File.ReadAllText(Receipt(r.mode)));
                 if (e == null || string.IsNullOrEmpty(r.fingerprint) || e.fingerprint != r.fingerprint) throw new InvalidDataException("Test evidence stale or missing.");
                 string dir = SessionPath(e.session), edit = Path.Combine(dir,"EditMode.xml"), play = Path.Combine(dir,"PlayMode.xml");
+                if (r.mode==SmartBuild.Internal.ToString()) ValidateBaseline(e,dir);
                 if (Passed(edit) != e.editPassed || Passed(play) != e.playPassed || SmartBuild.HashFile(edit) != e.editSha || SmartBuild.HashFile(play) != e.playSha) throw new InvalidDataException("Test evidence changed.");
                 r.Add("PASS","TEST_EVIDENCE",e.editPassed + " EditMode / " + e.playPassed + " PlayMode passed; " + e.utc); r.testSession = e.session;
             } catch (Exception ex) { r.Add("BLOCK","TEST_EVIDENCE",ex.Message,"Close Unity and run Tools/Run-Ultimate.ps1 -Action Certify. Requires actual project tests in both modes."); }

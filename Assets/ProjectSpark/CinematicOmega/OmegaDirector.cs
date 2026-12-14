@@ -19,7 +19,7 @@ namespace ProjectSpark.CinematicOmega
         static readonly HashSet<string> diagnosticCanvases = new(StringComparer.Ordinal)
         {
             "SparkEngineeringV14_Overlay", "SparkMissionAdvisorV15_Overlay", "SPARK_DeviceOperatorV16_Canvas",
-            "Spark_AI_LiveCircuitHUD"
+            "Spark_AI_LiveCircuitHUD", "TRX-17 thermal endurance bench"
         };
         static readonly HashSet<string> captureControlRoots = new(StringComparer.Ordinal)
         {
@@ -36,15 +36,17 @@ namespace ProjectSpark.CinematicOmega
         readonly RaycastHit[] hits = new RaycastHit[32];
         readonly Collider[] overlaps = new Collider[8];
         readonly Vector3[] corners = new Vector3[8];
+        readonly Vector3[] panelCorners = new Vector3[4];
         readonly Light[] lights = new Light[3];
 
         Camera camera;
         Transform primary;
+        SparkFinalRig hero;
         OmegaAngle angle;
         int mask;
         bool directed, clean, framed, sharp, faceCloseup, layoutFocus;
         string obstruction;
-        float began, captureAspect, nextPresentationScan;
+        float shotBegan, captureAspect, nextPresentationScan;
         Vector3 originalPosition, stagedPosition, facing;
         Quaternion originalRotation;
         float originalFov, originalOrtho;
@@ -77,7 +79,6 @@ namespace ProjectSpark.CinematicOmega
             angle = mode;
             mask = collisionMask;
             captureAspect = aspect;
-            began = Time.realtimeSinceStartup;
             originalPosition = cam.transform.localPosition;
             originalRotation = cam.transform.localRotation;
             originalFov = cam.fieldOfView;
@@ -104,6 +105,10 @@ namespace ProjectSpark.CinematicOmega
         public void SetFocus(Transform subject, OmegaAngle mode, params Transform[] details)
         {
             if (!subject) return;
+            // An event cut starts at a checked position on the new subject.
+            framed = false;
+            ShotReady = false;
+            shotBegan = Time.realtimeSinceStartup;
             primary = subject;
             angle = mode;
             subjects.Clear();
@@ -116,12 +121,18 @@ namespace ProjectSpark.CinematicOmega
                     actor=>actor.isActiveAndEnabled && (actor.visualRoot==subject || actor.body==subject ||
                         (actor.face && actor.face.display && actor.face.display.transform==subject)));
             layoutFocus = subject.GetComponent<SparkLevelLayout>();
+            hero = mode is OmegaAngle.Hero or OmegaAngle.Macro or OmegaAngle.Orbit or OmegaAngle.Left45 or OmegaAngle.Right45 ? rig : null;
             faceCloseup = rig && rig.face && rig.face.display && subject == rig.face.display.transform;
+            if (mode == OmegaAngle.Instrument && subject.TryGetComponent(out TMP_Text displayText) && displayText.canvas)
+            {
+                Vector3 displayFront = Vector3.ProjectOnPlane(-displayText.canvas.transform.forward, Vector3.up);
+                if (displayFront.sqrMagnitude > .005f) facing = displayFront.normalized;
+            }
             if (rig && rig.body && rig.face && rig.face.display)
             {
                 Vector3 front=Vector3.ProjectOnPlane(rig.face.display.bounds.center-rig.body.position,Vector3.up);
                 if(front.sqrMagnitude>.005f)facing=front.normalized;
-                if (!faceCloseup)
+                if (!faceCloseup && mode != OmegaAngle.Hand)
                 {
                     if(rig.left?.hand)subjects.Add(rig.left.hand);
                     if(rig.right?.hand)subjects.Add(rig.right.hand);
@@ -141,8 +152,25 @@ namespace ProjectSpark.CinematicOmega
                 foreach (Renderer renderer in subject.GetComponentsInChildren<Renderer>(false))
                     if (renderer is MeshRenderer or SkinnedMeshRenderer && !renderer.GetComponent<TMP_Text>())
                         renderers.Add(renderer);
-            sharp = mode is OmegaAngle.Top or OmegaAngle.Macro;
+            sharp = mode is OmegaAngle.Top or OmegaAngle.Macro or OmegaAngle.Hand or OmegaAngle.Instrument;
             if (depthOfField) depthOfField.active = !sharp;
+        }
+
+        public bool TryCutTo(Transform subject, OmegaAngle mode, Transform[] details)
+        {
+            if (!camera || !directed || !subject) return false;
+            var previousSubject = primary;
+            var previousAngle = angle;
+            var previousSubjects = subjects.ToArray();
+            float previousStart = shotBegan;
+            Vector3 previousFacing = facing;
+            SetFocus(subject, mode, details);
+            if (Tick() && ShotReady) return true;
+            facing = previousFacing;
+            SetFocus(previousSubject, previousAngle, previousSubjects);
+            shotBegan = previousStart;
+            Tick();
+            return false;
         }
 
         public bool Tick()
@@ -164,6 +192,11 @@ namespace ProjectSpark.CinematicOmega
                 {
                     if (!hasBounds) { bounds = new Bounds(subject.position, Vector3.one * .12f); hasBounds = true; }
                     else bounds.Encapsulate(subject.position);
+                    if (angle == OmegaAngle.Instrument && subject is RectTransform panel)
+                    {
+                        panel.GetWorldCorners(panelCorners);
+                        foreach (Vector3 corner in panelCorners) bounds.Encapsulate(corner);
+                    }
                 }
             foreach (Renderer renderer in renderers)
                 if (renderer && renderer.enabled && renderer.gameObject.activeInHierarchy && !renderer.forceRenderingOff &&
@@ -181,7 +214,14 @@ namespace ProjectSpark.CinematicOmega
             SubjectBounds = bounds;
             FillCorners(bounds);
 
-            var (yaw, pitch, fov, margin) = ShotParameters();
+            float progress = Mathf.SmoothStep(0, 1, (Time.realtimeSinceStartup - shotBegan) / 7f);
+            var (yaw, pitch, fov, margin) = ShotParameters(progress);
+            float dolly = angle switch
+            {
+                OmegaAngle.Wide => Mathf.Lerp(1.01f, 1.11f, progress),
+                OmegaAngle.Hero or OmegaAngle.Left45 or OmegaAngle.Right45 => Mathf.Lerp(1.12f, 1f, progress),
+                _ => 1f
+            };
             float aspect = captureAspect > 0 ? Mathf.Min(captureAspect, camera.aspect) : camera.aspect;
             float blend = 1 - Mathf.Exp(-4.5f * Mathf.Min(.1f, Time.unscaledDeltaTime));
             obstruction = null;
@@ -197,7 +237,7 @@ namespace ProjectSpark.CinematicOmega
                 float distance = FitDistance(bounds.center, look, trialFov, aspect, margin, out float ortho);
                 // Leave space around the curved shell outside the animated visor mesh.
                 if (faceCloseup) { distance *= 1.22f; ortho *= 1.22f; }
-                Vector3 desired = bounds.center + outward * distance;
+                Vector3 desired = bounds.center + outward * (distance * dolly);
                 if (!ClearShot(desired, bounds.center)) continue;
                 Vector3 next = framed ? Vector3.Lerp(stagedPosition, desired, blend) : desired;
                 bool clear = ClearShot(next, bounds.center) && (!framed || ClearDolly(stagedPosition, next));
@@ -222,17 +262,19 @@ namespace ProjectSpark.CinematicOmega
             return framed;
         }
 
-        (float yaw, float pitch, float fov, float margin) ShotParameters() => angle switch
+        (float yaw, float pitch, float fov, float margin) ShotParameters(float progress) => angle switch
         {
-            OmegaAngle.Wide => (18, 25, 49, .16f),
-            OmegaAngle.Left45 => (-42, 19, 43, .11f),
-            OmegaAngle.Right45 => (42, 19, 43, .11f),
+            OmegaAngle.Wide => (Mathf.Lerp(26, 14, progress), Mathf.Lerp(32, 25, progress), 53, .105f),
+            OmegaAngle.Left45 => (Mathf.Lerp(-43, -35, progress), 16, 43, .075f),
+            OmegaAngle.Right45 => (Mathf.Lerp(43, 35, progress), 16, 43, .075f),
             OmegaAngle.Top => (0, 83, 44, .12f),
             OmegaAngle.Low => (14, 11, 48, .12f),
-            OmegaAngle.Orbit => (Mathf.Sin((Time.realtimeSinceStartup - began) * .22f) * 32, 18, 44, .12f),
-            OmegaAngle.Macro => (0, 11, 38, .13f),
+            OmegaAngle.Orbit => (Mathf.Lerp(-24, 24, progress), Mathf.Lerp(14, 19, progress), 44, .085f),
+            OmegaAngle.Macro => (0, 11, 39, .12f),
+            OmegaAngle.Hand => (22, 49, 47, .105f),
+            OmegaAngle.Instrument => (0, 6, 38, .095f),
             OmegaAngle.OverShoulder => (145, 29, 48, .13f),
-            _ => (17, 12, 43, .13f)
+            _ => (Mathf.Lerp(19, 8, progress), Mathf.Lerp(10, 14, progress), 43, .075f)
         };
 
         void FillCorners(Bounds b)
@@ -273,6 +315,29 @@ namespace ProjectSpark.CinematicOmega
 
         bool ClearShot(Vector3 position, Vector3 point)
         {
+            if(hero && hero.face && hero.face.display)
+            {
+                // The physics cast ignores the subject hierarchy, which includes both hands.
+                var visor=hero.face.display.bounds;
+                Vector3 toFace=visor.center-position;
+                var view=new Ray(position,toFace);
+                float radius=Mathf.Min(visor.extents.x,visor.extents.y)*.65f;
+                bool CoversFace(Transform part)
+                {
+                    if(!part||!part.gameObject.activeInHierarchy)return false;
+                    var delta=part.position-position;
+                    float along=Vector3.Dot(delta,view.direction);
+                    return along>0 && along<toFace.magnitude && (delta-view.direction*along).sqrMagnitude<radius*radius;
+                }
+                bool ArmInView(SparkFinalRig.Arm arm)
+                {
+                    if(arm==null)return false;
+                    if(CoversFace(arm.hand)||CoversFace(arm.wristDriver))return true;
+                    if(arm.links!=null)foreach(var link in arm.links)if(CoversFace(link))return true;
+                    return false;
+                }
+                if(ArmInView(hero.left)||ArmInView(hero.right)){obstruction="arm across visor";return false;}
+            }
             Vector3 ray = point - position;
             if (ray.magnitude < camera.nearClipPlane + .05f) return false;
             int touching = Physics.OverlapSphereNonAlloc(position, .07f, overlaps, mask, QueryTriggerInteraction.Ignore);
@@ -333,22 +398,22 @@ namespace ProjectSpark.CinematicOmega
                 volume.sharedProfile = profile;
                 profile.Add<Tonemapping>().mode.Override(TonemappingMode.ACES);
                 var bloom = profile.Add<Bloom>();
-                bloom.threshold.Override(1.15f); bloom.intensity.Override(.17f);
+                bloom.threshold.Override(1.25f); bloom.intensity.Override(.12f);
                 var grade = profile.Add<ColorAdjustments>();
-                grade.contrast.Override(8f); grade.saturation.Override(-3f);
+                grade.contrast.Override(11f); grade.saturation.Override(-4f);
                 profile.Add<Vignette>().intensity.Override(.12f);
                 depthOfField = profile.Add<DepthOfField>();
                 depthOfField.mode.Override(DepthOfFieldMode.Gaussian);
-                depthOfField.gaussianMaxRadius.Override(.45f);
+                depthOfField.gaussianMaxRadius.Override(.85f);
                 depthOfField.highQualitySampling.Override(true);
                 depthOfField.active = directed && !sharp;
             }
             else cameraData = null;
             if (directed)
             {
-                lights[0] = NewLight("Warm key",new Color(1f,.89f,.76f),1.5f);
-                lights[1] = NewLight("Cool fill",new Color(.66f,.8f,1f),.72f);
-                lights[2] = NewLight("Cyan rim",new Color(.32f,.84f,1f),1.3f);
+                lights[0] = NewLight("Warm key",new Color(1f,.91f,.81f),1.22f);
+                lights[1] = NewLight("Cool fill",new Color(.72f,.84f,1f),.54f);
+                lights[2] = NewLight("Cyan rim",new Color(.32f,.84f,1f),1.38f);
             }
             HideDiagnostics();
         }
@@ -358,7 +423,7 @@ namespace ProjectSpark.CinematicOmega
             var part = new GameObject(name) { hideFlags = HideFlags.HideAndDontSave };
             part.transform.SetParent(presentation.transform,false);
             var light = part.AddComponent<Light>();
-            light.type=LightType.Spot;light.color=color;light.intensity=intensity;light.spotAngle=66f;
+            light.type=LightType.Spot;light.color=color;light.intensity=intensity;light.spotAngle=52f;
             light.shadows=LightShadows.None;
             return light;
         }
@@ -373,21 +438,22 @@ namespace ProjectSpark.CinematicOmega
                 if(!light)continue;
                 Vector3 side = i switch
                 {
-                    0 => -t.right*.9f+t.up*.9f-t.forward*1.1f,
+                    0 => -t.right*1.1f+t.up*.95f-t.forward*.8f,
                     1 => t.right*1.15f+t.up*.45f-t.forward*.8f,
                     _ => t.right*.65f+t.up*.72f+t.forward*1.18f
                 };
                 light.transform.position=bounds.center+side*size;
                 light.transform.rotation=Quaternion.LookRotation(bounds.center-light.transform.position,Vector3.up);
-                light.range=size*4f;
+                light.range=size*(layoutFocus ? 2.4f : 3.1f);
+                light.enabled = !layoutFocus && angle != OmegaAngle.Top;
             }
             if (depthOfField)
             {
                 float maxDepth=0;
                 foreach(Vector3 corner in corners)
                     maxDepth=Mathf.Max(maxDepth,Vector3.Dot(corner-t.position,t.forward));
-                depthOfField.gaussianStart.Override(maxDepth+size*.5f);
-                depthOfField.gaussianEnd.Override(maxDepth+size*2.1f);
+                depthOfField.gaussianStart.Override(maxDepth+size*.22f);
+                depthOfField.gaussianEnd.Override(maxDepth+size*1.7f);
             }
         }
 

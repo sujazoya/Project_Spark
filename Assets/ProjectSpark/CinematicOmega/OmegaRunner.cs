@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using Stopwatch = System.Diagnostics.Stopwatch;
 using UnityEditor.Recorder;
 using UnityEditor.Recorder.Encoder;
 using UnityEditor.Recorder.Input;
@@ -24,7 +25,12 @@ namespace ProjectSpark.CinematicOmega
         RecorderController recorder;
         RecorderControllerSettings recorderSettings;
         MovieRecorderSettings movie;
-        bool momentPending, activeDirection;
+        bool momentPending, activeDirection, observing, audioFailure;
+        void OnRecorderLog(string text,string trace,LogType severity)
+        {
+            if(text!=null && text.Contains("AudioRender.") && text.Contains("not recording")) audioFailure=true;
+        }
+        OmegaResult profileResult;
         public static OmegaRunner Create()
         {
             if(Active) throw new InvalidOperationException("Production already running");
@@ -61,7 +67,19 @@ namespace ProjectSpark.CinematicOmega
         }
         public void TogglePause() { Paused=!Paused; }
         public void StopSafely() { stop=true; Paused=false; }
-        void LateUpdate() { cameraProblem=!director.Tick(); }
+        void LateUpdate()
+        {
+            if (!activeDirection && profileResult == null) return;
+            if (observing && bridge) bridge.ObserveLiveGameplay();
+            long began = Stopwatch.GetTimestamp();
+            cameraProblem = !director.Tick();
+            var result = profileResult;
+            if (result == null) return;
+            float ms = ElapsedMs(began);
+            result.directorMeanMs += (ms - result.directorMeanMs) / ++result.directorSamples;
+            result.directorPeakMs = Mathf.Max(result.directorPeakMs, ms);
+        }
+        static float ElapsedMs(long began) => (Stopwatch.GetTimestamp() - began) * (1000f / Stopwatch.Frequency);
         IEnumerator Drive(IEnumerator routine)
         {
             try {
@@ -85,10 +103,11 @@ namespace ProjectSpark.CinematicOmega
                 if(stop||cleanupFailed) break;
                 var dir=OmegaIO.JobDirectory(RunPath,job); Directory.CreateDirectory(dir);
                 var resultPath=Path.Combine(dir,"result.json");
-                if(File.Exists(resultPath)) { var previous=OmegaIO.ReadJson<OmegaResult>(resultPath); if(previous!=null && (previous.status=="Passed"||previous.status=="Captured")) { Done++; continue; } }
+                if (string.IsNullOrEmpty(job.item.blockedReason) && HasReusableCapture(dir, resultPath, job, plan.settings, manual)) { Done++; continue; }
                 // Every retry gets a distinct immutable attempt folder.
                 var attempt=Path.Combine(dir,"attempt_"+OmegaIO.NewId()); Directory.CreateDirectory(attempt);
                 var result=new OmegaResult{jobKey=job.Key,id=job.item.id,kind=job.item.kind,revision=job.item.revision,angle=job.angle.ToString(),startedUtc=DateTime.UtcNow.ToString("o"),status="Interrupted",manual=manual};
+                result.attemptFolder = Path.GetFileName(attempt);
                 Current=result;
                 OmegaIO.WriteJson(Path.Combine(attempt,"result.json"),result);
                 Status=job.item.title+" / "+job.angle; cameraProblem=false;
@@ -101,25 +120,39 @@ namespace ProjectSpark.CinematicOmega
                         if(failure!=null||!next) break;
                         yield return current;
                     }
+                    // Screenshots finish inside WaitForEndOfFrame. Recorder has its own
+                    // queued end-of-frame sample. Drain that callback before StopRecording
+                    // so it cannot repopulate the shared audio handler after disposal.
+                    if (recorder!=null) yield return null;
                 } finally { (it as IDisposable)?.Dispose(); EndCapture(); }
                 if (nativeJobActive)
                 {
-                    float cancelDeadline = Time.realtimeSinceStartup + 20;
+                    float cancelDeadline = Time.realtimeSinceStartup + (job.item.kind=="measurement"?65:20);
                     while (!NativeIdle() && Time.realtimeSinceStartup < cancelDeadline) yield return null;
                     if (nativeJobActive) cleanupFailed = true;
                 }
+                if(audioFailure && result.requestedAudio && !stop)
+                { result.status="Failed"; result.reason="Recorder lost its audio session. Resume to recover this take."; }
                 if(failure!=null) { result.status="Failed"; result.reason=failure.Message; Debug.LogException(failure); }
                 if(cleanupFailed) { result.status="Blocked"; result.reason="Native cancellation/idle confirmation failed; production halted."; }
                 if (!string.IsNullOrEmpty(result.videoFile))
                 {
                     string path = Path.Combine(attempt, result.videoFile);
-                    if (File.Exists(path)) result.captureBytes += new FileInfo(path).Length;
+                    if (File.Exists(path) && new FileInfo(path).Length > 0) result.captureBytes += new FileInfo(path).Length;
                     else if (result.status == "Passed" || result.status == "Captured")
                     { result.status = "Failed"; result.reason = "Unity Recorder produced no movie."; }
                 }
                 result.endedUtc=DateTime.UtcNow.ToString("o"); result.authentic=!manual && !plan.settings.cameraOnly &&
-                    !plan.settings.cleanPresentation && job.angle==OmegaAngle.Native && result.status=="Passed";
+                    job.angle==OmegaAngle.Native && job.item.kind!="showcase" && result.status=="Passed";
                 OmegaIO.WriteJson(Path.Combine(attempt,"result.json"),result); OmegaIO.WriteJson(resultPath,result); Done++;
+                // Recorder.StopRecording destroys its frame hooks at end of frame, and the
+                // previous Game View size and audio renderer must settle before the next job.
+                if(!stop && !cleanupFailed && result.requestedAudio)
+                {
+                    yield return null;
+                    yield return new WaitForEndOfFrame();
+                    yield return new WaitForSecondsRealtime(.55f);
+                }
             }
             Status=cleanupFailed?"Halted: native operation not confirmed idle":stop?"Stopped":"Finished; inspect individual job results";
             File.WriteAllText(Path.Combine(RunPath,"session_status.txt"),Status);
@@ -127,6 +160,54 @@ namespace ProjectSpark.CinematicOmega
                 Cleanup();
                 if(!cleanupFailed) try { OmegaExport.Start(RunPath,plan.settings.pythonExe,plan.settings.ffmpegExe,false); } catch(Exception e) { File.WriteAllText(Path.Combine(RunPath,"export_launch_error.txt"),e.ToString()); Debug.LogException(e); }
             }
+        }
+        // A successful status alone is not proof that the recorded assets still exist.
+        static bool HasReusableCapture(string dir, string resultPath, OmegaJob job, OmegaSettings settings, bool manual)
+        {
+            try
+            {
+                if (!File.Exists(resultPath)) return false;
+                var previous = OmegaIO.ReadJson<OmegaResult>(resultPath);
+                if (previous == null || previous.status != (manual ? "Captured" : "Passed") ||
+                    previous.manual != manual || previous.id != job.item.id || previous.kind != job.item.kind ||
+                    previous.revision != job.item.revision || previous.angle != job.angle.ToString() ||
+                    previous.captureMode != settings.captureMode.ToString() ||
+                    (!manual && string.IsNullOrWhiteSpace(previous.evidence))) return false;
+                string rejected=Path.Combine(dir,"rejected_audio.json");
+                if (File.Exists(rejected) && OmegaIO.ReadJson<OmegaResult>(rejected).startedUtc==previous.startedUtc)
+                    return false;
+                // Legacy attempts have no folder field. Match the exact original start timestamp.
+                foreach (string attempt in Directory.GetDirectories(dir, "attempt_*"))
+                {
+                    if (!string.IsNullOrEmpty(previous.attemptFolder) &&
+                        previous.attemptFolder != Path.GetFileName(attempt)) continue;
+                    string record = Path.Combine(attempt, "result.json");
+                    if (!File.Exists(record)) continue;
+                    var saved = OmegaIO.ReadJson<OmegaResult>(record);
+                    if (saved == null || saved.startedUtc != previous.startedUtc || saved.status != previous.status ||
+                        saved.jobKey != previous.jobKey || saved.revision != previous.revision) continue;
+                    if (settings.captureMode != OmegaCaptureMode.Screenshots)
+                    {
+                        if (previous.width != settings.videoHeight * 16 / 9 || previous.height != settings.videoHeight ||
+                            previous.targetFps != settings.videoFps || previous.requestedAudio != settings.captureAudio ||
+                            previous.renderedFrames <= 0 || previous.videoFile != "gameplay.mp4") continue;
+                        string moviePath = Path.Combine(attempt, previous.videoFile);
+                        if (!File.Exists(moviePath) || new FileInfo(moviePath).Length == 0) continue;
+                    }
+                    if (settings.captureMode != OmegaCaptureMode.Video)
+                    {
+                        string shots = Path.Combine(attempt, "screenshots");
+                        if (!Directory.Exists(shots) || previous.acceptedScreenshots <= 0) continue;
+                        int usable = 0;
+                        foreach (string png in Directory.GetFiles(shots, "shot_*.png"))
+                            if (new FileInfo(png).Length > 0) usable++;
+                        if (usable < previous.acceptedScreenshots) continue;
+                    }
+                    return true;
+                }
+            }
+            catch (Exception e) { Debug.LogWarning("OMEGA capture resume check: " + e.Message); }
+            return false;
         }
         IEnumerator Capture(OmegaJob job,OmegaSettings settings,bool manual,string attempt,OmegaResult result)
         {
@@ -171,10 +252,13 @@ namespace ProjectSpark.CinematicOmega
                         if(job.angle!=OmegaAngle.Native && !manual && !bridge.CanOverrideCamera) {result.status="Blocked";result.reason="Camera override not authorized by adapter";break;}
                         Camera view=manual?(manualCamera?manualCamera:Camera.main):bridge.DirectorCamera;
                         Transform subject=manual?manualTarget:bridge.SubjectFor(job.angle);
-                        activeDirection=!manual && job.angle!=OmegaAngle.Native;
-                        if(!director.Begin(view,subject,job.angle,settings.collisionMask,settings.cleanPresentation,16f/9f))
+                        if(!director.Begin(view,subject,job.angle,settings.collisionMask,settings.cleanPresentation && (manual || job.angle!=OmegaAngle.Native),16f/9f))
                         {result.status="Blocked";result.reason=director.LastProblem;break;}
                         cameraBound=true;
+                        profileResult = result;
+                        observing = manual && settings.followGameplay && job.angle != OmegaAngle.Native &&
+                            bridge && bridge.BeginLiveObservation();
+                        activeDirection = job.angle != OmegaAngle.Native && (!manual || observing);
                         // Allow the Game View and screen-space canvases to render the staged presentation.
                         yield return null;
                         continue;
@@ -190,17 +274,22 @@ namespace ProjectSpark.CinematicOmega
                     if(startCapture<0)
                     {
                         startCapture=now;
+
                         nextFrame=now;
                         startRender=Time.renderedFrameCount;
                         if(video)
                         {
                             StartMovie(settings,attempt,result);
+                            startCapture=Time.realtimeSinceStartup;
+                            now=startCapture;
                             Mark("recording_started",job.angle.ToString());
                         }
+                        if(!manual)bridge.RecordingStarted();
                     }
                     result.duration = now - startCapture;
                     result.renderedFrames = Time.renderedFrameCount - startRender;
                     result.renderedFps = result.duration > 0 ? result.renderedFrames / result.duration : 0;
+                    if(video && result.requestedAudio && audioFailure)throw new IOException("Recorder lost its audio session. Resume the failed take.");
                     if(video && !recorder.IsRecording()) throw new IOException("Unity Recorder stopped during capture.");
                     float shotInterval = Mathf.Max(1, (float)settings.screenshotEvery / settings.captureFps);
                     if(screenshots && !cameraProblem && director.ShotReady &&
@@ -208,6 +297,7 @@ namespace ProjectSpark.CinematicOmega
                         yield return new WaitForEndOfFrame();
                         if(stop) break;
                         if(cameraProblem || !director.ShotReady) continue;
+                        long screenshotStarted = Stopwatch.GetTimestamp();
                         var texture=ScreenCapture.CaptureScreenshotAsTexture();
                         try {
                             if(!texture) throw new IOException("Game View capture returned no image");
@@ -226,7 +316,13 @@ namespace ProjectSpark.CinematicOmega
                             }
                             index.WriteLine(JsonUtility.ToJson(quality)); index.Flush();
                             count++;result.frames=count;
-                        } finally { if(texture) Destroy(texture); }
+                        }
+                        finally
+                        {
+                            if(texture) Destroy(texture);
+                            result.screenshotSamples++;
+                            result.screenshotPeakMs = Mathf.Max(result.screenshotPeakMs, ElapsedMs(screenshotStarted));
+                        }
                         momentPending = false;
                         nextFrame=Time.realtimeSinceStartup+1f/settings.captureFps;
                     }
@@ -265,6 +361,8 @@ namespace ProjectSpark.CinematicOmega
                 : new GameViewInputSettings { OutputWidth = result.width, OutputHeight = result.height };
             recorderSettings.AddRecorderSettings(movie);
             recorder = new RecorderController(recorderSettings);
+            audioFailure=false;
+            Application.logMessageReceived+=OnRecorderLog;
             recorder.PrepareRecording();
             if (!recorder.StartRecording()) throw new IOException("Unity Recorder rejected the configured capture.");
             result.videoFile = "gameplay.mp4";
@@ -286,21 +384,31 @@ namespace ProjectSpark.CinematicOmega
             float mean=(float)(sum/n),variance=(float)Math.Max(0,sq/n-mean*mean),e=(float)(edge/Math.Max(1,n-1));
             return new OmegaFrame{mean=mean,variance=variance,edge=e,accepted=mean>.035f&&mean<.97f&&variance>.0008f&&e>.012f};
         }
-        [Serializable] sealed class Moment {public string name,evidence,utc; public float realtime;}
+        [Serializable] sealed class Moment {public string name,evidence,utc,shot; public float realtime;}
         void Mark(string name,string evidence)
         {
             momentPending = true;
+            string shot = null;
             if (activeDirection && bridge && bridge.TryGetFocus(out var mode,out var subject,out var details))
-                director.SetFocus(subject,mode,details??Array.Empty<Transform>());
-            if(events!=null) events.WriteLine(JsonUtility.ToJson(new Moment{name=name,evidence=evidence,utc=DateTime.UtcNow.ToString("o"),realtime=Time.realtimeSinceStartup}));
+            {
+                shot = director.TryCutTo(subject,mode,details??Array.Empty<Transform>()) ? mode.ToString() : "held_previous_shot";
+            }
+            if(events!=null) events.WriteLine(JsonUtility.ToJson(new Moment{name=name,evidence=evidence,shot=shot,utc=DateTime.UtcNow.ToString("o"),realtime=Time.realtimeSinceStartup}));
         }
         void EndCapture()
         {
             OmegaMoments.Raised-=Mark; events?.Dispose();events=null;activeDirection=false;cameraProblem=false;
-            try { if (recorder != null && recorder.IsRecording()) recorder.StopRecording(); }
+            profileResult=null;
+            try
+            {
+                try { if (observing && bridge) bridge.EndLiveObservation(); }
+                finally { if (recorder != null && recorder.IsRecording()) recorder.StopRecording(); }
+            }
             catch (Exception e) { cleanupFailed=true; Debug.LogException(e); }
             finally
             {
+                observing=false;
+                Application.logMessageReceived-=OnRecorderLog;
                 recorder=null;
                 if (movie) Destroy(movie);
                 if (recorderSettings) Destroy(recorderSettings);

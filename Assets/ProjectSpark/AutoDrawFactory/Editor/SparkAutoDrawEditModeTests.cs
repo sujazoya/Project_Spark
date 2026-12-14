@@ -13,6 +13,34 @@ namespace ProjectSpark.AutoDrawFactory.Editor
     public sealed class SparkAutoDrawEditModeTests
     {
         [Test]
+        public void BaselineDefineOrderIsCanonical()
+        {
+            const string prefix = "  scriptingDefineSymbols:\n    Android: ";
+            Assert.AreEqual(SmartBuild.SmartBuild.CanonicalSettings(prefix+"A;B;C"),
+                SmartBuild.SmartBuild.CanonicalSettings(prefix+"B;C;A"));
+        }
+        [Test]
+        public void BaselineRestoresOnlyPendingSentisWrite()
+        {
+            const string yaml = "  scriptingDefineSymbols:\n    Android: A;B";
+            const string sentis = ";SENTIS_ANALYTICS_ENABLED";
+            var pending = SmartBuild.SmartBuild.CanonicalSettings(yaml,"B;A"+sentis);
+            Assert.AreEqual(SmartBuild.SmartBuild.CanonicalSettings(yaml+sentis),pending);
+            Assert.AreNotEqual(SmartBuild.SmartBuild.CanonicalSettings(yaml,"A;B"),pending);
+            Assert.Throws<InvalidDataException>(()=>SmartBuild.SmartBuild.CanonicalSettings(yaml,"A;B;OTHER"));
+            Assert.Throws<InvalidDataException>(()=>SmartBuild.SmartBuild.CanonicalSettings(yaml+sentis,"A;B"));
+        }
+        [Test]
+        public void BaselineMeaningfulChangesInvalidate()
+        {
+            const string yaml = "  scriptingDefineSymbols:\n    Android: A;B\n  bundleVersion: 0.1.0\n";
+            foreach (string modified in new[]{yaml.Replace("A;B","A;C"),yaml.Replace("0.1.0","0.1.1"),yaml+"  flag: 1"})
+                Assert.AreNotEqual(SmartBuild.SmartBuild.CanonicalSettings(yaml),SmartBuild.SmartBuild.CanonicalSettings(modified));
+            Assert.IsTrue(SmartBuild.SmartBuild.Bundle(SmartBuild.SmartBuild.Internal));
+            Assert.AreNotEqual(SmartBuild.BuildMode.ReleaseAAB,SmartBuild.SmartBuild.Internal);
+        }
+
+        [Test]
         public void CitedCsvRoundTripsQuotedDependencyAndReadback()
         {
             string path = Path.Combine("Library", "SparkAutoDrawCsv_" + Guid.NewGuid().ToString("N") + ".csv");

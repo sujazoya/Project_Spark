@@ -32,6 +32,20 @@ namespace ProjectSpark.CinematicOmega
         {
             var d = new DriveInfo(Path.GetPathRoot(Path.GetFullPath(path))); if (d.AvailableFreeSpace < reserve * 1024L * 1024L * 1024L) throw new IOException("Free disk space below configured reserve.");
         }
+        public static string Headroom(out double physical,out double commit)
+        {
+            physical=commit=0;
+#if UNITY_EDITOR_WIN
+            var memory = new MemoryStatus { Length = (uint)Marshal.SizeOf<MemoryStatus>() };
+            if(GlobalMemoryStatusEx(ref memory))
+            {
+                physical=memory.AvailablePhysical/1073741824d;
+                commit=memory.AvailablePageFile/1073741824d;
+            }
+#endif
+            var disk=new DriveInfo(Path.GetPathRoot(DefaultRoot));
+            return $"Free · {physical:F1} GiB RAM · {commit:F1} GiB commit · {disk.AvailableFreeSpace/1073741824d:F0} GiB disk";
+        }
         public static void CheckCaptureMemory(bool starting)
         {
 #if UNITY_EDITOR_WIN

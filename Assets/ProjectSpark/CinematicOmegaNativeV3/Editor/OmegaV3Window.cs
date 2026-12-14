@@ -15,6 +15,12 @@ namespace ProjectSpark.CinematicOmega
         static void Open()=>GetWindow<OmegaV3Window>("OMEGA V3");
         void OnGUI(){
             EditorGUILayout.LabelField("CINEMATIC OMEGA // AUTONOMOUS INTELLIGENCE",EditorStyles.boldLabel);
+            if(Environment.GetEnvironmentVariable("SPARK_OMEGA_ISOLATED")!="YES")
+            {
+                EditorGUILayout.HelpBox("Production runs in a disposable offline Editor. Select your level in the Command Center and press Start.",MessageType.Info);
+                if(GUILayout.Button("OPEN COMMAND CENTER",GUILayout.Height(34)))Editor.OmegaWindow.Open();
+                return;
+            }
             EditorGUILayout.HelpBox(status,MessageType.Info);
             EditorGUILayout.HelpBox("Automatic capture requires a current approved Engineering Control plan or a reviewed native replay. Unavailable levels remain visible as blocked.",MessageType.Info);
             using(new EditorGUI.DisabledScope(!EditorApplication.isPlaying||OmegaRunner.Active)){
@@ -66,16 +72,7 @@ namespace ProjectSpark.CinematicOmega
         void Attach()
         {
             RequireIsolation();
-            var existing=UnityEngine.Object.FindObjectsByType<OmegaNativeBridge>(FindObjectsInactive.Exclude,FindObjectsSortMode.None);
-            OmegaSparkV3Bridge bridge;
-            if (existing.Length==1 && existing[0] is OmegaSparkV3Bridge current) bridge=current;
-            else
-            {
-                if(existing.Length!=0)throw new InvalidOperationException("A different native adapter is already active.");
-                var go=new GameObject("[OMEGA V3 Native - temporary]"){hideFlags=HideFlags.DontSave};
-                UnityEngine.Object.DontDestroyOnLoad(go);
-                bridge=go.AddComponent<OmegaSparkV3Bridge>();
-            }
+            var bridge=Editor.OmegaWindow.Bind();
             bridge.FirstLevel=first;bridge.LastLevel=last;bridge.EnableDirectedAngles=angles;bridge.EnableQuestions=questions;
             status="Selected range is ready for discovery.";
             Editor.OmegaWindow.Open();

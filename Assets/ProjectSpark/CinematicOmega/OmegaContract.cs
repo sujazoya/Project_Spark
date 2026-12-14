@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ProjectSpark.CinematicOmega
 {
     public enum OmegaState { Running, Passed, Blocked, Failed }
-    public enum OmegaAngle { Native, Wide, Left45, Right45, Top, Low, Orbit, Macro, Hero, OverShoulder }
+    public enum OmegaAngle { Native, Wide, Left45, Right45, Top, Low, Orbit, Macro, Hero, OverShoulder, Hand, Instrument }
     public enum OmegaCaptureMode { VideoAndScreenshots, Video, Screenshots }
     [Serializable] public sealed class OmegaItem
     {
@@ -24,7 +24,7 @@ namespace ProjectSpark.CinematicOmega
         public int captureFps = 12, maxSeconds = 300, maxFrames = 3600, screenshotEvery = 24;
         public int videoHeight = 720, videoFps = 24;
         public OmegaCaptureMode captureMode;
-        public bool captureAudio = true, cameraOnly, cleanPresentation;
+        public bool captureAudio = true, cameraOnly, cleanPresentation, followGameplay;
         public int minimumFreeGB = 15, maxJobs = 8000;
         public bool includeAI = true, allAngles = true, autoExport = true;
         public string pythonExe = "python", ffmpegExe = "ffmpeg";
@@ -47,10 +47,11 @@ namespace ProjectSpark.CinematicOmega
     {
         public string jobKey, id, kind, revision, angle, status, evidence, reason, startedUtc, endedUtc;
         public bool authentic, manual, requestedAudio;
-        public string videoFile, captureMode;
+        public string videoFile, captureMode, attemptFolder;
         public int frames, renderedFrames, targetFps, acceptedScreenshots, width, height;
         public long captureBytes;
-        public float duration, renderedFps;
+        public float duration, renderedFps, directorMeanMs, directorPeakMs, screenshotPeakMs;
+        public int directorSamples, screenshotSamples;
     }
     [Serializable] public sealed class OmegaFrame { public string file; public double time; public float mean, variance, edge; public bool accepted; }
     // Implement on a live adapter using actual game APIs. No production call is made until isolation is explicitly established.
@@ -68,6 +69,10 @@ namespace ProjectSpark.CinematicOmega
         public virtual Transform SubjectFor(OmegaAngle angle) => DirectorTarget;
         public virtual bool TryGetFocus(out OmegaAngle angle, out Transform subject, out Transform[] details)
         { angle=OmegaAngle.Native;subject=null;details=null;return false; }
+        public virtual void RecordingStarted() { }
+        public virtual bool BeginLiveObservation() => false;
+        public virtual void ObserveLiveGameplay() { }
+        public virtual void EndLiveObservation() { }
         public virtual bool CanOverrideCamera => false;
         public abstract bool IsCaptureReady { get; }
         public abstract bool IsCaptureSafe(out string reason);

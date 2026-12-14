@@ -2,7 +2,7 @@
 param(
  [Parameter(Mandatory=$true)][string]$ProjectPath,
  [ValidateSet('Audit','Certify','Build','Recover','Pipeline','Investigate','Heal')][string]$Action='Audit',
- [ValidateSet('DevelopmentAPK','ReleaseAPK','ReleaseAAB')][string]$Mode='DevelopmentAPK',
+ [ValidateSet('DevelopmentAPK','ReleaseAPK','ReleaseAAB','GOOGLE_PLAY_BASELINE_INTERNAL')][string]$Mode='DevelopmentAPK',
  [string]$UnityExe,
  [switch]$ConfirmPlayerBuild,[switch]$AutoCacheRetry,[switch]$Clean,[switch]$Strict,
  [string[]]$BackupRoot=@(),[string[]]$InventoryRoot=@(),[switch]$ConfirmAssetRestore,[switch]$UseOpenEditor
@@ -109,6 +109,11 @@ function Invoke-UnityStage([string]$Name,[string[]]$StageArgs,[switch]$AllowBloc
  $metrics=Join-Path $run "$Name.resources.csv"
  $argsList=@('-batchmode','-projectPath',('"'+$root+'"'),'-buildTarget','Android','-logFile',('"'+$log+'"'))+$StageArgs
  Add-Content -LiteralPath $journal -Value "START $Name $([DateTime]::UtcNow.ToString('o'))"
+ if ($Mode -eq 'GOOGLE_PLAY_BASELINE_INTERNAL') {
+  $os=Get-CimInstance Win32_OperatingSystem
+  if($os.FreePhysicalMemory -lt 8MB -or $os.FreeVirtualMemory -lt 12MB -or ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($root))).AvailableFreeSpace -lt 30GB -or (Get-Process Unity -ErrorAction Ignore)){throw 'Close Unity normally. Require 8 GiB free RAM, 12 GiB commit headroom and 30 GiB free disk.'}
+  $argsList+=@('-force-d3d11','-job-worker-count','4')
+ }
  $p=Start-Process -FilePath $UnityExe -ArgumentList $argsList -PassThru -WindowStyle Hidden
  'utc,working_set_mib,private_mib,cpu_seconds' | Set-Content -LiteralPath $metrics
  $last=''; $watch=[Diagnostics.Stopwatch]::StartNew()
@@ -195,7 +200,12 @@ try {
     if (!(Test-Path -LiteralPath $xml)) { throw "$platform produced no result XML." }
    }
    Invoke-UnityStage 'SnapshotAfter' @('-executeMethod',"$advanced.FinishTests",'-sparkSession',$session)
-   Invoke-UnityStage 'Audit' (@('-executeMethod',"$batch.Audit")+$common)
+   if ($Mode -eq 'GOOGLE_PLAY_BASELINE_INTERNAL') {
+    Invoke-UnityStage 'Audit' (@('-executeMethod',"$batch.Validate")+$common) -AllowBlocked
+    if ($script:stageExit -ne 0) { throw 'Baseline build gates remain blocked. Test evidence and preflight report are separate.' }
+   } else {
+    Invoke-UnityStage 'Audit' (@('-executeMethod',"$batch.Audit")+$common)
+   }
    if ($Action -eq 'Pipeline') { Invoke-UnityStage 'Build' (@('-executeMethod',"$batch.Build",'-sparkConfirmPlayerBuild')+$common) }
   }
   'Build' { Invoke-UnityStage 'Build' (@('-executeMethod',"$batch.Build",'-sparkConfirmPlayerBuild')+$common) }

@@ -87,21 +87,44 @@ namespace ProjectSpark.SmartBuild
                     SmartBuildAdvanced.RestoreConfiguration(); status = "Restored saved Android settings.";
                 });
                 Section("03  /  READINESS GATES");
-                EditorGUILayout.HelpBox("Approvals are local attestations, not automated gameplay certification. Both must match the current source snapshot. No player build is created by validation.", MessageType.Info);
-                EditorGUILayout.LabelField("Abilities", string.IsNullOrEmpty(settings.abilityFingerprint) ? "NOT APPROVED" : "Recorded " + settings.abilityUtc);
-                EditorGUILayout.LabelField("Finalization", string.IsNullOrEmpty(settings.finalFingerprint) ? "NOT APPROVED" : "Recorded " + settings.finalUtc);
-                evidence = EditorGUILayout.TextField("Report / evidence reference", evidence);
-                EditorGUILayout.BeginHorizontal();
-                ActionButton("Approve abilities", () => {
-                    if (!EditorUtility.DisplayDialog("Readiness attestation", "Confirm that all intended manual and automatic abilities are complete and verified. The evidence reference will be recorded locally.", "Confirm", "Cancel")) return;
-                    SmartBuild.Approve(settings, false, evidence); evidence = ""; status = "Ability approval recorded; finalization approval reset.";
-                });
-                ActionButton("Approve finalization", () => {
-                    if (!EditorUtility.DisplayDialog("Finalization attestation", "Confirm that integration, finalization and required verification are complete for the current source. This does not run a player build.", "Confirm", "Cancel")) return;
-                    SmartBuild.Approve(settings, true, evidence); evidence = ""; status = "Finalization approval recorded.";
-                });
-                ActionButton("Reset approvals", () => { settings.abilityFingerprint = settings.finalFingerprint = settings.abilityEvidence = settings.finalEvidence = settings.abilityUtc = settings.finalUtc = ""; SmartBuild.Save(settings); status = "Approvals cleared."; });
-                EditorGUILayout.EndHorizontal();
+                if (settings.mode == SmartBuild.Internal)
+                {
+                    EditorGUILayout.HelpBox("Internal testing only. The original production gates remain separate. Review the current preflight findings below, including Level 1, certificate, tests and warnings. Never enter credentials here.",MessageType.Info);
+                    if (record != null && record.mode == SmartBuild.Internal.ToString())
+                    {
+                        EditorGUILayout.SelectableLabel("Source " + record.fingerprint, GUILayout.Height(18));
+                        EditorGUILayout.LabelField("Test receipt", string.IsNullOrEmpty(record.testSession) ? "Missing or stale" : record.testSession);
+                        foreach (var f in record.findings)
+                            if (f.code=="LEVEL1" || f.code=="UPLOAD_SHA256" || f.severity=="BLOCK") EditorGUILayout.HelpBox(f.message, f.severity=="BLOCK" ? MessageType.Warning : MessageType.Info);
+                    }
+                    ActionButton("Select Level 1 for Universal Auto Draw review",()=>Selection.activeObject=AssetDatabase.LoadMainAssetAtPath(SmartBuild.PlanPath));
+                    for (int i=0;i<SmartBuild.Reviews.Length;i++)
+                    {
+                        int stage=i;
+                        EditorGUILayout.LabelField(SmartBuild.Reviews[i],EditorStyles.wordWrappedLabel);
+                        ActionButton("Review " + (i+1) + "  •  " + (string.IsNullOrEmpty(settings.internalDates[i]) ? "No record" : "Last recorded "+settings.internalDates[i]),()=>{
+                            SmartBuild.ReviewInternal(settings,stage,record); status="Refresh preflight to verify current approvals.";
+                        });
+                    }
+                }
+                else
+                {
+                    EditorGUILayout.HelpBox("Approvals are local attestations, not automated gameplay certification. Both must match the current source snapshot. No player build is created by validation.", MessageType.Info);
+                    EditorGUILayout.LabelField("Abilities", string.IsNullOrEmpty(settings.abilityFingerprint) ? "NOT APPROVED" : "Recorded " + settings.abilityUtc);
+                    EditorGUILayout.LabelField("Finalization", string.IsNullOrEmpty(settings.finalFingerprint) ? "NOT APPROVED" : "Recorded " + settings.finalUtc);
+                    evidence = EditorGUILayout.TextField("Report / evidence reference", evidence);
+                    EditorGUILayout.BeginHorizontal();
+                    ActionButton("Approve abilities", () => {
+                        if (!EditorUtility.DisplayDialog("Readiness attestation", "Confirm that all intended manual and automatic abilities are complete and verified. The evidence reference will be recorded locally.", "Confirm", "Cancel")) return;
+                        SmartBuild.Approve(settings, false, evidence); evidence = ""; status = "Ability approval recorded; finalization approval reset.";
+                    });
+                    ActionButton("Approve finalization", () => {
+                        if (!EditorUtility.DisplayDialog("Finalization attestation", "Confirm that integration, finalization and required verification are complete for the current source. This does not run a player build.", "Confirm", "Cancel")) return;
+                        SmartBuild.Approve(settings, true, evidence); evidence = ""; status = "Finalization approval recorded.";
+                    });
+                    ActionButton("Reset approvals", () => { settings.abilityFingerprint = settings.finalFingerprint = settings.abilityEvidence = settings.finalEvidence = settings.abilityUtc = settings.finalUtc = ""; SmartBuild.Save(settings); status = "Approvals cleared."; });
+                    EditorGUILayout.EndHorizontal();
+                }
                 Section("04  /  VALIDATE & BUILD");
                 EditorGUILayout.HelpBox("Both nonempty EditMode and PlayMode test runs are mandatory. Close Unity and use Tools/Run-Ultimate.ps1 -Action Certify. Source changes invalidate test evidence.", MessageType.Info);
                 ActionButton("Deep scan without readiness gates — NO BUILD", () => { record = SmartBuild.Preflight(settings, false); record.result = record.HasErrors ? "AUDIT_BLOCKED" : "AUDIT_COMPLETE"; SmartBuild.WriteReport(record); status = record.result; });

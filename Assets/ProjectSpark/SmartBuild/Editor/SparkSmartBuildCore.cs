@@ -18,7 +18,7 @@ using UnityEngine.SceneManagement;
 
 namespace ProjectSpark.SmartBuild
 {
-    public enum BuildMode { DevelopmentAPK, ReleaseAPK, ReleaseAAB }
+    public enum BuildMode { DevelopmentAPK, ReleaseAPK, ReleaseAAB, GOOGLE_PLAY_BASELINE_INTERNAL }
     [Serializable] public sealed class Finding { public string severity, code, message, action, scope, asset, guid; }
     [Serializable] public sealed class BuildRecord
     {
@@ -44,6 +44,7 @@ namespace ProjectSpark.SmartBuild
         public BuildMode mode = BuildMode.DevelopmentAPK;
         public bool cleanBuild, strictWarnings, checkMissingScripts = true;
         public bool auditAllAssets = true, autoCacheRetry;
+        public string[] internalReviews = new string[3], internalDates = new string[3];
         public string abilityFingerprint = "", finalFingerprint = "";
         public string abilityEvidence = "", finalEvidence = "";
         public string abilityUtc = "", finalUtc = "";
@@ -75,7 +76,19 @@ namespace ProjectSpark.SmartBuild
         private static string Id() => DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff") + "_" + Guid.NewGuid().ToString("N").Substring(0, 8);
         public static LocalSettings Load()
         {
-            try { if (File.Exists(SettingsPath)) return JsonUtility.FromJson<LocalSettings>(File.ReadAllText(SettingsPath)) ?? new LocalSettings(); }
+            try
+            {
+                if (File.Exists(SettingsPath))
+                {
+                    var saved = JsonUtility.FromJson<LocalSettings>(File.ReadAllText(SettingsPath)) ?? new LocalSettings();
+                    if (saved.internalReviews?.Length != Reviews.Length || saved.internalDates?.Length != Reviews.Length)
+                    {
+                        saved.internalReviews = new string[Reviews.Length];
+                        saved.internalDates = new string[Reviews.Length];
+                    }
+                    return saved;
+                }
+            }
             catch (Exception ex) { Debug.LogWarning("[Spark Build] Cannot load local settings: " + ex.Message); }
             return new LocalSettings();
         }
@@ -86,15 +99,31 @@ namespace ProjectSpark.SmartBuild
         }
         public static bool Busy => Building || BuildPipeline.isBuildingPlayer || EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode;
         public static bool Interrupted => File.Exists(LockPath);
-        [Serializable] private sealed class BuildLock { public string id; public bool bundle, export; }
+        [Serializable] private sealed class BuildLock
+        {
+            public string id;
+            public bool bundle, export, restoreSymbols;
+            public int symbolLevel, symbolFormat;
+        }
+        private static void RestoreSettings(BuildLock state)
+        {
+            EditorUserBuildSettings.buildAppBundle = state.bundle;
+            EditorUserBuildSettings.exportAsGoogleAndroidProject = state.export;
+#if UNITY_ANDROID
+            if (state.restoreSymbols)
+            {
+                UnityEditor.Android.UserBuildSettings.DebugSymbols.level = (Unity.Android.Types.DebugSymbolLevel)state.symbolLevel;
+                UnityEditor.Android.UserBuildSettings.DebugSymbols.format = (Unity.Android.Types.DebugSymbolFormat)state.symbolFormat;
+            }
+#endif
+        }
         public static void RecoverInterrupted()
         {
             if (Busy) throw new InvalidOperationException("Editor is busy.");
             if (!Interrupted) return;
             var state = JsonUtility.FromJson<BuildLock>(File.ReadAllText(LockPath));
             if (state == null || string.IsNullOrEmpty(state.id)) throw new InvalidDataException("Invalid recovery journal. Inspect " + LockPath + " manually.");
-            EditorUserBuildSettings.buildAppBundle = state.bundle;
-            EditorUserBuildSettings.exportAsGoogleAndroidProject = state.export;
+            RestoreSettings(state);
             var recovery = NewRecord(BuildMode.DevelopmentAPK); recovery.result = "INTERRUPTED";
             recovery.Add("WARN", "RECOVERY", "Restored temporary build settings after interrupted run " + state.id, "Inspect the original run directory; partial artifacts are not certified.");
             WriteReport(recovery);
@@ -113,28 +142,216 @@ namespace ProjectSpark.SmartBuild
         };
         private static string Hex(byte[] bytes) => BitConverter.ToString(bytes).Replace("-", "").ToLowerInvariant();
         public static string HashFile(string path) { using (var stream = File.OpenRead(path)) using (var sha = SHA256.Create()) return Hex(sha.ComputeHash(stream)); }
-        // All files under Assets, Packages and ProjectSettings are content-hashed.
-        // This is a change detector, not a tamper-proof signing mechanism.
-        public static string Fingerprint()
+        public const BuildMode Internal = BuildMode.GOOGLE_PLAY_BASELINE_INTERNAL;
+        public static bool Bundle(BuildMode mode) => mode == Internal || mode == BuildMode.ReleaseAAB;
+        internal static string Digest(string value)
         {
-            var sb = new StringBuilder(); sb.AppendLine(Application.unityVersion).AppendLine(EditorUserBuildSettings.activeBuildTarget.ToString());
+            using var sha = SHA256.Create();
+            return Hex(sha.ComputeHash(Encoding.UTF8.GetBytes(value)));
+        }
+        // Only reorder the set of symbols. Never drop a define or normalize arbitrary YAML.
+        public static string CanonicalSettings(string input, string effectiveAndroid = null)
+        {
+            string[] lines = input.Split('\n');
+            bool defines = false;
+            for (int i = 0; i < lines.Length; i++)
+            {
+                if (lines[i].TrimEnd('\r') == "  scriptingDefineSymbols:") { defines = true; continue; }
+                if (!defines) continue;
+                if (!lines[i].StartsWith("    ", StringComparison.Ordinal)) { defines = false; continue; }
+                int prefix = lines[i].IndexOf(": ", StringComparison.Ordinal);
+                if (prefix < 4) continue;
+                string value = lines[i].Substring(prefix + 2).TrimEnd('\r');
+                if (!System.Text.RegularExpressions.Regex.IsMatch(value, @"^[a-zA-Z0-9_;]+$")) continue;
+                var list = value.Split(';');
+                Array.Sort(list, StringComparer.Ordinal);
+                // The Unity test host disables Inference Editor analytics. On the next
+                // clean launch AnalyticsDefineManager restores this flag in memory
+                // before saving it at exit. Match ONLY this one proven write lag.
+                if (effectiveAndroid != null && lines[i].StartsWith("    Android: ", StringComparison.Ordinal))
+                {
+                    var active = effectiveAndroid.Split(';').OrderBy(x=>x,StringComparer.Ordinal).ToArray();
+                    if (!list.SequenceEqual(active))
+                    {
+                        const string editorFlag = "SENTIS_ANALYTICS_ENABLED";
+                        if (list.Contains(editorFlag) || active.Count(x=>x==editorFlag)!=1 ||
+                            !list.SequenceEqual(active.Where(x=>x!=editorFlag)))
+                            throw new InvalidDataException("Unsettled Android defines. Save the project and certify again.");
+                        list = active;
+                    }
+                }
+                lines[i] = lines[i].Substring(0, prefix + 2) + string.Join(";", list) + (lines[i].EndsWith("\r") ? "\r" : "");
+            }
+            return string.Join("\n", lines);
+        }
+
+        public static string Fingerprint(BuildMode mode = BuildMode.ReleaseAAB, string manifest = null)
+        {
+            if (Busy || DirtyScenes()) throw new InvalidOperationException("Wait for clean, idle Editor state.");
+            string root = Root;
+            var rows = new List<string> { Application.unityVersion, EditorUserBuildSettings.activeBuildTarget.ToString() };
+            string active = null;
+            if (mode == Internal)
+            {
+                active = PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.Android);
+                rows.Add(Internal + "|AAB|non-development|IL2CPP|ARM64|LZ4HC|FullZip|" + EditorUserBuildSettings.androidBuildSubtarget);
+                rows.Add(string.Join(";", active.Split(';').OrderBy(x => x, StringComparer.Ordinal)));
+            }
             foreach (var dir in new[] { "Assets", "Packages", "ProjectSettings" })
             {
-                string baseDir = Path.Combine(Root, dir);
-                if (!Directory.Exists(baseDir)) continue;
-                var files = Directory.GetFiles(baseDir, "*", SearchOption.AllDirectories); Array.Sort(files, StringComparer.Ordinal);
-                foreach (string file in files)
-                {
-                    string relative = file.Substring(Root.Length + 1).Replace('\\', '/');
-                    if (relative.EndsWith(".DS_Store", StringComparison.OrdinalIgnoreCase)) continue;
-                    var info = new FileInfo(file);
-                    sb.Append(relative).Append('|').Append(info.Length).Append('|');
-                    sb.Append(HashFile(file));
-                    sb.AppendLine();
-                }
+                var files = Directory.GetFiles(Path.Combine(root,dir), "*", SearchOption.AllDirectories);
+                Array.Sort(files, StringComparer.Ordinal);
+                var result = new string[files.Length];
+                System.Threading.Tasks.Parallel.For(0, files.Length,
+                    new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = 4 }, i => {
+                        string relative = files[i].Substring(root.Length + 1).Replace('\\', '/');
+                        if (relative == "ProjectSettings/ProjectSettings.asset")
+                        {
+                            var raw = File.ReadAllText(files[i], new UTF8Encoding(false,true));
+                            var text = CanonicalSettings(raw, active);
+                            if (manifest != null)
+                                File.WriteAllText(manifest + ".settings", Digest(raw) + " raw\n" + Digest(text) + " effective\n");
+                            result[i] = relative + "|" + Encoding.UTF8.GetByteCount(text) + "|" + Digest(text);
+                        }
+                        else result[i] = relative + "|" + new FileInfo(files[i]).Length + "|" + HashFile(files[i]);
+                    });
+                rows.AddRange(result);
             }
-            foreach (var scene in EditorBuildSettings.scenes) if (scene.enabled) sb.Append(scene.path).Append('|').AppendLine(AssetDatabase.GetAssetDependencyHash(scene.path).ToString());
-            using (var sha = SHA256.Create()) return Hex(sha.ComputeHash(Encoding.UTF8.GetBytes(sb.ToString())));
+            foreach (var scene in EditorBuildSettings.scenes.Where(x=>x.enabled))
+                rows.Add("scene:" + scene.path + "|" + AssetDatabase.GetAssetDependencyHash(scene.path));
+            if (manifest != null) File.WriteAllLines(manifest, rows);
+            if (mode == Internal && active != PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.Android))
+                throw new InvalidOperationException("Android defines changed during snapshot.");
+            return Digest(string.Join("\n", rows) + "\n");
+        }
+
+        internal const string PlanPath = "Assets/Resources/SparkNativeWirePlans/Level_001_NativeWiring_Reviewed.asset";
+        internal static string Revision(out string previous, out string issue, string report = null)
+        {
+            var plan = AssetDatabase.LoadMainAssetAtPath(PlanPath);
+            if (!plan) throw new InvalidDataException("Missing native Level 1 plan.");
+            var serialized = new SerializedObject(plan);
+            var level = serialized.FindProperty("reviewedDefinition").objectReferenceValue;
+            var layout = serialized.FindProperty("reviewedLayout").objectReferenceValue;
+            previous = serialized.FindProperty("reviewedRevision").stringValue;
+            string reference = serialized.FindProperty("schematicReference").stringValue;
+            var type = plan.GetType();
+            string revision = (string)type.GetMethod("AuthoredRevision").Invoke(null,new object[]{level,layout,reference});
+            var args = new object[]{null};
+            bool valid = (bool)type.GetMethod("ValidateStoredAuthoredRevision").Invoke(plan,args);
+            issue = valid && !string.IsNullOrEmpty(revision) ? "" : args[0] as string ?? "Invalid authored revision.";
+            if (report != null)
+            {
+                var paths = AssetDatabase.GetDependencies(AssetDatabase.GetAssetPath(layout)).Where(x=>x.EndsWith(".prefab")).OrderBy(x=>x, StringComparer.Ordinal);
+                File.WriteAllLines(report,new[]{previous,revision,valid.ToString(),issue,AssetDatabase.GetAssetPath(level)}.Concat(paths));
+            }
+            return revision;
+        }
+
+        internal static readonly string[] Reviews = {
+            "Upload signing • I verified custody and the Play upload certificate or first-use status.",
+            "Ability scope • Local guest gameplay only. No online scoring, real ads, unverified automation or Motherboard Master certification.",
+            "Finalization • I reviewed the restrictions, warnings and test evidence. Internal testing only. No upload or publication."
+        };
+
+        static string UploadCertificate()
+        {
+            string file = PlayerSettings.Android.keystoreName;
+            string alias = PlayerSettings.Android.keyaliasName;
+            string protectedDir = Path.GetFullPath(Path.Combine(Root, "..", "Signing_Private"));
+            if (string.IsNullOrEmpty(file) || !Path.IsPathRooted(file) ||
+                !string.Equals(Path.GetDirectoryName(Path.GetFullPath(file)), protectedDir, StringComparison.OrdinalIgnoreCase) ||
+                !File.Exists(file) || (File.GetAttributes(file) & FileAttributes.ReparsePoint) != 0 ||
+                !System.Text.RegularExpressions.Regex.IsMatch(alias ?? "", @"^[a-zA-Z0-9_.-]+$"))
+                throw new InvalidOperationException("Select an approved external upload key directly under Signing_Private. Retired keys are ineligible.");
+            var password = PlayerSettings.Android.keystorePass;
+            if (string.IsNullOrEmpty(password) || password != PlayerSettings.Android.keyaliasPass || password.Contains("\n") || password.Contains("\r"))
+                throw new InvalidOperationException("Unlock the approved single-password PKCS12 store privately in Android Publishing Settings.");
+            string tool = Path.Combine(EditorApplication.applicationContentsPath,"PlaybackEngines/AndroidPlayer/OpenJDK/bin/keytool.exe");
+            byte[] RunTool(string operation)
+            {
+                var start = new System.Diagnostics.ProcessStartInfo(tool, operation + " -storetype PKCS12 -keystore \"" + file + "\" -alias " + alias)
+                {
+                    UseShellExecute = false, CreateNoWindow = true, RedirectStandardInput = true,
+                    RedirectStandardError = true, RedirectStandardOutput = true
+                };
+                using var process = System.Diagnostics.Process.Start(start);
+                process.BeginErrorReadLine();
+                using var bytes = new MemoryStream();
+                var copy = process.StandardOutput.BaseStream.CopyToAsync(bytes);
+                using (var stdin = process.StandardInput) stdin.WriteLine(password);
+                if (!process.WaitForExit(15000) || process.ExitCode != 0 || !copy.Wait(2000) || bytes.Length == 0)
+                    throw new InvalidOperationException("Private key authentication failed. Check store, alias and local credentials.");
+                return bytes.ToArray();
+            }
+            using var sha = SHA256.Create();
+            string cert = Hex(sha.ComputeHash(RunTool("-exportcert")));
+            if (cert == "620ab3d82e2db31d56ca13aae0d1c52ed10d96dafc3892dd1816c9f47cfa73db" ||
+                cert == "edc340f41920bc5833015cdf174725c1f75993de9f2845907db76d26cb725a93")
+                throw new InvalidOperationException("Retired or distribution certificate. Use a distinct approved upload key.");
+            RunTool("-certreq"); // Demonstrate private-key access without writing a CSR or passing a password in argv.
+            return cert;
+        }
+
+        internal static void InternalChecks(LocalSettings settings, BuildRecord r, bool requireApproval)
+        {
+            try
+            {
+                if (r.mode != Internal.ToString() || r.scenes.Count != 2 || !r.scenes[0].EndsWith("/Bootstrap.unity") || !r.scenes[1].EndsWith("/MainMenu.unity") ||
+                    PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android) != "com.sarabix.spark" ||
+                    PlayerSettings.Android.targetArchitectures != AndroidArchitecture.ARM64 ||
+                    (int)PlayerSettings.Android.minSdkVersion != 25 || (int)PlayerSettings.Android.targetSdkVersion < 36 ||
+                    PlayerSettings.GetManagedStrippingLevel(NamedBuildTarget.Android) != ManagedStrippingLevel.Low ||
+                    r.version != "0.1.0" || r.versionCode != 1 || !settings.checkMissingScripts ||
+                    EditorUserBuildSettings.androidBuildSubtarget != MobileTextureSubtarget.ETC2 && EditorUserBuildSettings.androidBuildSubtarget != MobileTextureSubtarget.Generic)
+                    r.Add("BLOCK","BASELINE_CONFIG","Check 0.1.0 (1), scene order, package, API 25/36+, ARM64, Low stripping, Generic or ETC2 and script checks.");
+                const string services = "Assets/ProjectSpark/GlobalServices/";
+                var firebase = File.ReadAllText("Assets/google-services.json");
+                var global = new SerializedObject(AssetDatabase.LoadMainAssetAtPath(services+"Resources/SparkGlobalServicesSettings.asset"));
+                var identity = new SerializedObject(AssetDatabase.LoadMainAssetAtPath(services+"Resources/SparkIdentitySettings.asset"));
+                var ads = new SerializedObject(AssetDatabase.LoadMainAssetAtPath(services+"Advertising/Generated/SparkAdSettings.asset"));
+                var list = global.FindProperty("services");
+                if (!System.Text.RegularExpressions.Regex.IsMatch(firebase, @"""project_id""\s*:\s*""project-spark-e2eec""") ||
+                    !System.Text.RegularExpressions.Regex.IsMatch(firebase, @"""package_name""\s*:\s*""com\.sarabix\.spark""") ||
+                    firebase.Contains("project-spark-v13-staging") || firebase.Contains("com.sarabix.spark.staging") ||
+                    identity.FindProperty("enableStagingAndroid").boolValue ||
+                    identity.FindProperty("expectedPackage").stringValue != "com.sarabix.spark" ||
+                    identity.FindProperty("expectedFirebaseProject").stringValue != "project-spark-e2eec" ||
+                    ads.FindProperty("allowDeviceTestAds").boolValue || global.FindProperty("environment").intValue != 0 ||
+                    list.arraySize == 0 || Enumerable.Range(0,list.arraySize).Any(i=>list.GetArrayElementAtIndex(i).FindPropertyRelative("mode").intValue is not (0 or 1)))
+                    r.Add("BLOCK","SERVICE_LOCK","Require production identity, no staging switch, no live services or device ads.");
+                string rev = Revision(out var previous,out var reason);
+                r.Add(reason.Length==0 ? "INFO":requireApproval ? "BLOCK":"WARN","LEVEL1",previous+" → "+rev+" "+reason);
+                if (!requireApproval) return;
+                string cert = UploadCertificate();
+                r.Add("INFO","UPLOAD_SHA256",cert);
+                string scope = ReviewScope(r,cert,rev);
+                for (int i=0;i<Reviews.Length;i++)
+                    if (settings.internalReviews == null || i>=settings.internalReviews.Length || settings.internalReviews[i] != Digest(scope + Reviews[i]))
+                        r.Add("BLOCK","INTERNAL_REVIEW",Reviews[i]);
+            }
+            catch (Exception ex) { r.Add("BLOCK","INTERNAL_GATE",ex.Message); }
+        }
+        static string ReviewScope(BuildRecord r, string cert, string rev) =>
+            Internal + "|" + r.fingerprint + "|" + r.testSession + "|" + cert + "|" + rev;
+        internal static void ReviewInternal(LocalSettings settings, int index, BuildRecord shown)
+        {
+            if (Application.isBatchMode || settings.mode != Internal || shown == null || shown.mode != Internal.ToString())
+                throw new InvalidOperationException("Run the internal preflight first.");
+            var current = Preflight(settings, true, true);
+            if (current.fingerprint != shown.fingerprint || current.testSession != shown.testSession ||
+                current.findings.Any(f=>f.severity=="BLOCK" && f.code!="INTERNAL_REVIEW") || string.IsNullOrEmpty(current.testSession))
+                throw new InvalidOperationException("Resolve non-approval blockers and refresh preflight first.");
+            var cert = current.findings.Single(x=>x.code=="UPLOAD_SHA256").message;
+            var rev = Revision(out _,out var error);
+            string scope = ReviewScope(current,cert,rev);
+            if (error.Length!=0 || Enumerable.Range(0,index).Any(i=>settings.internalReviews[i]!=Digest(scope+Reviews[i])))
+                throw new InvalidOperationException("Review the current revision in order.");
+            if (!EditorUtility.DisplayDialog("Internal test approval", Reviews[index]+"\n\nSource "+current.fingerprint+"\nLevel 1 "+rev+"\nTests "+current.testSession+"\nUpload SHA-256 "+cert,"Approve this scope","Cancel")) return;
+            settings.internalReviews[index] = Digest(scope + Reviews[index]);
+            settings.internalDates[index] = DateTime.UtcNow.ToString("o");
+            for (int n=index+1;n<Reviews.Length;n++) settings.internalReviews[n]=settings.internalDates[n]="";
+            Save(settings);
         }
         public static void Approve(LocalSettings settings, bool final, string evidence)
         {
@@ -153,7 +370,7 @@ namespace ProjectSpark.SmartBuild
             }
             Save(settings);
         }
-        private static bool DirtyScenes() { for (int i = 0; i < SceneManager.sceneCount; i++) if (SceneManager.GetSceneAt(i).isDirty) return true; return false; }
+        internal static bool DirtyScenes() { for (int i = 0; i < SceneManager.sceneCount; i++) if (SceneManager.GetSceneAt(i).isDirty) return true; return false; }
         public static string ToolPath(string property, string bundledName)
         {
             foreach (var a in AppDomain.CurrentDomain.GetAssemblies())
@@ -174,7 +391,7 @@ namespace ProjectSpark.SmartBuild
                 ok = Directory.EnumerateFiles(Path.Combine(path, "lib"), "gradle-launcher-*.jar").Any();
             r.Add(ok ? "PASS" : "WARN", "TOOL_" + label, label + ": " + path, ok ? "" : "Check Unity Hub Android modules and Preferences > External Tools. Path discovery is best-effort.");
         }
-        public static BuildRecord Preflight(LocalSettings settings, bool includeGate = true, bool deep = true)
+        public static BuildRecord Preflight(LocalSettings settings, bool includeGate = true, bool deep = true, string manifest = null)
         {
             var r = NewRecord(settings.mode);
             if (Busy) r.Add("BLOCK", "BUSY", "Editor is compiling, importing, playing or building.", "Wait for the Editor to become idle.");
@@ -216,20 +433,21 @@ namespace ProjectSpark.SmartBuild
                 if ((PlayerSettings.Android.targetArchitectures & AndroidArchitecture.ARM64) == 0) r.Add("BLOCK", "ARM64", "Release policy requires ARM64.", "Enable ARM64 in Android Player Settings.");
             }
             if (PlayerSettings.Android.bundleVersionCode < 1) r.Add("BLOCK", "VERSION", "Android version code must be positive.");
-            if (settings.mode != BuildMode.ReleaseAAB && PlayerSettings.Android.buildApkPerCpuArchitecture) r.Add("BLOCK", "SPLIT_APK", "Split APK per architecture is enabled.", "Disable split APKs for this single-artifact pipeline.");
+            if (!Bundle(settings.mode) && PlayerSettings.Android.buildApkPerCpuArchitecture) r.Add("BLOCK", "SPLIT_APK", "Split APK per architecture is enabled.", "Disable split APKs for this single-artifact pipeline.");
             ScanAssets(r);
             if (deep && !Busy && !DirtyScenes() && r.scenes.Count > 0) { try { SmartBuildAdvanced.Audit(r, includeGate || settings.auditAllAssets); } catch (Exception ex) { r.Add("BLOCK", "DEEP_AUDIT_FAILED", ex.Message); } }
             if (!Busy && !DirtyScenes())
             {
-                try { r.fingerprint = Fingerprint(); } catch (Exception ex) { r.Add("BLOCK", "FINGERPRINT", ex.Message, "Check file access and wait for asset changes to settle."); }
+                try { r.fingerprint = Fingerprint(settings.mode, manifest); } catch (Exception ex) { r.Add("BLOCK", "FINGERPRINT", ex.Message, "Check file access and wait for asset changes to settle."); }
             }
-            if (includeGate)
+            if (includeGate && settings.mode != Internal)
             {
                 r.abilityEvidence = settings.abilityEvidence; r.finalEvidence = settings.finalEvidence; r.abilityUtc = settings.abilityUtc; r.finalUtc = settings.finalUtc;
                 if (string.IsNullOrEmpty(r.fingerprint) || settings.abilityFingerprint != r.fingerprint) r.Add("BLOCK", "GATE_ABILITIES", "Ability development approval is missing or stale.", "Record evidence after manual and automatic abilities are complete.");
                 if (string.IsNullOrEmpty(r.fingerprint) || settings.finalFingerprint != r.fingerprint) r.Add("BLOCK", "GATE_FINAL", "Integration/finalization approval is missing or stale.", "Record actual finalization evidence after the ability stage.");
             }
             if (includeGate) SmartBuildAdvanced.CheckTests(r);
+            if (includeGate && settings.mode == Internal) InternalChecks(settings, r, true);
             return r;
         }
         private static void ScanAssets(BuildRecord r)
@@ -272,18 +490,32 @@ namespace ProjectSpark.SmartBuild
             if (r.HasErrors) { r.result = "BLOCKED"; WriteReport(r); return r; }
             if (settings.strictWarnings) foreach (var f in r.findings) if (f.severity == "WARN") { r.result = "BLOCKED_WARNINGS"; WriteReport(r); return r; }
             string runFolder = Path.Combine(OutputRoot, r.id); Directory.CreateDirectory(runFolder);
-            string suffix = settings.mode == BuildMode.ReleaseAAB ? ".aab" : ".apk";
+            string suffix = Bundle(settings.mode) ? ".aab" : ".apk";
             r.output = Path.Combine(runFolder, "ProjectSpark_" + settings.mode + suffix);
             r.result = "RUNNING"; WriteReport(r);
             bool oldBundle = EditorUserBuildSettings.buildAppBundle, oldExport = EditorUserBuildSettings.exportAsGoogleAndroidProject;
             Directory.CreateDirectory(Path.GetDirectoryName(LockPath));
-            File.WriteAllText(LockPath, JsonUtility.ToJson(new BuildLock { id = r.id, bundle = oldBundle, export = oldExport }));
+            var previous = new BuildLock { id = r.id, bundle = oldBundle, export = oldExport };
+#if UNITY_ANDROID
+            previous.restoreSymbols = Bundle(settings.mode);
+            previous.symbolLevel = (int)UnityEditor.Android.UserBuildSettings.DebugSymbols.level;
+            previous.symbolFormat = (int)UnityEditor.Android.UserBuildSettings.DebugSymbols.format;
+#endif
+            File.WriteAllText(LockPath, JsonUtility.ToJson(previous));
             Building = true; AuditMissingScripts = settings.checkMissingScripts;
             try
             {
-                EditorUserBuildSettings.buildAppBundle = settings.mode == BuildMode.ReleaseAAB;
+                EditorUserBuildSettings.buildAppBundle = Bundle(settings.mode);
                 EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
                 BuildOptions options = BuildOptions.DetailedBuildReport;
+                if (Bundle(settings.mode))
+                {
+                    options |= BuildOptions.CompressWithLz4HC;
+#if UNITY_ANDROID
+                    UnityEditor.Android.UserBuildSettings.DebugSymbols.level = Unity.Android.Types.DebugSymbolLevel.Full;
+                    UnityEditor.Android.UserBuildSettings.DebugSymbols.format = Unity.Android.Types.DebugSymbolFormat.Zip;
+#endif
+                }
                 if (settings.mode == BuildMode.DevelopmentAPK) options |= BuildOptions.Development;
                 if (settings.cleanBuild) options |= BuildOptions.CleanBuildCache;
                 if (settings.strictWarnings) options |= BuildOptions.StrictMode;
@@ -299,7 +531,7 @@ namespace ProjectSpark.SmartBuild
                 if (s.result == BuildResult.Succeeded && File.Exists(r.output) && new FileInfo(r.output).Length > 0) { r.bytes = new FileInfo(r.output).Length;
                     using (var stream = File.OpenRead(r.output)) using (var archive = new ZipArchive(stream, ZipArchiveMode.Read))
                     {
-                        string manifest = settings.mode == BuildMode.ReleaseAAB ? "base/manifest/AndroidManifest.xml" : "AndroidManifest.xml";
+                        string manifest = Bundle(settings.mode) ? "base/manifest/AndroidManifest.xml" : "AndroidManifest.xml";
                         if (archive.GetEntry(manifest) == null) throw new InvalidDataException("Expected Android manifest is missing from output archive.");
                     }
                     r.sha256 = HashFile(r.output); }
@@ -308,7 +540,7 @@ namespace ProjectSpark.SmartBuild
             catch (Exception ex) { r.result = "FAILED"; r.messages.Add(ex.ToString()); }
             finally
             {
-                try { EditorUserBuildSettings.buildAppBundle = oldBundle; EditorUserBuildSettings.exportAsGoogleAndroidProject = oldExport; File.Delete(LockPath); }
+                try { RestoreSettings(previous); File.Delete(LockPath); }
                 catch (Exception ex) { r.result = "RECOVERY_REQUIRED"; r.messages.Add("Settings restore failed: " + ex.Message); }
                 Building = false; AuditMissingScripts = false; EditorUtility.ClearProgressBar();
                 r.diagnosis = Diagnose(string.Join("\n", r.messages)); WriteReport(r);

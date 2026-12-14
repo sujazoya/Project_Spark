@@ -56,7 +56,7 @@ namespace ProjectSpark.UIManagement
             }
             if (!escapeClosesTopPanel || SparkUIMonitorDashboard.IsConsoleVisible) return;
 #if ENABLE_LEGACY_INPUT_MANAGER
-            if (Input.GetKeyDown(KeyCode.Escape)) Back();
+            if (Input.GetKeyDown(KeyCode.Escape) && !ProjectSpark.Bootstrap.Bootstrap.HandleHubBack()) Back();
 #endif
         }
         [ContextMenu("Rebuild panel registry")]

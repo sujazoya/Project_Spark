@@ -42,6 +42,7 @@ namespace ProjectSpark.Measurement
         private Vector3 handTipLocal;
 
         internal SparkMultimeter Meter => multimeter;
+        internal bool IsHeldForMeasurement => physicalOwner;
 
         internal bool BeginHandContact(Object owner, Vector3 tipLocal)
         {

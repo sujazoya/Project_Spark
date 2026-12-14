@@ -24,7 +24,21 @@ namespace ProjectSpark.SparkV5.Pro.Editor
             foreach (string service in new[] { "android.speech.RecognitionService", "android.intent.action.TTS_SERVICE" })
                 if (!queries.Descendants("action").Any(action => (string)action.Attribute(android + "name") == service))
                     queries.Add(new XElement("intent", new XElement("action", new XAttribute(android + "name", service))));
+            AddGameLoopFilter(manifest);
             document.Save(manifestPath);
+        }
+
+        internal static void AddGameLoopFilter(XElement manifest)
+        {
+            XNamespace android = "http://schemas.android.com/apk/res/android";
+            var activity = manifest.Descendants("activity").Single(element =>
+                (string)element.Attribute(android + "name") == "com.unity3d.player.UnityPlayerGameActivity");
+            const string loop = "com.google.intent.action.TEST_LOOP";
+            if (!activity.Descendants("action").Any(action => (string)action.Attribute(android + "name") == loop))
+                activity.Add(new XElement("intent-filter",
+                    new XElement("action", new XAttribute(android + "name", loop)),
+                    new XElement("category", new XAttribute(android + "name", "android.intent.category.DEFAULT")),
+                    new XElement("data", new XAttribute(android + "mimeType", "application/javascript"))));
         }
     }
 }

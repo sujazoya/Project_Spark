@@ -262,6 +262,7 @@ namespace ProjectSpark.GlobalServices.Advertising
         internal static bool SafeToShow()
         {
             if (!Application.isFocused) return false;
+            if (ProjectSpark.Bootstrap.Bootstrap.PrivacyVisible) return true;
             string scene = SceneManager.GetActiveScene().name;
             if (Debug.isDebugBuild && (scene == ProjectSpark.GlobalServices.AbsoluteV11.SparkV11DeviceLab.LabScene ||
                 scene == "SparkAdPreview" || scene == "SparkAdsV107Test")) return true;

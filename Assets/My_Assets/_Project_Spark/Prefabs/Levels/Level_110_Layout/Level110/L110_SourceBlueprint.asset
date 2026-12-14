@@ -1,0 +1,3576 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c074bf70cd4287e4882cbf5799434ef7, type: 3}
+  m_Name: L110_SourceBlueprint
+  m_EditorClassIdentifier: ProjectSpark.AutoLevelGenerator.Runtime::ProjectSpark.AutoLevelGenerator.SparkAutoLevelBlueprint
+  schemaVersion: 1
+  levelId: 110
+  boardId: PWR18
+  displayName: "Power Integrity \u2014 Voltage Dominion"
+  boardWidthMm: 310
+  boardHeightMm: 230
+  copperLayers: 12
+  millimetersToUnityUnits: 0.001
+  parts:
+  - Id: L110_U01_CPU_DynamicLoad
+    Type: CPU
+    AssetPath: 
+    Xmm: -3
+    Ymm: 29
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Dynamic CPU load and ripple measurement target
+  - Id: L110_U02_DDR4
+    Type: DDR4
+    AssetPath: 
+    Xmm: 71
+    Ymm: 39
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Downstream memory power qualification
+  - Id: L110_U03_DDR4
+    Type: DDR4
+    AssetPath: 
+    Xmm: 91
+    Ymm: 39
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Downstream memory power qualification
+  - Id: L110_U04_PWM_VRM_Controller
+    Type: CONTROLLER
+    AssetPath: 
+    Xmm: -125
+    Ymm: 88
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U05_PowerSequencer
+    Type: IC
+    AssetPath: 
+    Xmm: -111
+    Ymm: -69
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U06_FeedbackMonitor
+    Type: IC
+    AssetPath: 
+    Xmm: 106
+    Ymm: 72
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U07_PowerIntegrityRecorder
+    Type: IC
+    AssetPath: 
+    Xmm: 112
+    Ymm: -56
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U08_CPU_LoadController
+    Type: CONTROLLER
+    AssetPath: 
+    Xmm: 45
+    Ymm: -71
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U09_Firmware
+    Type: IC
+    AssetPath: 
+    Xmm: -62
+    Ymm: -94
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U10_PCIe_Controller
+    Type: CONTROLLER
+    AssetPath: 
+    Xmm: 11
+    Ymm: -93
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U11_SystemController
+    Type: CONTROLLER
+    AssetPath: 
+    Xmm: 39
+    Ymm: -92
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U12_ReferenceClock
+    Type: IC
+    AssetPath: 
+    Xmm: -16
+    Ymm: -92
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U13_SensorHub
+    Type: IC
+    AssetPath: 
+    Xmm: 128
+    Ymm: 21
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U14_PowerGood
+    Type: IC
+    AssetPath: 
+    Xmm: 123
+    Ymm: 84
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U15_VRM_PMIC
+    Type: IC
+    AssetPath: 
+    Xmm: -129
+    Ymm: 27
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U16_AuxiliaryPMIC
+    Type: IC
+    AssetPath: 
+    Xmm: -130
+    Ymm: -55
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U17_ThermalMonitor
+    Type: IC
+    AssetPath: 
+    Xmm: 111
+    Ymm: -75
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U18_TrustedPowerHealth
+    Type: IC
+    AssetPath: 
+    Xmm: 120
+    Ymm: 47
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_U19_IndependentSafety
+    Type: IC
+    AssetPath: 
+    Xmm: 130
+    Ymm: -6
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_Q01_MOSFET
+    Type: MOSFET
+    AssetPath: 
+    Xmm: -130
+    Ymm: 62
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Main and auxiliary power switching
+  - Id: L110_Q02_MOSFET
+    Type: MOSFET
+    AssetPath: 
+    Xmm: -112
+    Ymm: 62
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Main and auxiliary power switching
+  - Id: L110_Q03_MOSFET
+    Type: MOSFET
+    AssetPath: 
+    Xmm: -130
+    Ymm: 45
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Main and auxiliary power switching
+  - Id: L110_Q04_MOSFET
+    Type: MOSFET
+    AssetPath: 
+    Xmm: -112
+    Ymm: 45
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Main and auxiliary power switching
+  - Id: L110_Q05_MOSFET
+    Type: MOSFET
+    AssetPath: 
+    Xmm: -130
+    Ymm: 28
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: VRM phase 3 current-sense diagnosis
+  - Id: L110_Q06_MOSFET
+    Type: MOSFET
+    AssetPath: 
+    Xmm: -112
+    Ymm: 28
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: VRM phase 3 current-sense diagnosis
+  - Id: L110_Q07_MOSFET
+    Type: MOSFET
+    AssetPath: 
+    Xmm: -130
+    Ymm: 11
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Main and auxiliary power switching
+  - Id: L110_Q08_MOSFET
+    Type: MOSFET
+    AssetPath: 
+    Xmm: -112
+    Ymm: 11
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Main and auxiliary power switching
+  - Id: L110_Q09_MOSFET
+    Type: MOSFET
+    AssetPath: 
+    Xmm: -130
+    Ymm: -6
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Main and auxiliary power switching
+  - Id: L110_Q10_MOSFET
+    Type: MOSFET
+    AssetPath: 
+    Xmm: -112
+    Ymm: -6
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Main and auxiliary power switching
+  - Id: L110_L01_INDUCTOR
+    Type: INDUCTOR
+    AssetPath: 
+    Xmm: -87
+    Ymm: 68
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Individual current sharing phase
+  - Id: L110_L02_INDUCTOR
+    Type: INDUCTOR
+    AssetPath: 
+    Xmm: -87
+    Ymm: 51
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Individual current sharing phase
+  - Id: L110_L03_INDUCTOR
+    Type: INDUCTOR
+    AssetPath: 
+    Xmm: -87
+    Ymm: 34
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Individual current sharing phase
+  - Id: L110_L04_INDUCTOR
+    Type: INDUCTOR
+    AssetPath: 
+    Xmm: -87
+    Ymm: 17
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Individual current sharing phase
+  - Id: L110_L05_INDUCTOR
+    Type: INDUCTOR
+    AssetPath: 
+    Xmm: -87
+    Ymm: 0
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Auxiliary regulator
+  - Id: L110_L06_INDUCTOR
+    Type: INDUCTOR
+    AssetPath: 
+    Xmm: -87
+    Ymm: -17
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Auxiliary regulator
+  - Id: L110_R01_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 108
+    Ymm: -45
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R02_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -132
+    Ymm: 91
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R03_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -52
+    Ymm: 3
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R04_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 100
+    Ymm: -61
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R05_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 92
+    Ymm: 91
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R06_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 100
+    Ymm: 3
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R07_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -28
+    Ymm: -85
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R08_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -20
+    Ymm: -93
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R09_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 44
+    Ymm: 75
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R10_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -84
+    Ymm: -93
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R11_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 4
+    Ymm: 91
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R12_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -52
+    Ymm: 43
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R13_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 52
+    Ymm: 51
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R14_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -60
+    Ymm: 83
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R15_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -52
+    Ymm: 27
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R16_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 4
+    Ymm: -53
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R17_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 108
+    Ymm: -53
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R18_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 28
+    Ymm: 75
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R19_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 52
+    Ymm: 83
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R20_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 68
+    Ymm: 3
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R21_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -76
+    Ymm: 91
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R22_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 20
+    Ymm: -53
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R23_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -44
+    Ymm: -61
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R24_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 28
+    Ymm: -53
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R25_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -140
+    Ymm: 27
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R26_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -124
+    Ymm: -93
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R27_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 68
+    Ymm: -21
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R28_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 140
+    Ymm: -53
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R29_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 100
+    Ymm: -77
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R30_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 132
+    Ymm: -69
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R31_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -52
+    Ymm: 11
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R32_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -140
+    Ymm: -29
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R33_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: 84
+    Ymm: -69
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_R34_RESISTOR
+    Type: RESISTOR
+    AssetPath: 
+    Xmm: -132
+    Ymm: -29
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Precision feedback/sense component; individual pin assignment pending
+  - Id: L110_C01_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 52
+    Ymm: -13
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C02_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 84
+    Ymm: -13
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C03_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -140
+    Ymm: -21
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C04_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -68
+    Ymm: -69
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C05_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 44
+    Ymm: -77
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C06_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 116
+    Ymm: -93
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C07_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -68
+    Ymm: -61
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C08_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 124
+    Ymm: -53
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C09_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 140
+    Ymm: -77
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C10_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -76
+    Ymm: -53
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C11_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -140
+    Ymm: 75
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C12_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -20
+    Ymm: 83
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C13_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -124
+    Ymm: -61
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C14_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -100
+    Ymm: 91
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C15_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 132
+    Ymm: -93
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C16_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -60
+    Ymm: 51
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C17_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 28
+    Ymm: 91
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C18_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -116
+    Ymm: -69
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C19_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 36
+    Ymm: 83
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C20_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 44
+    Ymm: -61
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C21_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 84
+    Ymm: -5
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C22_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 124
+    Ymm: -61
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C23_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 60
+    Ymm: -69
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C24_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -124
+    Ymm: -21
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C25_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -100
+    Ymm: -85
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C26_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: 132
+    Ymm: -45
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C27_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -68
+    Ymm: 91
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C28_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -36
+    Ymm: -61
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C29_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -36
+    Ymm: -93
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_C30_CAPACITOR
+    Type: CAPACITOR
+    AssetPath: 
+    Xmm: -52
+    Ymm: 83
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: SMD decoupling and filtering
+  - Id: L110_CP01_POLYMER_CAP
+    Type: POLYMER_CAP
+    AssetPath: 
+    Xmm: -124
+    Ymm: -77
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Bulk output filtering; F1 fault target in output bank
+  - Id: L110_CP02_POLYMER_CAP
+    Type: POLYMER_CAP
+    AssetPath: 
+    Xmm: 4
+    Ymm: -93
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Bulk output filtering; F1 fault target in output bank
+  - Id: L110_CP03_POLYMER_CAP
+    Type: POLYMER_CAP
+    AssetPath: 
+    Xmm: 92
+    Ymm: -13
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Bulk output filtering; F1 fault target in output bank
+  - Id: L110_CP04_POLYMER_CAP
+    Type: POLYMER_CAP
+    AssetPath: 
+    Xmm: 52
+    Ymm: 11
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Bulk output filtering; F1 fault target in output bank
+  - Id: L110_CP05_POLYMER_CAP
+    Type: POLYMER_CAP
+    AssetPath: 
+    Xmm: -52
+    Ymm: 67
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Bulk output filtering; F1 fault target in output bank
+  - Id: L110_CP06_POLYMER_CAP
+    Type: POLYMER_CAP
+    AssetPath: 
+    Xmm: -116
+    Ymm: -61
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Bulk output filtering; F1 fault target in output bank
+  - Id: L110_CP07_POLYMER_CAP
+    Type: POLYMER_CAP
+    AssetPath: 
+    Xmm: 100
+    Ymm: -93
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Bulk output filtering; F1 fault target in output bank
+  - Id: L110_J01_HEADER
+    Type: CONNECTOR
+    AssetPath: 
+    Xmm: -133
+    Ymm: -104
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Power/service/diagnostic connector
+  - Id: L110_J02_HEADER
+    Type: CONNECTOR
+    AssetPath: 
+    Xmm: -91
+    Ymm: 104
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Power/service/diagnostic connector
+  - Id: L110_J03_HEADER
+    Type: CONNECTOR
+    AssetPath: 
+    Xmm: -49
+    Ymm: -104
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Power/service/diagnostic connector
+  - Id: L110_J04_HEADER
+    Type: CONNECTOR
+    AssetPath: 
+    Xmm: -7
+    Ymm: 104
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Power/service/diagnostic connector
+  - Id: L110_J05_HEADER
+    Type: CONNECTOR
+    AssetPath: 
+    Xmm: 35
+    Ymm: -104
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Power/service/diagnostic connector
+  - Id: L110_J06_HEADER
+    Type: CONNECTOR
+    AssetPath: 
+    Xmm: 77
+    Ymm: 104
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Power/service/diagnostic connector
+  - Id: L110_J07_HEADER
+    Type: CONNECTOR
+    AssetPath: 
+    Xmm: 119
+    Ymm: -104
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Power/service/diagnostic connector
+  - Id: L110_T01_SENSOR
+    Type: SENSOR
+    AssetPath: 
+    Xmm: 53
+    Ymm: 75
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Thermal/current/voltage sensor
+  - Id: L110_T02_SENSOR
+    Type: SENSOR
+    AssetPath: 
+    Xmm: 106
+    Ymm: 5
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Thermal/current/voltage sensor
+  - Id: L110_T03_SENSOR
+    Type: SENSOR
+    AssetPath: 
+    Xmm: -59
+    Ymm: 82
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Thermal/current/voltage sensor
+  - Id: L110_T04_SENSOR
+    Type: SENSOR
+    AssetPath: 
+    Xmm: -54
+    Ymm: -77
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Thermal/current/voltage sensor
+  - Id: L110_T05_SENSOR
+    Type: SENSOR
+    AssetPath: 
+    Xmm: -98
+    Ymm: -92
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Thermal/current/voltage sensor
+  - Id: L110_T06_SENSOR
+    Type: SENSOR
+    AssetPath: 
+    Xmm: 112
+    Ymm: -86
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: Thermal/current/voltage sensor
+  - Id: L110_F01_PROTECTION
+    Type: PROTECTION
+    AssetPath: 
+    Xmm: -117
+    Ymm: -84
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_F02_PROTECTION
+    Type: PROTECTION
+    AssetPath: 
+    Xmm: -65
+    Ymm: -84
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_F03_PROTECTION
+    Type: PROTECTION
+    AssetPath: 
+    Xmm: -13
+    Ymm: -84
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_F04_PROTECTION
+    Type: PROTECTION
+    AssetPath: 
+    Xmm: 39
+    Ymm: -84
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_D01_STATUS_LED
+    Type: LED
+    AssetPath: 
+    Xmm: 100
+    Ymm: -103
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_D02_STATUS_LED
+    Type: LED
+    AssetPath: 
+    Xmm: 110
+    Ymm: -103
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_D03_STATUS_LED
+    Type: LED
+    AssetPath: 
+    Xmm: 120
+    Ymm: -103
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_D04_STATUS_LED
+    Type: LED
+    AssetPath: 
+    Xmm: 130
+    Ymm: -103
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_SW01_CONFIG
+    Type: SWITCH
+    AssetPath: 
+    Xmm: 40
+    Ymm: 88
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_SW02_CONFIG
+    Type: SWITCH
+    AssetPath: 
+    Xmm: 50
+    Ymm: 88
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 
+  - Id: L110_W173_TrustedPowerHealthJumper
+    Type: JUMPER
+    AssetPath: 
+    Xmm: 128
+    Ymm: -31
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 1
+    Notes: 'Physical safety link: start disconnected in playable scene'
+  - Id: L110_PWR18_EmptyPCB
+    Type: PCB
+    AssetPath: 
+    Xmm: 0
+    Ymm: 0
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_CPU_RetentionSocket
+    Type: SOCKET
+    AssetPath: 
+    Xmm: -3
+    Ymm: 29
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_CPU_RemovableHeatsink
+    Type: CPU_HEATSINK
+    AssetPath: 
+    Xmm: -3
+    Ymm: 29
+    Zmm: 3
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_CPU_HeatpipeAssembly
+    Type: HEATPIPE
+    AssetPath: 
+    Xmm: -3
+    Ymm: 67
+    Zmm: 9
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_VRM_RemovableSpreader
+    Type: VRM_SPREAD
+    AssetPath: 
+    Xmm: -112
+    Ymm: 40
+    Zmm: 6
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_VRM_Phase1_ThermalPad
+    Type: THERMAL_PAD
+    AssetPath: 
+    Xmm: -120
+    Ymm: 67
+    Zmm: 2.3
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_VRM_Phase2_ThermalPad
+    Type: THERMAL_PAD
+    AssetPath: 
+    Xmm: -120
+    Ymm: 50
+    Zmm: 2.3
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_VRM_Phase3_ThermalPad
+    Type: THERMAL_PAD
+    AssetPath: 
+    Xmm: -120
+    Ymm: 33
+    Zmm: 2.3
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_VRM_Phase4_ThermalPad
+    Type: THERMAL_PAD
+    AssetPath: 
+    Xmm: -120
+    Ymm: 16
+    Zmm: 2.3
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_PCIe_x16_Slot
+    Type: PCIE
+    AssetPath: 
+    Xmm: -65
+    Ymm: -41
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_PCIe_x4_Slot
+    Type: PCIE_X4
+    AssetPath: 
+    Xmm: -75
+    Ymm: -66
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_24PinPowerHeader
+    Type: POWER_HEADER
+    AssetPath: 
+    Xmm: 109
+    Ymm: 102
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_8PinCPUHeader
+    Type: POWER_HEADER
+    AssetPath: 
+    Xmm: -87
+    Ymm: 104
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_OutputCapacitorBank
+    Type: CAP_BANK
+    AssetPath: 
+    Xmm: 1
+    Ymm: -23
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_ChipsetHeatsink
+    Type: CHIPSET_SHROUD
+    AssetPath: 
+    Xmm: 67
+    Ymm: -57
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_IO_BrushedAluminumShroud
+    Type: IO_SHROUD
+    AssetPath: 
+    Xmm: -147
+    Ymm: 50
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_W173_Socket
+    Type: JUMPER_SOCKET
+    AssetPath: 
+    Xmm: 128
+    Ymm: -31
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_CopperLayer01_Reference
+    Type: POWER_PLANE
+    AssetPath: 
+    Xmm: -107
+    Ymm: -16
+    Zmm: -2
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Layer-visualization reference only, not electrical topology
+  - Id: L110_CopperLayer02_Reference
+    Type: POWER_PLANE
+    AssetPath: 
+    Xmm: -86
+    Ymm: -16
+    Zmm: -2.13
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Layer-visualization reference only, not electrical topology
+  - Id: L110_CopperLayer03_Reference
+    Type: POWER_PLANE
+    AssetPath: 
+    Xmm: -65
+    Ymm: -16
+    Zmm: -2.26
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Layer-visualization reference only, not electrical topology
+  - Id: L110_CopperLayer04_Reference
+    Type: POWER_PLANE
+    AssetPath: 
+    Xmm: -44
+    Ymm: -16
+    Zmm: -2.39
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Layer-visualization reference only, not electrical topology
+  - Id: L110_CopperLayer05_Reference
+    Type: POWER_PLANE
+    AssetPath: 
+    Xmm: -107
+    Ymm: -24
+    Zmm: -2.52
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Layer-visualization reference only, not electrical topology
+  - Id: L110_CopperLayer06_Reference
+    Type: POWER_PLANE
+    AssetPath: 
+    Xmm: -86
+    Ymm: -24
+    Zmm: -2.65
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Layer-visualization reference only, not electrical topology
+  - Id: L110_CopperLayer07_Reference
+    Type: POWER_PLANE
+    AssetPath: 
+    Xmm: -65
+    Ymm: -24
+    Zmm: -2.78
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Layer-visualization reference only, not electrical topology
+  - Id: L110_CopperLayer08_Reference
+    Type: POWER_PLANE
+    AssetPath: 
+    Xmm: -44
+    Ymm: -24
+    Zmm: -2.91
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Layer-visualization reference only, not electrical topology
+  - Id: L110_CopperLayer09_Reference
+    Type: POWER_PLANE
+    AssetPath: 
+    Xmm: -107
+    Ymm: -32
+    Zmm: -3.04
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Layer-visualization reference only, not electrical topology
+  - Id: L110_CopperLayer10_Reference
+    Type: POWER_PLANE
+    AssetPath: 
+    Xmm: -86
+    Ymm: -32
+    Zmm: -3.17
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Layer-visualization reference only, not electrical topology
+  - Id: L110_CopperLayer11_Reference
+    Type: POWER_PLANE
+    AssetPath: 
+    Xmm: -65
+    Ymm: -32
+    Zmm: -3.3
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Layer-visualization reference only, not electrical topology
+  - Id: L110_CopperLayer12_Reference
+    Type: POWER_PLANE
+    AssetPath: 
+    Xmm: -44
+    Ymm: -32
+    Zmm: -3.43
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Layer-visualization reference only, not electrical topology
+  - Id: L110_ViaArray01_Reference
+    Type: VIA_ARRAY
+    AssetPath: 
+    Xmm: -79
+    Ymm: 89
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Visual only; gameplay via records separate
+  - Id: L110_ViaArray02_Reference
+    Type: VIA_ARRAY
+    AssetPath: 
+    Xmm: -71
+    Ymm: 89
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Visual only; gameplay via records separate
+  - Id: L110_ViaArray03_Reference
+    Type: VIA_ARRAY
+    AssetPath: 
+    Xmm: -63
+    Ymm: 89
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Visual only; gameplay via records separate
+  - Id: L110_ViaArray04_Reference
+    Type: VIA_ARRAY
+    AssetPath: 
+    Xmm: -55
+    Ymm: 89
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Visual only; gameplay via records separate
+  - Id: L110_ViaArray05_Reference
+    Type: VIA_ARRAY
+    AssetPath: 
+    Xmm: -47
+    Ymm: 89
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Visual only; gameplay via records separate
+  - Id: L110_TestPadGroup01
+    Type: TESTPAD_GROUP
+    AssetPath: 
+    Xmm: 100
+    Ymm: -36
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_TestPadGroup02
+    Type: TESTPAD_GROUP
+    AssetPath: 
+    Xmm: 100
+    Ymm: -48
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_TestPadGroup03
+    Type: TESTPAD_GROUP
+    AssetPath: 
+    Xmm: 100
+    Ymm: -60
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  - Id: L110_PowerPlaneTraceArt
+    Type: GOLD_TRACE
+    AssetPath: 
+    Xmm: -71
+    Ymm: 0
+    Zmm: 0
+    OrientationDegrees: 0
+    Installable: 0
+    Notes: Art only
+  routes:
+  - Id: W001
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W002
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W003
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W004
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W005
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W006
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W007
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W008
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W009
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W010
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W011
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W012
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W013
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W014
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W015
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W016
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W017
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W018
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W019
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W020
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W021
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W022
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W023
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W024
+    Subsystem: INPUT_POWER_GROUND
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W025
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W026
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W027
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W028
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W029
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W030
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W031
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W032
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W033
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W034
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W035
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W036
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W037
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W038
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W039
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W040
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W041
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W042
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W043
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W044
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W045
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W046
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W047
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W048
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W049
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W050
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W051
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W052
+    Subsystem: CPU_VRM_POWER_STAGES
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W053
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W054
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W055
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W056
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W057
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W058
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W059
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W060
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W061
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W062
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W063
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W064
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W065
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W066
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W067
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W068
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W069
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W070
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W071
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W072
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W073
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W074
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W075
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W076
+    Subsystem: VOLTAGE_FEEDBACK_CURRENT_SENSE
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W077
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W078
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W079
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W080
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W081
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W082
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W083
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W084
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W085
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W086
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W087
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W088
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W089
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W090
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W091
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W092
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W093
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W094
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W095
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W096
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W097
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W098
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W099
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W100
+    Subsystem: CPU_DDR4_POWER
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W101
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W102
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W103
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W104
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W105
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W106
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W107
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W108
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W109
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W110
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W111
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W112
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W113
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W114
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W115
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W116
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W117
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W118
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W119
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W120
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W121
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W122
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W123
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W124
+    Subsystem: SEQUENCING_MONITORING
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W125
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W126
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W127
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W128
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W129
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W130
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W131
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W132
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W133
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W134
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W135
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W136
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W137
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W138
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W139
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W140
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W141
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W142
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W143
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W144
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W145
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W146
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W147
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W148
+    Subsystem: DIAGNOSTICS_CALIBRATION
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W149
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W150
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W151
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W152
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W153
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W154
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W155
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W156
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W157
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W158
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W159
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W160
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W161
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W162
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W163
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W164
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W165
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W166
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W167
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W168
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W169
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W170
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W171
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: W172
+    Subsystem: PROTECTION_SAFETY
+    NetId: UNASSIGNED
+    SourceComponent: UNASSIGNED
+    SourcePad: UNASSIGNED
+    DestinationComponent: UNASSIGNED
+    DestinationPad: UNASSIGNED
+    Layer: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  vias:
+  - Id: V01
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V02
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V03
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V04
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V05
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V06
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V07
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V08
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V09
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V10
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V11
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V12
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V13
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V14
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V15
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V16
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V17
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V18
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V19
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V20
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V21
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V22
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V23
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V24
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V25
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V26
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V27
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V28
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V29
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V30
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V31
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V32
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V33
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V34
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V35
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V36
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V37
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V38
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V39
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V40
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V41
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V42
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V43
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V44
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V45
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V46
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V47
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V48
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V49
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V50
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V51
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V52
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V53
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V54
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V55
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  - Id: V56
+    NetId: UNASSIGNED
+    FromLayer: UNASSIGNED
+    ToLayer: UNASSIGNED
+    Xmm: UNASSIGNED
+    Ymm: UNASSIGNED
+    ViaType: UNASSIGNED
+    SourceStatus: NOT_CERTIFIABLE
+  objectives:
+  - Id: 01
+    Title: Assemble Power Integrity Board
+    Criterion: 130 valid footprints, components and contacts
+  - Id: 02
+    Title: Construct Twelve-Layer Network
+    Criterion: 172 verified routes + 56 verified vias
+  - Id: 03
+    Title: Commission Four-Phase VRM
+    Criterion: Controlled power sequencing, current share and calibration
+  - Id: 04
+    Title: Repair Three Power Faults
+    Criterion: F1/F2/F3 real evidence, repairs and requalification
+  - Id: 05
+    Title: Qualify Dynamic Stability
+    Criterion: Voltage ripple, transients, efficiency and protection tests
+  - Id: 06
+    Title: Restore Independent Safety
+    Criterion: W173 real disconnect/inhibit/reconnect, fresh tests, explicit reset,
+      genuine 6/6
+  faults:
+  - Id: F1
+    Title: Output capacitor ESR degradation
+    Mechanism: DYNAMIC_OUTPUT_FILTER
+    Evidence: VCORE oscilloscope; load step capture; capacitance/ESR diagnostic
+    Repair: Replace defective polymer capacitor and requalify
+  - Id: F2
+    Title: Phase 3 current-sense drift
+    Mechanism: PHASE_CURRENT_SENSE_BIAS
+    Evidence: phase 3 current trace; controller current reading; phase comparison
+    Repair: Replace current-sense network and recalibrate
+  - Id: F3
+    Title: Voltage feedback instability
+    Mechanism: FEEDBACK_NETWORK_ERROR
+    Evidence: feedback node measurement; VCORE waveform; load response
+    Repair: Replace defective feedback component and qualify startup
+  safety:
+    JumperId: W173
+    LogicalSource: U18.TRUSTED_POWER_HEALTH_OUT
+    LogicalDestination: U19.TRUSTED_POWER_HEALTH_IN
+    PhysicalPinStatus: UNASSIGNED
+    NetlistStatus: NOT_CERTIFIABLE
+    StartsDisconnected: 1
