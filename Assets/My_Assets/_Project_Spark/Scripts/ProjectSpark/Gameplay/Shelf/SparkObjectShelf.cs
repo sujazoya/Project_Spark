@@ -893,6 +893,16 @@ Debug.Log(
         // ============================================================
 
         /// <summary>
+        /// Advisory preflight for a purchased prefab, without reserving a slot.
+        /// Registration still validates the actual instance and electrical state.
+        /// </summary>
+        public bool RuntimeOmegaHasStorageFor(SparkShelfItem prefabItem)
+        {
+            Initialize();
+            return prefabItem != null && FindStorageSlot(prefabItem) != null;
+        }
+
+        /// <summary>
         /// Registers an already instantiated purchased component and
         /// assigns it a free compatible storage slot.
         /// No inventory is consumed here; the economy service owns that.

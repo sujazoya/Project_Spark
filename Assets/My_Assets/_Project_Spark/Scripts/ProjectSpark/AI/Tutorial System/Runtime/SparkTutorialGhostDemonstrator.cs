@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using ProjectSpark.Gameplay;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 namespace ProjectSpark.AI.Tutorial
 {
@@ -63,18 +65,20 @@ namespace ProjectSpark.AI.Tutorial
         private SparkTutorialStep activeStep;
         private Demonstration activeDemo;
         private bool attempted;
+        private readonly Dictionary<string,SparkTutorialTarget> cachedTargets = new Dictionary<string,SparkTutorialTarget>(StringComparer.OrdinalIgnoreCase);
+        private readonly Vector3[] corners = new Vector3[4];
 
         private void Awake()
         {
             if (director == null) director = GetComponent<SparkTutorialDirector>();
             if (director == null) director = FindFirstObjectByType<SparkTutorialDirector>();
             if (sceneCamera == null) sceneCamera = Camera.main;
-            CreateUI();
-            Hide();
+            // Build the visual-only cursor on its first actual use.
         }
 
         private void OnEnable()
         {
+            SceneManager.activeSceneChanged += HandleSceneChanged;
             if (director == null) director = FindFirstObjectByType<SparkTutorialDirector>();
             if (director != null)
             {
@@ -87,6 +91,7 @@ namespace ProjectSpark.AI.Tutorial
 
         private void OnDisable()
         {
+            SceneManager.activeSceneChanged -= HandleSceneChanged;
             if (director != null)
             {
                 director.StepChanged -= HandleStepChanged;
@@ -94,13 +99,29 @@ namespace ProjectSpark.AI.Tutorial
                 director.GameplaySignalReceived -= HandleGameplaySignal;
             }
             StopDemo();
+            activeStep = null;
+            activeDemo = null;
         }
 
-        private void OnDestroy()
+        private void HandleSceneChanged(Scene previous, Scene next)
         {
-            if (canvas != null) Destroy(canvas.gameObject);
+            StopDemo();
+            activeStep = null;
+            activeDemo = null;
+            // Preserve an explicitly assigned camera if it still exists.
+            ReleaseUI();
+        }
+
+        private void OnDestroy() => ReleaseUI();
+
+        private void ReleaseUI()
+        {
+            if (canvas != null) { canvas.gameObject.SetActive(false); Destroy(canvas.gameObject); }
             if (generatedSprite != null) Destroy(generatedSprite);
             if (generatedTexture != null) Destroy(generatedTexture);
+            canvas = null; canvasGroup = null; cursor = null; trail = null; halo = null;
+            cursorImage = null; trailImage = null; haloImage = null;
+            generatedSprite = null; generatedTexture = null;
         }
 
         private void Update()
@@ -112,7 +133,7 @@ namespace ProjectSpark.AI.Tutorial
                 return;
             }
             if (director.CurrentStep != activeStep) PrepareStep();
-            if (replayHotkeyF3 && Input.GetKeyDown(KeyCode.F3)) Replay();
+            if (replayHotkeyF3 && SparkBenchPointer.KeyDown(KeyCode.F3)) Replay();
         }
 
         private void HandleStepChanged(SparkTutorialDefinition lesson, int stepIndex) => PrepareStep();
@@ -160,6 +181,7 @@ namespace ProjectSpark.AI.Tutorial
         private IEnumerator AnimateDemo(Demonstration demo, SparkTutorialStep expectedStep)
         {
             if (demo.startDelay > 0f) yield return new WaitForSecondsRealtime(demo.startDelay);
+            else yield return null;
             float resolving = 0f;
             while (IsStillCurrent(expectedStep) && !TryGetTargets(demo, out _, out _) &&
                    resolving < targetResolveTimeout)
@@ -171,6 +193,7 @@ namespace ProjectSpark.AI.Tutorial
             if (!IsStillCurrent(expectedStep) || !TryGetTargets(demo, out _, out _))
             {
                 Hide();
+                cachedTargets.Clear();
                 playRoutine = null;
                 yield break;
             }
@@ -212,6 +235,7 @@ namespace ProjectSpark.AI.Tutorial
             }
             while (IsStillCurrent(expectedStep));
             Hide();
+            cachedTargets.Clear();
             playRoutine = null;
         }
 
@@ -234,33 +258,41 @@ namespace ProjectSpark.AI.Tutorial
         {
             screen = default;
             if (string.IsNullOrWhiteSpace(key)) return false;
-            SparkTutorialTarget[] targets = FindObjectsByType<SparkTutorialTarget>(
-                FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-            foreach (SparkTutorialTarget target in targets)
+            if (!cachedTargets.TryGetValue(key, out SparkTutorialTarget target) || !Matches(target, key))
             {
-                if (target == null || !target.isActiveAndEnabled ||
-                    !string.Equals(target.key, key, StringComparison.OrdinalIgnoreCase)) continue;
-                if (target.screenRect != null)
+                cachedTargets.Remove(key);
+                // Only search when the current target is absent or invalid, not on every animation frame.
+                var targets = FindObjectsByType<SparkTutorialTarget>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                foreach (var candidate in targets)
                 {
-                    Vector3[] corners = new Vector3[4];
-                    target.screenRect.GetWorldCorners(corners);
-                    Canvas parent = target.screenRect.GetComponentInParent<Canvas>();
-                    Camera uiCamera = parent != null && parent.renderMode != RenderMode.ScreenSpaceOverlay
-                        ? parent.worldCamera : null;
-                    Vector2 a = RectTransformUtility.WorldToScreenPoint(uiCamera, corners[0]);
-                    Vector2 b = RectTransformUtility.WorldToScreenPoint(uiCamera, corners[2]);
-                    screen = (a + b) * 0.5f;
-                    return true;
+                    if (!Matches(candidate, key)) continue;
+                    target = candidate;
+                    cachedTargets[key] = target;
+                    break;
                 }
-                if (sceneCamera == null) sceneCamera = Camera.main;
-                if (sceneCamera == null || target.WorldAnchor == null) return false;
-                Vector3 point = sceneCamera.WorldToScreenPoint(target.WorldAnchor.position);
-                if (point.z <= 0f) return false;
-                screen = new Vector2(point.x, point.y);
+            }
+            if (!Matches(target, key)) return false;
+            if (target.screenRect != null)
+            {
+                target.screenRect.GetWorldCorners(corners);
+                Canvas parent = target.screenRect.GetComponentInParent<Canvas>();
+                Camera uiCamera = parent != null && parent.renderMode != RenderMode.ScreenSpaceOverlay
+                    ? parent.worldCamera : null;
+                Vector2 a = RectTransformUtility.WorldToScreenPoint(uiCamera, corners[0]);
+                Vector2 b = RectTransformUtility.WorldToScreenPoint(uiCamera, corners[2]);
+                screen = (a + b) * 0.5f;
                 return true;
             }
-            return false;
+            if (sceneCamera == null) sceneCamera = Camera.main;
+            if (sceneCamera == null || target.WorldAnchor == null) return false;
+            Vector3 point = sceneCamera.WorldToScreenPoint(target.WorldAnchor.position);
+            if (point.z <= 0f) return false;
+            screen = new Vector2(point.x, point.y);
+            return true;
         }
+
+        private static bool Matches(SparkTutorialTarget target, string key) =>
+            target != null && target.isActiveAndEnabled && string.Equals(target.key, key, StringComparison.OrdinalIgnoreCase);
 
         private void SetPointer(Vector2 screen, float pressed)
         {
@@ -282,6 +314,7 @@ namespace ProjectSpark.AI.Tutorial
 
         private void Show()
         {
+            if (canvas == null) CreateUI();
             canvas.enabled = true;
             cursor.gameObject.SetActive(true);
             halo.gameObject.SetActive(true);
@@ -298,6 +331,7 @@ namespace ProjectSpark.AI.Tutorial
         {
             if (playRoutine != null) StopCoroutine(playRoutine);
             playRoutine = null;
+            cachedTargets.Clear();
             Hide();
         }
 

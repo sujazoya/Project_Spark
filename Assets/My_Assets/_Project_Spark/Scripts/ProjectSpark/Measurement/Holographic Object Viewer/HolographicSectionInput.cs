@@ -21,7 +21,7 @@ namespace ProjectSpark.HolographicViewer
 
         private void Update()
         {
-            if (Mouse.current == null)
+            if (Mouse.current == null || Keyboard.current == null)
                 return;
 
             if (section == null ||

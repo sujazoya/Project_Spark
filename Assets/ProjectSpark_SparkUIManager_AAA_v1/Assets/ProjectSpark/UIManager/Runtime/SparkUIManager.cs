@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using ProjectSpark.Gameplay;
 using UnityEngine.EventSystems;
 
 namespace ProjectSpark.UIManagement
@@ -55,9 +56,7 @@ namespace ProjectSpark.UIManagement
                 ObserveNativePanels();
             }
             if (!escapeClosesTopPanel || SparkUIMonitorDashboard.IsConsoleVisible) return;
-#if ENABLE_LEGACY_INPUT_MANAGER
-            if (Input.GetKeyDown(KeyCode.Escape) && !ProjectSpark.Bootstrap.Bootstrap.HandleHubBack()) Back();
-#endif
+            if (SparkBenchPointer.BackPressed && !ProjectSpark.Bootstrap.Bootstrap.HandleHubBack()) Back();
         }
         [ContextMenu("Rebuild panel registry")]
         public void Initialize()

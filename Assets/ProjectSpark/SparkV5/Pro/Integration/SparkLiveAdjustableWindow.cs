@@ -741,11 +741,7 @@ namespace ProjectSpark.SparkV5.Pro
                  (Keyboard.current.rightCtrlKey != null && Keyboard.current.rightCtrlKey.isPressed)))
                 return true;
 #endif
-#if ENABLE_LEGACY_INPUT_MANAGER
-            return Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
-#else
             return false;
-#endif
         }
 
         public void OnScroll(PointerEventData e)

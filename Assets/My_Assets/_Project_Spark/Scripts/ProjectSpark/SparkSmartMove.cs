@@ -1,8 +1,5 @@
 using UnityEngine;
 
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
 
 namespace ProjectSpark.Gameplay
 {
@@ -269,19 +266,17 @@ namespace ProjectSpark.Gameplay
         {
 #if ENABLE_INPUT_SYSTEM
 
-            if (Mouse.current == null)
+            if (SparkBenchPointer.Cancelled || !SparkBenchPointer.TryGetPosition(out var pointer))
             {
+                pointerDown = false;
                 return;
             }
 
-            Vector2 pointer =
-                Mouse.current.position.ReadValue();
-
             // --------------------------------------------------------
-            // Mouse Down
+            // Pointer down
             // --------------------------------------------------------
 
-            if (Mouse.current.leftButton.wasPressedThisFrame)
+            if (SparkBenchPointer.Pressed)
             {
                 if (ignoreUI &&
                     IsPointerOverUI())
@@ -297,10 +292,10 @@ namespace ProjectSpark.Gameplay
             }
 
             // --------------------------------------------------------
-            // Mouse Up
+            // Pointer up
             // --------------------------------------------------------
 
-            if (Mouse.current.leftButton.wasReleasedThisFrame)
+            if (SparkBenchPointer.Released)
             {
                 if (!pointerDown)
                 {
@@ -324,7 +319,7 @@ namespace ProjectSpark.Gameplay
                     return;
                 }
 
-                HandleClick(pointer);
+                if (!IsPointerOverUI()) HandleClick(pointer);
             }
 
 #endif
@@ -613,9 +608,7 @@ namespace ProjectSpark.Gameplay
                 return false;
             }
 
-            return UnityEngine.EventSystems.EventSystem.current != null &&
-                   UnityEngine.EventSystems.EventSystem.current
-                       .IsPointerOverGameObject();
+            return SparkBenchPointer.IsOverUI();
         }
 
 

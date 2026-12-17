@@ -134,7 +134,7 @@ namespace ProjectSpark.AI.Tutorial
                 ResolveReferences();
                 Subscribe();
             }
-            if (Input.GetKeyDown(diagnoseKey))
+            if (SparkBenchPointer.KeyDown(diagnoseKey))
             {
                 if (IsOpen) Close(); else Open();
             }

@@ -535,8 +535,26 @@ namespace ProjectSpark.SparkV5.Pro
 
         private void OnEnable()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            var __sparkUiOmegaStart = System.Diagnostics.Stopwatch.GetTimestamp();
+            UnityEngine.Debug.Log("[SparkUIOmega] BEGIN SparkUIOmega/SparkNexusPanel/OnEnable");
+            UnityEngine.Profiling.Profiler.BeginSample("SparkUIOmega/SparkNexusPanel/OnEnable");
+            try
+            {
+#endif
+
             if (window && window.activeSelf) SetVisible(true);
-        }
+        
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            }
+            finally
+            {
+                UnityEngine.Profiling.Profiler.EndSample();
+                var __sparkUiOmegaMs = (System.Diagnostics.Stopwatch.GetTimestamp() - __sparkUiOmegaStart) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                UnityEngine.Debug.Log("[SparkUIOmega] END SparkUIOmega/SparkNexusPanel/OnEnable elapsed_ms=" + __sparkUiOmegaMs.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+            }
+#endif
+}
 
         private void Tick()
         {
@@ -869,6 +887,14 @@ namespace ProjectSpark.SparkV5.Pro
 
         private void Build()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            var __sparkUiOmegaStart = System.Diagnostics.Stopwatch.GetTimestamp();
+            UnityEngine.Debug.Log("[SparkUIOmega] BEGIN SparkUIOmega/SparkNexusPanel/Build");
+            UnityEngine.Profiling.Profiler.BeginSample("SparkUIOmega/SparkNexusPanel/Build");
+            try
+            {
+#endif
+
             var root = (RectTransform)transform;
             Stretch(root);
             window = Rect(root, "Nexus console").gameObject;
@@ -1096,7 +1122,17 @@ namespace ProjectSpark.SparkV5.Pro
             var confirmNav = approve.navigation; confirmNav.mode = Navigation.Mode.Explicit; confirmNav.selectOnLeft = dismiss;
             approve.navigation = confirmNav;
             approval.SetActive(false);
-        }
+        
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            }
+            finally
+            {
+                UnityEngine.Profiling.Profiler.EndSample();
+                var __sparkUiOmegaMs = (System.Diagnostics.Stopwatch.GetTimestamp() - __sparkUiOmegaStart) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                UnityEngine.Debug.Log("[SparkUIOmega] END SparkUIOmega/SparkNexusPanel/Build elapsed_ms=" + __sparkUiOmegaMs.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+            }
+#endif
+}
 
         private static RectTransform Rect(Transform parent, string name)
         {

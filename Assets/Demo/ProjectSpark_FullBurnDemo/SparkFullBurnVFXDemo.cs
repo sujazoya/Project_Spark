@@ -49,7 +49,8 @@ namespace ProjectSpark.Gameplay
 
         private void Update()
         {
-            if (enableKeyboardShortcut && Input.GetKeyDown(previewKey))
+            if (!Debug.isDebugBuild) return;
+            if (enableKeyboardShortcut && SparkBenchPointer.KeyDown(previewKey))
                 PlayDemo();
         }
 

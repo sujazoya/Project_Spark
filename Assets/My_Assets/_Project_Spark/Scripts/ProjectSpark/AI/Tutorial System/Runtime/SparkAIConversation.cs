@@ -50,7 +50,7 @@ namespace ProjectSpark.AI.Tutorial
 
         private void Update()
         {
-            if (Input.GetKeyDown(toggleKey)) Toggle();
+            if (SparkBenchPointer.KeyDown(toggleKey) && !ProjectSpark.UIManagement.SparkUIMonitorDashboard.OwnsShortcut(toggleKey)) Toggle();
 
             if (pendingQuestion != null && Time.unscaledTime > pendingUntil)
             {
@@ -183,8 +183,8 @@ namespace ProjectSpark.AI.Tutorial
 
         private SparkResistor ResistorUnderCursor()
         {
-            if (sceneCamera == null) return null;
-            RaycastHit[] hits = Physics.RaycastAll(sceneCamera.ScreenPointToRay(Input.mousePosition), inspectDistance,
+            if (sceneCamera == null || !SparkBenchPointer.TryGetPosition(out var point)) return null;
+            RaycastHit[] hits = Physics.RaycastAll(sceneCamera.ScreenPointToRay(point), inspectDistance,
                 inspectLayers, QueryTriggerInteraction.Ignore);
             Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
             foreach (var hit in hits)
@@ -232,7 +232,7 @@ namespace ProjectSpark.AI.Tutorial
             placeholder.text = "Why is current zero?";
             questionInput.placeholder = placeholder;
             questionInput.lineType = InputField.LineType.SingleLine;
-            questionInput.onEndEdit.AddListener(s => { if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) Ask(s); });
+            questionInput.onEndEdit.AddListener(s => { if (SparkBenchPointer.KeyDown(KeyCode.Return) || SparkBenchPointer.KeyDown(KeyCode.KeypadEnter)) Ask(s); });
 
             var sendRect = Rect("SendButton", panel, new Vector2(90, 44), new Vector2(200, -159));
             sendRect.gameObject.AddComponent<Image>().color = new Color(0.03f, 0.5f, 0.62f);

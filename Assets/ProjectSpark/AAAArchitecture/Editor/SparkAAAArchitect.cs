@@ -29,7 +29,7 @@ namespace ProjectSpark.AAAArchitecture.Editor
         internal static bool Busy {get;private set;}
         private static void Folder(string path)
         { if(AssetDatabase.IsValidFolder(path))return;var parent=Path.GetDirectoryName(path).Replace('\\','/');Folder(parent);AssetDatabase.CreateFolder(parent,Path.GetFileName(path)); }
-        private static void Folders(){Folder(Generated);Folder(Generated+"/Prefabs");Folder(Generated+"/Scenes");Folder(Generated+"/Thumbnails");}
+        private static void Folders(){Folder(Generated);Folder(Generated+"/Prefabs");Folder(Generated+"/Scenes");}
         private static string Str(SerializedObject so,string k)=>so.FindProperty(k)?.stringValue??"";
         private static int Int(SerializedObject so,string k)=>so.FindProperty(k)?.intValue??0;
         private static bool Bool(SerializedObject so,string k)=>so.FindProperty(k)?.boolValue??false;
@@ -57,8 +57,6 @@ namespace ProjectSpark.AAAArchitecture.Editor
             if(e.requiredTargets<0||e.requiredTargets>e.targets.Count)Issue(e,"Required target count outside configured range",true);else if(e.requiredTargets!=e.targets.Count)Issue(e,"Required count differs from configured count; preserve legacy completion semantics");
             return e;
         }
-        private static Sprite Thumbnail(SparkAAALevel e)
-        { return AssetDatabase.LoadAssetAtPath<Sprite>(Generated+"/Thumbnails/"+e.key+".png"); }
         public static SparkAAACatalog Scan()
         {
             if(Busy)throw new InvalidOperationException("Architect is busy."); Busy=true;
@@ -80,7 +78,7 @@ namespace ProjectSpark.AAAArchitecture.Editor
                 foreach(var e in entries){
                     var binding=visualSettings==null?null:SparkAAAVisualArchitect.Find(visualSettings,e.key);
                     bool showArtwork=e.Present&&(binding==null||SparkAAAVisualArchitect.Approved(e,binding));
-                    e.thumbnail=showArtwork?Thumbnail(e):null;
+                    e.thumbnail=null; // Legacy serialized field retained; artwork is resolved via bannerResourcePath.
                     string resource="SparkAAAVisuals/"+e.key+"/Banner";
                     e.bannerResourcePath=showArtwork&&AssetDatabase.LoadAssetAtPath<Sprite>(Generated+"/Resources/"+resource+".png")!=null?resource:"";
                 }

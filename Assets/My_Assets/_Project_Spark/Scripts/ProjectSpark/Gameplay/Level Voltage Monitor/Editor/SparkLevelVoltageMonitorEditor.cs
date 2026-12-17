@@ -127,7 +127,7 @@ namespace ProjectSpark.EditorTools
             if (Object.FindFirstObjectByType<EventSystem>() == null)
             {
                 GameObject eventSystem = new GameObject("EventSystem",
-                    typeof(EventSystem), typeof(StandaloneInputModule));
+                    typeof(EventSystem), typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));
                 Undo.RegisterCreatedObjectUndo(eventSystem, "Create UI EventSystem");
             }
 

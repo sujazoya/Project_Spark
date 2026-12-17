@@ -74,7 +74,7 @@ namespace ProjectSpark.AI.Tutorial
 
         private void Update()
         {
-            if (Input.GetKeyDown(toggleKey))
+            if (SparkBenchPointer.KeyDown(toggleKey))
             {
                 if (IsOpen) Hide(); else Show();
             }

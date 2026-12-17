@@ -1,3 +1,4 @@
+using ProjectSpark.RuntimeOmega;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,7 +10,6 @@ using ProjectSpark.UIManagement;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace ProjectSpark.UI
@@ -48,6 +48,8 @@ namespace ProjectSpark.UI
         {
             public int Index;
             public Sprite Artwork;
+            public int Level;
+            public bool Attempted;
             public SparkAAALevelCard Card;
         }
 
@@ -102,6 +104,14 @@ namespace ProjectSpark.UI
         public void Initialize(LevelGamePlayManager levelManager, RectTransform hud, RectTransform navigation,
             TMP_FontAsset labelFont, Action beforeOpen)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            var __sparkUiOmegaStart = System.Diagnostics.Stopwatch.GetTimestamp();
+            UnityEngine.Debug.Log("[SparkUIOmega] BEGIN SparkUIOmega/SparkCampaignPanel/Initialize");
+            UnityEngine.Profiling.Profiler.BeginSample("SparkUIOmega/SparkCampaignPanel/Initialize");
+            try
+            {
+#endif
+
             manager = levelManager;
             progression = manager.LevelProgression;
             font = labelFont;
@@ -120,18 +130,32 @@ namespace ProjectSpark.UI
                 Open();
             });
 
-            Build(hud);
+            host=hud;
+            Application.lowMemory-=ReleaseHiddenView;
+            Application.lowMemory+=ReleaseHiddenView;
             uiManager = SparkUIManager.Instance;
             if (uiManager)
                 uiRegistration = uiManager.RegisterNative(PanelId, "Chapters", SparkUILayer.Modal,
-                    "", true, SetVisible, () => IsOpen);
+                    "", true, SetVisible, () => IsOpen || requested);
             if (progression)
                 progression.ProgressChanged += Refresh;
             manager.LevelStarted += OnLevelStarted;
-        }
+        
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            }
+            finally
+            {
+                UnityEngine.Profiling.Profiler.EndSample();
+                var __sparkUiOmegaMs = (System.Diagnostics.Stopwatch.GetTimestamp() - __sparkUiOmegaStart) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                UnityEngine.Debug.Log("[SparkUIOmega] END SparkUIOmega/SparkCampaignPanel/Initialize elapsed_ms=" + __sparkUiOmegaMs.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+            }
+#endif
+}
 
         private void OnDestroy()
         {
+            Application.lowMemory-=ReleaseHiddenView;
+            CancelPresentation();
             if (uiManager && uiRegistration)
             {
                 uiManager.Unregister(PanelId);
@@ -145,13 +169,25 @@ namespace ProjectSpark.UI
                 Destroy(overlay.gameObject);
         }
 
-        private void OnDisable() => Close();
+        private void OnDisable(){
+            Close();
+            CancelPresentation();
+        }
+        private void CancelPresentation(){
+            requested=false;
+            onPresented=null;
+            if(loading!=null)StopCoroutine(loading);
+            loading=null;
+        }
 
         private void Update()
         {
             if (!IsOpen)
+            {
+                PruneCompletedArtworkRequests();
                 return;
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            }
+            if ((!uiManager || !uiRegistration) && SparkBenchPointer.BackPressed)
             {
                 Close();
                 return;
@@ -160,6 +196,7 @@ namespace ProjectSpark.UI
             if (launching) return;
             Fit();
             FitMissionGrid();
+            UpdateArtwork();
             if (lastSatisfied != manager.SatisfiedTargetCount || lastTargetCount != manager.ActiveTargetCount)
                 Refresh();
 
@@ -192,13 +229,13 @@ public void OpenFromMasterPanel()
 
 public void OpenFromMasterPanel(Action returnToWorktop)
 {
-    if (!isActiveAndEnabled || !overlay || !manager)
+    if (!isActiveAndEnabled || !host || !manager)
         return;
 
+    if(IsOpen){returnToWorktop?.Invoke();return;}
+    onPresented=returnToWorktop;
     Open();
-
-    if (IsOpen)
-        returnToWorktop?.Invoke();
+    if(!requested&&!IsOpen)onPresented=null;
 }
 
         /// <summary>Opens the campaign from the master UI through the existing panel router.</summary>
@@ -220,8 +257,68 @@ public void OpenFromMasterPanel(Action returnToWorktop)
                 Hide();
         }
 
+        RectTransform host;
+        private Coroutine loading;
+        private bool requested;
+        private Action onPresented;
+        private GameObject shellTemplate,chapterTemplate,missionTemplate;
         private void Show()
         {
+            if(!host||!manager||!isActiveAndEnabled||IsOpen)return;
+            requested=true;
+            if(overlay){Present();return;}
+            if(loading==null)loading=StartCoroutine(LoadView());
+        }
+        private IEnumerator LoadView()
+        {
+            var started=Time.realtimeSinceStartupAsDouble;
+            var shellRequest=OmegaFrameScheduler.RequestView("OmegaCampaign");
+            var chapterRequest=OmegaFrameScheduler.RequestView("OmegaChapter");
+            var missionRequest=OmegaFrameScheduler.RequestView("OmegaMission");
+            yield return shellRequest;
+            yield return chapterRequest;
+            yield return missionRequest;
+            yield return OmegaFrameScheduler.BindView(this,"omega.campaign",()=>requested && host && manager,
+                ()=>BindCampaign(shellRequest,chapterRequest,missionRequest,started));
+            loading=null;
+            if(!requested||!host||!manager||!isActiveAndEnabled){requested=false;onPresented=null;yield break;}
+        }
+        private void BindCampaign(ResourceRequest shellRequest,ResourceRequest chapterRequest,ResourceRequest missionRequest,double started)
+        {
+            shellTemplate=shellRequest.asset as GameObject;
+            chapterTemplate=chapterRequest.asset as GameObject;
+            missionTemplate=missionRequest.asset as GameObject;
+            try{
+                if(!shellTemplate||!chapterTemplate||!missionTemplate)
+                    Debug.LogWarning("[SparkUIOmega] Incomplete Campaign bake, using original builder for missing templates.",this);
+                using(new Unity.Profiling.ProfilerMarker("Omega.Campaign.Bind").Auto())Build(host);
+                if(requested)Present();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                Debug.Log($"[SparkUIOmega] Campaign ready {(Time.realtimeSinceStartupAsDouble-started)*1000:F1} ms");
+#endif
+            }catch(Exception e){
+                Debug.LogException(e,this);
+                Hide();
+                ReleaseHiddenView();
+                if(uiManager&&uiRegistration)uiManager.Close(PanelId);
+            }finally{shellTemplate=null;chapterTemplate=null;}
+        }
+
+        public void ReleaseHiddenView()
+        {
+            if(IsOpen||requested||launching||loading!=null)return;
+            if(overlay)Destroy(overlay.gameObject);
+            overlay=null;
+            shellTemplate=null;chapterTemplate=null;missionTemplate=null;
+            chapters.Clear();missions.Clear();disciplineIcons.Clear();objectiveRows.Clear();
+            Array.Clear(pageButtons,0,pageButtons.Length);
+            cachedBanner=null;cachedBannerLevel=-1;selectedChapter=null;selectedIndex=-1;
+            pendingArtwork=0;checkArtwork=true;lastSize=Vector2.zero;
+        }
+
+        private void Present()
+        {
+            requested=false;
             if (!overlay || IsOpen)
                 return;
 
@@ -233,7 +330,7 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             var active = manager.LayoutLoader ? manager.LayoutLoader.ActiveLayout : null;
             int index = active ? manager.GetLevelIndex(active.LevelDefinition) : ResumeIndex();
             SparkChapterDefinition chapter = manager.Campaign.FindChapter(manager.GetLevel(index));
-            SelectChapter(chapter ? chapter : manager.Campaign.GetChapter(0), index);
+            SelectChapter(chapter ? chapter : manager.Campaign.GetChapter(0), index, opening: true);
             close.Select();
             ChapterRow chapterRow = chapters.Find(row => row.Chapter == selectedChapter);
             MissionRow missionRow = missions.Find(row => row.Index == selectedIndex);
@@ -244,10 +341,15 @@ public void OpenFromMasterPanel(Action returnToWorktop)
                 Reveal(chapterScroll, (RectTransform)chapterRow.Button.transform);
             if (missionRow != null)
                 Reveal(missionScroll, (RectTransform)missionRow.Card.transform);
+            var presented=onPresented;
+            onPresented=null;
+            presented?.Invoke();
         }
 
         private void Hide()
         {
+            requested=false;
+            onPresented=null;
             if (!IsOpen)
                 return;
 
@@ -256,17 +358,21 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             launching = false;
             if (finalPresentation) finalPresentation.EndLaunch();
             overlay.gameObject.SetActive(false);
+            foreach(var row in missions)ClearArtwork(row);
+            briefArtwork.sprite=null;
             cachedBanner=null; cachedBannerLevel=-1;
             lastFocus = null;
             if (isActiveAndEnabled && opener)
                 opener.Select();
         }
 
-        private void Build(RectTransform hud)
+
+        public OmegaCampaignView BakeCampaign(RectTransform hud)
         {
             var root = new GameObject("Campaign Browser", typeof(RectTransform), typeof(Canvas),
                 typeof(CanvasScaler), typeof(GraphicRaycaster));
-            root.layer = hud.gameObject.layer;
+            if(!Application.isPlaying)root.transform.SetParent(hud,false);
+            root.layer=hud.gameObject.layer;
             overlay = (RectTransform)root.transform;
             var modalCanvas = root.GetComponent<Canvas>();
             modalCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -291,7 +397,7 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             campaignEyebrow = Text(Top("Campaign Eyebrow", shell, 32, 340, -28, -8), "ENGINEERING  /  CAMPAIGN", 12, Accent, TextAlignmentOptions.MidlineLeft);
             var heading = Top("Header Title", shell, 30, 350, -72, -27);
             headerTitleRect = heading;
-            var titleText = Text(heading, manager.Campaign.DisplayName, 40, TextColor, TextAlignmentOptions.MidlineLeft, true);
+            var titleText = Text(heading, "Campaign", 40, TextColor, TextAlignmentOptions.MidlineLeft, true);
             campaignEyebrow.characterSpacing=2.0f; campaignEyebrow.enableAutoSizing=true; campaignEyebrow.fontSizeMin=8; campaignEyebrow.fontSizeMax=12;
             titleText.enableAutoSizing = true; titleText.fontSizeMin=14; titleText.fontSizeMax=40;
             var count = Top("Campaign Progress", shell, 32, 334, -93, -70);
@@ -302,11 +408,9 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             themeButton = CreateButton("Theme", shell, "BLUE", 13);
             Place((RectTransform)themeButton.transform, 1, 1, 1, 1, -238, -55, -149, -17);
             themeLabel = themeButton.GetComponentInChildren<TMP_Text>();
-            themeButton.onClick.AddListener(() => { if (!finalPresentation) return; finalPresentation.CycleTheme(); ApplyTheme(); Refresh(); });
             motionButton = CreateButton("Motion", shell, "FX ON", 13);
             Place((RectTransform)motionButton.transform, 1, 1, 1, 1, -327, -55, -245, -17);
             motionLabel = motionButton.GetComponentInChildren<TMP_Text>();
-            motionButton.onClick.AddListener(() => { if (!finalPresentation) return; finalPresentation.ToggleMotion(); ApplyTheme(); });
             var track = Top("Campaign Progress Track", shell, 32, 32, -104, -101);
             SetImage(track, Divider);
             completionFill = Rect("Campaign Progress Fill", track);
@@ -348,11 +452,10 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             galleryHeading = Rect("Gallery Header", missionColumn);
             Text(Area("Gallery Title", galleryHeading, 12, 0, 110, 0), "MISSION GALLERY", 14, TextColor, TextAlignmentOptions.MidlineLeft, true);
             galleryCount = Text(Area("Gallery Count", galleryHeading, 128, 0, 104, 0), "", 14, Muted, TextAlignmentOptions.MidlineRight);
-            previousMission = CreateButton("Previous Mission",galleryHeading,"‹",20);
-            nextMission = CreateButton("Next Mission",galleryHeading,"›",20);
+            previousMission = CreateButton("Previous Mission",galleryHeading,"â€¹",20);
+            nextMission = CreateButton("Next Mission",galleryHeading,"â€º",20);
             Place((RectTransform)previousMission.transform,1,0,1,1,-91,2,-51,-2);
             Place((RectTransform)nextMission.transform,1,0,1,1,-47,2,-7,-2);
-            previousMission.onClick.AddListener(()=>StepMission(-1)); nextMission.onClick.AddListener(()=>StepMission(1));
             showcase.gameObject.SetActive(false); galleryHeading.gameObject.SetActive(false);
 
             briefNumber = Text(Top("Level Number", briefColumn, 17, 17, -39, -12),
@@ -365,7 +468,6 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             briefArtwork.preserveAspect = true;
             
             cover.gameObject.AddComponent<LayoutElement>().preferredHeight = 252;
-            livePreview = SparkLivePreview.Attach(briefArtwork);
             briefTitle = FlowText(briefScroll, "Level Title", 30, TextColor, true);
             description = FlowText(briefScroll, "Level Description", 17, TextColor);
             rule = FlowText(briefScroll, "Completion Rule", 16, Muted);
@@ -388,7 +490,6 @@ public void OpenFromMasterPanel(Action returnToWorktop)
 
             resume = CreateButton("Continue Campaign", shell, "Continue campaign", 16);
             Place((RectTransform)resume.transform, 0, 0, .5f, 0, 16, 12, -8, 58);
-            resume.onClick.AddListener(() => Launch(ResumeIndex()));
             launch = CreateButton("Play Selected", shell, "", 16);
             Place((RectTransform)launch.transform, .5f, 0, 1, 0, 8, 12, -16, 58);
             ColorBlock launchColors = launch.colors;
@@ -396,11 +497,8 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             launchColors.highlightedColor = new Color32(36, 107, 130, 255);
             launch.colors = launchColors;
             launchText = launch.GetComponentInChildren<TMP_Text>();
-            launch.onClick.AddListener(() => Launch(selectedIndex));
-            close.onClick.AddListener(Close);
             SparkProfessionalSkin.StyleButton(resume, false);
             SparkProfessionalSkin.StyleButton(launch, true);
-            finalPresentation = SparkFinalPresentation.Attach(overlay, shell, briefColumn, font);
             // Keep the existing custom laboratory art under the new presentation.
             // The full-bleed artwork is the environment; no busy second header backdrop.
             compactTabs = Top("Compact Navigation", shell, 18, 18, -149, -111);
@@ -410,9 +508,162 @@ public void OpenFromMasterPanel(Action returnToWorktop)
                 int page = i;
                 pageButtons[i] = CreateButton(tabNames[i], compactTabs, tabNames[i], 15);
                 Place((RectTransform)pageButtons[i].transform, i / 3f, 0, (i + 1) / 3f, 1, 2, 0, -2, 0);
-                pageButtons[i].onClick.AddListener(() => SetNarrowPage(page));
             }
             compactTabs.gameObject.SetActive(false);
+            var view=root.AddComponent<OmegaCampaignView>();
+            view.title=titleText;
+            view.pages=pageButtons;
+            view.typography=root.GetComponentsInChildren<TMP_Text>(true);
+            view.objectiveContainer=objectiveContainer;
+            view.accessPlate=accessPlate;
+            view.overlay=overlay;
+            view.shell=shell;
+            view.chapterColumn=chapterColumn;
+            view.missionColumn=missionColumn;
+            view.briefColumn=briefColumn;
+            view.body=body;
+            view.chapterScroll=chapterScroll;
+            view.missionScroll=missionScroll;
+            view.briefScroll=briefScroll;
+            view.missionGrid=missionGrid;
+            view.briefArtwork=briefArtwork;
+            view.header=header;
+            view.compactTabs=compactTabs;
+            view.headerTitleRect=headerTitleRect;
+            view.showcase=showcase;
+            view.cover=cover;
+            view.galleryHeading=galleryHeading;
+            view.campaignEyebrow=campaignEyebrow;
+            view.showcaseTitle=showcaseTitle;
+            view.showcaseIndex=showcaseIndex;
+            view.showcaseState=showcaseState;
+            view.galleryCount=galleryCount;
+            view.showcaseRail=showcaseRail;
+            view.previousMission=previousMission;
+            view.nextMission=nextMission;
+            view.chapterIcon=chapterIcon;
+            view.missionFitter=missionFitter;
+            view.themeButton=themeButton;
+            view.motionButton=motionButton;
+            view.themeLabel=themeLabel;
+            view.motionLabel=motionLabel;
+            view.close=close;
+            view.launch=launch;
+            view.resume=resume;
+            view.total=total;
+            view.chapterHeading=chapterHeading;
+            view.chapterDescription=chapterDescription;
+            view.briefNumber=briefNumber;
+            view.briefTitle=briefTitle;
+            view.description=description;
+            view.rule=rule;
+            view.objectivesHeading=objectivesHeading;
+            view.objectives=objectives;
+            view.status=status;
+            view.launchText=launchText;
+            view.completionFill=completionFill;
+
+            root.SetActive(false);
+            return view;
+        }
+
+        private SparkAAALevelCard CreateCard(){
+            var template=missionTemplate;
+            if(!template)return SparkAAALevelCard.Create(missionScroll.content);
+            var card=Instantiate(template,missionScroll.content,false);
+            foreach(var child in card.GetComponentsInChildren<Transform>(true))child.gameObject.layer=missionScroll.content.gameObject.layer;
+            return card.GetComponent<SparkAAALevelCard>();
+        }
+
+        private void BindShell(RectTransform hud)
+        {
+            var prefab=shellTemplate;
+            var view=prefab?Instantiate(prefab).GetComponent<OmegaCampaignView>():BakeCampaign(hud);
+            view.gameObject.name="Campaign Browser";
+            view.gameObject.layer=hud.gameObject.layer;
+            objectiveContainer=view.objectiveContainer;
+            accessPlate=view.accessPlate;
+            overlay=view.overlay;
+            shell=view.shell;
+            chapterColumn=view.chapterColumn;
+            missionColumn=view.missionColumn;
+            briefColumn=view.briefColumn;
+            body=view.body;
+            chapterScroll=view.chapterScroll;
+            missionScroll=view.missionScroll;
+            briefScroll=view.briefScroll;
+            missionGrid=view.missionGrid;
+            briefArtwork=view.briefArtwork;
+            header=view.header;
+            compactTabs=view.compactTabs;
+            headerTitleRect=view.headerTitleRect;
+            showcase=view.showcase;
+            cover=view.cover;
+            galleryHeading=view.galleryHeading;
+            campaignEyebrow=view.campaignEyebrow;
+            showcaseTitle=view.showcaseTitle;
+            showcaseIndex=view.showcaseIndex;
+            showcaseState=view.showcaseState;
+            galleryCount=view.galleryCount;
+            showcaseRail=view.showcaseRail;
+            previousMission=view.previousMission;
+            nextMission=view.nextMission;
+            chapterIcon=view.chapterIcon;
+            missionFitter=view.missionFitter;
+            themeButton=view.themeButton;
+            motionButton=view.motionButton;
+            themeLabel=view.themeLabel;
+            motionLabel=view.motionLabel;
+            close=view.close;
+            launch=view.launch;
+            resume=view.resume;
+            total=view.total;
+            chapterHeading=view.chapterHeading;
+            chapterDescription=view.chapterDescription;
+            briefNumber=view.briefNumber;
+            briefTitle=view.briefTitle;
+            description=view.description;
+            rule=view.rule;
+            objectivesHeading=view.objectivesHeading;
+            objectives=view.objectives;
+            status=view.status;
+            launchText=view.launchText;
+            completionFill=view.completionFill;
+
+            if(font)foreach(var label in view.typography){
+                if(!label)continue;
+                label.font=font;
+                var bold=(label.fontStyle & FontStyles.Bold)!=0;
+                SparkCinematicSkin.StyleText(label,bold);
+                SparkProfessionalSkin.ApplyTypography(label,bold);
+            }
+            view.title.text=manager.Campaign.DisplayName;
+            livePreview=SparkLivePreview.Attach(briefArtwork);
+            finalPresentation=SparkFinalPresentation.Attach(overlay,shell,briefColumn,font);
+            themeButton.onClick.AddListener(() => { if (!finalPresentation) return; finalPresentation.CycleTheme(); ApplyTheme(); Refresh(); });
+            motionButton.onClick.AddListener(() => { if (!finalPresentation) return; finalPresentation.ToggleMotion(); ApplyTheme(); });
+            previousMission.onClick.AddListener(()=>StepMission(-1)); nextMission.onClick.AddListener(()=>StepMission(1));
+            resume.onClick.AddListener(() => Launch(ResumeIndex()));
+            launch.onClick.AddListener(() => Launch(selectedIndex));
+            close.onClick.AddListener(Close);
+            for(int i=0;i<pageButtons.Length;i++){
+                int page=i;
+                pageButtons[i]=view.pages[i];
+                pageButtons[i].onClick.AddListener(()=>SetNarrowPage(page));
+            }
+        }
+
+        private void Build(RectTransform hud)
+        {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            var __sparkUiOmegaStart = System.Diagnostics.Stopwatch.GetTimestamp();
+            UnityEngine.Debug.Log("[SparkUIOmega] BEGIN SparkUIOmega/SparkCampaignPanel/Build");
+            UnityEngine.Profiling.Profiler.BeginSample("SparkUIOmega/SparkCampaignPanel/Build");
+            try
+            {
+#endif
+
+            BindShell(hud);
             ApplyTheme();
 
             foreach (SparkChapterDefinition chapter in manager.Campaign.Chapters)
@@ -444,7 +695,17 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             }
 
             overlay.gameObject.SetActive(false);
-        }
+        
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            }
+            finally
+            {
+                UnityEngine.Profiling.Profiler.EndSample();
+                var __sparkUiOmegaMs = (System.Diagnostics.Stopwatch.GetTimestamp() - __sparkUiOmegaStart) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                UnityEngine.Debug.Log("[SparkUIOmega] END SparkUIOmega/SparkCampaignPanel/Build elapsed_ms=" + __sparkUiOmegaMs.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+            }
+#endif
+}
 
         private void Fit()
         {
@@ -452,7 +713,7 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             if (size == lastSize || size.x <= 0 || size.y <= 0)
                 return;
 
-            lastSize = size;
+            checkArtwork=true;lastSize = size;
             shell.sizeDelta = new Vector2(Mathf.Max(1, Mathf.Min(2560, size.x)), Mathf.Max(1, Mathf.Min(1440, size.y)));
             narrow = shell.sizeDelta.x < 1100 || shell.sizeDelta.y > shell.sizeDelta.x;
             ConfigureShowcase(!narrow && shell.sizeDelta.y >= 850 && SparkProfessionalSkin.UseShowcase);
@@ -607,8 +868,16 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             if (missionGrid.cellSize != compactSize) missionGrid.cellSize = compactSize;
         }
 
-        private void SelectChapter(SparkChapterDefinition chapter, int preferred = -1)
+        private void SelectChapter(SparkChapterDefinition chapter, int preferred = -1, bool opening = false)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            var __sparkUiOmegaStart = System.Diagnostics.Stopwatch.GetTimestamp();
+            UnityEngine.Debug.Log("[SparkUIOmega] BEGIN SparkUIOmega/SparkCampaignPanel/SelectChapter");
+            UnityEngine.Profiling.Profiler.BeginSample("SparkUIOmega/SparkCampaignPanel/SelectChapter");
+            try
+            {
+#endif
+
             if (!chapter)
                 return;
 
@@ -622,10 +891,10 @@ public void OpenFromMasterPanel(Action returnToWorktop)
                 if (index < 0)
                     continue;
                 if (slot == missions.Count)
-                    missions.Add(new MissionRow { Card = SparkAAALevelCard.Create(missionScroll.content) });
+                    missions.Add(new MissionRow { Card = CreateCard() });
                 MissionRow entry = missions[slot++];
                 entry.Index = index;
-                entry.Artwork = SparkAAALevelCard.FindArtwork(level.LevelNumber, chapter.ChapterNumber);
+                entry.Level=level.LevelNumber;entry.Artwork=null;entry.Attempted=false;
                 entry.Card.name = $"Level {level.LevelNumber}";
                 entry.Card.SetMission(level.LevelNumber, level.DisplayName, chapter.DisplayName, level.TargetCount,
                     entry.Artwork, () => { SelectMission(index); if (narrow) SetNarrowPage(2); });
@@ -636,7 +905,7 @@ public void OpenFromMasterPanel(Action returnToWorktop)
 
             for (int i = slot; i < missions.Count; i++)
             {
-                missions[i].Index = -1;
+                ClearArtwork(missions[i]);missions[i].Index = -1;
                 missions[i].Card.gameObject.SetActive(false);
             }
 
@@ -655,13 +924,24 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             galleryCount.text = $"{slot:00} MISSIONS";
             if (showcaseWide) missionScroll.horizontalNormalizedPosition = 0; else missionScroll.verticalNormalizedPosition = 1;
             SelectMission(selectedIndex);
-            if (selectedIndex >= 0)
+            // Present fits and reveals both lists after focus is assigned.
+            if (!opening && selectedIndex >= 0)
             {
                 Canvas.ForceUpdateCanvases(); FitMissionGrid(); Canvas.ForceUpdateCanvases();
                 var row = missions.Find(entry => entry.Index == selectedIndex);
                 if (row != null) Reveal(missionScroll, (RectTransform)row.Card.transform);
             }
-        }
+        
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            }
+            finally
+            {
+                UnityEngine.Profiling.Profiler.EndSample();
+                var __sparkUiOmegaMs = (System.Diagnostics.Stopwatch.GetTimestamp() - __sparkUiOmegaStart) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                UnityEngine.Debug.Log("[SparkUIOmega] END SparkUIOmega/SparkCampaignPanel/SelectChapter elapsed_ms=" + __sparkUiOmegaMs.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+            }
+#endif
+}
 
         private void StepMission(int delta)
         {
@@ -673,8 +953,78 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             Reveal(missionScroll,(RectTransform)missions[target].Card.transform);
         }
 
+        readonly Vector3[] bounds=new Vector3[4];
+        Vector2 lastArtPosition;
+        bool checkArtwork=true;
+        int pendingArtwork;
+        // Native ResourceRequests cannot be cancelled. Retain only in-flight handles,
+        // coalesce by level, and throttle admissions instead of abandoning/restarting them.
+        private const int MaxArtworkInFlight = 3;
+        private const int MaxArtworkStartsPerFrame = 1;
+        private readonly Dictionary<int, ResourceRequest> artworkRequests = new Dictionary<int, ResourceRequest>();
+        private readonly List<int> completedArtworkKeys = new List<int>(MaxArtworkInFlight);
+        void PruneCompletedArtworkRequests()
+        {
+            completedArtworkKeys.Clear();
+            foreach (var pair in artworkRequests)
+                if (pair.Value.isDone) completedArtworkKeys.Add(pair.Key);
+            for (int i = 0; i < completedArtworkKeys.Count; i++) artworkRequests.Remove(completedArtworkKeys[i]);
+            completedArtworkKeys.Clear();
+        }
+        void ClearArtwork(MissionRow row){
+            row.Artwork=null;row.Attempted=false;
+            row.Card.SetCampaignArtwork(row.Level,null);
+        }
+        void UpdateArtwork(){
+            if(!missionScroll||!missionScroll.viewport)return;
+            var position=missionScroll.content.anchoredPosition;
+            if(!checkArtwork&&pendingArtwork==0&&artworkRequests.Count==0&&position==lastArtPosition)return;
+            lastArtPosition=position;checkArtwork=false;pendingArtwork=0;
+            int starts = 0;
+            var viewport=missionScroll.viewport;
+            // Always give the selected mission first access to the admission budget.
+            for(int i=0;i<missions.Count;i++)
+                if(missions[i].Index>=0 && missions[i].Index==selectedIndex)
+                    UpdateArtworkRow(missions[i],viewport,ref starts);
+            for(int i=0;i<missions.Count;i++)
+                if(missions[i].Index>=0 && missions[i].Index!=selectedIndex)
+                    UpdateArtworkRow(missions[i],viewport,ref starts);
+            PruneCompletedArtworkRequests();
+        }
+        void UpdateArtworkRow(MissionRow row, RectTransform viewport, ref int starts)
+        {
+            bool visible=row.Index==selectedIndex;
+            if(!visible&&row.Card.gameObject.activeInHierarchy){
+                ((RectTransform)row.Card.transform).GetWorldCorners(bounds);
+                Vector2 min=viewport.InverseTransformPoint(bounds[0]);
+                Vector2 max=viewport.InverseTransformPoint(bounds[2]);
+                visible=viewport.rect.Overlaps(UnityEngine.Rect.MinMaxRect(min.x,min.y,max.x,max.y));
+            }
+            if(!visible){
+                if(row.Artwork||row.Attempted)ClearArtwork(row);
+                return;
+            }
+            if(row.Artwork || (row.Attempted && !artworkRequests.ContainsKey(row.Level))) return;
+            if(!artworkRequests.TryGetValue(row.Level,out var request)){
+                if(starts>=MaxArtworkStartsPerFrame || artworkRequests.Count>=MaxArtworkInFlight){pendingArtwork++;return;}
+                request=Resources.LoadAsync<Sprite>($"SparkAAAVisuals/PS-L{row.Level:000}/Banner");
+                artworkRequests.Add(row.Level,request);starts++;
+            }
+            row.Attempted=true;
+            if(!request.isDone){pendingArtwork++;return;}
+            row.Artwork=request.asset as Sprite;
+            artworkRequests.Remove(row.Level);
+            row.Card.SetCampaignArtwork(row.Level,row.Artwork);
+            if(row.Index==selectedIndex){
+                cachedBanner=row.Artwork;cachedBannerLevel=row.Level;
+                briefArtwork.sprite=row.Artwork;
+                briefArtwork.gameObject.SetActive(row.Artwork);
+            }
+        }
+
         private void SelectMission(int index)
         {
+            checkArtwork=true;
             bool changed = selectedIndex != index;
             selectedIndex = index;
             launchFailed = false;
@@ -805,7 +1155,7 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             }
 
             if(cachedBannerLevel!=selected.LevelNumber)
-            { cachedBannerLevel=selected.LevelNumber; cachedBanner=SparkProfessionalSkin.Banner(selected.LevelNumber); }
+            { cachedBannerLevel=selected.LevelNumber; cachedBanner=null; }
             Sprite artwork = cachedBanner;
             if (!artwork) artwork = missions.Find(row => row.Index == selectedIndex)?.Artwork;
             showcaseTitle.text=selected.DisplayName; showcaseIndex.text=$"MISSION / {selected.LevelNumber:000}";
@@ -907,9 +1257,27 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             return "Locked";
         }
 
+        public Button BakeChapter(ScrollRect scroll)
+        {
+            return CreateRow(scroll,"Chapter","01","Chapter",out _,56);
+        }
+
         private Button CreateRow(ScrollRect scroll, string name, string number, string title,
             out TMP_Text rowStatus, float height)
         {
+            var template=chapterTemplate;
+            if(template){
+                var instance=Instantiate(template,scroll.content,false);
+                instance.name=name;
+                instance.transform.Find("Number/Chapter Index").GetComponent<TMP_Text>().text=number;
+                instance.transform.Find("Title").GetComponent<TMP_Text>().text=title;
+                rowStatus=instance.transform.Find("Status").GetComponent<TMP_Text>();
+                if(font)foreach(var t in instance.GetComponentsInChildren<TMP_Text>(true)){
+                    t.font=font;bool bold=(t.fontStyle & FontStyles.Bold)!=0;
+                    SparkCinematicSkin.StyleText(t,bold);SparkProfessionalSkin.ApplyTypography(t,bold);
+                }
+                return instance.GetComponent<Button>();
+            }
             Button button = CreateButton(name, scroll.content, null, 0);
             var rect = (RectTransform)button.transform;
             rect.gameObject.AddComponent<LayoutElement>().preferredHeight = height;

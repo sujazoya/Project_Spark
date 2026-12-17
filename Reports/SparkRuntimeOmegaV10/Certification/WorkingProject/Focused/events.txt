@@ -1,0 +1,37 @@
+2026-12-17T04:42:14.5329182Z Unity 6000.3.19f1 Direct3D12 target=Android
+2026-12-17T04:42:14.5415976Z PASS prior isolated progression and economy recovered
+2026-12-17T04:42:14.5516811Z PASS QA file and PlayerPrefs isolation
+2026-12-17T04:43:33.8344369Z Missing scene components=0
+2026-12-17T04:43:33.8359441Z Bootstrap MainMenu active=0 levels=131
+2026-12-17T04:43:33.8480162Z PASS campaign and local achievements
+2026-12-17T04:43:35.3748954Z QA save entries=19 economy present=True
+2026-12-17T04:43:35.3874440Z sample pass=0 sec=0.00 alloc=1533330927 reserved=3843182592 mono=1479585792 gc=898 objects=4686 live=0 campaign=1 managers=1 exec=1
+2026-12-17T04:43:35.6473455Z Campaign visible ms=221.387
+2026-12-17T04:43:40.4610586Z Campaign visible ms=41.510
+2026-12-17T04:45:04.2122983Z sample pass=-1 sec=88.82 alloc=1530322221 reserved=3843182592 mono=1452589056 gc=932 objects=5495 live=0 campaign=1 managers=1 exec=1
+2026-12-17T04:45:04.2128078Z spawns=72 previews=72 wireCycles=2 navigation=5 duplicates=0 previewReleased=True
+2026-12-17T04:45:04.2163442Z frames=203 p50=15.0111 p95=36.1889 p99=104.2899 max=1439.97 over50=6
+2026-12-17T04:45:04.2183613Z stress failure System.Exception: Timeout
+  at V10WorkingCheck.Until (System.Func`1[TResult] ok, System.Int32 limit) [0x00017] in D:\Debug_Project\Project_Spark\Assets\ProjectSpark\RuntimeOmegaV10\Editor\V10WorkingCheck.cs:90 
+  at V10WorkingCheck.Stress (ProjectSpark.Gameplay.LevelGamePlayManager m) [0x008c9] in D:\Debug_Project\Project_Spark\Assets\ProjectSpark\RuntimeOmegaV10\Editor\V10WorkingCheck.cs:278 
+  at V10WorkingCheck.Stress (ProjectSpark.Gameplay.LevelGamePlayManager m) [0x00dba] in D:\Debug_Project\Project_Spark\Assets\ProjectSpark\RuntimeOmegaV10\Editor\V10WorkingCheck.cs:297 
+  at V10WorkingCheck.Exercise () [0x0054d] in D:\Debug_Project\Project_Spark\Assets\ProjectSpark\RuntimeOmegaV10\Editor\V10WorkingCheck.cs:167 
+2026-12-17T04:45:04.2208744Z PASS save preservation
+2026-12-17T04:45:04.2208744Z PASS economy
+2026-12-17T04:45:04.2249033Z QA entries before=19 after=28 changedPrefs=9 changedFiles=0
+2026-12-17T04:45:04.2249033Z Changed store pref/ProjectSpark.SparkLive.Layout.v8.x
+2026-12-17T04:45:04.2249033Z Changed store pref/ProjectSpark.SparkLive.Layout.v8.y
+2026-12-17T04:45:04.2249033Z Changed store pref/ProjectSpark.SparkLive.Layout.v8.width
+2026-12-17T04:45:04.2254133Z Changed store pref/ProjectSpark.SparkLive.Layout.v8.height
+2026-12-17T04:45:04.2254133Z Changed store pref/ProjectSpark.SparkLive.Layout.v8.scale
+2026-12-17T04:45:04.2254133Z Changed store pref/ProjectSpark.SparkLive.Layout.v8.opacity
+2026-12-17T04:45:04.2254133Z Changed store pref/ProjectSpark.SparkLive.Layout.v8.collapsed
+2026-12-17T04:45:04.2254133Z Changed store pref/ProjectSpark.SparkLive.Layout.v8.snap
+2026-12-17T04:45:04.2254133Z Changed store pref/ProjectSpark.SparkLive.Layout.v8.locked
+2026-12-17T04:45:04.2254133Z FAIL save digest System.Exception: unexplained store change pref
+  at V10WorkingCheck+<>c__DisplayClass25_0.<Exercise>b__6 () [0x00169] in D:\Debug_Project\Project_Spark\Assets\ProjectSpark\RuntimeOmegaV10\Editor\V10WorkingCheck.cs:182 
+  at V10WorkingCheck.Test (System.String name, System.Action a) [0x00000] in D:\Debug_Project\Project_Spark\Assets\ProjectSpark\RuntimeOmegaV10\Editor\V10WorkingCheck.cs:33 
+2026-12-17T04:45:04.2650264Z PASS production digest
+2026-12-17T04:45:04.2655317Z [SparkRuntimeOmegaV3] pending=0 accepted=18 coalesced=26 rejected=0 completed=12 cancelled=6 failed=0 steps=12 highWater=2 overBudgetFrames=2 maxStepMs=133.496 lastDrainMs=0.550 adaptiveEnabled=True pressureLevel=2 budgetMs=0.40 stepLimit=2 normalFrames=1 reducedFrames=0 constrainedFrames=23 adaptiveOverBudgetFrames=12
+2026-12-17T04:45:04.2655317Z END failures=2
+2026-12-17T04:45:05.1966006Z Restored=True production digest unchanged=True

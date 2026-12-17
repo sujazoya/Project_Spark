@@ -1,4 +1,5 @@
 using UnityEngine;
+using ProjectSpark.Gameplay;
 
 namespace ProjectSpark.Scanner
 {
@@ -15,6 +16,7 @@ namespace ProjectSpark.Scanner
 
         private void Update()
         {
+            if (!Debug.isDebugBuild) return;
             if (controller == null)
                 return;
 
@@ -22,7 +24,7 @@ namespace ProjectSpark.Scanner
             // A = begin acquire
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.A))
             {
                 controller.StartScanProcess();
@@ -32,7 +34,7 @@ namespace ProjectSpark.Scanner
             // S = enter scan
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.S))
             {
                 scanProgress = 0f;
@@ -44,7 +46,7 @@ namespace ProjectSpark.Scanner
             // Hold S = scan progress
             // ---------------------------------------------------------
 
-            if (Input.GetKey(KeyCode.S))
+            if (SparkBenchPointer.KeyHeld(KeyCode.S))
             {
                 scanProgress +=
                     scanSpeed *
@@ -62,7 +64,7 @@ namespace ProjectSpark.Scanner
             // D = complete scan / analyze
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.D))
             {
                 controller.CompleteScan();
@@ -72,7 +74,7 @@ namespace ProjectSpark.Scanner
             // F = simulate analysis result: FAULT
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.F))
             {
                 controller.CompleteAnalysis(
@@ -83,7 +85,7 @@ namespace ProjectSpark.Scanner
             // N = simulate analysis result: NORMAL
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.N))
             {
                 controller.CompleteAnalysis(
@@ -94,7 +96,7 @@ namespace ProjectSpark.Scanner
             // R = result
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.R))
             {
                 controller.ShowResult();
@@ -104,7 +106,7 @@ namespace ProjectSpark.Scanner
             // X = reset
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.X))
             {
                 controller.ResetVisualSystems();

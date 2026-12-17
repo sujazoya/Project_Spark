@@ -1,4 +1,5 @@
 using UnityEngine;
+using ProjectSpark.Gameplay;
 using AAAUI.VFX;
 
 namespace ProjectSpark.Scanner
@@ -22,6 +23,7 @@ namespace ProjectSpark.Scanner
 
         private void Update()
         {
+            if (!Debug.isDebugBuild) return;
             if (pathManager == null ||
                 controller == null)
             {
@@ -43,7 +45,7 @@ namespace ProjectSpark.Scanner
                     0,
                     paths.Length - 1);
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.RightArrow))
             {
                 selectedPath++;
@@ -52,7 +54,7 @@ namespace ProjectSpark.Scanner
                     selectedPath = 0;
             }
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.LeftArrow))
             {
                 selectedPath--;
@@ -62,7 +64,7 @@ namespace ProjectSpark.Scanner
                         paths.Length - 1;
             }
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.F))
             {
                 SignalPath path =
@@ -75,7 +77,7 @@ namespace ProjectSpark.Scanner
                     intensity);
             }
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.G))
             {
                 SignalPath path =
@@ -85,7 +87,7 @@ namespace ProjectSpark.Scanner
                     path);
             }
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.H))
             {
                 controller.StopAllFlow();

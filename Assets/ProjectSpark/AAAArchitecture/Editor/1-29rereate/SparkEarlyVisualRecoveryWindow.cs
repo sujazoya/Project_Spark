@@ -16,7 +16,6 @@ namespace ProjectSpark.AAAArchitecture.Editor
         private int scannedFirst,scannedLast;
         private Vector2 scroll;
         private SparkAAAVisualSettings settings;
-        private bool fullSize=true;
         private sealed class Row
         {
             public SparkAAALevel entry;
@@ -33,7 +32,6 @@ namespace ProjectSpark.AAAArchitecture.Editor
             EditorGUILayout.LabelField("RECOVER MISSING LEVEL ARTWORK",EditorStyles.boldLabel);
             EditorGUILayout.HelpBox("Find level-specific prefab/model candidates, including exact definition dependencies. Review the source before approval. Generation creates missing PNGs only; existing artwork is preserved. No source scenes are opened.",MessageType.Info);
             first=EditorGUILayout.IntField("First level",first);last=EditorGUILayout.IntField("Last level",last);
-            fullSize=EditorGUILayout.Toggle("Import full HD thumbnails (1024)",fullSize);
             bool fresh=rows.Count>0&&first==scannedFirst&&last==scannedLast;
             using(new EditorGUI.DisabledScope(!Idle||!ValidRange(first,last))){
                 if(GUILayout.Button("SCAN RANGE AND DISCOVER SOURCES",GUILayout.Height(32)))Run(Scan);
@@ -49,9 +47,8 @@ namespace ProjectSpark.AAAArchitecture.Editor
                 var e=row.entry;
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
                 EditorGUILayout.LabelField(e.key+" / "+e.title,EditorStyles.boldLabel);
-                string thumb=SparkAAAVisualArchitect.Root+"/Thumbnails/"+e.key+".png";
                 string banner=SparkAAAVisualArchitect.Root+"/Resources/SparkAAAVisuals/"+e.key+"/Banner.png";
-                EditorGUILayout.LabelField("Thumbnail / Banner",(File.Exists(thumb)?"Present":"Missing")+" / "+(File.Exists(banner)?"Present":"Missing"));
+                EditorGUILayout.LabelField("Shared Banner",File.Exists(banner)?"Present":"Missing");
                 if(!e.Present||e.blocked){EditorGUILayout.HelpBox("Definition blocked: "+e.issue,MessageType.Warning);EditorGUILayout.EndVertical();continue;}
                 var binding=SparkAAAVisualArchitect.Find(settings,e.key);
                 if(Approved(row))EditorGUILayout.ObjectField("Approved source",binding.prefab,typeof(GameObject),false);
@@ -115,7 +112,6 @@ namespace ProjectSpark.AAAArchitecture.Editor
         private void Generate()
         {
             if(!EditorUtility.DisplayDialog("Generate missing artwork",$"Levels {first:000}–{last:000}. Existing artwork is not replaced. Unapproved sources are skipped. Continue?","Generate","Cancel"))return;
-            settings.fullSizeThumbnails=fullSize;EditorUtility.SetDirty(settings);AssetDatabase.SaveAssetIfDirty(settings);
             SparkAAAVisualArchitect.Build(false,false,0,true,first,last,true);
             SparkAAAVisualArchitect.OpenReport();
         }

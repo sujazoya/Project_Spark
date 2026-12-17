@@ -1,4 +1,5 @@
 using UnityEngine;
+using ProjectSpark.Gameplay;
 
 namespace ProjectSpark.Scanner
 {
@@ -15,6 +16,7 @@ namespace ProjectSpark.Scanner
 
         private void Update()
         {
+            if (!Debug.isDebugBuild) return;
             if (target == null)
                 return;
 
@@ -22,7 +24,7 @@ namespace ProjectSpark.Scanner
             // P = start / animate projection
             // -------------------------------------------------------------
 
-            if (Input.GetKeyDown(KeyCode.P))
+            if (SparkBenchPointer.KeyDown(KeyCode.P))
             {
                 projectionProgress = 0f;
 
@@ -31,7 +33,7 @@ namespace ProjectSpark.Scanner
                 target.SetProjectionProgress(0f);
             }
 
-            if (Input.GetKey(KeyCode.P))
+            if (SparkBenchPointer.KeyHeld(KeyCode.P))
             {
                 projectionProgress +=
                     projectionSpeed *
@@ -49,7 +51,7 @@ namespace ProjectSpark.Scanner
             // O = disable projection
             // -------------------------------------------------------------
 
-            if (Input.GetKeyDown(KeyCode.O))
+            if (SparkBenchPointer.KeyDown(KeyCode.O))
             {
                 projectionProgress = 0f;
 
@@ -61,7 +63,7 @@ namespace ProjectSpark.Scanner
             // I = complete projection
             // -------------------------------------------------------------
 
-            if (Input.GetKeyDown(KeyCode.I))
+            if (SparkBenchPointer.KeyDown(KeyCode.I))
             {
                 projectionProgress = 1f;
 

@@ -15,7 +15,6 @@ namespace ProjectSpark.AAAArchitecture
     [DisallowMultipleComponent]
     public sealed class SparkAAALevelCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        private const string GeneratedRoot = "Assets/ProjectSpark/AAAArchitecture/Generated";
         private const string VisualResourceRoot = "SparkAAAVisuals/";
 
         // Preserve serialized names and types for previously generated prefabs.
@@ -78,43 +77,8 @@ namespace ProjectSpark.AAAArchitecture
             string key = "PS-L" + levelNumber.ToString("000");
             string resourcePath = VisualResourceRoot + key + "/";
 
-            // This API is called by the active gameplay campaign after it resolves
-            // a real level definition. Exact-number artwork is presentation only;
-            // an independent catalog audit must not hide its manually supplied art.
-            Sprite artwork = Resources.Load<Sprite>(resourcePath + "Thumbnail");
-            if (artwork != null) return artwork;
-
-#if UNITY_EDITOR
-            Sprite editorThumbnail = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(
-                GeneratedRoot + "/Thumbnails/" + key + ".png");
-            if (editorThumbnail != null &&
-                (Application.isMobilePlatform || editorThumbnail.rect.width >= 768f))
-                return editorThumbnail;
-#endif
-
-            // Same exact-level banner path used by the mission briefing.
-            artwork = Resources.Load<Sprite>(resourcePath + "Banner");
-            if (artwork != null) return artwork;
-
-#if UNITY_EDITOR
-            if (editorThumbnail != null) return editorThumbnail;
-
-            // Catalog references are secondary fallbacks only. Keep their original
-            // approval / identity checks; never use a blocked catalog entry.
-            var catalog = UnityEditor.AssetDatabase.LoadAssetAtPath<SparkAAACatalog>(
-                GeneratedRoot + "/SparkCampaignCatalog.asset");
-            if (catalog != null)
-            {
-                SparkAAALevel entry = catalog.Find(key);
-                if (entry != null && entry.Present && !entry.blocked)
-                {
-                    if (entry.thumbnail != null) return entry.thumbnail;
-                    if (entry.bannerResourcePath == resourcePath + "Banner")
-                        return Resources.Load<Sprite>(entry.bannerResourcePath);
-                }
-            }
-#endif
-            return null;
+            // One authoritative image per level; no thumbnail fallback.
+            return Resources.Load<Sprite>(resourcePath + "Banner");
         }
 
         /// <summary>Existing campaign-panel API. Rebinding replaces the old click callback.</summary>
@@ -206,7 +170,8 @@ namespace ProjectSpark.AAAArchitecture
             int targetCount = level.targets == null ? 0 : level.targets.Count;
             SetIdentity(level.number, level.title, chapter,
                 level.Present ? targetCount + " TARGETS" : "SOURCE REQUIRED",
-                missing ? null : level.thumbnail,
+                missing || level.bannerResourcePath != VisualResourceRoot + level.key + "/Banner"
+                    ? null : FindArtwork(level.number, level.chapter),
                 level.Present ? "ENGINEERING\nMISSION" : "MISSING\nDEFINITION");
 
             bool unknown = state == null || state.status == SparkAAAStatus.Unknown;
@@ -234,6 +199,14 @@ namespace ProjectSpark.AAAArchitecture
             preview.color = artwork != null ? Color.white : (badge ? Color.clear : F.C("#0A131B"));
             placeholder.text = placeholderLabel;
             placeholder.gameObject.SetActive(artwork == null);
+        }
+
+        public void SetCampaignArtwork(int level, Sprite sprite)
+        {
+            if(level!=boundLevel || !preview || !placeholder)return;
+            preview.sprite=sprite;
+            preview.color=sprite?Color.white:(badge?Color.clear:F.C("#0A131B"));
+            placeholder.gameObject.SetActive(!sprite);
         }
 
         private void SetProgress(float fraction, Color color, bool visible)

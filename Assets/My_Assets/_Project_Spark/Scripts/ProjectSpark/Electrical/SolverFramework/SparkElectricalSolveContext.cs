@@ -298,6 +298,22 @@ public int MatrixSize =>
                 new double[size];
         }
 
+        // Internal iteration-only reset. Public InitializeMatrix retains
+        // its original fresh-array semantics for other callers.
+        internal void ResetMatrixForIteration()
+        {
+            int size = MatrixSize;
+            if (matrix == null || rightHandSide == null ||
+                matrix.GetLength(0) != size || matrix.GetLength(1) != size ||
+                rightHandSide.Length != size)
+            {
+                InitializeMatrix();
+                return;
+            }
+
+            ClearMatrix();
+        }
+
         public int RegisterVoltageSource(
     SparkElectricalComponent component)
 {

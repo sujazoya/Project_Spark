@@ -1,0 +1,44 @@
+mode=isolated_synthetic
+stop_reason=automatic_limit
+unity=6000.3.19f1
+platform=WindowsEditor
+graphics_api=Direct3D12
+resolution=1920x1080
+target_frame_rate=-1
+vsync=1
+scene_start=OmegaLifecycleTest
+scene_end=OmegaLifecycleTest
+samples=1253
+mean_ms=6.384
+p50_ms=6.137
+p95_ms=7.991
+p99_ms=11.570
+max_ms=37.041
+over_16_67ms=3
+over_33_33ms=1
+over_50ms=0
+over_100ms=0
+warnings=0
+errors=0
+gc0_delta=3
+gc1_delta=3
+gc2_delta=3
+allocated_delta_bytes=-9904609
+reserved_delta_bytes=0
+managed_delta_bytes=-15568896
+scene_objects_before=13
+scene_objects_after=13
+active_before=13
+active_after=13
+canvases_before=0
+canvases_after=0
+rects_before=0
+rects_after=0
+scheduler_before=[SparkRuntimeOmegaV3] pending=0 accepted=8 coalesced=2 rejected=1 completed=5 cancelled=3 failed=0 steps=8 highWater=4 overBudgetFrames=0 maxStepMs=0.147 lastDrainMs=0.164 adaptiveEnabled=True pressureLevel=2 budgetMs=0.40 stepLimit=2 normalFrames=0 reducedFrames=0 constrainedFrames=7 adaptiveOverBudgetFrames=0
+scheduler_after=[SparkRuntimeOmegaV3] pending=0 accepted=265 coalesced=2 rejected=2 completed=260 cancelled=5 failed=0 steps=773 highWater=256 overBudgetFrames=0 maxStepMs=0.147 lastDrainMs=0.010 adaptiveEnabled=True pressureLevel=0 budgetMs=1.25 stepLimit=8 normalFrames=97 reducedFrames=0 constrainedFrames=7 adaptiveOverBudgetFrames=0
+status=SYNTHETIC_PASS
+PASS queue_capacity
+PASS queue_drained
+PASS cancelled_callback_never_executed
+PASS synthetic_pool_stable
+PASS synthetic_pool_released

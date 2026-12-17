@@ -11377,6 +11377,13 @@ MonoBehaviour:
       negativeId: 
   assets:
   - kind: SparkLevelDefinition
+    name: DC Power Distribution & Device Connection
+    guid: d559e5db5ead04540bd4dc6241da849f
+    path: Assets/My_Assets/_Project_Spark/Levels/Level_03/Level_03.asset
+    summary: Connect a DC power supply to a device through the correct cable, switch,
+      and jack/socket path, then verify that the device receives valid voltage and
+      current.
+  - kind: SparkLevelDefinition
     name: LIGHT THE BULB
     guid: 64a97c3041cca0b4eb8e078632d99a80
     path: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_01/Level_01_Layout/Level_01.asset
@@ -12407,11 +12414,17 @@ MonoBehaviour:
     guid: 73714affd0b41e849a40e7a2e4eba665
     path: Assets/My_Assets/_Project_Spark/Scripts/ProjectSpark/Levels/LevelLayoutCatalog/SparkLevelLayoutCatalog.asset
     summary: 
+  - kind: SparkLevelLayoutCatalog
+    name: RuntimeLayoutCatalog
+    guid: 530bf2e5786c46f4eaa4843ab78c7d6e
+    path: Assets/ProjectSpark/MemoryRecoveryV1/Generated/RuntimeLayoutCatalog.asset
+    summary: 
   - kind: SparkProTeachingLibrary
     name: SparkProTeachingLibrary
     guid: 86133fd1e55f2024fb878823483fbc8f
     path: Assets/ProjectSpark/SparkV5/Pro/Resources/SparkProTeachingLibrary.asset
     summary: 
-  gaps: []
-  generatedUtc: 2026-12-14T15:47:30.7106597Z
+  gaps:
+  - 'Duplicate Level 3: Assets/My_Assets/_Project_Spark/Levels/Level_03/Level_03.asset'
+  generatedUtc: 2026-12-15T16:41:52.2927956Z
   motherboardQualificationSource: {fileID: 4900000, guid: a6af02c80c2a08f4cbf66b341107f05e, type: 3}

@@ -1,0 +1,57 @@
+2026-12-17T04:38:17.4402274Z Unity 6000.3.19f1 Direct3D12 target=Android
+2026-12-17T04:38:17.4578511Z PASS QA file and PlayerPrefs isolation
+2026-12-17T04:39:16.5746842Z Missing scene components=0
+2026-12-17T04:39:16.5756878Z Bootstrap MainMenu active=0 levels=131
+2026-12-17T04:39:16.5896372Z PASS campaign and local achievements
+2026-12-17T04:39:18.1904168Z PASS QA inventory purchase
+2026-12-17T04:39:18.1984674Z QA save entries=21 economy present=True
+2026-12-17T04:39:18.2009800Z Executive count=1
+2026-12-17T04:39:18.2150301Z Diode polarity demonstration — step 1/5. Highlighted
+2026-12-17T04:39:18.2160297Z Diode polarity demonstration — step 2/5. Highlighted
+2026-12-17T04:39:18.2160297Z Diode polarity demonstration — step 3/5. Highlighted
+2026-12-17T04:39:18.2160297Z Diode polarity demonstration — step 4/5. Verified by
+2026-12-17T04:39:18.2160297Z Diode polarity demonstration — step 5/5. Review: ano
+2026-12-17T04:39:18.2160297Z Diode polarity demonstration is finished. These were
+2026-12-17T04:39:18.2180451Z PASS guided LED 0
+2026-12-17T04:39:18.7042399Z sample pass=0 sec=0.00 alloc=1489372748 reserved=3381809152 mono=1387630592 gc=790 objects=4694 live=0 campaign=1 managers=1 exec=1
+2026-12-17T04:39:27.0717019Z Campaign visible ms=8321.530
+2026-12-17T04:39:31.4859338Z sample pass=-1 sec=12.78 alloc=1472411104 reserved=3370270720 mono=1477001216 gc=794 objects=5503 live=0 campaign=1 managers=1 exec=1
+2026-12-17T04:39:31.4869331Z spawns=60 previews=60 wireCycles=1 navigation=5 duplicates=0 previewReleased=True
+2026-12-17T04:39:31.4894402Z frames=243 p50=7.801396 p95=17.4069 p99=71.1044 max=10036.08 over50=3
+2026-12-17T04:39:31.4934565Z stress failure System.Exception: stale fixture
+  at V10WorkingCheck.Stress (ProjectSpark.Gameplay.LevelGamePlayManager m) [0x00240] in D:\Debug_Project\Project_Spark\Assets\ProjectSpark\RuntimeOmegaV10\Editor\V10WorkingCheck.cs:261 
+  at V10WorkingCheck.Stress (ProjectSpark.Gameplay.LevelGamePlayManager m) [0x00b50] in D:\Debug_Project\Project_Spark\Assets\ProjectSpark\RuntimeOmegaV10\Editor\V10WorkingCheck.cs:308 
+  at V10WorkingCheck.Exercise () [0x00696] in D:\Debug_Project\Project_Spark\Assets\ProjectSpark\RuntimeOmegaV10\Editor\V10WorkingCheck.cs:174 
+2026-12-17T04:39:31.6119421Z PASS L21 permitted
+2026-12-17T04:39:33.6170451Z slot 20 state=Playing
+2026-12-17T04:39:33.6170451Z PASS L21 loaded
+2026-12-17T04:39:34.2074137Z PASS the left and right chains start at their original, fixed shoulder collars.
+2026-12-17T04:39:34.2140826Z Native cooperative fixture at (-0.478, 1.332, 1.080); grip spacing 0.450 m; destination (-0.478, 1.332, 0.910).
+2026-12-17T04:39:40.3976866Z PASS mid-lift cancellation returned the same native rigidbody to pickup and retracted both original hands.
+2026-12-17T04:39:50.3394026Z PASS both shoulder seams stayed attached over 420 native motion samples. Maximum seam gap 0.00000 m. Maximum link-length error 0.000000 m.
+2026-12-17T04:39:50.3409153Z Circuit topology revision 4 → 4; connection IDs preserved True; official objective count 2 → 2; checkpoint preserved True.
+2026-12-17T04:39:50.3409153Z PASS two original arms lifted the same collision-owned rigidbody, carried it, rotated it 14 degrees, placed it within 3 mm and transferred support to the right hand.
+2026-12-17T04:39:50.3409153Z PASS the right hand stabilized the placed item while the left reached and withdrew from an independent native inspection target.
+2026-12-17T04:39:50.3409153Z PASS native object ownership released, original arms resting, circuit topology and player checkpoint preserved.
+2026-12-17T04:39:50.3409153Z PASS cooperative 0
+2026-12-17T04:39:50.9614670Z PASS return
+2026-12-17T04:39:52.4816841Z return slot 0 state=Playing
+2026-12-17T04:39:52.4856327Z PASS save preservation
+2026-12-17T04:39:52.4856327Z PASS economy
+2026-12-17T04:39:52.5004435Z QA entries before=21 after=26 changedPrefs=2 changedFiles=7
+2026-12-17T04:39:52.5004435Z Changed store pref/ProjectSpark.TrainingDashboard.v1
+2026-12-17T04:39:52.5004435Z Changed store pref/ProjectSpark.TrainingAnalytics.Observations.v1
+2026-12-17T04:39:52.5004435Z Changed store .json
+2026-12-17T04:39:52.5004435Z Changed store 
+2026-12-17T04:39:52.5004435Z Changed store .bak
+2026-12-17T04:39:52.5004435Z Changed store 
+2026-12-17T04:39:52.5014478Z Changed store 
+2026-12-17T04:39:52.5014478Z Changed store 
+2026-12-17T04:39:52.5014478Z Changed store 
+2026-12-17T04:39:52.5019528Z FAIL save digest System.Exception: unexplained store change pref
+  at V10WorkingCheck+<>c__DisplayClass25_0.<Exercise>b__10 () [0x0015b] in D:\Debug_Project\Project_Spark\Assets\ProjectSpark\RuntimeOmegaV10\Editor\V10WorkingCheck.cs:201 
+  at V10WorkingCheck.Test (System.String name, System.Action a) [0x00000] in D:\Debug_Project\Project_Spark\Assets\ProjectSpark\RuntimeOmegaV10\Editor\V10WorkingCheck.cs:33 
+2026-12-17T04:39:52.5372185Z PASS production digest
+2026-12-17T04:39:52.5372185Z [SparkRuntimeOmegaV3] pending=0 accepted=18 coalesced=27 rejected=0 completed=12 cancelled=6 failed=0 steps=12 highWater=2 overBudgetFrames=1 maxStepMs=292.286 lastDrainMs=0.630 adaptiveEnabled=True pressureLevel=0 budgetMs=1.25 stepLimit=8 normalFrames=4 reducedFrames=0 constrainedFrames=17 adaptiveOverBudgetFrames=8
+2026-12-17T04:39:52.5382290Z END failures=2
+2026-12-17T04:39:53.9198269Z Restored=True production digest unchanged=True

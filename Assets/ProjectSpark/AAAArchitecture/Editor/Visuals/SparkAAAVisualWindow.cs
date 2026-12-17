@@ -32,7 +32,7 @@ namespace ProjectSpark.AAAArchitecture.Editor
                     selectedPrefab=(GameObject)EditorGUILayout.ObjectField("Source to approve",selectedPrefab,typeof(GameObject),false);
                     if(GUILayout.Button("Approve source for selected level"))Run(()=>{if(EditorUtility.DisplayDialog("Approve visual source",entry.key+" / "+entry.title+"\n"+AssetDatabase.GetAssetPath(selectedPrefab),"Approve","Cancel"))SparkAAAVisualArchitect.Bind(s,entry,selectedPrefab);});
                 }
-                EditorGUILayout.Space();EditorGUI.BeginChangeCheck();s.padding=EditorGUILayout.Slider("Camera padding",s.padding,1.08f,2f);s.background=EditorGUILayout.ColorField("Studio background",s.background);s.fullSizeThumbnails=EditorGUILayout.Toggle("Import thumbnails at 1024",s.fullSizeThumbnails);s.autoRefresh=EditorGUILayout.Toggle("Auto render changed approved sources",s.autoRefresh);if(EditorGUI.EndChangeCheck()){EditorUtility.SetDirty(s);AssetDatabase.SaveAssetIfDirty(s);}
+                EditorGUILayout.Space();EditorGUI.BeginChangeCheck();s.padding=EditorGUILayout.Slider("Camera padding",s.padding,1.08f,2f);s.background=EditorGUILayout.ColorField("Studio background",s.background);s.autoRefresh=EditorGUILayout.Toggle("Auto render changed approved sources",s.autoRefresh);if(EditorGUI.EndChangeCheck()){EditorUtility.SetDirty(s);AssetDatabase.SaveAssetIfDirty(s);}
                 force=EditorGUILayout.Toggle("Force recapture",force);replace=EditorGUILayout.Toggle("Permit replacing unowned/edited PNGs",replace);
                 if(GUILayout.Button("GENERATE SELECTED LEVEL",GUILayout.Height(32)))Run(()=>Generate(levelNumber));
                 if(GUILayout.Button("BUILD COMPLETE AAA VISUAL LIBRARY",GUILayout.Height(45)))Run(()=>Generate(0));

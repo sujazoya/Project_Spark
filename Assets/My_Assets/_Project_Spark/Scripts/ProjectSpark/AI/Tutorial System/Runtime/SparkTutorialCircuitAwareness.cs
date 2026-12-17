@@ -141,7 +141,7 @@ namespace ProjectSpark.AI.Tutorial
                 RefreshState(false);
             }
 
-            if (Input.GetKeyDown(recallKey))
+            if (SparkBenchPointer.KeyDown(recallKey))
                 Show(lastDescription, true);
 
             if (canvas != null && canvas.gameObject.activeSelf &&

@@ -14,6 +14,7 @@ namespace ProjectSpark.Gameplay
         {
             public SparkLevelDefinition level;
             public SparkLevelLayout prefab;
+            public string resourceKey;
         }
 
         [SerializeField]
@@ -32,7 +33,12 @@ namespace ProjectSpark.Gameplay
                     continue;
 
                 if (entry.level == level)
-                    return entry.prefab;
+                {
+                    if (entry.prefab) return entry.prefab;
+                    if (string.IsNullOrEmpty(entry.resourceKey)) return null;
+                    var link = Resources.Load<SparkMemoryLayoutLink>(entry.resourceKey);
+                    return link ? link.Prefab : null;
+                }
             }
 
             return null;

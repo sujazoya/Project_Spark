@@ -148,7 +148,8 @@ namespace ProjectSpark.UI
             if (!initialized)
                 return;
 
-            BuildCards();
+            if(backdrop && !backdrop.activeSelf)return;
+            if(runtimeCards.Count==0)BuildCards();
             Refresh();
         }
         private void OnEnable()
@@ -871,6 +872,7 @@ public void Show()
 
     BindEconomy();
 
+    if(initialized && runtimeCards.Count==0)BuildCards();
     backdrop.SetActive(true);
     Refresh();
 

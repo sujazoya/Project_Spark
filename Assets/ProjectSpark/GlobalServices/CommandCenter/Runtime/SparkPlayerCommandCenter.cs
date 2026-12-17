@@ -139,6 +139,14 @@ namespace ProjectSpark.GlobalServices.CommandCenter
         void ThemeControls(){Card("DISPLAY PREFERENCES","Session-only accent and motion settings. No player saves changed.",Muted);var r=Node("Theme choices",body);Height(r,42);Row(r,4);foreach(SparkCommandTheme value in Enum.GetValues(typeof(SparkCommandTheme))){var selected=value;var b=MakeButton(r,value.ToString(),()=>SetTheme(selected));((Image)b.targetGraphic).color=Color.Lerp(Panel2,SparkCommandVisualRules.Accent(value),.28f);b.interactable=value!=theme;}ActionRow(reducedMotion?"Motion: reduced (enable transitions)":"Motion: standard (reduce transitions)",ToggleReducedMotion);}
         void ActionRow(string label,Action action,bool enabled=true){var b=MakeButton(body,label,action);Height((RectTransform)b.transform,48);AccentFrame((RectTransform)b.transform,new Color(Cyan.r,Cyan.g,Cyan.b,.6f));b.interactable=enabled;}
         void Build(){
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            var __sparkUiOmegaStart = System.Diagnostics.Stopwatch.GetTimestamp();
+            UnityEngine.Debug.Log("[SparkUIOmega] BEGIN SparkUIOmega/SparkPlayerCommandCenter/Build");
+            UnityEngine.Profiling.Profiler.BeginSample("SparkUIOmega/SparkPlayerCommandCenter/Build");
+            try
+            {
+#endif
+
             if(!(transform is RectTransform)) {Debug.LogWarning("Spark Command Center: use a RectTransform with Canvas or disable generated interface.",this);return;}
             shell=Node("Spark Generated UI",transform);Stretch(shell);Background(shell,Ink);Stack(shell,7,12);
             var backdrop=Art(shell,SparkCommandArtKind.Grid,new Color(Cyan.r,Cyan.g,Cyan.b,.13f));backdrop.gameObject.AddComponent<LayoutElement>().ignoreLayout=true;
@@ -148,7 +156,17 @@ namespace ProjectSpark.GlobalServices.CommandCenter
             filterBar=Node("Search and paging",shell);Height(filterBar,44);Row(filterBar);var inputRect=Node("Search",filterBar);inputRect.gameObject.AddComponent<LayoutElement>().flexibleWidth=3;var inputImage=Background(inputRect,Panel);search=inputRect.gameObject.AddComponent<TMP_InputField>();search.targetGraphic=inputImage;search.characterLimit=80;search.lineType=TMP_InputField.LineType.SingleLine;var view=Node("Text viewport",inputRect);Stretch(view,10);view.gameObject.AddComponent<RectMask2D>();var entry=Text(view,"",21,White);Stretch(entry.rectTransform);var hint=Text(view,"Search levels / awards",20,Muted);Stretch(hint.rectTransform);search.textViewport=view;search.textComponent=(TextMeshProUGUI)entry;search.placeholder=hint;search.onValueChanged.AddListener(SetSearch);MakeButton(filterBar,"PREV",PreviousPage);MakeButton(filterBar,"NEXT",NextPage);
             var frame=Node("Scroll frame",shell);scrollFrame=frame;var flex=frame.gameObject.AddComponent<LayoutElement>();flex.layoutPriority=10;flex.minHeight=0;flex.preferredHeight=0;flex.flexibleHeight=1;Background(frame,new Color32(9,22,31,230));AccentFrame(frame,new Color(Cyan.r,Cyan.g,Cyan.b,.36f));scroll=frame.gameObject.AddComponent<ScrollRect>();scroll.horizontal=false;scroll.vertical=true;scroll.movementType=ScrollRect.MovementType.Clamped;var viewport=Node("Viewport",frame);Stretch(viewport,4);viewport.gameObject.AddComponent<RectMask2D>();body=Node("Content",viewport);body.anchorMin=new Vector2(0,1);body.anchorMax=new Vector2(1,1);body.pivot=new Vector2(.5f,1);body.anchoredPosition=Vector2.zero;body.sizeDelta=Vector2.zero;Stack(body,8,8);body.gameObject.AddComponent<ContentSizeFitter>().verticalFit=ContentSizeFitter.FitMode.PreferredSize;scroll.viewport=viewport;scroll.content=body;contentFade=body.gameObject.AddComponent<CanvasGroup>();
             footer=Text(shell,"DEVICE-LOCAL / NO COMPETITIVE SUBMISSION",15,Muted,28);footer.enableAutoSizing=true;footer.fontSizeMin=12;footer.fontSizeMax=17;built=true;ApplySafeArea();LayoutNavigation();
-        }
+        
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            }
+            finally
+            {
+                UnityEngine.Profiling.Profiler.EndSample();
+                var __sparkUiOmegaMs = (System.Diagnostics.Stopwatch.GetTimestamp() - __sparkUiOmegaStart) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                UnityEngine.Debug.Log("[SparkUIOmega] END SparkUIOmega/SparkPlayerCommandCenter/Build elapsed_ms=" + __sparkUiOmegaMs.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+            }
+#endif
+}
         void Render(bool resetScroll){
             if(!body)return;float old=scroll.verticalNormalizedPosition;for(int i=body.childCount-1;i>=0;i--){var child=body.GetChild(i);child.gameObject.SetActive(false);child.SetParent(null,false);Destroy(child.gameObject);}VisibleRows=0;
             for(int i=0;i<nav.Length;i++){bool selected=i==tab;((Image)nav[i].targetGraphic).color=selected?Color.Lerp(Panel2,Cyan,.27f):Panel2;navArt[i].SetAccent(selected?Cyan:Muted);navLabels[i].color=selected?Cyan:White;}

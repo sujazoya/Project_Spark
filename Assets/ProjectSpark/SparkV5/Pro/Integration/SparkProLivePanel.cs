@@ -61,11 +61,8 @@ namespace ProjectSpark.SparkV5.Pro
             if (manager.Find(PanelId))
                 return null;
 
-            var prefab = Resources.Load<SparkProLivePanel>("SparkProLivePanel");
-            var panel = prefab ? Instantiate(prefab) : Build();
-            panel.Bind(executive, manager);
-            manager.RegisterNative(PanelId, "Spark Live", SparkUILayer.Modal, "workshop", true,
-                panel.SetVisible, () => panel && panel.Visible);
+            var owner=manager.gameObject.AddComponent<OmegaLiveLoader>();
+            owner.Configure(executive,manager);
 
             var launcher = new GameObject("Spark Live Controls", typeof(RectTransform), typeof(Canvas),
                 typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -76,14 +73,14 @@ namespace ProjectSpark.SparkV5.Pro
             Anchor((RectTransform)launch.transform, 1, 1, 1, 1, -173, -56, -16, -12);
             if (executive.Hologram)
                 executive.Hologram.AttachControls(bounds);
-            return panel;
+            return null;
         }
 
-        private void Bind(SparkProExecutive value, SparkUIManager ui)
+        internal void Bind(SparkProExecutive value, SparkUIManager ui)
         {
             executive = value;
             manager = ui;
-            executive.PlayerReview = OpenPlayerReview;
+
             microphone = executive.Microphone;
             adjustableWindow = SparkLiveAdjustableWindow.Attach(this, shell);
             InstallNexusTabs();
@@ -136,15 +133,16 @@ namespace ProjectSpark.SparkV5.Pro
             }
 
             dockedMount = Region(shell, "NEXUS page", 16, 116, 16, 17);
-            nexus = SparkNexusPanel.Create(executive, dockedMount);
+
             adjustableWindow.RegisterPage(tabs.gameObject, dockedMount.gameObject,
-                visible => { if (!NexusDetached) nexus.SetVisible(visible); });
+                visible => { if (nexus && !NexusDetached) nexus.SetVisible(visible); });
             SelectNexus(false);
         }
 
         internal void SelectNexus(bool value)
         {
-            if (!nexus || !adjustableWindow) return;
+            if (!adjustableWindow) return;
+            if(value && !nexus) nexus=SparkNexusPanel.Create(executive,dockedMount);
             if (value && NexusDetached) { ShowFloatingNexus(); return; }
             showNexus = value;
             settings.gameObject.SetActive(false);
@@ -213,7 +211,7 @@ namespace ProjectSpark.SparkV5.Pro
             SparkLiveAdjustableWindow.AttachFloating(floatingFrame, console);
         }
 
-        private void SetVisible(bool visible)
+        internal void SetVisible(bool visible)
         {
             if (visible)
             {
@@ -277,8 +275,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             if (executive && executive.PlayerReview == OpenPlayerReview) executive.PlayerReview = null;
             if (floatingFrame) Destroy(floatingFrame);
-            if (manager && manager.Find(PanelId))
-                manager.Unregister(PanelId);
+
         }
 
         public void SubmitText()
@@ -303,9 +300,9 @@ namespace ProjectSpark.SparkV5.Pro
             }
         }
 
-        private bool OpenPlayerReview(NexusCommand command, string parameter)
+        internal bool OpenPlayerReview(NexusCommand command, string parameter)
         {
-            if (!nexus || !manager) return false;
+            if (!manager) return false;
             if (NexusDetached) ShowFloatingNexus();
             else
             {

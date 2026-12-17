@@ -1,4 +1,5 @@
 using UnityEngine;
+using ProjectSpark.Gameplay;
 using AAAUI.VFX;
 
 namespace ProjectSpark.Scanner
@@ -25,6 +26,7 @@ namespace ProjectSpark.Scanner
 
         private void Update()
         {
+            if (!Debug.isDebugBuild) return;
             if (pathManager == null ||
                 controller == null)
             {
@@ -46,7 +48,7 @@ namespace ProjectSpark.Scanner
                     0,
                     paths.Length - 1);
 
-            if (Input.GetKeyDown(KeyCode.LeftArrow))
+            if (SparkBenchPointer.KeyDown(KeyCode.LeftArrow))
             {
                 selectedPath--;
 
@@ -55,7 +57,7 @@ namespace ProjectSpark.Scanner
                         paths.Length - 1;
             }
 
-            if (Input.GetKeyDown(KeyCode.RightArrow))
+            if (SparkBenchPointer.KeyDown(KeyCode.RightArrow))
             {
                 selectedPath++;
 
@@ -64,7 +66,7 @@ namespace ProjectSpark.Scanner
             }
 
             // F = activate
-            if (Input.GetKeyDown(KeyCode.F))
+            if (SparkBenchPointer.KeyDown(KeyCode.F))
             {
                 controller.SetFaultEnergy(
                     paths[selectedPath],
@@ -75,20 +77,20 @@ namespace ProjectSpark.Scanner
             }
 
             // G = clear selected
-            if (Input.GetKeyDown(KeyCode.G))
+            if (SparkBenchPointer.KeyDown(KeyCode.G))
             {
                 controller.ClearFaultEnergy(
                     paths[selectedPath]);
             }
 
             // H = clear all
-            if (Input.GetKeyDown(KeyCode.H))
+            if (SparkBenchPointer.KeyDown(KeyCode.H))
             {
                 controller.ClearAll();
             }
 
             // Up = stronger
-            if (Input.GetKeyDown(KeyCode.UpArrow))
+            if (SparkBenchPointer.KeyDown(KeyCode.UpArrow))
             {
                 energy += 0.1f;
                 energy = Mathf.Clamp01(energy);
@@ -102,7 +104,7 @@ namespace ProjectSpark.Scanner
             }
 
             // Down = weaker
-            if (Input.GetKeyDown(KeyCode.DownArrow))
+            if (SparkBenchPointer.KeyDown(KeyCode.DownArrow))
             {
                 energy -= 0.1f;
                 energy = Mathf.Clamp01(energy);

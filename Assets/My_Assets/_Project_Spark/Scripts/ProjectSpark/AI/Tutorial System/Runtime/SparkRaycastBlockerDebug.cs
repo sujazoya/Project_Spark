@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using ProjectSpark.Gameplay;
 
 public class SparkRaycastBlockerDebug : MonoBehaviour
 {
@@ -8,7 +9,8 @@ public class SparkRaycastBlockerDebug : MonoBehaviour
 
     private void Update()
     {
-        if (!Input.GetMouseButtonDown(0))
+            if (!Debug.isDebugBuild) return;
+        if (!SparkBenchPointer.Pressed)
             return;
 
         Camera cam = targetCamera != null
@@ -19,7 +21,7 @@ public class SparkRaycastBlockerDebug : MonoBehaviour
             return;
 
         Ray ray = cam.ScreenPointToRay(
-            Input.mousePosition);
+            SparkBenchPointer.Position);
 
         RaycastHit[] hits = Physics.RaycastAll(
             ray,

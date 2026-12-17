@@ -1,4 +1,5 @@
 using UnityEngine;
+using ProjectSpark.Gameplay;
 
 namespace ProjectSpark.HolographicViewer
 {
@@ -16,6 +17,7 @@ namespace ProjectSpark.HolographicViewer
 
         private void Update()
         {
+            if (!Debug.isDebugBuild) return;
             if (viewerCamera == null ||
                 controller == null ||
                 marker == null)
@@ -23,8 +25,7 @@ namespace ProjectSpark.HolographicViewer
                 return;
             }
 
-            Vector2 mouse =
-                Input.mousePosition;
+            if (!SparkBenchPointer.TryGetPosition(out var mouse)) return;
 
             Ray ray =
                 viewerCamera.ScreenPointToRay(

@@ -575,7 +575,7 @@ namespace ProjectSpark.UI.Editor
             if (inputType != null && typeof(BaseInputModule).IsAssignableFrom(inputType))
                 es.AddComponent(inputType);
             else
-                es.AddComponent<StandaloneInputModule>();
+                es.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
         }
 
         private static void EnsureRoundedSprite()

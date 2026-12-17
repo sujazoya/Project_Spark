@@ -245,8 +245,7 @@ namespace ProjectSpark.UI.VisualTeaching
             {
                 nextRouteFrame = Time.unscaledTime + 0.1f; // Cap shared renderer updates at 10 Hz.
                 float phase = Mathf.Repeat(Time.unscaledTime / 1.25f, 1f);
-                foreach (var item in routeAnnotations)
-                    if (item != null) worldRenderer.SetProgress(item, phase);
+                worldRenderer.SetProgressBatch(routeAnnotations, phase);
             }
         }
 

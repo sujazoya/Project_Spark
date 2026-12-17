@@ -21,12 +21,145 @@ namespace ProjectSpark.UI.VisualTeaching
             internal Image badge;
             internal float progress;
             internal LineRenderer worldLine;
+            internal SparkWorldAnnotationRenderer owner;
+            internal Vector2[] points;
+            internal SparkVisualStroke glowStroke, coreStroke;
         }
 
         private readonly List<Annotation> items = new List<Annotation>();
         private readonly List<SparkVisualStroke> strokes = new List<SparkVisualStroke>();
         private Material worldMaterial;
-        public int WorldGeometryCount => items.FindAll(item => item.worldLine && item.worldLine.enabled).Count;
+        // Retain only a small number of inactive visual objects; never retain a live command or target.
+        private const int RetainedPerKind = 8;
+        private readonly Stack<LineRenderer> ringPool = new Stack<LineRenderer>();
+        private readonly Stack<TextMeshProUGUI> labelPool = new Stack<TextMeshProUGUI>();
+        private readonly Stack<TextMeshProUGUI> badgeLabelPool = new Stack<TextMeshProUGUI>();
+        public int WorldGeometryCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (var item in items)
+                    if (item.worldLine && item.worldLine.enabled) count++;
+                return count;
+            }
+        }
+
+        private LineRenderer RentRing()
+        {
+            LineRenderer line = null;
+            while (ringPool.Count > 0 && !line) line = ringPool.Pop();
+            if (!line)
+            {
+                var node = new GameObject("Spark 3D teaching ring", typeof(LineRenderer));
+                node.transform.SetParent(transform, false);
+                line = node.GetComponent<LineRenderer>();
+                line.widthMultiplier = .035f;
+                line.positionCount = 33;
+                line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                line.receiveShadows = false;
+            }
+            line.enabled = false;
+            line.sharedMaterial = worldMaterial;
+            line.gameObject.SetActive(true);
+            return line;
+        }
+
+        private void RentLabel(Annotation item, SparkVisualCommand command)
+        {
+            bool callout = command.from != null && command.from.liveTarget;
+            var pool = callout ? badgeLabelPool : labelPool;
+            TextMeshProUGUI label = null;
+            while (pool.Count > 0 && !label) label = pool.Pop();
+            if (label && callout && (!label.transform.parent || !label.transform.parent.GetComponent<Image>()))
+            {
+                Destroy(label.gameObject);
+                label = null;
+            }
+            if (!label)
+            {
+                var labelGo = new GameObject("AI Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+                label = labelGo.GetComponent<TextMeshProUGUI>();
+                label.rectTransform.SetParent(drawArea, false);
+                if (callout)
+                {
+                    var badgeObject = new GameObject("Workbench teaching callout", typeof(RectTransform), typeof(Image));
+                    item.badge = badgeObject.GetComponent<Image>();
+                    label.rectTransform.SetParent(item.badge.rectTransform, false);
+                }
+            }
+            item.label = label;
+            var rect = label.rectTransform;
+            label.text = command.text;
+            label.fontSize = command.fontSize;
+            label.textWrappingMode = TMPro.TextWrappingModes.Normal;
+            label.alignment = TextAlignmentOptions.Center;
+            label.raycastTarget = false;
+            if (callout)
+            {
+                item.badge = rect.parent.GetComponent<Image>();
+                item.badge.raycastTarget = false;
+                var badge = item.badge.rectTransform;
+                badge.SetParent(drawArea, false);
+                badge.SetAsLastSibling();
+                badge.anchorMin = badge.anchorMax = badge.pivot = new Vector2(.5f, .5f);
+                badge.sizeDelta = new Vector2(320, 62);
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                rect.pivot = new Vector2(.5f, .5f);
+                rect.offsetMin = new Vector2(12, 5);
+                rect.offsetMax = new Vector2(-12, -5);
+                label.fontStyle = FontStyles.Bold;
+                label.enableAutoSizing = true;
+                label.fontSizeMin = 13;
+                label.fontSizeMax = command.fontSize;
+                label.overflowMode = TextOverflowModes.Ellipsis;
+                item.badge.gameObject.SetActive(true);
+            }
+            else
+            {
+                rect.SetParent(drawArea, false);
+                rect.SetAsLastSibling();
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+                rect.sizeDelta = new Vector2(360f, 110f);
+            }
+            label.gameObject.SetActive(true);
+        }
+
+        private void Release(Annotation item, bool retain)
+        {
+            if (item.worldLine)
+            {
+                var line = item.worldLine;
+                line.enabled = false;
+                line.gameObject.SetActive(false);
+                line.sharedMaterial = null;
+                if (retain && ringPool.Count < RetainedPerKind) ringPool.Push(line);
+                else Destroy(line.gameObject);
+            }
+            if (item.label)
+            {
+                var pool = item.badge ? badgeLabelPool : labelPool;
+                var node = item.badge ? item.badge.gameObject : item.label.gameObject;
+                node.SetActive(false);
+                item.label.text = string.Empty;
+                if (retain && pool.Count < RetainedPerKind) pool.Push(item.label);
+                else Destroy(node);
+            }
+            else if (item.badge)
+            {
+                item.badge.gameObject.SetActive(false);
+                Destroy(item.badge.gameObject);
+            }
+            // Public handles are never recycled: an old animation cannot mutate a newly rented visual.
+            item.owner = null;
+            item.command = null;
+            item.label = null;
+            item.badge = null;
+            item.worldLine = null;
+            item.points = null;
+            item.glowStroke = item.coreStroke = null;
+        }
 
         private void Awake()
         {
@@ -39,7 +172,7 @@ namespace ProjectSpark.UI.VisualTeaching
         public Annotation Add(SparkVisualCommand command)
         {
             if (command == null || items.Count >= maxVisibleAnnotations) return null;
-            Annotation item = new Annotation { command = command, progress = 0f };
+            Annotation item = new Annotation { command = command, progress = 0f, owner = this };
             if (command.worldGeometry && command.shape == SparkVisualShape.Ring)
             {
                 if (!worldMaterial)
@@ -49,51 +182,12 @@ namespace ProjectSpark.UI.VisualTeaching
                 }
                 if (worldMaterial)
                 {
-                    var node = new GameObject("Spark 3D teaching ring", typeof(LineRenderer));
-                    node.transform.SetParent(transform, false);
-                    item.worldLine = node.GetComponent<LineRenderer>();
-                    item.worldLine.sharedMaterial = worldMaterial;
+                    item.worldLine = RentRing();
                     item.worldLine.startColor = item.worldLine.endColor = command.color;
-                    item.worldLine.widthMultiplier = .035f;
-                    item.worldLine.positionCount = 33;
-                    item.worldLine.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                    item.worldLine.receiveShadows = false;
                 }
             }
             if (command.shape == SparkVisualShape.Label)
-            {
-                GameObject labelGo = new GameObject("AI Label", typeof(RectTransform), typeof(TextMeshProUGUI));
-                labelGo.transform.SetParent(drawArea, false);
-                RectTransform rect = labelGo.GetComponent<RectTransform>();
-                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
-                rect.sizeDelta = new Vector2(360f, 110f);
-                item.label = labelGo.GetComponent<TextMeshProUGUI>();
-                item.label.text = command.text;
-                item.label.fontSize = command.fontSize;
-                item.label.textWrappingMode = TMPro.TextWrappingModes.Normal;
-                item.label.alignment = TextAlignmentOptions.Center;
-                item.label.raycastTarget = false;
-                if (command.from.liveTarget)
-                {
-                    var badgeObject = new GameObject("Workbench teaching callout", typeof(RectTransform), typeof(Image));
-                    item.badge = badgeObject.GetComponent<Image>();
-                    item.badge.raycastTarget = false;
-                    RectTransform badge = item.badge.rectTransform;
-                    badge.SetParent(drawArea, false);
-                    badge.anchorMin = badge.anchorMax = badge.pivot = new Vector2(.5f, .5f);
-                    badge.sizeDelta = new Vector2(320, 62);
-                    rect.SetParent(badge, false);
-                    rect.anchorMin = Vector2.zero;
-                    rect.anchorMax = Vector2.one;
-                    rect.offsetMin = new Vector2(12, 5);
-                    rect.offsetMax = new Vector2(-12, -5);
-                    item.label.fontStyle = FontStyles.Bold;
-                    item.label.enableAutoSizing = true;
-                    item.label.fontSizeMin = 13;
-                    item.label.fontSizeMax = command.fontSize;
-                    item.label.overflowMode = TextOverflowModes.Ellipsis;
-                }
-            }
+                RentLabel(item, command);
             items.Add(item);
             Redraw();
             return item;
@@ -101,29 +195,36 @@ namespace ProjectSpark.UI.VisualTeaching
 
         public void SetProgress(Annotation annotation, float progress)
         {
-            if (annotation == null) return;
+            if (annotation == null || annotation.owner != this) return;
             annotation.progress = Mathf.Clamp01(progress);
             Redraw();
         }
 
+        public void SetProgressBatch(IList<Annotation> annotations, float progress)
+        {
+            if (annotations == null) return;
+            bool any = false;
+            float value = Mathf.Clamp01(progress);
+            for (int i = 0; i < annotations.Count; i++)
+            {
+                var item = annotations[i];
+                if (item == null || item.owner != this) continue;
+                item.progress = value;
+                any = true;
+            }
+            if (any) Redraw();
+        }
+
         public void Remove(Annotation annotation)
         {
-            if (annotation == null) return;
-            items.Remove(annotation);
-            if (annotation.badge) Destroy(annotation.badge.gameObject);
-            else if (annotation.label) Destroy(annotation.label.gameObject);
-            if (annotation.worldLine) Destroy(annotation.worldLine.gameObject);
+            if (annotation == null || annotation.owner != this || !items.Remove(annotation)) return;
+            Release(annotation, true);
             Redraw();
         }
 
         public void ClearAll()
         {
-            foreach (var item in items)
-            {
-                if (item.badge) Destroy(item.badge.gameObject);
-                else if (item.label) Destroy(item.label.gameObject);
-                if (item.worldLine) Destroy(item.worldLine.gameObject);
-            }
+            foreach (var item in items) Release(item, true);
             items.Clear();
             strokes.Clear();
             if (vectorGraphic != null) vectorGraphic.Clear();
@@ -137,6 +238,30 @@ namespace ProjectSpark.UI.VisualTeaching
 
         private void OnDestroy()
         {
+            foreach (var item in items) Release(item, false);
+            items.Clear();
+            strokes.Clear();
+            if (vectorGraphic) vectorGraphic.Clear();
+            while (ringPool.Count > 0)
+            {
+                var line = ringPool.Pop();
+                if (line) Destroy(line.gameObject);
+            }
+            while (labelPool.Count > 0)
+            {
+                var label = labelPool.Pop();
+                if (label) Destroy(label.gameObject);
+            }
+            while (badgeLabelPool.Count > 0)
+            {
+                var label = badgeLabelPool.Pop();
+                if (label)
+                {
+                    var badge = label.transform.parent;
+                    if (badge && badge.GetComponent<Image>()) Destroy(badge.gameObject);
+                    else Destroy(label.gameObject);
+                }
+            }
             if (worldMaterial) Destroy(worldMaterial);
         }
 
@@ -176,7 +301,13 @@ namespace ProjectSpark.UI.VisualTeaching
                         rect.anchoredPosition = start;
                         a.badge.color = new Color(.02f, .09f, .14f, .96f * a.progress);
                         a.label.color = new Color(.80f, .96f, 1, a.progress);
-                        if (endGood) Stroke(new[] { end, start - new Vector2(0, half.y) }, c, a.progress, false, false);
+                        if (endGood)
+                        {
+                            var points = Points(a, 2);
+                            points[0] = end;
+                            points[1] = start - new Vector2(0, half.y);
+                            Stroke(a, points, c, a.progress, false, false);
+                        }
                     }
                     else
                     {
@@ -191,44 +322,65 @@ namespace ProjectSpark.UI.VisualTeaching
                 }
                 if (!good || !endGood) continue; // Never point at a guessed location.
                 if (c.shape == SparkVisualShape.Line || c.shape == SparkVisualShape.Arrow)
-                    Stroke(new [] { start, end }, c, a.progress, false, c.shape == SparkVisualShape.Arrow);
+                {
+                    var points = Points(a, 2);
+                    points[0] = start;
+                    points[1] = end;
+                    Stroke(a, points, c, a.progress, false, c.shape == SparkVisualShape.Arrow);
+                }
                 else if (c.shape == SparkVisualShape.Rectangle)
                 {
                     Vector2 half = Vector2.Scale(c.normalizedSize, drawArea.rect.size) * .5f;
-                    Stroke(new [] {
-                        start + new Vector2(-half.x, -half.y),
-                        start + new Vector2(-half.x, half.y),
-                        start + new Vector2(half.x, half.y),
-                        start + new Vector2(half.x, -half.y)
-                    }, c, a.progress, true, false);
+                    var points = Points(a, 4);
+                    points[0] = start + new Vector2(-half.x, -half.y);
+                    points[1] = start + new Vector2(-half.x, half.y);
+                    points[2] = start + new Vector2(half.x, half.y);
+                    points[3] = start + new Vector2(half.x, -half.y);
+                    Stroke(a, points, c, a.progress, true, false);
                 }
                 else if (c.shape == SparkVisualShape.Ring)
                 {
                     Vector2 half = Vector2.Scale(c.normalizedSize, drawArea.rect.size) * .5f;
-                    Vector2[] points = new Vector2[48];
+                    Vector2[] points = Points(a, 48);
                     for (int i = 0; i < points.Length; i++)
                     {
                         float theta = i * Mathf.PI * 2f / points.Length;
                         points[i] = start + new Vector2(Mathf.Cos(theta) * half.x, Mathf.Sin(theta) * half.y);
                     }
-                    Stroke(points, c, a.progress, true, false);
+                    Stroke(a, points, c, a.progress, true, false);
                 }
             }
             vectorGraphic.SetStrokes(strokes);
         }
 
-        private void Stroke(Vector2[] points, SparkVisualCommand c, float progress, bool closed, bool arrow)
+        private static Vector2[] Points(Annotation item, int count)
+        {
+            if (item.points == null || item.points.Length != count)
+                item.points = new Vector2[count];
+            return item.points;
+        }
+
+        private static void BindStroke(SparkVisualStroke stroke, Vector2[] points, Color color,
+            float width, float progress, bool closed, bool arrow)
+        {
+            stroke.points = points;
+            stroke.color = color;
+            stroke.width = width;
+            stroke.progress = progress;
+            stroke.closed = closed;
+            stroke.arrow = arrow;
+        }
+
+        private void Stroke(Annotation item, Vector2[] points, SparkVisualCommand c, float progress, bool closed, bool arrow)
         {
             Color glow = c.color;
             glow.a *= .17f;
-            strokes.Add(new SparkVisualStroke {
-                points = points, color = glow, width = c.thickness + 8f,
-                progress = progress, closed = closed, arrow = arrow
-            });
-            strokes.Add(new SparkVisualStroke {
-                points = points, color = c.color, width = c.thickness,
-                progress = progress, closed = closed, arrow = arrow
-            });
+            item.glowStroke ??= new SparkVisualStroke();
+            item.coreStroke ??= new SparkVisualStroke();
+            BindStroke(item.glowStroke, points, glow, c.thickness + 8f, progress, closed, arrow);
+            BindStroke(item.coreStroke, points, c.color, c.thickness, progress, closed, arrow);
+            strokes.Add(item.glowStroke);
+            strokes.Add(item.coreStroke);
         }
 
         private bool TryPoint(SparkVisualPoint point, out Vector2 local)

@@ -1,0 +1,153 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Debug = UnityEngine.Debug;
+
+namespace ProjectSpark.RuntimeOmega
+{
+    public enum OmegaPriority { Interactive = 0, Normal = 1, Background = 2 }
+
+    /// <summary>Main-thread cooperative work queue. Never use for physics, solver, input or authoritative state.</summary>
+    [DefaultExecutionOrder(10000)]
+    public sealed class OmegaFrameScheduler : MonoBehaviour
+    {
+        public const int Capacity = 256;
+        public const int MaxStepsPerFrame = 8;
+        public const double BudgetMs = 1.25;
+        private static OmegaFrameScheduler instance;
+        private static bool quitting;
+        private static readonly int[] Order = {0,0,1,0,1,2};
+        private readonly LinkedList<Job>[] queues = {new LinkedList<Job>(),new LinkedList<Job>(),new LinkedList<Job>()};
+        private readonly Dictionary<(int,string),Job> pending = new Dictionary<(int,string),Job>();
+        private readonly List<Job> scratch = new List<Job>(Capacity);
+        private int cursor;
+        private int generation;
+        private long accepted, coalesced, rejected, completed, cancelled, failed, steps, overBudgetFrames;
+        private int highWater;
+        private double maxStepMs, lastDrainMs;
+        private sealed class Job
+        {
+            internal Behaviour owner;
+            internal (int,string) key;
+            internal int scene, lane, readyFrame;
+            internal Func<bool> step;
+            internal LinkedListNode<Job> node;
+            internal bool cancelled, executing, rerun;
+        }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics(){instance=null;quitting=false;}
+        private static OmegaFrameScheduler GetOrCreate()
+        {
+            if(quitting || !Application.isPlaying)return null;
+            if(instance)return instance;
+            var go=new GameObject("[SPARK Runtime OMEGA V3]");
+            DontDestroyOnLoad(go);
+            instance=go.AddComponent<OmegaFrameScheduler>();
+            return instance;
+        }
+        private void Awake()
+        {
+            if(instance && instance!=this){Destroy(gameObject);return;}
+            instance=this;
+            SceneManager.sceneUnloaded+=SceneUnloaded;
+            enabled=false;
+        }
+        // Call only on Unity's main thread. true means accepted or already queued, not executed.
+        // The callback must return true when complete; false yields until a later frame.
+        public static bool TrySchedule(Behaviour owner,string key,OmegaPriority priority,Func<bool> step)
+        {
+            if(!owner || !owner.isActiveAndEnabled || string.IsNullOrEmpty(key) || step==null)return false;
+            int lane=(int)priority;
+            if(lane<0 || lane>2)return false;
+            var host=GetOrCreate();
+            if(!host)return false;
+            var id=(owner.GetInstanceID(),key);
+            if(host.pending.TryGetValue(id,out var existing))
+            {
+                if(existing.owner==owner && !existing.cancelled){if(existing.executing)existing.rerun=true;host.coalesced++;return true;}
+                host.Remove(existing);host.cancelled++;
+            }
+            if(host.pending.Count>=Capacity){host.rejected++;return false;}
+            var job=new Job{owner=owner,key=id,scene=owner.gameObject.scene.handle,lane=lane,readyFrame=Time.frameCount+1,step=step};
+            host.pending.Add(id,job);host.Append(job);host.accepted++;
+            host.highWater=Math.Max(host.highWater,host.pending.Count);host.enabled=true;
+            return true;
+        }
+        public static void Cancel(Behaviour owner,string key)
+        {
+            if(!instance || !owner || string.IsNullOrEmpty(key))return;
+            if(instance.pending.TryGetValue((owner.GetInstanceID(),key),out var job) && job.owner==owner)
+            {instance.Remove(job);instance.cancelled++;}
+        }
+        public static void CancelOwner(Behaviour owner)
+        {
+            if(!instance || !owner)return;
+            var host=instance;host.scratch.Clear();
+            foreach(var job in host.pending.Values)if(job.owner==owner)host.scratch.Add(job);
+            foreach(var job in host.scratch){host.Remove(job);host.cancelled++;}
+            host.scratch.Clear();
+        }
+        private void Append(Job job){job.node=queues[job.lane].AddLast(job);}
+        private void Remove(Job job)
+        {
+            job.cancelled=true;
+            if(job.node!=null){queues[job.lane].Remove(job.node);job.node=null;}
+            if(pending.TryGetValue(job.key,out var current)&&ReferenceEquals(current,job))pending.Remove(job.key);
+        }
+        private void SceneUnloaded(Scene scene)
+        {
+            scratch.Clear();foreach(var job in pending.Values)if(job.scene==scene.handle)scratch.Add(job);
+            foreach(var job in scratch){Remove(job);cancelled++;}scratch.Clear();
+        }
+        private static bool Valid(Job job)=>job.owner && job.owner.isActiveAndEnabled && job.owner.gameObject.scene.handle==job.scene;
+        private Job Next(int frame)
+        {
+            for(int attempt=0;attempt<Order.Length;attempt++)
+            {
+                int lane=Order[cursor];cursor=(cursor+1)%Order.Length;
+                var node=queues[lane].First;
+                if(node==null || node.Value.readyFrame>frame)continue;
+                var job=node.Value;queues[lane].RemoveFirst();job.node=null;return job;
+            }
+            return null;
+        }
+        private static double Elapsed(long start)=>(Stopwatch.GetTimestamp()-start)*1000d/Stopwatch.Frequency;
+        private void LateUpdate()
+        {
+            if(pending.Count==0){enabled=false;return;}
+            long start=Stopwatch.GetTimestamp();int frame=Time.frameCount;
+            for(int i=0;i<MaxStepsPerFrame;i++)
+            {
+                if(i>0 && Elapsed(start)>=BudgetMs)break;
+                var job=Next(frame);if(job==null)break;
+                if(!Valid(job)){Remove(job);cancelled++;continue;}
+                int before=generation;
+                bool done=true;long stepStart=Stopwatch.GetTimestamp();
+                try{job.executing=true;job.rerun=false;steps++;done=job.step();}
+                catch(Exception e){failed++;Remove(job);Debug.LogException(e,job.owner);continue;}
+                finally{job.executing=false;maxStepMs=Math.Max(maxStepMs,Elapsed(stepStart));}
+                if(before!=generation || job.cancelled)continue;
+                if(done && !job.rerun){Remove(job);completed++;}
+                else if(!Valid(job)){Remove(job);cancelled++;}
+                else{job.readyFrame=frame+1;Append(job);}
+            }
+            lastDrainMs=Elapsed(start);if(lastDrainMs>BudgetMs)overBudgetFrames++;
+            if(pending.Count==0)enabled=false;
+        }
+        public static string Snapshot()
+        {
+            if(!instance)return "[SparkRuntimeOmegaV3] scheduler not instantiated";
+            var h=instance;
+            return $"[SparkRuntimeOmegaV3] pending={h.pending.Count} accepted={h.accepted} coalesced={h.coalesced} rejected={h.rejected} completed={h.completed} cancelled={h.cancelled} failed={h.failed} steps={h.steps} highWater={h.highWater} overBudgetFrames={h.overBudgetFrames} maxStepMs={h.maxStepMs:F3} lastDrainMs={h.lastDrainMs:F3}";
+        }
+        private void OnApplicationQuit(){quitting=true;}
+        private void OnDestroy()
+        {
+            SceneManager.sceneUnloaded-=SceneUnloaded;
+            generation++;pending.Clear();foreach(var q in queues)q.Clear();scratch.Clear();
+            if(instance==this)instance=null;
+        }
+    }
+}

@@ -1,0 +1,30 @@
+--- Assets\My_Assets\_Project_Spark\Scripts\ProjectSpark\Levels\UI\SparkCampaignPanel.cs
++++ Assets\My_Assets\_Project_Spark\Scripts\ProjectSpark\Levels\UI\SparkCampaignPanel.cs
+@@ -330,7 +330,7 @@
+             var active = manager.LayoutLoader ? manager.LayoutLoader.ActiveLayout : null;
+             int index = active ? manager.GetLevelIndex(active.LevelDefinition) : ResumeIndex();
+             SparkChapterDefinition chapter = manager.Campaign.FindChapter(manager.GetLevel(index));
+-            SelectChapter(chapter ? chapter : manager.Campaign.GetChapter(0), index);
++            SelectChapter(chapter ? chapter : manager.Campaign.GetChapter(0), index, opening: true);
+             close.Select();
+             ChapterRow chapterRow = chapters.Find(row => row.Chapter == selectedChapter);
+             MissionRow missionRow = missions.Find(row => row.Index == selectedIndex);
+@@ -868,7 +868,7 @@
+             if (missionGrid.cellSize != compactSize) missionGrid.cellSize = compactSize;
+         }
+ 
+-        private void SelectChapter(SparkChapterDefinition chapter, int preferred = -1)
++        private void SelectChapter(SparkChapterDefinition chapter, int preferred = -1, bool opening = false)
+         {
+ #if UNITY_EDITOR || DEVELOPMENT_BUILD
+             var __sparkUiOmegaStart = System.Diagnostics.Stopwatch.GetTimestamp();
+@@ -924,7 +924,8 @@
+             galleryCount.text = $"{slot:00} MISSIONS";
+             if (showcaseWide) missionScroll.horizontalNormalizedPosition = 0; else missionScroll.verticalNormalizedPosition = 1;
+             SelectMission(selectedIndex);
+-            if (selectedIndex >= 0)
++            // Present fits and reveals both lists after focus is assigned.
++            if (!opening && selectedIndex >= 0)
+             {
+                 Canvas.ForceUpdateCanvases(); FitMissionGrid(); Canvas.ForceUpdateCanvases();
+                 var row = missions.Find(entry => entry.Index == selectedIndex);

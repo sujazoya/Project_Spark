@@ -1,4 +1,5 @@
 using UnityEngine;
+using ProjectSpark.Gameplay;
 
 namespace ProjectSpark.Scanner
 {
@@ -9,16 +10,17 @@ namespace ProjectSpark.Scanner
 
         private void Update()
         {
+            if (!Debug.isDebugBuild) return;
             if (controller == null)
                 return;
 
-            if (Input.GetKeyDown(KeyCode.R))
+            if (SparkBenchPointer.KeyDown(KeyCode.R))
                 controller.StartReconstruction();
 
-            if (Input.GetKeyDown(KeyCode.T))
+            if (SparkBenchPointer.KeyDown(KeyCode.T))
                 controller.CompleteReconstruction();
 
-            if (Input.GetKeyDown(KeyCode.Y))
+            if (SparkBenchPointer.KeyDown(KeyCode.Y))
                 controller.ResetReconstruction();
         }
     }

@@ -102,22 +102,7 @@ namespace ProjectSpark.UI
                     toolButtons[i].onClick.RemoveListener(clickActions[i]);
         }
 
-        private void Update()
-        {
-            if (!enableKeyboardShortcuts || !initialized) return;
-            if (ignoreShortcutsWhenTyping && UnityEngine.EventSystems.EventSystem.current != null)
-            {
-                var selected = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject;
-                if (selected != null && (selected.GetComponent<TMP_InputField>() != null ||
-                                         selected.GetComponent<InputField>() != null)) return;
-            }
-           /* for (int i = 0; i < 8; i++)
-            {
-                if (Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1 + i)))
-                { ActivateTool(i); return; }
-            }
-            if (Input.GetKeyDown(KeyCode.R)) ActivateTool(8);*/
-        }
+        // SparkToolController owns keyboard actions. This panel handles button clicks.
 
         // Single tab cycles: Hidden -> Icons -> Complete -> Icons -> Hidden.
         public void NextMode()

@@ -1,4 +1,5 @@
 using UnityEngine;
+using ProjectSpark.Gameplay;
 using AAAUI.VFX;
 
 namespace ProjectSpark.Scanner
@@ -23,6 +24,7 @@ namespace ProjectSpark.Scanner
 
         private void Update()
         {
+            if (!Debug.isDebugBuild) return;
             if (pathManager == null ||
                 controller == null)
             {
@@ -48,7 +50,7 @@ namespace ProjectSpark.Scanner
             // Select previous path
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.LeftArrow))
             {
                 selectedPath--;
@@ -64,7 +66,7 @@ namespace ProjectSpark.Scanner
             // Select next path
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.RightArrow))
             {
                 selectedPath++;
@@ -77,7 +79,7 @@ namespace ProjectSpark.Scanner
             // Start pulse
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.P))
             {
                 position = 0f;
@@ -92,7 +94,7 @@ namespace ProjectSpark.Scanner
             // Hold P = animate pulse
             // ---------------------------------------------------------
 
-            if (Input.GetKey(KeyCode.P))
+            if (SparkBenchPointer.KeyHeld(KeyCode.P))
             {
                 position +=
                     speed *
@@ -115,7 +117,7 @@ namespace ProjectSpark.Scanner
             // O = stop selected pulse
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.O))
             {
                 controller.StopPulse(
@@ -126,7 +128,7 @@ namespace ProjectSpark.Scanner
             // X = stop all
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.X))
             {
                 controller.StopAllPulses();
@@ -136,7 +138,7 @@ namespace ProjectSpark.Scanner
             // D = reverse direction
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.D))
             {
                 direction *= -1f;

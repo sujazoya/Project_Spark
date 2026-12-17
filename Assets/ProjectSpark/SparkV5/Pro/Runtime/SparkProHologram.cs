@@ -20,6 +20,63 @@ namespace ProjectSpark.SparkV5.Pro
         [SerializeField,Range(0,90)] float rotationSpeed=18;
         public string CurrentId {get;private set;}="";
         Transform displayed;
+        Transform pooledRoot;
+        const int RetainedParts = 32;
+        readonly Stack<MeshRenderer> idleParts = new Stack<MeshRenderer>();
+
+        private void OnEnable() => Application.lowMemory += TrimIdleParts;
+
+        private Transform AcquireRoot()
+        {
+            if (!pooledRoot) pooledRoot = new GameObject("SparkTeachingProjection").transform;
+            pooledRoot.SetParent(projectionAnchor ? projectionAnchor : transform, false);
+            pooledRoot.localPosition = Vector3.zero;
+            pooledRoot.localRotation = Quaternion.identity;
+            pooledRoot.localScale = Vector3.one;
+            pooledRoot.gameObject.SetActive(true);
+            return pooledRoot;
+        }
+        private MeshRenderer AcquirePart(string partName)
+        {
+            MeshRenderer renderer = null;
+            while (idleParts.Count > 0 && !renderer) renderer = idleParts.Pop();
+            if (!renderer)
+            {
+                var node = new GameObject(partName, typeof(MeshFilter), typeof(MeshRenderer));
+                node.SetActive(false);
+                renderer = node.GetComponent<MeshRenderer>();
+            }
+            renderer.gameObject.name = partName;
+            renderer.transform.SetParent(displayed, false);
+            renderer.enabled = true;
+            return renderer;
+        }
+        private void ReleasePart(Renderer value)
+        {
+            var renderer = value as MeshRenderer;
+            if (!renderer) return;
+            renderer.gameObject.SetActive(false);
+            renderer.SetPropertyBlock(null);
+            renderer.sharedMaterials = Array.Empty<Material>();
+            renderer.GetComponent<MeshFilter>().sharedMesh = null;
+            if (idleParts.Count < RetainedParts) idleParts.Push(renderer);
+            else Destroy(renderer.gameObject);
+        }
+        private void TrimIdleParts()
+        {
+            while (idleParts.Count > 0)
+            {
+                var renderer = idleParts.Pop();
+                if (renderer) Destroy(renderer.gameObject);
+            }
+            if (!displayed && pooledRoot)
+            {
+                Destroy(pooledRoot.gameObject);
+                pooledRoot = null;
+                terminalMarker = null;
+            }
+        }
+
         SparkProTeachingLibrary generatedLibrary;
         readonly List<Renderer> parts = new List<Renderer>();
         readonly List<Vector3> terminalPositions = new List<Vector3>();
@@ -49,11 +106,11 @@ namespace ProjectSpark.SparkV5.Pro
         }
         public string DescribeLibrary(){var names=new List<string>();foreach(var item in Models())if(item!=null&&item.model&&!string.IsNullOrWhiteSpace(item.id))names.Add(item.id);return names.Count==0?"No authored teaching models are registered.":string.Join(", ",names);}
         public bool Show(string id,out string description){description="";if(string.IsNullOrWhiteSpace(id))return false;TeachingModel record=null;foreach(var item in Models())if(item!=null&&item.model&&string.Equals(item.id,id.Trim(),StringComparison.OrdinalIgnoreCase)){record=item;break;}if(record==null)return false;
-            Clear();var root=new GameObject("SparkTeachingProjection");displayed=root.transform;displayed.SetParent(projectionAnchor?projectionAnchor:transform,false);var meshes=record.model.GetComponentsInChildren<MeshFilter>(true);Bounds bound=default;bool any=false;
-            foreach(var mesh in meshes){if(!mesh.sharedMesh)continue;var src=mesh.GetComponent<MeshRenderer>();if(!src)continue;var go=new GameObject(mesh.name);go.transform.SetParent(displayed,false);Matrix4x4 matrix=record.model.transform.worldToLocalMatrix*mesh.transform.localToWorldMatrix;go.transform.localPosition=matrix.GetColumn(3);go.transform.localRotation=matrix.rotation;go.transform.localScale=matrix.lossyScale;go.AddComponent<MeshFilter>().sharedMesh=mesh.sharedMesh;var dst=go.AddComponent<MeshRenderer>();var mats=src.sharedMaterials;if(overrideMaterial){for(int i=0;i<mats.Length;i++)mats[i]=overrideMaterial;}dst.sharedMaterials=mats;dst.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;dst.receiveShadows=false;parts.Add(dst);if(!any){bound=dst.bounds;any=true;}else bound.Encapsulate(dst.bounds);}
+            Clear();displayed=AcquireRoot();var meshes=record.model.GetComponentsInChildren<MeshFilter>(true);Bounds bound=default;bool any=false;
+            foreach(var mesh in meshes){if(!mesh.sharedMesh)continue;var src=mesh.GetComponent<MeshRenderer>();if(!src)continue;var dst=AcquirePart(mesh.name);var go=dst.gameObject;Matrix4x4 matrix=record.model.transform.worldToLocalMatrix*mesh.transform.localToWorldMatrix;go.transform.localPosition=matrix.GetColumn(3);go.transform.localRotation=matrix.rotation;go.transform.localScale=matrix.lossyScale;go.GetComponent<MeshFilter>().sharedMesh=mesh.sharedMesh;var mats=src.sharedMaterials;if(overrideMaterial){for(int i=0;i<mats.Length;i++)mats[i]=overrideMaterial;}dst.sharedMaterials=mats;dst.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;dst.receiveShadows=false;go.SetActive(true);parts.Add(dst);if(!any){bound=dst.bounds;any=true;}else bound.Encapsulate(dst.bounds);}
             if(!any){Clear();return false;}
             // Normalize visual size from the copied geometry; no inference about electrical scale.
-            float size=Mathf.Max(bound.size.x,bound.size.y,bound.size.z);if(size<.00001f){Clear();return false;}Vector3 center=displayed.InverseTransformPoint(bound.center);foreach(Transform child in displayed)child.localPosition-=center;displayed.localScale*=displaySize/size;
+            float size=Mathf.Max(bound.size.x,bound.size.y,bound.size.z);if(size<.00001f){Clear();return false;}Vector3 center=displayed.InverseTransformPoint(bound.center);foreach(var renderer in parts)renderer.transform.localPosition-=center;displayed.localScale*=displaySize/size;
             homeScale = displayed.localScale;
             foreach (var pin in record.model.GetComponentsInChildren<SparkTerminal>(true))
             {
@@ -65,13 +122,12 @@ namespace ProjectSpark.SparkV5.Pro
             description=string.IsNullOrWhiteSpace(record.description)?"Showing the registered teaching model "+record.id+".":record.description;return true;}
         public void Clear()
         {
-            if (displayed)
-            {
-                displayed.gameObject.SetActive(false);
-                Destroy(displayed.gameObject);
-            }
+            if (terminalMarker) terminalMarker.enabled = false;
+            if (displayed) displayed.gameObject.SetActive(false);
+            foreach (var renderer in parts) ReleasePart(renderer);
             displayed = null;
-            terminalMarker = null;
+            // Keep only empty visual shells; do not retain source mesh/material references.
+            if (pooledRoot) pooledRoot.SetParent(transform, false);
             CurrentId = "";
             parts.Clear();
             terminalPositions.Clear();
@@ -201,9 +257,16 @@ namespace ProjectSpark.SparkV5.Pro
         }
         public void SetRotation(bool enabled){rotate=enabled;}
         void Update(){if(displayed&&rotate)displayed.Rotate(Vector3.up,rotationSpeed*Time.deltaTime,Space.Self);}
-        void OnDisable(){Clear();}
+        void OnDisable()
+        {
+            Application.lowMemory -= TrimIdleParts;
+            Clear();
+            TrimIdleParts();
+        }
         void OnDestroy()
         {
+            Application.lowMemory -= TrimIdleParts;
+            if (pooledRoot) Destroy(pooledRoot.gameObject);
             if (markerMaterial) Destroy(markerMaterial);
             if (controls) Destroy(controls.gameObject);
         }

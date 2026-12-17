@@ -152,10 +152,9 @@ namespace ProjectSpark.UI.VisualTeaching
             }
 
                 if (selecting != ProbeSelection.None &&
-            UnityEngine.Input.GetMouseButtonDown(0))
+            SparkBenchPointer.Pressed)
         {
-            if (EventSystem.current != null &&
-                EventSystem.current.IsPointerOverGameObject())
+            if (SparkBenchPointer.IsOverUI())
                 return;
 
             TryPickTerminal();
@@ -494,7 +493,7 @@ namespace ProjectSpark.UI.VisualTeaching
             if (sceneCamera == null) { message = "Scene camera not assigned."; Refresh(); return; }
             RaycastHit[] hits = Physics.RaycastAll(
             sceneCamera.ScreenPointToRay(
-                UnityEngine.Input.mousePosition),
+                SparkBenchPointer.Position),
             probeRayDistance,
             probeLayers,
             QueryTriggerInteraction.Collide);

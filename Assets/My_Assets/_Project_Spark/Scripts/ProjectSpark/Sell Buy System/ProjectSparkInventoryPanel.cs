@@ -136,14 +136,22 @@ public void Toggle()
         Show();
 }
 
+        sealed class CardBinding
+        {
+            public string id;
+            public TMP_Text label,count;
+            public Image icon;
+        }
+        readonly List<CardBinding> bindings=new List<CardBinding>();
         public void Refresh()
         {
-            if (!ready) return;
+            if (!ready || (backdrop && !backdrop.activeSelf)) return;
             if (economy == null) economy = SparkEconomyService.Instance;
             if (coinBalance != null) coinBalance.text = "COINS  " + (economy != null ? economy.Coins.ToString("N0") : "—");
             if (diamondBalance != null) diamondBalance.text = "DIAMONDS  " + (economy != null ? economy.Diamonds.ToString("N0") : "—");
-            for (int i = 0; i < cards.Count; i++) if (cards[i] != null) Destroy(cards[i]);
-            cards.Clear();
+            int slot=0;
+            if(economy==null || economy.Catalog==null || economy.Catalog.Items==null)
+                foreach(var card in cards)if(card)card.SetActive(false);
             if (economy == null || economy.Catalog == null) { SetStatus("Assign EconomyRoot and a catalog."); UpdateDetails(); return; }
             string term = search != null ? search.text.Trim() : "";
             bool selectedStillAvailable = false;
@@ -156,18 +164,29 @@ public void Toggle()
                 if (!showUnowned && owned <= 0) continue;
                 if (term.Length > 0 && (entry.displayName == null || entry.displayName.IndexOf(term, StringComparison.OrdinalIgnoreCase) < 0) && entry.id.IndexOf(term, StringComparison.OrdinalIgnoreCase) < 0) continue;
                 if (entry.id == selectedId) selectedStillAvailable = true;
-                GameObject card = Instantiate(cardTemplate, content);
-                card.name = "Owned_" + entry.id;
-                card.SetActive(true);
-                cards.Add(card);
-                TMP_Text name = FindText(card.transform, "Name");
-                TMP_Text count = FindText(card.transform, "Count");
-                Image icon = card.transform.Find("Icon")?.GetComponent<Image>();
-                if (name != null) name.text = entry.displayName;
-                if (count != null) count.text = "OWNED ×" + owned;
-                if (icon != null) { icon.sprite = entry.icon; icon.enabled = entry.icon != null; }
-                Button button = card.GetComponent<Button>();
-                if (button != null) { string id = entry.id; button.onClick.AddListener(() => Select(id)); }
+                if(slot==cards.Count){
+                    var instance=Instantiate(cardTemplate,content);
+                    var binding=new CardBinding {
+                        label=FindText(instance.transform,"Name"),
+                        count=FindText(instance.transform,"Count"),
+                        icon=instance.transform.Find("Icon")?.GetComponent<Image>()
+                    };
+                    if(instance.TryGetComponent<Button>(out var action))
+                        action.onClick.AddListener(()=>Select(binding.id));
+                    cards.Add(instance);bindings.Add(binding);
+                }
+                var row=bindings[slot];
+                var view=cards[slot++];
+                row.id=entry.id;view.name="Owned_"+entry.id;
+                if(row.label)row.label.text=entry.displayName;
+                if(row.count)row.count.text="OWNED ×"+owned;
+                if(row.icon){row.icon.sprite=entry.icon;row.icon.enabled=entry.icon!=null;}
+                view.SetActive(true);
+            }
+            for(;slot<cards.Count;slot++){
+                cards[slot].SetActive(false);
+                bindings[slot].id=null;
+                if(bindings[slot].icon)bindings[slot].icon.sprite=null;
             }
             if (!selectedStillAvailable)
             {

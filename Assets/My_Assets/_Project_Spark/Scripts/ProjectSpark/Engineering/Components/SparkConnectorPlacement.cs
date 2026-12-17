@@ -243,9 +243,8 @@ namespace ProjectSpark.Gameplay
             if (targetCamera == null)
                 return transform.position;
 
-            Ray ray =
-                targetCamera.ScreenPointToRay(
-                    Input.mousePosition);
+            if (!SparkBenchPointer.TryGetPosition(out var point)) return transform.position;
+            Ray ray = targetCamera.ScreenPointToRay(point);
 
             if (!movementPlane.Raycast(
                     ray,
@@ -282,7 +281,7 @@ namespace ProjectSpark.Gameplay
         private void RotateConnector()
         {
             float wheel =
-                Input.mouseScrollDelta.y;
+                SparkBenchPointer.ScrollY;
 
             if (Mathf.Abs(wheel) <
                 0.01f)

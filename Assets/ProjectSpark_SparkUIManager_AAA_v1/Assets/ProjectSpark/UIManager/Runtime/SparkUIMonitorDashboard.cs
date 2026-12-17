@@ -33,7 +33,47 @@ namespace ProjectSpark.UIManagement
         private string selectedId = "";
         private string filter = "All";
         private readonly List<string> events = new List<string>();
-        private readonly List<GameObject> registryRows = new List<GameObject>();
+        sealed class RegistryRow {
+            public Image background;
+            public Text title,layer,state;
+            public SparkUIPanel panel;
+        }
+        readonly List<RegistryRow> rowPool=new List<RegistryRow>();
+        readonly List<SparkUIPanel> filtered=new List<SparkUIPanel>();
+        int firstRow=-1;
+        void ScrollRows(Vector2 position){RenderRows(false);}
+        void RenderRows(bool force)
+        {
+            int extra=ProjectSpark.SparkV5.Pro.OmegaSettings.Current.overscan;
+            int count=Mathf.Min(filtered.Count,Mathf.CeilToInt(247f/31)+1+extra*2);
+            int first=Mathf.Clamp(Mathf.FloorToInt(registryContent.anchoredPosition.y/31)-extra,0,filtered.Count-count);
+            if(!force&&firstRow==first)return;
+            firstRow=first;
+            while(rowPool.Count<count){
+                var item=new RegistryRow();
+                item.background=Box(registryContent,"Registry item",0,0,347,29,panelBlue);
+                var button=item.background.gameObject.AddComponent<Button>();
+                button.onClick.AddListener(()=>{if(item.panel){selectedId=item.panel.Id;Refresh();}});
+                item.title=Label(item.background.transform,"",5,0,198,29,14,textWhite);
+                item.layer=Label(item.background.transform,"",208,0,68,29,12,cyan);
+                item.state=Label(item.background.transform,"",281,0,66,29,11,textWhite);
+                rowPool.Add(item);
+            }
+            for(int slot=0;slot<rowPool.Count;slot++){
+                var row=rowPool[slot];
+                row.background.gameObject.SetActive(slot<count);
+                if(slot>=count){row.panel=null;continue;}
+                int i=first+slot;
+                var p=row.panel=filtered[i];if(!p){row.background.gameObject.SetActive(false);continue;}
+                row.background.rectTransform.anchoredPosition=new Vector2(0,-31*i);
+                row.background.name="Row "+p.Id;
+                row.background.color=selectedId==p.Id?new Color(.02f,.34f,.44f,1f):(i%2==0?panelBlue:baseBlue);
+                row.title.text=p.DisplayName;row.layer.text=p.Layer.ToString();
+                row.state.text=p.State.ToString().ToUpperInvariant();
+                row.state.color=p.IsVisible?new Color(.4f,1f,.65f):textWhite;
+            }
+        }
+
         private readonly List<(SparkUIPanel panel, SparkUIPanelState state)> observedPanels =
             new List<(SparkUIPanel, SparkUIPanelState)>();
         private Font uiFont;
@@ -48,7 +88,16 @@ namespace ProjectSpark.UIManagement
         private Action leaveMaster;
         private Action locateWorkshop;
         public bool IsWallMounted => canvas && canvas.renderMode == RenderMode.WorldSpace;
-        private string closeSignature;
+        // Runtime lifecycle: controls are retained and rebound, not destroyed on every transition.
+        private sealed class CloseControl
+        {
+            public Button Button;
+            public RectTransform Rect;
+            public Text Label;
+            public SparkUIPanel Panel;
+        }
+        private readonly List<CloseControl> closePool = new List<CloseControl>();
+        private readonly List<SparkUIPanel> closeTargets = new List<SparkUIPanel>();
         private LevelGamePlayManager campaignLevels;
         private SparkCampaignPanel campaignPanel;
         private SparkLevelProgression campaignProgression;
@@ -58,35 +107,59 @@ namespace ProjectSpark.UIManagement
 
         public static bool IsConsoleVisible => current && !current.IsWallMounted && current.canvas && current.canvas.gameObject.activeInHierarchy;
 
+        internal static bool OwnsShortcut(KeyCode key) =>
+            Debug.isDebugBuild && current && current.isActiveAndEnabled && current.toggleKey == key;
+
         private void Awake()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            var __sparkUiOmegaStart = System.Diagnostics.Stopwatch.GetTimestamp();
+            UnityEngine.Debug.Log("[SparkUIOmega] BEGIN SparkUIOmega/SparkUIMonitorDashboard/Awake");
+            UnityEngine.Profiling.Profiler.BeginSample("SparkUIOmega/SparkUIMonitorDashboard/Awake");
+            try
+            {
+#endif
+
             current = this;
             if (!manager) manager = SparkUIManager.Instance;
             uiFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             if (!uiFont) uiFont = Resources.GetBuiltinResource<Font>("Arial.ttf");
-            Build();
-            if (manager) { manager.Changed += Refresh; manager.LogEvent += OnEvent; }
+            BindMonitor();
+            if (manager) { manager.Changed += QueueRegistryRefresh; manager.LogEvent += OnEvent; }
             canvas.gameObject.SetActive(showOnStart);
-        }
+        
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            }
+            finally
+            {
+                UnityEngine.Profiling.Profiler.EndSample();
+                var __sparkUiOmegaMs = (System.Diagnostics.Stopwatch.GetTimestamp() - __sparkUiOmegaStart) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                UnityEngine.Debug.Log("[SparkUIOmega] END SparkUIOmega/SparkUIMonitorDashboard/Awake elapsed_ms=" + __sparkUiOmegaMs.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+            }
+#endif
+}
         private void OnDestroy()
         {
             if (current == this) current = null;
+            ProjectSpark.RuntimeOmega.OmegaFrameScheduler.CancelOwner(this);
             UnbindCampaign();
             if (launcher) Destroy(launcher);
             if (IsWallMounted) Destroy(canvas.gameObject);
             else if (workshopScreen) Destroy(workshopScreen.gameObject);
-            if (manager) { manager.Changed -= Refresh; manager.LogEvent -= OnEvent; }
+            if (manager) { manager.Changed -= QueueRegistryRefresh; manager.LogEvent -= OnEvent; }
         }
         private void Update()
         {
-#if ENABLE_LEGACY_INPUT_MANAGER
-            if (Input.GetKeyDown(toggleKey))
+            if (Debug.isDebugBuild && SparkBenchPointer.KeyDown(toggleKey))
             {
                 if (IsWallMounted) locateMaster?.Invoke();
                 else SetVisible(!canvas.gameObject.activeSelf);
             }
-            if (IsConsoleVisible && Input.GetKeyDown(KeyCode.Escape)) SetVisible(false);
-#endif
+            if (IsConsoleVisible && SparkBenchPointer.BackPressed)
+            {
+                ProjectSpark.Bootstrap.Bootstrap.ConsumeBack();
+                SetVisible(false);
+            }
             FitWorkshopScreen();
             if (Time.unscaledTime >= refreshAt)
             {
@@ -264,34 +337,64 @@ namespace ProjectSpark.UIManagement
         private void UpdateCloseButtons()
         {
             if (!closeBar || !manager) return;
-            var panels = manager.Panels.Where(panel => panel && panel.IsVisible && !panel.AlwaysVisible).ToArray();
-            closeBar.gameObject.SetActive(!IsConsoleVisible && panels.Length > 0);
-            var signature = string.Join("|", panels.Select(panel => panel.Id));
-            if (signature == closeSignature) return;
-            closeSignature = signature;
-            foreach (Transform child in closeBar)
+            closeTargets.Clear();
+            var panels = manager.Panels;
+            for (int i = 0; i < panels.Count; i++)
             {
-                child.gameObject.SetActive(false);
-                Destroy(child.gameObject);
+                var candidate = panels[i];
+                if (candidate && candidate.IsVisible && !candidate.AlwaysVisible)
+                    closeTargets.Add(candidate);
             }
-
-            float width = Mathf.Min(210f, 1450f / Mathf.Max(1, panels.Length) - 8f);
-            for (int i = 0; i < panels.Length; i++)
+            int count = closeTargets.Count;
+            bool visible = !IsConsoleVisible && count > 0;
+            if (closeBar.gameObject.activeSelf != visible) closeBar.gameObject.SetActive(visible);
+            if (visible)
             {
-                string id = panels[i].Id;
-                var button = Btn(closeBar, "Close " + panels[i].DisplayName, 0, 0, width, 41,
-                    () => manager.Close(id), false, 15);
-                button.gameObject.name = "Close " + id;
-                var rect = (RectTransform)button.transform;
-                rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1f);
-                rect.pivot = new Vector2(.5f, 1f);
-                rect.anchoredPosition = new Vector2((i - (panels.Length - 1) * .5f) * (width + 8f), -16f);
-
-                var label = button.GetComponentInChildren<Text>();
-                label.horizontalOverflow = HorizontalWrapMode.Wrap;
-                label.resizeTextForBestFit = true;
-                label.resizeTextMinSize = 10;
-                label.resizeTextMaxSize = 15;
+                while (closePool.Count < count)
+                {
+                    var item = new CloseControl();
+                    item.Button = Btn(closeBar, "Close", 0, 0, 210, 41, null, false, 15);
+                    item.Rect = (RectTransform)item.Button.transform;
+                    item.Rect.anchorMin = item.Rect.anchorMax = new Vector2(.5f, 1f);
+                    item.Rect.pivot = new Vector2(.5f, 1f);
+                    item.Label = item.Button.GetComponentInChildren<Text>();
+                    item.Label.horizontalOverflow = HorizontalWrapMode.Wrap;
+                    item.Label.resizeTextForBestFit = true;
+                    item.Label.resizeTextMinSize = 10;
+                    item.Label.resizeTextMaxSize = 15;
+                    item.Button.onClick.AddListener(() =>
+                    {
+                        var target = item.Panel;
+                        if (manager && target && target.IsVisible && !target.AlwaysVisible && manager.Find(target.Id) == target)
+                            manager.Close(target.Id);
+                    });
+                    closePool.Add(item);
+                }
+            }
+            float width = Mathf.Min(210f, 1450f / Mathf.Max(1, count) - 8f);
+            width = Mathf.Max(1f, width);
+            for (int i = 0; i < closePool.Count; i++)
+            {
+                var item = closePool[i];
+                bool active = visible && i < count;
+                if (active)
+                {
+                    var target = closeTargets[i];
+                    if (item.Panel != target) item.Button.gameObject.name = "Close " + target.Id;
+                    item.Panel = target;
+                    string caption = "Close " + target.DisplayName;
+                    if (item.Label.text != caption) item.Label.text = caption;
+                    Vector2 size = new Vector2(width, 41);
+                    Vector2 position = new Vector2((i - (count - 1) * .5f) * (width + 8f), -16f);
+                    if (item.Rect.sizeDelta != size) item.Rect.sizeDelta = size;
+                    // Preserve label inset used by Btn even when the pooled width changes.
+                    var labelRect = item.Label.rectTransform;
+                    Vector2 labelSize = new Vector2(width - 10f, 41f);
+                    if (labelRect.sizeDelta != labelSize) labelRect.sizeDelta = labelSize;
+                    if (item.Rect.anchoredPosition != position) item.Rect.anchoredPosition = position;
+                }
+                else item.Panel = null;
+                if (item.Button.gameObject.activeSelf != active) item.Button.gameObject.SetActive(active);
             }
         }
 
@@ -311,9 +414,52 @@ namespace ProjectSpark.UIManagement
             if (events.Count > 8) events.RemoveAt(events.Count - 1);
         }
 
+        OmegaMonitorView baked;
+        List<GameObject> recording;
+        int cursor;
+
+#if UNITY_EDITOR
+        public OmegaMonitorView BakeMonitor()
+        {
+            if(Application.isPlaying)throw new InvalidOperationException("Bake in Edit Mode");
+            uiFont=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            recording=new List<GameObject>();
+            Build();
+            var view=canvas.gameObject.AddComponent<OmegaMonitorView>();
+            view.nodes=recording.ToArray();
+            view.components=view.GetComponentsInChildren<Component>(true);
+            recording=null;
+            return view;
+        }
+#endif
+        void BindMonitor()
+        {
+            var go=Resources.Load<GameObject>("OmegaMasterMonitor");
+            var template=go?go.GetComponent<OmegaMonitorView>():null;
+            if(template && template.Valid()){
+                baked=Instantiate(template,transform,false);
+                baked.name="Spark UI MASTER MONITOR [Generated UI]";
+            }
+            else Debug.LogWarning("[SparkUIOmega] Missing monitor bake. Using original structure.");
+            try{
+                using(new Unity.Profiling.ProfilerMarker("Omega.Monitor.Bind").Auto())Build();
+                if(baked&&cursor!=baked.nodes.Length)throw new InvalidOperationException("Monitor binding count mismatch");
+            } finally {baked=null;}
+            initialized=true;Refresh();
+        }
+        T Part<T>(GameObject go) where T:Component
+        {
+            return baked ? go.GetComponent<T>() : go.AddComponent<T>();
+        }
         private GameObject Obj(string name, Transform parent)
         {
+            if(baked){
+                var node=baked.nodes[cursor++];
+                if(node.transform.parent!=parent)throw new InvalidOperationException("Unexpected monitor node "+name);
+                return node;
+            }
             var go = new GameObject(name, typeof(RectTransform));
+            recording?.Add(go);
             go.transform.SetParent(parent, false); return go;
         }
         private RectTransform Place(GameObject go, float x, float y, float w, float h)
@@ -326,12 +472,12 @@ namespace ProjectSpark.UIManagement
         private Image Box(Transform parent, string name, float x, float y, float w, float h, Color color)
         {
             var o = Obj(name, parent); Place(o, x, y, w, h);
-            var im = o.AddComponent<Image>(); im.color = color; return im;
+            var im = Part<Image>(o); im.color = color; return im;
         }
         private Text Label(Transform parent, string content, float x, float y, float w, float h, int size = 17, Color? color = null, TextAnchor align = TextAnchor.MiddleLeft, FontStyle style = FontStyle.Normal)
         {
             var go = Obj("Text " + content, parent); Place(go, x, y, w, h);
-            var t = go.AddComponent<Text>(); t.font = uiFont; t.text = content; t.fontSize = size; t.fontStyle = style;
+            var t = Part<Text>(go); t.font = uiFont; t.text = content; t.fontSize = size; t.fontStyle = style;
             t.color = color ?? textWhite; t.alignment = align; t.raycastTarget = false;
             t.horizontalOverflow = HorizontalWrapMode.Overflow; t.verticalOverflow = VerticalWrapMode.Truncate;
             return t;
@@ -339,8 +485,8 @@ namespace ProjectSpark.UIManagement
         private Button Btn(Transform parent, string caption, float x, float y, float w, float h, Action click, bool accent = false, int fontSize = 16)
         {
             var image = Box(parent, "Button " + caption, x, y, w, h, accent ? new Color(.015f, .28f, .39f, .98f) : new Color(.015f, .13f, .21f, .98f));
-            var outline = image.gameObject.AddComponent<Outline>(); outline.effectColor = accent ? cyan : new Color(.04f, .52f, .67f, .95f); outline.effectDistance = new Vector2(1, -1);
-            var button = image.gameObject.AddComponent<Button>(); button.targetGraphic = image;
+            var outline = Part<Outline>(image.gameObject); outline.effectColor = accent ? cyan : new Color(.04f, .52f, .67f, .95f); outline.effectDistance = new Vector2(1, -1);
+            var button = Part<Button>(image.gameObject); button.targetGraphic = image;
             var c = button.colors; c.highlightedColor = new Color(.10f, .35f, .47f); c.pressedColor = new Color(.03f, .55f, .64f); button.colors = c;
             Label(image.transform, caption, 5, 0, w - 10, h, fontSize, textWhite, TextAnchor.MiddleCenter, FontStyle.Bold);
             if (click != null) button.onClick.AddListener(() => click());
@@ -360,11 +506,19 @@ namespace ProjectSpark.UIManagement
         }
         private void Build()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            var __sparkUiOmegaStart = System.Diagnostics.Stopwatch.GetTimestamp();
+            UnityEngine.Debug.Log("[SparkUIOmega] BEGIN SparkUIOmega/SparkUIMonitorDashboard/Build");
+            UnityEngine.Profiling.Profiler.BeginSample("SparkUIOmega/SparkUIMonitorDashboard/Build");
+            try
+            {
+#endif
+
             var holder = Obj("Spark UI MASTER MONITOR [Generated UI]", transform);
-            canvas = holder.AddComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.overrideSorting = true;
+            canvas = Part<Canvas>(holder); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.overrideSorting = true;
             canvas.sortingOrder = dashboardSortOrder;
-            holder.AddComponent<GraphicRaycaster>();
-            var scaler = holder.AddComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            Part<GraphicRaycaster>(holder);
+            var scaler = Part<CanvasScaler>(holder); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1672, 941); scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight; scaler.matchWidthOrHeight = .5f;
             root = (RectTransform)holder.transform;
             root.anchorMin = Vector2.zero; root.anchorMax = Vector2.one; root.offsetMin = root.offsetMax = Vector2.zero;
@@ -413,13 +567,13 @@ namespace ProjectSpark.UIManagement
             Label(root, "LAYER", 455, 302, 72, 23, 13, cyan, TextAnchor.MiddleLeft, FontStyle.Bold);
             Label(root, "STATE", 529, 302, 64, 23, 13, cyan, TextAnchor.MiddleLeft, FontStyle.Bold);
             var reg = Obj("Registry Scroll View", root); Place(reg, 246, 329, 350, 247);
-            var img = reg.AddComponent<Image>(); img.color = new Color(0, 0, 0, .04f);
-            var mask = reg.AddComponent<RectMask2D>();
+            var img = Part<Image>(reg); img.color = new Color(0, 0, 0, .04f);
+            var mask = Part<RectMask2D>(reg);
             registryContent = ((RectTransform)Obj("Rows", reg.transform).transform);
             registryContent.anchorMin = new Vector2(0, 1); registryContent.anchorMax = new Vector2(1, 1);
             registryContent.pivot = new Vector2(.5f, 1); registryContent.anchoredPosition = Vector2.zero;
             registryContent.sizeDelta = new Vector2(0, 0);
-            var scroll = reg.AddComponent<ScrollRect>(); scroll.content = registryContent; scroll.viewport = (RectTransform)reg.transform;
+            var scroll = Part<ScrollRect>(reg); scroll.content = registryContent; scroll.viewport = (RectTransform)reg.transform;
             scroll.horizontal = false; scroll.vertical = true; scroll.scrollSensitivity = 25;
 
             Header(root, "UI LAYER ARCHITECTURE", 620, 200, 655, 391);
@@ -470,8 +624,18 @@ namespace ProjectSpark.UIManagement
             {
                 var f = foot[i]; Btn(root, f, 56 + i * 256, 824, 246, 59, () => SetFilter(f == "REGISTRY" ? "All" : f == "TOOLS" ? "Tool" : f == "LAYERS" ? "All" : "All"), i == 1, 20);
             }
-            initialized = true; Refresh();
-        }
+            if(Application.isPlaying)scroll.onValueChanged.AddListener(ScrollRows);
+        
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            }
+            finally
+            {
+                UnityEngine.Profiling.Profiler.EndSample();
+                var __sparkUiOmegaMs = (System.Diagnostics.Stopwatch.GetTimestamp() - __sparkUiOmegaStart) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                UnityEngine.Debug.Log("[SparkUIOmega] END SparkUIOmega/SparkUIMonitorDashboard/Build elapsed_ms=" + __sparkUiOmegaMs.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+            }
+#endif
+}
         private readonly Dictionary<SparkUILayer, Text> layerCounts = new Dictionary<SparkUILayer, Text>();
         private void SetFilter(string next)
         {
@@ -496,7 +660,30 @@ namespace ProjectSpark.UIManagement
             if (p != null) action(p);
             Refresh();
         }
+        private const string OmegaRegistryKey = "monitor.registry";
+        private Func<bool> omegaRegistryStep;
+        private void QueueRegistryRefresh()
+        {
+            if (!initialized || !manager || !root || !countLabel) return;
+            // Keep actionable close controls current. Only the descriptive registry is deferred.
+            UpdateCloseButtons();
+            if (!isActiveAndEnabled) return;
+            if (omegaRegistryStep == null) omegaRegistryStep = RunRegistryRefresh;
+            if (!ProjectSpark.RuntimeOmega.OmegaFrameScheduler.TrySchedule(this, OmegaRegistryKey,
+                ProjectSpark.RuntimeOmega.OmegaPriority.Interactive, omegaRegistryStep)) Refresh();
+        }
+        private bool RunRegistryRefresh()
+        {
+            RefreshCore();
+            return true;
+        }
         private void Refresh()
+        {
+            // Direct user actions must stay immediate and supersede queued display work.
+            ProjectSpark.RuntimeOmega.OmegaFrameScheduler.Cancel(this, OmegaRegistryKey);
+            RefreshCore();
+        }
+        private void RefreshCore()
         {
             if (!initialized || !manager || !root || !countLabel) return;
             observedConsoleVisible = IsConsoleVisible;
@@ -536,28 +723,31 @@ namespace ProjectSpark.UIManagement
         }
         private void RebuildRows()
         {
-            foreach (var r in registryRows) if (r) Destroy(r);
-            registryRows.Clear();
-            IEnumerable<SparkUIPanel> all = manager.Panels.Where(p => p);
-            if (filter.Equals("Main", StringComparison.OrdinalIgnoreCase)) all = all.Where(p => p.Layer == SparkUILayer.Main);
-            if (filter.Equals("Tool", StringComparison.OrdinalIgnoreCase)) all = all.Where(p => p.Layer == SparkUILayer.Tool);
-            if (filter.Equals("Modal", StringComparison.OrdinalIgnoreCase)) all = all.Where(p => p.Layer == SparkUILayer.Modal);
-            if (filter.Equals("Overlay", StringComparison.OrdinalIgnoreCase)) all = all.Where(p => p.Layer == SparkUILayer.Overlay);
-            int i = 0;
-            foreach (var p in all)
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            var __sparkUiOmegaStart = System.Diagnostics.Stopwatch.GetTimestamp();
+            UnityEngine.Debug.Log("[SparkUIOmega] BEGIN SparkUIOmega/SparkUIMonitorDashboard/RebuildRows");
+            UnityEngine.Profiling.Profiler.BeginSample("SparkUIOmega/SparkUIMonitorDashboard/RebuildRows");
+            try
             {
-                var panel = p; int yy = i * 31;
-                var background = Box(registryContent, "Row " + p.Id, 0, yy, 347, 29,
-                    selectedId == p.Id ? new Color(.02f, .34f, .44f, 1f) : (i % 2 == 0 ? panelBlue : baseBlue));
-                registryRows.Add(background.gameObject);
-                var b = background.gameObject.AddComponent<Button>(); b.onClick.AddListener(() => { selectedId = panel.Id; Refresh(); });
-                Label(background.transform, p.DisplayName, 5, 0, 198, 29, 14, textWhite);
-                Label(background.transform, p.Layer.ToString(), 208, 0, 68, 29, 12, cyan);
-                Label(background.transform, p.State == SparkUIPanelState.Open ? "OPEN" : p.State.ToString().ToUpperInvariant(), 281, 0, 66, 29, 11,
-                    p.IsVisible ? new Color(.4f, 1f, .65f) : textWhite);
-                i++;
+#endif
+
+            filtered.Clear();
+            foreach(var p in manager.Panels){
+                if(!p)continue;
+                if((filter=="Main"||filter=="Tool"||filter=="Modal"||filter=="Overlay")&&!filter.Equals(p.Layer.ToString(),StringComparison.OrdinalIgnoreCase))continue;
+                filtered.Add(p);
             }
-            registryContent.sizeDelta = new Vector2(0, Mathf.Max(247, i * 31));
-        }
+            registryContent.sizeDelta=new Vector2(0,Mathf.Max(247,filtered.Count*31));
+            RenderRows(true);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            }
+            finally
+            {
+                UnityEngine.Profiling.Profiler.EndSample();
+                var __sparkUiOmegaMs = (System.Diagnostics.Stopwatch.GetTimestamp() - __sparkUiOmegaStart) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                UnityEngine.Debug.Log("[SparkUIOmega] END SparkUIOmega/SparkUIMonitorDashboard/RebuildRows elapsed_ms=" + __sparkUiOmegaMs.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+            }
+#endif
+}
     }
 }

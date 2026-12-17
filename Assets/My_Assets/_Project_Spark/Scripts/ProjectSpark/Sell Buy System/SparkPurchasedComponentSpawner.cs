@@ -1,3 +1,4 @@
+using Unity.Profiling;
 using UnityEngine;
 using ProjectSpark.Gameplay.Shelf;
 
@@ -18,16 +19,39 @@ namespace ProjectSpark.Gameplay
         public void SetSelectedItem(string itemId) { selectedItemId = itemId; }
         public void PlaceSelected() { TryPlaceOwnedItem(selectedItemId); }
 
+        private bool deliveryInProgress;
+        private static readonly ProfilerMarker DeliveryMarker = new ProfilerMarker("Spark.RuntimeOmega.PurchasedDelivery");
+
         public bool TryPlaceOwnedItem(string itemId)
+        {
+            // Reject reentrant delivery from callbacks without changing the public synchronous API.
+            if (deliveryInProgress) return false;
+            deliveryInProgress = true;
+            try
+            {
+                using (DeliveryMarker.Auto()) return PlaceOwnedItemCore(itemId);
+            }
+            finally { deliveryInProgress = false; }
+        }
+
+        private bool PlaceOwnedItemCore(string itemId)
         {
             if (economy == null) economy = SparkEconomyService.Instance;
             if (shelf == null) shelf = FindFirstObjectByType<SparkObjectShelf>();
             if (economy == null || economy.Catalog == null || shelf == null || stagingPoint == null) return false;
             SparkEconomyCatalog.Item entry = economy.Catalog.Find(itemId);
             if (entry == null || entry.prefab == null || economy.GetItemCount(itemId) == 0) return false;
-            if (entry.prefab.GetComponentInChildren<SparkShelfItem>(true) == null)
+            SparkShelfItem prefabItem = entry.prefab.GetComponentInChildren<SparkShelfItem>(true);
+            if (prefabItem == null)
             {
                 Debug.LogError("[Economy] Purchased prefab must contain SparkShelfItem.", this);
+                return false;
+            }
+
+            // Advisory only: the existing TryRegisterPurchasedItem still owns reservation.
+            if (!shelf.RuntimeOmegaHasStorageFor(prefabItem))
+            {
+                Debug.LogWarning("[Economy] No compatible empty storage slot; inventory was not consumed.", this);
                 return false;
             }
 

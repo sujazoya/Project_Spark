@@ -193,6 +193,8 @@ namespace ProjectSpark.Bootstrap
             TextAt(sheet,identity.CloudUid.Length>0?"Account connected. Campaign progress stays on this device.":
                 "Play on this device. Your campaign progress is saved locally.",34,356,395,78,22,Soft);
             Key(sheet,"Enter laboratory",34,459,374,65,Enter,true);
+            if (IsolationProbeAvailable)
+                Key(sheet,"DEV: Empty scene test", 680, 604, 245, 54, IsolationEnterProbe);
             Key(sheet,"Account",34,540,180,54,Account);
             Key(sheet,"Privacy",228,540,180,54,Privacy);
             TextAt(sheet,identityAllowed?"Optional staging account available":"Local profile   /   No sign-in required",34,610,550,40,17,Soft);

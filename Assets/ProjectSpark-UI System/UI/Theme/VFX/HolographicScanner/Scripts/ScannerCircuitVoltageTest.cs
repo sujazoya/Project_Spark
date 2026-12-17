@@ -1,4 +1,5 @@
 using UnityEngine;
+using ProjectSpark.Gameplay;
 using AAAUI.VFX;
 namespace ProjectSpark.Scanner
 {
@@ -18,6 +19,7 @@ namespace ProjectSpark.Scanner
 
         private void Update()
         {
+            if (!Debug.isDebugBuild) return;
             if (pathManager == null ||
                 controller == null)
             {
@@ -39,7 +41,7 @@ namespace ProjectSpark.Scanner
                     0,
                     paths.Length - 1);
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.LeftArrow))
             {
                 selectedPath--;
@@ -49,7 +51,7 @@ namespace ProjectSpark.Scanner
                         paths.Length - 1;
             }
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.RightArrow))
             {
                 selectedPath++;
@@ -62,7 +64,7 @@ namespace ProjectSpark.Scanner
             // V = apply test voltage
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.V))
             {
                 controller.SetVoltage(
@@ -74,7 +76,7 @@ namespace ProjectSpark.Scanner
             // B = clear selected path
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.B))
             {
                 controller.ClearVoltage(
@@ -85,7 +87,7 @@ namespace ProjectSpark.Scanner
             // N = double test voltage
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.N))
             {
                 testVoltage *= 2f;
@@ -102,7 +104,7 @@ namespace ProjectSpark.Scanner
             // M = clear all
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(
+            if (SparkBenchPointer.KeyDown(
                     KeyCode.M))
             {
                 controller.ClearAllVoltage();

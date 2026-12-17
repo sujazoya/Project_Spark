@@ -540,10 +540,10 @@ namespace ProjectSpark.UI.VisualTeaching
             {
                 if (!paused) t += Time.unscaledDeltaTime;
                 float v = Mathf.Clamp01(t / Mathf.Max(.05f, drawSeconds));
-                foreach (var annotation in owned) worldRenderer.SetProgress(annotation, v);
+                worldRenderer.SetProgressBatch(owned, v);
                 yield return null;
             }
-            foreach (var annotation in owned) worldRenderer.SetProgress(annotation, 1f);
+            worldRenderer.SetProgressBatch(owned, 1f);
             drawing = null;
         }
 

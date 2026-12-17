@@ -86,19 +86,7 @@ namespace ProjectSpark.UI
             ApplyWidth(expanded ? expandedWidth : compactWidth);
         }
 
-        private void Update()
-        {
-            /*if (!enableKeyboardShortcuts) return;
-            if (Input.GetKeyDown(KeyCode.Alpha1)) Activate(Tool.Select);
-            else if (Input.GetKeyDown(KeyCode.Alpha2)) Activate(Tool.Inspect);
-            else if (Input.GetKeyDown(KeyCode.Alpha3)) Activate(Tool.Move);
-            else if (Input.GetKeyDown(KeyCode.Alpha4)) Activate(Tool.Rotate);
-            else if (Input.GetKeyDown(KeyCode.Alpha5)) Activate(Tool.Wire);
-            else if (Input.GetKeyDown(KeyCode.Alpha6)) Activate(Tool.Measure);
-            else if (Input.GetKeyDown(KeyCode.Alpha7)) Activate(Tool.Scan);
-            else if (Input.GetKeyDown(KeyCode.Alpha8)) Activate(Tool.ScreenControl);
-            else if (Input.GetKeyDown(KeyCode.R)) Activate(Tool.ResetScene);*/
-        }
+        // SparkToolController owns keyboard actions. This panel handles button clicks.
 
         public void Toggle() => SetExpanded(!expanded);
         public void Expand() => SetExpanded(true);

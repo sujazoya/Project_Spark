@@ -121,7 +121,7 @@ namespace ProjectSpark.AAAArchitecture
             var e=selected;var state=states[e.key];detailTitle.text=$"{e.number:000}  /  {e.title}";
             detailStatus.color=Accent;detailStatus.text=catalog.ChapterName(e.chapter)+"  /  "+(!e.Present||e.blocked?"UNAVAILABLE":state.status.ToString().ToUpperInvariant());
             if(loadedBannerPath!=e.bannerResourcePath){loadedBannerPath=e.bannerResourcePath;loadedBanner=string.IsNullOrEmpty(loadedBannerPath)?null:Resources.Load<Sprite>(loadedBannerPath);}
-            var artwork=loadedBanner!=null?loadedBanner:e.thumbnail;
+            var artwork=loadedBanner;
             detailPreview.sprite=artwork;detailPreview.color=artwork!=null?Color.white:F.Surface;detailPlaceholder.gameObject.SetActive(artwork==null);
             var b=new System.Text.StringBuilder(512); b.AppendLine(e.description??""); b.AppendLine(); b.AppendLine("MISSION REQUIREMENTS");
             b.AppendLine($"Configured targets: {e.targets.Count}  |  Required count: {e.requiredTargets}");

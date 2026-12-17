@@ -71,14 +71,12 @@ namespace ProjectSpark.HolographicViewer
                 return;
             }
 
-            if (Mouse.current == null)
+            if (!ProjectSpark.Gameplay.SparkBenchPointer.TryGetPosition(out var mousePosition))
             {
                 ClearCurrentSnap();
                 return;
             }
 
-            Vector2 mousePosition =
-                Mouse.current.position.ReadValue();
 
             if (float.IsNaN(mousePosition.x) || float.IsInfinity(mousePosition.x) ||
                 float.IsNaN(mousePosition.y) || float.IsInfinity(mousePosition.y) ||

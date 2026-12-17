@@ -15,6 +15,7 @@
 using System.Collections;
 using Google.Play.Common;
 using UnityEngine;
+using ProjectSpark.Gameplay;
 using UnityEngine.UI;
 
 namespace Google.Play.Integrity.Samples.IntegrityTestApp
@@ -42,13 +43,14 @@ namespace Google.Play.Integrity.Samples.IntegrityTestApp
 
         private void Update()
         {
+            if (!Debug.isDebugBuild) return;
             // Provides an interface to test via key press.
-            if (Input.GetKeyDown(KeyCode.A))
+            if (SparkBenchPointer.KeyDown(KeyCode.A))
             {
                 StartCoroutine(RequestIntegrityTokenCo());
             }
 
-            if (Input.GetKeyDown(KeyCode.B))
+            if (SparkBenchPointer.KeyDown(KeyCode.B))
             {
                 StartCoroutine(RequestStandardIntegrityTokenCo());
             }

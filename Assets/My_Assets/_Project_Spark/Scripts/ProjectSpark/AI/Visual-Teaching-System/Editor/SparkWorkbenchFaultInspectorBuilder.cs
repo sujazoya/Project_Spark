@@ -290,7 +290,7 @@ namespace ProjectSpark.EditorTools
             if (inputSystemModule != null)
                 go.AddComponent(inputSystemModule);
             else
-                go.AddComponent<StandaloneInputModule>();
+                go.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
         }
     }
 }

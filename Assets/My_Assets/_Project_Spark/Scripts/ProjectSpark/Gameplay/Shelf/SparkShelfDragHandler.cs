@@ -1,4 +1,6 @@
 
+using System.Collections.Generic;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using ProjectSpark.Gameplay.Shelf;
@@ -48,7 +50,19 @@ namespace ProjectSpark.Gameplay
         private bool suppressClick;
 
         private GameObject preview;
-        private Renderer previewRenderer;
+        // Visual-only pool. Never pool gameplay objects or electrical terminals here.
+        private const int RetainedPreviewLimit = 32;
+        private sealed class PreviewPart
+        {
+            public GameObject Object;
+            public MeshFilter Filter;
+            public MeshRenderer Renderer;
+        }
+        private readonly List<PreviewPart> previewParts = new List<PreviewPart>(RetainedPreviewLimit);
+        private readonly List<MeshFilter> sourceFilters = new List<MeshFilter>(RetainedPreviewLimit);
+        private Material previewMaterial;
+        private static readonly ProfilerMarker PreviewBuildMarker = new ProfilerMarker("Spark.RuntimeOmega.DragPreview.Build");
+        private static readonly ProfilerMarker PreviewReleaseMarker = new ProfilerMarker("Spark.RuntimeOmega.DragPreview.Release");
 
         public bool IsDragging => dragging;
 
@@ -423,104 +437,124 @@ if (recycleBin != null)
        
 private void CreatePreview()
 {
-    if (pressedItem == null)
-        return;
-
-    if (preview != null)
-        Destroy(preview);
-
-    // Root object contains visual meshes only.
-    preview = new GameObject(
-        "Spark_Drag_Hologram");
-
-    preview.transform.position =
-        pressedItem.transform.position;
-
-    preview.transform.rotation =
-        pressedItem.transform.rotation;
-
-    preview.transform.localScale =
-        pressedItem.transform.lossyScale;
-
-    // Find mesh renderers in the actual component.
-    MeshFilter[] meshFilters =
-        pressedItem.GetComponentsInChildren<MeshFilter>(true);
-
-    foreach (MeshFilter sourceFilter in meshFilters)
+    if (pressedItem == null) return;
+    using (PreviewBuildMarker.Auto())
     {
-        if (sourceFilter == null ||
-            sourceFilter.sharedMesh == null)
-            continue;
-
-        MeshRenderer sourceRenderer =
-            sourceFilter.GetComponent<MeshRenderer>();
-
-        if (sourceRenderer == null ||
-            !sourceRenderer.enabled)
-            continue;
-
-        GameObject meshCopy =
-            new GameObject(
-                sourceFilter.gameObject.name +
-                "_Preview");
-
-        meshCopy.transform.SetParent(
-            preview.transform,
-            false);
-
-        // Preserve relative position/rotation.
-        meshCopy.transform.position =
-            sourceFilter.transform.position;
-
-        meshCopy.transform.rotation =
-            sourceFilter.transform.rotation;
-
-        meshCopy.transform.localScale =
-            sourceFilter.transform.lossyScale;
-
-        MeshFilter newFilter =
-            meshCopy.AddComponent<MeshFilter>();
-
-        newFilter.sharedMesh =
-            sourceFilter.sharedMesh;
-
-        MeshRenderer newRenderer =
-            meshCopy.AddComponent<MeshRenderer>();
-
-        Shader shader =
-            Shader.Find(
-                "Universal Render Pipeline/Unlit");
-
-        if (shader == null)
+        ReleasePreview();
+        if (previewMaterial == null)
         {
-            shader = Shader.Find(
-                "Sprites/Default");
+            Shader shader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (shader == null) shader = Shader.Find("Sprites/Default");
+            if (shader == null) return;
+            previewMaterial = new Material(shader);
+            previewMaterial.name = "Spark Drag Hologram (runtime owned)";
+            previewMaterial.color = new Color(0f, 0.85f, 1f, 0.25f);
         }
-
-        Material hologramMaterial =
-            new Material(shader);
-
-        hologramMaterial.color =
-            new Color(
-                0f,
-                0.85f,
-                1f,
-                0.25f);
-
-        newRenderer.sharedMaterial =
-            hologramMaterial;
+        if (preview == null)
+        {
+            preview = new GameObject("Spark_Drag_Hologram");
+            preview.SetActive(false);
+        }
+        preview.transform.position = pressedItem.transform.position;
+        preview.transform.rotation = pressedItem.transform.rotation;
+        preview.transform.localScale = pressedItem.transform.lossyScale;
+        int used = 0;
+        try
+        {
+            pressedItem.GetComponentsInChildren<MeshFilter>(true, sourceFilters);
+            foreach (MeshFilter sourceFilter in sourceFilters)
+            {
+                if (sourceFilter == null || sourceFilter.sharedMesh == null) continue;
+                MeshRenderer sourceRenderer = sourceFilter.GetComponent<MeshRenderer>();
+                if (sourceRenderer == null || !sourceRenderer.enabled) continue;
+                PreviewPart part;
+                if (used < previewParts.Count)
+                {
+                    part = previewParts[used];
+                    if (part.Object == null || part.Filter == null || part.Renderer == null)
+                    {
+                        if (part.Object != null) Destroy(part.Object);
+                        part = CreatePreviewPart();
+                        previewParts[used] = part;
+                    }
+                }
+                else
+                {
+                    part = CreatePreviewPart();
+                    previewParts.Add(part);
+                }
+                used++;
+                part.Object.name = sourceFilter.gameObject.name + "_Preview";
+                Transform t = part.Object.transform;
+                // Retain the existing preview transform convention and appearance.
+                t.position = sourceFilter.transform.position;
+                t.rotation = sourceFilter.transform.rotation;
+                t.localScale = sourceFilter.transform.lossyScale;
+                part.Filter.sharedMesh = sourceFilter.sharedMesh;
+                part.Renderer.sharedMaterial = previewMaterial;
+                part.Object.SetActive(true);
+            }
+            preview.SetActive(true);
+        }
+        catch
+        {
+            ReleasePreview();
+            throw;
+        }
+        finally { sourceFilters.Clear(); }
     }
+    if (logDragEvents)
+        Debug.Log("[ShelfDrag] Created mesh hologram for " + pressedItem.ItemId, pressedItem);
+}
 
-    Debug.Log(
-        "[ShelfDrag] Created mesh hologram for " +
-        pressedItem.ItemId,
-        pressedItem);
+private PreviewPart CreatePreviewPart()
+{
+    var go = new GameObject("Spark_Drag_Preview", typeof(MeshFilter), typeof(MeshRenderer));
+    go.transform.SetParent(preview.transform, false);
+    go.SetActive(false);
+    return new PreviewPart { Object = go, Filter = go.GetComponent<MeshFilter>(), Renderer = go.GetComponent<MeshRenderer>() };
+}
+
+private void ReleasePreview()
+{
+    using (PreviewReleaseMarker.Auto())
+    {
+        if (preview != null && preview.activeSelf) preview.SetActive(false);
+        for (int i = previewParts.Count - 1; i >= 0; i--)
+        {
+            PreviewPart part = previewParts[i];
+            if (part.Filter != null) part.Filter.sharedMesh = null;
+            if (part.Renderer != null) part.Renderer.sharedMaterial = null;
+            if (part.Object != null) part.Object.SetActive(false);
+            if (i >= RetainedPreviewLimit || part.Object == null || part.Filter == null || part.Renderer == null)
+            {
+                if (part.Object != null) Destroy(part.Object);
+                previewParts.RemoveAt(i);
+            }
+        }
+        sourceFilters.Clear();
+    }
+}
+
+private void DisposePreview()
+{
+    ReleasePreview();
+    // Root is not parented to the gameplay object; explicitly release ownership.
+    // Destroy any surviving parts even if external code deleted the root.
+    foreach (PreviewPart part in previewParts)
+        if (part.Object != null && (preview == null || !part.Object.transform.IsChildOf(preview.transform)))
+            Destroy(part.Object);
+    previewParts.Clear();
+    if (preview != null) Destroy(preview);
+    preview = null;
+    if (previewMaterial != null) Destroy(previewMaterial);
+    previewMaterial = null;
 }
 
 
         private void UpdatePreviewPosition()
         {
-            if (preview == null ||
+            if (!dragging || preview == null || !preview.activeSelf ||
                 targetCamera == null)
                 return;
 
@@ -565,24 +599,17 @@ private void CreatePreview()
             dragging = false;
             suppressClick = false;
 
-            if (preview != null)
-            {
-                if (previewRenderer != null &&
-                    previewRenderer.material != null)
-                {
-                    Destroy(previewRenderer.material);
-                }
-
-                Destroy(preview);
-            }
-
-            preview = null;
-            previewRenderer = null;
+            // CancelDrag may be invoked every frame by the input controller.
+            // Do not walk the pool when it is already inactive.
+            if (preview != null && preview.activeSelf) ReleasePreview();
         }
 
         private void OnDisable()
         {
             Cleanup();
+            DisposePreview();
         }
+
+        private void OnDestroy() => DisposePreview();
     }
 }

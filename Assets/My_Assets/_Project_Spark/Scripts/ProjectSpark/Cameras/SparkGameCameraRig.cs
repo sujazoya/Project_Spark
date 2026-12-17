@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using UnityEngine.InputSystem.Controls;
 using AAAUI.VFX;
 using ProjectSpark.Gameplay;
 using ProjectSpark.HolographicViewer;
@@ -34,6 +36,18 @@ namespace ProjectSpark.Cameras
         private RectTransform wallDisplay;
         private CinemachineCamera wallCamera;
         private WallViewState wallState;
+        // Wall inspection is independent of the normal orbit/drag camera.
+        private const float WallBaseFov = 42f, WallFitMargin = 1.26f, WallMaxZoom = 3f;
+        private float wallZoom = 1f, wallZoomGoal = 1f;
+        private Vector2 wallPan, wallPanGoal;
+        private int wallFingerA = -1, wallFingerB = -1;
+        private bool wallFingerAAllowed, wallFingerBAllowed, wallPairReady, wallTouchBlocked, wallMousePan;
+        private Vector2 wallLastCenter, wallLastMouse;
+        private float wallLastSpan;
+        private Vector2Int wallInputViewport;
+        private EventSystem wallEvents;
+        private PointerEventData wallPointer;
+        private readonly List<RaycastResult> wallHits = new();
         private const OutputChannels WallChannel = OutputChannels.Channel10;
         private OutputChannels levelChannel;
         private CinemachineBrain.UpdateMethods levelUpdate;
@@ -113,7 +127,7 @@ namespace ProjectSpark.Cameras
 
         private void LateUpdate()
         {
-            if (wallCamera) return;
+            if (wallCamera) { UpdateWallMotion(); return; }
             if(sharedOverride&&loader&&loader.ActiveLayout!=overrideLayout)
             {
                 sharedOverride=false;
@@ -240,6 +254,7 @@ namespace ProjectSpark.Cameras
             wallCamera = view;
             wallCamera.OutputChannel = WallChannel;
             wallCamera.Priority = 100;
+            ResetWallInspectionState();
             RefreshWallFraming();
             wallCamera.enabled = true;
             wallCamera.Prioritize();
@@ -255,22 +270,223 @@ namespace ProjectSpark.Cameras
 
         public void RefreshWallFraming()
         {
-            if (!wallDisplay || !wallCamera) return;
+            if (!wallDisplay || !wallCamera || !output) return;
+            wallPanGoal = ClampWallPan(wallPanGoal, wallZoomGoal);
+            wallPan = ClampWallPan(wallPan, wallZoom);
+            ApplyWallInspection();
+        }
+
+        private void WallDimensions(out float width, out float height, out float fitHeight, out float aspect)
+        {
             var bounds = wallDisplay.rect.size;
-            float height = bounds.y * Mathf.Abs(wallDisplay.lossyScale.y);
-            float width = bounds.x * Mathf.Abs(wallDisplay.lossyScale.x);
-            const float fieldOfView = 42f;
-            float visibleHeight = Mathf.Max(height, width / Mathf.Max(.1f, output.aspect));
-            float distanceToScreen = visibleHeight * .63f / Mathf.Tan(fieldOfView * .5f * Mathf.Deg2Rad);
+            height = Mathf.Max(.001f, bounds.y * Mathf.Abs(wallDisplay.lossyScale.y));
+            width = Mathf.Max(.001f, bounds.x * Mathf.Abs(wallDisplay.lossyScale.x));
+            aspect = Mathf.Max(.1f, output.aspect);
+            fitHeight = Mathf.Max(height, width / aspect) * WallFitMargin;
+        }
+
+        private Vector2 ClampWallPan(Vector2 value, float zoom)
+        {
+            if (!wallDisplay || !output) return Vector2.zero;
+            WallDimensions(out float w, out float h, out float fit, out float aspect);
+            float visible = fit / Mathf.Clamp(zoom, 1f, WallMaxZoom);
+            float x = Mathf.Max(0f, (w - visible * aspect) * .5f);
+            float y = Mathf.Max(0f, (h - visible) * .5f);
+            return new Vector2(Mathf.Clamp(value.x, -x, x), Mathf.Clamp(value.y, -y, y));
+        }
+
+        private void ApplyWallInspection()
+        {
+            if (!wallDisplay || !wallCamera || !output) return;
+            WallDimensions(out _, out _, out float fit, out _);
+            float tangent = Mathf.Tan(WallBaseFov * .5f * Mathf.Deg2Rad);
+            float distanceToScreen = fit * .5f / tangent;
             Vector3 forward = wallDisplay.forward;
-            wallCamera.transform.SetPositionAndRotation(wallDisplay.position - forward * distanceToScreen,
+            Vector3 center = wallDisplay.TransformPoint(wallDisplay.rect.center);
+            Vector3 offset = wallDisplay.right * wallPan.x + wallDisplay.up * wallPan.y;
+            wallCamera.transform.SetPositionAndRotation(center + offset - forward * distanceToScreen,
                 Quaternion.LookRotation(forward, wallDisplay.up));
             var lens = LensSettings.Default;
             lens.ModeOverride = LensSettings.OverrideModes.Perspective;
-            lens.FieldOfView = fieldOfView;
+            lens.FieldOfView = 2f * Mathf.Atan(tangent / wallZoom) * Mathf.Rad2Deg;
             lens.NearClipPlane = .12f;
             lens.FarClipPlane = wallState.Far;
             wallCamera.Lens = lens;
+        }
+
+        private bool CanAdjustWall => isActiveAndEnabled && wallCamera && wallDisplay && output &&
+            Application.isFocused && !SignalWireBuilder.AnyWireDrawing;
+
+        private static bool WallFinite(Vector2 v) => !float.IsNaN(v.x) && !float.IsInfinity(v.x) &&
+            !float.IsNaN(v.y) && !float.IsInfinity(v.y);
+
+        public void ZoomWallStep(float steps)
+        {
+            if (!CanAdjustWall || float.IsNaN(steps) || float.IsInfinity(steps)) return;
+            SetWallZoom(wallZoomGoal * Mathf.Exp(.18f * Mathf.Clamp(steps, -4f, 4f)));
+        }
+
+        public void FitWallMonitor()
+        {
+            if (!CanAdjustWall) return;
+            wallPanGoal = Vector2.zero;
+            SetWallZoom(WallFitMargin);
+        }
+
+        public void ResetWallZoom()
+        {
+            if (!CanAdjustWall) return;
+            wallPanGoal = Vector2.zero;
+            SetWallZoom(1f);
+        }
+
+        private void SetWallZoom(float zoom)
+        {
+            wallZoomGoal = Mathf.Clamp(zoom, 1f, WallMaxZoom);
+            wallPanGoal = ClampWallPan(wallPanGoal, wallZoomGoal);
+        }
+
+        // Also used by the dedicated UI drag pad; delta is in physical screen pixels.
+        public void PanWallPixels(Vector2 delta)
+        {
+            if (!CanAdjustWall || !WallFinite(delta)) return;
+            WallDimensions(out _, out _, out float fit, out float aspect);
+            float visible = fit / wallZoomGoal;
+            float px = Mathf.Max(1f, output.pixelWidth), py = Mathf.Max(1f, output.pixelHeight);
+            wallPanGoal = ClampWallPan(wallPanGoal - new Vector2(delta.x * visible * aspect / px,
+                delta.y * visible / py), wallZoomGoal);
+        }
+
+        private void UpdateWallMotion()
+        {
+            if (!CanAdjustWall) return;
+            if (wallZoom == wallZoomGoal && wallPan == wallPanGoal) return;
+            float blend = 1f - Mathf.Exp(-17f * Mathf.Min(Time.unscaledDeltaTime, .05f));
+            wallZoom = Mathf.Lerp(wallZoom, wallZoomGoal, blend);
+            if (Mathf.Abs(wallZoom - wallZoomGoal) < .0005f) wallZoom = wallZoomGoal;
+            wallPan = ClampWallPan(Vector2.Lerp(wallPan, wallPanGoal, blend), wallZoom);
+            if ((wallPan - wallPanGoal).sqrMagnitude < .0000001f && wallZoom == wallZoomGoal)
+                wallPan = wallPanGoal;
+            ApplyWallInspection();
+        }
+
+        private void ResetWallInspectionState()
+        {
+            wallZoom = wallZoomGoal = 1f;
+            wallPan = wallPanGoal = Vector2.zero;
+            ResetWallGesture();
+        }
+
+        private void ResetWallGesture()
+        {
+            wallFingerA = wallFingerB = -1;
+            wallFingerAAllowed = wallFingerBAllowed = wallPairReady = wallMousePan = false;
+            wallTouchBlocked = false;
+            wallLastSpan = 0f;
+        }
+
+        // Direct gestures start only on an unobstructed, non-interactive graphic of this monitor.
+        // Buttons, scroll views, text fields and modal overlays keep their normal input ownership.
+        private bool WallGestureAllowed(Vector2 screenPoint)
+        {
+            if (!CanAdjustWall || !WallFinite(screenPoint) ||
+                !RectTransformUtility.RectangleContainsScreenPoint(wallDisplay, screenPoint, output)) return false;
+            var events = EventSystem.current;
+            if (!events) return false;
+            if (wallEvents != events || wallPointer == null)
+            {
+                wallEvents = events;
+                wallPointer = new PointerEventData(events);
+            }
+            wallPointer.Reset();
+            wallPointer.position = screenPoint;
+            events.RaycastAll(wallPointer, wallHits);
+            bool allowed = false;
+            if (wallHits.Count > 0)
+            {
+                var hit = wallHits[0];
+                var go = hit.gameObject;
+                allowed = go && hit.module is UnityEngine.UI.GraphicRaycaster &&
+                    (go.transform == wallDisplay || go.transform.IsChildOf(wallDisplay)) &&
+                    !ExecuteEvents.GetEventHandler<IPointerClickHandler>(go) &&
+                    !ExecuteEvents.GetEventHandler<IPointerDownHandler>(go) &&
+                    !ExecuteEvents.GetEventHandler<IPointerUpHandler>(go) &&
+                    !ExecuteEvents.GetEventHandler<IDragHandler>(go) &&
+                    !ExecuteEvents.GetEventHandler<IScrollHandler>(go) &&
+                    !go.GetComponentInParent<UnityEngine.UI.Selectable>();
+            }
+            wallHits.Clear();
+            return allowed;
+        }
+
+        private void UpdateWallInput()
+        {
+            if (!CanAdjustWall) { ResetWallGesture(); return; }
+            var viewport = new Vector2Int(Screen.width, Screen.height);
+            if (viewport != wallInputViewport)
+            {
+                ResetWallGesture();
+                wallInputViewport = viewport;
+            }
+            var touchscreen = Touchscreen.current;
+            TouchControl a = null, b = null;
+            int count = 0;
+            if (touchscreen != null)
+            {
+                var touches = touchscreen.touches;
+                for (int i = 0; i < touches.Count; i++)
+                {
+                    var touch = touches[i];
+                    if (!touch.press.isPressed) continue;
+                    if (count == 0) a = touch;
+                    else if (count == 1) b = touch;
+                    count++;
+                }
+            }
+            if (count > 0)
+            {
+                wallMousePan = false;
+                if (count > 2) { wallTouchBlocked = true; wallPairReady = false; return; }
+                if (wallTouchBlocked) return;
+                int idA = a.touchId.ReadValue(), idB = b == null ? -1 : b.touchId.ReadValue();
+                Vector2 pA = a.position.ReadValue(), pB = b == null ? Vector2.zero : b.position.ReadValue();
+                bool allowA = idA == wallFingerA ? wallFingerAAllowed : idA == wallFingerB ? wallFingerBAllowed :
+                    a.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Began && WallGestureAllowed(pA);
+                bool allowB = b != null && (idB == wallFingerB ? wallFingerBAllowed : idB == wallFingerA ? wallFingerAAllowed :
+                    b.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Began && WallGestureAllowed(pB));
+                bool samePair = wallPairReady && idA == wallFingerA && idB == wallFingerB;
+                wallFingerA = idA; wallFingerB = idB;
+                wallFingerAAllowed = allowA; wallFingerBAllowed = allowB;
+                if (count != 2 || !allowA || !allowB)
+                {
+                    wallPairReady = false;
+                    if (count == 2) wallTouchBlocked = true;
+                    return;
+                }
+                Vector2 center = (pA + pB) * .5f;
+                float span = Vector2.Distance(pA, pB);
+                if (samePair && span > 12f && wallLastSpan > 12f)
+                {
+                    SetWallZoom(wallZoomGoal * Mathf.Clamp(span / wallLastSpan, .8f, 1.25f));
+                    PanWallPixels(center - wallLastCenter);
+                }
+                wallPairReady = true;
+                wallLastCenter = center;
+                wallLastSpan = span;
+                return;
+            }
+            wallFingerA = wallFingerB = -1;
+            wallFingerAAllowed = wallFingerBAllowed = wallPairReady = wallTouchBlocked = false;
+            var mouse = Mouse.current;
+            if (mouse == null) return;
+            Vector2 p = mouse.position.ReadValue();
+            if (!mouse.middleButton.isPressed) wallMousePan = false;
+            if (mouse.middleButton.wasPressedThisFrame) wallMousePan = WallGestureAllowed(p);
+            if (wallMousePan && !mouse.middleButton.wasPressedThisFrame) PanWallPixels(p - wallLastMouse);
+            wallLastMouse = p;
+            float scroll = mouse.scroll.ReadValue().y;
+            if (Mathf.Abs(scroll) > .001f && WallGestureAllowed(p))
+                ZoomWallStep(Mathf.Clamp(Mathf.Abs(scroll) > 8f ? scroll / 120f : scroll, -3f, 3f));
         }
 
         private void OnLayoutLoaded(SparkLevelLayout layout) => EndWallView(false);
@@ -282,6 +498,8 @@ namespace ProjectSpark.Cameras
             wallCamera.enabled = false;
             wallCamera = null;
             wallDisplay = null;
+            ResetWallInspectionState();
+            wallHits.Clear();
             if (brain && brain.ChannelMask == WallChannel)
             {
                 brain.ChannelMask = wallState.Channel;
@@ -308,6 +526,7 @@ namespace ProjectSpark.Cameras
 
         public void ZoomStep(float steps)
         {
+            if (wallCamera) { ZoomWallStep(steps); return; }
             if(ownsCamera&&!SignalWireBuilder.AnyWireDrawing)
                 goalDistance=Mathf.Clamp(goalDistance*Mathf.Exp(-.14f*steps),.52f,1.4f);
         }
@@ -322,7 +541,7 @@ namespace ProjectSpark.Cameras
 
         private void Update()
         {
-            if (wallCamera) return;
+            if (wallCamera) { UpdateWallInput(); return; }
             if(!ownsCamera&& !DedicatedCameraActive())return;
             if(ownsCamera&&brain.ChannelMask!=OutputChannels.Channel14)return;
             if (!Application.isFocused || SignalWireBuilder.AnyWireDrawing || ProjectSpark.UIManagement.SparkUIMonitorDashboard.IsConsoleVisible)

@@ -241,8 +241,8 @@ namespace ProjectSpark.UIManagement
             if (spark)
             {
                 spark.BindSession(levels, assessment);
-                var livePanel = SparkProLivePanel.Install(spark, manager);
-                if (assistant && livePanel)
+                SparkProLivePanel.Install(spark, manager);
+                if (assistant && manager.Find(SparkProLivePanel.PanelId))
                 {
                     assistant.Hide();
                     assistant.SetLiveLauncher(() => manager.Toggle(SparkProLivePanel.PanelId));

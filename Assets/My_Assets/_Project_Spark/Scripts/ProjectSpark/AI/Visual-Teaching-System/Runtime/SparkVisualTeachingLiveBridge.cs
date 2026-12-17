@@ -226,12 +226,10 @@ namespace ProjectSpark.UI.VisualTeaching
             {
                 elapsed += Time.unscaledDeltaTime;
                 float progress = Mathf.Clamp01(elapsed / duration);
-                foreach (var cue in activeCues)
-                    if (cue != null) worldAnnotations.SetProgress(cue, progress);
+                worldAnnotations.SetProgressBatch(activeCues, progress);
                 yield return null;
             }
-            foreach (var cue in activeCues)
-                if (cue != null) worldAnnotations.SetProgress(cue, 1f);
+            worldAnnotations.SetProgressBatch(activeCues, 1f);
 
             if (cueLifetime > 0f)
             {

@@ -22,6 +22,85 @@ namespace ProjectSpark.UI.VisualTeaching
         private readonly List<SparkVisualStroke> graphics = new List<SparkVisualStroke>();
         private readonly List<GameObject> labels = new List<GameObject>();
         private Vector2 lastSize;
+        private const int SymbolRetention = 32, CardRetention = 16;
+        private readonly Stack<GameObject> idleSymbols = new Stack<GameObject>();
+        private readonly Stack<GameObject> idleCards = new Stack<GameObject>();
+        private readonly HashSet<GameObject> activeCards = new HashSet<GameObject>();
+
+        private void OnEnable() => Application.lowMemory += TrimAllIdle;
+        private void OnDisable()
+        {
+            Application.lowMemory -= TrimAllIdle;
+            TrimAllIdle();
+        }
+        private void OnDestroy()
+        {
+            Application.lowMemory -= TrimAllIdle;
+            foreach (var item in labels) if (item) Destroy(item);
+            labels.Clear();
+            activeCards.Clear();
+            TrimAllIdle();
+        }
+        private static void Trim(Stack<GameObject> pool, int keep)
+        {
+            while (pool.Count > keep)
+            {
+                var item = pool.Pop();
+                if (item) Destroy(item);
+            }
+        }
+        private void TrimAllIdle() { Trim(idleSymbols, 0); Trim(idleCards, 0); }
+        private static GameObject PopValid(Stack<GameObject> pool)
+        {
+            while (pool.Count > 0)
+            {
+                var item = pool.Pop();
+                if (item) return item;
+            }
+            return null;
+        }
+        private void ReleaseLabels()
+        {
+            for (int i = labels.Count - 1; i >= 0; i--)
+            {
+                var item = labels[i];
+                if (!item) continue;
+                item.SetActive(false);
+                if (activeCards.Contains(item))
+                {
+                    for (int j = 1; j < 4; j++) item.transform.GetChild(j).GetComponent<TextMeshProUGUI>().text = "";
+                    idleCards.Push(item);
+                }
+                else
+                {
+                    item.GetComponent<TextMeshProUGUI>().text = "";
+                    idleSymbols.Push(item);
+                }
+            }
+            labels.Clear();
+            activeCards.Clear();
+        }
+        private GameObject AcquireCard()
+        {
+            var card = PopValid(idleCards);
+            if (!card)
+            {
+                card = new GameObject("Objective", typeof(RectTransform), typeof(Image));
+                card.SetActive(false);
+                var stripe = new GameObject("Accent", typeof(RectTransform), typeof(Image));
+                stripe.transform.SetParent(card.transform, false);
+                for (int i = 0; i < 3; i++)
+                {
+                    var label = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+                    label.transform.SetParent(card.transform, false);
+                }
+            }
+            card.transform.SetParent(diagramContent, false);
+            card.transform.SetAsLastSibling();
+            labels.Add(card);
+            activeCards.Add(card);
+            return card;
+        }
 
         private void Awake()
         {
@@ -77,13 +156,14 @@ namespace ProjectSpark.UI.VisualTeaching
 
         public void Rebuild()
         {
-            for (int i = labels.Count - 1; i >= 0; i--)
-                if (labels[i] != null)
-                {
-                    labels[i].SetActive(false);
-                    Destroy(labels[i]);
-                }
-            labels.Clear();
+            // Keep the previous set available for immediate reuse, then bound idle retention.
+            try { RebuildCore(); }
+            finally { Trim(idleSymbols, SymbolRetention); Trim(idleCards, CardRetention); }
+        }
+
+        private void RebuildCore()
+        {
+            ReleaseLabels();
             graphics.Clear();
             if (lines == null || diagramContent == null) return;
             Vector2 size = diagramContent.rect.size;
@@ -133,8 +213,8 @@ namespace ProjectSpark.UI.VisualTeaching
             for (int i = 0; i < cards.Length; i++)
             {
                 var item = cards[i];
-                var card = new GameObject("Objective " + (i + 1), typeof(RectTransform), typeof(Image));
-                labels.Add(card);
+                var card = AcquireCard();
+                card.name = "Objective " + (i + 1);
                 var rect = (RectTransform)card.transform;
                 rect.SetParent(diagramContent, false);
                 rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1);
@@ -145,8 +225,7 @@ namespace ProjectSpark.UI.VisualTeaching
                 background.color = new Color(.037f, .095f, .137f);
                 background.raycastTarget = false;
 
-                var stripe = new GameObject("Accent", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-                stripe.transform.SetParent(rect, false);
+                var stripe = rect.GetChild(0).GetComponent<Image>();
                 stripe.rectTransform.anchorMin = new Vector2(0, 0);
                 stripe.rectTransform.anchorMax = new Vector2(0, 1);
                 stripe.rectTransform.offsetMin = Vector2.zero;
@@ -154,18 +233,20 @@ namespace ProjectSpark.UI.VisualTeaching
                 stripe.color = item.Accent;
                 stripe.raycastTarget = false;
 
-                CardLabel(rect, item.Status, item.Accent, 8, 18, 12, true);
-                CardLabel(rect, item.Title, new Color(.90f, .96f, .99f), 27, Mathf.Min(32, height - 29), 19, true);
-                if (height >= 85 && !string.IsNullOrWhiteSpace(item.Description))
-                    CardLabel(rect, item.Description, new Color(.68f, .80f, .87f), 61, height - 64, 14, false);
+                CardLabel(rect.GetChild(1).GetComponent<TextMeshProUGUI>(), item.Status, item.Accent, 8, 18, 12, true);
+                CardLabel(rect.GetChild(2).GetComponent<TextMeshProUGUI>(), item.Title, new Color(.90f, .96f, .99f), 27, Mathf.Min(32, height - 29), 19, true);
+                var description = rect.GetChild(3).GetComponent<TextMeshProUGUI>();
+                bool showDescription = height >= 85 && !string.IsNullOrWhiteSpace(item.Description);
+                description.gameObject.SetActive(showDescription);
+                if (showDescription)
+                    CardLabel(description, item.Description, new Color(.68f, .80f, .87f), 61, height - 64, 14, false);
+                card.SetActive(true);
             }
         }
 
-        private static void CardLabel(RectTransform parent, string content, Color color, float top, float height, int size, bool bold)
+        private static void CardLabel(TextMeshProUGUI text, string content, Color color, float top, float height, int size, bool bold)
         {
-            var text = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
             var rect = text.rectTransform;
-            rect.SetParent(parent, false);
             rect.anchorMin = new Vector2(0, 1);
             rect.anchorMax = rect.pivot = new Vector2(1, 1);
             rect.offsetMin = new Vector2(13, -top - height);
@@ -277,8 +358,14 @@ namespace ProjectSpark.UI.VisualTeaching
         private void MakeLabel(string content, Vector2 at, Color color, float width, int fontSize)
         {
             if (string.IsNullOrWhiteSpace(content)) return;
-            GameObject go = new GameObject("Symbol Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            GameObject go = PopValid(idleSymbols);
+            if (!go)
+            {
+                go = new GameObject("Symbol Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+                go.SetActive(false);
+            }
             go.transform.SetParent(diagramContent, false);
+            go.transform.SetAsLastSibling();
             RectTransform rt = go.GetComponent<RectTransform>();
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(.5f,.5f);
             rt.sizeDelta = new Vector2(width, 25f);
@@ -293,6 +380,7 @@ namespace ProjectSpark.UI.VisualTeaching
             text.color = color;
             text.raycastTarget = false;
             labels.Add(go);
+            go.SetActive(true);
         }
 
     }

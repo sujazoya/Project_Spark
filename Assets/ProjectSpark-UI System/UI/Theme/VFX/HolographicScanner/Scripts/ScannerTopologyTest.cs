@@ -1,4 +1,5 @@
 using UnityEngine;
+using ProjectSpark.Gameplay;
 
 namespace ProjectSpark.Scanner
 {
@@ -28,6 +29,7 @@ namespace ProjectSpark.Scanner
 
         private void Update()
         {
+            if (!Debug.isDebugBuild) return;
             if (controller == null)
                 return;
 
@@ -35,7 +37,7 @@ namespace ProjectSpark.Scanner
             // T = start
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(KeyCode.T))
+            if (SparkBenchPointer.KeyDown(KeyCode.T))
             {
                 progress = 0f;
 
@@ -47,7 +49,7 @@ namespace ProjectSpark.Scanner
             // Hold T = animate
             // ---------------------------------------------------------
 
-            if (Input.GetKey(KeyCode.T))
+            if (SparkBenchPointer.KeyHeld(KeyCode.T))
             {
                 progress += speed * Time.deltaTime;
 
@@ -61,7 +63,7 @@ namespace ProjectSpark.Scanner
             // X = reset
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(KeyCode.X))
+            if (SparkBenchPointer.KeyDown(KeyCode.X))
             {
                 progress = 0f;
 
@@ -72,7 +74,7 @@ namespace ProjectSpark.Scanner
             // Z = complete
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(KeyCode.Z))
+            if (SparkBenchPointer.KeyDown(KeyCode.Z))
             {
                 progress = 1f;
 
@@ -84,7 +86,7 @@ namespace ProjectSpark.Scanner
             // Right Arrow = step forward
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(KeyCode.RightArrow))
+            if (SparkBenchPointer.KeyDown(KeyCode.RightArrow))
             {
                 progress += stepAmount;
 
@@ -99,7 +101,7 @@ namespace ProjectSpark.Scanner
             // Left Arrow = step backward
             // ---------------------------------------------------------
 
-            if (Input.GetKeyDown(KeyCode.LeftArrow))
+            if (SparkBenchPointer.KeyDown(KeyCode.LeftArrow))
             {
                 progress -= stepAmount;
 

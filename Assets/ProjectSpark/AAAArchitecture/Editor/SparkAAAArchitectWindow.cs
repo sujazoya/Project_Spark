@@ -8,8 +8,6 @@ namespace ProjectSpark.AAAArchitecture.Editor
 {
     public sealed class SparkAAAArchitectWindow:EditorWindow
     {
-        private GameObject previewPrefab;
-        private int levelNumber=1;
         private Vector2 scroll;
         [MenuItem(SparkAAAArchitect.Menu+"Open Master Architect",false,0)]
         public static void Open()=>GetWindow<SparkAAAArchitectWindow>("Spark AAA Architect");
@@ -27,30 +25,12 @@ namespace ProjectSpark.AAAArchitecture.Editor
                 if(GUILayout.Button("OPEN GENERATED PREVIEW"))Run(SparkAAAArchitect.OpenScene);
                 if(GUILayout.Button("VALIDATE GENERATED ASSETS"))Run(Validate);
                 SparkAAAArchitect.AutoRefresh=EditorGUILayout.Toggle("Auto-refresh on asset changes",SparkAAAArchitect.AutoRefresh);
-                EditorGUILayout.Space();EditorGUILayout.LabelField("Approved hardware thumbnail",EditorStyles.boldLabel);
-                EditorGUILayout.HelpBox("Assign a real prefab to a specific level. Unity's asset preview is not a full-resolution studio render. Use a pre-rendered Sprite PNG instead for release.",MessageType.None);
-                levelNumber=EditorGUILayout.IntField("Level number",levelNumber);
-                previewPrefab=(GameObject)EditorGUILayout.ObjectField("Hardware prefab",previewPrefab,typeof(GameObject),false);
-                if(GUILayout.Button("Capture assigned prefab thumbnail"))Run(Capture);
+                EditorGUILayout.Space();EditorGUILayout.HelpBox("Artwork is shared through Banner.png. Use the Visual Architect to generate approved studio artwork; legacy preview capture is disabled to protect the original banner.",MessageType.Info);
+                if(GUILayout.Button("OPEN AAA VISUAL ARCHITECT"))Run(SparkAAAVisualWindow.Open);
             }
             EditorGUILayout.EndScrollView();
         }
         private static void Run(Action a){try{a();}catch(Exception e){Debug.LogException(e);}}
-        private void Capture()
-        {
-            var catalog=AssetDatabase.LoadAssetAtPath<SparkAAACatalog>(SparkAAAArchitect.CatalogPath);
-            var e=catalog!=null?catalog.Find($"PS-L{levelNumber:000}"):null;
-            if(e==null||!e.Present||e.blocked||previewPrefab==null||!EditorUtility.IsPersistent(previewPrefab)){Debug.LogWarning("Select a valid mapped level and persistent prefab first.");return;}
-            var source=AssetPreview.GetAssetPreview(previewPrefab);if(source==null){Debug.LogWarning("Unity asset preview is not ready. Click again after the Inspector preview appears.");return;}
-            var path=SparkAAAArchitect.Generated+"/Thumbnails/"+e.key+".png";
-            if(File.Exists(path)&&!EditorUtility.DisplayDialog("Replace thumbnail?",path,"Replace","Cancel"))return;
-            var old=RenderTexture.active;var rt=RenderTexture.GetTemporary(source.width,source.height,0,RenderTextureFormat.ARGB32);Texture2D copy=null;
-            try{Graphics.Blit(source,rt);RenderTexture.active=rt;copy=new Texture2D(rt.width,rt.height,TextureFormat.RGBA32,false);copy.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);copy.Apply();File.WriteAllBytes(path,copy.EncodeToPNG());}
-            finally{RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);if(copy!=null)DestroyImmediate(copy);}
-            AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);var importer=AssetImporter.GetAtPath(path) as TextureImporter;
-            if(importer!=null){importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;importer.mipmapEnabled=false;importer.SaveAndReimport();}
-            SparkAAAArchitect.Scan();
-        }
         [MenuItem(SparkAAAArchitect.Menu+"06 Validate generated assets")]
         public static void Validate()
         {

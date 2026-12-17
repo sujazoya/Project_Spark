@@ -205,6 +205,11 @@ namespace ProjectSpark.Electrical
 
         private int topologyVersion = -1;
 
+        // Private elimination workspace. Published result arrays are never pooled.
+        private const int OmegaMaxRetainedMatrixSize = 256;
+        private double[,] omegaMatrixScratch;
+        private double[] omegaRhsScratch;
+
         private bool solving;
 
         private bool solveRequestedDuringSolve;
@@ -282,6 +287,8 @@ namespace ProjectSpark.Electrical
 
 private void OnDisable()
 {
+    omegaMatrixScratch = null;
+    omegaRhsScratch = null;
     if (circuit != null)
     {
         circuit.TopologyChanged -= HandleCircuitTopologyChanged;
@@ -448,7 +455,7 @@ public void MarkDirty()
 {
     dirty = true;
 
-    Trace(
+    if (verboseDiagnostics) Trace(
         $"[SPARK SOLVER] MarkDirty called | " +
         $"InstanceID={GetInstanceID()} | " +
         $"TopologyVersion={topologyVersion} | " +
@@ -538,7 +545,7 @@ public void MarkDirty()
             {
                 int callId = ++solveCallSequence;
 
-                Trace(
+                if (verboseDiagnostics) Trace(
                     $"[SPARK SOLVER #{callId}] ENTER | " +
                     $"Solving={solving} | Dirty={dirty} | " +
                     $"HasResult={latestSolveResult != null} | " +
@@ -595,7 +602,7 @@ public void MarkDirty()
 
                 try
                 {
-                    Trace(
+                    if (verboseDiagnostics) Trace(
                         $"[SPARK SOLVER #{callId}] EXECUTING SolveInternal.",
                         this);
 
@@ -653,7 +660,7 @@ public void MarkDirty()
                     "; nodes=" + (currentGraph != null ? currentGraph.NodeCount : 0) +
                     (string.IsNullOrEmpty(auxiliaryExclusionDiagnostic) ? "" : "; " + auxiliaryExclusionDiagnostic) +
                     (string.IsNullOrEmpty(externalSourceTerminalDiagnostic) ? "" : "; " + externalSourceTerminalDiagnostic);
-                Trace(
+                if (verboseDiagnostics) Trace(
                     $"[SPARK SOLVER #{callId}] COMPLETED EVENT.",
                     this);
 
@@ -676,7 +683,7 @@ public void MarkDirty()
                     nameof(SolveFailed));
                 }
 
-                Trace(
+                if (verboseDiagnostics) Trace(
                     $"[SPARK SOLVER #{callId}] EXIT | " +
                     $"Success={solved} | Dirty={dirty} | " +
                     $"HasResult={latestSolveResult != null}",
@@ -848,6 +855,8 @@ public void MarkDirty()
                 nodeVoltages.Length);
             double[] finalSolution = null;
             bool solved = false;
+            // Iteration-local snapshot: no references retained beyond this solve.
+            var statesBeforeStamp = new Dictionary<SparkElectricalComponent, bool>(nonlinearStates.Count);
             bool converged = false;
             int attemptedIterations = 0;
             float lastVoltageDelta = float.PositiveInfinity;
@@ -864,11 +873,11 @@ public void MarkDirty()
 
                 // Record the conduction states before this iteration.
                 // Each diode has its own entry in the dictionary.
-                var statesBeforeStamp =
-                    new Dictionary<SparkElectricalComponent, bool>(
-                        nonlinearStates);
+                statesBeforeStamp.Clear();
+                foreach (var state in nonlinearStates)
+                    statesBeforeStamp.Add(state.Key, state.Value);
 
-                context.InitializeMatrix();
+                context.ResetMatrixForIteration();
 
                 context.AddFloatingNodeLeaks();
 
@@ -881,7 +890,7 @@ public void MarkDirty()
 
                 
 #if UNITY_EDITOR
-if (currentGraph != null)
+if (verboseDiagnostics && currentGraph != null)
 {
     int diodeCount = 0;
 
@@ -911,7 +920,7 @@ if (currentGraph != null)
             anode,
             cathode);
 
-        Trace(
+        if (verboseDiagnostics) Trace(
             "[LEVEL23 DIODE] " +
             "Iteration=" + iteration +
             " | Diode=" + diode.name +
@@ -923,7 +932,7 @@ if (currentGraph != null)
             diode);
     }
 
-    Trace(
+    if (verboseDiagnostics) Trace(
         "[LEVEL23 DIODE SUMMARY] " +
         "Iteration=" + iteration +
         " | DiscoveredDiodes=" + diodeCount,
@@ -1048,7 +1057,7 @@ if (currentGraph != null)
 
         dirty = false;
 
-        Trace(
+        if (verboseDiagnostics) Trace(
             $"[SOLVER TEST] Finished | Success={solved} | " +
             $"Dirty={dirty} | HasResult={latestSolveResult != null}",
             this);
@@ -1105,12 +1114,13 @@ if (currentGraph != null)
                         true);
 
 
-                        Trace(
+                        if (verboseDiagnostics) Trace(
     $"[COMPONENT DISCOVERY] Root={root.name} | " +
     $"RootPath={GetHierarchyPath(root)} | " +
     $"Discovered={discovered.Length}",
     this);
 
+if (verboseDiagnostics)
 for (int i = 0; i < discovered.Length; i++)
 {
     SparkElectricalComponent component = discovered[i];
@@ -1118,7 +1128,7 @@ for (int i = 0; i < discovered.Length; i++)
     if (component == null)
         continue;
 
-    Trace(
+    if (verboseDiagnostics) Trace(
         $"[COMPONENT DISCOVERY ITEM] " +
         $"Type={component.GetType().FullName} | " +
         $"Name={component.name} | " +
@@ -1829,7 +1839,7 @@ private void ApplyAllDeviceStates(
         return;
     }
 
-    Trace(
+    if (verboseDiagnostics) Trace(
         $"[WIRE APPLY TRACE] Begin | " +
         $"ComponentCount={electricalComponents.Length}",
         this);
@@ -1850,7 +1860,7 @@ private void ApplyAllDeviceStates(
 
         if (isWire)
         {
-            Trace(
+            if (verboseDiagnostics) Trace(
                 $"[WIRE APPLY TRACE] Found wire | " +
                 $"Name={component.name} | " +
                 $"InstanceID={component.GetInstanceID()} | " +
@@ -1882,7 +1892,7 @@ private void ApplyAllDeviceStates(
 
         if (isWire)
         {
-            Trace(
+            if (verboseDiagnostics) Trace(
                 $"[WIRE APPLY TRACE] Applying | " +
                 $"Wire={component.name} | " +
                 $"Definition={definition.GetType().Name}",
@@ -1894,7 +1904,7 @@ private void ApplyAllDeviceStates(
             result);
     }
 
-    Trace("[WIRE APPLY TRACE] End.", this);
+    if (verboseDiagnostics) Trace("[WIRE APPLY TRACE] End.", this);
 }
 
         // ---------------------------------------------------------------------
@@ -2008,7 +2018,7 @@ private void ApplyAllDeviceStates(
             if (terminal.Owner != null &&
                 terminal.Owner.name == "LED")
             {
-                Trace(
+                if (verboseDiagnostics) Trace(
                     "[SPARK SOLVER LED TERMINAL VOLTAGE] " +
                     "Terminal=" + terminal.name +
                     " | InstanceID=" + terminal.GetInstanceID() +
@@ -2189,13 +2199,25 @@ public bool TryCalculateComponentCurrent(
                 }
             }
 
-            double[,] a =
-                new double[
-                    size,
-                    size];
-
-            double[] b =
-                new double[size];
+            double[,] a;
+            double[] b;
+            if (size <= OmegaMaxRetainedMatrixSize)
+            {
+                if (omegaMatrixScratch == null ||
+                    omegaMatrixScratch.GetLength(0) != size)
+                {
+                    omegaMatrixScratch = new double[size, size];
+                    omegaRhsScratch = new double[size];
+                }
+                a = omegaMatrixScratch;
+                b = omegaRhsScratch;
+            }
+            else
+            {
+                // Do not retain an unusually large circuit's workspace.
+                a = new double[size, size];
+                b = new double[size];
+            }
 
             Array.Copy(
                 matrix,

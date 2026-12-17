@@ -100,9 +100,9 @@ namespace ProjectSpark.Gameplay
         public void RedoShape() { if (routeEditor != null) routeEditor.RedoRoute(); }
         public void ResetShape() { if (routeEditor != null) routeEditor.ResetSelectedRoute(); }
 
-        public void Show() { BuildIfNeeded(); if (panel != null) panel.gameObject.SetActive(true); }
+        public void Show() { BuildIfNeeded(); if (panel != null) { panel.gameObject.SetActive(true); Refresh(); } }
         public void Hide() { if (panel != null) panel.gameObject.SetActive(false); }
-        public void Toggle() { BuildIfNeeded(); if (panel != null) panel.gameObject.SetActive(!panel.gameObject.activeSelf); }
+        public void Toggle() { BuildIfNeeded(); if(panel && panel.gameObject.activeSelf) Hide(); else Show(); }
         public void RemoveSelected() { if (registry != null) registry.RemoveSelectedWire(); }
         public void UndoLast() { if (registry != null) registry.UndoLastWire(); }
         public void RestoreLast() { if (registry != null) registry.RestoreLastRemovedWire(); }
@@ -141,9 +141,7 @@ namespace ProjectSpark.Gameplay
             if (FindFirstObjectByType<EventSystem>() == null)
             {
                 GameObject events = new GameObject("ProjectSpark Wire Manager EventSystem",
-                    typeof(EventSystem), typeof(StandaloneInputModule));
-                // If using New Input System exclusively, replace the input
-                // module with InputSystemUIInputModule in the Unity Inspector.
+                    typeof(EventSystem), typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));
             }
 
             panel = CreateRect("Wire Registry Panel", canvas.transform);
@@ -241,7 +239,7 @@ namespace ProjectSpark.Gameplay
 
         public void Refresh()
         {
-            if (!initialized || listContent == null || registry == null) return;
+            if (!initialized || listContent == null || registry == null || !panel || !panel.gameObject.activeSelf) return;
             titleText.text = "WIRE MANAGER    " + registry.Count + " ACTIVE";
             bool isEditing = routeEditor != null && routeEditor.IsEditing;
             statusText.fontSize = 11;
@@ -267,17 +265,13 @@ namespace ProjectSpark.Gameplay
             restoreButton.interactable = registry.UndoHistoryCount > 0;
             removeButton.interactable = !string.IsNullOrEmpty(registry.SelectedWireId);
 
-            for (int i = listContent.childCount - 1; i >= 0; i--)
+            int position = 0;
+            foreach (var cached in rows.Values) cached.used = false;
+            if (empty) empty.gameObject.SetActive(registry.Count == 0);
+            if (heading) heading.gameObject.SetActive(registry.UndoHistoryCount > 0);
+            if (registry.Count == 0 && !empty)
             {
-                Transform row = listContent.GetChild(i);
-                row.gameObject.SetActive(false); // immediately exclude from layout/render
-                row.SetParent(null, false);
-                Destroy(row.gameObject);
-            }
-
-            if (registry.Count == 0)
-            {
-                Text empty = CreateText("Empty", listContent, 14, FontStyle.Italic,
+                empty = CreateText("Empty", listContent, 14, FontStyle.Italic,
                     MutedText, TextAnchor.MiddleCenter);
                 empty.text = "No completed wires yet.\nDrag Terminal 1 to Terminal 2.";
                 LayoutElement emptyLayout = empty.gameObject.AddComponent<LayoutElement>();
@@ -285,26 +279,72 @@ namespace ProjectSpark.Gameplay
             }
 
             for (int i = 0; i < registry.Wires.Count; i++)
-                CreateWireRow(registry.Wires[i]);
+                CreateWireRow(registry.Wires[i], position++);
+            if (registry.Count == 0) empty.transform.SetAsFirstSibling();
 
             // Removed wires retain their readable ID in a separate archive.
             // Each can be restored independently, not only in LIFO order.
             if (registry.UndoHistoryCount > 0)
             {
-                Text heading = CreateText("Undo History", listContent, 13,
-                    FontStyle.Bold, MutedText, TextAnchor.MiddleLeft);
+                if (!heading)
+                {
+                    heading = CreateText("Undo History", listContent, 13, FontStyle.Bold, MutedText, TextAnchor.MiddleLeft);
+                    heading.gameObject.AddComponent<LayoutElement>().preferredHeight = 28f;
+                }
                 heading.text = "REMOVED / CAN RESTORE (" + registry.UndoHistoryCount + ")";
-                LayoutElement headingLayout = heading.gameObject.AddComponent<LayoutElement>();
-                headingLayout.preferredHeight = 28f;
+                heading.transform.SetSiblingIndex(registry.Count == 0 ? 1 : position);
                 for (int i = registry.UndoHistoryCount - 1; i >= 0; i--)
                     CreateRemovedRow(registry.GetRemovedWireIdAt(i));
             }
+
+            stale.Clear();
+            foreach (var pair in rows)
+                if (!pair.Value.used) stale.Add(pair.Key);
+            foreach (string key in stale)
+            {
+                var root = rows[key].root;
+                rows.Remove(key);
+                root.gameObject.SetActive(false);
+                root.SetParent(null, false);
+                Destroy(root.gameObject);
+            }
+            stale.Clear();
         }
 
-        private void CreateWireRow(SparkWireRecord wire)
+        // Retain only currently listed IDs. Listeners never change their target.
+        private sealed class Row
+        {
+            internal RectTransform root;
+            internal Image background;
+            internal Text title, details;
+            internal bool used;
+        }
+        private readonly System.Collections.Generic.Dictionary<string, Row> rows = new System.Collections.Generic.Dictionary<string, Row>();
+        private readonly System.Collections.Generic.List<string> stale = new System.Collections.Generic.List<string>();
+        private Text empty, heading;
+
+        private void Position(Row cached, int index)
+        {
+            cached.used = true;
+            if (cached.root.GetSiblingIndex() != index) cached.root.SetSiblingIndex(index);
+        }
+
+        private void CreateWireRow(SparkWireRecord wire, int index)
         {
             string id = wire.WireId;
             bool selected = registry.SelectedWireId == id;
+            string primaryValue = id + "    " + Limit(wire.FromLabel, 13) + "  ->  " + Limit(wire.ToLabel, 13);
+            string secondaryValue = wire.IsElectricallyConnected
+                ? "Circuit #" + wire.ConnectionId + "     " + wire.WaypointCount + " route points"
+                : "Visual-only wire     " + wire.WaypointCount + " route points";
+            if (rows.TryGetValue(id, out var cached))
+            {
+                cached.background.color = selected ? SelectedColor : RowColor;
+                cached.title.text = primaryValue;
+                cached.details.text = secondaryValue;
+                Position(cached, index);
+                return;
+            }
             RectTransform row = CreateRect(id, listContent);
             Image background = AddImage(row.gameObject, selected ? SelectedColor : RowColor);
             Button rowButton = row.gameObject.AddComponent<Button>();
@@ -314,14 +354,12 @@ namespace ProjectSpark.Gameplay
             rowLayout.preferredHeight = 68f;
 
             Text primary = CreateText("Route", row, 14, FontStyle.Bold, MainText, TextAnchor.MiddleLeft);
-            primary.text = id + "    " + Limit(wire.FromLabel, 13) + "  ->  " + Limit(wire.ToLabel, 13);
+
             Place(primary.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f),
                 new Vector2(12f, -32f), new Vector2(-194f, -7f), new Vector2(0f, 1f), true);
 
             Text secondary = CreateText("Details", row, 12, FontStyle.Normal, MutedText, TextAnchor.MiddleLeft);
-            secondary.text = wire.IsElectricallyConnected
-                ? "Circuit #" + wire.ConnectionId + "     " + wire.WaypointCount + " route points"
-                : "Visual-only wire     " + wire.WaypointCount + " route points";
+
             Place(secondary.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f),
                 new Vector2(12f, 7f), new Vector2(-194f, 22f), new Vector2(0f, 0f), true);
 
@@ -341,11 +379,23 @@ namespace ProjectSpark.Gameplay
                 () => registry.RemoveWire(id));
             Place(remove.GetComponent<RectTransform>(), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f),
                 new Vector2(-9f, 0f), new Vector2(78f, 32f), new Vector2(1f, 0.5f));
+            primary.text = primaryValue;
+            secondary.text = secondaryValue;
+            rows[id] = new Row { root = row, title = primary, details = secondary, background = background };
+            Position(rows[id], index);
         }
 
         private void CreateRemovedRow(string id)
         {
-            RectTransform row = CreateRect("Removed " + id, listContent);
+            string key = "Removed " + id;
+            if (rows.TryGetValue(key, out var cached))
+            {
+                cached.used = true;
+                cached.root.SetAsLastSibling();
+                return;
+            }
+            RectTransform row = CreateRect(key, listContent);
+            rows.Add(key, new Row { root = row, used = true });
             AddImage(row.gameObject, new Color(0.13f, 0.12f, 0.15f, 0.95f));
             LayoutElement layout = row.gameObject.AddComponent<LayoutElement>();
             layout.preferredHeight = 44f;

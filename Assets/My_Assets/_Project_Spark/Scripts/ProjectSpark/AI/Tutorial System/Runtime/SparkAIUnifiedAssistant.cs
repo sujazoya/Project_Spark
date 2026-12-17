@@ -323,7 +323,7 @@ public void Hide()
         private void Update()
         {
             TrackInspectableUnderCursor();
-            if (Input.GetKeyDown(toggleKey) &&
+            if (SparkBenchPointer.KeyDown(toggleKey) &&
                 (questionInput == null || !questionInput.isFocused)) Toggle();
 
             if (pendingQuestion != null && pendingLayout != CurrentContext.Layout)

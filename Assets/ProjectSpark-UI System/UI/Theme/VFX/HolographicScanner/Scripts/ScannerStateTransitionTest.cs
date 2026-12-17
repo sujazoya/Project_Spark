@@ -1,4 +1,5 @@
 using UnityEngine;
+using ProjectSpark.Gameplay;
 
 namespace ProjectSpark.Scanner
 {
@@ -8,30 +9,34 @@ namespace ProjectSpark.Scanner
         [SerializeField]
         private ScannerStateTransitionController controller;
 
+        // Number keys belong to tool selection during gameplay.
+        [SerializeField] private bool enableTestShortcuts;
+
         private void Update()
         {
+            if (!Debug.isDebugBuild || !enableTestShortcuts) return;
             if (controller == null)
                 return;
 
-            if (Input.GetKeyDown(KeyCode.Alpha1))
+            if (SparkBenchPointer.KeyDown(KeyCode.Alpha1))
             {
                 controller.TransitionTo(
                     ScannerState.Acquire);
             }
 
-            if (Input.GetKeyDown(KeyCode.Alpha2))
+            if (SparkBenchPointer.KeyDown(KeyCode.Alpha2))
             {
                 controller.TransitionTo(
                     ScannerState.Scan);
             }
 
-            if (Input.GetKeyDown(KeyCode.Alpha3))
+            if (SparkBenchPointer.KeyDown(KeyCode.Alpha3))
             {
                 controller.TransitionTo(
                     ScannerState.Analyze);
             }
 
-            if (Input.GetKeyDown(KeyCode.Alpha4))
+            if (SparkBenchPointer.KeyDown(KeyCode.Alpha4))
             {
                 controller.TransitionTo(
                     ScannerState.Result);

@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using ProjectSpark.Gameplay;
 
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -365,27 +366,11 @@ namespace ProjectSpark.HolographicViewer
                 viewerCamera = Camera.main;
             }
 
-            if (viewerCamera == null)
-            {
-                Debug.LogError(
-                    "MEASURE: Viewer Camera is not assigned."
-                );
+            if (viewerCamera == null) return;
 
+            if (!SparkBenchPointer.Pressed || SparkBenchPointer.IsOverUI() ||
+                !SparkBenchPointer.TryGetPosition(out var mousePosition))
                 return;
-            }
-
-            if (Mouse.current == null)
-            {
-                return;
-            }
-
-            if (!Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                return;
-            }
-
-            Vector2 mousePosition =
-                Mouse.current.position.ReadValue();
 
             if (float.IsNaN(mousePosition.x) || float.IsInfinity(mousePosition.x) ||
                 float.IsNaN(mousePosition.y) || float.IsInfinity(mousePosition.y) ||

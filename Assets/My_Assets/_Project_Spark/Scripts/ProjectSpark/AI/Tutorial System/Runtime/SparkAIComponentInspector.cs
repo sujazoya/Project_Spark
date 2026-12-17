@@ -38,7 +38,7 @@ namespace ProjectSpark.AI.Tutorial
         private void Update()
         {
             if (!IsOpen) return;
-            if (closeOnEscape && Input.GetKeyDown(closeKey)) { Close(); return; }
+            if (closeOnEscape && SparkBenchPointer.KeyDown(closeKey)) { Close(); return; }
             if (inspected == null) { Close(); return; }
             if (Time.unscaledTime < nextRefresh) return;
             nextRefresh = Time.unscaledTime + 0.2f;

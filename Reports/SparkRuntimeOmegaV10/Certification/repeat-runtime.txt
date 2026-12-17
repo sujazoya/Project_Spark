@@ -1,0 +1,39 @@
+*** Tundra build success (15.48 seconds), 9 items updated, 2319 evaluated
+[SparkLoad] BOOTSTRAP_STARTED slot=-1 elapsedMs=0 uptimeMs=9045 reason=
+[SparkLoad] SERVICES_INITIALIZED slot=-1 elapsedMs=504 uptimeMs=9549 reason=local_profile
+[SparkLoad] LEVEL_LOAD_REQUESTED slot=0 elapsedMs=0 uptimeMs=12085 reason=
+[SparkLevelLayoutLoader] Loaded LEVEL_01
+[SparkLoad] LEVEL_ASSETS_READY slot=0 elapsedMs=29 uptimeMs=12115 reason=
+[SparkLoad] GAMEPLAY_READY slot=0 elapsedMs=145 uptimeMs=12231 reason=
+[SparkLoad] BOOTSTRAP_COMPLETED slot=-1 elapsedMs=4980 uptimeMs=14025 reason=
+[SparkUIOmega] Campaign ready 202.4 ms
+[SparkUIOmega] Live ready 94.1 ms
+[SparkLoad] LEVEL_LOAD_REQUESTED slot=20 elapsedMs=0 uptimeMs=167042 reason=
+[SparkLevelLayoutLoader] Loaded level_21
+[SparkLoad] LEVEL_ASSETS_READY slot=20 elapsedMs=73 uptimeMs=167115 reason=
+[SparkLoad] GAMEPLAY_READY slot=20 elapsedMs=89 uptimeMs=167132 reason=
+[SparkLoad] LEVEL_LOAD_REQUESTED slot=20 elapsedMs=0 uptimeMs=169145 reason=
+[SparkLoad] LEVEL_ASSETS_READY slot=20 elapsedMs=0 uptimeMs=169145 reason=
+[SparkLoad] GAMEPLAY_READY slot=20 elapsedMs=8 uptimeMs=169152 reason=
+[SparkLoad] LEVEL_LOAD_REQUESTED slot=20 elapsedMs=0 uptimeMs=174418 reason=
+[SparkLoad] LEVEL_ASSETS_READY slot=20 elapsedMs=0 uptimeMs=174418 reason=
+[SparkLoad] GAMEPLAY_READY slot=20 elapsedMs=7 uptimeMs=174425 reason=
+[SparkLoad] LEVEL_LOAD_REQUESTED slot=0 elapsedMs=0 uptimeMs=179700 reason=
+[SparkLevelLayoutLoader] Loaded LEVEL_01
+[SparkLoad] LEVEL_ASSETS_READY slot=0 elapsedMs=25 uptimeMs=179725 reason=
+[SparkLoad] GAMEPLAY_READY slot=0 elapsedMs=111 uptimeMs=179811 reason=
+The referenced script (Unknown) 29
+[ShelfDrag] Created 3000
+error CS 0
+[Burn] Flame VFX 8
+ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+  at System.Collections.Generic.List`1[T].get_Item (System.Int32 index) [0x00009] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at UnityEditor.Search.SearchDatabase+<EnumerateAll>d__80.MoveNext () [0x00106] in <5b34bb5dc7a045aaaa697e17baf62c78>:0 
+  at System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) [0x00045] in <80564d689e48448fa2a7101993ee7201>:0 
+  at System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) [0x00000] in <80564d689e48448fa2a7101993ee7201>:0 
+  at UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () [0x00006] in <5b34bb5dc7a045aaaa697e17baf62c78>:0 
+  at UnityEditor.Search.SearchInit.IndexationOnStartup () [0x0000c] in <5b34bb5dc7a045aaaa697e17baf62c78>:0 
+  at UnityEditor.EditorApplication.Internal_CallDelayFunctions () [0x0002c] in <cf2607b209aa47de987ba5ed55932aa8>:0 
+
+

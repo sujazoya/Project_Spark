@@ -513,8 +513,7 @@ namespace ProjectSpark.UI.VisualTeaching
             {
                 t += Time.unscaledDeltaTime;
                 float progress = Mathf.Clamp01(t / .45f);
-                foreach (SparkWorldAnnotationRenderer.Annotation a in ownAnnotations)
-                    if (worldRenderer != null) worldRenderer.SetProgress(a, progress);
+                if (worldRenderer != null) worldRenderer.SetProgressBatch(ownAnnotations, progress);
                 yield return null;
             }
             drawAnimation = null;

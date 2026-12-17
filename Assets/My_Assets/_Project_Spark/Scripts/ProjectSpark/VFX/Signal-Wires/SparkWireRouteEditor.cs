@@ -13,7 +13,7 @@ namespace ProjectSpark.Gameplay
     /// Only SignalPathMesh visual control points are modified. SparkCircuitSystem
     /// connections, SparkTerminal references and stable wire IDs are untouched.
     ///
-    /// Requires legacy UnityEngine.Input or Active Input Handling = Both.
+    /// Reads pointer and modifier state through SparkBenchPointer.
     /// Select from SparkWireListUI or click near a cable while Edit Mode is on.
     /// </summary>
     [DisallowMultipleComponent]

@@ -8,6 +8,18 @@ namespace ProjectSpark.Gameplay
 {
 
 
+    // Only fixed event/reason codes and the serialized campaign slot are recorded.
+    internal static class SparkLoadTrace
+    {
+        internal static void Write(string transition, double started, int slot = -1, string reason = "")
+        {
+            double now = Time.realtimeSinceStartupAsDouble;
+            string message = $"[SparkLoad] {transition} slot={slot} elapsedMs={(now-started)*1000:F0} uptimeMs={now*1000:F0} reason={reason}";
+            if (transition == "LEVEL_LOAD_FAILED") Debug.LogWarning(message);
+            else Debug.Log(message);
+        }
+    }
+
     [DisallowMultipleComponent]
     public sealed class LevelGamePlayManager : MonoBehaviour
     {
@@ -377,6 +389,11 @@ namespace ProjectSpark.Gameplay
                 int index = activeLevelIndex;
                 if (Campaign)
                 {
+                    if (levelProgression && !levelProgression.EnsureInitialized())
+                    {
+                        SparkLoadTrace.Write("LEVEL_LOAD_FAILED", Time.realtimeSinceStartupAsDouble, -1, "progression_not_ready");
+                        return;
+                    }
                     index = levelProgression ? levelProgression.GetFirstIncompleteLevel() : -1;
                     if (index < 0)
                         index = GetFirstCampaignIndex();
@@ -420,13 +437,34 @@ namespace ProjectSpark.Gameplay
         // ============================================================
 
         
+private bool startingLevel;
+
 public bool StartLevel(int index)
+{
+    if (startingLevel) return false;
+    startingLevel = true;
+    double started = Time.realtimeSinceStartupAsDouble;
+    SparkLoadTrace.Write("LEVEL_LOAD_REQUESTED", started, index);
+    try
+    {
+        return StartLevelCore(index, started);
+    }
+    catch (Exception exception)
+    {
+        SparkLoadTrace.Write("LEVEL_LOAD_FAILED", started, index, exception.GetType().Name);
+        throw;
+    }
+    finally { startingLevel = false; }
+}
+
+private bool StartLevelCore(int index, double started)
 {
     SparkLevelDefinition level =
         GetLevel(index);
 
     if (!IsCampaignLevel(index))
     {
+        SparkLoadTrace.Write("LEVEL_LOAD_FAILED", started, index, "outside_campaign");
         Log($"Cannot start level {index}: it is outside the active campaign.");
 
         return false;
@@ -434,6 +472,7 @@ public bool StartLevel(int index)
 
     if (!CanStartLevel(index))
     {
+        SparkLoadTrace.Write("LEVEL_LOAD_FAILED", started, index, "locked");
         Log($"Level {index} is locked.");
         return false;
     }
@@ -446,12 +485,14 @@ public bool StartLevel(int index)
     // bool forceReload parameter.
     if (!PrepareLevelLayout(level, forceReload))
     {
+        SparkLoadTrace.Write("LEVEL_LOAD_FAILED", started, index, "layout_or_bindings");
         Log(
             $"Cannot start level {index}: " +
             "level layout could not be prepared.");
 
         return false;
     }
+    SparkLoadTrace.Write("LEVEL_ASSETS_READY", started, index);
     // Register workstation/storage slots from the new level.
        // RegisterLoadedLevelSlots();
 
@@ -506,6 +547,7 @@ public bool StartLevel(int index)
     QueueEvaluation();
 
     LevelStarted?.Invoke(level);
+    SparkLoadTrace.Write("GAMEPLAY_READY", started, index);
 
     Log(
         $"Started level {index}: " +
@@ -1054,7 +1096,7 @@ if (debugLogging && verboseLogging)
 }
 
 // ============================================================
-// EXISTING CODE — DO NOT CHANGE
+// EXISTING CODE â€” DO NOT CHANGE
 // ============================================================
 
 if (debugLogging && verboseLogging)

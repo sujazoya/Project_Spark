@@ -1,0 +1,44 @@
+mode=isolated_synthetic
+stop_reason=automatic_limit
+unity=6000.3.19f1
+platform=WindowsEditor
+graphics_api=Direct3D12
+resolution=1920x1080
+target_frame_rate=-1
+vsync=1
+scene_start=OmegaLifecycleTest
+scene_end=OmegaLifecycleTest
+samples=2612
+mean_ms=10.119
+p50_ms=5.353
+p95_ms=9.739
+p99_ms=17.812
+max_ms=6759.466
+over_16_67ms=27
+over_33_33ms=12
+over_50ms=4
+over_100ms=2
+warnings=0
+errors=0
+gc0_delta=10
+gc1_delta=10
+gc2_delta=10
+allocated_delta_bytes=612242
+reserved_delta_bytes=0
+managed_delta_bytes=-58826752
+scene_objects_before=11
+scene_objects_after=12
+active_before=11
+active_after=12
+canvases_before=0
+canvases_after=0
+rects_before=0
+rects_after=0
+scheduler_before=[SparkRuntimeOmegaV3] scheduler not instantiated
+scheduler_after=[SparkRuntimeOmegaV3] pending=0 accepted=257 coalesced=0 rejected=1 completed=255 cancelled=2 failed=0 steps=765 highWater=256 overBudgetFrames=0 maxStepMs=0.058 lastDrainMs=0.014
+status=SYNTHETIC_PASS
+PASS queue_capacity
+PASS queue_drained
+PASS cancelled_callback_never_executed
+PASS synthetic_pool_stable
+PASS synthetic_pool_released

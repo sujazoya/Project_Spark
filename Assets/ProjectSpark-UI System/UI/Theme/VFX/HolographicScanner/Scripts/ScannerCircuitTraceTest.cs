@@ -1,4 +1,5 @@
 using UnityEngine;
+using ProjectSpark.Gameplay;
 
 namespace ProjectSpark.Scanner
 {
@@ -14,11 +15,12 @@ namespace ProjectSpark.Scanner
 
         private void Update()
         {
+            if (!Debug.isDebugBuild) return;
             if (controller == null)
                 return;
 
             // C = Start trace from 0
-            if (Input.GetKeyDown(KeyCode.C))
+            if (SparkBenchPointer.KeyDown(KeyCode.C))
             {
                 progress = 0f;
 
@@ -26,7 +28,7 @@ namespace ProjectSpark.Scanner
             }
 
             // Hold C = animate 0 -> 1
-            if (Input.GetKey(KeyCode.C))
+            if (SparkBenchPointer.KeyHeld(KeyCode.C))
             {
                 progress +=
                     speed *
@@ -40,7 +42,7 @@ namespace ProjectSpark.Scanner
             }
 
             // X = stop/reset
-            if (Input.GetKeyDown(KeyCode.X))
+            if (SparkBenchPointer.KeyDown(KeyCode.X))
             {
                 progress = 0f;
 
@@ -48,7 +50,7 @@ namespace ProjectSpark.Scanner
             }
 
             // Z = complete immediately
-            if (Input.GetKeyDown(KeyCode.Z))
+            if (SparkBenchPointer.KeyDown(KeyCode.Z))
             {
                 progress = 1f;
 

@@ -19,6 +19,7 @@ namespace ProjectSpark.UIManagement
         private RectTransform safeControls;
         private Button masterButton;
         private Button monitorButton;
+        private RectTransform zoomControls;
         private Rect lastSafeArea;
         private Vector2Int lastScreenSize;
         private readonly List<Canvas> hiddenCanvases = new();
@@ -136,6 +137,20 @@ namespace ProjectSpark.UIManagement
 
         private void BuildControls()
         {
+            var prefab=Resources.Load<GameObject>("OmegaWallControls");
+            var view=prefab?Instantiate(prefab,transform,false).GetComponent<OmegaWallView>():CreateView();
+            view.name="Wall Camera Controls";
+            safeControls=view.safeArea;
+            masterButton=view.master;
+            monitorButton=view.monitor;
+            masterButton.onClick.AddListener(()=>Toggle(left,leftCamera));
+            monitorButton.onClick.AddListener(()=>Toggle(right,rightCamera));
+            UpdateSafeArea();
+            RefreshControls();
+        }
+
+        internal OmegaWallView CreateView()
+        {
             var root = new GameObject("Wall Camera Controls", typeof(RectTransform), typeof(Canvas),
                 typeof(CanvasScaler), typeof(GraphicRaycaster));
             root.transform.SetParent(transform, false);
@@ -148,13 +163,18 @@ namespace ProjectSpark.UIManagement
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             safeControls = new GameObject("Safe area", typeof(RectTransform)).GetComponent<RectTransform>();
             safeControls.SetParent(root.transform, false);
-            masterButton = MakeButton("Master Panel", 20, () => Toggle(left, leftCamera));
-            monitorButton = MakeButton("Right Monitor", 174, () => Toggle(right, rightCamera));
-            UpdateSafeArea();
-            RefreshControls();
+            masterButton=MakeButton("Master Panel",20);
+            monitorButton=MakeButton("Right Monitor",174);
+            var masterRect=(RectTransform)masterButton.transform;
+            masterRect.anchorMin=masterRect.anchorMax=masterRect.pivot=new Vector2(1,1);
+            masterRect.anchoredPosition=new Vector2(-240,-10);
+            masterRect.sizeDelta=new Vector2(170,54);
+            var view=root.AddComponent<OmegaWallView>();
+            view.safeArea=safeControls;view.master=masterButton;view.monitor=monitorButton;
+            return view;
         }
 
-        private Button MakeButton(string caption, float x, UnityEngine.Events.UnityAction click)
+        private Button MakeButton(string caption, float x)
         {
             var node = new GameObject(caption, typeof(RectTransform), typeof(Image), typeof(Button));
             var rect = (RectTransform)node.transform;
@@ -165,7 +185,7 @@ namespace ProjectSpark.UIManagement
             var image = node.GetComponent<Image>();
             var button = node.GetComponent<Button>();
             button.targetGraphic = image;
-            button.onClick.AddListener(click);
+
             var label = new GameObject("Label", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
             label.transform.SetParent(rect, false);
             label.rectTransform.anchorMin = Vector2.zero;
@@ -209,6 +229,8 @@ namespace ProjectSpark.UIManagement
         private void RefreshControls()
         {
             bool focused = cameraRig.ActiveWallDisplay;
+            if (focused) EnsureZoomControls();
+            if (zoomControls) zoomControls.gameObject.SetActive(focused);
             masterButton.image.color = ButtonColor(cameraRig.ActiveWallDisplay == left.transform);
             monitorButton.image.color = ButtonColor(cameraRig.ActiveWallDisplay == right.transform);
             if (!focused)
@@ -241,6 +263,47 @@ namespace ProjectSpark.UIManagement
                 raycaster.enabled = false;
                 hiddenRaycasters.Add(raycaster);
             }
+        }
+
+        // Built only on first monitor focus; reused across monitor switches and closes.
+        private void EnsureZoomControls()
+        {
+            if (zoomControls || !safeControls) return;
+            zoomControls = new GameObject("Monitor inspection controls", typeof(RectTransform)).GetComponent<RectTransform>();
+            zoomControls.SetParent(safeControls, false);
+            zoomControls.anchorMin = zoomControls.anchorMax = new Vector2(.5f, 0f);
+            zoomControls.pivot = new Vector2(.5f, 0f);
+            zoomControls.anchoredPosition = new Vector2(0f, 14f);
+            zoomControls.sizeDelta = new Vector2(720f, 64f);
+            AddZoomButton("ZOOM -", -290f, () => cameraRig.ZoomWallStep(-1f));
+            AddZoomButton("ZOOM +", -145f, () => cameraRig.ZoomWallStep(1f));
+            AddZoomButton("FIT", 0f, () => cameraRig.FitWallMonitor());
+            AddZoomButton("RESET", 145f, () => cameraRig.ResetWallZoom());
+            var pad = AddZoomButton("DRAG PAN", 290f, null);
+            var trigger = pad.gameObject.AddComponent<UnityEngine.EventSystems.EventTrigger>();
+            var entry = new UnityEngine.EventSystems.EventTrigger.Entry
+                { eventID = UnityEngine.EventSystems.EventTriggerType.Drag };
+            entry.callback.AddListener(data =>
+            {
+                if (cameraRig && data is UnityEngine.EventSystems.PointerEventData pointer)
+                    cameraRig.PanWallPixels(pointer.delta);
+            });
+            trigger.triggers.Add(entry);
+        }
+
+        private Button AddZoomButton(string caption, float x, System.Action action)
+        {
+            var button = MakeButton(caption, 0f);
+            var rect = (RectTransform)button.transform;
+            rect.SetParent(zoomControls, false);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+            rect.anchoredPosition = new Vector2(x, 0f);
+            rect.sizeDelta = new Vector2(136f, 64f);
+            button.image.color = new Color(.025f, .11f, .18f, .98f);
+            var text = button.GetComponentInChildren<Text>();
+            if (text) text.fontSize = 24;
+            if (action != null) button.onClick.AddListener(() => { if (cameraRig) action(); });
+            return button;
         }
 
         private static Color ButtonColor(bool selected) => selected

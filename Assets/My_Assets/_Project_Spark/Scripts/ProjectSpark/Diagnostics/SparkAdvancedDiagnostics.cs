@@ -66,7 +66,7 @@ namespace ProjectSpark.Diagnostics
         }
         private void Update()
         {
-            if (visible && Input.GetKeyDown(KeyCode.F9)) visible = false;
+            if (visible && Debug.isDebugBuild && SparkBenchPointer.KeyDown(KeyCode.F9)) visible = false;
             if (Time.unscaledTime < nextRefresh) return;
             nextRefresh = Time.unscaledTime + Mathf.Max(.1f, refreshSeconds);
             RefreshBindings();

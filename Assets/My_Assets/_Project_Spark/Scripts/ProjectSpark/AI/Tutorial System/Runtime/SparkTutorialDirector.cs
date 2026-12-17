@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using ProjectSpark.Gameplay;
 using UnityEngine.UI;
 using ProjectSpark.AI;
 
@@ -81,8 +82,8 @@ namespace ProjectSpark.AI.Tutorial
             stepElapsed += Time.unscaledDeltaTime;
             if (!hintShown && CurrentStep.autoHintAfterSeconds > 0f &&
                 stepElapsed >= CurrentStep.autoHintAfterSeconds) ShowHint();
-            if (enableHotkeys && Input.GetKeyDown(KeyCode.F1)) ShowHint();
-            if (enableHotkeys && Input.GetKeyDown(KeyCode.F2)) RepeatExplanation();
+            if (enableHotkeys && SparkBenchPointer.KeyDown(KeyCode.F1)) ShowHint();
+            if (enableHotkeys && SparkBenchPointer.KeyDown(KeyCode.F2)) RepeatExplanation();
             AnimateAndPosition();
         }
 

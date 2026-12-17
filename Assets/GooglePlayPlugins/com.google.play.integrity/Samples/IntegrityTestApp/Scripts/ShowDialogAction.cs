@@ -15,6 +15,7 @@
 using System.Collections;
 using Google.Play.Common;
 using UnityEngine;
+using ProjectSpark.Gameplay;
 using UnityEngine.UI;
 
 namespace Google.Play.Integrity.Samples.IntegrityTestApp
@@ -48,12 +49,13 @@ namespace Google.Play.Integrity.Samples.IntegrityTestApp
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.C))
+            if (!Debug.isDebugBuild) return;
+            if (SparkBenchPointer.KeyDown(KeyCode.C))
             {
                 StartCoroutine(ShowDialogClassicModeCo());
             }
 
-            if (Input.GetKeyDown(KeyCode.S))
+            if (SparkBenchPointer.KeyDown(KeyCode.S))
             {
                 StartCoroutine(ShowDialogStandardModeCo());
             }

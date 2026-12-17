@@ -55,17 +55,31 @@ namespace ProjectSpark.Gameplay
 /// </summary>
 public event Action ProgressChanged;
 
+        private bool initialized;
+        private bool initializing;
+        internal bool Ready => initialized && levelManager && LevelCount == levelManager.LevelCount;
+
         private void Awake()
         {
             ResolveManager();
+            if (initializeOnAwake) EnsureInitialized();
+        }
 
-            if (!initializeOnAwake)
-                return;
-
-            Initialize();
-
-            if (saveProgress)
-                Load();
+        // Awake order between the campaign manager and progression is unspecified.
+        internal bool EnsureInitialized()
+        {
+            if (Ready) return true;
+            if (initializing || !initializeOnAwake) return false;
+            ResolveManager();
+            if (!levelManager || levelManager.LevelCount == 0) return false;
+            initializing = true;
+            try
+            {
+                Initialize();
+                initialized = !saveProgress || TryLoadProgress();
+                return Ready;
+            }
+            finally { initializing = false; }
         }
 
         private void OnEnable()
@@ -416,19 +430,21 @@ public event Action ProgressChanged;
             Log("Progress saved.");
         }
 
-        public void Load()
+        public void Load() => TryLoadProgress();
+
+        private bool TryLoadProgress()
         {
             if (!PlayerPrefs.HasKey(saveKey))
             {
                 Log("No saved progression found.");
-                return;
+                return true;
             }
 
             string json =
                 PlayerPrefs.GetString(saveKey);
 
             if (string.IsNullOrEmpty(json))
-                return;
+                return true;
 
             try
             {
@@ -436,12 +452,12 @@ public event Action ProgressChanged;
                     JsonUtility.FromJson<
                         ProgressSaveData>(json);
 
-                if (data.levels == null)
+                if (data == null || data.levels == null)
                 {
                     Log(
                         "Saved progression contains no levels.");
 
-                    return;
+                    return false;
                 }
 
                 int currentCount =
@@ -472,14 +488,16 @@ public event Action ProgressChanged;
                 EnsureFirstAvailableLevel();
                 ProgressChanged?.Invoke();
                 Log("Progress loaded.");
+                return true;
             }
             catch (Exception exception)
             {
                 Debug.LogError(
                     $"[SparkLevelProgression] " +
                     $"Failed to load progress: " +
-                    $"{exception.Message}",
+                    $"{exception.GetType().Name}",
                     this);
+                return false;
             }
         }
 

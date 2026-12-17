@@ -22,8 +22,9 @@ MonoBehaviour:
     guid: 64a97c3041cca0b4eb8e078632d99a80
     legacyId: LEVEL_01
     title: LIGHT THE BULB
-    description: POWER SSUPPLY POSETIVE TO LED ANODE. AND POWER SUPPLY NEGATIVE TO
-      LED CATHHODE. LIGHT SHOULD BE ON
+    description: Connect supply positive to the fixed 150 ohm resistor input, the
+      resistor output to the LED anode, and the LED cathode to supply negative. Turn
+      the supply on after wiring to light the LED.
     sourcePath: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_01/Level_01_Layout/Level_01.asset
     issue: 
     defaultUnlocked: 1
@@ -33,7 +34,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 64a97c3041cca0b4eb8e078632d99a80, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L001/Banner
     targets:
     - id: led
       title: LED
@@ -55,7 +56,7 @@ MonoBehaviour:
     key: PS-L002
     guid: a3bff753f4100dc44a5bf10b3b9fa418
     legacyId: LEVEL_02
-    title: LIGHT THE BULB
+    title: Use of Register
     description: POWER SSUPPLY POSETIVE TO LED ANODE. AND POWER SUPPLY NEGATIVE TO
       LED CATHHODE. LIGHT SHOULD BE ON
     sourcePath: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_01/Level_02_Layout/Level_02.asset
@@ -67,7 +68,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: a3bff753f4100dc44a5bf10b3b9fa418, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L002/Banner
     targets:
     - id: led
       title: LED
@@ -84,51 +85,25 @@ MonoBehaviour:
       minimumPower: 0
   - number: 3
     chapter: 1
-    requiredTargets: 2
+    requiredTargets: 0
     rawCompletionMode: 0
     key: PS-L003
-    guid: e6a958e6cd2dd3347a75295b9f4325e3
-    legacyId: LEVEL_03
-    title: The Current Limiter
-    description: Build a circuit with a current-limiting resistor LIGHT SHOULD BE
-      ON
-    sourcePath: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_01/Level_03_Layout/Level_03.asset
-    issue: Empty or duplicate target ID at index 1 (legacy behavior unchanged)
-    defaultUnlocked: 1
-    autoUnlock: 1
+    guid: 
+    legacyId: 
+    title: Conflicting level definitions
+    description: 
+    sourcePath: 
+    issue: 'Duplicate candidate: Assets/My_Assets/_Project_Spark/Levels/Level_03/Level_03.asset;
+      Duplicate candidate: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_01/Level_03_Layout/Level_03.asset'
+    defaultUnlocked: 0
+    autoUnlock: 0
     autoAdvance: 0
-    unlockNext: 1
-    blocked: 0
-    definition: {fileID: 11400000, guid: e6a958e6cd2dd3347a75295b9f4325e3, type: 2}
+    unlockNext: 0
+    blocked: 1
+    definition: {fileID: 0}
     thumbnail: {fileID: 0}
     bannerResourcePath: 
-    targets:
-    - id: led
-      title: LED operates
-      description: 'LED BULB
-
-'
-      componentId: led
-      terminalId: 
-      positiveId: LED_Anode
-      negativeId: LED_Cathode
-      rawType: 3
-      minimumVoltage: 0
-      minimumCurrent: 0
-      minimumPower: 0
-    - id: led
-      title: Safe current
-      description: 'LED BULB
-
-'
-      componentId: led
-      terminalId: 
-      positiveId: LED_Anode
-      negativeId: LED_Cathode
-      rawType: 6
-      minimumVoltage: 0
-      minimumCurrent: 0.015
-      minimumPower: 0
+    targets: []
   - number: 4
     chapter: 1
     requiredTargets: 2
@@ -148,7 +123,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 5a0d4a75714c7d64dae8c0ace7b19e52, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L004/Banner
     targets:
     - id: led_operates
       title: LED operates
@@ -208,7 +183,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: de819af5483f27d47a49466238e08428, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L005/Banner
     targets:
     - id: led_1_on
       title: LED 1 On
@@ -293,7 +268,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 49d903f6d8ca9a44abfbd0e34dde1942, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L006/Banner
     targets:
     - id: led_1_on
       title: LED 1 On
@@ -373,7 +348,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 7f8591594dc74ab45a14ecd6fdf4cc5d, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L007/Banner
     targets:
     - id: complete_voltage_civider_circuit
       title: Complete Voltage Divider Circuit
@@ -442,7 +417,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 53f2e48aabcb06d409bbdf086c3dad9d, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L008/Banner
     targets:
     - id: complete_voltage_civider_circuit
       title: Complete Voltage Divider Circuit
@@ -512,7 +487,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: c079580d6a66e3b43ab755f0798075dd, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L009/Banner
     targets:
     - id: stable_binding_for_fixed_R1
       title: stable binding for fixed R1
@@ -580,7 +555,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 794004c63cb1b9643b5389bd22d9a311, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L010/Banner
     targets:
     - id: bridge_r1_conducting
       title: R1 Conducting
@@ -647,7 +622,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 75dca85951b518543a34f15d67e5654f, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L011/Banner
     targets:
     - id: distribution_r1_conducting
       title: R1 Branch Conducting
@@ -716,7 +691,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 61ceade98407dd34ea1c184441b1cb7d, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L012/Banner
     targets:
     - id: series_parallel_r1_conducting
       title: R1 Parallel Branch Conducting
@@ -786,7 +761,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: dbdd5c7e9d81df049b1f7abde04561fe, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L013/Banner
     targets:
     - id: loaded_divider_r1_conducting
       title: R1 Series Resistor Conducting
@@ -855,7 +830,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: da2d255690cf0ac4c94790d498db8033, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L014/Banner
     targets:
     - id: led14_led_conducting
       title: LED Conducting
@@ -928,7 +903,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 6284c7018244ffb4a842917d2c9049f8, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L015/Banner
     targets:
     - id: level15_red_led_conducting
       title: Red LED Conducting
@@ -1016,7 +991,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: c6e74415442d6994ea9cdc11fd6168fb, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L016/Banner
     targets:
     - id: level16_red_led_conducting
       title: Red LED Conducting
@@ -1099,7 +1074,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 56317e55910cbab478e1fe12eb7b6314, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L017/Banner
     targets:
     - id: level17_red_led_conducting
       title: Red LED Conducting
@@ -1180,7 +1155,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: a67073b969181e143bc30359baadb0e3, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L018/Banner
     targets:
     - id: level18_output_voltage
       title: Output Voltage ~2.94 V
@@ -1262,7 +1237,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: da56e283820aca043a09387e293bbabb, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L019/Banner
     targets:
     - id: level19_loaded_output_voltage
       title: Loaded Output Voltage ~2.46 V
@@ -1348,7 +1323,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 3e519535634e7db4fbda3ed1044e16f6, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L020/Banner
     targets:
     - id: level20_bridge_balance
       title: Bridge Balance (MID A - MID B)
@@ -1428,7 +1403,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: c708ffba3a0f40b498e534c36a0b1e16, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L021/Banner
     targets:
     - id: level21_supply
       title: 5 V Supply
@@ -1484,7 +1459,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: f8bef5aa235d0c54c862ca4d4861addb, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L022/Banner
     targets:
     - id: level22_supply
       title: 5 V Supply
@@ -1552,7 +1527,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 5f8a61257c5fa644da55090427b0ecfb, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L023/Banner
     targets:
     - id: level23_supply
       title: 5 V Supply
@@ -1640,7 +1615,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 269fbcb35223f9248865f22ee4775375, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L024/Banner
     targets:
     - id: level24_supply
       title: 5 V Supply
@@ -1730,7 +1705,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 76ab9d51a4e62a74ca59edfdddf98f50, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L025/Banner
     targets:
     - id: level25_supply
       title: 5 V Supply
@@ -1807,7 +1782,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 4b48503581b02294c8ef750ebf53c660, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L026/Banner
     targets:
     - id: level26_supply
       title: 5 V Bridge Supply
@@ -1896,7 +1871,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 7475e73d8b0f97d48a83f4384f7b0dc5, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L027/Banner
     targets:
     - id: level27_supply
       title: Stable 5 V Supply
@@ -1990,7 +1965,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 75390d3d0093ca24e9ddbb96f80641f5, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L028/Banner
     targets:
     - id: level28_supply
       title: 5 V Supply Available
@@ -2086,7 +2061,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 2e4bc1d5117b4e744ab6e32d6970c3a9, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L029/Banner
     targets:
     - id: level29_auto_0
       title: Correct automatic-backup circuit
@@ -2177,7 +2152,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 09947b5992b753a4791e1e6d3c25490d, type: 2}
-    thumbnail: {fileID: 21300000, guid: c81fcbb47567ecb4a8d2ae4d3fc7a223, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L030/Banner
     targets:
     - id: level30_lift_1
@@ -2253,7 +2228,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 975c0b6643a3b6b4c813b796a7e99bb5, type: 2}
-    thumbnail: {fileID: 21300000, guid: d880a616037672d4fbe1b69aded9628d, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L031/Banner
     targets:
     - id: level31_seal_in_1
@@ -2346,7 +2321,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 57457fa11c120fd408afdff705c340b3, type: 2}
-    thumbnail: {fileID: 21300000, guid: 3a564611eed53a6478dbb3e144c2168b, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L032/Banner
     targets:
     - id: level32_optical_1
@@ -2433,7 +2408,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 9922106b96e4b694a9ad30b796bfccd5, type: 2}
-    thumbnail: {fileID: 21300000, guid: 278361419e02f1b449690ebf6511ac96, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L033/Banner
     targets:
     - id: level33_jam_guard_1
@@ -2526,7 +2501,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 4f865b69073bd9b49b29a940997ac3d7, type: 2}
-    thumbnail: {fileID: 21300000, guid: c18d63adb3a4e594db736f896fb1c089, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L034/Banner
     targets:
     - id: level34_priority_power_1
@@ -2619,7 +2594,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 2b8b159b9b72ff749b829c519d0c3a84, type: 2}
-    thumbnail: {fileID: 21300000, guid: 55b59b5f0243d1043bf925725558a09c, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L035/Banner
     targets:
     - id: level35_bridge_balance_1
@@ -2706,7 +2681,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: eeca4244fa43ed040a0f72e16374040f, type: 2}
-    thumbnail: {fileID: 21300000, guid: b9b412192d1874047bb68e87b1a21550, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L036/Banner
     targets:
     - id: level36_thermal_interlock_1
@@ -2793,7 +2768,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 2dfb9aaf091eade4abcc22732c3842dd, type: 2}
-    thumbnail: {fileID: 21300000, guid: 3b227330f94afe14887f0d9805037ced, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L037/Banner
     targets:
     - id: level37_kelvin_test_1
@@ -2879,7 +2854,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: f3444e1dac3de7d4eb462ce75b1202a1, type: 2}
-    thumbnail: {fileID: 21300000, guid: af7b78f40144d8545824680be1576026, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L038/Banner
     targets:
     - id: level38_one_press_1
@@ -2966,7 +2941,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 72ec7812f539844439d8937730f7f7e5, type: 2}
-    thumbnail: {fileID: 21300000, guid: e10bceb98caa4bf449c254225da8044f, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L039/Banner
     targets:
     - id: level39_isolation_gap_1
@@ -3053,7 +3028,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: ecb86cc1bb8ab43499b7a4ea8d17e009, type: 2}
-    thumbnail: {fileID: 21300000, guid: c0306224c7d3de64fb1d82fc17c3fb6a, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L040/Banner
     targets:
     - id: level40_current_loop_1
@@ -3146,7 +3121,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: b285bddbbf8750d4d89bc1e8c6f40a35, type: 2}
-    thumbnail: {fileID: 21300000, guid: f6cea6721a9a8594fa12d49270fc67d0, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L041/Banner
     targets:
     - id: level41_analog_output_1
@@ -3233,7 +3208,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: c314cb4cb0f711947b9f141f02ffc56a, type: 2}
-    thumbnail: {fileID: 21300000, guid: e182084bf830d644f9c3a799459b0df4, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L042/Banner
     targets:
     - id: level42_sar_adc_1
@@ -3326,7 +3301,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: fcee5baf34084ab4d85590f93133b600, type: 2}
-    thumbnail: {fileID: 21300000, guid: 8a8e93b1030b31349bb78432c1a599df, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L043/Banner
     targets:
     - id: level43_position_1
@@ -3413,7 +3388,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 9d60c1c26b0395141832c27fae39942b, type: 2}
-    thumbnail: {fileID: 21300000, guid: 22adfd7ebcfc6f1428afe6e1e9f76174, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L044/Banner
     targets:
     - id: level44_encoder_1
@@ -3500,7 +3475,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: da1609677dc02254ba7d1ac6be76dc83, type: 2}
-    thumbnail: {fileID: 21300000, guid: 337fb9807f404ab4f897dfe60648b32b, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L045/Banner
     targets:
     - id: level45_governor_1
@@ -3593,7 +3568,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 7eaf11df340b937459c62fe48de56f58, type: 2}
-    thumbnail: {fileID: 21300000, guid: dace0f8db2a966a4aa7f009958a218de, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L046/Banner
     targets:
     - id: level46_sync_1
@@ -3686,7 +3661,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 1523d40e4d40e8e4694e10c9e9146f03, type: 2}
-    thumbnail: {fileID: 21300000, guid: bb5a20280f5679e499800210bffc58bc, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L047/Banner
     targets:
     - id: level47_tension_1
@@ -3779,7 +3754,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 128d31854a27b4540bc64eb438c535d3, type: 2}
-    thumbnail: {fileID: 21300000, guid: 745174629f14e8340965e1c634629c46, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L048/Banner
     targets:
     - id: level48_registration_1
@@ -3872,7 +3847,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: ad595eae9db157842a964ba0ee7019f9, type: 2}
-    thumbnail: {fileID: 21300000, guid: dbe4ccc7268bc134080fb6f3355ee417, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L049/Banner
     targets:
     - id: level49_registration_1
@@ -3965,7 +3940,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: dc4c7a6ca9259364ba505752e5391784, type: 2}
-    thumbnail: {fileID: 21300000, guid: a400a16030be501428cfbace9c415c18, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L050/Banner
     targets:
     - id: level50_registration_1
@@ -4058,7 +4033,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: bd4bae731b41820448a3dfc3b26fbfd2, type: 2}
-    thumbnail: {fileID: 21300000, guid: 69f4d133b18ae874693fe30b99595eda, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L051/Banner
     targets:
     - id: level51_registration_1
@@ -4151,7 +4126,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: a7cc4dc7515cde745bae0a1ca0d06174, type: 2}
-    thumbnail: {fileID: 21300000, guid: 35a02b9c0354dfd4e9c447540b661843, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L052/Banner
     targets:
     - id: level52_registration_1
@@ -4244,7 +4219,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 4a5826b972652d145ae9c856ee720b7d, type: 2}
-    thumbnail: {fileID: 21300000, guid: 9ee2fe5d905c5c64b8261a9f3305220c, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L053/Banner
     targets:
     - id: level53_registration_1
@@ -4337,7 +4312,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: d1ddd3304b7aa4447b0a8941f83a3283, type: 2}
-    thumbnail: {fileID: 21300000, guid: 118c3aca4b88155409166868d074f044, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L054/Banner
     targets:
     - id: level54_critical_1
@@ -4430,7 +4405,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: d7bbcb2d3f576a143bc53d3b210d8865, type: 2}
-    thumbnail: {fileID: 21300000, guid: 2c222aa316127af4aa81ee5f3bde18d3, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L055/Banner
     targets:
     - id: level55_float_1
@@ -4523,7 +4498,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: b52eba1790b68d74b83454414e44a9ae, type: 2}
-    thumbnail: {fileID: 21300000, guid: 844a6f5e96a06f54f8ebc1cd6078bf19, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L056/Banner
     targets:
     - id: level56_harvest_1
@@ -4616,7 +4591,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: d9ab06d7e7079db41a99522427747bd6, type: 2}
-    thumbnail: {fileID: 21300000, guid: 77c44a8ce0ab2844784958a810972897, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L057/Banner
     targets:
     - id: level57_grid_1
@@ -4709,7 +4684,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 945983c444f04f040a4802b6ebb7e2b6, type: 2}
-    thumbnail: {fileID: 21300000, guid: f7abd2e47050f2648a51a993b633b1ed, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L058/Banner
     targets:
     - id: level58_protection_1
@@ -4802,7 +4777,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: b018efba58af0584f836bbab44311007, type: 2}
-    thumbnail: {fileID: 21300000, guid: 39909cf4829d77c4aa00cce8e9079b33, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L059/Banner
     targets:
     - id: level59_blackstart_1
@@ -4895,7 +4870,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 6900901401a50da4ca3f549f454c1c29, type: 2}
-    thumbnail: {fileID: 21300000, guid: 55a0c243750f0bc4887d89e758585266, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L060/Banner
     targets:
     - id: level60_resilience_1
@@ -4988,7 +4963,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 628f6083c8520e24c855f170a37e3ede, type: 2}
-    thumbnail: {fileID: 21300000, guid: 6b3abadcef9f5a94e9758dedcfb7c3e5, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L061/Banner
     targets:
     - id: level61_quality_1
@@ -5081,7 +5056,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: e64caaed901e8e843a1105c27601b6f6, type: 2}
-    thumbnail: {fileID: 21300000, guid: 46d611e703d990e46a423f35a3835772, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L062/Banner
     targets:
     - id: level62_voltage_1
@@ -5174,7 +5149,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 66e8bd843466e2b4eafc69c6580947db, type: 2}
-    thumbnail: {fileID: 21300000, guid: 83149c526e8b0034588a1c9ded520ce5, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L063/Banner
     targets:
     - id: level63_frequency_1
@@ -5267,7 +5242,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 325537b99202c6348bb9b548bac63d12, type: 2}
-    thumbnail: {fileID: 21300000, guid: 9449551d0ca1a1e4da5016b0e94b1861, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L064/Banner
     targets:
     - id: level64_stability_1
@@ -5360,7 +5335,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: d3d9523db20885a4492902db25daa0b7, type: 2}
-    thumbnail: {fileID: 21300000, guid: 7b5eede15268c9647b6d450112baa7c7, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L065/Banner
     targets:
     - id: level65_factory_1
@@ -5453,7 +5428,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 00f2a77c110cbc541962c95f5c16b119, type: 2}
-    thumbnail: {fileID: 21300000, guid: 4bca3ab82f2783741bf30bf300348726, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L066/Banner
     targets:
     - id: level66_maintenance_1
@@ -5546,7 +5521,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 8594858fb531fbd4eb7c6a449f4d0f4c, type: 2}
-    thumbnail: {fileID: 21300000, guid: 12bc12d8cbbef694c9805a700174c395, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L067/Banner
     targets:
     - id: level67_flow_1
@@ -5639,7 +5614,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: abe81d91e190892448d21a5b728d1d9b, type: 2}
-    thumbnail: {fileID: 21300000, guid: 85603da551394cc4c97a85ebb6e1b4c8, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L068/Banner
     targets:
     - id: level68_heat_1
@@ -5732,7 +5707,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 5c3430d0888869d4db97765c8c03d572, type: 2}
-    thumbnail: {fileID: 21300000, guid: 095ff4a8b8c548e4c898916f186efecc, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L069/Banner
     targets:
     - id: level69_cold_1
@@ -5825,7 +5800,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 3bea6800f9e91aa4b9bc84fc7a40fb36, type: 2}
-    thumbnail: {fileID: 21300000, guid: e2ab2bab408822348a147c99e02277da, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L070/Banner
     targets:
     - id: level70_air_1
@@ -5918,7 +5893,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 26dfcfc6ba4d1874598e6b9929ef6c20, type: 2}
-    thumbnail: {fileID: 21300000, guid: f09a53b5255504741b2f6875ba233ff7, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L071/Banner
     targets:
     - id: level71_etch_1
@@ -6011,7 +5986,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 55b4f5e53102ef445b64a1c95ffbb652, type: 2}
-    thumbnail: {fileID: 21300000, guid: a68b4643e3f1cc44ca39dd0a16b1595e, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L072/Banner
     targets:
     - id: level72_ald_1
@@ -6104,7 +6079,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 559de799ab9294740b6e8ecaae16f379, type: 2}
-    thumbnail: {fileID: 21300000, guid: 3ea92245f62c2e245ae4e6dab1737251, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L073/Banner
     targets:
     - id: level73_cmp_1
@@ -6197,7 +6172,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: e0869384094f0034987440db09878b36, type: 2}
-    thumbnail: {fileID: 21300000, guid: dcb37df73f4a1964e88c49175a31b8d3, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L074/Banner
     targets:
     - id: level74_litho_1
@@ -6290,7 +6265,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 3aeb61c374e260c478ebd9779b92f4c0, type: 2}
-    thumbnail: {fileID: 21300000, guid: c6e4b0aac8926124192a898ad792d559, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L075/Banner
     targets:
     - id: level75_implant_1
@@ -6383,7 +6358,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 811aa2c81ae7cda42b72a4db1c0750c8, type: 2}
-    thumbnail: {fileID: 21300000, guid: 57a61ab06c8ed314293f6178f683f1b6, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L076/Banner
     targets:
     - id: level76_plate_1
@@ -6476,7 +6451,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: a3388c7c00392aa46821dfd1e73ae010, type: 2}
-    thumbnail: {fileID: 21300000, guid: d4aac3cf4e3339c42bda0876b5a4630b, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L077/Banner
     targets:
     - id: level77_finish_1
@@ -6569,7 +6544,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 2dd169ffd9bb3564bb983813ff0bc609, type: 2}
-    thumbnail: {fileID: 21300000, guid: 970023ea2cb354f4a9e426d135cf391c, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L078/Banner
     targets:
     - id: level78_seal_1
@@ -6661,7 +6636,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 9ed28121559fa47439c94c96dab22c7c, type: 2}
-    thumbnail: {fileID: 21300000, guid: 1486a7b33effd894bbaf1d3180b231b9, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L079/Banner
     targets:
     - id: level79_bond_1
@@ -6754,7 +6729,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: f1cfb9e37cadd5d4cb8799db67eef68a, type: 2}
-    thumbnail: {fileID: 21300000, guid: 45d98bcc232cf7c4090b3a43d590fade, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L080/Banner
     targets:
     - id: level80_photon_1
@@ -6847,7 +6822,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 5f779ed355438a24bbbb1662c222b77b, type: 2}
-    thumbnail: {fileID: 21300000, guid: 66fb352fc2467b3489749a75ddf5746e, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L081/Banner
     targets:
     - id: level81_mission_1
@@ -6940,7 +6915,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: f6967d51addec6d478ca18e49ccfe5e0, type: 2}
-    thumbnail: {fileID: 21300000, guid: e274b638be5ac9c43a4c24d2a9ad3c2b, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L082/Banner
     targets:
     - id: level82_emc_1
@@ -7033,7 +7008,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: edf46db67c52ada4790963261afa19ce, type: 2}
-    thumbnail: {fileID: 21300000, guid: 8f97b6b9ec05c79429edcfba84a768ca, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L083/Banner
     targets:
     - id: level83_eps_1
@@ -7126,7 +7101,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: e5100b6dc7c325d499a370e2e045c9b0, type: 2}
-    thumbnail: {fileID: 21300000, guid: f83add74e3b2da44f9325279ff00afd5, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L084/Banner
     targets:
     - id: level84_adcs_1
@@ -7219,7 +7194,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: efc66fa015d56e8498cd491de835632e, type: 2}
-    thumbnail: {fileID: 21300000, guid: 0bbecd910826a414d86c89b252072795, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L085/Banner
     targets:
     - id: level85_docking_1
@@ -7312,7 +7287,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 704c2e1ded2949548aca442c8fa1e6b3, type: 2}
-    thumbnail: {fileID: 21300000, guid: f8920e8169f23194797a7df0917f678a, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L086/Banner
     targets:
     - id: level86_forge_1
@@ -7405,7 +7380,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: df7f9dcba1ae1284d8f72026efcb0da4, type: 2}
-    thumbnail: {fileID: 21300000, guid: dd6b5a37c4dd13044a2d0975d170b276, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L087/Banner
     targets:
     - id: level87_gravity_1
@@ -7498,7 +7473,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: e6a53871ace020b41b8c47e9aa709db1, type: 2}
-    thumbnail: {fileID: 21300000, guid: 9862c2f7d4559814db935f50c7d64e24, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L088/Banner
     targets:
     - id: level88_atmosphere_1
@@ -7592,7 +7567,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 24a02a41df111904f845a2e9ebef8f29, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L089/Banner
     targets:
     - id: level89_helios_1
       title: Build the Helios Radiation Defense Network
@@ -7685,7 +7660,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 96396fce98e8eec4cb05ff5db441e4a3, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L090/Banner
     targets:
     - id: level90_propulsion_1
       title: Build the Deep-Space Propulsion Network
@@ -7778,7 +7753,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 528965078102fae4eb9302cbd485a488, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L091/Banner
     targets:
     - id: level91_navigation_1
       title: Build the Cosmic Navigation Network
@@ -7871,7 +7846,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 2e9f7595f2d17224da05067ab067907c, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L092/Banner
     targets:
     - id: level92_sampling_1
       title: Build the Asteroid Exploration Network
@@ -7964,7 +7939,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 0f7732819f547ee42b4c290f05482605, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L093/Banner
     targets:
     - id: level93_analysis_1
       title: Build the Elemental Analysis Network
@@ -8056,7 +8031,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 3c9438fd0c0990f4a99307ba29824965, type: 2}
-    thumbnail: {fileID: 21300000, guid: 68fdfaa36353d2b4f94ac8ba294188e8, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L094/Banner
     targets:
     - id: level94_pcb_1
@@ -8149,7 +8124,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: a3ecafe8c24521a4c8ef07ef476452be, type: 2}
-    thumbnail: {fileID: 21300000, guid: 454f2c9dff720cd4796abacd9f85de1e, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L095/Banner
     targets:
     - id: level95_pcb_1
@@ -8242,7 +8217,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: ff02c71ea8e183c49b8a1278a0bbb533, type: 2}
-    thumbnail: {fileID: 21300000, guid: 2fd6c8ca2b7e53d46a5cb69716a11fc3, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L096/Banner
     targets:
     - id: level103_pcb_1
@@ -8335,7 +8310,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: db0ec62e70f70694898a0b24ecfef7bf, type: 2}
-    thumbnail: {fileID: 21300000, guid: 02ffc04085ecd7c40bc760ae4eb3d0c7, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L097/Banner
     targets:
     - id: level104_pcb_1
@@ -8428,7 +8403,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 7dcd8c31ebe8f1a4fb5e817f624f4164, type: 2}
-    thumbnail: {fileID: 21300000, guid: b28f289e4ab57f44b92dd1586be4b166, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L098/Banner
     targets:
     - id: l98_1
@@ -8520,7 +8495,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 4a9a5688f1655f949b2f4addba8e25ae, type: 2}
-    thumbnail: {fileID: 21300000, guid: cee028dabc4698e41960423c4a0c6031, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L099/Banner
     targets:
     - id: l99_1
@@ -8611,7 +8586,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: ff6f94874f846014a8e9e5b3cadb3e39, type: 2}
-    thumbnail: {fileID: 21300000, guid: 99b15883aa0a62844a6cc170ace1ba06, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L100/Banner
     targets:
     - id: l100_1
@@ -8704,7 +8679,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: dde7d5b1a626f384e8b77f604b87789d, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L101/Banner
     targets:
     - id: l101_1
       title: Assemble 76 components
@@ -8796,7 +8771,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 61cea281bd25f0148896f259f382e370, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L102/Banner
     targets:
     - id: l102_1
       title: Assemble 82 components
@@ -8888,7 +8863,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 70fe1ac9f51d38e43af163b7c8302d72, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L103/Banner
     targets:
     - id: l103_1
       title: Assemble 88 components
@@ -8980,7 +8955,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 3c52c26f512ac9b43bd41cefb2e17715, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L104/Banner
     targets:
     - id: l104_1
       title: Assemble 94 components
@@ -9071,7 +9046,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 75dde37b447f95545bf2352d4524a98c, type: 2}
-    thumbnail: {fileID: 21300000, guid: bb4dbe8b0a136764798fd8bb48c9eb77, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L105/Banner
     targets:
     - id: l104_1
@@ -9163,7 +9138,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: cfdb5f91bd7291a4eb2400eff61e2f8d, type: 2}
-    thumbnail: {fileID: 21300000, guid: 685529c6462692d438706ef56fe23b89, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L106/Banner
     targets:
     - id: l106_1
@@ -9252,7 +9227,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 75e56890ede9639498cf2c0ca9781cde, type: 2}
-    thumbnail: {fileID: 21300000, guid: ef37989ba042dd242af11cd3d133d5ea, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L107/Banner
     targets:
     - id: l107_1
@@ -9339,7 +9314,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: f63e12c0570598041ad8ef899fe6f09e, type: 2}
-    thumbnail: {fileID: 21300000, guid: 7991c6002a3cb5b4983ddd0c67e43f26, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L108/Banner
     targets:
     - id: l108_1
@@ -9427,7 +9402,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 2a3cad7bfb42692418056ba154d0468b, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L109/Banner
     targets:
     - id: l104_1
       title: Assemble 124 components and cooling
@@ -9517,7 +9492,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: e617119a501acfe4db6d0cbab1dea716, type: 2}
-    thumbnail: {fileID: 21300000, guid: a240d91add7ee5c49b60f99ecc8b0212, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L110/Banner
     targets:
     - id: l110_1
@@ -9605,7 +9580,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: c09e0218e27e2b94fac0a1ec3ea6ab40, type: 2}
-    thumbnail: {fileID: 21300000, guid: c2ad3d40c7a43b84197c8d236c2efe43, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L111/Banner
     targets:
     - id: l104_1
@@ -9696,7 +9671,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 0ce967f9544045f4aa052c4655e30c74, type: 2}
-    thumbnail: {fileID: 21300000, guid: 51e03c9292b592d45afeaf8e970550da, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L112/Banner
     targets:
     - id: l104_1
@@ -9773,24 +9748,97 @@ MonoBehaviour:
       minimumPower: 0
   - number: 113
     chapter: 11
-    requiredTargets: 0
+    requiredTargets: 6
     rawCompletionMode: 0
     key: PS-L113
-    guid: 
-    legacyId: 
-    title: Content unavailable
-    description: 
-    sourcePath: 
-    issue: No source definition discovered
-    defaultUnlocked: 0
-    autoUnlock: 0
+    guid: 77137942c85fe4943a481d57d4797485
+    legacyId: level_113
+    title: The Redundancy Citadel
+    description: Assemble the RDX-21, qualify independent power and ECC, repair three
+      faults and prove the W233 interlock.
+    sourcePath: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Level_113_Layout/Level_113.asset
+    issue: 
+    defaultUnlocked: 1
+    autoUnlock: 1
     autoAdvance: 0
-    unlockNext: 0
-    blocked: 1
-    definition: {fileID: 0}
+    unlockNext: 1
+    blocked: 0
+    definition: {fileID: 11400000, guid: 77137942c85fe4943a481d57d4797485, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
-    targets: []
+    bannerResourcePath: SparkAAAVisuals/PS-L113/Banner
+    targets:
+    - id: l113_1
+      title: Assemble 166 RDX-21 stations
+      description: Fit and secure each original footprint, inspecting the critical
+        packages and jumper station.
+      componentId: L113_Proof_1
+      terminalId: 
+      positiveId: 
+      negativeId: 
+      rawType: 2
+      minimumVoltage: 0
+      minimumCurrent: 0
+      minimumPower: 0
+    - id: l113_2
+      title: Verify the 18-layer training network
+      description: Build 232 copper connections and 76 vias. Verify continuity in
+        eight independent test domains.
+      componentId: L113_Proof_2
+      terminalId: 
+      positiveId: 
+      negativeId: 
+      rawType: 2
+      minimumVoltage: 0
+      minimumCurrent: 0
+      minimumPower: 0
+    - id: l113_3
+      title: Commission redundant power
+      description: Measure both 12 V inputs, check reverse isolation and confirm
+        protected 5 V and 3.3 V rails.
+      componentId: L113_Proof_3
+      terminalId: 
+      positiveId: 
+      negativeId: 
+      rawType: 2
+      minimumVoltage: 0
+      minimumCurrent: 0
+      minimumPower: 0
+    - id: l113_4
+      title: Qualify failover, ECC and timing
+      description: Time reserve transfer under load, classify single- and double-bit
+        ECC errors, and audit both clocks and the watchdog.
+      componentId: L113_Proof_4
+      terminalId: 
+      positiveId: 
+      negativeId: 
+      rawType: 2
+      minimumVoltage: 0
+      minimumCurrent: 0
+      minimumPower: 0
+    - id: l113_5
+      title: Diagnose and repair three faults
+      description: Localize and repair the primary OR-ing contact, the ECC via and
+        the clock reference. Reacquire the affected evidence.
+      componentId: L113_Proof_5
+      terminalId: 
+      positiveId: 
+      negativeId: 
+      rawType: 2
+      minimumVoltage: 0
+      minimumCurrent: 0
+      minimumPower: 0
+    - id: l113_6
+      title: Qualify the W233 safety interlock
+      description: Open W233 under supervision, confirm protected-load inhibition
+        with diagnostics powered, reconnect, requalify, explicitly reset and finish.
+      componentId: L113_Proof_6
+      terminalId: 
+      positiveId: 
+      negativeId: 
+      rawType: 2
+      minimumVoltage: 0
+      minimumCurrent: 0
+      minimumPower: 0
   - number: 114
     chapter: 11
     requiredTargets: 6
@@ -9809,7 +9857,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 83ccb5876f93d334090d45721ed907dc, type: 2}
-    thumbnail: {fileID: 21300000, guid: 619cba402d16cc7459ca90a431c095d5, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L114/Banner
     targets:
     - id: l114_1
@@ -9902,7 +9950,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 1554b728882bd7e48b06ca30cf743ef7, type: 2}
-    thumbnail: {fileID: 21300000, guid: 1ab52b2ce937de1488c450c91456d8b8, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L115/Banner
     targets:
     - id: l115_1
@@ -9993,7 +10041,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: a13125a99f175d3499f3c1f84ceeaa0a, type: 2}
-    thumbnail: {fileID: 21300000, guid: e1bf086de0ae3464bb66d540f7c1b544, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L116/Banner
     targets:
     - id: l116_1
@@ -10084,7 +10132,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: c80f1ccc190affa47a3abf18dc787c6e, type: 2}
-    thumbnail: {fileID: 21300000, guid: 5479011e5c5d804458162dde5969afba, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L117/Banner
     targets:
     - id: l117_1
@@ -10176,7 +10224,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 12f7d37e7887aa440a1d0f64bba05c89, type: 2}
-    thumbnail: {fileID: 21300000, guid: 740ff387df5f1eb4599821a406cd7056, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L118/Banner
     targets:
     - id: l118_1
@@ -10269,7 +10317,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 4005d9e901947204f81dd825c4e1dc97, type: 2}
-    thumbnail: {fileID: 21300000, guid: b0d00f41bed5fa7449f67d75a5f4d899, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L119/Banner
     targets:
     - id: l119_1
@@ -10363,7 +10411,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 72056df69ce9ce04dbdef1b33a48acc0, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L120/Banner
     targets:
     - id: l120_1
       title: Assemble 264 robotics footprints
@@ -10455,7 +10503,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: e33f1c7040a78c74aa724a95900ecd18, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L121/Banner
     targets:
     - id: l121_1
       title: Assemble 280 perception footprints
@@ -10547,7 +10595,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 6f47b492dac627941b20a92a9378f716, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L122/Banner
     targets:
     - id: l122_1
       title: Assemble 296 autonomy footprints
@@ -10639,7 +10687,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: b0957af6d4822f54f8cb9268a9c4708c, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L123/Banner
     targets:
     - id: l123_1
       title: Assemble 312 avionics footprints
@@ -10731,7 +10779,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 8eeffbd958a015d47806aacc5a41476c, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L124/Banner
     targets:
     - id: l124_1
       title: Assemble 328 orbital avionics footprints
@@ -10822,7 +10870,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: 560dc279cb2ca1546b14885a0099de88, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L125/Banner
     targets:
     - id: l125_1
       title: Assemble 344 deep-space communications footprints
@@ -10914,7 +10962,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: b213517b77191254994ddc168785d3be, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L126/Banner
     targets:
     - id: l126_1
       title: Assemble 360 orbital power footprints
@@ -11005,7 +11053,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: d6881b3ddf9701047a1cbb032103d9f1, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L127/Banner
     targets:
     - id: l127_1
       title: Assemble 376 thermal-control footprints
@@ -11096,7 +11144,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 28b80c5216033d44d9014da7b58a88eb, type: 2}
-    thumbnail: {fileID: 21300000, guid: d8a14673bc76503439882d27de29fbb8, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L128/Banner
     targets:
     - id: l128_1
@@ -11189,7 +11237,7 @@ MonoBehaviour:
     unlockNext: 1
     blocked: 0
     definition: {fileID: 11400000, guid: 89d106ff06959ad4d9efe4b7259b57f7, type: 2}
-    thumbnail: {fileID: 21300000, guid: b27a9a08b74e6354aaae054b5e5a29d2, type: 3}
+    thumbnail: {fileID: 0}
     bannerResourcePath: SparkAAAVisuals/PS-L129/Banner
     targets:
     - id: l129_1
@@ -11283,7 +11331,7 @@ MonoBehaviour:
     blocked: 0
     definition: {fileID: 11400000, guid: f62763110b9c3694491e2b1993207f64, type: 2}
     thumbnail: {fileID: 0}
-    bannerResourcePath: 
+    bannerResourcePath: SparkAAAVisuals/PS-L130/Banner
     targets:
     - id: l130_1
       title: Complete intake and service inventory
@@ -11413,4 +11461,4 @@ MonoBehaviour:
     first: 131
     last: 2147483647
     title: Future Missions / Review
-  scannedUtc: 2026-11-23T17:52:26.7855343Z
+  scannedUtc: 2026-12-15T21:42:46.7782782Z

@@ -1,12 +1,10 @@
 using UnityEngine;
 using ProjectSpark.ScreenRaySafety;
-#if UNITY_ANDROID && !UNITY_EDITOR
 using System.Collections.Generic;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.UI;
-#endif
 
 namespace ProjectSpark.Gameplay
 {
@@ -43,34 +41,6 @@ namespace ProjectSpark.Gameplay
         {
             Sample();
             return startedOverUi || pointerHitsUi;
-        }
-
-        internal static bool KeyDown(KeyCode key) => key == KeyCode.Mouse0
-            ? Pressed : ResolveKey(key)?.wasPressedThisFrame == true;
-        internal static bool KeyHeld(KeyCode key) => ResolveKey(key)?.isPressed == true;
-        internal static float ScrollY => 0f;
-
-        private static KeyControl ResolveKey(KeyCode code)
-        {
-            Key key = code switch
-            {
-                KeyCode.Escape => Key.Escape,
-                KeyCode.I => Key.I,
-                KeyCode.Z => Key.Z,
-                KeyCode.Y => Key.Y,
-                KeyCode.G => Key.G,
-                KeyCode.V => Key.V,
-                KeyCode.Delete => Key.Delete,
-                KeyCode.Backspace => Key.Backspace,
-                KeyCode.LeftControl => Key.LeftCtrl,
-                KeyCode.RightControl => Key.RightCtrl,
-                KeyCode.LeftAlt => Key.LeftAlt,
-                KeyCode.RightAlt => Key.RightAlt,
-                KeyCode.LeftShift => Key.LeftShift,
-                KeyCode.RightShift => Key.RightShift,
-                _ => Key.None
-            };
-            return key == Key.None || Keyboard.current == null ? null : Keyboard.current[key];
         }
 
         internal static bool TryGetCameraPair(out int firstId, out int secondId, out Vector2 a, out Vector2 b)
@@ -204,32 +174,67 @@ namespace ProjectSpark.Gameplay
         private static bool IsTouchWithinDisplay(Vector2 point) => SparkSafeScreenRay.IsFinite(point) &&
             point.x >= 0f && point.y >= 0f && point.x < Screen.width && point.y < Screen.height;
 #else
-        internal static Vector3 Position => Input.mousePosition;
-        internal static bool IsOverUI() => UnityEngine.EventSystems.EventSystem.current &&
-            UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
-
+        private static Pointer Device => Pointer.current;
+        internal static Vector3 Position => TryGetPosition(out var position) ? position : Vector2.zero;
         internal static bool TryGetPosition(out Vector2 point)
         {
-            point = default;
-#if ENABLE_LEGACY_INPUT_MANAGER
-            point = Input.mousePosition;
-#elif ENABLE_INPUT_SYSTEM
-            var mouse = UnityEngine.InputSystem.Mouse.current;
-            if (mouse == null) return false;
-            point = mouse.position.ReadValue();
-#else
-            return false;
-#endif
-            return SparkSafeScreenRay.IsFinite(point);
+            var device = Device;
+            point = device != null ? device.position.ReadValue() : default;
+            return device != null && SparkSafeScreenRay.IsFinite(point);
         }
-        internal static bool Pressed => Input.GetMouseButtonDown(0);
-        internal static bool Held => Input.GetMouseButton(0);
-        internal static bool Released => Input.GetMouseButtonUp(0);
+        internal static bool IsOverUI() => EventSystem.current &&
+            EventSystem.current.IsPointerOverGameObject(Device?.deviceId ?? -1);
+        internal static bool Pressed => Device?.press.wasPressedThisFrame == true;
+        internal static bool Held => Device?.press.isPressed == true;
+        internal static bool Released => Device?.press.wasReleasedThisFrame == true;
         internal static bool Cancelled => false;
-        internal static bool SecondaryPressed => Input.GetMouseButtonDown(1);
-        internal static bool KeyDown(KeyCode key) => Input.GetKeyDown(key);
-        internal static bool KeyHeld(KeyCode key) => Input.GetKey(key);
-        internal static float ScrollY => Input.mouseScrollDelta.y;
+        internal static bool SecondaryPressed => Mouse.current?.rightButton.wasPressedThisFrame == true;
 #endif
+        internal static float ScrollY => (Mouse.current?.scroll.ReadValue().y ?? 0f) / 120f;
+        internal static bool BackPressed => KeyDown(KeyCode.Escape) ||
+            Gamepad.current?.buttonEast.wasPressedThisFrame == true;
+        internal static bool KeyDown(KeyCode key) => key == KeyCode.Mouse0
+            ? Pressed : ResolveKey(key)?.wasPressedThisFrame == true;
+        internal static bool KeyHeld(KeyCode key) => key == KeyCode.Mouse0
+            ? Held : ResolveKey(key)?.isPressed == true;
+        internal static bool KeyUp(KeyCode key) => key == KeyCode.Mouse0
+            ? Released : ResolveKey(key)?.wasReleasedThisFrame == true;
+
+        private static ButtonControl ResolveKey(KeyCode code)
+        {
+            if (code == KeyCode.Mouse1) return Mouse.current?.rightButton;
+            if (code == KeyCode.Mouse2) return Mouse.current?.middleButton;
+            var keyboard = Keyboard.current;
+            if (keyboard == null) return null;
+            int value = (int)code;
+            if (value >= (int)KeyCode.A && value <= (int)KeyCode.Z)
+                return keyboard[Key.A + (value - (int)KeyCode.A)];
+            if (value >= (int)KeyCode.F1 && value <= (int)KeyCode.F12)
+                return keyboard[Key.F1 + (value - (int)KeyCode.F1)];
+            if (value >= (int)KeyCode.Alpha1 && value <= (int)KeyCode.Alpha9)
+                return keyboard[Key.Digit1 + (value - (int)KeyCode.Alpha1)];
+            Key key = code switch
+            {
+                KeyCode.Escape => Key.Escape,
+                KeyCode.Alpha0 => Key.Digit0,
+                KeyCode.Return => Key.Enter,
+                KeyCode.KeypadEnter => Key.NumpadEnter,
+                KeyCode.Space => Key.Space,
+                KeyCode.UpArrow => Key.UpArrow,
+                KeyCode.DownArrow => Key.DownArrow,
+                KeyCode.LeftArrow => Key.LeftArrow,
+                KeyCode.RightArrow => Key.RightArrow,
+                KeyCode.Delete => Key.Delete,
+                KeyCode.Backspace => Key.Backspace,
+                KeyCode.LeftControl => Key.LeftCtrl,
+                KeyCode.RightControl => Key.RightCtrl,
+                KeyCode.LeftAlt => Key.LeftAlt,
+                KeyCode.RightAlt => Key.RightAlt,
+                KeyCode.LeftShift => Key.LeftShift,
+                KeyCode.RightShift => Key.RightShift,
+                _ => Key.None
+            };
+            return key == Key.None ? null : keyboard[key];
+        }
     }
 }
