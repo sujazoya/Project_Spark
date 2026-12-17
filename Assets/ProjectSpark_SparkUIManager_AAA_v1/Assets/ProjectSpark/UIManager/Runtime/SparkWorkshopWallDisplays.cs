@@ -229,7 +229,11 @@ namespace ProjectSpark.UIManagement
         private void RefreshControls()
         {
             bool focused = cameraRig.ActiveWallDisplay;
-            if (focused) EnsureZoomControls();
+            if (focused)
+            {
+                ProjectSpark.SparkV5.Pro.SparkEngineeringControlPanel.CollapseForMonitor();
+                EnsureZoomControls();
+            }
             if (zoomControls) zoomControls.gameObject.SetActive(focused);
             masterButton.image.color = ButtonColor(cameraRig.ActiveWallDisplay == left.transform);
             monitorButton.image.color = ButtonColor(cameraRig.ActiveWallDisplay == right.transform);
@@ -277,7 +281,11 @@ namespace ProjectSpark.UIManagement
             zoomControls.sizeDelta = new Vector2(720f, 64f);
             AddZoomButton("ZOOM -", -290f, () => cameraRig.ZoomWallStep(-1f));
             AddZoomButton("ZOOM +", -145f, () => cameraRig.ZoomWallStep(1f));
-            AddZoomButton("FIT", 0f, () => cameraRig.FitWallMonitor());
+            AddZoomButton("FIT", 0f, () =>
+            {
+                ProjectSpark.SparkV5.Pro.SparkEngineeringControlPanel.CollapseForMonitor();
+                cameraRig.FitWallMonitor();
+            });
             AddZoomButton("RESET", 145f, () => cameraRig.ResetWallZoom());
             var pad = AddZoomButton("DRAG PAN", 290f, null);
             var trigger = pad.gameObject.AddComponent<UnityEngine.EventSystems.EventTrigger>();

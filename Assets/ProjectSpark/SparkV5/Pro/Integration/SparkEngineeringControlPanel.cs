@@ -24,7 +24,13 @@ namespace ProjectSpark.SparkV5.Pro
         private Button manualButton;
         private Button assistedButton;
         private Button autoButton;
-        private Button hideButton;
+        private TMP_Text toggleCaption;
+        private Canvas overlayCanvas;
+        private float lastScaleFactor;
+        private static event Action MonitorCollapseRequested;
+
+        public static void CollapseForMonitor() => MonitorCollapseRequested?.Invoke();
+        private void CollapseForInspection() => SetExpanded(false);
         private RectTransform screenArea;
         private RectTransform workspaceTab, workspacePanel;
         private Rect lastSafeArea;
@@ -42,6 +48,8 @@ namespace ProjectSpark.SparkV5.Pro
             if (expanded == value) return;
             expanded = value;
             if (panelObject) panelObject.SetActive(value);
+            UpdateToggleCaption();
+            if (value) Refresh();
             VisibilityChanged?.Invoke(value);
         }
 
@@ -54,16 +62,40 @@ namespace ProjectSpark.SparkV5.Pro
             SetExpanded(!enabled && expandedBeforeBoard);
         }
 
+        private void UpdateToggleCaption()
+        {
+            if (toggleCaption && toggleCaption.text != "AD") toggleCaption.text = "AD";
+        }
+
         private void ApplyWorkspacePosition()
         {
-            if (workspaceTab) workspaceTab.anchoredPosition = new Vector2(16, boardWorkspace ? -60 : -125);
-            if (workspacePanel) workspacePanel.anchoredPosition = new Vector2(16, boardWorkspace ? -102 : -167);
+            // All sizing is in safe-area canvas units, not physical pixels.
+            float scaleFactor = overlayCanvas ? Mathf.Max(.01f, overlayCanvas.scaleFactor) : 1f;
+            Rect safe = Screen.safeArea;
+            float width = safe.width / scaleFactor;
+            float height = safe.height / scaleFactor;
+            if (width <= 0 || height <= 0) return;
+            float top = boardWorkspace ? 60f : 125f;
+            // Avoid an off-screen drawer on short or narrow displays.
+            top = Mathf.Min(top, Mathf.Max(0f, height - 70f));
+            float fit = Mathf.Clamp01(Mathf.Min((width - 32f) / 404f, (height - top - 12f) / 505f));
+            fit = Mathf.Max(.01f, fit);
+            if (workspaceTab)
+            {
+                workspaceTab.anchoredPosition = new Vector2(16f, -top);
+                workspaceTab.localScale = new Vector3(fit, fit, 1f);
+            }
+            if (workspacePanel)
+            {
+                workspacePanel.anchoredPosition = new Vector2(16f, -top - 50f * fit);
+                workspacePanel.localScale = new Vector3(fit, fit, 1f);
+            }
         }
 
         private void Awake()
         {
             hub = GetComponent<SparkEngineeringControlHub>();
-            expanded = visibleAtStart;
+            expanded = visibleAtStart && !Application.isMobilePlatform;
         }
 
         private void OnEnable()
@@ -71,6 +103,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (!hub) hub = GetComponent<SparkEngineeringControlHub>();
             if (hub) hub.StateChanged += Refresh;
             Canvas.preWillRenderCanvases += ApplySafeArea;
+            MonitorCollapseRequested += CollapseForInspection;
         }
 
         private void Start()
@@ -83,6 +116,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             if (hub) hub.StateChanged -= Refresh;
             Canvas.preWillRenderCanvases -= ApplySafeArea;
+            MonitorCollapseRequested -= CollapseForInspection;
         }
 
         private void OnDestroy()
@@ -151,6 +185,7 @@ namespace ProjectSpark.SparkV5.Pro
             canvasObject = new GameObject("SparkEngineeringV14_Overlay", typeof(RectTransform),
                 typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             var canvas = canvasObject.GetComponent<Canvas>();
+            overlayCanvas = canvas;
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 145;
             var scaler = canvasObject.GetComponent<CanvasScaler>();
@@ -169,15 +204,16 @@ namespace ProjectSpark.SparkV5.Pro
 
             GameObject toggle = UI("SparkEngineering_Toggle");
             workspaceTab = Rect(toggle, screenArea, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1),
-                new Vector2(16, -125), new Vector2(178, 36));
+                new Vector2(16, -125), new Vector2(72, 44));
             Image toggleImage = toggle.AddComponent<Image>();
             toggleImage.color = new Color(.07f, .25f, .32f, .97f);
             Button tb = toggle.AddComponent<Button>();
             tb.targetGraphic = toggleImage;
             tb.onClick.AddListener(() => SetExpanded(!expanded));
-            var label = Label(toggle.transform, "Label", "SPARK AI  •  MODES", 15f,
-                new Vector2(8, -7), new Vector2(164, 25), textColor, FontStyles.Bold);
-            label.alignment = TextAlignmentOptions.Center;
+            toggleCaption = Label(toggle.transform, "Label", "AD", 19f,
+                new Vector2(6, -5), new Vector2(60, 34), textColor, FontStyles.Bold);
+            toggleCaption.alignment = TextAlignmentOptions.Center;
+            UpdateToggleCaption();
 
             panelObject = UI("SparkEngineering_ControlPanel");
             workspacePanel = Rect(panelObject, screenArea, new Vector2(0, 1), new Vector2(0, 1),
@@ -239,7 +275,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         private void Refresh()
         {
-            if (!hub || !stateText || !logText) return;
+            if (!expanded || !hub || !stateText || !logText) return;
             stateText.text = hub.ConstructionStatus() +
                 "\nSuggested: " + hub.PendingStep;
             var history = hub.RecentMessages;
@@ -260,11 +296,14 @@ namespace ProjectSpark.SparkV5.Pro
             if (!screenArea || Screen.width <= 0 || Screen.height <= 0) return;
             var safe = Screen.safeArea;
             var size = new Vector2Int(Screen.width, Screen.height);
-            if (lastScreenSize == size && lastSafeArea == safe) return;
+            float scaleFactor = overlayCanvas ? overlayCanvas.scaleFactor : 1f;
+            if (lastScreenSize == size && lastSafeArea == safe && lastScaleFactor == scaleFactor) return;
+            lastScaleFactor = scaleFactor;
             lastScreenSize = size;
             lastSafeArea = safe;
             screenArea.anchorMin = new Vector2(safe.xMin / size.x, safe.yMin / size.y);
             screenArea.anchorMax = new Vector2(safe.xMax / size.x, safe.yMax / size.y);
+            ApplyWorkspacePosition();
         }
 
         private void Highlight(Button b, bool active)
