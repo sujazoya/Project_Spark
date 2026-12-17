@@ -25,7 +25,7 @@ namespace ProjectSpark.Gameplay.Shelf
             Ray ray = interactionCamera.ScreenPointToRay(screenPoint);
             if (!Physics.Raycast(ray, out RaycastHit hit, maximumDistance, itemLayers, QueryTriggerInteraction.Collide)) return;
             SparkShelfItem item = hit.collider.GetComponentInParent<SparkShelfItem>();
-            if (item != null) shelf.Touch(item);
+            if (item != null && !item.DigitalStorageHidden) shelf.Touch(item);
         }
     }
 }

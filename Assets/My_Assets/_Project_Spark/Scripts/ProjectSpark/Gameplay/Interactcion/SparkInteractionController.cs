@@ -341,7 +341,7 @@ if (SparkBenchPointer.KeyDown(interactKey))
                     collider.GetComponentInParent<
                         SparkShelfItem>();
 
-                if (item == null ||
+                if (item == null || item.DigitalStorageHidden ||
                     !item.isActiveAndEnabled ||
                     !item.gameObject.activeInHierarchy)
                 {
@@ -382,6 +382,11 @@ if (SparkBenchPointer.KeyDown(interactKey))
 
                 if (collider == null)
                     continue;
+
+                var digitalItem = collider.GetComponentInParent<SparkShelfItem>();
+                if (digitalItem && digitalItem.DigitalStorageHidden) continue;
+                var digitalSlot = collider.GetComponentInParent<SparkShelfSlot>();
+                if (digitalSlot && digitalSlot.DigitalStoragePresentation) continue;
 
                 // A fixed SPDT sits below a slot target. A hit on its own
                 // collider operates the switch rather than selecting that slot.

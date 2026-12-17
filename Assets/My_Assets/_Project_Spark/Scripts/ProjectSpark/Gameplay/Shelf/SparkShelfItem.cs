@@ -93,11 +93,52 @@ public string StorageLabel =>
         public SparkShelfSlot PreferredWorkstationSlot =>
             preferredWorkstationSlot;
 
-        public SparkShelfSlot CurrentSlot { get; internal set; }
+        private SparkShelfSlot currentSlot;
+        private bool moving;
+        private Renderer[] digitalRenderers;
+        private bool[] digitalPrevious;
+        private bool digitalHidden;
+        public SparkShelfSlot CurrentSlot
+        {
+            get => currentSlot;
+            internal set { currentSlot = value; RefreshDigitalStoragePresentation(); }
+        }
+        public bool DigitalStorageHidden => digitalHidden;
+        // Only renderer presentation changes; keep colliders, terminals, IDs and active state intact.
+        internal void RefreshDigitalStoragePresentation()
+        {
+            bool hide = !moving && currentSlot && currentSlot.DigitalStoragePresentation &&
+                        currentSlot.Kind == SparkShelfSlotKind.Storage;
+            if (hide == digitalHidden) return;
+            if (hide)
+            {
+                if (digitalRenderers == null)
+                {
+                    digitalRenderers = GetComponentsInChildren<Renderer>(true);
+                    digitalPrevious = new bool[digitalRenderers.Length];
+                }
+                for (int i = 0; i < digitalRenderers.Length; i++)
+                {
+                    var r = digitalRenderers[i]; if (!r) continue;
+                    digitalPrevious[i] = r.forceRenderingOff;
+                    r.forceRenderingOff = true;
+                }
+            }
+            else if (digitalRenderers != null)
+            {
+                for (int i = 0; i < digitalRenderers.Length; i++)
+                    if (digitalRenderers[i]) digitalRenderers[i].forceRenderingOff = digitalPrevious[i];
+            }
+            digitalHidden = hide;
+        }
 
         public bool AllowTouch => allowTouch;
 
-        public bool IsMoving { get; internal set; }
+        public bool IsMoving
+        {
+            get => moving;
+            internal set { moving = value; RefreshDigitalStoragePresentation(); }
+        }
 
         public bool IsAtWorkbench =>
             CurrentSlot != null &&

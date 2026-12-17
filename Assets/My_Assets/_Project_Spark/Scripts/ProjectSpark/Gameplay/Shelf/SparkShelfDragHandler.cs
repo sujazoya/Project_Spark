@@ -349,7 +349,7 @@ if (recycleBin != null)
                     hit.collider.GetComponentInParent<
                         SparkShelfItem>();
 
-                if (item != null)
+                if (item != null && !item.DigitalStorageHidden)
                     return item;
             }
 

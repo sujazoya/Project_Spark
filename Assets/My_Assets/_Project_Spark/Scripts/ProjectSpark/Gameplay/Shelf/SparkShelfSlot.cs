@@ -104,6 +104,14 @@ namespace ProjectSpark.Gameplay.Shelf
         public SparkShelfSlotKind Kind => kind;
         public Transform Anchor => placementAnchor != null ? placementAnchor : transform;
         public SparkShelfItem Occupant => occupant;
+
+        // Presentation only: storage reservations and electrical bindings stay native.
+        public bool DigitalStoragePresentation { get; private set; }
+        internal void SetDigitalStoragePresentation(bool value)
+        {
+            DigitalStoragePresentation = value && kind == SparkShelfSlotKind.Storage;
+            if (occupant) occupant.RefreshDigitalStoragePresentation();
+        }
         public bool IsAvailable => occupant == null;
         public TMP_Text LabelText => labelText;
 
