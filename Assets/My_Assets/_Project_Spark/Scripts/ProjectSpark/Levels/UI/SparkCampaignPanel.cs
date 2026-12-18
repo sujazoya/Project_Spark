@@ -85,7 +85,6 @@ namespace ProjectSpark.UI
         private readonly Button[] pageButtons = new Button[3];
         private bool narrow;
         private int narrowPage = 1;
-        private Coroutine launchRoutine;
         private bool launching;
         private Color ThemeAccent => finalPresentation ? finalPresentation.Accent : (Color)Accent;
         private int lastSatisfied = -1, lastTargetCount = -1;
@@ -353,8 +352,6 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             if (!IsOpen)
                 return;
 
-            if (launchRoutine != null) StopCoroutine(launchRoutine);
-            launchRoutine = null;
             launching = false;
             if (finalPresentation) finalPresentation.EndLaunch();
             overlay.gameObject.SetActive(false);
@@ -452,8 +449,8 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             galleryHeading = Rect("Gallery Header", missionColumn);
             Text(Area("Gallery Title", galleryHeading, 12, 0, 110, 0), "MISSION GALLERY", 14, TextColor, TextAlignmentOptions.MidlineLeft, true);
             galleryCount = Text(Area("Gallery Count", galleryHeading, 128, 0, 104, 0), "", 14, Muted, TextAlignmentOptions.MidlineRight);
-            previousMission = CreateButton("Previous Mission",galleryHeading,"â€¹",20);
-            nextMission = CreateButton("Next Mission",galleryHeading,"â€º",20);
+            previousMission = CreateButton("Previous Mission",galleryHeading,"Ã¢â‚¬Â¹",20);
+            nextMission = CreateButton("Next Mission",galleryHeading,"Ã¢â‚¬Âº",20);
             Place((RectTransform)previousMission.transform,1,0,1,1,-91,2,-51,-2);
             Place((RectTransform)nextMission.transform,1,0,1,1,-47,2,-7,-2);
             showcase.gameObject.SetActive(false); galleryHeading.gameObject.SetActive(false);
@@ -1041,28 +1038,24 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             if (IsLoaded(index)) { Close(); return; }
             var definition = manager.GetLevel(index);
             if (!definition) return;
-            launching = true;
-            if (finalPresentation) finalPresentation.BeginLaunch(definition.LevelNumber, definition.DisplayName);
-            launchRoutine = StartCoroutine(LaunchAfterFrame(index, definition));
+            ProjectSpark.CircuitGate.SparkGateRoute.Level(manager,index,"Opening level",()=>{
+                if(!this||!IsOpen||manager.GetLevel(index)!=definition)return false;
+                launching=true;
+                try{
+                    if(finalPresentation)finalPresentation.BeginLaunch(definition.LevelNumber,definition.DisplayName);
+                    return manager.StartLevel(index);
+                }
+                finally{
+                    launching=false;
+                    if(finalPresentation)finalPresentation.EndLaunch();
+                }
+            },FinishGateLaunch);
         }
 
-        private IEnumerator LaunchAfterFrame(int index, SparkLevelDefinition expected)
+        private void FinishGateLaunch(bool opened)
         {
-            // Permit the real opening status to render; no invented progress percentage.
-            yield return null;
-            yield return new WaitForEndOfFrame();
-            launchRoutine = null; // LevelStarted may synchronously close this panel.
-            if (!IsOpen || !manager || manager.GetLevel(index) != expected || !manager.CanStartLevel(index))
-            {
-                launching = false; if (finalPresentation) finalPresentation.EndLaunch(); Refresh(); yield break;
-            }
-            bool opened = false;
-            try { opened = manager.StartLevel(index); }
-            catch (Exception exception) { Debug.LogException(exception, this); }
-            launching = false;
-            if (finalPresentation) finalPresentation.EndLaunch();
-            if (opened) { Close(); yield break; }
-            if (!IsOpen) yield break;
+            if(!this||!IsOpen)return;
+            if(opened){Close();return;}
             launchFailed = true;
             status.text = "The workbench could not open this level. Try again.";
             status.color = new Color32(255,161,144,255);

@@ -156,6 +156,7 @@ namespace ProjectSpark.Bootstrap
             }
             int tier=PlayerPrefs.GetInt(Pref+"Quality",originalQuality);
             if(tier>=0 && tier<QualitySettings.names.Length && tier!=QualitySettings.GetQualityLevel()) QualitySettings.SetQualityLevel(tier);
+            ApplyGateSettings();
             float volume=PlayerPrefs.GetFloat(Pref+"Audio",originalVolume);
             AudioListener.volume=!float.IsNaN(volume) && !float.IsInfinity(volume)?Mathf.Clamp01(volume):originalVolume;
             int fps=PlayerPrefs.GetInt(Pref+"FPS",originalRate);
@@ -188,14 +189,17 @@ namespace ProjectSpark.Bootstrap
             Key(sheet,"Quieter",768,407,178,59,()=>Volume(-.1f));
             Key(sheet,"Louder",961,407,178,59,()=>Volume(.1f));
             Key(sheet,"Restore defaults",34,514,263,62,()=>Confirm("Restore settings?","Reset graphics, frame limit, voice and audio for this device. Your campaign will stay intact.","Restore",()=>{
-                foreach(string k in new[]{"Quality","FPS","Audio","TutorialVoice"}) PlayerPrefs.DeleteKey(Pref+k);
+                foreach(string k in new[]{"Quality","FPS","Audio","TutorialVoice","GateSound","GateMotion"}) PlayerPrefs.DeleteKey(Pref+k);
                 if(voice) voice.SetVoiceEnabled(originalVoice);
                 PlayerPrefs.Save(); ApplyPreferences(); Settings();
             },Settings));
             Key(sheet,"Privacy",319,514,258,62,Privacy);
             Key(sheet,"Account",598,514,258,62,Account);
             Key(sheet,"Help & support",878,514,284,62,()=>Legal("support"));
-            TextAt(sheet,"Touch or click to select. Use Back to return. Open Camera from Home for workbench views.",34,593,1130,58,18,Soft);
+            bool sound=PlayerPrefs.GetInt(Pref+"GateSound",0)==1;
+            bool reduced=PlayerPrefs.GetInt(Pref+"GateMotion",0)==1;
+            Key(sheet,sound?"Gate sound on":"Gate sound off",34,593,540,58,()=>Set("GateSound",sound?0:1),sound);
+            Key(sheet,reduced?"Gate motion reduced":"Gate motion standard",599,593,563,58,()=>Set("GateMotion",reduced?0:1),reduced);
         }
     }
 }

@@ -362,6 +362,22 @@ public bool TryPrepareLevelUnload(
     Transform levelRoot,
     out string reason)
 {
+    return TryPrepareLevelUnloadCore(levelRoot, null, out reason);
+}
+
+// Called only after the native loader has validated the inactive replacement.
+// Standalone unload keeps the original strict behavior.
+public bool TryPrepareLevelReplacement(Transform levelRoot,
+    SparkCircuitSystem outgoingCircuit, out string reason)
+{
+    if (!Application.isPlaying || !outgoingCircuit)
+        return TryPrepareLevelUnload(levelRoot, out reason);
+    return TryPrepareLevelUnloadCore(levelRoot, outgoingCircuit, out reason);
+}
+
+private bool TryPrepareLevelUnloadCore(Transform levelRoot,
+    SparkCircuitSystem outgoingCircuit, out string reason)
+{
     Initialize();
     reason = string.Empty;
 
@@ -382,6 +398,7 @@ public bool TryPrepareLevelUnload(
 
     // Prevent multiple items choosing the same destination.
     var reservedTargets = new HashSet<SparkShelfSlot>();
+    var outgoingConnections = new Dictionary<ulong, SparkCircuitConnection>();
 
     // =====================================================
     // PHASE 1: VALIDATE EVERY PURCHASED/PERSISTENT ITEM
@@ -419,10 +436,15 @@ public bool TryPrepareLevelUnload(
             return false;
         }
 
-        if (!IsElectricallyDisconnected(item))
+        if (outgoingCircuit != null)
         {
-            reason = "Disconnect purchased item: " +
-                     item.ItemId;
+            if (!TryCollectReplacementConnections(item, levelRoot,
+                    outgoingCircuit, outgoingConnections, out reason))
+                return false;
+        }
+        else if (!IsElectricallyDisconnected(item))
+        {
+            reason = "Disconnect purchased item: " + item.ItemId;
             return false;
         }
 
@@ -453,6 +475,10 @@ public bool TryPrepareLevelUnload(
                 continue;
 
             if (!slot.CanAccept(item))
+                continue;
+            // A replacement must not reuse a stale second occupancy.
+            if (outgoingCircuit != null && (slot.Occupant != null ||
+                !slot.Anchor || slot.Anchor == levelRoot || slot.Anchor.IsChildOf(levelRoot)))
                 continue;
 
             target = slot;
@@ -502,6 +528,73 @@ public bool TryPrepareLevelUnload(
         }
 
         successfullyReserved.Add(transfer);
+    }
+
+    // PHASE 2B: Detach wires incident to stock that must leave the outgoing layout.
+    // A persistent stock item may be parented outside its current workstation.
+    // Reserve ALL destinations before touching any native connection.
+    if (outgoingCircuit != null)
+    {
+        bool committed = false;
+        int removed = 0;
+        bool removalAttempted = false;
+        try
+        {
+            // Recheck all items and reservations before the first circuit mutation.
+            outgoingConnections.Clear();
+            foreach (var transfer in successfullyReserved)
+            {
+                if (!ReplacementTransferStillValid(transfer.Key, transfer.Value, levelRoot))
+                { reason = "Replacement reservation changed before cleanup."; return false; }
+                if (!TryCollectReplacementConnections(transfer.Key, levelRoot,
+                        outgoingCircuit, outgoingConnections, out reason))
+                    return false;
+            }
+            foreach (var entry in outgoingConnections)
+            {
+                // Callbacks can change reservations or the circuit. Recheck before each removal.
+                foreach (var transfer in successfullyReserved)
+                    if (!ReplacementTransferStillValid(transfer.Key, transfer.Value, levelRoot))
+                    { reason = "Replacement reservation changed during cleanup."; return false; }
+                if (!outgoingCircuit.TryGetConnection(entry.Key, out var connection)) continue;
+                if (!connection.IsValid || connection.A != entry.Value.A || connection.B != entry.Value.B ||
+                    connection.Kind != entry.Value.Kind || connection.Direction != entry.Value.Direction ||
+                    !ReplacementConnectionTouchesTransfer(connection, successfullyReserved))
+                { reason = "Connection changed ownership during cleanup: " + entry.Key; return false; }
+                removalAttempted = true;
+                if (!outgoingCircuit.TryRemoveConnection(entry.Key, out _))
+                { reason = "Native connection removal rejected: " + entry.Key; return false; }
+                removed++;
+            }
+            // No item may move until its native disconnection check passes.
+            foreach (var transfer in successfullyReserved)
+            {
+                if (!ReplacementTransferStillValid(transfer.Key, transfer.Value, levelRoot) ||
+                    !IsElectricallyDisconnected(transfer.Key))
+                { reason = "Native post-cleanup safety check rejected: " + transfer.Key; return false; }
+            }
+            committed = true;
+            if (removed > 0)
+                Debug.Log("[SparkLevelTransitionV2] Detached " + removed +
+                    " connections incident to relocating stock after storage preflight.", this);
+        }
+        catch (Exception ex)
+        {
+            reason = "Native cleanup exception: " + ex.Message;
+            Debug.LogException(ex, this);
+            return false;
+        }
+        finally
+        {
+            if (!committed)
+            {
+                foreach (var transfer in successfullyReserved)
+                    if (transfer.Key && transfer.Value && transfer.Key.CurrentSlot != transfer.Value)
+                        transfer.Value.Release(transfer.Key);
+                if (removalAttempted)
+                    Debug.LogWarning("[SparkLevelTransitionV2] Replacement stopped after some old wires were disconnected. Review the circuit; no forced stock move.", this);
+            }
+        }
     }
 
     // =====================================================
@@ -574,6 +667,70 @@ public bool TryPrepareLevelUnload(
 
 
 
+        private static bool ReplacementTerminalBelongsToLayout(SparkTerminal terminal, Transform root)
+        {
+            return terminal && root &&
+                (terminal.transform == root || terminal.transform.IsChildOf(root));
+        }
+
+        private static bool ReplacementConnectionTouchesTransfer(SparkCircuitConnection connection,
+            List<KeyValuePair<SparkShelfItem, SparkShelfSlot>> transfers)
+        {
+            if (!connection.IsValid) return false;
+            foreach (var transfer in transfers)
+            {
+                if (!transfer.Key) continue;
+                Transform itemRoot = transfer.Key.transform;
+                if (ReplacementTerminalBelongsToLayout(connection.A, itemRoot) ||
+                    ReplacementTerminalBelongsToLayout(connection.B, itemRoot)) return true;
+            }
+            return false;
+        }
+
+        private bool TryCollectReplacementConnections(SparkShelfItem item, Transform root,
+            SparkCircuitSystem outgoingCircuit, Dictionary<ulong, SparkCircuitConnection> snapshot, out string reason)
+        {
+            reason = string.Empty;
+            if (!item || !root || !outgoingCircuit)
+            { reason = "Replacement item, root or circuit missing."; return false; }
+            ResolveCircuitSystem();
+            if (circuitSystem != outgoingCircuit)
+            { reason = "Shelf and layout circuit managers differ."; return false; }
+            foreach (var terminal in item.GetComponentsInChildren<SparkTerminal>(true))
+            {
+                if (!terminal) continue;
+                outgoingCircuit.GetConnections(terminal, connectionBuffer);
+                foreach (var connection in connectionBuffer)
+                {
+                    if (!connection.IsValid) continue;
+                    if (!connection.Contains(terminal))
+                    { reason = "Native terminal index mismatch: " + item.ItemId; return false; }
+                    // This terminal belongs to the actual stock item being transferred,
+                    // even if neither endpoint is a child of the outgoing layout.
+                    if (snapshot.TryGetValue(connection.Id, out var recorded) &&
+                        (recorded.A != connection.A || recorded.B != connection.B ||
+                         recorded.Kind != connection.Kind || recorded.Direction != connection.Direction))
+                    { reason = "Conflicting native connection snapshot: " + connection.Id; return false; }
+                    snapshot[connection.Id] = connection;
+                }
+            }
+            return true;
+        }
+
+        private bool ReplacementTransferStillValid(SparkShelfItem item, SparkShelfSlot target, Transform root)
+        {
+            if (!item || !target || !root || !IsRegistered(item) || !IsKnownSlot(target) ||
+                item.IsMoving || motions.ContainsKey(item) || destinations.ContainsKey(item) ||
+                !target.isActiveAndEnabled || target.Kind != SparkShelfSlotKind.Storage ||
+                target.transform == root || target.transform.IsChildOf(root) ||
+                !target.Anchor || target.Anchor == root || target.Anchor.IsChildOf(root) ||
+                target.Occupant != item || !target.CanAccept(item)) return false;
+            var current = item.CurrentSlot;
+            if (current && current.Occupant != item) return false;
+            return (current && (current.transform == root || current.transform.IsChildOf(root))) ||
+                item.transform == root || item.transform.IsChildOf(root);
+        }
+
         private void CacheItemState(SparkShelfItem item)
         {
             if (item == null) return;
@@ -592,6 +749,74 @@ public bool TryPrepareLevelUnload(
                         usedGravity = rb.useGravity
                     });
                 }
+            }
+        }
+
+        // Recover only already registered, disconnected authored stock under the audited rack.
+        // Invoked once when the player opens the digital inventory, never from a frame loop.
+        internal bool TryRepairDigitalStorage(SparkShelfItem item, out string reason)
+        {
+            reason = "";
+            if (!Application.isPlaying || !isActiveAndEnabled || !initialized || !IsRegistered(item) ||
+                !item || !item.isActiveAndEnabled || !item.AllowTouch || item.CurrentSlot || item.IsMoving ||
+                motions.ContainsKey(item) || destinations.ContainsKey(item))
+            { reason = "Not eligible for orphan storage repair"; return false; }
+            var rack = item.GetComponentInParent<SparkDigitalShelfV4Presentation>(true);
+            if (!rack || rack.gameObject.scene != gameObject.scene)
+            { reason = "Not under audited native rack"; return false; }
+            foreach (var pair in levelItems)
+                if (pair.Value.Contains(item)) { reason = "Level-owned object"; return false; }
+            if (manualPlacement && manualPlacement.HasSelection)
+            { reason = "Clear native selection first"; return false; }
+            if (!IsElectricallyDisconnected(item) || !CanMoveSafely(item))
+            { reason = "Native movement/electrical check rejected"; return false; }
+
+            SparkShelfSlot held = null;
+            foreach (var s in slots)
+            {
+                if (!s || s.Occupant != item) continue;
+                if (held && held != s) { reason = "Multiple slot reservations"; return false; }
+                held = s;
+            }
+            var parent = item.GetComponentInParent<SparkShelfSlot>(true);
+            var preferred = item.PreferredStorageSlot;
+            // Never displace an occupant or invent a new preferred slot.
+            var target = held ? held : preferred ? preferred : parent;
+            if (!target || !IsKnownSlot(target) || !target.transform.IsChildOf(rack.transform) ||
+                target.Kind != SparkShelfSlotKind.Storage || !target.isActiveAndEnabled || !target.CanAccept(item))
+            { reason = "Intended storage unavailable: " + (target ? target.SlotId : "none"); return false; }
+            if (parent && parent.Kind != SparkShelfSlotKind.Storage)
+            { reason = "Item belongs to workstation hierarchy"; return false; }
+            if (held && preferred && held != preferred)
+            { reason = "Reservation conflicts with preferred storage"; return false; }
+            if (parent && parent != target)
+            { reason = "Authored parent conflicts with intended storage"; return false; }
+            // Same reservation / occupancy / snap contract used by native initialization.
+            // No stock count or electrical identity changes.
+            CacheItemState(item);
+            bool wasReserved = target.Occupant == item;
+            var oldParent = item.transform.parent;
+            var oldPosition = item.transform.position;
+            var oldRotation = item.transform.rotation;
+            try
+            {
+                if (!wasReserved && !target.TryReserve(item))
+                { reason = "Native reserve rejected"; return false; }
+                item.CurrentSlot = target;
+                Snap(item, target);
+                if (target.InstalledItem != item) throw new InvalidOperationException("Occupancy verification failed");
+                reason = "Restored " + target.SlotId;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                item.CurrentSlot = null;
+                item.transform.SetParent(oldParent, true);
+                item.transform.SetPositionAndRotation(oldPosition, oldRotation);
+                if (!wasReserved && target.Occupant == item) target.Release(item);
+                reason = "Native storage repair exception: " + ex.Message;
+                Debug.LogError("[DigitalShelfV5.3] " + reason, item);
+                return false;
             }
         }
 

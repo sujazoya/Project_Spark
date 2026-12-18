@@ -116,7 +116,21 @@ namespace ProjectSpark.Gameplay
 
         private void Update()
         {
-#if UNITY_ANDROID && !UNITY_EDITOR
+            if (ProjectSpark.CircuitGate.SparkCircuitGate.IsBlockingGameplayInput) { shelfDragHandler?.CancelDrag(); ClearTarget(); return; }
+#if UNITY_EDITOR
+            if (SparkBenchPointer.UsingTouch || SparkBenchPointer.Cancelled)
+            {
+                if (SparkBenchPointer.Cancelled || !Application.isFocused ||
+                    !SparkSelectedObjectActions.SelectToolEnabled || AAAUI.VFX.SignalWireBuilder.AnyWireDrawing)
+                {
+                    shelfDragHandler?.CancelDrag();
+                    ClearTarget();
+                    return;
+                }
+                if (!SparkBenchPointer.Held && !SparkBenchPointer.Released)
+                    return;
+            }
+#elif UNITY_ANDROID && !UNITY_EDITOR
             if (SparkBenchPointer.Cancelled || !Application.isFocused ||
                 !SparkSelectedObjectActions.SelectToolEnabled || AAAUI.VFX.SignalWireBuilder.AnyWireDrawing)
             {
@@ -798,7 +812,7 @@ if (SparkBenchPointer.KeyDown(interactKey))
         // UI
         // =====================================================
 
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR || (UNITY_ANDROID && !UNITY_EDITOR)
         private void OnApplicationPause(bool paused)
         {
             if (paused) shelfDragHandler?.CancelDrag();
@@ -807,7 +821,9 @@ if (SparkBenchPointer.KeyDown(interactKey))
 
         private bool IsPointerOverUI()
         {
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR
+            return ignoreClicksOverUI && SparkBenchPointer.IsOverUI();
+#elif UNITY_ANDROID && !UNITY_EDITOR
             return ignoreClicksOverUI && SparkBenchPointer.IsOverUI();
 #else
             if (!ignoreClicksOverUI)

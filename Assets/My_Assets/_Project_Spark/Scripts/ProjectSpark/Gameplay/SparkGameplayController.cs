@@ -89,7 +89,7 @@ namespace ProjectSpark.Gameplay
             }
         }
         private bool pointerOverUI;
-#if !(UNITY_ANDROID && !UNITY_EDITOR)
+#if UNITY_EDITOR || (!(UNITY_ANDROID && !UNITY_EDITOR))
         // Reuse scratch state: only raycast when a Select Tool press is processed.
         private readonly System.Collections.Generic.List<RaycastResult> selectionUiHits = new();
         private PointerEventData selectionUiEvent;
@@ -193,9 +193,23 @@ namespace ProjectSpark.Gameplay
         }
 private void Update()
 {
+    if (ProjectSpark.CircuitGate.SparkCircuitGate.IsBlockingGameplayInput) { if(HasActiveInteraction)CancelActiveInteraction(); SetCurrentTarget(null); return; }
     pointerOverUI = IsPointerOverUI();
 
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR
+    if (SparkBenchPointer.Cancelled || !Application.isFocused ||
+        (SparkBenchPointer.UsingTouch && pointerOverUI))
+    {
+        CancelActiveInteraction();
+        SetCurrentTarget(null);
+        return;
+    }
+    if (SparkBenchPointer.UsingTouch && !SparkBenchPointer.Held && !SparkBenchPointer.Released)
+    {
+        SetCurrentTarget(null);
+        return;
+    }
+#elif UNITY_ANDROID && !UNITY_EDITOR
     if (SparkBenchPointer.Cancelled || !Application.isFocused || pointerOverUI)
     {
         CancelActiveInteraction();
@@ -210,7 +224,16 @@ private void Update()
 #endif
     RefreshTarget();
 
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR
+    // The Editor polls the single arbitrated pointer. InputAction callbacks are disabled there.
+    if (SparkBenchPointer.Pressed) BeginPrimaryInteraction();
+    if (SparkBenchPointer.Released)
+    {
+        if (SparkBenchPointer.UsingTouch && pointerOverUI) CancelActiveInteraction();
+        else EndPrimaryInteraction();
+        return;
+    }
+#elif UNITY_ANDROID && !UNITY_EDITOR
     if (SparkBenchPointer.Pressed) BeginPrimaryInteraction();
     if (SparkBenchPointer.Released)
     {
@@ -328,13 +351,16 @@ private void Update()
         private void OnPrimaryStarted(
             InputAction.CallbackContext _)
         {
-#if !(UNITY_ANDROID && !UNITY_EDITOR)
+#if UNITY_EDITOR
+            // Editor primary input is routed through Update.
+#elif !(UNITY_ANDROID && !UNITY_EDITOR)
             BeginPrimaryInteraction();
 #endif
         }
 
         private void BeginPrimaryInteraction()
         {
+            if (ProjectSpark.CircuitGate.SparkCircuitGate.IsBlockingGameplayInput) return;
             if (blockWorldInputOverUI &&
                 pointerOverUI)
             {
@@ -371,7 +397,15 @@ private void Update()
             // require a SparkElectronicObject hit from the electrical pipeline.
             if (tool.ToolType == SparkToolType.Select)
             {
-#if !(UNITY_ANDROID && !UNITY_EDITOR)
+#if UNITY_EDITOR
+                // InputAction.started can arrive before EventSystem/Update refreshes hover.
+                // Prevent a UI click from reaching the world selection raycast.
+                if (!SparkBenchPointer.UsingTouch && blockWorldInputOverUI && IsSelectionPressOverUI())
+                {
+                    Debug.Log("[Spark Selection] UI press blocked before world selection.");
+                    return;
+                }
+#elif !(UNITY_ANDROID && !UNITY_EDITOR)
                 // InputAction.started can arrive before EventSystem/Update refreshes hover.
                 // Prevent a UI click from reaching the world selection raycast.
                 if (blockWorldInputOverUI && IsSelectionPressOverUI())
@@ -477,13 +511,16 @@ private void Update()
         private void OnPrimaryCanceled(
             InputAction.CallbackContext _)
         {
-#if !(UNITY_ANDROID && !UNITY_EDITOR)
+#if UNITY_EDITOR
+            // Editor primary input is routed through Update.
+#elif !(UNITY_ANDROID && !UNITY_EDITOR)
             EndPrimaryInteraction();
 #endif
         }
 
         private void EndPrimaryInteraction()
         {
+            if (ProjectSpark.CircuitGate.SparkCircuitGate.IsBlockingGameplayInput) { CancelActiveInteraction(); return; }
             if (ActiveSession == null)
             {
                 return;
@@ -543,7 +580,7 @@ private void Update()
             if (!focused) CancelActiveInteraction();
         }
 
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR || (UNITY_ANDROID && !UNITY_EDITOR)
         private void OnApplicationPause(bool paused)
         {
             if (paused) CancelActiveInteraction();
@@ -671,7 +708,9 @@ private void Update()
 
         private Vector2 ReadPointerPosition()
         {
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR
+            return SparkBenchPointer.Position;
+#elif UNITY_ANDROID && !UNITY_EDITOR
             return SparkBenchPointer.Position;
 #else
             if (pointerAction != null)
@@ -692,7 +731,7 @@ private void Update()
 #endif
         }
 
-#if !(UNITY_ANDROID && !UNITY_EDITOR)
+#if UNITY_EDITOR || (!(UNITY_ANDROID && !UNITY_EDITOR))
         private bool IsSelectionPressOverUI()
         {
             if (ProjectSpark.UIManagement.SparkUIMonitorDashboard.IsConsoleVisible) return true;
@@ -727,7 +766,9 @@ private void Update()
         private bool IsPointerOverUI()
         {
             if (ProjectSpark.UIManagement.SparkUIMonitorDashboard.IsConsoleVisible) return true;
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR
+            if (SparkBenchPointer.IsOverUI()) return true;
+#elif UNITY_ANDROID && !UNITY_EDITOR
             if (SparkBenchPointer.IsOverUI()) return true;
 #else
             if (eventSystem != null && eventSystem.IsPointerOverGameObject()) return true;

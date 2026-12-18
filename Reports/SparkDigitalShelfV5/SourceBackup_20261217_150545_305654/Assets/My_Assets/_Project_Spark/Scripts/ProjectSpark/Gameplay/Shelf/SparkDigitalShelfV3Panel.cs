@@ -1,0 +1,361 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using ProjectSpark.Cameras;
+using UnityEngine.EventSystems;
+
+namespace ProjectSpark.Gameplay.Shelf
+{
+    // All visual objects are authored by the Editor baker. No runtime hierarchy creation.
+    [DisallowMultipleComponent]
+    public sealed class SparkDigitalShelfV3Panel : MonoBehaviour
+    {
+        [Serializable] public sealed class Card
+        {
+            public Button button;
+            public Text title, subtitle;
+            public Image icon;
+        }
+        [Header("Native authorities (scene instance overrides)")]
+        [SerializeField] private SparkObjectShelf shelf;
+        [SerializeField] private SparkManualShelfPlacement placement;
+        [SerializeField] private SparkLevelShelfController levelShelf;
+        [SerializeField] private ProjectSpark.Gameplay.SparkPurchasedComponentSpawner spawner;
+        [SerializeField] private Button stockTab;
+        [SerializeField] private Text stockTabLabel;
+        [Header("Native monitor focus")]
+        [SerializeField] private SparkGameCameraRig cameraRig;
+        [Header("Baked transition")]
+        [SerializeField] private CanvasGroup bodyGroup;
+        [SerializeField] private RectTransform bodyRect;
+        [SerializeField, Min(0f)] private float openSeconds=.28f, closeSeconds=.20f;
+        [SerializeField, Min(0f)] private float slideDistance=110f;
+        private Coroutine transition;
+        private bool requestedOpen, subscribed;
+        private Vector2 restingPosition;
+        public void ConfigureTransition(SparkGameCameraRig rig, CanvasGroup group, RectTransform rect)
+        { if(rig) cameraRig=rig; if(group) bodyGroup=group; if(rect) bodyRect=rect; }
+        private bool MonitorFocused => cameraRig && cameraRig.ActiveWallDisplay;
+        [Header("Baked view")]
+        [SerializeField] private RectTransform safeArea;
+        [SerializeField] private GameObject panel;
+        [SerializeField] private Button launcher, close, category, previous, next, returnButton, worktop, cancel;
+        [SerializeField] private InputField search;
+        [SerializeField] private Text heading, categoryLabel, countLabel, status, detail, returnLabel, worktopLabel;
+        [SerializeField] private Card[] cards;
+        [Header("Optional: decoration only, never component or slot renderers")]
+        [SerializeField] private bool hideShelfDecoration;
+        [SerializeField] private Renderer[] decorativeShelfRenderers = Array.Empty<Renderer>();
+        private readonly List<SparkShelfItem> items = new List<SparkShelfItem>(64);
+        private readonly List<SparkShelfSlot> slots = new List<SparkShelfSlot>(32);
+        private readonly Dictionary<Renderer,bool> decorationStates = new Dictionary<Renderer,bool>();
+        private readonly WaitForSecondsRealtime refreshDelay = new WaitForSecondsRealtime(.35f);
+        private static readonly SparkShelfCategory[] Categories = (SparkShelfCategory[])Enum.GetValues(typeof(SparkShelfCategory));
+        private SparkShelfItem chosen, ownedSelection;
+        private readonly List<ProjectSpark.Gameplay.SparkEconomyCatalog.Item> stock = new List<ProjectSpark.Gameplay.SparkEconomyCatalog.Item>(64);
+        private readonly HashSet<SparkShelfItem> beforeDelivery = new HashSet<SparkShelfItem>();
+        private readonly Dictionary<string,SparkShelfCategory> stockCategories = new Dictionary<string,SparkShelfCategory>(StringComparer.Ordinal);
+        private ProjectSpark.Gameplay.SparkEconomyCatalog cachedCatalog;
+        private string chosenStockId;
+        private bool stockMode, delivering;
+        private ProjectSpark.Gameplay.SparkEconomyService Economy => ProjectSpark.Gameplay.SparkEconomyService.Instance;
+        public bool StockAvailable => spawner && Economy && Economy.Catalog;
+        public void ConfigureStock(ProjectSpark.Gameplay.SparkPurchasedComponentSpawner nativeSpawner, Button tab, Text tabLabel)
+        { spawner=nativeSpawner; if(tab) stockTab=tab; if(tabLabel) stockTabLabel=tabLabel; }
+        private void ToggleStock()
+        { CancelOwned(); chosen=null; chosenStockId=null; choosingSlot=false; stockMode=!stockMode; categoryIndex=0;query="";search.SetTextWithoutNotify("");page=0; notice=stockMode?"Choose an owned component, then deliver it.":"Choose a laboratory component."; RefreshView(); }
+        private SparkShelfCategory StockCategory(ProjectSpark.Gameplay.SparkEconomyCatalog.Item entry)
+        {
+            if(cachedCatalog!=Economy.Catalog){cachedCatalog=Economy.Catalog;stockCategories.Clear();}
+            if(stockCategories.TryGetValue(entry.id,out var value)) return value;
+            var native=entry.prefab?entry.prefab.GetComponentInChildren<SparkShelfItem>(true):null;
+            value=native?native.Category:SparkShelfCategory.Other; stockCategories[entry.id]=value; return value;
+        }
+        private void DeliverStock()
+        {
+            if(delivering || !Ready || !StockAvailable || !stockMode || string.IsNullOrEmpty(chosenStockId)) return;
+            string id=chosenStockId;
+            if(Economy.GetItemCount(id)<=0){notice="No owned stock remaining.";chosenStockId=null;RefreshView();return;}
+            delivering=true;
+            try
+            {
+                beforeDelivery.Clear(); foreach(var item in shelf.RegisteredItems) if(item) beforeDelivery.Add(item);
+                if(!spawner.TryPlaceOwnedItem(id)){notice="Delivery rejected by native stock or storage rules. Check free storage.";return;}
+                // The existing spawner owns registration and stock consumption. Never debit or spawn here.
+                SparkShelfItem added=null; int addedCount=0;
+                foreach(var item in shelf.RegisteredItems) if(item&&!beforeDelivery.Contains(item)){added=item;addedCount++;}
+                stockMode=false; chosenStockId=null; categoryIndex=0; query=""; search.SetTextWithoutNotify(""); page=0; chosen=null;
+                if(addedCount==1 && added && ItemVisible(added) && added.IsInStorage && placement.SelectItem(added))
+                { chosen=added; ownedSelection=added; choosingSlot=true; notice="Delivered. Select a compatible workstation."; }
+                else notice="Delivered through native inventory. Select the component in the laboratory list.";
+            }
+            finally {beforeDelivery.Clear(); delivering=false;RefreshView();}
+        }
+        private int categoryIndex, page;
+        private bool choosingSlot, wired;
+        private Coroutine refresh;
+        private Rect lastSafe;
+        private Vector2Int lastSize;
+        private string notice = "Choose a component to begin.";
+        private string query = "";
+        public bool IsOpen => requestedOpen && panel && panel.activeSelf;
+        public bool ReferencesValid => shelf && placement && levelShelf && spawner && cameraRig && ViewValid;
+        public bool ViewValid
+        {
+            get
+            {
+                if (!bodyGroup || !bodyRect || bodyRect.gameObject != panel || bodyGroup.gameObject != panel || !safeArea || !panel || !launcher || !close || !category || !previous || !next || !returnButton || !worktop || !cancel || !search || !heading || !categoryLabel || !countLabel || !status || !detail || !returnLabel || !worktopLabel || !stockTab || !stockTabLabel || cards == null || cards.Length != 6) return false;
+                foreach (Card c in cards) if (c == null || !c.button || !c.title || !c.subtitle || !c.icon) return false;
+                return true;
+            }
+        }
+        public void ConfigureAuthorities(SparkObjectShelf s, SparkManualShelfPlacement p, SparkLevelShelfController l)
+        { shelf = s; placement = p; levelShelf = l; }
+        public void ConfigureView(RectTransform safe, GameObject body, Button openButton, Button closeButton, Button filter, Button prev, Button forward, Button ret, Button physical, Button back, InputField input, Text title, Text filterLabel, Text count, Text message, Text info, Text retLabel, Text physicalLabel, Card[] bakedCards)
+        {
+            safeArea=safe; panel=body; launcher=openButton; close=closeButton; category=filter; previous=prev; next=forward; returnButton=ret; worktop=physical; cancel=back; search=input; heading=title; categoryLabel=filterLabel; countLabel=count; status=message; detail=info; returnLabel=retLabel; worktopLabel=physicalLabel; cards=bakedCards;
+        }
+        private void Awake()
+        {
+            if (!ReferencesValid) { Debug.LogError("[SparkDigitalShelfV3] Missing baked references. Run scene binding validation.",this); if (launcher) launcher.interactable=false; if(panel) panel.SetActive(false); enabled=false; return; }
+            launcher.onClick.AddListener(Toggle); close.onClick.AddListener(Close); category.onClick.AddListener(ChangeCategory);
+            previous.onClick.AddListener(Previous); next.onClick.AddListener(Next); returnButton.onClick.AddListener(ReturnChosen); worktop.onClick.AddListener(Worktop); cancel.onClick.AddListener(Back);
+            search.onValueChanged.AddListener(SearchChanged); stockTab.onClick.AddListener(ToggleStock);
+            for (int i=0;i<cards.Length;i++) { int index=i; cards[i].button.onClick.AddListener(()=>ChooseCard(index)); }
+            wired=true; restingPosition=bodyRect.anchoredPosition; requestedOpen=false; SetVisual(0f); panel.SetActive(false); ApplySafeArea();
+        }
+        private void OnEnable()
+        {
+            if (!wired) return;
+            if(!subscribed)
+            {
+                cameraRig.WallDisplayChanged += OnMonitorChanged;
+                placement.ItemPlaced += OnNativePlacement;
+                subscribed=true;
+            }
+            ApplyDecoration(); OnMonitorChanged();
+        }
+        private void OnMonitorChanged()
+        {
+            if(!wired) return;
+            if(MonitorFocused && IsOpen) Hide(false);
+            SyncLauncher();
+        }
+        private void OnNativePlacement(SparkShelfItem item, SparkShelfSlot slot)
+        {
+            // Native manual event is raised after move acceptance, before movement completion.
+            if(IsOpen && slot && slot.Kind==SparkShelfSlotKind.Workstation) Hide(true);
+        }
+        private void SyncLauncher()
+        { if(wired && launcher) launcher.gameObject.SetActive(!MonitorFocused && isActiveAndEnabled); }
+        private void Start() { if(wired) ApplySafeArea(); }
+        private void OnRectTransformDimensionsChange() { if (wired) ApplySafeArea(); }
+        private void ApplySafeArea()
+        {
+            if(!safeArea || Screen.width<=0 || Screen.height<=0) return;
+            Rect r=Screen.safeArea; Vector2Int size=new Vector2Int(Screen.width,Screen.height);
+            if(r==lastSafe && size==lastSize) return;
+            lastSafe=r;lastSize=size;
+            safeArea.anchorMin=new Vector2(r.xMin/size.x,r.yMin/size.y); safeArea.anchorMax=new Vector2(r.xMax/size.x,r.yMax/size.y);
+            safeArea.offsetMin=Vector2.zero; safeArea.offsetMax=Vector2.zero;
+        }
+        private void ApplyDecoration()
+        {
+            if(!hideShelfDecoration || decorativeShelfRenderers==null) return;
+            foreach(Renderer r in decorativeShelfRenderers)
+            {
+                if(!r || decorationStates.ContainsKey(r)) continue;
+                // Do not hide renderers belonging to an item or a slot, or any renderer with a collider ancestor.
+                if(r.GetComponentInParent<SparkShelfItem>() || r.GetComponentInParent<SparkShelfSlot>() || r.GetComponentInParent<Collider>() || r.GetComponentInChildren<SparkShelfItem>(true) || r.GetComponentInChildren<SparkShelfSlot>(true) || r.GetComponentInChildren<Collider>(true)) continue;
+                decorationStates.Add(r,r.forceRenderingOff); r.forceRenderingOff=true;
+            }
+        }
+        private void RestoreDecoration() { foreach(var pair in decorationStates) if(pair.Key) pair.Key.forceRenderingOff=pair.Value; decorationStates.Clear(); }
+        public void Toggle() { if(IsOpen) Close(); else Open(); }
+        public void Open()
+        {
+            if(!wired || !isActiveAndEnabled || IsOpen || MonitorFocused) return;
+            ApplySafeArea(); choosingSlot=false; stockMode=false; chosenStockId=null; chosen=null; page=0; notice="Choose a component to begin.";
+            requestedOpen=true; panel.SetActive(true); SyncLauncher(); RefreshView();
+            AnimateTo(true); refresh=StartCoroutine(RefreshWhileOpen());
+        }
+        public void Close() { Hide(false); }
+        private void ClearView()
+        {
+            chosen=null; chosenStockId=null; stockMode=false; choosingSlot=false; items.Clear(); slots.Clear(); stock.Clear(); beforeDelivery.Clear(); stockCategories.Clear(); cachedCatalog=null;
+            foreach(var card in cards ?? Array.Empty<Card>()) if(card!=null && card.icon){card.icon.sprite=null;card.icon.enabled=false;}
+        }
+        private void Hide(bool keepNativeSelection)
+        {
+            if(!requestedOpen) return;
+            requestedOpen=false;
+            if(refresh!=null) { StopCoroutine(refresh);refresh=null; }
+            if(!keepNativeSelection) CancelOwned(); else ownedSelection=null;
+            if(search && search.isFocused) search.DeactivateInputField();
+            var es=EventSystem.current;
+            if(es && es.currentSelectedGameObject && es.currentSelectedGameObject.transform.IsChildOf(bodyRect)) es.SetSelectedGameObject(null);
+            AnimateTo(false); SyncLauncher();
+        }
+        private void SetVisual(float value)
+        {
+            bodyGroup.alpha=value;
+            bodyRect.anchoredPosition=restingPosition+Vector2.left*(slideDistance*(1f-value));
+        }
+        private void AnimateTo(bool opening)
+        {
+            if(transition!=null){StopCoroutine(transition);transition=null;}
+            bodyGroup.interactable=false; bodyGroup.blocksRaycasts=opening;
+            float start=bodyGroup.alpha,target=opening?1f:0f;
+            float duration=(opening?openSeconds:closeSeconds)*Mathf.Abs(target-start);
+            if(duration<=.001f){FinishTransition(opening);return;}
+            transition=StartCoroutine(Transition(start,target,duration,opening));
+        }
+        private IEnumerator Transition(float start,float target,float duration,bool opening)
+        {
+            float elapsed=0f;
+            while(elapsed<duration)
+            {
+                yield return null;
+                elapsed+=Time.unscaledDeltaTime;
+                float t=Mathf.Clamp01(elapsed/duration);
+                float eased=opening?1f-Mathf.Pow(1f-t,3f):t*t*(3f-2f*t);
+                SetVisual(Mathf.LerpUnclamped(start,target,eased));
+            }
+            transition=null; FinishTransition(opening);
+        }
+        private void FinishTransition(bool opening)
+        {
+            SetVisual(opening?1f:0f);
+            bodyGroup.interactable=opening; bodyGroup.blocksRaycasts=opening;
+            if(!opening){ClearView();panel.SetActive(false);}
+        }
+        private void OnDisable()
+        {
+            if(subscribed)
+            {
+                if(cameraRig) cameraRig.WallDisplayChanged-=OnMonitorChanged;
+                if(placement) placement.ItemPlaced-=OnNativePlacement;
+                subscribed=false;
+            }
+            if(refresh!=null){StopCoroutine(refresh);refresh=null;}
+            if(transition!=null){StopCoroutine(transition);transition=null;}
+            requestedOpen=false; CancelOwned(); ClearView();
+            if(bodyGroup && bodyRect){SetVisual(0f);bodyGroup.interactable=false;bodyGroup.blocksRaycasts=false;}
+            if(panel) panel.SetActive(false);
+            if(launcher) launcher.gameObject.SetActive(false);
+            RestoreDecoration();
+        }
+        private IEnumerator RefreshWhileOpen()
+        {
+            while(IsOpen) { yield return refreshDelay; if(IsOpen) { ApplySafeArea(); RefreshView(); } }
+            refresh=null;
+        }
+        private void CancelOwned()
+        { if(placement && ownedSelection && placement.SelectedItem==ownedSelection) placement.CancelSelection(); ownedSelection=null; }
+        private bool Ready => shelf && placement && levelShelf && shelf.isActiveAndEnabled && placement.isActiveAndEnabled && levelShelf.isActiveAndEnabled && levelShelf.InventoryReady;
+        private static void SetIcon(Card c,Sprite sprite){if(c.icon.sprite!=sprite)c.icon.sprite=sprite;if(c.icon.enabled!=(sprite!=null))c.icon.enabled=sprite!=null;}
+        private static void Set(Text t,string s) { if(t && t.text!=s) t.text=s; }
+        private static bool Match(string value,string filter) => string.IsNullOrEmpty(filter) || (!string.IsNullOrEmpty(value) && value.IndexOf(filter,StringComparison.OrdinalIgnoreCase)>=0);
+        private bool ItemVisible(SparkShelfItem i) => i && i.isActiveAndEnabled && i.gameObject.activeInHierarchy && (i.IsInStorage || i.IsAtWorkbench || i.IsMoving) && (i.AllowTouch || i.IsMoving);
+        private bool IsRegistered(SparkShelfItem item)
+        { if(!item || shelf.RegisteredItems==null) return false; foreach(var i in shelf.RegisteredItems) if(i==item) return true; return false; }
+        private bool ValidSlot(SparkShelfSlot slot, SparkShelfItem item)
+        { return slot && slot.isActiveAndEnabled && slot.Kind==SparkShelfSlotKind.Workstation && slot.IsAvailable && item && placement.AllowsPlacement(item,slot) && slot.CanAccept(item); }
+        private void RefreshView()
+        {
+            if(!IsOpen) return;
+            items.Clear(); slots.Clear(); stock.Clear();
+            bool ready=Ready;
+            if(!ready)chosenStockId=null;
+            if(!ready || (chosen && (!IsRegistered(chosen) || !ItemVisible(chosen)))) { CancelOwned(); chosen=null; choosingSlot=false; page=0; }
+            if(choosingSlot && (!chosen || placement.SelectedItem!=chosen || chosen.IsMoving || !chosen.IsInStorage)) { CancelOwned(); chosen=null; choosingSlot=false; page=0; notice="Selection changed. Choose a component again."; }
+            if(ready)
+            {
+                if(choosingSlot && shelf.RegisteredSlots!=null)
+                { foreach(var slot in shelf.RegisteredSlots) if(ValidSlot(slot,chosen)) slots.Add(slot); }
+                else if(stockMode)
+                {
+                    if(StockAvailable) foreach(var entry in Economy.Catalog.Items)
+                    {
+                        if(entry==null || string.IsNullOrEmpty(entry.id) || !entry.prefab || Economy.GetItemCount(entry.id)<=0) continue;
+                        var kind=StockCategory(entry);
+                        if(Categories[categoryIndex]!=SparkShelfCategory.Any && kind!=Categories[categoryIndex]) continue;
+                        if(!Match(entry.id,query)&&!Match(entry.displayName,query)&&!Match(kind.ToString(),query)) continue;
+                        stock.Add(entry);
+                    }
+                }
+                else if(shelf.RegisteredItems!=null)
+                {
+                    foreach(var i in shelf.RegisteredItems)
+                    { if(!ItemVisible(i)) continue; if(Categories[categoryIndex]!=SparkShelfCategory.Any && i.Category!=Categories[categoryIndex]) continue;
+                      if(!Match(i.ItemId,query) && !Match(i.StorageLabel,query) && !Match(i.Category.ToString(),query)) continue; items.Add(i); }
+                }
+            }
+            int count=choosingSlot?slots.Count:stockMode?stock.Count:items.Count; int pages=Mathf.Max(1,(count+cards.Length-1)/cards.Length); page=Mathf.Clamp(page,0,pages-1);
+            Set(heading,choosingSlot?"SELECT WORKSTATION":stockMode?"DIGITAL OWNED STOCK":"DIGITAL COMPONENT SHELF");
+            Set(stockTabLabel,stockMode?"LAB COMPONENTS":"OWNED STOCK"); stockTab.interactable=ready&&!choosingSlot&&!delivering;
+            Set(categoryLabel,Categories[categoryIndex]==SparkShelfCategory.Any?"ALL TYPES":Categories[categoryIndex].ToString().ToUpperInvariant());
+            category.interactable=ready&&!choosingSlot;search.interactable=ready&&!choosingSlot;
+            previous.interactable=page>0;next.interactable=page+1<pages;
+            Set(countLabel,$"{count} {(choosingSlot?"slots":"items")}   |   {page+1}/{pages}");
+            for(int i=0;i<cards.Length;i++)
+            {
+                int index=page*cards.Length+i; Card c=cards[i]; bool visible=index<count; if(c.button.gameObject.activeSelf!=visible)c.button.gameObject.SetActive(visible);
+                if(!visible){SetIcon(c,null);continue;}
+                if(!stockMode||choosingSlot)SetIcon(c,null);
+                if(choosingSlot) { var s=slots[index]; Set(c.title,s.SlotId);Set(c.subtitle,s.Category+"  |  AVAILABLE");c.button.interactable=true; }
+                else if(stockMode) {var entry=stock[index]; Set(c.title,string.IsNullOrWhiteSpace(entry.displayName)?entry.id:entry.displayName); Set(c.subtitle,entry.id+"  |  OWNED "+Economy.GetItemCount(entry.id)); SetIcon(c,entry.icon);c.button.interactable=!delivering;}
+                else { var item=items[index]; Set(c.title,item.StorageLabel); Set(c.subtitle,item.ItemId+"  |  "+(item.IsMoving?"MOVING":item.IsAtWorkbench?"ON BENCH":"IN STORAGE"));c.button.interactable=!item.IsMoving; }
+            }
+            bool canReturn=ready&&!choosingSlot&&chosen&&chosen.IsAtWorkbench&&!chosen.IsMoving;
+            returnButton.interactable=stockMode?ready&&StockAvailable&&!delivering&&!string.IsNullOrEmpty(chosenStockId)&&Economy.GetItemCount(chosenStockId)>0:canReturn; worktop.interactable=ready&&choosingSlot&&chosen&&placement.SelectedItem==chosen;
+            Set(returnLabel,stockMode?"DELIVER COMPONENT":"RETURN TO STORAGE"); Set(worktopLabel,"TAP REAL SLOT");
+            Set(detail,stockMode?(string.IsNullOrEmpty(chosenStockId)?"Select owned stock":chosenStockId+"  /  ready for delivery"):chosen?chosen.ItemId+"  /  "+chosen.Category:"No component selected");
+            Set(status,!ready?"Inventory is not ready. Enter the laboratory or wait for the level.":stockMode&&!StockAvailable?"Native economy or delivery spawner unavailable.":notice);
+        }
+        private void SearchChanged(string value) { chosenStockId=null;query=value??"";page=0;RefreshView(); }
+        private void ChangeCategory() { if(choosingSlot)return;chosenStockId=null;categoryIndex=(categoryIndex+1)%Categories.Length;page=0;RefreshView(); }
+        private void Previous(){page=Mathf.Max(0,page-1);RefreshView();}
+        private void Next(){page++;RefreshView();}
+        private void ChooseCard(int row)
+        {
+            if(!Ready || !IsOpen) return;
+            int index=page*cards.Length+row;
+            // Use the displayed object identity, then revalidate against native authority. Never choose a new index after refreshing.
+            if(choosingSlot)
+            {
+                if(index>=slots.Count || index<0 || !chosen || placement.SelectedItem!=chosen) return;
+                SparkShelfSlot slot=slots[index];
+                if(!ValidSlot(slot,chosen)) { notice="Slot no longer available.";RefreshView();return; }
+                bool accepted=placement.TryPlaceAt(slot);
+                notice=accepted?"Placement accepted by native shelf.":"Placement rejected by native safety rules.";
+                if(accepted) { ownedSelection=null;chosen=null;choosingSlot=false;page=0;Hide(true); }
+                RefreshView();return;
+            }
+            if(stockMode)
+            { if(index<0||index>=stock.Count||!StockAvailable)return;var entry=stock[index];if(Economy.GetItemCount(entry.id)<=0){RefreshView();return;}chosenStockId=entry.id;notice="Tap DELIVER COMPONENT to use one owned unit.";RefreshView();return; }
+            if(index<0||index>=items.Count) return;
+            var item=items[index];
+            if(!IsRegistered(item)||!ItemVisible(item)||item.IsMoving) { notice="Component no longer available.";RefreshView();return; }
+            CancelOwned();chosen=item;
+            if(item.IsAtWorkbench) { notice="Return requires disconnected wires and native permission.";RefreshView();return; }
+            if(!item.IsInStorage) { notice="Component is not in storage.";RefreshView();return; }
+            if(placement.SelectedItem!=item)
+            {
+                if(!placement.SelectItem(item)) {notice="Selection rejected by native inventory or circuit rules.";chosen=null;RefreshView();return;}
+                ownedSelection=item;
+            }
+            choosingSlot=true;page=0;notice="Choose a compatible slot, or tap a real workstation slot.";RefreshView();
+        }
+        private void ReturnChosen()
+        {
+            if(stockMode){DeliverStock();return;}
+            if(!Ready || !chosen || !IsRegistered(chosen) || !chosen.IsAtWorkbench || chosen.IsMoving) return;
+            bool accepted=placement.TryReturnItem(chosen);notice=accepted?"Return accepted by native shelf.":"Return rejected. Check wires and storage availability.";if(accepted) chosen=null;RefreshView();
+        }
+        private void Worktop() { if(Ready && choosingSlot && chosen && placement.SelectedItem==chosen) Hide(true); }
+        private void Back() { CancelOwned();chosen=null;chosenStockId=null;choosingSlot=false;page=0;notice="Selection cleared.";RefreshView(); }
+    }
+}

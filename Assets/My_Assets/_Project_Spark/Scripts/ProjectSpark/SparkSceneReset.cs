@@ -21,8 +21,7 @@ namespace ProjectSpark.Gameplay
             Scene activeScene =
                 SceneManager.GetActiveScene();
 
-            SceneManager.LoadScene(
-                activeScene.buildIndex);
+            ProjectSpark.Bootstrap.Bootstrap.ResetThroughOwner(()=>SceneManager.LoadScene(activeScene.buildIndex));
         }
 
         /// <summary>
@@ -33,8 +32,7 @@ namespace ProjectSpark.Gameplay
             Scene activeScene =
                 SceneManager.GetActiveScene();
 
-            SceneManager.LoadScene(
-                activeScene.name);
+            ProjectSpark.Bootstrap.Bootstrap.ResetThroughOwner(()=>SceneManager.LoadScene(activeScene.name));
         }
 
         /// <summary>

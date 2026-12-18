@@ -1823,12 +1823,24 @@ private bool PrepareLevelLayout(
 
         public void OnNextLevelButtonClicked()
         {
-            NextLevel();
+            RequestNavigation(GetAdjacentLevelIndex(activeLevelIndex,1));
+        }
+
+        public void RequestNavigation(int index)
+        {
+            if (!CanStartLevel(index)) return;
+            ProjectSpark.CircuitGate.SparkGateRoute.Level(this,index,"Opening level",()=>StartLevel(index));
+        }
+
+        public void RequestRestart()
+        {
+            int index=activeLevelIndex;
+            ProjectSpark.CircuitGate.SparkGateRoute.Level(this,index,"Restarting level",()=>activeLevelIndex==index&&RestartLevel());
         }
 
         public void OnPreviousLevelButtonClicked()
         {
-            PreviousLevel();
+            RequestNavigation(GetAdjacentLevelIndex(activeLevelIndex,-1));
         }       
 
     }

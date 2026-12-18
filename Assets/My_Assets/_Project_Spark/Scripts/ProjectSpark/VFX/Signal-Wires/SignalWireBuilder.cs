@@ -289,7 +289,7 @@ public bool ExternalInputControl
             SetHoveredTerminal(null);
         }
 
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR || (UNITY_ANDROID && !UNITY_EDITOR)
         private void OnApplicationPause(bool paused)
         {
             if (paused && drawing && !externalInputControl) CancelWire();
@@ -298,7 +298,18 @@ public bool ExternalInputControl
 
         private void Update()
 {
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR
+    if (SparkBenchPointer.UsingTouch || SparkBenchPointer.Cancelled)
+    {
+        if (!externalInputControl && drawing &&
+            (SparkBenchPointer.Cancelled || IsPointerOverUI() || !Application.isFocused))
+        {
+            CancelWire();
+            SetHoveredTerminal(null);
+            return;
+        }
+    }
+#elif UNITY_ANDROID && !UNITY_EDITOR
     if (!externalInputControl && drawing &&
         (SparkBenchPointer.Cancelled || IsPointerOverUI() || !Application.isFocused))
     {
@@ -1698,7 +1709,9 @@ public void CancelWire()
 
         private static bool IsPointerOverUI()
         {
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR
+            return SparkBenchPointer.IsOverUI();
+#elif UNITY_ANDROID && !UNITY_EDITOR
             return SparkBenchPointer.IsOverUI();
 #else
             UnityEngine.EventSystems.EventSystem events = UnityEngine.EventSystems.EventSystem.current;

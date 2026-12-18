@@ -1,0 +1,24 @@
+2026-12-18T07:58:56.0231265Z QA isolated 6000.3.19f1 Android
+2026-12-18T07:59:49.5970622Z preview success Succeeded sec=3.558 reason= size=1920x1080
+2026-12-18T07:59:52.8049440Z preview failure Recovered sec=3.179 reason=Simulated failure; original view intact size=1920x1080
+2026-12-18T07:59:53.2670166Z early cancel Recovered sec=0.454 reason=Cancelled before native load size=1920x1080
+2026-12-18T08:00:02.2569677Z enter + duplicate Succeeded sec=8.954 reason= size=1920x1080
+2026-12-18T08:00:02.2609853Z QA-only unlocked through 6. active=0
+2026-12-18T08:00:03.4643551Z hub to lab paused Succeeded sec=1.199 reason= size=1920x1080
+2026-12-18T08:00:04.7283865Z restart Succeeded sec=1.239 reason= size=1920x1080
+2026-12-18T08:00:05.6657690Z invalid index Recovered sec=0.935 reason=Level change blocked size=1920x1080
+2026-12-18T08:00:06.9960680Z open 3 Succeeded sec=1.310 reason= size=1920x1080
+2026-12-18T08:00:08.2498676Z 3 to 4 Succeeded sec=1.232 reason= size=1920x1080
+2026-12-18T08:00:09.4946051Z 4 to 5 Succeeded sec=1.216 reason= size=1920x1080
+2026-12-18T08:00:09.4992293Z Level5 persistent resistors=7 workstation slots=2
+2026-12-18T08:00:09.9396515Z PASS native connected resistor
+2026-12-18T08:00:11.2182881Z 5 to 6 Succeeded sec=1.260 reason= size=1920x1080
+2026-12-18T08:00:11.2201026Z PASS relocating stock remains registered and stored
+2026-12-18T08:00:12.4262762Z hub return Succeeded sec=1.190 reason= size=1920x1080
+2026-12-18T08:00:13.3392411Z resume Recovered sec=0.910 reason=Level unavailable size=1920x1080
+2026-12-18T08:00:13.3438814Z ABORT System.InvalidOperationException: resume result
+  at ProjectSpark.CircuitGate.Editor.SparkGateSmoke.Route (System.String name, System.Action invoke, System.Boolean success) [0x00130] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\CircuitGate\Editor\SparkGateSmoke.cs:91 
+  at ProjectSpark.CircuitGate.Editor.SparkGateSmoke.Run () [0x0095c] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\CircuitGate\Editor\SparkGateSmoke.cs:127 
+  at ProjectSpark.CircuitGate.Editor.SparkGateSmoke.Start () [0x0003c] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\CircuitGate\Editor\SparkGateSmoke.cs:80 
+2026-12-18T08:00:13.3438814Z END failures=1
+2026-12-18T08:00:14.6514900Z Identity restored=True original profile unchanged=True

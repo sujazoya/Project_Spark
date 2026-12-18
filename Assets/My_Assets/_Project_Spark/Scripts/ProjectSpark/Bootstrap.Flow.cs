@@ -62,6 +62,7 @@ namespace ProjectSpark.Bootstrap
         internal static void ConsumeBack() => handledBack = Time.frameCount;
         internal static bool HandleHubBack()
         {
+            if (ProjectSpark.CircuitGate.SparkCircuitGate.IsBlockingGameplayInput) return true;
             if (handledBack == Time.frameCount) return true;
             if (!owner) return false;
             if (owner.page==Page.Lab && (!owner.panels || owner.panels.IsModalOpen || owner.Working || owner.panels.FocusedId!="None"))
@@ -175,7 +176,8 @@ namespace ProjectSpark.Bootstrap
                 Return();
         }
         void Return() { if (levels) Home(); else Welcome(); }
-        void Enter()
+        void Enter() => GateEnter();
+        void EnterNative()
         {
             if (navigation != Navigation.Welcome && navigation != Navigation.Failed) return;
             if (Maintenance) { Error("The laboratory is undergoing maintenance.", Welcome); return; }
@@ -221,11 +223,12 @@ namespace ProjectSpark.Bootstrap
                 while (!operation.isDone)
                 {
                     bar.anchorMax = new Vector2(operation.progress, 1);
+                    if(sceneGate)sceneGate.Report(sceneTicket,"Loading laboratory",operation.progress);
                     IsolationPoll("MAIN_PROGRESS", operation, ref isolationNext);
                     if (!slow && Time.realtimeSinceStartupAsDouble - loadStarted > 45)
                     {
                         slow = true;
-                        stage.text = "Still loading the laboratory…";
+                        stage.text = "Still loading the laboratoryâ€¦";
                         SparkLoadTrace.Write("SCENE_LOAD_SLOW", loadStarted);
                     }
                     yield return null;
@@ -287,6 +290,7 @@ namespace ProjectSpark.Bootstrap
         IEnumerator WaitForLaboratory()
         {
             navigation = Navigation.Binding;
+            if(sceneGate)sceneGate.Report(sceneTicket,"Binding laboratory");
             IsolationTrace("BIND_WAIT_BEGIN");
             if (temporaryInput) Destroy(temporaryInput);
             temporaryInput = null;
@@ -325,6 +329,11 @@ namespace ProjectSpark.Bootstrap
             cover.gameObject.SetActive(true);
             launcher.gameObject.SetActive(false);
             Error(message, retry);
+            if(sceneGate){
+                if(ErrorReady())sceneGate.ResolveFailure(sceneTicket,message,true);
+                else sceneGate.RequireRecovery(sceneTicket,reason);
+                sceneGate=null;
+            }
         }
 
         void RetryBinding()
@@ -369,12 +378,21 @@ namespace ProjectSpark.Bootstrap
             }
             SparkLoadTrace.Write("BOOTSTRAP_COMPLETED", bootStarted);
             IsolationTrace("HUB_READY");
+            if(sceneGate){
+                if(HubReady())sceneGate.Ready(sceneTicket,"Hub ready");
+                else sceneGate.RequireRecovery(sceneTicket,"Hub ownership lost");
+                sceneGate=null;
+            }
         }
 
         void OpenHub()
         {
             if (!panels || ownsPause || returning || navigation != Navigation.Playing) return;
             if (Working) { StartCoroutine(WaitForTool()); return; }
+            GateHub();
+        }
+        void OpenHubNative()
+        {
             returning = true;
             returnStarted = Time.realtimeSinceStartupAsDouble;
             SparkLoadTrace.Write("RETURN_STARTED", returnStarted, levels.ActiveLevelIndex);
@@ -423,6 +441,12 @@ namespace ProjectSpark.Bootstrap
             (levels.IsPlaying || levels.IsCompleted || levels.RuntimeState == LevelGamePlayManager.LevelRuntimeState.Failed);
         void ResumeLab()
         {
+            if(levels && Loaded(levels.ActiveLevelIndex)&&navigation==Navigation.Hub)
+                GatePick(levels.ActiveLevelIndex);
+            else ResumeLabNative();
+        }
+        void ResumeLabNative()
+        {
             if (Maintenance || !levels || !levels.ActiveLevel || !Loaded(levels.ActiveLevelIndex) || !CanPlay(levels.ActiveLevelIndex))
             { Error("Select an available level to enter the lab.", Campaign); return; }
             if (!panels || !registered || !panels.Close(HubId) || page != Page.Lab)
@@ -437,18 +461,7 @@ namespace ProjectSpark.Bootstrap
             void Change()
             {
                 if (switchingLevel || navigation != Navigation.Hub) return;
-                switchingLevel = true;
-                try
-                {
-                    if (!Working && CanPlay(index) && progress.StartLevel(index) && Loaded(index)) ResumeLab();
-                    else Error("Level unavailable. Check the campaign and retry.", Campaign);
-                }
-                catch (Exception ex)
-                {
-                    SparkLoadTrace.Write("LEVEL_LOAD_FAILED", loadStarted, index, "selection_" + ex.GetType().Name);
-                    Error("The workbench could not open. Choose a level to retry.", Campaign);
-                }
-                finally { switchingLevel = false; }
+                GatePick(index);
             }
             if (Loaded(levels.ActiveLevelIndex) && !levels.IsCompleted)
                 Confirm("Change level?", "The current workbench will close. Unfinished edits may be lost.", "Change level", Change, Campaign);
@@ -457,7 +470,7 @@ namespace ProjectSpark.Bootstrap
         void Native(string id)
         {
             if (!panels || !panels.Find(id) || (id == "shop" && SparkV13RemoteClient.BlocksStore)) { Home(); return; }
-            ResumeLab();
+            ResumeLabNative();
             if (page == Page.Lab) panels.Open(id);
         }
         void OnDestroy()

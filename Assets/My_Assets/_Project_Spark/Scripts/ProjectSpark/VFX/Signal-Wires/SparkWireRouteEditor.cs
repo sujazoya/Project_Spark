@@ -223,7 +223,7 @@ namespace ProjectSpark.Gameplay
             }
         }
 
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR || (UNITY_ANDROID && !UNITY_EDITOR)
         private void OnApplicationPause(bool paused)
         {
             if (paused) CancelTouchEdit();
@@ -239,7 +239,16 @@ namespace ProjectSpark.Gameplay
         private void Update()
         {
             if (!editMode || registry == null || sceneCamera == null) return;
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR
+            if (SparkBenchPointer.UsingTouch || SparkBenchPointer.Cancelled)
+            {
+                if (SparkBenchPointer.Cancelled || SparkBenchPointer.IsOverUI() || !Application.isFocused)
+                {
+                    CancelTouchEdit();
+                    return;
+                }
+            }
+#elif UNITY_ANDROID && !UNITY_EDITOR
             if (SparkBenchPointer.Cancelled || SparkBenchPointer.IsOverUI() || !Application.isFocused)
             {
                 CancelTouchEdit();
@@ -291,7 +300,9 @@ namespace ProjectSpark.Gameplay
                 }
                 return;
             }
-#if !(UNITY_ANDROID && !UNITY_EDITOR)
+#if UNITY_EDITOR
+            if (SparkBenchPointer.IsOverUI()) return;
+#elif !(UNITY_ANDROID && !UNITY_EDITOR)
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
 #endif
 

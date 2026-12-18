@@ -91,6 +91,15 @@ namespace ProjectSpark.Gameplay.Shelf
         public int AllowedSlotCount =>
             allowedSlots.Count;
 
+        // Read-only snapshot of the native level permissions for the digital shelf.
+        // Never modify permissions or register/activate objects from the UI.
+        internal void CopyDigitalShelfAllowedItems(List<SparkShelfItem> destination)
+        {
+            destination.Clear();
+            foreach (var item in allowedItems) if (item) destination.Add(item);
+        }
+        internal bool IsDigitalShelfItemAllowed(SparkShelfItem item) => item && allowedItems.Contains(item);
+
         internal bool AllowsPlacement(SparkShelfItem item, SparkShelfSlot slot) =>
             item && slot && allowedItems.Contains(item) && allowedSlots.Contains(slot);
 

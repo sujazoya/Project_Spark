@@ -214,8 +214,9 @@ namespace ProjectSpark.Gameplay
 
                         // Preserve purchased items before destroying
                         // workstation and storage slots in the old layout.
-                        if (!objectShelf.TryPrepareLevelUnload(
+                        if (!objectShelf.TryPrepareLevelReplacement(
                                 previous.transform,
+                                circuitSystem,
                                 out string unloadReason))
                         {
                             Debug.LogWarning(

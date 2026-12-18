@@ -721,6 +721,30 @@ namespace ProjectSpark.Gameplay
         /// Note: Configure cancels the current shelf selection.
         /// Call this after layout changes, not on every frame.
         /// </summary>
+        private void RecoverDigitalStorageBeforeConfigure(LevelShelfConfiguration config)
+        {
+            if (!Application.isPlaying || !objectShelf || !objectShelf.isActiveAndEnabled ||
+                config == null || config.availableItems == null) return;
+            int candidates = 0, restored = 0, blocked = 0;
+            foreach (SparkShelfItem item in config.availableItems)
+            {
+                if (!item || item.CurrentSlot || item.IsMoving || !item.isActiveAndEnabled ||
+                    !item.AllowTouch || !item.GetComponentInParent<SparkDigitalShelfV4Presentation>(true)) continue;
+                candidates++;
+                // V5.3 is the single authority: it verifies registration, intended slot,
+                // native selection, circuit isolation, reservation and occupancy.
+                if (objectShelf.TryRepairDigitalStorage(item, out string reason)) restored++;
+                else
+                {
+                    blocked++;
+                    if (logChanges) Debug.LogWarning("[DigitalShelfV6] " + item.ItemId + " | " + reason, item);
+                }
+            }
+            if (candidates > 0)
+                Debug.Log("[DigitalShelfV6] Native pre-configuration recovery: candidates=" + candidates +
+                    " restored=" + restored + " blocked=" + blocked, this);
+        }
+
         public void RefreshRuntimeWorkstationSlots()
         {
             ResolveReferences();
@@ -759,6 +783,10 @@ namespace ProjectSpark.Gameplay
 
                 return;
             }
+
+            // V6: restore authorized authored stock before exposing the inventory
+            // to native placement or AI. Keep the V5.3 panel fallback intact.
+            RecoverDigitalStorageBeforeConfigure(config);
 
             SparkShelfSlot[] activeSlots =
                 CollectAllowedSlots(config);

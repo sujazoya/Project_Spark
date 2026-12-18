@@ -19,7 +19,7 @@ namespace ProjectSpark.Cameras
         [SerializeField] private Transform room;
         [SerializeField] private HolographicViewerCamera legacyViewer;
         private Camera output;
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR || (UNITY_ANDROID && !UNITY_EDITOR)
         private int cameraTouchA, cameraTouchB;
         private Vector2 cameraTouchCenter, cameraTouchSpan;
         private Vector2Int cameraTouchViewport;
@@ -421,7 +421,7 @@ namespace ProjectSpark.Cameras
 
         private void UpdateWallInput()
         {
-            if (!CanAdjustWall) { ResetWallGesture(); return; }
+            if (ProjectSpark.CircuitGate.SparkCircuitGate.IsBlockingGameplayInput || !CanAdjustWall) { ResetWallGesture(); return; }
             var viewport = new Vector2Int(Screen.width, Screen.height);
             if (viewport != wallInputViewport)
             {
@@ -544,9 +544,9 @@ namespace ProjectSpark.Cameras
             if (wallCamera) { UpdateWallInput(); return; }
             if(!ownsCamera&& !DedicatedCameraActive())return;
             if(ownsCamera&&brain.ChannelMask!=OutputChannels.Channel14)return;
-            if (!Application.isFocused || SignalWireBuilder.AnyWireDrawing || ProjectSpark.UIManagement.SparkUIMonitorDashboard.IsConsoleVisible)
+            if (ProjectSpark.CircuitGate.SparkCircuitGate.IsBlockingGameplayInput || !Application.isFocused || SignalWireBuilder.AnyWireDrawing || ProjectSpark.UIManagement.SparkUIMonitorDashboard.IsConsoleVisible)
             {
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR || (UNITY_ANDROID && !UNITY_EDITOR)
                 cameraTouchA = cameraTouchB = 0;
 #endif
                 drag=Drag.None;goalYaw=yaw;goalPitch=pitch;goalDistance=distance;goalPan=pan;
@@ -564,7 +564,43 @@ namespace ProjectSpark.Cameras
                 if(keyboard.digit4Key.wasPressedThisFrame||keyboard.numpad4Key.wasPressedThisFrame)SelectView(3);
                 if(keyboard.digit5Key.wasPressedThisFrame||keyboard.numpad5Key.wasPressedThisFrame)SelectView(4);
             }
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR
+            if (SparkBenchPointer.UsingTouch)
+            {
+                drag = Drag.None;
+                UpdateTouchCamera();
+                return;
+            }
+            cameraTouchA = cameraTouchB = 0;
+            if (!SparkBenchPointer.MouseInputAllowed) { drag = Drag.None; return; }
+            var mouse=Mouse.current;
+            if(mouse==null)return;
+            bool overUI=SparkBenchPointer.IsOverUI();
+            Vector2 pointer=mouse.position.ReadValue();
+            if (IsPointerOverViewControls(pointer))
+                overUI=true;
+            if(drag==Drag.Orbit&&!mouse.rightButton.isPressed||drag==Drag.Pan&&!mouse.middleButton.isPressed)
+                drag=Drag.None;
+            if(drag==Drag.None&&!overUI&&(mouse.rightButton.wasPressedThisFrame||mouse.middleButton.wasPressedThisFrame))
+            {
+                drag=mouse.rightButton.wasPressedThisFrame?Drag.Orbit:Drag.Pan;
+                lastPointer=pointer;
+            }
+            Vector2 delta=pointer-lastPointer;
+            lastPointer=pointer;
+            if(drag==Drag.Orbit)
+            {
+                goalYaw=Mathf.Clamp(goalYaw+delta.x*.17f*SparkBenchPointer.EditorOrbitSensitivity,-95,95);
+                goalPitch=Mathf.Clamp(goalPitch-delta.y*.15f*SparkBenchPointer.EditorOrbitSensitivity,-20,40);
+            }
+            else if(drag==Drag.Pan)
+                goalPan=Vector2.ClampMagnitude(goalPan-delta*(.0038f*distance*SparkBenchPointer.EditorPanSensitivity),2.15f);
+            if(!overUI)
+            {
+                float raw=mouse.scroll.ReadValue().y;
+                ZoomStep(Mathf.Clamp(Mathf.Abs(raw)>8?raw/120:raw,-3,3)*SparkBenchPointer.EditorZoomSensitivity);
+            }
+#elif UNITY_ANDROID && !UNITY_EDITOR
             UpdateTouchCamera();
 #else
             var mouse=Mouse.current;
@@ -597,7 +633,36 @@ namespace ProjectSpark.Cameras
 #endif
         }
 
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR
+        private void UpdateTouchCamera()
+        {
+            if (!SparkBenchPointer.TryGetCameraPair(out int firstId, out int secondId, out var first, out var second) ||
+                IsPointerOverViewControls(first) || IsPointerOverViewControls(second))
+            {
+                cameraTouchA = cameraTouchB = 0;
+                return;
+            }
+            Vector2 center = (first + second) * .5f;
+            Vector2 span = second - first;
+            var viewport = new Vector2Int(Screen.width, Screen.height);
+            if (cameraTouchA == firstId && cameraTouchB == secondId && cameraTouchViewport == viewport)
+            {
+                float scale = 720f / Mathf.Max(1, Mathf.Min(viewport.x, viewport.y));
+                Vector2 delta = (center - cameraTouchCenter) * scale;
+                goalPan = Vector2.ClampMagnitude(goalPan - delta * (.0038f * distance * SparkBenchPointer.EditorPanSensitivity), 2.15f);
+                if (span.sqrMagnitude > 64f && cameraTouchSpan.sqrMagnitude > 64f)
+                {
+                    ZoomStep(Mathf.Clamp(Mathf.Log(span.magnitude / cameraTouchSpan.magnitude) * 9f * SparkBenchPointer.EditorZoomSensitivity, -2f, 2f));
+                    goalYaw = Mathf.Clamp(goalYaw + Vector2.SignedAngle(cameraTouchSpan, span) * SparkBenchPointer.EditorOrbitSensitivity, -95f, 95f);
+                }
+            }
+            cameraTouchA = firstId;
+            cameraTouchB = secondId;
+            cameraTouchViewport = viewport;
+            cameraTouchCenter = center;
+            cameraTouchSpan = span;
+        }
+#elif UNITY_ANDROID && !UNITY_EDITOR
         private void UpdateTouchCamera()
         {
             if (!SparkBenchPointer.TryGetCameraPair(out int firstId, out int secondId, out var first, out var second) ||
@@ -699,7 +764,12 @@ namespace ProjectSpark.Cameras
         {
             get
             {
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR
+                Rect safe = Screen.safeArea;
+                float width = Mathf.Min(ViewHudWidth, safe.width);
+                return new Rect(safe.center.x - width * .5f, Screen.height - safe.yMax + 78f,
+                    width, ViewHudHeight);
+#elif UNITY_ANDROID && !UNITY_EDITOR
                 Rect safe = Screen.safeArea;
                 float width = Mathf.Min(ViewHudWidth, safe.width);
                 return new Rect(safe.center.x - width * .5f, Screen.height - safe.yMax + 78f,

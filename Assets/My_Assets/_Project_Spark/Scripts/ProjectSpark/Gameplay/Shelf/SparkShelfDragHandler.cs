@@ -579,7 +579,9 @@ private void DisposePreview()
 
         private bool IsPointerOverUI()
         {
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_EDITOR
+            return SparkBenchPointer.IsOverUI();
+#elif UNITY_ANDROID && !UNITY_EDITOR
             return SparkBenchPointer.IsOverUI();
 #else
             return EventSystem.current != null &&

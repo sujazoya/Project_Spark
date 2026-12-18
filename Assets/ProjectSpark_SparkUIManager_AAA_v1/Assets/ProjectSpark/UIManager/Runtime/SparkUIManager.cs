@@ -36,7 +36,7 @@ namespace ProjectSpark.UIManagement
         public static bool SuppressWorkbenchAnnotations =>
             SparkUIMonitorDashboard.IsConsoleVisible || (Instance && Instance.IsModalOpen);
 
-        public bool IsGameplayInputBlocked { get { return SparkUIMonitorDashboard.IsConsoleVisible || registeredPanels.Any(p => p && p.IsVisible && (p.BlocksGameplayInput || p.Layer == SparkUILayer.Modal || p.Layer == SparkUILayer.Fullscreen)); } }
+        public bool IsGameplayInputBlocked { get { return ProjectSpark.CircuitGate.SparkCircuitGate.IsBlockingGameplayInput || SparkUIMonitorDashboard.IsConsoleVisible || registeredPanels.Any(p => p && p.IsVisible && (p.BlocksGameplayInput || p.Layer == SparkUILayer.Modal || p.Layer == SparkUILayer.Fullscreen)); } }
         public bool IsPointerOverUI { get { return EventSystem.current && EventSystem.current.IsPointerOverGameObject(); } }
         public int OpenCount { get { return registeredPanels.Count(p => p && p.IsVisible); } }
         public int TransitionCount { get { return running.Count; } }
@@ -50,6 +50,7 @@ namespace ProjectSpark.UIManagement
         private void OnDestroy() { if (Instance == this) Instance = null; }
         private void Update()
         {
+            if (ProjectSpark.CircuitGate.SparkCircuitGate.IsBlockingGameplayInput) return;
             if(Time.unscaledTime >= nextNativePoll)
             {
                 nextNativePoll=Time.unscaledTime+.18f;

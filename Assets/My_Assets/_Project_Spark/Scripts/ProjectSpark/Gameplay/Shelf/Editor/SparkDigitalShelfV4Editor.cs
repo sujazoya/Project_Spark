@@ -56,7 +56,7 @@ namespace ProjectSpark.Gameplay.Shelf.Editor
             if(refs!=279) throw new InvalidOperationException("Expected 279 native level inventory references, found "+refs+". Re-audit required.");
             var list=new List<Renderer>();
             foreach(var r in root.GetComponentsInChildren<Renderer>(true))
-                if(!r.GetComponentInParent<SparkShelfItem>(true)) list.Add(r);
+                if(!r.GetComponentInParent<SparkShelfItem>(true) && !r.GetComponent("TMP_SubMesh")) list.Add(r);
             decoration=list.ToArray();
             if(decoration.Length==0) throw new InvalidOperationException("No rack renderers found.");
             var folder=Path.Combine("Reports","SparkDigitalShelfV4"); Directory.CreateDirectory(folder);
@@ -78,6 +78,44 @@ namespace ProjectSpark.Gameplay.Shelf.Editor
             Undo.RecordObject(view,"Bind digital storage presentation"); view.Configure(panel,slots,renderers);
             PrefabUtility.RecordPrefabInstancePropertyModifications(view); EditorUtility.SetDirty(view); EditorSceneManager.MarkSceneDirty(root.gameObject.scene);
             Debug.Log("[DigitalShelfV4] BAKED: review and save MainMenu, then test Play Mode.",view);
+        }
+        [MenuItem("Tools/Project Spark/Digital Shelf V5/00 Repair V4 renderer bindings (Undoable)")]
+        public static void RepairBindings()
+        {
+            Inspect(out var root,out var panel,out var slots,out var renderers);
+            var scene=root.gameObject.scene;
+            var views=All<SparkDigitalShelfV4Presentation>(scene);
+            if(views.Count!=1 || views[0].transform!=root || !views[0].isActiveAndEnabled)
+                throw new InvalidOperationException("Expected one active presentation on the audited shelf root.");
+            var view=views[0];
+            var lines=new List<string>{"V5.1 renderer binding repair", "Fresh stable candidates: "+renderers.Length};
+            var seen=new HashSet<Renderer>(); var fresh=new HashSet<Renderer>(renderers);
+            using(var so=new SerializedObject(view))
+            {
+                var array=so.FindProperty("decoration");
+                if(array==null || !array.isArray) throw new InvalidOperationException("Decoration field missing.");
+                lines.Add("Previous array size: "+array.arraySize);
+                for(int i=0;i<array.arraySize;i++)
+                {
+                    var p=array.GetArrayElementAtIndex(i); var r=p.objectReferenceValue as Renderer;
+                    if(!r) lines.Add("MISSING index "+i+" instanceID="+p.objectReferenceInstanceIDValue);
+                    else if(!seen.Add(r)) lines.Add("DUPLICATE index "+i+" "+PathOf(r.transform));
+                    else if(!fresh.Contains(r)) lines.Add("OUTSIDE STABLE SCOPE index "+i+" "+PathOf(r.transform));
+                }
+            }
+            foreach(var r in renderers) if(!seen.Contains(r)) lines.Add("NEW BINDING: "+PathOf(r.transform));
+            var folder=Path.Combine("Reports","SparkDigitalShelfV5"); Directory.CreateDirectory(folder);
+            var report=Path.Combine(folder,"RendererBindingRepair.txt");
+            lines.Add("Generated TMP_SubMesh renderers are excluded from persistent bindings.");
+            File.WriteAllLines(report,lines);
+            if(!EditorUtility.DisplayDialog("Repair shelf presentation bindings", "Rebind "+renderers.Length+" audited stable rack renderers and the existing 12 slots. No stock or geometry is deleted. See RendererBindingRepair.txt and V4 PresentationPreview.txt. Back up saved MainMenu and apply?", "Repair bindings", "Cancel"))return;
+            var backup=Path.Combine(folder,"MainMenu_before_rebind_"+DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff")+".unity.bak");
+            File.Copy(scene.path,backup,false);
+            Undo.RecordObject(view,"Repair digital shelf renderer bindings");
+            view.Configure(panel,slots,renderers);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(view); EditorUtility.SetDirty(view); EditorSceneManager.MarkSceneDirty(scene);
+            File.AppendAllText(report,Environment.NewLine+"REBOUND: "+renderers.Length+" stable renderers. Backup: "+backup+Environment.NewLine+"Save scene and rerun Preview.");
+            Debug.Log("[DigitalShelfV5.1] Renderer bindings repaired: "+renderers.Length+" stable renderers. Save MainMenu and rerun V5 Preview.",view);
         }
         [MenuItem(Menu+"03 Remove digital presentation (Undoable)")]
         public static void Remove()
