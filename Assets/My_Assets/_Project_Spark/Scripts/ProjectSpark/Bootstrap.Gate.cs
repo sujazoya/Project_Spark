@@ -60,10 +60,15 @@ namespace ProjectSpark.Bootstrap
                 switchingLevel=true;
                 try
                 {
-                    if(navigation==Navigation.Hub&&!Working&&CanPlay(index)&&
-                        (Loaded(index)||progress.StartLevel(index))&&Loaded(index))
+                    if(navigation==Navigation.Hub&&CanPlay(index)&&
+                        (Loaded(index)||(!Working&&progress.StartLevel(index)))&&Loaded(index))
                     {
                         ResumeLabNative();
+                        if(gate && navigation==Navigation.Playing && Loaded(index) && !LabReady())
+                        {
+                            StartCoroutine(WaitForInput(gate,id,index));
+                            return;
+                        }
                         opened=LabReady()&&Loaded(index);
                     }
                     else Error("Level unavailable. Check the campaign and retry.",Campaign);
@@ -71,8 +76,19 @@ namespace ProjectSpark.Bootstrap
                 finally {switchingLevel=false;}
                 if(!gate)return;
                 if(opened)gate.Ready(id);
-                else SparkGateRoute.Failed(gate,id,"Level unavailable",()=>HubReady()||ErrorReady());
+                else SparkGateRoute.Failed(gate,id,$"Level unavailable: {navigation}/{page}, allowed={CanPlay(index)}, busy={Working}",()=>HubReady()||ErrorReady());
             },HubReady);
+        }
+        System.Collections.IEnumerator WaitForInput(SparkGateCoordinator gate,int id,int index)
+        {
+            double deadline=Time.realtimeSinceStartupAsDouble+5;
+            gate.Report(id,"Restoring controls");
+            while(gate&&gate.ActiveTicket==id&&Time.realtimeSinceStartupAsDouble<deadline)
+            {
+                if(LabReady()&&Loaded(index)){gate.Ready(id);yield break;}
+                yield return null;
+            }
+            if(gate&&gate.ActiveTicket==id)SparkGateRoute.Failed(gate,id,"Controls unavailable",HubReady);
         }
         void ApplyGateSettings()
         {

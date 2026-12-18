@@ -16,6 +16,7 @@ namespace ProjectSpark.GlobalServices.Identity
     {
         private FirebaseAuth auth;
         private volatile bool disposed;
+        private readonly bool productionLogin;
         private SynchronizationContext context;
         public event Action SessionChanged;
         public string Uid => auth?.CurrentUser?.UserId ?? "";
@@ -33,14 +34,17 @@ namespace ProjectSpark.GlobalServices.Identity
         public bool PlatformSignedIn => false;
         public string PlatformPlayerId => "";
 #endif
-        public SparkFirebasePlayGamesProvider(bool allowPlayGames)
+        public SparkFirebasePlayGamesProvider(bool allowPlayGames, bool productionLogin = false)
         {
+            this.productionLogin = productionLogin;
 #if SPARK_IDENTITY_PLAY_GAMES || SPARK_IDENTITY_FIREBASE_PGS
             var settings = allowPlayGames ? PlayGamesSettings.LoadInstance() : null;
             canExchangeServerCode = settings && settings.AppId == SparkPlayGamesResourceMap.AppId &&
                 SparkPlayGamesResourceMap.Load() != null &&
                 (settings.WebClientId ?? "").StartsWith(settings.AppId + "-", StringComparison.Ordinal) &&
                 settings.WebClientId.EndsWith(".apps.googleusercontent.com", StringComparison.Ordinal);
+            if (productionLogin && canExchangeServerCode)
+                canExchangeServerCode = SparkProductionLogin.MatchesApprovedWebClient(settings.WebClientId);
             this.allowPlayGames = canExchangeServerCode;
 #endif
         }
@@ -51,18 +55,46 @@ namespace ProjectSpark.GlobalServices.Identity
             if (await FirebaseApp.CheckAndFixDependenciesAsync() != DependencyStatus.Available) throw new IdentityRejected("Firebase dependencies unavailable.");
             EnsureAlive();
             var app = FirebaseApp.DefaultInstance;
-            if (!string.Equals(app.Options.ProjectId, expectedProject, StringComparison.Ordinal) ||
-                app.Options.ProjectId != SparkIdentityRules.StagingProject || app.Options.AppId != SparkIdentityRules.StagingAppId)
-                throw new IdentityRejected("Firebase staging project or Android app registration does not match.");
+            bool registrationMatches = productionLogin
+                ? SparkProductionLogin.AllowedNow() && SparkProductionLogin.MatchesRegistration(app.Options.ProjectId, app.Options.AppId)
+                : app.Options.ProjectId == SparkIdentityRules.StagingProject && app.Options.AppId == SparkIdentityRules.StagingAppId;
+            if (!string.Equals(app.Options.ProjectId, expectedProject, StringComparison.Ordinal) || !registrationMatches)
+                throw new IdentityRejected("Firebase project or Android app registration does not match.");
+            if (productionLogin && !PlayGamesAvailable)
+                throw new IdentityRejected("The reviewed Play Games configuration is incomplete.");
             auth = FirebaseAuth.DefaultInstance;
             auth.StateChanged += OnStateChanged;
         }
         private void OnStateChanged(object sender, EventArgs e) { context.Post(_ => { if (!disposed) SessionChanged?.Invoke(); }, null); }
         private void EnsureAlive() { if (disposed) throw new IdentityRejected("Identity provider stopped."); }
+        internal bool HasPlayGamesFirebaseSession
+        {
+            get
+            {
+#if SPARK_IDENTITY_PLAY_GAMES || SPARK_IDENTITY_FIREBASE_PGS
+                var user = auth?.CurrentUser;
+                if (user == null || user.IsAnonymous || user.ProviderData == null) return false;
+                foreach (var info in user.ProviderData)
+                    if (info != null && info.ProviderId == PlayGamesAuthProvider.ProviderId) return true;
+#endif
+                return false;
+            }
+        }
 #if SPARK_IDENTITY_PLAY_GAMES || SPARK_IDENTITY_FIREBASE_PGS
         private async Task<T> WhileAlive<T>(Task<T> pending)
         {
-            await Task.WhenAny(pending, stopped.Task);
+            if (productionLogin)
+            {
+                using (var timeout = new CancellationTokenSource())
+                {
+                    var delay = Task.Delay(TimeSpan.FromSeconds(90), timeout.Token);
+                    var completed = await Task.WhenAny(pending, stopped.Task, delay);
+                    timeout.Cancel();
+                    if (completed == delay)
+                        throw new IdentityRejected("Play Games timed out. Retry when the connection is stable.");
+                }
+            }
+            else await Task.WhenAny(pending, stopped.Task);
             EnsureAlive();
             return await pending;
         }
@@ -71,7 +103,7 @@ namespace ProjectSpark.GlobalServices.Identity
         async Task AuthenticatePlatformAsync(bool interactive)
         {
             EnsureAlive();
-            if (!PlayGamesAvailable) throw new IdentityRejected("Play Games is disabled or its staging setup is incomplete.");
+            if (!PlayGamesAvailable) throw new IdentityRejected("Play Games is disabled or its setup is incomplete.");
             platform ??= PlayGamesPlatform.Instance;
             if (PlatformSignedIn) return;
             var pending = new TaskCompletionSource<SignInStatus>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -100,6 +132,7 @@ namespace ProjectSpark.GlobalServices.Identity
         public async Task SubmitProgressAsync(AbsoluteV13.SparkV13RemoteClient.PlayGamesEvidence evidence)
         {
             EnsureAlive();
+            if (productionLogin) throw new IdentityRejected("Production score and achievement submission is not authorized.");
             bool SamePlayer() => PlatformSignedIn && !Anonymous && Uid == evidence.uid && platform.GetUserId() == evidence.playerId;
             if (!SamePlayer()) throw new IdentityRejected("Sign in with the Play Games account named by the signed evidence.");
             if (evidence.kind != "ACHIEVEMENT")
@@ -151,7 +184,7 @@ namespace ProjectSpark.GlobalServices.Identity
         public Task SubmitProgressAsync(AbsoluteV13.SparkV13RemoteClient.PlayGamesEvidence evidence) => Task.FromException(new IdentityRejected("Play Games adapter not compiled."));
         private Task<Credential> CredentialAsync() => Task.FromException<Credential>(new IdentityRejected("Play Games adapter not compiled."));
 #endif
-        public async Task CreateAnonymousAsync() { EnsureAlive(); if (!string.IsNullOrEmpty(Uid)) throw new IdentityRejected("Account already active."); await auth.SignInAnonymouslyAsync(); }
+        public async Task CreateAnonymousAsync() { EnsureAlive(); if (productionLogin) throw new IdentityRejected("Production cloud guests are not authorized."); if (!string.IsNullOrEmpty(Uid)) throw new IdentityRejected("Account already active."); await auth.SignInAnonymouslyAsync(); }
         public async Task SignInAsync()
         {
             var credential = await CredentialAsync(); EnsureAlive();
@@ -160,6 +193,7 @@ namespace ProjectSpark.GlobalServices.Identity
         }
         public async Task LinkAsync(string expectedUid)
         {
+            if (productionLogin) throw new IdentityRejected("Production guest linking requires a separate data review.");
             var credential = await CredentialAsync(); EnsureAlive();
             var user = auth.CurrentUser;
             if (user == null || user.UserId != expectedUid || !user.IsAnonymous) throw new IdentityRejected("Cloud guest changed; link canceled.");

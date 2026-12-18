@@ -20,7 +20,7 @@ namespace ProjectSpark.CircuitGate.Editor
     {
         const string Root="Reports/CircuitGateIntegration/";
         const string Key="CircuitGate.Smoke";
-        const string QA="Spark Gate QA 7b0142";
+        const string QA="Spark Gate QA 7b0144";
         const BindingFlags Flags=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance;
         static SparkGateCoordinator gate;
         static LevelGamePlayManager m;
@@ -98,18 +98,29 @@ namespace ProjectSpark.CircuitGate.Editor
             await Until(()=>Nav=="Welcome");
             await Route("preview success",()=>gate.PreviewCoordinated(false));
             await Route("preview failure",()=>gate.PreviewCoordinated(true),false);
+            gate.PreviewCoordinated(false);
+            await Until(()=>gate.Stage==GateTransaction.Stage.Loading);
+            Check(gate.Cancel(gate.ActiveTicket),"cancel loading");
+            await Until(()=>!gate.IsBusy);
+            Check(gate.GetHistory(0).Outcome=="Recovered","loading cancel");
+            Note("PASS simulated in-flight cancellation");
             await Route("early cancel",()=>{gate.PreviewCoordinated(false);Check(gate.Cancel(gate.ActiveTicket),"cancel");},false);
             await Route("enter + duplicate",()=>{Call(boot,"Enter");int t=gate.ActiveTicket;Call(boot,"Enter");Check(t==gate.ActiveTicket,"duplicate");});
             Check(Nav=="Hub"&&Time.timeScale==0,"paused hub");
             m=One<LevelGamePlayManager>();
-            for(int i=0;i<6;i++)if(!m.CanStartLevel(i))m.LevelProgression.UnlockLevel(i);
+            for(int i=0;i<6;i++)if(!m.LevelProgression.CanPlayLevel(i))m.LevelProgression.UnlockLevel(i);
             Note("QA-only unlocked through 6. active="+m.ActiveLevelIndex);
             await Route("hub to lab paused",()=>Call(boot,"ResumeLab"));
             Check(Nav=="Playing","lab ownership");
             await Route("restart",m.RequestRestart);
             await Route("invalid index",()=>SparkGateRoute.Level(m,-1,"Invalid",()=>m.StartLevel(-1)),false);
             Check(SparkGateRoute.Loaded(m,m.ActiveLevelIndex),"source recovery");
-            await Route("open 3",()=>m.RequestNavigation(2));
+            try{await Victory();}catch(Exception e){Note("Victory failed "+e);failures++;}
+            var campaign=One<ProjectSpark.UI.SparkCampaignPanel>();
+            campaign.Open();
+            await Until(()=>campaign.IsOpen);
+            await Route("campaign open 3",()=>Call(campaign,"Launch",2));
+            Check(m.ActiveLevelIndex==2&&!campaign.IsOpen,"campaign focus");
             await Route("3 to 4",m.OnNextLevelButtonClicked);
             Check(m.ActiveLevelIndex==3,"4 not active");
             await Route("4 to 5",m.OnNextLevelButtonClicked);
@@ -124,10 +135,36 @@ namespace ProjectSpark.CircuitGate.Editor
                 Note("PASS relocating stock remains registered and stored");
             }
             await Route("hub return",()=>Call(boot,"OpenHub"));
+            Note($"Resume preflight {Nav} allowed={m.CanStartLevel(5)} progression={m.LevelProgression.CanPlayLevel(5)} active={m.ActiveLevelIndex} state={m.RuntimeState} input={((SparkGameplayController)Read(boot,"input")).isActiveAndEnabled}");
             await Route("resume",()=>Call(boot,"ResumeLab"));
             Check(Nav=="Playing"&&One<SparkGameplayController>().isActiveAndEnabled,"gameplay focus");
-            await Route("full scene reset",()=>One<SparkSceneReset>().ResetScene());
+            var current=UnityEngine.EventSystems.EventSystem.current;
+            Check(current&&current.currentInputModule is UnityEngine.InputSystem.UI.InputSystemUIInputModule,"UI input");
+            Note("PASS gameplay and UI ownership after reveal");
+            await Route("previous",m.OnPreviousLevelButtonClicked);
+            await Route("next",m.OnNextLevelButtonClicked);
+            await Route("full scene reset",()=>Object.FindFirstObjectByType<SparkSceneReset>().ResetScene());
             Check(Nav=="Hub"&&One<LevelGamePlayManager>()!=m,"scene rebound");
+        }
+        static async Task Victory(){
+            var bindings=m.SceneBindings;
+            Check(bindings.TryGetComponent("PowerSupply_01",out var component),"supply");
+            var supply=(SparkPowerSupply)component;
+            var use=new SparkInteractionContext(boot,supply,SparkInteractionType.Toggle,SparkToolType.Select,supply.transform.position,Vector3.up,default,supply.gameObject);
+            Check(supply.SetOutput(false,use).Succeeded,"power off");
+            var builder=Object.FindFirstObjectByType<AAAUI.VFX.SignalWireBuilder>();
+            void Link(string a,string b){
+                Check(bindings.TryGetTerminal(a,out var x)&&bindings.TryGetTerminal(b,out var y)&&builder.TryConnectTerminals(x,y),"wire "+a);
+            }
+            Link("Battery_positive","Register_Input");Link("Register_Output","LED_Anode");Link("LED_Cathode","Battery_negative");
+            Check(supply.SetOutput(true,use).Succeeded&&m.ElectricalSolver.SolveNow(),"power on");
+            await Until(()=>m.IsCompleted,10);
+            var director=Object.FindFirstObjectByType<SparkVictoryDirector>();
+            Check(director,"victory director");
+            await Until(()=>(bool)Read(director,"visible"),8);
+            director.Skip();
+            await Route("victory continue",director.Continue);
+            Check(m.ActiveLevelIndex==1,"next level");
         }
         static async Task<SparkShelfItem> ConnectStock(){
             var shelf=One<SparkObjectShelf>();

@@ -41,6 +41,8 @@ namespace ProjectSpark.GlobalServices.Identity
         public event Action Changed;
         private ISparkIdentityProvider provider;
         private bool alive;
+        private bool productionSession;
+        private string productionUid = "";
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Reset() { Instance = null; }
         // Explicit creation only. No SDK start or scene modification on import.
@@ -73,7 +75,71 @@ namespace ProjectSpark.GlobalServices.Identity
             catch (Exception) { if (alive) Status = "Operation failed. Account not automatically switched; inspect current session."; return false; }
             finally { Busy = false; Publish(); }
         }
-        public Task<bool> InitializeCloudAsync() => Run("Initialize staging identity", async () => {
+        public Task<bool> InitializeCloudAsync()
+        {
+            if (SparkProductionLogin.AllowedNow()) return SignInProductionAsync();
+            return InitializeStagingAsync();
+        }
+        public Task<bool> SignInProductionAsync() => Run("Connect Google Play Games account", async () =>
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR && !DEVELOPMENT_BUILD && SPARK_IDENTITY_PRODUCTION_LOGIN && (SPARK_IDENTITY_FIREBASE_PGS || (SPARK_IDENTITY_FIREBASE && SPARK_IDENTITY_PLAY_GAMES))
+            if (!SparkProductionLogin.AllowedNow())
+                throw new IdentityRejected("Production login is not approved.");
+            if (provider != null)
+            {
+                if (productionSession && !string.IsNullOrEmpty(CloudUid)) return;
+                throw new IdentityRejected("Another identity session is active.");
+            }
+            var candidate = new SparkFirebasePlayGamesProvider(true, true);
+            try
+            {
+                await candidate.InitializeAsync(SparkProductionLogin.FirebaseProject);
+                if (!alive || !SparkProductionLogin.AllowedNow())
+                    throw new IdentityRejected("Account connection interrupted.");
+                // Explicit button press, never startup or background sign-in.
+                // A previously authenticated Firebase session is restored without replacing its account.
+                if (string.IsNullOrEmpty(candidate.Uid)) await candidate.SignInAsync();
+                if (!alive || !SparkProductionLogin.AllowedNow() || !candidate.HasPlayGamesFirebaseSession)
+                    throw new IdentityRejected("No valid Play Games Firebase session. Contact support if another account is already present.");
+                provider = candidate;
+                productionSession = true;
+                productionUid = candidate.Uid;
+                provider.SessionChanged += OnProductionSessionChanged;
+                candidate = null;
+            }
+            finally { candidate?.Dispose(); }
+#else
+            await Task.CompletedTask;
+            throw new IdentityRejected("Production login adapter is unavailable in this build.");
+#endif
+        });
+
+        private void OnProductionSessionChanged()
+        {
+            if (!alive || !productionSession) return;
+            if (!SparkIdentityRules.SameAccount(productionUid, CloudUid))
+            {
+                ReleaseProductionProvider();
+                Status = "Account session changed. Reconnect explicitly.";
+            }
+            Publish();
+        }
+
+        private void ReleaseProductionProvider()
+        {
+            if (!productionSession) return;
+            var current = provider;
+            provider = null;
+            productionSession = false;
+            productionUid = "";
+            if (current != null)
+            {
+                current.SessionChanged -= OnProductionSessionChanged;
+                current.Dispose();
+            }
+        }
+
+        private Task<bool> InitializeStagingAsync() => Run("Initialize staging identity", async () => {
             if (provider != null) return;
             var config = Resources.Load<SparkIdentitySettings>("SparkIdentitySettings");
             var core = Resources.Load<SparkGlobalServicesSettings>("SparkGlobalServicesSettings");
@@ -104,7 +170,7 @@ namespace ProjectSpark.GlobalServices.Identity
             throw new IdentityRejected("Firebase Authentication adapter not compiled.");
 #endif
         });
-        private ISparkIdentityProvider RequireProvider() => provider ?? throw new IdentityRejected("Initialize staging identity first.");
+        private ISparkIdentityProvider RequireProvider() => provider ?? throw new IdentityRejected("Connect account services first.");
         private bool CanBrowsePlayGames(ServiceId service)
         {
             if (!PlatformSignedIn || Application.identifier != AbsoluteV13.SparkV13RemoteClient.StagingPackage) return false;
@@ -137,7 +203,9 @@ namespace ProjectSpark.GlobalServices.Identity
         });
         public Task<bool> SignOutAsync(bool confirmAnonymousLoss) => Run("Sign out of game account", () => {
             var p = RequireProvider(); if (p.Anonymous && !confirmAnonymousLoss) throw new IdentityRejected("Link your guest first or explicitly confirm potential loss of access.");
-            p.SignOut(); return Task.CompletedTask;
+            p.SignOut();
+            ReleaseProductionProvider();
+            return Task.CompletedTask;
         });
         public Task<bool> DeleteStagingAccountAsync(string confirmedUid) => Run("Delete staging account and cloud data", async () =>
         {
@@ -180,8 +248,8 @@ namespace ProjectSpark.GlobalServices.Identity
         [Serializable] sealed class DeletionResult { public string status; }
 #endif
         public void RefreshView() => Publish();
-        private void OnApplicationFocus(bool focused) { if (focused) OnProviderSessionChanged(); }
-        private void OnDestroy() { alive = false; if (Instance == this) { Instance = null; if (provider != null) { provider.SessionChanged -= OnProviderSessionChanged; provider.Dispose(); provider = null; } } }
+        private void OnApplicationFocus(bool focused) { if (focused) { if (productionSession) OnProductionSessionChanged(); else OnProviderSessionChanged(); } }
+        private void OnDestroy() { alive = false; if (Instance == this) { Instance = null; ReleaseProductionProvider(); if (provider != null) { provider.SessionChanged -= OnProviderSessionChanged; provider.Dispose(); provider = null; } } }
     }
     internal sealed class IdentityRejected : Exception { public IdentityRejected(string safeMessage) : base(safeMessage) {} }
     internal interface ISparkIdentityProvider : IDisposable

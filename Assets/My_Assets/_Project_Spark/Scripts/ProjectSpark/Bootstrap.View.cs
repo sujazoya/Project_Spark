@@ -197,7 +197,7 @@ namespace ProjectSpark.Bootstrap
                 Key(sheet,"DEV: Empty scene test", 680, 604, 245, 54, IsolationEnterProbe);
             Key(sheet,"Account",34,540,180,54,Account);
             Key(sheet,"Privacy",228,540,180,54,Privacy);
-            TextAt(sheet,identityAllowed?"Optional staging account available":"Local profile   /   No sign-in required",34,610,550,40,17,Soft);
+            TextAt(sheet,identityAllowed?"Optional account available":"Local profile   /   No sign-in required",34,610,550,40,17,Soft);
             Key(sheet,"Terms of service",937,604,233,54,()=>Legal("terms-of-service"));
         }
         void Error(string reason,Action retry)

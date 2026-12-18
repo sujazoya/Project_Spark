@@ -107,11 +107,12 @@ namespace ProjectSpark.Bootstrap
                 identity.Changed += RefreshSession;
                 var config = Resources.Load<SparkIdentitySettings>("SparkIdentitySettings");
                 var services = Resources.Load<SparkGlobalServicesSettings>("SparkGlobalServicesSettings");
-                identityAllowed = config && services && SparkNativeIdentityPolicy.StagingAllowed(
+                identityAllowed = SparkProductionLogin.Allowed(config, services) ||
+                    (config && services && SparkNativeIdentityPolicy.StagingAllowed(
                     !Application.isEditor && Application.platform == RuntimePlatform.Android && Debug.isDebugBuild,
                     SparkNativeIdentityPanel.AdapterCompiled, config.enableStagingAndroid,
                     services.environment == SparkEnvironment.Staging, services.ModeFor(ServiceId.Identity) == ServiceMode.Live,
-                    Application.identifier, config.expectedPackage, config.expectedFirebaseProject);
+                    Application.identifier, config.expectedPackage, config.expectedFirebaseProject));
                 ApplyPreferences();
             }
             catch (Exception ex)

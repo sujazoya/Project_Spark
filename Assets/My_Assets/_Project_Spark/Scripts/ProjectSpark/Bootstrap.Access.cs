@@ -25,7 +25,21 @@ namespace ProjectSpark.Bootstrap
         void Account()
         {
             Begin(Page.Account); Title("IDENTITY    /    "+(Offline?"OFFLINE":"THIS DEVICE"),AccountLabel);
-            string detail=identityAllowed?identity.Status:"Google Play sign-in and cloud save are unavailable in this build. You can use the full local workbench without an account.";
+            string detail;
+            bool productionLogin = SparkProductionLogin.AllowedNow();
+            if (!identityAllowed)
+                detail = Application.isEditor
+                    ? "Google Play Games sign-in and cloud save are disabled in the Unity Editor. Campaign progress is saved locally."
+                    : "This build uses a local profile. Google Play Games sign-in is disabled. Campaign progress is saved on this device.";
+            else if (productionLogin && string.IsNullOrEmpty(identity.CloudUid) && !identity.Busy)
+                detail = "Connect with Google Play Games. Your campaign remains on this device. " +
+                    (identity.Status == "Offline identity" ? "" : identity.Status);
+            else if (productionLogin && !identity.Busy)
+                detail = "Game account connected. Cloud sync and score uploads are not enabled.";
+            else if (!identity.Busy && identity.CloudReady && identity.CloudUid.Length == 0 && !identity.PlayGamesAvailable)
+                detail = "Account services are ready, but Play Games sign-in is not configured for this build. Campaign progress stays on this device.";
+            else
+                detail = identity.Status;
             TextAt(sheet,detail,34,219,726,123,25,Soft);
             TextAt(sheet,"Need help recovering an account? Contact support. Never send a password.",34,369,637,95,20,Snow);
             if (identityAllowed)
@@ -42,6 +56,8 @@ namespace ProjectSpark.Bootstrap
                             Account();
                         },Account));
                 }
+                else if(productionLogin)
+                    Key(sheet,"Sign in with Play Games",791,229,365,62,identity.Busy||Offline?null:()=>{_=identity.SignInProductionAsync();},true);
                 else if(!identity.CloudReady)
                     Key(sheet,"Connect account services",791,229,365,62,identity.Busy||Offline?null:()=>{_=identity.InitializeCloudAsync();},true);
                 else if(identity.PlayGamesAvailable && SparkNativeIdentityPanel.PlayAdapterCompiled)

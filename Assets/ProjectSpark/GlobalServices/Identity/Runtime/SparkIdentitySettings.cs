@@ -5,6 +5,9 @@ namespace ProjectSpark.GlobalServices.Identity
     public sealed class SparkIdentitySettings : ScriptableObject
     {
         public bool enableStagingAndroid;
+        [Tooltip("Explicitly reviewed production login only. Does not authorize cloud saves or scores.")]
+        public bool enableProductionLogin;
+        public string productionWebClientId = "";
         public string expectedPackage = "";
         public string expectedFirebaseProject = "";
     }
