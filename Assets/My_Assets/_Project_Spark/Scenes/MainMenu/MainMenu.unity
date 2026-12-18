@@ -177623,6 +177623,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.HolographicViewer.HolographicViewerCamera
   target: {fileID: 1728192461}
+  selectionController: {fileID: 0}
+  selected: {fileID: 0}
+  focusSelectedAutomatically: 1
   defaultDistance: 15
   minDistance: 0.005
   maxDistance: 100
@@ -177630,6 +177633,14 @@ MonoBehaviour:
   zoomSmoothTime: 0.08
   panLimit: 150
   defaultOffset: {x: -1.6, y: 0.5, z: 0}
+  selectedDefaultDistance: 1.5
+  selectedMinDistance: 0.005
+  selectedMaxDistance: 20
+  selectedWheelZoomSpeed: 0.07
+  selectedZoomStepFraction: 0.2
+  selectedPanLimit: 1.5
+  selectedOffset: {x: 0, y: 0, z: 0}
+  focusSmoothTime: 0.18
 --- !u!114 &1360671982
 MonoBehaviour:
   m_ObjectHideFlags: 0

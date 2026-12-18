@@ -52,6 +52,16 @@ namespace ProjectSpark.HolographicViewer
         private float distanceVelocity;
         private Vector3 targetOffset;
 
+        // Runtime link state is visible in the Inspector; native selection remains authoritative.
+        public enum SelectionLink { Waiting, Ambiguous, NoSelection, InvalidTarget, Overview, Selected, NativeRigSelected }
+        [Header("Runtime selection diagnostics")]
+        [SerializeField] private SelectionLink selectionLink;
+        private SparkSelectionController preferredController;
+        private SparkGameCameraRig nativeOwner;
+        private Camera viewCamera;
+        private float nextSelectionResolve;
+        private bool ambiguousControllers;
+
         private Transform activeTarget;
         private Transform suppressedSelection;
         private Transform manuallyFocusedSelection;
@@ -68,6 +78,29 @@ namespace ProjectSpark.HolographicViewer
         public Transform ActiveTarget => activeTarget;
         public bool IsSelectedView => usingSelected && IsLiveTarget(activeTarget);
         public bool IsNativeRigOwner => TryGetOwningRig(out _);
+        public SelectionLink NativeSelectionStatus => selectionLink;
+
+        // The native Cinemachine rig uses the existing serialized precision settings.
+        internal float NativeFocusDistance => ClampDistance(selectedDefaultDistance, true);
+        internal float NativeMinDistance => ClampDistance(0f, true);
+        internal float NativeMaxDistance => ClampDistance(float.MaxValue, true);
+        internal float NativePanLimit => Mathf.Max(0f, IsFinite(selectedPanLimit) ? selectedPanLimit : 0f);
+        internal Vector3 NativeFocusOffset => FiniteOrZero(selectedOffset);
+        internal float NativeZoomFraction => Mathf.Clamp(Positive(selectedZoomStepFraction, .2f), .01f, .8f);
+
+        internal void BindNativeOwner(SparkGameCameraRig owner)
+        {
+            nativeOwner = owner;
+            if (!viewCamera && owner) viewCamera = owner.GetComponent<Camera>();
+        }
+
+        // Callable by the rig even if this legacy component was disabled by another owner.
+        // This method only updates selection state; it never changes a camera transform.
+        internal Transform ReadRigSelection()
+        {
+            RefreshTarget();
+            return IsSelectedView ? activeTarget : null;
+        }
 
         private static bool IsFinite(float value) =>
             !float.IsNaN(value) && !float.IsInfinity(value);
@@ -96,11 +129,18 @@ namespace ProjectSpark.HolographicViewer
 
         private bool TryGetOwningRig(out SparkGameCameraRig rig)
         {
+            if (nativeOwner && nativeOwner.OwnsCamera)
+            {
+                rig = nativeOwner;
+                return true;
+            }
             return TryGetComponent(out rig) && rig.OwnsCamera;
         }
 
         private void Awake()
         {
+            preferredController = selectionController;
+            viewCamera = GetComponent<Camera>();
             targetDistance = ClampDistance(defaultDistance, false);
             currentDistance = targetDistance;
             targetOffset = FiniteOrZero(defaultOffset);
@@ -114,8 +154,7 @@ namespace ProjectSpark.HolographicViewer
         {
             // Awake of the native selection controller has now had a chance to run.
             // An Inspector reference always takes priority over the fallback.
-            if (selectionController == null)
-                ResolveSelectionController();
+            ResolveSelectionController();
         }
 
         private void OnEnable()
@@ -131,63 +170,85 @@ namespace ProjectSpark.HolographicViewer
         /// </summary>
         public void SetSelectionController(SparkSelectionController controller)
         {
-            selectionController = controller;
+            preferredController = selectionController = controller;
+            nextSelectionResolve = 0f;
+            ambiguousControllers = false;
             suppressedSelection = null;
             manuallyFocusedSelection = null;
             RefreshTarget();
         }
 
         /// <summary>
-        /// One-time setup fallback. Never search every frame, and never guess
-        /// among several controllers with the same camera or several unrelated ones.
+        /// Resolve the real selection controller after late level/bootstrap setup.
+        /// A valid explicit reference wins, followed by a unique matching camera,
+        /// followed by a unique active controller. Ambiguity is not guessed.
         /// </summary>
         public void ResolveSelectionController()
         {
-            if (selectionController != null)
+            nextSelectionResolve = Time.unscaledTime + 1f;
+            if (preferredController && preferredController.isActiveAndEnabled)
+            {
+                selectionController = preferredController;
+                ambiguousControllers = false;
                 return;
+            }
 
+            if (!viewCamera) viewCamera = GetComponent<Camera>();
             var controllers = FindObjectsByType<SparkSelectionController>(
                 FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-            var camera = GetComponent<Camera>();
             SparkSelectionController only = null;
             SparkSelectionController matching = null;
-            int activeCount = 0;
-            int matchingCount = 0;
-
+            int activeCount = 0, matchingCount = 0;
             foreach (var controller in controllers)
             {
-                if (controller == null || !controller.isActiveAndEnabled)
-                    continue;
+                if (!controller || !controller.isActiveAndEnabled) continue;
                 only = controller;
                 activeCount++;
-                if (camera != null && controller.SelectionCamera == camera)
+                if (viewCamera && controller.SelectionCamera == viewCamera)
                 {
                     matching = controller;
                     matchingCount++;
                 }
             }
 
-            if (matchingCount == 1)
-                selectionController = matching;
-            else if (activeCount == 1)
-                selectionController = only;
+            selectionController = matchingCount == 1 ? matching :
+                matchingCount == 0 && activeCount == 1 ? only : null;
+            ambiguousControllers = !selectionController && activeCount > 1;
         }
 
         private void RefreshSelection()
         {
-            Transform next = null;
-            if (selectionController != null && selectionController.isActiveAndEnabled)
+            // The rig may take ownership before a late-spawned controller exists.
+            // Re-resolve only on missing/inactive binding or an unmatched fallback,
+            // at most once per second, never a scene-wide search each frame.
+            if (preferredController && preferredController.isActiveAndEnabled)
             {
+                selectionController = preferredController;
+                ambiguousControllers = false;
+            }
+            else if ((!selectionController || !selectionController.isActiveAndEnabled ||
+                (viewCamera && selectionController.SelectionCamera != viewCamera)) &&
+                Time.unscaledTime >= nextSelectionResolve)
+                ResolveSelectionController();
+
+            Transform next = null;
+            selectionLink = ambiguousControllers ? SelectionLink.Ambiguous : SelectionLink.Waiting;
+            if (selectionController && selectionController.isActiveAndEnabled)
+            {
+                selectionLink = SelectionLink.NoSelection;
                 var item = selectionController.SelectedObject;
-                if (item != null && item.isActiveAndEnabled &&
-                    selectionController.TryGetSelectedTransform(out var realTransform) &&
-                    IsLiveTarget(realTransform))
-                    next = realTransform;
+                if (item)
+                {
+                    selectionLink = SelectionLink.InvalidTarget;
+                    if (item.isActiveAndEnabled &&
+                        selectionController.TryGetSelectedTransform(out var realTransform) &&
+                        IsLiveTarget(realTransform))
+                        next = realTransform;
+                }
             }
 
             if (!ReferenceEquals(selected, next))
             {
-                // New object or selection cleared: release temporary overview hold.
                 suppressedSelection = null;
                 manuallyFocusedSelection = null;
                 selected = next;
@@ -201,6 +262,9 @@ namespace ProjectSpark.HolographicViewer
                 (focusSelectedAutomatically || selected == manuallyFocusedSelection) &&
                 selected != suppressedSelection;
             Transform nextTarget = nextUsesSelected ? selected : target;
+            if (IsLiveTarget(selected))
+                selectionLink = !nextUsesSelected ? SelectionLink.Overview :
+                    TryGetOwningRig(out _) ? SelectionLink.NativeRigSelected : SelectionLink.Selected;
 
             if (usingSelected == nextUsesSelected &&
                 ReferenceEquals(activeTarget, nextTarget))
@@ -234,8 +298,6 @@ namespace ProjectSpark.HolographicViewer
 
         private void LateUpdate()
         {
-            RefreshTarget();
-
             if (TryGetOwningRig(out _))
             {
                 // The old implementation could still write the camera position
@@ -244,6 +306,7 @@ namespace ProjectSpark.HolographicViewer
                 return;
             }
 
+            RefreshTarget();
             if (!IsLiveTarget(activeTarget))
                 return;
 
@@ -361,7 +424,7 @@ namespace ProjectSpark.HolographicViewer
         /// <summary>Return to the saved overview without changing gameplay selection.</summary>
         public void FocusPrimary()
         {
-            if (!isActiveAndEnabled) return;
+            if (!isActiveAndEnabled && !TryGetOwningRig(out _)) return;
             RefreshSelection();
             suppressedSelection = selected;
             manuallyFocusedSelection = null;
@@ -371,7 +434,7 @@ namespace ProjectSpark.HolographicViewer
         /// <summary>Explicit UI action to focus the actual currently selected object.</summary>
         public void FocusSelected()
         {
-            if (!isActiveAndEnabled) return;
+            if (!isActiveAndEnabled && !TryGetOwningRig(out _)) return;
             RefreshSelection();
             manuallyFocusedSelection = selected;
             suppressedSelection = null;
@@ -393,6 +456,7 @@ namespace ProjectSpark.HolographicViewer
             primaryOffset = targetOffset;
         }
 
-        public float GetDistance() => targetDistance;
+        public float GetDistance() => TryGetOwningRig(out var rig) && rig.IsPrecisionView
+            ? rig.PrecisionDistance : targetDistance;
     }
 }

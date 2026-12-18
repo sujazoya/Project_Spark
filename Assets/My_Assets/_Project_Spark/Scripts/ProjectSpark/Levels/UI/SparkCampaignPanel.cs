@@ -95,6 +95,9 @@ namespace ProjectSpark.UI
         private SparkChapterDefinition selectedChapter;
         private int selectedIndex = -1;
         private Vector2 lastSize;
+        private UnityEngine.Rect lastSafeArea;
+        private Vector2Int lastScreenSize;
+        private bool revealSelectedAfterFit;
         private GameObject lastFocus;
         private bool launchFailed;
 
@@ -195,6 +198,16 @@ namespace ProjectSpark.UI
             if (launching) return;
             Fit();
             FitMissionGrid();
+            if (revealSelectedAfterFit)
+            {
+                revealSelectedAfterFit = false;
+                var selected = missions.Find(row => row.Index >= 0 && row.Index == selectedIndex);
+                if (selected != null)
+                {
+                    Canvas.ForceUpdateCanvases();
+                    Reveal(missionScroll, (RectTransform)selected.Card.transform);
+                }
+            }
             UpdateArtwork();
             if (lastSatisfied != manager.SatisfiedTargetCount || lastTargetCount != manager.ActiveTargetCount)
                 Refresh();
@@ -639,6 +652,9 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             finalPresentation=SparkFinalPresentation.Attach(overlay,shell,briefColumn,font);
             themeButton.onClick.AddListener(() => { if (!finalPresentation) return; finalPresentation.CycleTheme(); ApplyTheme(); Refresh(); });
             motionButton.onClick.AddListener(() => { if (!finalPresentation) return; finalPresentation.ToggleMotion(); ApplyTheme(); });
+            // Existing Omega templates can contain legacy garbled chevrons.
+            previousMission.GetComponentInChildren<TMP_Text>(true).text = "<";
+            nextMission.GetComponentInChildren<TMP_Text>(true).text = ">";
             previousMission.onClick.AddListener(()=>StepMission(-1)); nextMission.onClick.AddListener(()=>StepMission(1));
             resume.onClick.AddListener(() => Launch(ResumeIndex()));
             launch.onClick.AddListener(() => Launch(selectedIndex));
@@ -704,70 +720,134 @@ public void OpenFromMasterPanel(Action returnToWorktop)
 #endif
 }
 
+        // Single-page Academy V2: use the existing Omega shell, with one dominant
+        // preview and one card strip on every usable landscape viewport.
         private void Fit()
         {
             Vector2 size = overlay.rect.size;
-            if (size == lastSize || size.x <= 0 || size.y <= 0)
+            var safeArea = Screen.safeArea;
+            var screenSize = new Vector2Int(Screen.width, Screen.height);
+            if (size.x <= 0 || size.y <= 0 ||
+                (size == lastSize && safeArea == lastSafeArea && screenSize == lastScreenSize))
                 return;
 
-            checkArtwork=true;lastSize = size;
-            shell.sizeDelta = new Vector2(Mathf.Max(1, Mathf.Min(2560, size.x)), Mathf.Max(1, Mathf.Min(1440, size.y)));
-            narrow = shell.sizeDelta.x < 1100 || shell.sizeDelta.y > shell.sizeDelta.x;
-            ConfigureShowcase(!narrow && shell.sizeDelta.y >= 850 && SparkProfessionalSkin.UseShowcase);
+            checkArtwork = true;
+            revealSelectedAfterFit = true;
+            lastSize = size;
+            lastSafeArea = safeArea;
+            lastScreenSize = screenSize;
+
+            // CanvasScaler resolution is in canvas units; map the device safe area
+            // proportionally rather than subtracting raw screen pixels.
+            Vector2 usable = size;
+            Vector2 center = Vector2.zero;
+            if (screenSize.x > 0 && screenSize.y > 0 && safeArea.width > 0 && safeArea.height > 0)
+            {
+                usable = new Vector2(size.x * safeArea.width / screenSize.x, size.y * safeArea.height / screenSize.y);
+                center = new Vector2(size.x * (safeArea.center.x / screenSize.x - .5f),
+                    size.y * (safeArea.center.y / screenSize.y - .5f));
+            }
+            shell.sizeDelta = new Vector2(Mathf.Max(1, Mathf.Min(2560, usable.x)), Mathf.Max(1, Mathf.Min(1440, usable.y)));
+            shell.anchoredPosition = center;
+
+            // Keep the legacy compact tabs only for portrait / exceptionally tiny layouts.
+            // The professional skin's UseShowcase setting no longer suppresses the
+            // approved landscape hero and horizontal mission carousel.
+            narrow = shell.sizeDelta.y > shell.sizeDelta.x || shell.sizeDelta.x < 820 || shell.sizeDelta.y < 520;
+            compactTabs.gameObject.SetActive(narrow);
+
             float right = shell.sizeDelta.x >= 660 ? 334 : shell.sizeDelta.x >= 520 ? 245 : 151;
-            if(campaignEyebrow) campaignEyebrow.rectTransform.offsetMax = new Vector2(-right,campaignEyebrow.rectTransform.offsetMax.y);
+            if (campaignEyebrow) campaignEyebrow.rectTransform.offsetMax = new Vector2(-right, campaignEyebrow.rectTransform.offsetMax.y);
             if (headerTitleRect) headerTitleRect.offsetMax = new Vector2(-right, headerTitleRect.offsetMax.y);
             total.rectTransform.offsetMax = new Vector2(-right,total.rectTransform.offsetMax.y);
-            compactTabs.gameObject.SetActive(narrow);
+
             if (narrow)
             {
-                Inset(body, 16, 158, 16, 76);
+                Inset(body,16,158,16,76);
                 Place(chapterColumn,0,0,1,1,0,0,0,0);
                 Place(missionColumn,0,0,1,1,0,0,0,0);
                 Place(briefColumn,0,0,1,1,0,0,0,0);
+                ConfigureShowcase(false);
                 SetNarrowPage(narrowPage);
                 motionButton.gameObject.SetActive(shell.sizeDelta.x >= 660);
                 themeButton.gameObject.SetActive(shell.sizeDelta.x >= 520);
                 return;
             }
-            Inset(body,24,120,24,86);
-            chapterColumn.gameObject.SetActive(true); missionColumn.gameObject.SetActive(true); briefColumn.gameObject.SetActive(true);
-            motionButton.gameObject.SetActive(true); themeButton.gameObject.SetActive(true);
-            bool compact = shell.sizeDelta.x < 1100;
-            float left = .179f;
-            Place(chapterColumn, 0, 0, left, 1, 0, 0, -5, 0);
-            if (compact)
-            {
-                Place(missionColumn, left, .40f, 1, 1, 5, 5, 0, 0);
-                Place(briefColumn, left, 0, 1, .40f, 5, 0, 0, -5);
-            }
-            else
-            {
-                Place(missionColumn, left, 0, .744f, 1, 14, 0, -14, 0);
-                Place(briefColumn, .744f, 0, 1, 1, 0, 0, 0, 0);
-            }
+
+            Inset(body,20,116,20,82);
+            chapterColumn.gameObject.SetActive(true);
+            missionColumn.gameObject.SetActive(true);
+            briefColumn.gameObject.SetActive(true);
+            motionButton.gameObject.SetActive(true);
+            themeButton.gameObject.SetActive(true);
+
+            // Left rail + large middle preview + right mission briefing.
+            const float left = .192f, rightRail = .776f;
+            Place(chapterColumn,0,0,left,1,0,0,-6,0);
+            Place(missionColumn,left,0,rightRail,1,6,0,-6,0);
+            Place(briefColumn,rightRail,0,1,1,6,0,0,0);
+            ConfigureShowcase(true);
         }
 
         private void ConfigureShowcase(bool wide)
         {
             if (!cover || !showcase) return;
-            showcaseWide=wide;
+            showcaseWide = wide;
             ConfigureGallery(wide);
+            var divisionPlate = missionColumn.Find("Division Header Plate");
+            if (divisionPlate) divisionPlate.gameObject.SetActive(!wide);
+            if (chapterHeading) chapterHeading.gameObject.SetActive(!wide);
+            if (chapterDescription) chapterDescription.gameObject.SetActive(!wide);
+            if (chapterIcon) chapterIcon.gameObject.SetActive(!wide);
+
             if (wide)
             {
-                showcase.gameObject.SetActive(true); galleryHeading.gameObject.SetActive(true);
-                Place(showcase,0,.31f,1,1,0,14,0,-86);
+                showcase.gameObject.SetActive(true);
+                galleryHeading.gameObject.SetActive(true);
+                // Fixed strip in canvas units, independent of screen ratio. One row,
+                // with an adjacent mission navigation bar; the remainder is the hero.
+                float stripHeight = Mathf.Clamp(shell.sizeDelta.y * .175f, 112f, 188f);
+                const float controlsHeight = 32f;
+                float captionHeight = Mathf.Clamp(shell.sizeDelta.y * .104f, 68f, 112f);
+                Place(showcase,0,0,1,1,0,stripHeight+8,0,0);
                 if (cover.parent != showcase) cover.SetParent(showcase,false);
-                Place(cover,0,0,1,1,5,6,-5,-104);
-                Place(galleryHeading,0,.31f,1,.31f,0,-29,0,8);
-                Place((RectTransform)missionScroll.transform,0,0,1,.31f,0,0,0,-34);
+                cover.SetAsFirstSibling();
+                // Same existing Image / live-preview host, now much larger.
+                Place(cover,0,0,1,1,4,captionHeight+3,-4,-7);
+                Place(showcaseRail.rectTransform,0,0,1,0,15,captionHeight, -15,captionHeight+3);
+                float metaBottom = captionHeight * .57f;
+                Place(showcaseIndex.rectTransform,0,0,.63f,0,18,metaBottom,-5,captionHeight-5);
+                Place(showcaseState.rectTransform,.63f,0,1,0,4,metaBottom,-18,captionHeight-5);
+                Place(showcaseTitle.rectTransform,0,0,1,0,18,5,-18,metaBottom);
+                showcaseIndex.enableAutoSizing = true;
+                showcaseIndex.fontSizeMin = 10; showcaseIndex.fontSizeMax = 18;
+                showcaseState.enableAutoSizing = true;
+                showcaseState.fontSizeMin = 10; showcaseState.fontSizeMax = 16;
+                Place(galleryHeading,0,0,1,0,0,stripHeight-controlsHeight,0,stripHeight);
+                Place((RectTransform)missionScroll.transform,0,0,1,0,0,0,0,stripHeight-controlsHeight-4);
+                var label = galleryHeading.Find("Gallery Title");
+                if (label)
+                {
+                    var text = label.GetComponent<TMP_Text>();
+                    if (text) text.text = "SELECT LEVEL";
+                }
             }
             else
             {
-                if (cover.parent != briefScroll.content) { cover.SetParent(briefScroll.content,false); cover.SetAsFirstSibling(); }
-                showcase.gameObject.SetActive(false); galleryHeading.gameObject.SetActive(false);
+                if (cover.parent != briefScroll.content)
+                {
+                    cover.SetParent(briefScroll.content,false);
+                    cover.SetAsFirstSibling();
+                }
+                showcase.gameObject.SetActive(false);
+                galleryHeading.gameObject.SetActive(false);
                 Inset((RectTransform)missionScroll.transform,6,81,6,6);
             }
+
+            // Already-instantiated cards are reused; changing orientation just changes
+            // their RectTransforms, never creates another campaign or another card list.
+            foreach (var row in missions)
+                if (row.Card) row.Card.SetCampaignCompact(wide);
         }
 
         private void ApplyTheme()
@@ -818,30 +898,44 @@ public void OpenFromMasterPanel(Action returnToWorktop)
         }
         private void ConfigureGallery(bool wide)
         {
-            if (missionScroll.horizontal == wide) return;
             var content = missionScroll.content;
             var fitter = missionFitter;
-            missionScroll.StopMovement();
-            missionScroll.horizontal = wide; missionScroll.vertical = !wide;
-            if (missionScroll.verticalScrollbar) missionScroll.verticalScrollbar.gameObject.SetActive(!wide);
+            bool changed = missionScroll.horizontal != wide || missionScroll.vertical == wide;
+            if (changed) missionScroll.StopMovement();
+            missionScroll.horizontal = wide;
+            missionScroll.vertical = !wide;
+            if (missionScroll.verticalScrollbar)
+                missionScroll.verticalScrollbar.gameObject.SetActive(!wide);
             if (wide)
             {
                 fitter.verticalFit = ContentSizeFitter.FitMode.Unconstrained;
-                content.anchorMin = Vector2.zero; content.anchorMax = Vector2.up;
-                content.pivot = new Vector2(0,1); content.sizeDelta = Vector2.zero;
+                content.anchorMin = Vector2.zero;
+                content.anchorMax = Vector2.up;
+                content.pivot = new Vector2(0,1);
+                if (changed) content.sizeDelta = Vector2.zero;
                 fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+                missionGrid.startAxis = GridLayoutGroup.Axis.Vertical;
                 missionGrid.constraint = GridLayoutGroup.Constraint.FixedRowCount;
                 missionGrid.constraintCount = 1;
+                missionGrid.spacing = new Vector2(8,0);
+                missionGrid.padding = new RectOffset(3,3,3,3);
+                Inset(missionScroll.viewport,3,3,3,3);
             }
             else
             {
                 fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
-                content.anchorMin = new Vector2(0,1); content.anchorMax = Vector2.one;
-                content.pivot = new Vector2(.5f,1); content.sizeDelta = Vector2.zero;
+                content.anchorMin = new Vector2(0,1);
+                content.anchorMax = Vector2.one;
+                content.pivot = new Vector2(.5f,1);
+                if (changed) content.sizeDelta = Vector2.zero;
                 fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+                missionGrid.startAxis = GridLayoutGroup.Axis.Horizontal;
                 missionGrid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+                missionGrid.spacing = new Vector2(14,14);
+                missionGrid.padding = new RectOffset(7,7,8,8);
+                Inset(missionScroll.viewport,3,3,10,3);
             }
-            content.anchoredPosition = Vector2.zero;
+            if (changed) content.anchoredPosition = Vector2.zero;
         }
 
         private void FitMissionGrid()
@@ -850,17 +944,17 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             if (available <= 0) return;
             if (showcaseWide)
             {
-                float h = missionScroll.viewport.rect.height - missionGrid.padding.vertical;
-                if (h <= 0) return;
-                // A true artwork strip: card heights follow the viewport, not an overflowing grid.
-                float width = Mathf.Clamp(available / 3.15f - missionGrid.spacing.x, 220, 340);
-                var size = new Vector2(width, Mathf.Max(1,h));
-                if (missionGrid.cellSize != size) missionGrid.cellSize = size;
+                float height = missionScroll.viewport.rect.height - missionGrid.padding.vertical;
+                if (height <= 0) return;
+                int count = Mathf.Clamp(Mathf.FloorToInt((available + missionGrid.spacing.x) / 186f),1,5);
+                float width = (available - (count-1)*missionGrid.spacing.x)/count;
+                var cell = new Vector2(width,Mathf.Max(1,height));
+                if (missionGrid.cellSize != cell) missionGrid.cellSize = cell;
                 return;
             }
-            int columns = Mathf.Clamp(Mathf.FloorToInt((available + missionGrid.spacing.x) / 267), 1, 3);
-            float w = (available - missionGrid.spacing.x * (columns - 1)) / columns;
-            var compactSize = new Vector2(w, SparkAAALevelCard.HeightForWidth(w));
+            int columns = Mathf.Clamp(Mathf.FloorToInt((available + missionGrid.spacing.x) / 267),1,3);
+            float w = (available - missionGrid.spacing.x * (columns-1))/columns;
+            var compactSize = new Vector2(w,SparkAAALevelCard.HeightForWidth(w));
             if (missionGrid.constraintCount != columns) missionGrid.constraintCount = columns;
             if (missionGrid.cellSize != compactSize) missionGrid.cellSize = compactSize;
         }
@@ -890,6 +984,7 @@ public void OpenFromMasterPanel(Action returnToWorktop)
                 if (slot == missions.Count)
                     missions.Add(new MissionRow { Card = CreateCard() });
                 MissionRow entry = missions[slot++];
+                entry.Card.SetCampaignCompact(showcaseWide);
                 entry.Index = index;
                 entry.Level=level.LevelNumber;entry.Artwork=null;entry.Attempted=false;
                 entry.Card.name = $"Level {level.LevelNumber}";
@@ -1151,7 +1246,7 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             { cachedBannerLevel=selected.LevelNumber; cachedBanner=null; }
             Sprite artwork = cachedBanner;
             if (!artwork) artwork = missions.Find(row => row.Index == selectedIndex)?.Artwork;
-            showcaseTitle.text=selected.DisplayName; showcaseIndex.text=$"MISSION / {selected.LevelNumber:000}";
+            showcaseTitle.text=selected.DisplayName; showcaseIndex.text=$"LEVEL {selected.LevelNumber:000}";
             showcaseState.text=LevelStatus(selectedIndex,out Color32 stageStatus).ToUpperInvariant(); showcaseState.color=stageStatus;
             briefArtwork.sprite = artwork;
             briefArtwork.gameObject.SetActive(artwork);

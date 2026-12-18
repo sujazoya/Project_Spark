@@ -252,7 +252,7 @@ namespace ProjectSpark.UIManagement
                 BindExisting("SparkAIAssessmentCanvas","Learning Assessments",SparkUILayer.Main,
                     visible=>{if(visible)assessment.Show();else assessment.Hide();},
                     ()=>assessment && assessment.PanelVisible);
-            MaskLauncher(Node(Tools+"SparkThreeModeTools/ModeToggle"));
+         //  MaskLauncher(Node(Tools+"SparkThreeModeTools/ModeToggle"));
             MaskLauncher(Node("ProjectSparkUI/Main_HUD/ShopQuickAccess/DrawerToggle"));
             MaskLauncher(Node("ProjectSparkUI/Main_HUD/TutorialHubRoot/Drawer/DrawerToggle"));
             MaskLauncher(Node("SparkAIVisualTeachingCanvas/OpenVisualTeacherButton"));

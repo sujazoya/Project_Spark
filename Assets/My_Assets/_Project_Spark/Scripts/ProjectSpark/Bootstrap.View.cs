@@ -117,9 +117,19 @@ namespace ProjectSpark.Bootstrap
         }
         void Begin(Page next)
         {
+            if (academySheet && sheet==academySheet) AcademySuspend();
             page=next; cancel=null;
             if (transition!=null) StopCoroutine(transition);
-            if (sheet) { sheet.gameObject.SetActive(false); Destroy(sheet.gameObject); }
+            if (sheet)
+            {
+                sheet.gameObject.SetActive(false);
+                if(sheet!=academySheet) Destroy(sheet.gameObject);
+            }
+            if (AcademyReusePage(next))
+            {
+                if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
+                return;
+            }
             sheet=Box(frame,next.ToString(),0,0,W,H);
             transition=StartCoroutine(Reveal(sheet.gameObject.AddComponent<CanvasGroup>()));
             Art(sheet,brand,28,15,152,58,false);

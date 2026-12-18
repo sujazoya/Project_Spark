@@ -62,6 +62,17 @@ namespace ProjectSpark.Cameras
         private float yaw,pitch,distance;
         private Vector2 pan,goalPan,lastPointer;
         private float goalYaw,goalPitch,goalDistance;
+        // Independent precision-view motion: overview zoom/pan/orbit are retained unchanged.
+        private Transform precisionTarget;
+        private Vector3 precisionDirection;
+        private float precisionYaw, precisionPitch, precisionDistance;
+        private float precisionGoalYaw, precisionGoalPitch, precisionGoalDistance;
+        private Vector2 precisionPan, precisionGoalPan;
+        private bool returningFromPrecision;
+
+        public bool IsPrecisionView => ownsCamera && !wallCamera && precisionTarget &&
+            precisionTarget.gameObject.activeInHierarchy;
+        public float PrecisionDistance => precisionDistance;
         private enum Drag{None,Orbit,Pan}
         private Drag drag;
 
@@ -104,7 +115,9 @@ namespace ProjectSpark.Cameras
             initialPosition=transform.position;initialRotation=transform.rotation;
             initialOrthographic=output.orthographic;initialFov=output.fieldOfView;
             initialNear=output.nearClipPlane;initialFar=output.farClipPlane;initialSize=output.orthographicSize;
+            if(!legacyViewer)legacyViewer=GetComponent<HolographicViewerCamera>();
             legacyWasEnabled=legacyViewer&&legacyViewer.enabled;
+            if(legacyViewer)legacyViewer.BindNativeOwner(this);
             loader=FindFirstObjectByType<SparkLevelLayoutLoader>();
             if (loader)
             {
@@ -143,14 +156,31 @@ namespace ProjectSpark.Cameras
                 if (!HasSharedViews) return;
                 TakeCamera();
             }
+            // Keep the Inspector selection link current even when a different feature
+            // temporarily disabled the legacy observer. Do not move during wire drawing.
+            Transform selected=legacyViewer?legacyViewer.ReadRigSelection():null;
             if(SignalWireBuilder.AnyWireDrawing)return;
+            // Consult modal/input state only when the focus target actually changes.
+            if(!ReferenceEquals(precisionTarget,selected))
+            {
+                bool blocked=ProjectSpark.CircuitGate.SparkCircuitGate.IsBlockingGameplayInput ||
+                    ProjectSpark.UIManagement.SparkUIMonitorDashboard.IsConsoleVisible ||
+                    (ProjectSpark.UIManagement.SparkUIManager.Instance &&
+                     ProjectSpark.UIManagement.SparkUIManager.Instance.IsGameplayInputBlocked);
+                if(!blocked)UpdatePrecisionTarget(selected);
+            }
             float dt=Mathf.Min(Time.unscaledDeltaTime,.045f);
             float blend=1-Mathf.Exp(-17*dt);
             yaw=Mathf.Lerp(yaw,goalYaw,blend);
             pitch=Mathf.Lerp(pitch,goalPitch,blend);
             distance=Mathf.Lerp(distance,goalDistance,blend);
             pan=Vector2.Lerp(pan,goalPan,blend);
-            Apply(activeIndex,yaw,pitch,distance,pan);
+            if(IsPrecisionView)ApplyPrecision(blend);
+            else
+            {
+                if(precisionTarget || !ReferenceEquals(precisionTarget,null))ClearPrecision(true);
+                Apply(activeIndex,yaw,pitch,distance,pan,returningFromPrecision?blend:1f);
+            }
             brain.ManualUpdate(Time.frameCount,dt);
         }
 
@@ -158,7 +188,12 @@ namespace ProjectSpark.Cameras
         {
             ownsCamera=true;
             legacyWasEnabled=legacyViewer&&legacyViewer.enabled;
-            if(legacyViewer)legacyViewer.enabled=false;
+            if(legacyViewer)
+            {
+                legacyViewer.BindNativeOwner(this);
+                // Enabled as a read-only selection observer, not a second camera driver.
+                legacyViewer.enabled=true;
+            }
             brain.ChannelMask=OutputChannels.Channel14;
             brain.UpdateMethod=CinemachineBrain.UpdateMethods.ManualUpdate;
             brain.BlendUpdateMethod=CinemachineBrain.BrainUpdateMethods.LateUpdate;
@@ -182,7 +217,13 @@ namespace ProjectSpark.Cameras
         {
             if(!ownsCamera)return;
             ownsCamera=false;drag=Drag.None;
-            if (UsesAnotherChannel) return;
+            ClearPrecision(false);
+            if (UsesAnotherChannel)
+            {
+                // A dedicated Cinemachine channel must retain exclusive ownership.
+                if(legacyViewer)legacyViewer.enabled=false;
+                return;
+            }
             if (HasLegacyLevelCamera())
             {
                 brain.enabled = false;
@@ -214,6 +255,9 @@ namespace ProjectSpark.Cameras
                 overrideLayout=loader?loader.ActiveLayout:null;
                 TakeCamera();
             }
+            // Choosing a room preset is an explicit return to overview, without deselecting.
+            if(legacyViewer)legacyViewer.FocusPrimary();
+            ClearPrecision(false);
             views[activeIndex].Priority=10;
             activeIndex=index;
             ResetMotion();
@@ -489,8 +533,16 @@ namespace ProjectSpark.Cameras
                 ZoomWallStep(Mathf.Clamp(Mathf.Abs(scroll) > 8f ? scroll / 120f : scroll, -3f, 3f));
         }
 
-        private void OnLayoutLoaded(SparkLevelLayout layout) => EndWallView(false);
-        private void OnLayoutUnloaded() => EndWallView(false);
+        private void OnLayoutLoaded(SparkLevelLayout layout)
+        {
+            EndWallView(false);
+            ClearPrecision(false);
+        }
+        private void OnLayoutUnloaded()
+        {
+            EndWallView(false);
+            ClearPrecision(false);
+        }
 
         private void EndWallView(bool restorePose)
         {
@@ -521,13 +573,19 @@ namespace ProjectSpark.Cameras
                     output.farClipPlane = wallState.Far;
                 }
             }
+            if(legacyViewer && ownsCamera && brain && brain.ChannelMask==OutputChannels.Channel14)
+                legacyViewer.enabled=true;
             WallDisplayChanged?.Invoke();
         }
 
         public void ZoomStep(float steps)
         {
             if (wallCamera) { ZoomWallStep(steps); return; }
-            if(ownsCamera&&!SignalWireBuilder.AnyWireDrawing)
+            if(!ownsCamera||SignalWireBuilder.AnyWireDrawing||float.IsNaN(steps)||float.IsInfinity(steps))return;
+            if(IsPrecisionView && legacyViewer)
+                precisionGoalDistance=Mathf.Clamp(precisionGoalDistance*Mathf.Pow(1f-legacyViewer.NativeZoomFraction,
+                    Mathf.Clamp(steps,-8f,8f)),legacyViewer.NativeMinDistance,legacyViewer.NativeMaxDistance);
+            else
                 goalDistance=Mathf.Clamp(goalDistance*Mathf.Exp(-.14f*steps),.52f,1.4f);
         }
 
@@ -550,6 +608,8 @@ namespace ProjectSpark.Cameras
                 cameraTouchA = cameraTouchB = 0;
 #endif
                 drag=Drag.None;goalYaw=yaw;goalPitch=pitch;goalDistance=distance;goalPan=pan;
+                precisionGoalYaw=precisionYaw;precisionGoalPitch=precisionPitch;
+                precisionGoalDistance=precisionDistance;precisionGoalPan=precisionPan;
                 return;
             }
             var keyboard=Keyboard.current;
@@ -590,11 +650,11 @@ namespace ProjectSpark.Cameras
             lastPointer=pointer;
             if(drag==Drag.Orbit)
             {
-                goalYaw=Mathf.Clamp(goalYaw+delta.x*.17f*SparkBenchPointer.EditorOrbitSensitivity,-95,95);
-                goalPitch=Mathf.Clamp(goalPitch-delta.y*.15f*SparkBenchPointer.EditorOrbitSensitivity,-20,40);
+                OrbitStep(delta.x*.17f*SparkBenchPointer.EditorOrbitSensitivity,
+                    -delta.y*.15f*SparkBenchPointer.EditorOrbitSensitivity);
             }
             else if(drag==Drag.Pan)
-                goalPan=Vector2.ClampMagnitude(goalPan-delta*(.0038f*distance*SparkBenchPointer.EditorPanSensitivity),2.15f);
+                PanStep(delta,SparkBenchPointer.EditorPanSensitivity);
             if(!overUI)
             {
                 float raw=mouse.scroll.ReadValue().y;
@@ -620,11 +680,10 @@ namespace ProjectSpark.Cameras
             lastPointer=pointer;
             if(drag==Drag.Orbit)
             {
-                goalYaw=Mathf.Clamp(goalYaw+delta.x*.17f,-95,95);
-                goalPitch=Mathf.Clamp(goalPitch-delta.y*.15f,-20,40);
+                OrbitStep(delta.x*.17f,-delta.y*.15f);
             }
             else if(drag==Drag.Pan)
-                goalPan=Vector2.ClampMagnitude(goalPan-delta*(.0038f*distance),2.15f);
+                PanStep(delta,1f);
             if(!overUI)
             {
                 float raw=mouse.scroll.ReadValue().y;
@@ -649,11 +708,11 @@ namespace ProjectSpark.Cameras
             {
                 float scale = 720f / Mathf.Max(1, Mathf.Min(viewport.x, viewport.y));
                 Vector2 delta = (center - cameraTouchCenter) * scale;
-                goalPan = Vector2.ClampMagnitude(goalPan - delta * (.0038f * distance * SparkBenchPointer.EditorPanSensitivity), 2.15f);
+                PanStep(delta,SparkBenchPointer.EditorPanSensitivity);
                 if (span.sqrMagnitude > 64f && cameraTouchSpan.sqrMagnitude > 64f)
                 {
                     ZoomStep(Mathf.Clamp(Mathf.Log(span.magnitude / cameraTouchSpan.magnitude) * 9f * SparkBenchPointer.EditorZoomSensitivity, -2f, 2f));
-                    goalYaw = Mathf.Clamp(goalYaw + Vector2.SignedAngle(cameraTouchSpan, span) * SparkBenchPointer.EditorOrbitSensitivity, -95f, 95f);
+                    OrbitStep(Vector2.SignedAngle(cameraTouchSpan,span)*SparkBenchPointer.EditorOrbitSensitivity,0f);
                 }
             }
             cameraTouchA = firstId;
@@ -678,11 +737,11 @@ namespace ProjectSpark.Cameras
             {
                 float scale = 720f / Mathf.Max(1, Mathf.Min(viewport.x, viewport.y));
                 Vector2 delta = (center - cameraTouchCenter) * scale;
-                goalPan = Vector2.ClampMagnitude(goalPan - delta * (.0038f * distance), 2.15f);
+                PanStep(delta,1f);
                 if (span.sqrMagnitude > 64f && cameraTouchSpan.sqrMagnitude > 64f)
                 {
                     ZoomStep(Mathf.Clamp(Mathf.Log(span.magnitude / cameraTouchSpan.magnitude) * 9f, -2f, 2f));
-                    goalYaw = Mathf.Clamp(goalYaw + Vector2.SignedAngle(cameraTouchSpan, span), -95f, 95f);
+                    OrbitStep(Vector2.SignedAngle(cameraTouchSpan,span),0f);
                 }
             }
             cameraTouchA = firstId;
@@ -693,7 +752,83 @@ namespace ProjectSpark.Cameras
         }
 #endif
 
-        private void Apply(int index,float orbitYaw,float orbitPitch,float scale,Vector2 offset)
+        private void UpdatePrecisionTarget(Transform next)
+        {
+            if(ReferenceEquals(precisionTarget,next))return;
+            if(!next)
+            {
+                ClearPrecision(true);
+                return;
+            }
+            // The currently active Cinemachine view remains the same; no new camera.
+            precisionTarget=next;
+            precisionDirection=-views[activeIndex].transform.forward;
+            if(precisionDirection.sqrMagnitude<.0001f)precisionDirection=Vector3.forward;
+            precisionYaw=precisionPitch=precisionGoalYaw=precisionGoalPitch=0f;
+            precisionDistance=precisionGoalDistance=legacyViewer.NativeFocusDistance;
+            precisionPan=precisionGoalPan=Vector2.zero;
+            returningFromPrecision=false;
+            drag=Drag.None;
+        }
+
+        private void ClearPrecision(bool smoothReturn)
+        {
+            bool hadTarget=!ReferenceEquals(precisionTarget,null);
+            precisionTarget=null;
+            returningFromPrecision=smoothReturn&&(hadTarget||returningFromPrecision);
+            if(hadTarget)drag=Drag.None;
+        }
+
+        private void OrbitStep(float x,float y)
+        {
+            if(IsPrecisionView)
+            {
+                precisionGoalYaw=Mathf.Clamp(precisionGoalYaw+x,-95f,95f);
+                precisionGoalPitch=Mathf.Clamp(precisionGoalPitch+y,-40f,55f);
+            }
+            else
+            {
+                goalYaw=Mathf.Clamp(goalYaw+x,-95f,95f);
+                goalPitch=Mathf.Clamp(goalPitch+y,-20f,40f);
+            }
+        }
+
+        private void PanStep(Vector2 delta,float sensitivity)
+        {
+            if(IsPrecisionView && legacyViewer)
+                precisionGoalPan=Vector2.ClampMagnitude(precisionGoalPan-delta*(.0038f*
+                    precisionDistance*sensitivity),legacyViewer.NativePanLimit);
+            else
+                goalPan=Vector2.ClampMagnitude(goalPan-delta*(.0038f*distance*sensitivity),2.15f);
+        }
+
+        private void ApplyPrecision(float blend)
+        {
+            if(!legacyViewer||!IsPrecisionView)return;
+            precisionYaw=Mathf.Lerp(precisionYaw,precisionGoalYaw,blend);
+            precisionPitch=Mathf.Lerp(precisionPitch,precisionGoalPitch,blend);
+            precisionDistance=Mathf.Lerp(precisionDistance,precisionGoalDistance,blend);
+            precisionDistance=Mathf.Clamp(precisionDistance,legacyViewer.NativeMinDistance,legacyViewer.NativeMaxDistance);
+            precisionPan=Vector2.Lerp(precisionPan,precisionGoalPan,blend);
+            Vector3 arm=(Quaternion.Euler(precisionPitch,precisionYaw,0)*precisionDirection).normalized;
+            Vector3 up=Mathf.Abs(Vector3.Dot(arm,Vector3.up))>.999f?Vector3.forward:Vector3.up;
+            Quaternion heading=Quaternion.LookRotation(-arm,up);
+            Vector3 aim=precisionTarget.position+legacyViewer.NativeFocusOffset+
+                heading*new Vector3(precisionPan.x,precisionPan.y,0);
+            Vector3 eye=aim+arm*precisionDistance;
+            if(float.IsNaN(eye.sqrMagnitude)||float.IsInfinity(eye.sqrMagnitude))return;
+            var camera=views[activeIndex];
+            camera.transform.SetPositionAndRotation(Vector3.Lerp(camera.transform.position,eye,blend),
+                Quaternion.Slerp(camera.transform.rotation,heading,blend));
+            var lens=LensSettings.Default;
+            lens.ModeOverride=LensSettings.OverrideModes.Perspective;
+            lens.FieldOfView=FieldsOfView[activeIndex];
+            lens.NearClipPlane=Mathf.Clamp(precisionDistance*.05f,.001f,.12f);
+            lens.FarClipPlane=Mathf.Max(initialFar,lens.NearClipPlane+1f);
+            camera.Lens=lens;
+        }
+
+        private void Apply(int index,float orbitYaw,float orbitPitch,float scale,Vector2 offset,float poseBlend=1f)
         {
             Vector3 eye=RoomEyes[index], aim=RoomTargets[index];
             var arm=Quaternion.Euler(orbitPitch,orbitYaw,0)*(eye-aim)*scale;
@@ -715,7 +850,19 @@ namespace ProjectSpark.Cameras
                 aim=initialPosition+initialRotation*(aim-RoomEyes[0]+Vector3.up*1.37f);
             }
             var camera=views[index];
-            camera.transform.SetPositionAndRotation(eye,Quaternion.LookRotation(aim-eye));
+            Quaternion rotation=Quaternion.LookRotation(aim-eye);
+            if(poseBlend<1f)
+            {
+                camera.transform.SetPositionAndRotation(Vector3.Lerp(camera.transform.position,eye,poseBlend),
+                    Quaternion.Slerp(camera.transform.rotation,rotation,poseBlend));
+                if(Vector3.Distance(camera.transform.position,eye)<.003f &&
+                    Quaternion.Angle(camera.transform.rotation,rotation)<.2f)
+                {
+                    camera.transform.SetPositionAndRotation(eye,rotation);
+                    returningFromPrecision=false;
+                }
+            }
+            else camera.transform.SetPositionAndRotation(eye,rotation);
             var lens=LensSettings.Default;
             lens.ModeOverride=LensSettings.OverrideModes.Perspective;
             lens.FieldOfView=FieldsOfView[index];
@@ -801,6 +948,10 @@ namespace ProjectSpark.Cameras
             overrideLayout = null;
             ownsCamera = false;
             drag = Drag.None;
+            ClearPrecision(false);
+            // Match the original dedicated-level policy; never enable legacy motion
+            // while the dedicated level camera is being restored.
+            if(legacyViewer)legacyViewer.enabled=false;
             brain.ChannelMask = levelChannel;
             brain.UpdateMethod = levelUpdate;
             brain.BlendUpdateMethod = levelBlendUpdate;

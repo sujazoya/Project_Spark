@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+
 namespace ProjectSpark.SparkV5.Pro
 {
     [DisallowMultipleComponent]
@@ -37,15 +38,15 @@ namespace ProjectSpark.SparkV5.Pro
         SparkUIManager manager;
         SparkLiveAdjustableWindow adjustableWindow;
         SparkNexusPanel nexus;
-        Button chatTab, nexusTab, detachTab;
-        TMP_Text nexusTabCaption;
-        RectTransform dockedMount, floatingMount;
-        GameObject floatingFrame;
-
-        internal bool NexusDetached => floatingMount && nexus && nexus.transform.parent == floatingMount;
-        bool showNexus;
+        RectTransform nexusMount;
+        Button chatTab, nexusTab;
+        bool showNexus, bound;
+        // Only the eager Install() path owns a panel registration; Omega owns its own proxy.
+        SparkUIPanel ownedRegistration;
 
         internal SparkNexusPanel Nexus => nexus;
+        // Protect a reparented native NEXUS window from Omega's hidden-view eviction.
+        internal bool NexusDetached => nexus && !nexus.transform.IsChildOf(transform);
         GameObject previousFocus;
         readonly float[] outputSamples = new float[256];
         float nextDisplayUpdate;
@@ -61,8 +62,17 @@ namespace ProjectSpark.SparkV5.Pro
             if (manager.Find(PanelId))
                 return null;
 
-            var owner=manager.gameObject.AddComponent<OmegaLiveLoader>();
-            owner.Configure(executive,manager);
+            var prefab = Resources.Load<SparkProLivePanel>("SparkProLivePanel");
+            var panel = prefab ? Instantiate(prefab) : Build();
+            panel.Bind(executive, manager);
+            panel.ownedRegistration = manager.RegisterNative(PanelId, "Spark Live", SparkUILayer.Modal, "workshop", true,
+                panel.SetVisible, () => panel && panel.Visible);
+            if (!panel.ownedRegistration)
+            {
+                Destroy(panel.gameObject);
+                return null;
+            }
+            executive.PlayerReview = panel.OpenPlayerReview;
 
             var launcher = new GameObject("Spark Live Controls", typeof(RectTransform), typeof(Canvas),
                 typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -73,14 +83,15 @@ namespace ProjectSpark.SparkV5.Pro
             Anchor((RectTransform)launch.transform, 1, 1, 1, 1, -173, -56, -16, -12);
             if (executive.Hologram)
                 executive.Hologram.AttachControls(bounds);
-            return null;
+            return panel;
         }
 
+        // OmegaLiveLoader instantiates the inactive prefab and calls this once.
         internal void Bind(SparkProExecutive value, SparkUIManager ui)
         {
+            if (bound) return;
             executive = value;
             manager = ui;
-
             microphone = executive.Microphone;
             adjustableWindow = SparkLiveAdjustableWindow.Attach(this, shell);
             InstallNexusTabs();
@@ -107,22 +118,16 @@ namespace ProjectSpark.SparkV5.Pro
             toggleSpeech.onClick.AddListener(() => executive.SetSpeakAnswers(!executive.SpeakAnswers));
             sensitivity.onValueChanged.AddListener(value => microphone?.SetSensitivity(value));
             silence.onValueChanged.AddListener(value => microphone?.SetEndSilence(value));
-            if (input.placeholder is TMP_Text hint) hint.text = "Type a question, or open Actions";
+            bound = true;
         }
 
         private void InstallNexusTabs()
         {
             if (!shell || !adjustableWindow) return;
             var tabs = Region(shell, "Spark Live pages", 16, 0, 16, 0, 1, 1, -111, -76);
-            chatTab = MakeButton(tabs, "Chat tab", "Ask Spark", out _, () => SelectNexus(false));
+            chatTab = MakeButton(tabs, "Chat tab", "Chat", out _, () => SelectNexus(false));
             Anchor((RectTransform)chatTab.transform, 0, 0, .5f, 1, 0, 0, -3, 0);
-            nexusTab = MakeButton(tabs, "NEXUS tab", "Actions", out nexusTabCaption, () =>
-            {
-                if (NexusDetached) ShowFloatingNexus();
-                else SelectNexus(true);
-            });
-            detachTab = MakeButton(tabs, "Detach NEXUS", "Detach", out _, DetachNexus);
-            Anchor((RectTransform)detachTab.transform, .72f, 0, 1, 1, 3, 0, 0, 0);
+            nexusTab = MakeButton(tabs, "NEXUS tab", "NEXUS", out _, () => SelectNexus(true));
             Anchor((RectTransform)nexusTab.transform, .5f, 0, 1, 1, 3, 0, 0, 0);
 
             foreach (string name in new[] { "Voice visualizer", "Conversation", "Voice settings" })
@@ -132,91 +137,75 @@ namespace ProjectSpark.SparkV5.Pro
                 if (name == "Voice visualizer") section.offsetMin -= new Vector2(0, 39);
             }
 
-            dockedMount = Region(shell, "NEXUS page", 16, 116, 16, 17);
-
-            adjustableWindow.RegisterPage(tabs.gameObject, dockedMount.gameObject,
+            nexusMount = Region(shell, "NEXUS page", 16, 116, 16, 17);
+            // Do not instantiate the expensive NEXUS tree just to open Spark Live Chat.
+            adjustableWindow.RegisterPage(tabs.gameObject, nexusMount.gameObject,
                 visible => { if (nexus && !NexusDetached) nexus.SetVisible(visible); });
             SelectNexus(false);
         }
 
+        private bool EnsureNexus()
+        {
+            if (nexus) return true;
+            if (!bound || !executive || !nexusMount) return false;
+            try
+            {
+                nexus = SparkNexusPanel.Create(executive, nexusMount);
+                return nexus != null;
+            }
+            catch (Exception error)
+            {
+                // A failed Create may have left a partially built child in this dedicated mount.
+                for (int i = nexusMount.childCount - 1; i >= 0; i--)
+                {
+                    var child = nexusMount.GetChild(i).gameObject;
+                    child.SetActive(false);
+                    Destroy(child);
+                }
+                nexus = null;
+                Debug.LogException(error, this);
+                return false;
+            }
+        }
+
         internal void SelectNexus(bool value)
         {
-            if (!adjustableWindow) return;
-            if(value && !nexus) nexus=SparkNexusPanel.Create(executive,dockedMount);
-            if (value && NexusDetached) { ShowFloatingNexus(); return; }
+            if (!adjustableWindow || !nexusMount) return;
+            if (value && !EnsureNexus()) return;
+            if (value && NexusDetached)
+            {
+                // A separate native window must not be hidden by Chat or tab changes.
+                nexus.SetVisible(true);
+                return;
+            }
             showNexus = value;
             settings.gameObject.SetActive(false);
             adjustableWindow.SetNexusPage(value);
             if (chatTab) chatTab.image.color = value ? Surface : Cyan * .43f;
-            if (nexusTab)
-            {
-                nexusTab.image.color = value ? Cyan * .43f : Surface;
-                Anchor((RectTransform)nexusTab.transform, .5f, 0, value ? .72f : 1f, 1, 3, 0, value ? -3 : 0, 0);
-            }
-            if (detachTab) detachTab.gameObject.SetActive(value);
+            if (nexusTab) nexusTab.image.color = value ? Cyan * .43f : Surface;
         }
 
-        private void DetachNexus()
+        // Preserve the existing native review and approval pipeline, including busy/manual handling.
+        internal bool OpenPlayerReview(NexusCommand command, string parameter)
         {
-            if (!nexus || NexusDetached || !manager) return;
-            if (!floatingFrame) BuildFloatingNexus();
-            nexus.SetVisible(false);
-            nexus.transform.SetParent(floatingMount, false);
-            nexusTabCaption.text = "Show Actions";
-            SelectNexus(false);
-            ShowFloatingNexus();
-        }
-
-        private void DockNexus()
-        {
-            if (!NexusDetached || !manager.Open(PanelId)) return;
-            nexus.SetVisible(false);
-            nexus.transform.SetParent(dockedMount, false);
-            floatingFrame.SetActive(false);
-            nexusTabCaption.text = "Actions";
+            if (!bound || command == null || !manager || !executive) return false;
+            if (!Visible && !manager.Open(PanelId)) return false;
+            if (!Visible) return false;
             SelectNexus(true);
-            nexusTab.Select();
-        }
-
-        private void ShowFloatingNexus()
-        {
-            if (!floatingFrame || !NexusDetached) return;
-            floatingFrame.SetActive(true);
-            Canvas.ForceUpdateCanvases();
-            nexus.SetVisible(true);
-            var header = floatingMount.parent.Find("Header");
-            var dock = header ? header.Find("Dock NEXUS") : null;
-            if (dock && dock.TryGetComponent<Button>(out var button)) button.Select();
-        }
-
-        private void BuildFloatingNexus()
-        {
-            floatingFrame = new GameObject("Floating Spark NEXUS", typeof(RectTransform), typeof(Canvas),
-                typeof(CanvasScaler), typeof(GraphicRaycaster));
-            floatingFrame.SetActive(false);
-            floatingFrame.transform.SetParent(manager.transform, false);
-            SetupCanvas(floatingFrame, 31530);
-            var console = SparkAAAUIFactory.Rect("Console", floatingFrame.transform);
-            SparkAAAUIFactory.Image(console, Panel).raycastTarget = true;
-            var header = Region(console, "Header", 16, 0, 16, 0, 1, 1, -72, -6);
-            var heading = Label(header, "Spark NEXUS", "Spark NEXUS", 22, Ink, 0, 4, 246, 6, true);
-            heading.enableAutoSizing = true;
-            heading.fontSizeMin = 13;
-            heading.fontSizeMax = 22;
-            var dock = MakeButton(header, "Dock NEXUS", "Dock", out _, DockNexus);
-            Anchor((RectTransform)dock.transform, 1, 0, 1, 1, -158, 16, -66, -16);
-            var hide = MakeButton(header, "Hide NEXUS", "Hide", out _, () => floatingFrame.SetActive(false));
-            Anchor((RectTransform)hide.transform, 1, 0, 1, 1, -60, 16, 0, -16);
-            floatingMount = Region(console, "Floating NEXUS content", 16, 78, 16, 17);
-            SparkLiveAdjustableWindow.AttachFloating(floatingFrame, console);
+            if (!nexus || !nexus.Visible) return false;
+            nexus.SubmitPlayerRequest(command, parameter);
+            return true;
         }
 
         internal void SetVisible(bool visible)
         {
             if (visible)
             {
-                previousFocus = EventSystem.current ? EventSystem.current.currentSelectedGameObject : null;
-                gameObject.SetActive(true);
+                if (!gameObject.activeSelf)
+                {
+                    previousFocus = EventSystem.current ? EventSystem.current.currentSelectedGameObject : null;
+                    gameObject.SetActive(true);
+                }
                 Canvas.ForceUpdateCanvases();
                 Fit();
                 if (showNexus && nexusTab) nexusTab.Select();
@@ -258,7 +247,7 @@ namespace ProjectSpark.SparkV5.Pro
                 microphone.ProviderStatusChanged -= OnProviderStatus;
                 microphone.SetHealthMonitoring(false);
             }
-            if (showVisual || NexusDetached)
+            if (showVisual)
                 microphone?.Stop();
             else
                 executive.EndLiveSession();
@@ -273,9 +262,15 @@ namespace ProjectSpark.SparkV5.Pro
 
         private void OnDestroy()
         {
-            if (executive && executive.PlayerReview == OpenPlayerReview) executive.PlayerReview = null;
-            if (floatingFrame) Destroy(floatingFrame);
-
+            // Retention and low-memory eviction must never unregister Omega's persistent launcher.
+            if (executive && executive.PlayerReview == OpenPlayerReview)
+                executive.PlayerReview = null;
+            if (ownedRegistration)
+            {
+                if (manager && manager.Find(PanelId) == ownedRegistration)
+                    manager.Unregister(PanelId);
+                ownedRegistration = null;
+            }
         }
 
         public void SubmitText()
@@ -283,34 +278,10 @@ namespace ProjectSpark.SparkV5.Pro
             if (!executive || string.IsNullOrWhiteSpace(input.text))
                 return;
             string question = input.text.Trim();
-            try
-            {
-                input.SetTextWithoutNotify(string.Empty);
-                if (!executive.TryAskPlayer(question))
-                {
-                    input.SetTextWithoutNotify(question);
-                    transcript.text = "Spark Live is not ready. Your question was retained; retry or cancel the active request.";
-                }
-            }
-            catch (Exception ex)
-            {
+            input.SetTextWithoutNotify(string.Empty);
+            // Typed player queries use the same review/approval path as other player requests.
+            if (!executive.TryAskPlayer(question))
                 input.SetTextWithoutNotify(question);
-                Debug.LogException(ex, this);
-                transcript.text = "Request interrupted. Check the Unity Console and native status before retrying.";
-            }
-        }
-
-        internal bool OpenPlayerReview(NexusCommand command, string parameter)
-        {
-            if (!manager) return false;
-            if (NexusDetached) ShowFloatingNexus();
-            else
-            {
-                if (!Visible && !manager.Open(PanelId)) return false;
-                SelectNexus(true);
-            }
-            nexus.SubmitPlayerRequest(command, parameter);
-            return true;
         }
 
         private void ToggleListening()

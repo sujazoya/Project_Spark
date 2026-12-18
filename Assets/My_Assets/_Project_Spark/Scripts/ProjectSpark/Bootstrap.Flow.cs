@@ -82,6 +82,7 @@ namespace ProjectSpark.Bootstrap
             if (!EventSystem.current)
                 temporaryInput = new GameObject("Startup controls",typeof(EventSystem),typeof(InputSystemUIInputModule));
             CreateScreen();
+            Application.lowMemory+=AcademyLowMemory;
 #if UNITY_ANDROID && !UNITY_EDITOR
             if (SparkPrivacyConsent.Active) SparkPrivacyConsent.Active.Changed += ConsentChanged;
 #endif
@@ -152,6 +153,7 @@ namespace ProjectSpark.Bootstrap
             if (screenSize.x != Screen.width || screenSize.y != Screen.height || safeArea != Screen.safeArea) Fit();
             if (!panels && !SparkUIMonitorDashboard.IsConsoleVisible &&
                 SparkBenchPointer.BackPressed) HandleHubBack();
+            AcademyTick();
             if (page == Page.Lab) return;
             if (Time.unscaledTime >= nextSignal)
             {
@@ -164,6 +166,7 @@ namespace ProjectSpark.Bootstrap
             else if (page == Page.Account) Account();
             else if (page == Page.Profile) Profile();
             else if (page == Page.Home) Home();
+            else if (page == Page.Campaign) AcademyRefreshState();
         }
         void Back()
         {
@@ -259,6 +262,8 @@ namespace ProjectSpark.Bootstrap
             progress = null;
             panels = null;
             chapter = offset = 0;
+            AcademyDiscard();
+            academyMissing.Clear();
             cover.gameObject.SetActive(true);
             launcher.gameObject.SetActive(false);
             Begin(Page.Loading);
@@ -357,6 +362,8 @@ namespace ProjectSpark.Bootstrap
                 originalVoice=voice.VoiceEnabled;
                 voice.SetVoiceEnabled(PlayerPrefs.GetInt(Pref+"TutorialVoice",originalVoice?1:0)==1);
             }
+            AcademyDiscard();
+            academyMissing.Clear();
             campaign.Clear(); chapters.Clear();
             foreach (var i in levels.GetCampaignLevelIndices())
             {
@@ -428,6 +435,7 @@ namespace ProjectSpark.Bootstrap
         }
         void Leave()
         {
+            AcademySuspend();
             ReleasePause();
             navigation = Navigation.Playing;
             page = Page.Lab;
@@ -478,6 +486,9 @@ namespace ProjectSpark.Bootstrap
         {
             if (owner != this) return;
             SceneManager.sceneLoaded -= SceneActivated;
+            Application.lowMemory-=AcademyLowMemory;
+            AcademyDiscard();
+            academyRequests.Clear();
             owner = null;
 #if UNITY_ANDROID && !UNITY_EDITOR
             if (SparkPrivacyConsent.Active) SparkPrivacyConsent.Active.Changed -= ConsentChanged;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -34,6 +35,135 @@ namespace ProjectSpark.AAAArchitecture
         private SparkAAALevel item;
         private Action missionSelected;
         private new Coroutine animation;
+
+        // Only the native campaign requests the compact layout. The shared AAA mission
+        // panel keeps its original authored card and serialized field names.
+        private bool campaignCompact;
+        private static bool compactTemplateWarningIssued;
+        private readonly List<RectLayout> compactRects = new();
+        private readonly List<LabelLayout> compactLabels = new();
+        private readonly List<Visibility> compactVisibility = new();
+
+        private struct RectLayout
+        {
+            public RectTransform Rect;
+            public Vector2 Min, Max, OffsetMin, OffsetMax;
+        }
+
+        private struct LabelLayout
+        {
+            public TMP_Text Label;
+            public float Size, Min, Max;
+            public bool Auto;
+            public TextWrappingModes Wrap;
+            public TextAlignmentOptions Align;
+        }
+
+        private struct Visibility
+        {
+            public GameObject Object;
+            public bool Active;
+        }
+
+        /// <summary>
+        /// Compact horizontal mission tile for the current Academy carousel. No new
+        /// GameObjects, sprites, listeners or canvases; restore the authored layout
+        /// when the native portrait fallback is used.
+        /// </summary>
+        public void SetCampaignCompact(bool value)
+        {
+            if (campaignCompact == value) return;
+            if (!value)
+            {
+                foreach (var item in compactRects)
+                {
+                    if (!item.Rect) continue;
+                    item.Rect.anchorMin = item.Min; item.Rect.anchorMax = item.Max;
+                    item.Rect.offsetMin = item.OffsetMin; item.Rect.offsetMax = item.OffsetMax;
+                }
+                foreach (var item in compactLabels)
+                {
+                    if (!item.Label) continue;
+                    item.Label.fontSize = item.Size; item.Label.fontSizeMin = item.Min;
+                    item.Label.fontSizeMax = item.Max; item.Label.enableAutoSizing = item.Auto;
+                    item.Label.textWrappingMode = item.Wrap; item.Label.alignment = item.Align;
+                }
+                foreach (var item in compactVisibility)
+                    if (item.Object) item.Object.SetActive(item.Active);
+                compactRects.Clear(); compactLabels.Clear(); compactVisibility.Clear();
+                campaignCompact = false;
+                ResetHover();
+                return;
+            }
+
+            // Validate the existing baked mission template before moving anything.
+            // The current factory uses HardwarePreview/Artwork and the existing
+            // serialized references; the loaded OmegaMission must match them. Foreign/older variants stay untouched.
+            var hardware = transform.Find("HardwarePreview") as RectTransform;
+            var head = number ? number.rectTransform.parent as RectTransform : null;
+            if (!hardware || !head || !preview || !title || !status || !badge ||
+                !placeholder || !accent || !neonFooter || !number ||
+                !preview.rectTransform.IsChildOf(hardware))
+            {
+                if (!compactTemplateWarningIssued)
+                {
+                    compactTemplateWarningIssued = true;
+                    Debug.LogWarning("[Spark Academy V2] The mission card template is older than the current factory. Re-bake OmegaMission with the existing Omega baker.", this);
+                }
+                return;
+            }
+
+            campaignCompact = true;
+            ResetHover();
+            Move(hardware,0,0,.43f,1,3,4,-3,-4);
+            Move(preview.rectTransform,0,0,1,1,2,2,-2,-2);
+            Move(placeholder.rectTransform,0,0,1,1,2,2,-2,-2);
+            // Large vertical card decoration is not useful inside the short strip.
+            var fade = hardware.Find("Artwork Fade");
+            if (fade) HideForCompact(fade.gameObject);
+            Move(neonFooter.rectTransform,.43f,0,1,1,1,3,-3,-3);
+            Move(head,.43f,.72f,1,1,3,1,-5,-3);
+            Move(number.rectTransform,0,0,1,1,4,0,-3,0);
+            Move(title.rectTransform,.43f,.26f,1,.72f,5,0,-6,0);
+            Move(badge.rectTransform,.43f,0,1,.26f,3,4,-5,0);
+            Move(status.rectTransform,0,0,1,1,18,0,-3,0);
+            if (stateIcon) Move(stateIcon.rectTransform,0,.5f,0,.5f,2,-7,16,7);
+            Move(accent.rectTransform,0,0,0,1,1,3,3,-3);
+
+            CompactLabel(number,11,16,false,TextAlignmentOptions.MidlineLeft);
+            CompactLabel(title,11,18,true,TextAlignmentOptions.MidlineLeft);
+            CompactLabel(status,9,13,false,TextAlignmentOptions.Center);
+            CompactLabel(placeholder,9,12,true,TextAlignmentOptions.Center);
+            HideForCompact(domain ? domain.gameObject : null);
+            HideForCompact(count ? count.gameObject : null);
+            HideForCompact(neonDetails ? neonDetails.gameObject : null);
+        }
+
+        private void Move(RectTransform rect,float ax,float ay,float bx,float by,float l,float b,float r,float t)
+        {
+            if (!rect) return;
+            compactRects.Add(new RectLayout { Rect=rect,Min=rect.anchorMin,Max=rect.anchorMax,
+                OffsetMin=rect.offsetMin,OffsetMax=rect.offsetMax });
+            rect.anchorMin=new Vector2(ax,ay); rect.anchorMax=new Vector2(bx,by);
+            rect.offsetMin=new Vector2(l,b); rect.offsetMax=new Vector2(r,t);
+        }
+
+        private void CompactLabel(TMP_Text label,float min,float max,bool wrap,TextAlignmentOptions align)
+        {
+            if (!label) return;
+            compactLabels.Add(new LabelLayout {Label=label,Size=label.fontSize,Min=label.fontSizeMin,
+                Max=label.fontSizeMax,Auto=label.enableAutoSizing,Wrap=label.textWrappingMode,Align=label.alignment});
+            label.enableAutoSizing=true; label.fontSizeMin=min; label.fontSizeMax=max;
+            label.textWrappingMode=wrap?TextWrappingModes.Normal:TextWrappingModes.NoWrap;
+            label.alignment=align;
+        }
+
+        private void HideForCompact(GameObject go)
+        {
+            if (!go) return;
+            compactVisibility.Add(new Visibility {Object=go,Active=go.activeSelf});
+            go.SetActive(false);
+        }
 
         private void OnEnable()
         {
