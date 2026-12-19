@@ -61,7 +61,7 @@ namespace ProjectSpark.SparkV5.Pro
         [SerializeField, HideInInspector] private float bridgeActivationRatio = 1.12f;
         [SerializeField, HideInInspector] private bool showTelescopicSleeves;
         [SerializeField, Min(0)] private int fullMobileVisualQualityLevel = 2;
-        [SerializeField] private bool showMechanicalStages = true;
+        [SerializeField] private bool showMechanicalStages = false;
         [SerializeField, Range(3, 7)] private int stagesPerLimb = 5;
         [SerializeField, Range(0.008f, 0.045f)] private float baseSleeveRadius = 0.026f;
         [SerializeField, Range(0.004f, 0.03f)] private float tipSleeveRadius = 0.014f;
@@ -111,7 +111,6 @@ namespace ProjectSpark.SparkV5.Pro
             public Quaternion? heldPartRotation;
             public bool spreadForPart;
             public float gripAperture, wristError, ikCorrection;
-            public LimbMesh[] upperMeshes, lowerMeshes;
             public Transform allowedTerminalContact;
             public Collider heldPartBody;
             public Transform releaseContact;
@@ -131,34 +130,11 @@ namespace ProjectSpark.SparkV5.Pro
             public bool ready;
         }
 
-        private sealed class LimbMesh
-        {
-            public Transform transform;
-            public Vector3 homeScale;
-        }
-
         private readonly Arm[] arms = { new Arm(), new Arm() };
         private readonly List<Arm> additionalRightRigs = new List<Arm>(5);
         private readonly List<Arm> additionalLeftRigs = new List<Arm>(5);
         private readonly RaycastHit[] collisionHits = new RaycastHit[48];
         private readonly Collider[] restOverlaps = new Collider[48];
-        // Four anatomical links: R upper/lower and L upper/lower.
-        // Procedural structural parts only: never hand or finger clones.
-        private sealed class MechanicalPart
-        {
-            public Transform transform;
-            public Renderer renderer;
-        }
-        private readonly MechanicalPart[][] stages = new MechanicalPart[4][];
-        private readonly MechanicalPart[][] collars = new MechanicalPart[4][];
-        private readonly MechanicalPart[] proximalHousings = new MechanicalPart[4];
-        private readonly MechanicalPart[] distalCouplers = new MechanicalPart[4];
-        private Mesh sharedSleeveMesh;
-        private Material materialGraphite, materialTitanium, materialAccent;
-        private bool animateJointEmission;
-        private float jointEmission;
-        private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
-        private bool mechanismsReady;
         private bool rigReady;
         private SparkAdaptiveBodyController adaptiveBody;
         private int lastAppliedFrame = -1;
@@ -214,21 +190,7 @@ namespace ProjectSpark.SparkV5.Pro
         public float ContactTolerance => precisionContactTolerance;
         public bool RightContactConfirmed => arms[0].mode == ArmMode.Holding && arms[0].gripError <= precisionContactTolerance;
         public bool LeftContactConfirmed => arms[1].mode == ArmMode.Holding && arms[1].gripError <= precisionContactTolerance;
-        public int ActiveStageCount
-        {
-            get
-            {
-                int total = 0;
-                for (int link = 0; link < 4; link++)
-                {
-                    var entries = stages[link];
-                    if (entries == null) continue;
-                    for (int i = 0; i < entries.Length; i++)
-                        if (entries[i] != null && entries[i].transform && entries[i].transform.gameObject.activeSelf) total++;
-                }
-                return total;
-            }
-        }
+        public int ActiveStageCount => 0;
         public bool TryGetGripPosition(ManipulatorSide side, out Vector3 position)
         {
             position = Vector3.zero;
@@ -254,30 +216,16 @@ namespace ProjectSpark.SparkV5.Pro
         private void Start()
         {
             RemoveOldV18ProxyObjects();
-            if (BindRig()) CreateMechanicalStages();
+            BindRig();
         }
         private void OnEnable() { SceneManager.activeSceneChanged += OnSceneChanged; }
         private void OnDisable()
         {
             SceneManager.activeSceneChanged -= OnSceneChanged;
             RetractAll(true);
-            HideMechanicalStages();
+           
         }
-        private void OnDestroy()
-        {
-            for (int link = 0; link < 4; link++)
-            {
-                DestroyParts(stages[link]);
-                DestroyParts(collars[link]);
-                DestroyPart(proximalHousings[link]);
-                DestroyPart(distalCouplers[link]);
-            }
-            if (sharedSleeveMesh) Destroy(sharedSleeveMesh);
-            if (materialGraphite) Destroy(materialGraphite);
-            if (materialTitanium) Destroy(materialTitanium);
-            if (materialAccent) Destroy(materialAccent);
-        }
-        private void OnSceneChanged(Scene previous, Scene next) { RetractAll(true); HideMechanicalStages(); }
+        private void OnSceneChanged(Scene previous, Scene next) { RetractAll(true); }
 
         public bool BindRig()
         {
@@ -317,8 +265,6 @@ namespace ProjectSpark.SparkV5.Pro
             a.upperRestWorld = Vector3.Distance(shoulder.position, elbow.position);
             a.lowerRestWorld = Vector3.Distance(elbow.position, wrist.position);
             a.naturalLength = a.upperRestWorld + a.lowerRestWorld;
-            a.upperMeshes = CaptureOriginalMeshes(shoulder, elbow);
-            a.lowerMeshes = CaptureOriginalMeshes(elbow, wrist);
             string side = shoulder.name.EndsWith("_R", StringComparison.Ordinal) ? "R" : "L";
             a.explicitGrip = FindDescendant(wrist, "SparkGrip_" + side) ??
                              FindDescendant(wrist, "CableGrip_" + side);
@@ -481,20 +427,6 @@ namespace ProjectSpark.SparkV5.Pro
             if (span.sqrMagnitude < .00000001f) return;
             Quaternion target = Quaternion.FromToRotation(span, span + adjustment) * pivot.rotation;
             pivot.rotation = Quaternion.RotateTowards(start, target, 40f);
-        }
-
-        private static LimbMesh[] CaptureOriginalMeshes(Transform joint, Transform nextJoint)
-        {
-            var result = new List<LimbMesh>(4);
-            for (int i = 0; i < joint.childCount; i++)
-            {
-                Transform part = joint.GetChild(i);
-                if (part == nextJoint) continue;
-                // Only existing mesh objects directly under the limb joint. Never touch fingers or hands.
-                if (!part.GetComponent<Renderer>() && !part.GetComponent<MeshFilter>()) continue;
-                result.Add(new LimbMesh { transform = part, homeScale = part.localScale });
-            }
-            return result.ToArray();
         }
 
         private static Transform DirectChildNamed(Transform parent, string required)
@@ -847,7 +779,6 @@ namespace ProjectSpark.SparkV5.Pro
                 for (int i = 0; i < additionalLeftRigs.Count; i++)
                     ApplySiblingRig(additionalLeftRigs[i], arms[1], dt, "L");
             }
-            RefreshMechanicalStages(dt);
         }
 
         private void ApplySiblingRig(Arm sibling, Arm source, float dt, string side)
@@ -1036,7 +967,6 @@ namespace ProjectSpark.SparkV5.Pro
             // Only claim fingertip contact within the authored precision tolerance.
             a.mode = a.gripError <= precisionContactTolerance
                 ? ArmMode.Holding : ArmMode.Extending;
-            UpdateOriginalLimbMeshes(a);
         }
 
         private Vector3 ContactTargetAroundShoulder(Arm arm, Vector3 grip)
@@ -1329,9 +1259,7 @@ namespace ProjectSpark.SparkV5.Pro
                 arm.gripError = 0f;
                 arm.releaseContact = null;
                 if (audit) CompletedRightRetractions++;
-                RestoreOriginalLimbMeshes(arm);
             }
-            else UpdateOriginalLimbMeshes(arm);
 
             void SetPairedDetour(Vector3 first, Vector3 firstElbow, Vector3 second, Vector3 secondElbow)
             {
@@ -1676,7 +1604,6 @@ namespace ProjectSpark.SparkV5.Pro
                 a.wrist.localRotation = a.wristHomeRotation;
                 a.mode = ArmMode.Idle;
                 a.gripError = 0f;
-                RestoreOriginalLimbMeshes(a);
             }
             else a.mode = ArmMode.Retracting;
         }
@@ -1696,303 +1623,6 @@ namespace ProjectSpark.SparkV5.Pro
         {
             Retract(arms[1], instant);
             for (int i = 0; i < additionalLeftRigs.Count; i++) Retract(additionalLeftRigs[i], instant);
-        }
-
-        // NEVER scale authored imported model geometry (v18.1 produced spear-like meshes).
-        // The original wrist, hand and fingers are the only hand geometry. The optional
-        // telescopic linkage meshes are purely structural sleeves, not a duplicate hand.
-        private static void UpdateOriginalLimbMeshes(Arm a)
-        {
-            RestoreOriginalLimbMeshes(a);
-        }
-
-        private void CreateMechanicalStages()
-        {
-            if (!Application.isPlaying || mechanismsReady || !showMechanicalStages || !rigReady)
-                return;
-            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
-            if (!shader) shader = Shader.Find("Standard");
-            if (!shader)
-            {
-                Debug.LogWarning("[Spark v18.4] No supported sleeve shader; original-hand reach remains available.", this);
-                return;
-            }
-            materialGraphite = CreateStageMaterial(shader, "Graphite", new Color(0.055f, 0.075f, 0.105f), 0.74f);
-            materialTitanium = CreateStageMaterial(shader, "Titanium", new Color(0.31f, 0.37f, 0.43f), 0.85f);
-            materialAccent = CreateStageMaterial(shader, "Cyan Joint Rings", new Color(0.025f, 0.49f, 0.57f), 0.62f);
-            bool reducedMobile = Application.isMobilePlatform && QualitySettings.GetQualityLevel() < fullMobileVisualQualityLevel;
-            if (materialAccent.HasProperty(EmissionColor))
-            {
-                materialAccent.EnableKeyword("_EMISSION");
-                materialAccent.SetColor(EmissionColor, new Color(0f, .13f, .17f));
-                animateJointEmission = !reducedMobile;
-            }
-            sharedSleeveMesh = CreateUnitTube(reducedMobile ? 6 : Application.isMobilePlatform ? 8 : 12);
-            int count = Application.isMobilePlatform ? Mathf.Min(stagesPerLimb, reducedMobile ? 2 : 3) : stagesPerLimb;
-            for (int link = 0; link < 4; link++)
-            {
-                stages[link] = new MechanicalPart[count];
-                collars[link] = new MechanicalPart[count - 1];
-                proximalHousings[link] = CreatePart(
-                    "Spark AAA Telescopic " + LinkName(link) + " Proximal Housing", materialTitanium);
-                distalCouplers[link] = CreatePart(
-                    "Spark AAA Telescopic " + LinkName(link) + " Distal Coupler", materialAccent);
-                for (int i = 0; i < count; i++)
-                {
-                    stages[link][i] = CreatePart(
-                        "Spark AAA Telescopic " + LinkName(link) + " Stage " + (i + 1),
-                        (i & 1) == 0 ? materialGraphite : materialTitanium);
-                    if (i < count - 1)
-                        collars[link][i] = CreatePart(
-                            "Spark AAA Telescopic " + LinkName(link) + " Sliding Collar " + (i + 1),
-                            materialAccent);
-                }
-            }
-            mechanismsReady = true;
-        }
-
-        private Material CreateStageMaterial(Shader shader, string suffix, Color color, float metallic)
-        {
-            var result = new Material(shader) { name = "Spark v18.3 " + suffix + " (runtime)" };
-            if (result.HasProperty("_BaseColor")) result.SetColor("_BaseColor", color);
-            if (result.HasProperty("_Color")) result.SetColor("_Color", color);
-            if (result.HasProperty("_Metallic")) result.SetFloat("_Metallic", metallic);
-            if (result.HasProperty("_Smoothness")) result.SetFloat("_Smoothness", 0.72f);
-            return result;
-        }
-
-        private static string LinkName(int link)
-        {
-            return (link < 2 ? "Right" : "Left") + (link % 2 == 0 ? " Upper" : " Lower");
-        }
-
-        // Shared lightweight tubular mesh; no mesh collider, Rigidbody or generated hand.
-        // Axis = local Y, total unscaled length=1, radius=0.5.
-        private static Mesh CreateUnitTube(int sides)
-        {
-            int ring = sides + 1;
-            int centers = ring * 4;
-            var vertices = new Vector3[centers + 2];
-            var normals = new Vector3[centers + 2];
-            var uv = new Vector2[centers + 2];
-            var tris = new int[sides * 12];
-            for (int i = 0; i <= sides; i++)
-            {
-                float u = (float)i / sides;
-                float angle = u * Mathf.PI * 2f;
-                float x = Mathf.Cos(angle), z = Mathf.Sin(angle);
-                vertices[i] = new Vector3(x * 0.5f, -0.5f, z * 0.5f);
-                vertices[ring + i] = new Vector3(x * 0.5f, 0.5f, z * 0.5f);
-                vertices[2 * ring + i] = vertices[i];
-                vertices[3 * ring + i] = vertices[ring + i];
-                Vector3 radial = new Vector3(x, 0f, z);
-                normals[i] = radial;
-                normals[ring + i] = radial;
-                normals[2 * ring + i] = Vector3.down;
-                normals[3 * ring + i] = Vector3.up;
-                uv[i] = new Vector2(u, 0f);
-                uv[ring + i] = new Vector2(u, 1f);
-                uv[2 * ring + i] = uv[3 * ring + i] = new Vector2(x * 0.5f + 0.5f, z * 0.5f + 0.5f);
-            }
-            vertices[centers] = Vector3.down * 0.5f;
-            vertices[centers + 1] = Vector3.up * 0.5f;
-            normals[centers] = Vector3.down;
-            normals[centers + 1] = Vector3.up;
-            uv[centers] = uv[centers + 1] = Vector2.one * 0.5f;
-            int k = 0;
-            for (int i = 0; i < sides; i++)
-            {
-                // Side outward-facing triangles.
-                tris[k++] = i; tris[k++] = ring + i; tris[k++] = ring + i + 1;
-                tris[k++] = i; tris[k++] = ring + i + 1; tris[k++] = i + 1;
-                // Bottom and top caps, using separate flat normals.
-                tris[k++] = centers; tris[k++] = 2 * ring + i; tris[k++] = 2 * ring + i + 1;
-                tris[k++] = centers + 1; tris[k++] = 3 * ring + i + 1; tris[k++] = 3 * ring + i;
-            }
-            var mesh = new Mesh { name = "Spark AAA Telescopic Tube (Shared)" };
-            mesh.vertices = vertices;
-            mesh.normals = normals;
-            mesh.uv = uv;
-            mesh.triangles = tris;
-            mesh.RecalculateBounds();
-            return mesh;
-        }
-
-        private MechanicalPart CreatePart(string name, Material material)
-        {
-            var go = new GameObject(name);
-            go.transform.SetParent(transform, false);
-            // No physical collider: collision authority remains on the actual gameplay geometry.
-            go.layer = gameObject.layer;
-            var filter = go.AddComponent<MeshFilter>();
-            filter.sharedMesh = sharedSleeveMesh;
-            var display = go.AddComponent<MeshRenderer>();
-            display.sharedMaterial = material;
-            display.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            display.receiveShadows = false;
-            go.SetActive(false);
-            return new MechanicalPart { transform = go.transform, renderer = display };
-        }
-
-        private void HideMechanicalStages()
-        {
-            for (int link = 0; link < 4; link++)
-            {
-                ToggleParts(stages[link], false);
-                ToggleParts(collars[link], false);
-                TogglePart(proximalHousings[link], false);
-                TogglePart(distalCouplers[link], false);
-            }
-        }
-
-        private static void TogglePart(MechanicalPart part, bool active)
-        {
-            if (part != null && part.transform && part.transform.gameObject.activeSelf != active)
-                part.transform.gameObject.SetActive(active);
-        }
-        private static void DestroyPart(MechanicalPart part)
-        {
-            if (part != null && part.transform)
-                UnityEngine.Object.Destroy(part.transform.gameObject);
-        }
-        private static void ToggleParts(MechanicalPart[] parts, bool active)
-        {
-            if (parts == null) return;
-            for (int i = 0; i < parts.Length; i++)
-                TogglePart(parts[i], active);
-        }
-
-        private static void DestroyParts(MechanicalPart[] parts)
-        {
-            if (parts == null) return;
-            for (int i = 0; i < parts.Length; i++)
-                if (parts[i] != null && parts[i].transform)
-                    UnityEngine.Object.Destroy(parts[i].transform.gameObject);
-        }
-
-        private void RefreshMechanicalStages(float dt)
-        {
-            if (!showMechanicalStages || !Application.isPlaying || !rigReady)
-            {
-                HideMechanicalStages();
-                return;
-            }
-            if (!mechanismsReady) CreateMechanicalStages();
-            if (!mechanismsReady) return;
-            if (animateJointEmission)
-            {
-                float target = arms[0].mode is ArmMode.Extending or ArmMode.Holding ||
-                    arms[1].mode is ArmMode.Extending or ArmMode.Holding ? 1f : 0f;
-                float emission = Mathf.MoveTowards(jointEmission, target, dt * 4f);
-                if (emission != jointEmission)
-                {
-                    jointEmission = emission;
-                    materialAccent.SetColor(EmissionColor, Color.Lerp(new Color(0f, .13f, .17f),
-                        new Color(.02f, .48f, .60f), emission));
-                }
-            }
-            for (int side = 0; side < 2; side++)
-            {
-                Arm a = arms[side];
-                int first = side * 2;
-                if (!a.ready || !a.shoulder || !a.elbow || !a.wrist || a.mode == ArmMode.Idle)
-                {
-                    UpdateLink(first, false, Vector3.zero, Vector3.zero, 0f);
-                    UpdateLink(first + 1, false, Vector3.zero, Vector3.zero, 0f);
-                    continue;
-                }
-                float upperLength = Vector3.Distance(a.shoulder.position, a.elbow.position);
-                float lowerLength = Vector3.Distance(a.elbow.position, a.wrist.position);
-                UpdateLink(first, upperLength > extensionVisualThreshold * a.upperRestWorld,
-                    a.shoulder.position, a.elbow.position, a.upperRestWorld);
-                UpdateLink(first + 1, lowerLength > extensionVisualThreshold * a.lowerRestWorld,
-                    a.elbow.position, a.wrist.position, a.lowerRestWorld);
-            }
-        }
-
-
-        // v18.4: Overlapping telescopic shells, proximal housing and terminal-side
-        // coupler. No duplicated hands or scaled imported limb meshes.
-        private void UpdateLink(int link, bool enabled, Vector3 start, Vector3 end, float restLength)
-        {
-            MechanicalPart[] shaft = stages[link];
-            MechanicalPart[] bands = collars[link];
-            if (!enabled || !IsFinite(start) || !IsFinite(end) || shaft == null)
-            {
-                ToggleParts(shaft, false);
-                ToggleParts(bands, false);
-                TogglePart(proximalHousings[link], false);
-                TogglePart(distalCouplers[link], false);
-                return;
-            }
-            Vector3 axis = end - start;
-            float length = axis.magnitude;
-            if (length < 0.025f)
-            {
-                ToggleParts(shaft, false);
-                ToggleParts(bands, false);
-                TogglePart(proximalHousings[link], false);
-                TogglePart(distalCouplers[link], false);
-                return;
-            }
-            int count = shaft.Length;
-            Vector3 direction = axis / length;
-            float reachRatio = Mathf.Max(1f, length / Mathf.Max(0.04f, restLength));
-            float thickness = mechanicalThicknessMultiplier *
-                Mathf.Clamp(1f + 0.11f * Mathf.Sqrt(reachRatio - 1f), 1f, 1.35f);
-            // v18.3 arranged cylinders end-to-end: a thin segmented rod. An
-            // overlap fraction of 0.30 produces genuinely nesting shell spans.
-            float overlap = Mathf.Clamp(stageOverlap, 0.24f, 0.45f);
-            float span = 1f / (count - (count - 1) * overlap);
-            float stride = span * (1f - overlap);
-            for (int i = 0; i < count; i++)
-            {
-                float t0 = i * stride;
-                float t1 = Mathf.Min(1f, t0 + span);
-                float radius = Mathf.Lerp(baseSleeveRadius, tipSleeveRadius,
-                    (float)i / Mathf.Max(1, count - 1)) * thickness;
-                SetTube(shaft[i], start + axis * ((t0 + t1) * 0.5f), direction,
-                    Mathf.Max(0.001f, t1 - t0) * length, radius);
-                if (i < count - 1)
-                {
-                    float collarAt = (i + 1f) * stride;
-                    SetTube(bands[i], start + axis * collarAt, direction,
-                        Mathf.Min(collarLength, length * stride * 0.35f), radius * 1.15f);
-                }
-            }
-            float housingLength = Mathf.Min(proximalHousingLength, length * 0.22f);
-            SetTube(proximalHousings[link], start + direction * housingLength * 0.5f,
-                direction, housingLength, baseSleeveRadius * thickness * 1.30f);
-            float couplerLength = Mathf.Min(collarLength * 1.6f, length * 0.08f);
-            SetTube(distalCouplers[link], end - direction * couplerLength * 0.5f,
-                direction, couplerLength, tipSleeveRadius * thickness * 1.14f);
-        }
-
-
-        private static void SetTube(MechanicalPart part, Vector3 midpoint, Vector3 direction, float length, float radius)
-        {
-            if (part == null || !part.transform || length <= 0.0001f) return;
-            Transform t = part.transform;
-            t.position = midpoint;
-            t.rotation = Quaternion.FromToRotation(Vector3.up, direction);
-            // Explicit world-to-parent scale conversion for non-uniform character root scale.
-            Vector3 parentScale = t.parent ? t.parent.lossyScale : Vector3.one;
-            t.localScale = new Vector3((radius * 2f) / Mathf.Max(0.001f, Mathf.Abs(parentScale.x)),
-                length / Mathf.Max(0.001f, Mathf.Abs(parentScale.y)),
-                (radius * 2f) / Mathf.Max(0.001f, Mathf.Abs(parentScale.z)));
-            if (!t.gameObject.activeSelf) t.gameObject.SetActive(true);
-        }
-
-        private static void RestoreOriginalLimbMeshes(Arm a)
-        {
-            RestoreArray(a.upperMeshes);
-            RestoreArray(a.lowerMeshes);
-        }
-        private static void RestoreArray(LimbMesh[] meshes)
-        {
-            if (meshes == null) return;
-            for (int i = 0; i < meshes.Length; i++)
-                if (meshes[i].transform) meshes[i].transform.localScale = meshes[i].homeScale;
         }
 
         private void RemoveOldV18ProxyObjects()

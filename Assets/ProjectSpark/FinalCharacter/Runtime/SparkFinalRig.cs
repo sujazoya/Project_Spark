@@ -388,7 +388,7 @@ namespace ProjectSpark.FinalCharacter
             return (Vector3.up * (height * IdleHoverAmplitude * rise), .70f - .052f * rise);
         }
         public enum HandPose { Relaxed, Open, Pinch, Grasp, Point, Press, Hold, OK, Present, Stop }
-        public string Status => $"L {left?.activeLinks} links / R {right?.activeLinks} links; visual contact errors L {left?.gripError:F3} R {right?.gripError:F3}";
+        public string Status => $"Floating palms, visual contact errors L {left?.gripError:F3} R {right?.gripError:F3}";
         public Arm GetArm(bool isLeft) => isLeft ? left : right;
         public Vector3 VisibleShoulder(Arm arm)
         {
@@ -405,6 +405,14 @@ namespace ProjectSpark.FinalCharacter
             flight = GetComponent<SparkV5FlightController>();
             performer = GetComponent<SparkNativeWireCinematic>();
             inspectionDirector = GetComponent<SparkSuperAbilityDirector>();
+            // Cover older unpacked scene copies without touching their logical drivers.
+            if (visualRoot)
+            {
+                foreach (var r in visualRoot.GetComponentsInChildren<MeshRenderer>(true))
+                    if (r.name == "Authored_Link" || r.name == "Arm.L" || r.name == "Arm.R" ||
+                        r.name.StartsWith("Arm.R.", StringComparison.Ordinal) || r.name.StartsWith("Arm.L.", StringComparison.Ordinal))
+                        r.forceRenderingOff = true;
+            }
             BindContactAxes();
         }
 
@@ -786,67 +794,18 @@ namespace ProjectSpark.FinalCharacter
 
             void Bind(Arm arm)
             {
-                arm.hasAuthoredSocket = false;
-                MeshRenderer socket = null;
-                string name = "Arm." + arm.side;
-                foreach (var renderer in renderers)
-                    if (renderer.name == name) { socket = renderer; break; }
-                if (!socket || !socket.TryGetComponent<MeshFilter>(out var socketMesh) || !socketMesh.sharedMesh) return;
-
-                var center = socket.transform.TransformPoint(socketMesh.sharedMesh.bounds.center);
-                MeshRenderer first = null;
-                MeshRenderer second = null;
-                var firstCenter = Vector3.zero;
-                var firstDistance = float.PositiveInfinity;
-                var secondDistance = float.PositiveInfinity;
-                foreach (var renderer in renderers)
-                {
-                    if (renderer == socket || !renderer.transform.IsChildOf(socket.transform) ||
-                        !renderer.TryGetComponent<MeshFilter>(out var linkMesh) || !linkMesh.sharedMesh) continue;
-                    var linkCenter = renderer.transform.TransformPoint(linkMesh.sharedMesh.bounds.center);
-                    float distance = (linkCenter - center).sqrMagnitude;
-                    if (distance < firstDistance)
-                    {
-                        second = first;
-                        secondDistance = firstDistance;
-                        first = renderer;
-                        firstCenter = linkCenter;
-                        firstDistance = distance;
-                    }
-                    else if (distance < secondDistance)
-                    {
-                        second = renderer;
-                        secondDistance = distance;
-                    }
-                }
-                if (!first || !second || firstDistance < .000001f) return;
-                var axis = (firstCenter - center).normalized;
-                float pitch = arm.pitch * Mathf.Abs(visualRoot.lossyScale.x);
-                if (pitch <= 0f || Mathf.Abs(Mathf.Sqrt(firstDistance) - pitch) > pitch * .25f) return;
-
-                // The accepted model already contains the two short rigid shoulder pieces.
-                // Keep them seated in the shell and deploy moving links from the distal seam.
-                arm.socketExit = body.InverseTransformPoint(firstCenter + axis * (pitch * .5f));
-                arm.socketDirection = body.InverseTransformDirection(axis);
-                arm.hasAuthoredSocket = true;
-                socket.enabled = true;
-                first.enabled = true;
+                // A transform landmark suffices. No arm mesh or socket renderer is needed.
+                arm.hasAuthoredSocket = arm.shoulder && arm.shoulder.IsChildOf(body);
+                if (arm.hasAuthoredSocket)
+                    arm.socketExit = body.InverseTransformPoint(arm.shoulder.position);
             }
         }
         private void BindShellFrame(MeshRenderer[] renderers, MeshRenderer shell, MeshRenderer nozzle)
         {
-            MeshRenderer socketL = null, socketR = null;
-            foreach (var renderer in renderers)
-            {
-                if (!socketL && renderer.name == "Arm.L") socketL = renderer;
-                else if (!socketR && renderer.name == "Arm.R") socketR = renderer;
-            }
-            // Mesh-local bounds centers, transformed into world space. World AABB
-            // extents and imported pivot axes are not a reliable physical frame.
             if (TryMeshCenter(shell, out var shellCenter) && TryMeshCenter(nozzle, out var nozzleCenter) &&
-                TryMeshCenter(socketL, out var centerL) && TryMeshCenter(socketR, out var centerR))
+                left.shoulder && right.shoulder)
             {
-                Vector3 span = centerR - centerL;
+                Vector3 span = right.shoulder.position - left.shoulder.position;
                 Vector3 rise = shellCenter - nozzleCenter;
                 if (span.sqrMagnitude > .000001f && rise.sqrMagnitude > .000001f)
                 {
@@ -879,48 +838,37 @@ namespace ProjectSpark.FinalCharacter
             return true;
         }
 
-        // Both wrist targets use the actual rotating shell/socket frame, not a
-        // world-space heading captured before a Joker yaw gesture.
-        private Vector3 SafeIdleTarget(Arm a, Vector3 origin, float pitch, float dt, out Vector3 outward, out Vector3 pole, bool parked = false)
+        private Vector3 FloatingTarget(Arm a, Vector3 origin, float dt, out Vector3 tangent, bool parked)
         {
-            bool isLeft=a==left;
-            Vector3 other=body.TransformPoint((isLeft?right:left).socketExit);
-            outward=Vector3.ProjectOnPlane(origin-other,Vector3.up).normalized;
-            Vector3 exit=body.TransformDirection(a.socketDirection).normalized;
-            if(outward.sqrMagnitude<.5f)outward=Vector3.ProjectOnPlane(exit,Vector3.up).normalized;
-            if(outward.sqrMagnitude<.5f)outward=(body.rotation*shellFrameLocal*Vector3.right)*(isLeft?-1f:1f);
-            Vector3 heading=HorizontalHeading(body.rotation*shellFrameLocal,transform.forward);
-            // Two rigid deployed links. Keep the proximal link close to the collar
-            // direction, then curve the distal link down and away from the visor.
+            bool isLeft = a == left;
+            Vector3 other = body.TransformPoint((isLeft ? right : left).socketExit);
+            Vector3 outward = Vector3.ProjectOnPlane(origin - other, Vector3.up).normalized;
+            if (outward.sqrMagnitude < .5f)
+                outward = (body.rotation * shellFrameLocal * Vector3.right) * (isLeft ? -1f : 1f);
+            Vector3 heading = HorizontalHeading(body.rotation * shellFrameLocal, transform.forward);
             float teachingLift = flight && !flight.IsMoving && Time.timeScale > 0f ? character.PresentationArmLift : 0f;
             float raise=Mathf.Clamp((isLeft?livingLeft:livingRight)+.70f*teachingLift,-.25f,1f);
             float open=Mathf.Clamp01(isLeft?showOutL:showOutR);
             float front=Mathf.Clamp((isLeft?showFrontL:showFrontR)+.30f*teachingLift,-.2f,.7f);
             if (parked) { raise = 0f; open = 0f; front = 0f; }
-            Vector3 first=(exit+outward*.45f-Vector3.up*.30f).normalized;
-            if(Vector3.Dot(first,outward)<.18f || Vector3.Dot(first,Vector3.up)>.15f)
-                first=(outward*.85f-Vector3.up*.65f).normalized;
-            Vector3 second=(outward*(.22f+open*.75f+Mathf.Max(0f,raise)*.55f)-Vector3.up*(1.15f-raise*.65f)+heading*(front*.50f)).normalized;
-            second=Vector3.RotateTowards(first,second,Mathf.Max(10f,maximumLinkBend-12f)*Mathf.Deg2Rad,0f);
-            Vector3 desired=(first+second)*pitch;
-            Vector3 local=body.InverseTransformDirection(desired);
-            if(!a.idleOffsetReady)
+            // Independent palm offsets in shell space, scaled with the visible body.
+            Vector3 desired = shellHeight * (outward * (.24f + .16f * open) +
+                Vector3.up * (-.38f + .28f * raise) + heading * (.22f * front));
+            Vector3 local = body.InverseTransformDirection(desired);
+            if (!a.idleOffsetReady)
             {
-                // Start from a valid stand-off instead of interpolating through the shell.
-                Vector3 old=a.hand.position-origin;
-                bool valid=Vector3.Dot(old,outward)>=pitch*.35f && Vector3.Dot(old,Vector3.up)<=0f && old.magnitude>=pitch*1.30f && old.magnitude<=pitch*1.995f;
-                a.idleOffsetLocal=valid?body.InverseTransformDirection(old):local;
-                a.idleOffsetReady=true;
+                a.idleOffsetLocal = local;
+                a.idleOffsetReady = true;
             }
-            a.idleOffsetLocal=Vector3.MoveTowards(a.idleOffsetLocal,local,pitch*2.5f*dt);
-            pole=first;
-            return origin+body.TransformDirection(a.idleOffsetLocal);
+            a.idleOffsetLocal = Vector3.Lerp(a.idleOffsetLocal, local, 1f - Mathf.Exp(-10f * dt));
+            tangent = (outward * (.18f + open * .55f) - Vector3.up * (1f - raise * .6f) + heading * front).normalized;
+            return origin + body.TransformDirection(a.idleOffsetLocal);
         }
 
         void Apply(Arm a, float dt, bool settledHover, bool safeRest, bool parkInspection)
         {
             a.sampleValid=false;
-            if (!a.hand || !a.shoulder || !a.wristDriver || a.links == null || a.links.Length < 2 || a.pitch <= .0001f) return;
+            if (!a.hand || !a.shoulder || !a.wristDriver) return;
             var side = a.side == "L" ? SparkTelescopicArms.ManipulatorSide.Left : SparkTelescopicArms.ManipulatorSide.Right;
             bool nativeOwned = nativeArms && nativeArms.OwnsPose(side);
             a.sampleOwnedByNativeDriver = nativeOwned;
@@ -993,38 +941,21 @@ namespace ProjectSpark.FinalCharacter
                 Vector3 contact = indexContact ? a.indexTip.position : Vector3.Lerp(a.thumbTip.position, a.indexTip.position, .55f);
                 target = g - (contact - a.hand.position) - a.hand.TransformVector(a.contactOffset);
             }
-            float pitch = a.pitch * Mathf.Abs(visualRoot.lossyScale.x);
-            Vector3 idleOutward=Vector3.zero,idlePole=Vector3.zero;
-            if(boundedIdle) target=SafeIdleTarget(a,origin,pitch,dt,out idleOutward,out idlePole,parked);
-            float max = pitch * a.links.Length * .999f;
-            Vector3 span = target - origin;
-            a.capacityExceeded = span.magnitude > max;
-            if (a.capacityExceeded) target = origin + span.normalized * max;
+            Vector3 tangent = Vector3.zero;
+            if (boundedIdle) target = FloatingTarget(a, origin, dt, out tangent, parked);
             a.hand.position = blendMotion ? Vector3.SmoothDamp(a.hand.position, target, ref a.manualVelocity, manualSmooth, manualSpeed, Mathf.Max(dt,.0001f)) : target;
-            Vector3 pole = a.elbowDriver ? Vector3.Lerp(VisualDriverPoint(a.elbowDriver.position, hoverOffset),
-                RestDriverPoint(a.hoverElbow), restPoseWeight) - origin : -visualRoot.up;
-            if(boundedIdle)pole=idlePole;
-            Vector3 dir = a.hand.position-origin;
-            Vector3 wanted = Vector3.ProjectOnPlane(pole, dir).normalized;
-            if (wanted.sqrMagnitude < .01f) wanted = Vector3.ProjectOnPlane(-visualRoot.up, dir).normalized;
-            if (wanted.sqrMagnitude < .01f) wanted = Vector3.ProjectOnPlane(visualRoot.right, dir).normalized;
-            if (nativeLinkContinuityV5 && nativeOwned)
+            a.activeLinks = 0;
+            a.capacityExceeded = a.clearanceBlocked = false;
+            a.endpointError = Vector3.Distance(a.hand.position, target);
+            a.endpointJump = a.sampledEndpoint ? Vector3.Distance(a.hand.position-a.lastEndpoint, origin-a.previousShoulder) : 0f;
+            a.peakEndpointJump = Mathf.Max(a.peakEndpointJump,a.endpointJump);
+            a.lastEndpoint = a.hand.position;
+            a.previousShoulder = origin;
+            a.sampledEndpoint = true;
+            a.sampleFrame = Time.frameCount;
+            a.sampleValid = true;
+            if (boundedIdle)
             {
-                // Elbow driver projections can cross a singularity. Preserve the
-                // previous pole hemisphere; alternate solver routes are still tested.
-                Vector3 prior = Vector3.ProjectOnPlane(a.bend, dir).normalized;
-                if (prior.sqrMagnitude > .5f && wanted.sqrMagnitude > .5f)
-                {
-                    if (Vector3.Dot(prior, wanted) < 0f) wanted = -wanted;
-                    a.bend = Vector3.Slerp(prior, wanted, 1f-Mathf.Exp(-10f*dt)).normalized;
-                }
-                else a.bend = wanted;
-            }
-            else a.bend = a.bend.sqrMagnitude < .01f ? wanted : Vector3.Slerp(a.bend, wanted, 1-Mathf.Exp(-10*dt));
-            SolveLinks(a, origin, a.hand.position, pitch, blendMotion, settledHover && livingLeft == 0f && livingRight == 0f && livingYaw == 0f && showOutL == 0f && showOutR == 0f && showFrontL == 0f && showFrontR == 0f, idleOutward, dt);
-            if(boundedIdle && a.solver!=null && a.solver.Count>=2)
-            {
-                Vector3 tangent=(a.solver.Best[a.solver.Count]-a.solver.Best[a.solver.Count-1]).normalized;
                 if(a.palmAxisLocal.sqrMagnitude>.5f && tangent.sqrMagnitude>.5f)
                 {
                     // Align the true imported palm axis, not an assumed FBX Z axis.
@@ -1036,11 +967,6 @@ namespace ProjectSpark.FinalCharacter
                     a.hand.rotation=Quaternion.RotateTowards(a.hand.rotation,aligned,160f*dt);
                 }
                 else a.hand.rotation=Quaternion.RotateTowards(a.hand.rotation,rotation,160f*dt);
-                if(a.clearanceBlocked && Time.unscaledTime>=a.nextIdleWarning)
-                {
-                    a.nextIdleWarning=Time.unscaledTime+5f;
-                    Debug.LogWarning("[Spark Hand V4] "+a.side+" idle target constrained; endpoint error="+a.endpointError.ToString("F4")+"; boundary contacts="+a.latestSolve.idleBoundaryContacts,this);
-                }
             }
             if (a.returningToDriver && !a.clearanceBlocked && Vector3.Distance(a.hand.position, target) < .003f &&
                 Quaternion.Angle(a.hand.rotation, rotation) < 2f)
@@ -1049,111 +975,6 @@ namespace ProjectSpark.FinalCharacter
                 a.manualVelocity = Vector3.zero;
             }
             a.gripError = native && a.indexTip && a.thumbTip ? Vector3.Distance(goalGrip, (indexContact ? a.indexTip.position : Vector3.Lerp(a.thumbTip.position, a.indexTip.position, .55f)) + a.hand.TransformVector(a.contactOffset)) : 0;
-        }
-        // Fixed-length chain: choose among collision-scored constrained multi-bend candidates.
-        void SolveLinks(Arm a, Vector3 start, Vector3 end, float pitch, bool manual, bool settledHover, Vector3 idleOutward, float dt)
-        {
-            if(a.solver==null)a.solver=new SparkFinalChainSolver.Workspace(a.links.Length);
-            float d=Vector3.Distance(start,end);
-            int min=manual?Mathf.Clamp(a.manualMinimumLinks,2,a.links.Length):2;
-            int needed=Mathf.Clamp(Mathf.CeilToInt(d/pitch+.12f),min,a.links.Length);
-            bool boundedIdle=idleOutward.sqrMagnitude>.5f;
-            int n=a.activeLinks<2?needed:a.activeLinks;
-            if(needed>n)n=manual?Mathf.Min(needed,n+1):needed; // native target remains authoritative; manual chain deploys one link at a time
-            // Preserve a cleared resting chain instead of feeding the shorter bend back into every idle frame.
-            else if(!settledHover && needed<n && d<(n-1)*pitch*.90f)n=Mathf.Max(needed,n-1);
-            if(boundedIdle)n=2;
-            var other=a==left?right:left;
-            Vector3 exitDirection = a.hasAuthoredSocket && body ? body.TransformDirection(a.socketDirection) : Vector3.zero;
-            SparkFinalChainSolver.Result TryLinks(int count) =>
-                a.solver.Solve(start,end,a.bend,visualRoot.up,pitch,count,maximumLinkBend,
-                    solverIterations,obstructionLayers,linkClearanceRatio,transform,
-                    checkOtherArm&&other!=null?other.solver:null,exitDirection,settledHover,idleOutward,
-                    nativeLinkContinuityV5 && a.sampleOwnedByNativeDriver, Mathf.Clamp(480f * dt, 2f, 20f));
-            var result=TryLinks(n);
-            if (result.blocked && !manual && !boundedIdle)
-            {
-                // Try a tighter arc or an extra bend while retaining the same physical clearance and link size.
-                if (n > min && d < (n - 1) * pitch * .995f) result = TryLinks(n - 1);
-                if (result.blocked && n < a.links.Length) result = TryLinks(n + 1);
-                // Near the shoulder, the shortest chain may be unable to fold within the joint limit.
-                // Add fixed-size links to make a tighter-radius set of bends, with the original sweeps.
-                for (int extra = 2; result.blocked && d < pitch * 3f && extra <= 3 && n + extra <= a.links.Length; extra++)
-                    result = TryLinks(n + extra);
-            }
-            n=a.solver.Count;
-            a.latestSolve=result;
-            int previousCount = a.activeLinks;
-            a.topologyChangedThisSample = n != previousCount && previousCount > 0;
-            if(a.topologyChangedThisSample)a.topologyChanges++;
-            a.sampleDeltaSeconds = dt;
-            a.activeLinks=n; a.clearanceBlocked=result.blocked; a.endpointError=result.endpointError;
-            a.bendDegrees=result.bend; a.maximumJointChange=0;
-            // Apply invalidates the current sample before solving. The stored frame belongs to the last successful solve.
-            bool followsPrevious = Application.isPlaying && Time.frameCount - a.sampleFrame == 1 && previousCount > 0 &&
-                a.displayedLinkRotations?.Length == a.links.Length;
-            if (a.displayedLinkRotations?.Length != a.links.Length)
-                a.displayedLinkRotations = new Quaternion[a.links.Length];
-            if (a.linkTurns?.Length != a.links.Length || a.linkSwings?.Length != a.links.Length ||
-                a.linkTwists?.Length != a.links.Length || a.linkContinued?.Length != a.links.Length)
-            {
-                a.linkTurns = new float[a.links.Length]; a.linkSwings = new float[a.links.Length];
-                a.linkTwists = new float[a.links.Length]; a.linkContinued = new bool[a.links.Length];
-            }
-            a.maximumLinkSwing = a.maximumLinkTwist = 0f;
-            a.continuingLinkSamples = 0;
-            Vector3 normal=result.normal;
-            for(int i=0;i<a.links.Length;i++){
-                a.linkContinued[i] = false; a.linkTurns[i] = a.linkSwings[i] = a.linkTwists[i] = 0f;
-                var link=a.links[i];if(!link)continue;bool on=i<n;
-                // Keep each deployed link anchored by its ordinal from the wrist. Any newly
-                // activated or recycled pool item is the one at the shoulder-side entry.
-                if(on){int segment=n-1-i;var from=a.solver.Best[segment];var to=a.solver.Best[segment+1];var tangent=(to-from).normalized;
-                    var up=Vector3.ProjectOnPlane(normal,tangent);if(up.sqrMagnitude<.0001f)up=Vector3.ProjectOnPlane(visualRoot.up,tangent);if(up.sqrMagnitude<.0001f)up=Vector3.ProjectOnPlane(visualRoot.right,tangent);
-                    Quaternion q = Quaternion.LookRotation(tangent, up);
-                    if (followsPrevious && i < previousCount && link.gameObject.activeSelf)
-                    {
-                        Quaternion previous = a.displayedLinkRotations[i];
-                        Vector3 previousTangent = previous * Vector3.forward;
-                        // Parallel transport the link frame to the new tangent. Only axial roll is smoothed.
-                        // The solved segment and native contact pose remain authoritative.
-                        bool continuousNative = nativeLinkContinuityV5 && a.sampleOwnedByNativeDriver;
-                        Quaternion transport = continuousNative && Vector3.Dot(previousTangent, tangent) < -.99999f
-                            ? Quaternion.AngleAxis(180f, previous * Vector3.up)
-                            : Quaternion.FromToRotation(previousTangent, tangent);
-                        Vector3 transportedUp = transport * (previous * Vector3.up);
-                        if (continuousNative && Vector3.Dot(transportedUp, up) < 0f) up = -up;
-                        float desiredTwist = Vector3.SignedAngle(transportedUp, up, tangent);
-                        float axialRate = continuousNative ? Mathf.Clamp(nativeLinkAxialSpeed,60f,720f) : 720f;
-                        float twist = Mathf.Clamp(desiredTwist, -axialRate * dt, axialRate * dt);
-                        q = Quaternion.LookRotation(tangent, Quaternion.AngleAxis(twist, tangent) * transportedUp);
-                        a.linkContinued[i] = true;
-                        a.linkTurns[i] = Quaternion.Angle(previous, q);
-                        a.linkSwings[i] = Vector3.Angle(previousTangent, tangent);
-                        a.linkTwists[i] = Mathf.Abs(twist);
-                        a.maximumJointChange = Mathf.Max(a.maximumJointChange, a.linkTurns[i]);
-                        a.maximumLinkSwing = Mathf.Max(a.maximumLinkSwing, a.linkSwings[i]);
-                        a.maximumLinkTwist = Mathf.Max(a.maximumLinkTwist, a.linkTwists[i]);
-                        a.continuingLinkSamples++;
-                    }
-                    link.SetPositionAndRotation((from+to)*.5f,q);
-                    a.displayedLinkRotations[i] = q;
-                }
-                if(link.gameObject.activeSelf!=on)link.gameObject.SetActive(on);
-            }
-            // Keep the visible wrist attached to the chain even if the constrained route cannot reach.
-            // Native contact is then measured as a visual failure, never a fabricated success.
-            a.hand.position=a.solver.Best[n];
-            a.endpointJump=a.sampledEndpoint?Vector3.Distance(a.hand.position-a.lastEndpoint,start-a.previousShoulder):0;
-            a.peakEndpointJump=Mathf.Max(a.peakEndpointJump,a.endpointJump);a.peakLinkTurn=Mathf.Max(a.peakLinkTurn,a.maximumJointChange);
-            a.lastEndpoint=a.hand.position;a.previousShoulder=start;a.sampledEndpoint=true;
-            if(Application.isPlaying && (boundedIdle || a.sampleOwnedByNativeDriver) && Time.unscaledTime>=a.nextMotionReport)
-            {
-                a.nextMotionReport=Time.unscaledTime+10f;
-                float collar=exitDirection.sqrMagnitude>.5f ? Vector3.Angle(exitDirection,a.solver.Best[1]-start) : -1f;
-                Debug.Log("[Spark Hand V4] "+a.side+" "+(boundedIdle?"idle":"native")+" links="+n+" collarAngle="+collar.ToString("F1")+" bend="+result.bend.ToString("F1")+" endpoint="+result.endpointError.ToString("F4")+" blocked="+result.blocked+" boundary="+result.idleBoundaryContacts,this);
-            }
-            a.sampleFrame=Time.frameCount;a.sampleValid=true;a.blockedFrames=result.blocked?a.blockedFrames+1:0;
         }
         public void PreviewPose(bool leftSide, HandPose pose)
         {

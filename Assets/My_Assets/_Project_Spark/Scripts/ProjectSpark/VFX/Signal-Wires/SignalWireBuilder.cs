@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using ProjectSpark.Gameplay;
 using ProjectSpark.Circuit;
 
@@ -186,7 +187,11 @@ public bool ExternalInputControl
         {
             drawing = value;
             if (value) activeDrawings.Add(this);
-            else activeDrawings.Remove(this);
+            else
+            {
+                activeDrawings.Remove(this);
+                HideSecondTerminalIndicator();
+            }
         }
 
         private Vector3 currentEnd;
@@ -194,6 +199,17 @@ public bool ExternalInputControl
         private int lastColumn = -1;
 
         private int lastRow = -1;
+
+        [Header("Second Terminal Found - Mobile HUD")]
+        [SerializeField] private bool enableSecondTerminalIndicator = true;
+        [SerializeField] private Color secondTerminalIndicatorColor = new Color(0.26f, 1f, 0.65f, 1f);
+        [SerializeField, Range(64f, 180f)] private float secondTerminalFingerClearance = 90f;
+        [SerializeField] private int secondTerminalIndicatorSortingOrder = 30950;
+
+        private SparkTerminal secondTerminalCandidate;
+        private Vector2 secondTerminalPointer;
+        private int secondTerminalSampleFrame = -1;
+        private SecondTerminalHud secondTerminalHud;
 
         // Cached terminal connection lookup.
         private readonly List<SparkCircuitConnection> connectionBuffer =
@@ -287,11 +303,28 @@ public bool ExternalInputControl
             if (drawing)
                 CancelWire();
             SetHoveredTerminal(null);
+            HideSecondTerminalIndicator();
+        }
+
+        private void OnDestroy()
+        {
+            HideSecondTerminalIndicator();
+            if (secondTerminalHud != null)
+            {
+                secondTerminalHud.Dispose();
+                secondTerminalHud = null;
+            }
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused) HideSecondTerminalIndicator();
         }
 
 #if UNITY_EDITOR || (UNITY_ANDROID && !UNITY_EDITOR)
         private void OnApplicationPause(bool paused)
         {
+            if (paused) HideSecondTerminalIndicator();
             if (paused && drawing && !externalInputControl) CancelWire();
         }
 #endif
@@ -836,6 +869,7 @@ private WirePolarity DeterminePolarity(
                 ray.GetPoint(distance);
 
             UpdateWire(worldPosition);
+            UpdateLegacySecondTerminalCandidate((Vector2)SparkBenchPointer.Position);
         }
 
         // ============================================================
@@ -845,6 +879,7 @@ private WirePolarity DeterminePolarity(
        
 public void UpdateWire(Vector3 worldPosition)
 {
+    ClearSecondTerminalSample();
     if (!drawing || currentPath == null)
         return;
 
@@ -1077,25 +1112,36 @@ private bool TryCommitElectricalConnection(
     return true;
 }
 private SparkTerminal FindTerminalAtScreenPosition(
-    Vector2 screenPosition)
+    Vector2 screenPosition, bool previewOnly = false)
 {
     if (targetCamera == null)
         return null;
 
     if (!global::ProjectSpark.ScreenRaySafety.SparkSafeScreenRay.TryCreate(targetCamera, screenPosition, out Ray ray)) return null;
 
-    RaycastHit[] hits =
-        Physics.RaycastAll(
-            ray,
-            terminalHitDistance,
-            terminalLayer,
-            QueryTriggerInteraction.Collide);
-
-    if (hits == null ||
-        hits.Length == 0)
+    RaycastHit[] hits;
+    int hitCount;
+    if (previewOnly)
     {
-        return null;
+        hits = terminalRayHits;
+        hitCount = Physics.RaycastNonAlloc(ray, hits, terminalHitDistance,
+            terminalLayer, QueryTriggerInteraction.Collide);
+        if (hitCount == hits.Length)
+        {
+            // The fixed buffer may omit a closer hit. Preserve release-pick parity.
+            hits = Physics.RaycastAll(ray, terminalHitDistance, terminalLayer,
+                QueryTriggerInteraction.Collide);
+            hitCount = hits.Length;
+        }
     }
+    else
+    {
+        hits = Physics.RaycastAll(ray, terminalHitDistance, terminalLayer,
+            QueryTriggerInteraction.Collide);
+        hitCount = hits.Length;
+    }
+
+    if (hitCount == 0) return null;
 
     SparkTerminal closest = null;
 
@@ -1103,7 +1149,7 @@ private SparkTerminal FindTerminalAtScreenPosition(
         float.MaxValue;
 
     for (int i = 0;
-         i < hits.Length;
+         i < hitCount;
          i++)
     {
         Collider collider =
@@ -1128,7 +1174,7 @@ private SparkTerminal FindTerminalAtScreenPosition(
         }
     }
 
-    if (closest != null &&
+    if (!previewOnly && closest != null &&
         logWireOperations)
     {
         Debug.Log(
@@ -1184,6 +1230,7 @@ private SparkTerminal FindTerminalAtScreenPosition(
         public void UpdateWireFromScreenPosition(
     Vector2 screenPosition)
 {
+    ClearSecondTerminalSample();
     if (!drawing)
         return;
 
@@ -1223,6 +1270,7 @@ private SparkTerminal FindTerminalAtScreenPosition(
         ray.GetPoint(distance);
 
     UpdateWire(worldPosition);
+    UpdateLegacySecondTerminalCandidate(screenPosition);
 }
 
         // ============================================================
@@ -1466,12 +1514,21 @@ public void CancelWire()
 
         private void UpdateTerminalPreviewFromScreen(Vector2 screenPosition)
         {
-            if (!drawing || currentPath == null || startTerminal == null) return;
+            if (!drawing || currentPath == null || startTerminal == null)
+            {
+                HideSecondTerminalIndicator();
+                return;
+            }
             if (targetCamera == null) targetCamera = Camera.main;
-            if (targetCamera == null) return;
+            if (targetCamera == null)
+            {
+                HideSecondTerminalIndicator();
+                return;
+            }
 
             SparkTerminal candidate = FindTerminalForNewMode(screenPosition);
             SetHoveredTerminal(candidate);
+            SetSecondTerminalCandidate(candidate, screenPosition);
             if (candidate != null && candidate != startTerminal)
             {
                 UpdateTerminalPreview(candidate.transform.position);
@@ -1494,18 +1551,34 @@ public void CancelWire()
 
         public bool TryUpdateExternalTerminalPointer(Vector3 worldPosition)
         {
-            if (!externalInputControl || !drawing || !currentPath || !startTerminal) return false;
+            if (!externalInputControl || !drawing || !currentPath || !startTerminal)
+            {
+                HideSecondTerminalIndicator();
+                return false;
+            }
             if (!targetCamera) targetCamera = Camera.main;
-            if (!targetCamera || !float.IsFinite(worldPosition.x) || !float.IsFinite(worldPosition.y) || !float.IsFinite(worldPosition.z)) return false;
+            if (!targetCamera || !float.IsFinite(worldPosition.x) || !float.IsFinite(worldPosition.y) || !float.IsFinite(worldPosition.z))
+            {
+                HideSecondTerminalIndicator();
+                return false;
+            }
             Vector3 screen = targetCamera.WorldToScreenPoint(worldPosition);
-            if (!float.IsFinite(screen.z) || screen.z <= 0f || !targetCamera.pixelRect.Contains(screen)) return false;
+            if (!float.IsFinite(screen.z) || screen.z <= 0f || !targetCamera.pixelRect.Contains(screen))
+            {
+                HideSecondTerminalIndicator();
+                return false;
+            }
             UpdateWireFromScreenPosition(screen);
+            // A simulated world pointer should not display the player HUD unless
+            // a physical drag is in progress. Direct screen-pointer APIs remain supported.
+            if (!SparkBenchPointer.Held) HideSecondTerminalIndicator();
             return true;
         }
 
         public bool TryUpdateExternalTerminalEndpoint(Vector3 worldPosition)
         {
             if (!externalInputControl || !drawing || !currentPath || !startTerminal) return false;
+            HideSecondTerminalIndicator();
             UpdateTerminalPreview(worldPosition);
             return true;
         }
@@ -1516,6 +1589,7 @@ public void CancelWire()
                 worldPoints == null || worldPoints.Length < 2 || !pathManager) return false;
             var mesh = pathManager.CurrentMesh;
             if (!mesh) return false;
+            HideSecondTerminalIndicator();
             currentPath.Clear();
             currentPath.AddPoint(startTerminal.transform.position);
             for (int i = 1; i < worldPoints.Length - 1; i++)
@@ -1717,6 +1791,249 @@ public void CancelWire()
             UnityEngine.EventSystems.EventSystem events = UnityEngine.EventSystems.EventSystem.current;
             return events != null && events.IsPointerOverGameObject();
 #endif
+        }
+
+        // ============================================================
+        // SECOND TERMINAL FOUND - player-facing, visual-only feedback
+        // ============================================================
+
+        private void ClearSecondTerminalSample()
+        {
+            secondTerminalCandidate = null;
+            secondTerminalSampleFrame = -1;
+        }
+
+        private void HideSecondTerminalIndicator()
+        {
+            ClearSecondTerminalSample();
+            if (secondTerminalHud != null) secondTerminalHud.Hide();
+        }
+
+        private void SetSecondTerminalCandidate(SparkTerminal terminal, Vector2 screenPosition)
+        {
+            if (!enableSecondTerminalIndicator || !drawing || terminal == null ||
+                terminal == startTerminal)
+            {
+                HideSecondTerminalIndicator();
+                return;
+            }
+
+            secondTerminalCandidate = terminal;
+            secondTerminalPointer = screenPosition;
+            secondTerminalSampleFrame = Time.frameCount;
+        }
+
+        private void UpdateLegacySecondTerminalCandidate(Vector2 screenPosition)
+        {
+            if (!enableSecondTerminalIndicator || !drawing || startTerminal == null ||
+                currentPath == null || targetCamera == null)
+            {
+                HideSecondTerminalIndicator();
+                return;
+            }
+
+            // Legacy routing uses a different release picker. Use those same
+            // hit rules, without the release-time log or ordinary allocations.
+            SetSecondTerminalCandidate(FindTerminalAtScreenPosition(screenPosition, true), screenPosition);
+        }
+
+        private bool IsEligibleSecondTerminal(SparkTerminal end)
+        {
+            if (!drawing || currentPath == null || circuit == null ||
+                !IsPickableTerminal(startTerminal) || !IsPickableTerminal(end) ||
+                end == startTerminal)
+                return false;
+
+            if (wireDrawingMode == WireDrawingMode.TerminalToTerminal &&
+                (startTerminal.transform.position - end.transform.position).sqrMagnitude <
+                minimumTerminalSeparation * minimumTerminalSeparation)
+                return false;
+
+            // Read-only preflight mirrors TryCommitElectricalConnection.
+            // Never register a wire or alter circuit state during preview.
+            if (!startTerminal.CanConnectTo(end, connectionKind, connectionDirection, out _))
+                return false;
+            if (rejectCapacity && (startTerminal.AtCapacity || end.AtCapacity))
+                return false;
+            if (rejectDuplicateConnection && HasExistingConnection(startTerminal, end))
+                return false;
+
+            return true;
+        }
+
+        private void LateUpdate()
+        {
+            if (!enableSecondTerminalIndicator || !drawing || secondTerminalCandidate == null ||
+                targetCamera == null || !targetCamera.isActiveAndEnabled || !Application.isFocused ||
+                (!externalInputControl && secondTerminalSampleFrame != Time.frameCount))
+            {
+                HideSecondTerminalIndicator();
+                return;
+            }
+
+            if (!IsEligibleSecondTerminal(secondTerminalCandidate))
+            {
+                HideSecondTerminalIndicator();
+                return;
+            }
+
+            // The same camera that selected the terminal projects the marker.
+            Vector3 screen = targetCamera.WorldToScreenPoint(secondTerminalCandidate.transform.position);
+            if (!float.IsFinite(screen.x) || !float.IsFinite(screen.y) ||
+                !float.IsFinite(screen.z) || screen.z <= 0f ||
+                !targetCamera.pixelRect.Contains(screen) ||
+                !float.IsFinite(secondTerminalPointer.x) || !float.IsFinite(secondTerminalPointer.y))
+            {
+                HideSecondTerminalIndicator();
+                return;
+            }
+
+            if (secondTerminalHud == null) secondTerminalHud = new SecondTerminalHud();
+            secondTerminalHud.Show(screen, secondTerminalPointer, secondTerminalIndicatorColor,
+                secondTerminalFingerClearance, secondTerminalIndicatorSortingOrder);
+        }
+
+        // One small overlay per builder, created lazily once and reused until
+        // destruction. It never registers a raycaster or consumes touch input.
+        private sealed class SecondTerminalHud
+        {
+            private readonly GameObject root;
+            private readonly Canvas canvas;
+            private readonly RectTransform rootRect;
+            private readonly RectTransform marker;
+            private readonly RectTransform badge;
+            private readonly Image[] accents = new Image[11];
+            private readonly Text label;
+            private readonly Image panel;
+
+            private static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
+
+            public SecondTerminalHud()
+            {
+                root = new GameObject("SparkSecondTerminalIndicator", typeof(RectTransform), typeof(Canvas));
+                root.SetActive(false);
+                rootRect = (RectTransform)root.transform;
+                canvas = root.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                canvas.overrideSorting = true;
+                // Deliberately no GraphicRaycaster, EventTrigger or input component.
+
+                marker = MakeRect("TerminalLock", rootRect, Vector2.zero, new Vector2(58f, 58f));
+                int index = 0;
+                for (int y = -1; y <= 1; y += 2)
+                {
+                    for (int x = -1; x <= 1; x += 2)
+                    {
+                        accents[index++] = MakeImage("LockHorizontal", marker,
+                            new Vector2(x * 20.5f, y * 27f), new Vector2(16f, 3f));
+                        accents[index++] = MakeImage("LockVertical", marker,
+                            new Vector2(x * 27f, y * 20.5f), new Vector2(3f, 16f));
+                    }
+                }
+
+                badge = MakeRect("FoundBadge", rootRect, Vector2.zero, new Vector2(282f, 56f));
+                panel = badge.gameObject.AddComponent<Image>();
+                panel.raycastTarget = false;
+                panel.color = new Color(0.025f, 0.10f, 0.13f, 0.97f);
+                accents[8] = MakeImage("StatusBar", badge, new Vector2(-138f, 0f), new Vector2(6f, 56f));
+                // Two simple strokes form a check, independent of font glyph coverage.
+                accents[9] = MakeImage("CheckShort", badge, new Vector2(-111f, -2f), new Vector2(11f, 3f));
+                accents[9].rectTransform.localEulerAngles = new Vector3(0f, 0f, -45f);
+                accents[10] = MakeImage("CheckLong", badge, new Vector2(-101f, 2f), new Vector2(21f, 3f));
+                accents[10].rectTransform.localEulerAngles = new Vector3(0f, 0f, 48f);
+
+                RectTransform textRect = MakeRect("TerminalFound", badge,
+                    new Vector2(16f, 0f), new Vector2(240f, 56f));
+                label = textRect.gameObject.AddComponent<Text>();
+                label.raycastTarget = false;
+                label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                label.fontSize = 22;
+                label.fontStyle = FontStyle.Bold;
+                label.alignment = TextAnchor.MiddleCenter;
+                label.horizontalOverflow = HorizontalWrapMode.Overflow;
+                label.verticalOverflow = VerticalWrapMode.Truncate;
+                label.text = "TERMINAL FOUND";
+            }
+
+            public void Show(Vector2 terminalScreen, Vector2 fingerScreen, Color color,
+                float clearance, int sortingOrder)
+            {
+                Rect safe = Screen.safeArea;
+                if (safe.width <= 0f || safe.height <= 0f) { Hide(); return; }
+                // All dimensions are in overlay pixels, scaled to display height.
+                float scale = Mathf.Min(Mathf.Clamp(safe.height / 720f, 0.75f, 2.5f),
+                    Mathf.Min(safe.width / 310f, safe.height / 160f));
+                if (scale <= 0f) { Hide(); return; }
+
+                if (canvas.sortingOrder != sortingOrder) canvas.sortingOrder = sortingOrder;
+                if (!root.activeSelf) root.SetActive(true);
+
+                float halfW = 141f * scale;
+                float halfH = 28f * scale;
+                float margin = 8f * scale;
+                float gap = clearance * scale;
+                Vector2 badgePoint = new Vector2(terminalScreen.x, Mathf.Max(terminalScreen.y, fingerScreen.y) + gap + halfH);
+                if (badgePoint.y + halfH + margin > safe.yMax)
+                {
+                    // Near the top edge, go sideways or below instead of
+                    // placing the message beneath the player's fingertip.
+                    float right = Mathf.Max(terminalScreen.x, fingerScreen.x) + gap + halfW;
+                    float left = Mathf.Min(terminalScreen.x, fingerScreen.x) - gap - halfW;
+                    if (right + halfW + margin <= safe.xMax)
+                        badgePoint = new Vector2(right, fingerScreen.y);
+                    else if (left - halfW - margin >= safe.xMin)
+                        badgePoint = new Vector2(left, fingerScreen.y);
+                    else
+                        badgePoint = new Vector2(terminalScreen.x, Mathf.Min(terminalScreen.y, fingerScreen.y) - gap - halfH);
+                }
+                badgePoint.x = Mathf.Clamp(badgePoint.x, safe.xMin + halfW + margin, safe.xMax - halfW - margin);
+                badgePoint.y = Mathf.Clamp(badgePoint.y, safe.yMin + halfH + margin, safe.yMax - halfH - margin);
+
+                if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rootRect, terminalScreen, null, out Vector2 lockLocal) ||
+                    !RectTransformUtility.ScreenPointToLocalPointInRectangle(rootRect, badgePoint, null, out Vector2 badgeLocal))
+                {
+                    Hide();
+                    return;
+                }
+
+                float pulse = 1f + 0.065f * Mathf.Sin(Time.unscaledTime * 7f);
+                marker.anchoredPosition = lockLocal;
+                marker.localScale = new Vector3(scale * pulse, scale * pulse, 1f);
+                badge.anchoredPosition = badgeLocal;
+                badge.localScale = new Vector3(scale, scale, 1f);
+
+                for (int i = 0; i < accents.Length; i++)
+                    if (accents[i].color != color) accents[i].color = color;
+                if (label.color != color) label.color = color;
+            }
+
+            public void Hide()
+            {
+                if (root != null && root.activeSelf) root.SetActive(false);
+            }
+
+            public void Dispose()
+            {
+                if (root != null) UnityEngine.Object.Destroy(root);
+            }
+
+            private static RectTransform MakeRect(string name, RectTransform parent, Vector2 position, Vector2 size)
+            {
+                GameObject child = new GameObject(name, typeof(RectTransform));
+                RectTransform rect = (RectTransform)child.transform;
+                rect.SetParent(parent, false);
+                rect.anchorMin = rect.anchorMax = rect.pivot = Center;
+                rect.anchoredPosition = position;
+                rect.sizeDelta = size;
+                return rect;
+            }
+
+            private static Image MakeImage(string name, RectTransform parent, Vector2 position, Vector2 size)
+            {
+                Image image = MakeRect(name, parent, position, size).gameObject.AddComponent<Image>();
+                image.raycastTarget = false;
+                return image;
+            }
         }
 
         private void SetHoveredTerminal(SparkTerminal terminal)
