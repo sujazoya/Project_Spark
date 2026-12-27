@@ -1,0 +1,182 @@
+THE SIGNAL CRUCIBLE / SIX19-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Campaign starts at 0/6 with the board empty and W185 open.
+PASS Serialized board has 368 route endpoints, 14 layers and 60 native via barrels.
+PASS W185 maps to the intended U18 and U19 terminals.
+PASS Board art fits 10.13 × 7.37 on the 15.79 × 8.54 table.
+PASS Authored footprint markings are visible at the original placements.
+PASS Wrong component is rejected.
+PASS Wrong orientation and incomplete placement cannot be soldered.
+PASS Fit part is available.
+PASS Fit preview leaves the solder contact open.
+PASS Precision solder is blocked before contact inspection.
+PASS Inspect contacts is available.
+PASS Solder is available.
+PASS Assembly controls close a real contact.
+PASS Reload The Signal Crucible for checkpoint verification.
+PASS Resume is available.
+PASS Resume restores the solder contact with power isolated and training cleared.
+PASS Manager objective 1/6.
+PASS Wrong-layer copper and via actions are blocked.
+PASS An open barrel blocks its required copper.
+PASS Native Wire tool connects the exact pair of highlighted pads.
+PASS An assembled 184-route network still requires W185.
+PASS W185 connected through the native circuit graph.
+PASS Manager objective 2/6.
+PASS All six native continuity groups conduct.
+PASS Unpowered commissioning and instrument actions are blocked.
+PASS Enable protected bench power.
+PASS Commissioning requires an explicit differential reference check.
+PASS Live differential REFCLK samples produce the expected jitter classification.
+PASS Clock qualification alone cannot run or calibrate the pattern.
+PASS Run low-rate and 10 Gb/s commissioning.
+PASS The current topology and signal samples produce the expected link result.
+PASS Manager objective 3/6.
+PASS The four-lane launch alone cannot substitute for TDR, eye or equalizer evidence.
+PASS Probe TDR is available.
+PASS Measure eye is available.
+PASS Calibrate EQ is available.
+PASS Start a new four-lane hot-load pattern.
+Run 1 · epoch 1 · 0/65,536 observed errors
+Model projection: 1.23E-05 errors per 10⁹ bits
+PASS Manager objective 4/6.
+PASS Four-lane hot qualification checked 65,536 bits with zero observed errors.
+PASS Fault trial is available.
+PASS Fault injection invalidates old evidence and blocks speculative diagnosis.
+PASS Live differential REFCLK samples produce the expected jitter classification.
+PASS V37 opens the actual lane 2 return branch while retaining diagnostic power.
+PASS Run low-rate and 10 Gb/s commissioning.
+PASS The current topology and signal samples produce the expected link result.
+PASS Probe TDR is available.
+PASS Measure eye is available.
+PASS Calibrate EQ is available.
+PASS Start a new four-lane hot-load pattern.
+Run 2 · epoch 2 · 137/65,536 observed errors
+Model projection: 34.7 errors per 10⁹ bits
+PASS An excessive TDR echo locates V37 and the finite comparison detects lane 2 errors.
+PASS Locate fault is available.
+PASS The measurement locates the fault and blocks hot repair.
+PASS Bench power is available.
+PASS Wrong-layer repair and generic via plating cannot bypass the diagnosed fault.
+PASS Apply rework is available.
+PASS Enable protected bench power.
+PASS Live differential REFCLK samples produce the expected jitter classification.
+PASS Run low-rate and 10 Gb/s commissioning.
+PASS The current topology and signal samples produce the expected link result.
+PASS Probe TDR is available.
+PASS Measure eye is available.
+PASS Calibrate EQ is available.
+PASS Start a new four-lane hot-load pattern.
+Run 3 · epoch 3 · 0/65,536 observed errors
+Model projection: 1.23E-05 errors per 10⁹ bits
+PASS Fresh TDR, eye, reference verification and clean hot-load data confirm the repair.
+PASS Fault trial is available.
+PASS Fault injection invalidates old evidence and blocks speculative diagnosis.
+PASS Live differential REFCLK samples produce the expected jitter classification.
+PASS Both clock states remain detectable, but U5 phase-noise evidence blocks four-lane commissioning.
+PASS Locate fault is available.
+PASS The measurement locates the fault and blocks hot repair.
+PASS Bench power is available.
+PASS The wrong component cannot clear the measured fault.
+PASS Apply rework is available.
+PASS Enable protected bench power.
+PASS Live differential REFCLK samples produce the expected jitter classification.
+PASS Run low-rate and 10 Gb/s commissioning.
+PASS The current topology and signal samples produce the expected link result.
+PASS Probe TDR is available.
+PASS Measure eye is available.
+PASS Calibrate EQ is available.
+PASS Start a new four-lane hot-load pattern.
+Run 4 · epoch 4 · 0/65,536 observed errors
+Model projection: 1.23E-05 errors per 10⁹ bits
+PASS Fresh TDR, eye, reference verification and clean hot-load data confirm the repair.
+PASS Fault trial is available.
+PASS Fault injection invalidates old evidence and blocks speculative diagnosis.
+PASS Live differential REFCLK samples produce the expected jitter classification.
+PASS Run low-rate and 10 Gb/s commissioning.
+PASS The current topology and signal samples produce the expected link result.
+PASS Probe TDR is available.
+PASS Measure eye is available.
+PASS Calibrate EQ is available.
+PASS Start a new four-lane hot-load pattern.
+Run 5 · epoch 5 · 1037/65,536 observed errors
+Model projection: 1.46E+05 errors per 10⁹ bits
+PASS U8 can train while cool, then a real hot bias change closes the eyes and causes pattern errors.
+PASS Locate fault is available.
+PASS The measurement locates the fault and blocks hot repair.
+PASS Bench power is available.
+PASS The wrong component cannot clear the measured fault.
+PASS Apply rework is available.
+PASS Bench power stays isolated during U8 thermal rework.
+PASS Enable protected bench power.
+PASS Live differential REFCLK samples produce the expected jitter classification.
+PASS Run low-rate and 10 Gb/s commissioning.
+PASS The current topology and signal samples produce the expected link result.
+PASS Probe TDR is available.
+PASS Measure eye is available.
+PASS Calibrate EQ is available.
+PASS Start a new four-lane hot-load pattern.
+Run 6 · epoch 6 · 0/65,536 observed errors
+Model projection: 1.23E-05 errors per 10⁹ bits
+PASS Fresh TDR, eye, reference verification and clean hot-load data confirm the repair.
+PASS Manager objective 5/6.
+PASS Open W185 is available.
+PASS W185 physically opens, the workload is inhibited and independent diagnostics remain powered.
+PASS Restore W185 is available.
+PASS Physical reconnection alone cannot reset the U19 latch.
+PASS Run low-rate and 10 Gb/s commissioning.
+PASS The current topology and signal samples produce the expected link result.
+PASS Probe TDR is available.
+PASS Measure eye is available.
+PASS Calibrate EQ is available.
+PASS Start a new four-lane hot-load pattern.
+Run 7 · epoch 7 · 0/65,536 observed errors
+Model projection: 1.23E-05 errors per 10⁹ bits
+PASS U19 stays inhibited through the fresh pre-reset qualification.
+PASS Reset safety is available.
+PASS Explicit reset requires another independent signal-evidence epoch.
+PASS Run low-rate and 10 Gb/s commissioning.
+PASS The current topology and signal samples produce the expected link result.
+PASS Probe TDR is available.
+PASS Measure eye is available.
+PASS Calibrate EQ is available.
+PASS Start a new four-lane hot-load pattern.
+Run 8 · epoch 8 · 0/65,536 observed errors
+Model projection: 1.23E-05 errors per 10⁹ bits
+PASS Manager objective 6/6.
+PASS Post-reset four-lane evidence restores the physical U19 workload permit.
+PASS Board overview is available.
+PASS The four-lane eye view renders.
+PASS Layer view is available.
+PASS Live topology isolates layer 01.
+PASS Next layer is available.
+PASS Live topology isolates layer 02.
+PASS Next layer is available.
+PASS Live topology isolates layer 03.
+PASS Next layer is available.
+PASS Live topology isolates layer 04.
+PASS Next layer is available.
+PASS Live topology isolates layer 05.
+PASS Next layer is available.
+PASS Live topology isolates layer 06.
+PASS Next layer is available.
+PASS Live topology isolates layer 07.
+PASS Next layer is available.
+PASS Live topology isolates layer 08.
+PASS Next layer is available.
+PASS Live topology isolates layer 09.
+PASS Next layer is available.
+PASS Live topology isolates layer 10.
+PASS Next layer is available.
+PASS Live topology isolates layer 11.
+PASS Next layer is available.
+PASS Live topology isolates layer 12.
+PASS Next layer is available.
+PASS Live topology isolates layer 13.
+PASS Next layer is available.
+PASS Live topology isolates layer 14.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

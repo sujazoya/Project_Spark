@@ -1,0 +1,89 @@
+THE REDUNDANCY CITADEL / RDX21-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS MainMenu resolves the live level manager, layout loader and Wire tool.
+PASS Campaign orders Level 113 between Levels 112 and 114.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS The campaign starts Level 113 through the native loader.
+PASS Empty board, isolated bench and open W233 at 0/6.
+PASS 166 original footprints, 232 native copper pairs, 76 native via barrels and 18 layers resolve.
+PASS W233 is the separate U15-to-U6 training edge.
+PASS RDX-21 occupies 10.13 × 7.20 on the 15.79 × 8.54 table.
+PASS Wrong part is rejected.
+PASS Wrong orientation is rejected.
+PASS Fit part is available.
+PASS Precision packages require contact inspection.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS The native manager can restart the loaded level.
+PASS Resume restores the saved footprint with power isolated and W233 open.
+PASS Manager objective 1/6.
+PASS Wrong-layer work is rejected.
+PASS A route with an open barrel cannot be closed.
+PASS The native Wire tool connects the highlighted terminal objects.
+PASS Complete copper alone cannot pass the W233 continuity check.
+PASS Native circuit creates W233.
+PASS Manager objective 2/6.
+RAILS SUPPLY_POS 12.150 V, RESERVE_POS 11.850 V, OR_BUS 11.998 V, PROTECTED_5V 5.000 V, PROTECTED_3V3 3.300 V, U6.DIAGNOSTICS_3V3 3.299 V; diodes 0.3999/0.0000 A; Q switches True/True; supply Active/Active
+PASS Both inputs, reverse isolation and regulated rails are measured.
+PASS Manager objective 3/6.
+PASS Loads the bus and starts timed reserve takeover.
+PASS Simulated transfer 80 ms, modeled hold-up minimum 11.32 V.
+PASS Single-bit syndrome requires verified correction.
+PASS Double-bit syndrome requires quarantine.
+PASS Independent clock comparison and withheld-heartbeat watchdog pass.
+PASS Signs the loaded transfer, ECC and watchdog evidence.
+PASS Manager objective 4/6.
+PASS F1 produces the expected diagnostic signature.
+PASS F1 rejects live rework.
+PASS Isolates both input paths for repair.
+PASS Rework rejects an unselected fault site.
+PASS Locates the diagnosed board position.
+PASS Repair requires new evidence.
+PASS Loads the bus and starts timed reserve takeover.
+PASS Simulated transfer 80 ms, modeled hold-up minimum 11.32 V.
+PASS Single-bit syndrome requires verified correction.
+PASS Double-bit syndrome requires quarantine.
+PASS Independent clock comparison and withheld-heartbeat watchdog pass.
+PASS F1 qualifies after a fresh load and diagnosis run.
+PASS F2 produces the expected diagnostic signature.
+PASS F2 rejects live rework.
+PASS Isolates both input paths for repair.
+PASS Rework rejects an unselected fault site.
+PASS Locates the diagnosed board position.
+PASS ECC rework rejects the wrong layer.
+PASS Repair requires new evidence.
+PASS Loads the bus and starts timed reserve takeover.
+PASS Simulated transfer 80 ms, modeled hold-up minimum 11.32 V.
+PASS Single-bit syndrome requires verified correction.
+PASS Double-bit syndrome requires quarantine.
+PASS Independent clock comparison and withheld-heartbeat watchdog pass.
+PASS F2 qualifies after a fresh load and diagnosis run.
+PASS F3 produces the expected diagnostic signature.
+PASS F3 rejects live rework.
+PASS Isolates both input paths for repair.
+PASS Rework rejects an unselected fault site.
+PASS Locates the diagnosed board position.
+PASS Repair requires new evidence.
+PASS Loads the bus and starts timed reserve takeover.
+PASS Simulated transfer 80 ms, modeled hold-up minimum 11.32 V.
+PASS Single-bit syndrome requires verified correction.
+PASS Double-bit syndrome requires quarantine.
+PASS Independent clock comparison and withheld-heartbeat watchdog pass.
+PASS F3 qualifies after a fresh load and diagnosis run.
+PASS Manager objective 5/6.
+PASS Requires an armed, live W233 removal.
+PASS Native circuit shows protected load inhibited while U6 diagnostics remain powered.
+PASS Requires observing the independent latch before restoring W233.
+PASS Reconnection alone cannot clear U6 or reuse stale permits.
+PASS Loads the bus and starts timed reserve takeover.
+PASS Simulated transfer 80 ms, modeled hold-up minimum 11.32 V.
+PASS Single-bit syndrome requires verified correction.
+PASS Double-bit syndrome requires quarantine.
+PASS Independent clock comparison and withheld-heartbeat watchdog pass.
+PASS Fresh evidence cannot bypass the explicit U6 reset.
+PASS U6 resets only with a fresh permit and restores the native protected load.
+PASS Manager objective 6/6.
+PASS Native evaluator completed Level 113 with 6/6 objectives.
+PASS Completed inspection preserves the qualified power state.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

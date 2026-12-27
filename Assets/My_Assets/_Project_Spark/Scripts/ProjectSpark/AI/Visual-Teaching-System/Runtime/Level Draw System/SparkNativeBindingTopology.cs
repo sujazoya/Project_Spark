@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ProjectSpark.Circuit;
+using ProjectSpark.AI.Tutorial;
 using ProjectSpark.Gameplay;
 using ProjectSpark.Gameplay.Shelf;
 using UnityEngine;
@@ -24,7 +25,7 @@ namespace ProjectSpark.UI.VisualTeaching
             internal int index;
             internal string id, role;
             internal Node owner;
-            internal SparkTerminal live;
+            internal SparkTerminal live, stageReference;
             internal bool conflict, smartClaim, fixedIdentity, bindingConflict;
         }
         private sealed class Edge
@@ -53,6 +54,16 @@ namespace ProjectSpark.UI.VisualTeaching
             White=new Color(.87f,.95f,1f),Dim=new Color(.37f,.54f,.64f),Green=new Color(.34f,.95f,.63f);
         private SparkNativeBindingTopology(SparkLevelLayout l){layout=l;}
         private bool Own(Transform t)=>t&&layout&&(t==layout.transform||t.IsChildOf(layout.transform));
+        // Mirrors the actual SparkTerminal.SharesElectricalOwnerWith socket-holder
+        // exception. A disabled, unconfigured resistor is a holder for independent
+        // native sockets, not a resistor or an internal conductive net.
+        internal static bool IsIsolatedSocket(SparkTerminal pin)=>pin&&
+            pin.Owner is SparkResistor holder&&!holder.ElectricalEnabled&&
+            !holder.TerminalA&&!holder.TerminalB&&holder.InteractionsEnabled&&
+            holder.OperationalState!=SparkOperationalState.Disabled;
+        private bool PortAvailable(SparkTerminal pin)=>pin&&pin.isActiveAndEnabled&&pin.IsOwnerActive&&
+            (pin.IsElectricalEnabled||(layout.LevelDefinition.LevelNumber!=1&&IsIsolatedSocket(pin)));
+
         private static string Clip(string s,int length)=>SparkLevelDrawingAsset.Clip(s,length);
         private Node NewNode(string name,string state,Transform anchor=null,SparkShelfSlot slot=null)
         {
@@ -224,7 +235,7 @@ namespace ProjectSpark.UI.VisualTeaching
                     else conflict=true;
                 }
                 if(conflict)resolved=null;
-                if(resolved && (!resolved.IsElectricalEnabled||!resolved.IsOwnerActive))resolved=null;
+                if(resolved && !g.PortAvailable(resolved))resolved=null;
                 if(node==null && raw && raw.Owner && g.Own(raw.Owner.transform) && (!resolved || resolved.Owner==raw.Owner))
                 {
                     var t=raw.Owner.transform;
@@ -238,7 +249,7 @@ namespace ProjectSpark.UI.VisualTeaching
                     resolved=null;
                     node=g.NewNode(id,"UNMAPPED / "+resolution);
                 }
-                string role=resolved?"LIVE "+resolved.Polarity:conflict?"CONFLICT":
+                string role=resolved?(IsIsolatedSocket(resolved)?"NATIVE SOCKET":"LIVE "+resolved.Polarity):conflict?"CONFLICT":
                     node.slot?"FOOTPRINT / NOT LIVE":resolution.ToString();
                 bool smartClaim=resolved&&!conflict&&node.slot&&node.slot.HasValidSmartBindingIds&&
                     claims.TryGetValue(id,out var exact)&&exact.Count==1&&exact[0]==node.slot&&
@@ -246,6 +257,12 @@ namespace ProjectSpark.UI.VisualTeaching
                     resolved.Owner is SparkElectricalComponent part&&CategoryMatches(node.slot.Category,part);
                 bool fixedIdentity=resolved&&!conflict&&raw==resolved&&!claims.ContainsKey(id)&&!node.slot;
                 g.AddPort(id,node,resolved,role,conflict,smartClaim,fixedIdentity);
+                if(layout.LevelDefinition.LevelNumber!=1&&!conflict&&!node.slot&&!resolved&&
+                    bindings.TryGetFixedStageReference(layout,id,out var stagePin)&&!stagePin.IsElectricalEnabled)
+                {
+                    var port=g.aliases[id];
+                    port.stageReference=stagePin;port.role="AUTHORED DISABLED / "+port.role;
+                }
             }
             g.ReconcilePhysicalAliases();
             foreach(var entry in g.slotNodes)
@@ -266,7 +283,7 @@ namespace ProjectSpark.UI.VisualTeaching
             // but cannot be used to fabricate expected alias edges.
             foreach(var pin in layout.GetComponentsInChildren<SparkTerminal>(false))
             {
-                if(!pin||!pin.Owner||!g.Own(pin.Owner.transform)||!pin.IsOwnerActive||!pin.IsElectricalEnabled||
+                if(!pin||!pin.Owner||!g.Own(pin.Owner.transform)||!g.PortAvailable(pin)||
                     g.livePorts.ContainsKey(pin)||g.ambiguousLive.Contains(pin))continue;
                 string id="LIVE#"+pin.GetInstanceID();
                 if(g.aliases.ContainsKey(id))continue;
@@ -305,8 +322,14 @@ namespace ProjectSpark.UI.VisualTeaching
         private Node OwnerNode(SparkTerminal pin)
         {
             var owner=pin.Owner;
-            var t=owner.transform;
+            // Each isolated socket has its own physical node even when the holder
+            // transform is shared. Never short many sockets through a fake component.
+            var t=layout.LevelDefinition.LevelNumber!=1&&IsIsolatedSocket(pin)?pin.transform:owner.transform;
             if(ownerNodes.TryGetValue(t,out var n))return n;
+            if(t==pin.transform&&IsIsolatedSocket(pin))
+            {
+                n=NewNode(pin.name,"NATIVE ISOLATED SOCKET",t);ownerNodes.Add(t,n);return n;
+            }
             var electrical=owner as SparkElectricalComponent;
             string name=string.IsNullOrWhiteSpace(owner.DisplayName)?owner.name:owner.DisplayName;
             string state=Kind(electrical)+(owner.gameObject.activeInHierarchy?" / PRESENT":" / INACTIVE");
@@ -821,7 +844,7 @@ namespace ProjectSpark.UI.VisualTeaching
                     var port=card.ports[j];bool left=j%2==0;float y=center.y+(j<2?.026f:-.026f);
                     var p=new Vector2(center.x+(left?-half.x:half.x),y);
                     points.Add(port,p);
-                    var pc=port.conflict?Amber:port.live?Cyan:Dim;
+                    var pc=port.conflict?Amber:port.live?Cyan:!live&&port.stageReference?Amber:Dim;
                     v.Ring(p,.009f,pc,g);
                     string net=nets.TryGetValue(port,out int id)?(live?" L":" E")+id:"";
                     string role=port.role.StartsWith("SOURCE +",StringComparison.Ordinal)?"+S":port.role.StartsWith("SOURCE -",StringComparison.Ordinal)?"-S":
@@ -847,12 +870,21 @@ namespace ProjectSpark.UI.VisualTeaching
                 Guide(e.a,group,color);Guide(e.b,group,color);
                 if(!live&&e.a.live&&e.b.live&&Own(e.a.live.transform)&&Own(e.b.live.transform))
                     v.Connect(e.a.live.transform,e.b.live.transform,color,group);
+                else if(!live&&!e.a.conflict&&!e.b.conflict)
+                {
+                    var pa=e.a.live?e.a.live:e.a.stageReference;
+                    var pb=e.b.live?e.b.live:e.b.stageReference;
+                    if(pa&&pb&&Own(pa.transform)&&Own(pb.transform)&&!pa.SharesElectricalOwnerWith(pb))
+                        v.Connect(pa.transform,pb.transform,color,group);
+                }
             }
             if(edges.Count==0)v.Label(new Vector2(.5f,.48f),live?"NO REGISTERED WIRES":"NO VERIFIED REFERENCE LINKS",Amber,0,.60f);
             return v;
             void Guide(Port p,int group,Color c)
             {
                 if(p.live&&Own(p.live.transform))v.Terminal(p.live.transform,c,group);
+                else if(!live&&!p.conflict&&p.stageReference&&Own(p.stageReference.transform))
+                    v.Terminal(p.stageReference.transform,c,group);
                 else if(p.owner.slot&&p.owner.anchor&&Own(p.owner.anchor))v.Highlight(p.owner.anchor,c,group);
             }
         }

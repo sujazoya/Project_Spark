@@ -677,7 +677,7 @@ namespace ProjectSpark.UI.VisualTeaching
             return new SparkNativeCircuitIntelligence(l,plan,circuit);
         }
 
-        internal static SparkNativeCircuitIntelligence Capture(SparkLevelLayout l,SparkCircuitSystem circuit,List<SparkShelfSlot> slots,SparkNativeDrawCatalog.Record record)
+        internal static SparkNativeCircuitIntelligence Capture(SparkLevelLayout l,SparkCircuitSystem circuit,List<SparkShelfSlot> slots,SparkNativeDrawCatalog.Record record,bool withheldSourceConflict=false)
         {
             if(!l||!l.LevelDefinition||!l.SceneBindings)return null;
             if(IsAutomaticBackupMission(l.LevelDefinition))return CaptureAutomaticBackup(l,circuit,slots);
@@ -708,6 +708,16 @@ namespace ProjectSpark.UI.VisualTeaching
             // A bridge balance objective names the resistor network, not unrelated dormant LEDs.
             if(Has(intent,"bridge balance")||Has(intent,"balance two voltage dividers"))
                 inventory.RemoveAll(x=>x.kind==Kind.Led&&!x.slot&&x.objectiveIndex==int.MaxValue);
+            // A three-branch resistive distribution mission specifies native branch objectives.
+            // Only exclude non-targeted indicators/meters and unbound stock; keep declared
+            // fixed resistors and the actual R2 workstation footprint, never invent a part.
+            if(Has(intent,"three-branch parallel")&&Has(intent,"power network"))
+            {
+                inventory.RemoveAll(x=>!x.slot&&x.objectiveIndex==int.MaxValue&&
+                    (x.kind==Kind.Meter||x.kind==Kind.Led||
+                     (x.kind==Kind.Resistor&&(!x.a||!x.b||
+                      !l.SceneBindings.TryGetTerminalId(x.a,out _)||!l.SceneBindings.TryGetTerminalId(x.b,out _)))));
+            }
             // Do not substitute an unrelated indicator for an explicitly authored LED target.
             foreach(var target in l.LevelDefinition.Targets??Array.Empty<SparkLevelTarget>())
             {
@@ -717,6 +727,25 @@ namespace ProjectSpark.UI.VisualTeaching
                     ta&&tb&&ta.Owner==tb.Owner&&ta.Owner is SparkLED&&
                     inventory.Count(part=>part.kind==Kind.Led&&ContainsId(part.evidence,target.RequiredPositiveTerminalId)&&
                         ContainsId(part.evidence,target.RequiredNegativeTerminalId))!=1)return null;
+            }
+            // A contradicted authored direct LED path is never rendered as a valid native
+            // solution. Offer a separate protected series teaching candidate only if
+            // the native lesson names the resistor and the unique physical resistor
+            // and LED are themselves exactly bound. No inferred/virtual replacement.
+            if(withheldSourceConflict)
+            {
+                if(!Has(intent,"use of register")&&!Has(intent,"use of resistor")&&!Has(intent,"current limit"))return null;
+                var resistors=inventory.Where(x=>x.kind==Kind.Resistor).ToArray();
+                var indicators=inventory.Where(x=>x.kind==Kind.Led).ToArray();
+                bool Bound(Part x)=>!x.virtualPins&&x.a&&x.b&&
+                    l.SceneBindings.TryGetTerminalId(x.a,out _)&&l.SceneBindings.TryGetTerminalId(x.b,out _);
+                if(resistors.Length!=1||indicators.Length!=1||!Bound(resistors[0])||
+                    !Bound(indicators[0])||resistors[0].resistance<=0||
+                    indicators[0].objectiveIndex==int.MaxValue)return null;
+                var protectedPlan=Synthesize("Current limiter LED series",inventory);
+                if(protectedPlan==null)return null;
+                protectedPlan.phaseHint="Native authored direct LED path withheld. Series-resistor teaching alternative only; native mission acceptance unverified.";
+                return new SparkNativeCircuitIntelligence(l,protectedPlan,circuit);
             }
             var plan=Synthesize(intent,inventory);
             return plan==null?null:new SparkNativeCircuitIntelligence(l,plan,circuit);

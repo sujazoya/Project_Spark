@@ -1,0 +1,103 @@
+THE HIDDEN LAYERS / MLX9-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign and native Wire tool resolve.
+PASS MainMenu loads The Hidden Layers.
+PASS Campaign starts at 0/6 with the board empty and W101 open.
+PASS Serialized board has 200 route endpoints, six layers and 24 native via barrels.
+PASS W101 maps to the intended U7 and U8 terminals.
+PASS Board art fits 10.13 × 7.05 on the 15.79 × 8.54 table.
+PASS Wrong component is rejected.
+PASS Wrong orientation and incomplete placement cannot be soldered.
+PASS Fit part is available.
+PASS Fit preview leaves the solder contact open.
+PASS Solder is available.
+PASS Assembly controls close a real contact.
+PASS Reload The Hidden Layers for checkpoint verification.
+PASS Resume is available.
+PASS Resume restores the solder contact with power isolated and calibration cleared.
+PASS Manager objective 1/6.
+PASS Wrong-layer copper and via actions are blocked.
+PASS An open barrel blocks its required copper.
+PASS Native Wire tool connects the exact pair of highlighted pads.
+PASS An assembled 100-route network still requires W101.
+PASS W101 connected through the native circuit graph.
+PASS Manager objective 2/6.
+PASS All six training continuity branches conduct.
+PASS Unpowered tools cannot program, boot or certify the board.
+PASS Enable the isolated protected bench.
+PASS Regulator gates and calibration start unqualified.
+PASS Blank flash blocks boot and calibration.
+PASS The programmer rejects a mismatched target.
+PASS The programmer rejects a corrupt CRC.
+PASS The programmer accepts the approved virtual MLX-9 image.
+PASS Boot the approved image and check the native flash clock.
+PASS Manager objective 3/6.
+PASS A verified flash and RAM test boots the MCU with the protected output inhibited.
+PASS Uncalibrated probes cannot train the lanes.
+PASS Calibrate probes and train both native lanes.
+PASS The native differential receivers reflect the verified transmit polarity.
+PASS Acquire fresh return, TDR, eye and finite PRBS evidence.
+Capture 1 · training epoch 1 · modeled 1.0 Gb/s · L5 return 0.12 Ω · Lane A skew 0.0 ps
+PASS Manager objective 4/6.
+PASS Both lanes pass the return, skew and finite 4096-bit tests.
+PASS The fault invalidates the previous qualification.
+PASS Acquire fresh return, TDR, eye and finite PRBS evidence.
+Capture 2 · training epoch 1 · modeled 1.0 Gb/s · L5 return 0.12 Ω · Lane A skew 0.0 ps
+PASS A fresh failed capture leaves the MCU running.
+PASS F1 opens V09 and the physical SPI clock disappears only at U2.
+PASS Internal rework requires the measured target and an isolated bench.
+PASS Enable the isolated protected bench.
+PASS Regulator gates and calibration start unqualified.
+PASS The programmed image survives isolation and requires a new memory test.
+PASS Boot the approved image and check the native flash clock.
+PASS Calibrate probes and train both native lanes.
+PASS Acquire fresh return, TDR, eye and finite PRBS evidence.
+Capture 3 · training epoch 2 · modeled 1.0 Gb/s · L5 return 0.12 Ω · Lane A skew 0.0 ps
+PASS New memory, calibration and lane evidence verify the repair.
+PASS The fault invalidates the previous qualification.
+PASS Acquire fresh return, TDR, eye and finite PRBS evidence.
+Capture 4 · training epoch 2 · modeled 1.0 Gb/s · L5 return 39.00 Ω · Lane A skew 0.0 ps
+PASS A fresh failed capture leaves the MCU running.
+PASS F2 raises measured return impedance while the visible copper tasks remain complete.
+PASS Internal rework requires the measured target and an isolated bench.
+PASS Enable the isolated protected bench.
+PASS Regulator gates and calibration start unqualified.
+PASS The programmed image survives isolation and requires a new memory test.
+PASS Boot the approved image and check the native flash clock.
+PASS Calibrate probes and train both native lanes.
+PASS Acquire fresh return, TDR, eye and finite PRBS evidence.
+Capture 5 · training epoch 3 · modeled 1.0 Gb/s · L5 return 0.12 Ω · Lane A skew 0.0 ps
+PASS New memory, calibration and lane evidence verify the repair.
+PASS The fault invalidates the previous qualification.
+PASS Acquire fresh return, TDR, eye and finite PRBS evidence.
+Capture 6 · training epoch 3 · modeled 1.0 Gb/s · L5 return 0.12 Ω · Lane A skew 109.1 ps
+PASS A fresh failed capture leaves the MCU running.
+PASS F3 lengthens the Lane A signal path and preserves DC continuity.
+PASS Internal rework requires the measured target and an isolated bench.
+PASS Enable the isolated protected bench.
+PASS Regulator gates and calibration start unqualified.
+PASS The programmed image survives isolation and requires a new memory test.
+PASS Boot the approved image and check the native flash clock.
+PASS Calibrate probes and train both native lanes.
+PASS Acquire fresh return, TDR, eye and finite PRBS evidence.
+Capture 7 · training epoch 4 · modeled 1.0 Gb/s · L5 return 0.12 Ω · Lane A skew 0.0 ps
+PASS New memory, calibration and lane evidence verify the repair.
+PASS Manager objective 5/6.
+PASS Open W101 is available.
+PASS W101 opens the actual feedback path and leaves U8 and MCU powered.
+PASS Restore W101 is available.
+PASS Reconnection and fresh edges require a new qualifying capture before reset.
+PASS Acquire fresh return, TDR, eye and finite PRBS evidence.
+Capture 8 · training epoch 4 · modeled 1.0 Gb/s · L5 return 0.12 Ω · Lane A skew 0.0 ps
+PASS A qualifying capture without explicit reset still cannot clear the latch.
+PASS Reset safety is available.
+PASS Reset invalidates old data and requires training again.
+PASS Calibrate probes and train both native lanes.
+PASS Fresh training alone cannot authorize transmission.
+PASS Acquire fresh return, TDR, eye and finite PRBS evidence.
+Capture 9 · training epoch 5 · modeled 1.0 Gb/s · L5 return 0.12 Ω · Lane A skew 0.0 ps
+PASS Manager objective 6/6.
+PASS Fresh two-lane evidence and the restored safety permit certify all six objectives.
+PASS The signal plot has an active Canvas renderer.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

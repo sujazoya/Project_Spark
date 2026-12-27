@@ -1,0 +1,119 @@
+THE THERMAL AEGIS / TCX35-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS MainMenu campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W465 open and the protected output inhibited.
+PASS 376 footprints, 464 distinct native route pairs, 188 barrels and 46 layers exist in the loaded prefab.
+PASS W465, pump loops, all twelve sensors, survival heat and the radiator gate use separate native terminals.
+PASS All original placements align and the board fits 10.13 × 7.98 on 15.79 × 8.54.
+PASS Six heat spreaders, three heat pipes and one shield resolve to their authored model records.
+PASS All ten structural parts align at their original source positions.
+PASS The visible board label matches TCX-35.
+PASS The assembled reference remains inactive and cannot award placement evidence.
+PASS W465 starts open as a separate structural item outside the 376-part assembly count.
+PASS Mismatched packages are rejected.
+PASS Wrong orientation and unseated parts cannot be secured.
+PASS Fit part is available.
+PASS Precision contacts require inspection before soldering.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads a partially assembled board.
+PASS Resume is available.
+PASS The checkpoint restores the actual assembly contact with bench power isolated.
+PASS Manager objective 1/6.
+PASS Wrong-layer plating and wiring are rejected.
+PASS All 46 inspection layers display the original matching reference.
+PASS A route requiring a barrel remains blocked until plated.
+PASS Native Wire tool connects the selected copper pair.
+PASS Completed copper cannot bridge or replace the independent W465 edge.
+PASS Initial W465 edge is inserted in the native graph and shows the original jumper.
+PASS Manager objective 2/6.
+PASS All eight circuit domains solve. Unpowered calibration is rejected.
+PASS Powered rails do not bypass native pump measurement or sensor commissioning.
+PASS Measured both coolant-loop currents and all twelve sensors. Loop A 50.0 mA · loop B 40.0 mA · heater 40.2 W
+12/12 energized sensors · reference gain 1.000
+PASS Both supervisors and survival heat commission on native circuit evidence.
+PASS Manager objective 3/6.
+PASS Missing sensors, reference disagreement, lost flow and bad data each inhibit radiator requests.
+PASS Deterministic 64-sample endurance trial started.
+PASS Manager objective 4/6.
+PASS Thermal endurance verifies cold start, heat pulse, loop-B takeover and recovery. 18.4–46.9 °C · final 40.7 °C
+16 backup samples · 6 heated · balance 0.001 J
+PASS Campaign reloads the commissioned board to check stale evidence.
+PASS Resume is available.
+PASS Manager objective 4/6.
+PASS Checkpoint retains copper and milestones and expires protected authorization.
+PASS Bench re-enabled.
+PASS Measured both coolant-loop currents and all twelve sensors. Loop A 50.0 mA · loop B 40.0 mA · heater 40.2 W
+12/12 energized sensors · reference gain 1.000
+PASS Both supervisors and survival heat commission on native circuit evidence.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample endurance trial started.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample endurance trial started.
+PASS Fault 1 has a distinct measured signature. Q1 loop A 0.0 mA · loop B 40.0 mA · 48 missed A samples.
+PASS Q1 opens the native pump A driver. Pump B takes over and the simulated core warms further.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS Repair changed the exact native device and requires fresh trials.
+PASS Bench re-enabled.
+PASS Measured both coolant-loop currents and all twelve sensors. Loop A 50.0 mA · loop B 40.0 mA · heater 40.2 W
+12/12 energized sensors · reference gain 1.000
+PASS Both supervisors and survival heat commission on native circuit evidence.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample endurance trial started.
+PASS Repair 1 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample endurance trial started.
+PASS Fault 2 has a distinct measured signature. R1 gain 1.47 · 11.1 °C discrepancy against independent reference.
+PASS R1 changes the native temperature reference while both pump paths remain intact.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS Repair changed the exact native device and requires fresh trials.
+PASS Bench re-enabled.
+PASS Measured both coolant-loop currents and all twelve sensors. Loop A 50.0 mA · loop B 40.0 mA · heater 40.2 W
+12/12 energized sensors · reference gain 1.000
+PASS Both supervisors and survival heat commission on native circuit evidence.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample endurance trial started.
+PASS Repair 2 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample endurance trial started.
+PASS Fault 3 has a distinct measured signature. TH1 · 26 stale samples · 4.0 s max age · TH2 stayed live.
+PASS TH1 intermittency ages out outlet data while the eleven independent channels stay live.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS Repair changed the exact native device and requires fresh trials.
+PASS Bench re-enabled.
+PASS Measured both coolant-loop currents and all twelve sensors. Loop A 50.0 mA · loop B 40.0 mA · heater 40.2 W
+12/12 energized sensors · reference gain 1.000
+PASS Both supervisors and survival heat commission on native circuit evidence.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample endurance trial started.
+PASS Repair 3 earns credit only after new measurement and replay.
+PASS Manager objective 5/6.
+PASS Test U3 timer is available.
+PASS A static high on W465 cannot satisfy the independent U3 watchdog.
+PASS Protected trial is available.
+PASS Native survival heater power warms the cold-start model.
+PASS Both native radiator outputs are energized during loop B takeover before opening W465.
+PASS The native circuit opens W465 during active radiator operation.
+PASS W465 cut both radiators with 31 samples pending. Backup cooling, survival rail and sensing stayed live.
+PASS Reconnection alone cannot bypass U3 or restore stale evidence.
+PASS Measured both coolant-loop currents and all twelve sensors. Loop A 50.0 mA · loop B 40.0 mA · heater 40.2 W
+12/12 energized sensors · reference gain 1.000
+PASS Both supervisors and survival heat commission on native circuit evidence.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample endurance trial started.
+PASS An explicit U3 reset is required. Both radiators stay inhibited until a fresh command is authorized.
+PASS Manager objective 6/6.
+PASS Campaign completed 6/6 after 64/64 verified gate decisions, including 16 protected backup-loop samples.
+PASS Thermal map is available.
+PASS Angle view is available.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

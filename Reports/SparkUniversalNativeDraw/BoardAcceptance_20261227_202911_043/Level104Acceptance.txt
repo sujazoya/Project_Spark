@@ -1,0 +1,113 @@
+MEMORY MATRIX / MMX12-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign and native Wire tool resolve.
+PASS MainMenu loads Memory Matrix.
+PASS Campaign starts at 0/6 with the board empty and W125 open.
+PASS Serialized board has 248 route endpoints, eight layers and 34 native via barrels.
+PASS W125 maps to the intended U1 and U9 terminals.
+PASS Board art fits 10.13 × 7.21 on the 15.79 × 8.54 table.
+PASS Wrong component is rejected.
+PASS Wrong orientation and incomplete placement cannot be soldered.
+PASS Fit part is available.
+PASS Fit preview leaves the solder contact open.
+PASS BGA solder is blocked before alignment inspection.
+PASS Inspect BGA is available.
+PASS Solder is available.
+PASS Assembly controls close a real contact.
+PASS Reload Memory Matrix for checkpoint verification.
+PASS Resume is available.
+PASS Resume restores the solder contact with power isolated and training cleared.
+PASS Manager objective 1/6.
+PASS Wrong-layer copper and via actions are blocked.
+PASS An open barrel blocks its required copper.
+PASS Native Wire tool connects the exact pair of highlighted pads.
+PASS An assembled 124-route network still requires W125.
+PASS W125 connected through the native circuit graph.
+PASS Manager objective 2/6.
+PASS All six training continuity branches conduct.
+PASS Unpowered conditions block initialization, training and memory traffic.
+PASS Enable the protected input.
+PASS Initialization cannot skip the sequenced supplies.
+PASS The wordline rail comes up before the data and termination rails.
+PASS Valid rails alone cannot train or test uninitialized devices.
+PASS Initialize DDR4 is available.
+PASS Manager objective 3/6.
+PASS Both complementary CK states and RN1 command termination are measured.
+PASS Initialized devices still require lane timing training.
+PASS Begin four-lane timing training.
+PASS Run address, walking-bit and seeded write/read tests.
+Run 1 · epoch 1 · 0/32768 observed bit errors
+PASS Manager objective 4/6.
+PASS Four lanes scan valid read/write taps and compare 32,768 bits across four patterns.
+PASS Fault invalidates old timing and data evidence.
+PASS Start a new electrical training probe.
+PASS Measured timing failure blocks data qualification without wiping initialization.
+PASS F1 opens the native byte-2 DQS path and the other lane remains measurable.
+PASS Isolated rework requires the measured fault target.
+PASS Enable the isolated bench.
+PASS Start native CK/CA verification and initialization.
+PASS Begin four-lane timing training.
+PASS Run address, walking-bit and seeded write/read tests.
+Run 2 · epoch 2 · 0/32768 observed bit errors
+PASS Fresh initialization, training and a clean finite data test qualify the reworked board.
+PASS Fault invalidates old timing and data evidence.
+PASS Start a new electrical training probe.
+PASS Measured timing failure blocks data qualification without wiping initialization.
+PASS F2 changes solved CA high voltage and compresses read/write margins.
+PASS Isolated rework requires the measured fault target.
+PASS Enable the isolated bench.
+PASS Start native CK/CA verification and initialization.
+PASS Begin four-lane timing training.
+PASS Run address, walking-bit and seeded write/read tests.
+Run 3 · epoch 3 · 0/32768 observed bit errors
+PASS Fresh initialization, training and a clean finite data test qualify the reworked board.
+PASS Fault invalidates old timing and data evidence.
+PASS Begin four-lane timing training.
+PASS Run address, walking-bit and seeded write/read tests.
+Run 4 · epoch 4 · 228/32768 observed bit errors
+PASS F3 trains at low activity, then opens a hot contact under load and identifies byte 3 data corruption.
+PASS Isolated rework requires the measured fault target.
+PASS Isolated BGA rework blocks bench power during the thermal cycle.
+PASS Enable the isolated bench.
+PASS Start native CK/CA verification and initialization.
+PASS Begin four-lane timing training.
+PASS Run address, walking-bit and seeded write/read tests.
+Run 5 · epoch 5 · 0/32768 observed bit errors
+PASS Fresh initialization, training and a clean finite data test qualify the reworked board.
+PASS Manager objective 5/6.
+PASS Open W125 is available.
+PASS W125 physically opens while U9 and both DDR devices remain powered.
+PASS Restore W125 is available.
+PASS Reconnection alone cannot reuse old training or data.
+PASS Begin four-lane timing training.
+PASS Run address, walking-bit and seeded write/read tests.
+Run 6 · epoch 6 · 0/32768 observed bit errors
+PASS Fresh pre-reset evidence retains the pending latch.
+PASS Reset safety is available.
+PASS The explicit reset clears stale evidence and requires another full pass.
+PASS Begin four-lane timing training.
+PASS Run address, walking-bit and seeded write/read tests.
+Run 7 · epoch 7 · 0/32768 observed bit errors
+PASS Manager objective 6/6.
+PASS Fresh post-reset four-lane training and data restore the physical U9 permit and certify all objectives.
+PASS The DDR4 timing plot is visible.
+PASS Layer view is available.
+PASS Live diagnostics isolate copper on layer 1 and retain the certified powered board.
+PASS Next layer is available.
+PASS Live diagnostics isolate copper on layer 2 and retain the certified powered board.
+PASS Next layer is available.
+PASS Live diagnostics isolate copper on layer 3 and retain the certified powered board.
+PASS Next layer is available.
+PASS Live diagnostics isolate copper on layer 4 and retain the certified powered board.
+PASS Next layer is available.
+PASS Live diagnostics isolate copper on layer 5 and retain the certified powered board.
+PASS Next layer is available.
+PASS Live diagnostics isolate copper on layer 6 and retain the certified powered board.
+PASS Next layer is available.
+PASS Live diagnostics isolate copper on layer 7 and retain the certified powered board.
+PASS Next layer is available.
+PASS Live diagnostics isolate copper on layer 8 and retain the certified powered board.
+PASS Board view is available.
+PASS Board view clears the layer overlay.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

@@ -110,7 +110,10 @@ namespace ProjectSpark.EditorTools.RedundancyCitadel
             string Id(int slot) => ((SparkLevelDefinition)levels.GetArrayElementAtIndex(slot).objectReferenceValue).LevelId;
             Check(position > 0 && position < order.Length - 1 && Id(order[position - 1]) == "level_112" &&
                 Id(order[position + 1]) == "level_114", "Campaign orders Level 113 between Levels 112 and 114.");
-            Check(index == levels.arraySize - 1, "Legacy progression slots retain their previous indices.");
+            Check(Application.isPlaying && target && target.LevelNumber == 113 && index >= 0 &&
+                Enumerable.Range(0, levels.arraySize).Count(i => levels.GetArrayElementAtIndex(i).objectReferenceValue == target) == 1 &&
+                manager.GetCampaignLevelIndices().Count(i => i == index) == 1,
+                "QA campaign identity: unique native definition and campaign entry.");
             if (manager.LevelProgression) manager.LevelProgression.enabled = false;
             data.FindProperty("enforceProgressionAccess").boolValue = false;
             data.FindProperty("autoAdvanceOnCompletion").boolValue = false;

@@ -1,0 +1,8 @@
+EXPANSION NEXUS / ENX13-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign and native Wire tool resolve.
+FAIL System.InvalidOperationException: MainMenu launches Expansion Nexus with normal access checks and its own progression position.
+  at ProjectSpark.EditorTools.ExpansionNexus.Level105Acceptance.Check (System.Boolean success, System.String label) [0x0001a] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_105_Layout\Unity\Editor\SparkLevel105Acceptance.cs:386 
+  at ProjectSpark.EditorTools.ExpansionNexus.Level105Acceptance.Run () [0x001cc] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_105_Layout\Unity\Editor\SparkLevel105Acceptance.cs:107 
+  at ProjectSpark.EditorTools.ExpansionNexus.Level105Acceptance.Play (UnityEditor.PlayModeStateChange state) [0x00123] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_105_Layout\Unity\Editor\SparkLevel105Acceptance.cs:80 
+Returned to Edit Mode.

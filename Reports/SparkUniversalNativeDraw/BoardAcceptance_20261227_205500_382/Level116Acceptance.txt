@@ -1,0 +1,149 @@
+THE DATA PHOENIX / NVX24-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS Campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W289 open and bench power isolated.
+PASS Serialized board contains 208 footprints, 288 route pairs, 24 layers and 100 native vias.
+PASS W289 connects the fictional U31 storage-ready output to independent U30.
+PASS Board art fits 10.13 × 7.14 on the 15.79 × 8.54 table.
+PASS The original footprints have visible placement markings.
+PASS Mismatched parts are rejected.
+PASS Wrong orientation cannot be secured.
+PASS Fit part is available.
+PASS Placement preview requires contact inspection before closing the contact.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads the board for checkpoint verification.
+PASS Resume is available.
+PASS Checkpoint restores the real assembly contact with power isolated.
+PASS Manager objective 1/6.
+PASS All original placements and BGA contacts complete.
+PASS Wrong-layer plating and wiring are blocked.
+PASS The first route needs its own plated span.
+PASS Native Wire tool connects the highlighted physical terminals.
+PASS All copper still requires the independent W289 connection.
+PASS W289 connects in the authoritative circuit.
+PASS Manager objective 2/6.
+PASS All continuity groups solve and unpowered commissioning is blocked.
+PASS Bench power is available.
+PASS Solved rails alone cannot authorize the queue or a protected host write.
+PASS Initialize 8/8 native NAND channel witnesses.
+PASS Measure loaded PLP and open the bounded command queue.
+PASS Manager objective 3/6.
+PASS Commissioned reserve has enough loaded hold-up to complete a write.
+PASS Start fresh finite data, ECC and power-loss testing.
+1024 verified bits · 8 corrected pages · double-bit rejection
+32 replayed pages · 312 ms PLP · journal 34
+PASS Manager objective 4/6.
+PASS ECC corrected all eight single-bit samples, rejected the double-bit error and verified 1024 bits.
+PASS Primary feed opened. The early candidate was discarded and the acknowledged reserve commit recovered.
+PASS Channel map is available.
+PASS Reload the qualified layout for durable checkpoint verification.
+PASS Resume is available.
+PASS Manager objective 4/6.
+PASS Checkpoint restores flash and contacts with authorization cleared.
+PASS Enable bench after restore.
+PASS Initialize 8/8 native NAND channel witnesses.
+PASS Measure loaded PLP and open the bounded command queue.
+PASS Start fresh finite data, ECC and power-loss testing.
+1024 verified bits · 8 corrected pages · double-bit rejection
+32 replayed pages · 312 ms PLP · journal 68
+PASS A fresh replay qualifies the restored board.
+PASS Fault 1 invalidates the previous storage evidence.
+PASS Initialize 7/8 native NAND channel witnesses.
+PASS Measure loaded PLP and open the bounded command queue.
+PASS Start fresh finite data, ECC and power-loss testing.
+Channel 3 CE loss caused 4 finite command timeouts.
+Hold-up 312 ms · recovered 32 pages.
+PASS Fault 1 is localized from a finite failed run and blocks energized repair.
+PASS Fault 1 produced its distinct measured outcome.
+PASS Isolate real NAND power before rework.
+PASS NAND4 repair requires inspecting its original via span.
+PASS The incorrect via layer is rejected.
+PASS The isolated CE via contact is repaired.
+PASS Re-enable the repaired bench.
+PASS Initialize 8/8 native NAND channel witnesses.
+PASS Measure loaded PLP and open the bounded command queue.
+PASS Start fresh finite data, ECC and power-loss testing.
+1024 verified bits · 8 corrected pages · double-bit rejection
+32 replayed pages · 312 ms PLP · journal 130
+PASS Repair 1 passes fresh ECC, reserve and replay verification.
+PASS Fault 2 invalidates the previous storage evidence.
+PASS Initialize 8/8 native NAND channel witnesses.
+PASS Measure loaded PLP and open the bounded command queue.
+PASS Start fresh finite data, ECC and power-loss testing.
+The reserve ran out before completion. Replay preserved the previous durable data.
+Hold-up 113 ms · recovered 32 pages.
+PASS Fault 2 is localized from a finite failed run and blocks energized repair.
+PASS Fault 2 produced its distinct measured outcome.
+PASS Isolate real NAND power before rework.
+PASS Only the correctly rated replacement restores PLP3.
+PASS Re-enable the repaired bench.
+PASS Initialize 8/8 native NAND channel witnesses.
+PASS Measure loaded PLP and open the bounded command queue.
+PASS Start fresh finite data, ECC and power-loss testing.
+1024 verified bits · 8 corrected pages · double-bit rejection
+32 replayed pages · 312 ms PLP · journal 198
+PASS Repair 2 passes fresh ECC, reserve and replay verification.
+PASS Fault 3 invalidates the previous storage evidence.
+PASS Initialize 8/8 native NAND channel witnesses.
+PASS Measure loaded PLP and open the bounded command queue.
+PASS Start fresh finite data, ECC and power-loss testing.
+The newest journal failed ECC. The older checkpoint is missing an acknowledged write.
+Hold-up 312 ms · recovered 32 pages.
+PASS Fault 3 is localized from a finite failed run and blocks energized repair.
+PASS Fault 3 produced its distinct measured outcome.
+PASS Isolate real NAND power before rework.
+PASS Wrong physical target cannot remap NAND8.
+PASS Metadata remap retires one failed block and reconstructs the map from acknowledged physical pages.
+PASS Re-enable the repaired bench.
+PASS Initialize 8/8 native NAND channel witnesses.
+PASS Measure loaded PLP and open the bounded command queue.
+PASS Start fresh finite data, ECC and power-loss testing.
+1024 verified bits · 8 corrected pages · double-bit rejection
+32 replayed pages · 312 ms PLP · journal 267
+PASS Repair 3 passes fresh ECC, reserve and replay verification.
+PASS Manager objective 5/6.
+PASS Start an authorized host write with a durable commit still pending.
+PASS W289 opens during live work. Pending data receives no completion and previously acknowledged data survives.
+PASS Reconnection alone cannot restore aged write authorization.
+PASS Initialize 8/8 native NAND channel witnesses.
+PASS Measure loaded PLP and open the bounded command queue.
+PASS Start fresh finite data, ECC and power-loss testing.
+1024 verified bits · 8 corrected pages · double-bit rejection
+32 replayed pages · 312 ms PLP · journal 302
+PASS U30 reset requires current ECC, reserve, replay and new heartbeat.
+PASS Manager objective 6/6.
+PASS The campaign reaches 6/6 only after the protected-write interlock is independently released.
+PASS The recovered supervisor accepts a new protected host write.
+PASS Layer view is available.
+PASS Layer 01 isolates its native overlay without changing the solved graph.
+PASS Layer 02 isolates its native overlay without changing the solved graph.
+PASS Layer 03 isolates its native overlay without changing the solved graph.
+PASS Layer 04 isolates its native overlay without changing the solved graph.
+PASS Layer 05 isolates its native overlay without changing the solved graph.
+PASS Layer 06 isolates its native overlay without changing the solved graph.
+PASS Layer 07 isolates its native overlay without changing the solved graph.
+PASS Layer 08 isolates its native overlay without changing the solved graph.
+PASS Layer 09 isolates its native overlay without changing the solved graph.
+PASS Layer 10 isolates its native overlay without changing the solved graph.
+PASS Layer 11 isolates its native overlay without changing the solved graph.
+PASS Layer 12 isolates its native overlay without changing the solved graph.
+PASS Layer 13 isolates its native overlay without changing the solved graph.
+PASS Layer 14 isolates its native overlay without changing the solved graph.
+PASS Layer 15 isolates its native overlay without changing the solved graph.
+PASS Layer 16 isolates its native overlay without changing the solved graph.
+PASS Layer 17 isolates its native overlay without changing the solved graph.
+PASS Layer 18 isolates its native overlay without changing the solved graph.
+PASS Layer 19 isolates its native overlay without changing the solved graph.
+PASS Layer 20 isolates its native overlay without changing the solved graph.
+PASS Layer 21 isolates its native overlay without changing the solved graph.
+PASS Layer 22 isolates its native overlay without changing the solved graph.
+PASS Layer 23 isolates its native overlay without changing the solved graph.
+PASS Layer 24 isolates its native overlay without changing the solved graph.
+PASS Angle view is available.
+PASS The angled inspection frames all installed originals and the controller heatsink.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

@@ -1,0 +1,111 @@
+THE FLIGHT SOVEREIGN / AFX31-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS MainMenu campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W401 open and the protected output inhibited.
+PASS 312 footprints, 400 distinct native route pairs, 156 barrels and 38 layers exist in the loaded prefab.
+PASS W401, six sensor channels, eight test shunts and eight protected gates use separate native terminals.
+PASS All original placements align and the board fits 10.13 × 7.68 on 15.79 × 8.54.
+PASS Eight heat sinks and three shields resolve to their authored model records.
+PASS All eleven structural parts align at their original source positions.
+PASS The visible board label matches AFX-31.
+PASS The assembled reference remains inactive and cannot award placement evidence.
+PASS Mismatched packages are rejected.
+PASS Wrong orientation and unseated parts cannot be secured.
+PASS Fit part is available.
+PASS Precision contacts require inspection before soldering.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads a partially assembled board.
+PASS Resume is available.
+PASS The checkpoint restores the actual assembly contact with bench power isolated.
+PASS Manager objective 1/6.
+PASS Wrong-layer plating and wiring are rejected.
+PASS All 38 inspection layers display the original matching reference.
+PASS A route requiring a barrel remains blocked until plated.
+PASS Native Wire tool connects the selected copper pair.
+PASS Completed copper cannot bridge or replace the independent W401 edge.
+PASS Initial W401 edge is inserted in the native graph.
+PASS Manager objective 2/6.
+PASS All six circuit domains solve. Unpowered calibration is rejected.
+PASS Powered rails do not bypass dual-clock measurement or sensor commissioning.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 101.0 µs.
+PASS Six live sensors · eight energized test shunts · barometer reference 5.000 V.
+PASS Manager objective 3/6.
+PASS Common-mode IMU bias, excess current and emergency stop each independently block the gate request.
+PASS Deterministic 64-sample stand trial started.
+PASS Manager objective 4/6.
+PASS Ground stand qualifies drive, gust recovery, descent and cut scenarios without energizing protected gates. 64/64 qualified · 3.8° peak tilt
+4 current cuts · 4 e-stop holds · 0.00 m landing
+PASS Campaign reloads the commissioned board to check stale evidence.
+PASS Resume is available.
+PASS Manager objective 4/6.
+PASS Checkpoint retains copper and milestones and expires protected authorization.
+PASS Bench re-enabled.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 101.0 µs.
+PASS Six live sensors · eight energized test shunts · barometer reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample stand trial started.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample stand trial started.
+PASS Fault 1 opens its own contact and produces a distinct measured signature. M5 shunt 0.0 mA · M4 50.0 mA · 64 drive holds.
+PASS The fifth native current shunt loses drive while all seven other channels and both altitude inputs are healthy.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS A correct replacement closes that exact native contact and requires fresh trials.
+PASS Bench re-enabled.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 101.0 µs.
+PASS Six live sensors · eight energized test shunts · barometer reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample stand trial started.
+PASS Repair 1 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample stand trial started.
+PASS Fault 2 opens its own contact and produces a distinct measured signature. V080 · 26 stale IMU B samples · A and C remained live.
+PASS The native SPI via fault drops 26 IMU B samples while A and C stay live.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS SPI via repair requires the correct entry layer.
+PASS Repair site has its own board collider.
+PASS A correct replacement closes that exact native contact and requires fresh trials.
+PASS Bench re-enabled.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 101.0 µs.
+PASS Six live sensors · eight energized test shunts · barometer reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample stand trial started.
+PASS Repair 2 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample stand trial started.
+PASS Fault 3 opens its own contact and produces a distinct measured signature. U10 ref 3.76 V · 0.47 m altitude disagreement.
+PASS The native solver measures U10 reference drift independently of GNSS and the other sensor rails.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS A correct replacement closes that exact native contact and requires fresh trials.
+PASS Bench re-enabled.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 101.0 µs.
+PASS Six live sensors · eight energized test shunts · barometer reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample stand trial started.
+PASS Repair 3 earns credit only after new measurement and replay.
+PASS Manager objective 5/6.
+PASS Test U3 timer is available.
+PASS A static high on W401 cannot satisfy the independent U3 watchdog.
+PASS Protected stand is available.
+PASS The native circuit opens W401 during a protected stand trial.
+PASS W401 disabled all eight gate outputs with 58 trials pending while drive, controller and diagnostic rails stayed live.
+PASS Reconnection alone cannot bypass U3 or restore stale evidence.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 101.0 µs.
+PASS Six live sensors · eight energized test shunts · barometer reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample stand trial started.
+PASS An explicit U3 reset is required. Gates remain safe until the next authorized stand sample.
+PASS Manager objective 6/6.
+PASS Campaign completed 6/6 after 64/64 verified gate decisions and finished with all eight outputs inhibited.
+PASS Stage map is available.
+PASS Angle view is available.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

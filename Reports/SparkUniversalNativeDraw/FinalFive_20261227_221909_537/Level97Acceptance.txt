@@ -1,0 +1,126 @@
+LEVEL 97 / ACTUAL UNITY ACCEPTANCE
+PASS Educational schematic resolved; 50 parts / 67 routes / 14 vias
+PASS Unique pad identities
+PASS Out-of-sequence secondary startup rejected
+PASS 5 V reaches tolerance before 3V3 may be enabled
+PASS 3V3 enabled after the 5 V stability dwell
+PASS 1V8 enabled after the 3V3 stability dwell
+PASS Finite 3V3 and 1V8 soft-start
+PASS Nominal load efficiency / ripple / temperature
+PASS W067 UNKNOWN inhibits loads without collapsing physical rail
+PASS Stale independent measurements cannot reset safety
+PASS Campaign loads Level 97
+PASS Native process instantiated
+PASS Empty startup has zero component/copper/via/target authority
+PASS Wrong footprint identity rejected
+PASS Reversed pin-1 rejected
+PASS Fit U1
+PASS Solder U1
+PASS Fit U2
+PASS Solder U2
+PASS Fit U3
+PASS Solder U3
+PASS Fit U4
+PASS Solder U4
+PASS Fit U5
+PASS Solder U5
+PASS Fit U6
+PASS Solder U6
+PASS Fit U7
+PASS Solder U7
+PASS Fit U8
+PASS Solder U8
+PASS Fit Q1
+PASS Solder Q1
+PASS Fit Q2
+PASS Solder Q2
+PASS Fit Q3
+PASS Solder Q3
+PASS Fit Q4
+PASS Solder Q4
+PASS Fit L1
+PASS Solder L1
+PASS Fit L2
+PASS Solder L2
+PASS Fit L3
+PASS Solder L3
+PASS Fit R1
+PASS Solder R1
+PASS Fit R2
+PASS Solder R2
+PASS Fit R3
+PASS Solder R3
+PASS Fit R4
+PASS Solder R4
+PASS Fit R5
+PASS Solder R5
+PASS Fit R6
+PASS Solder R6
+PASS Fit R7
+PASS Solder R7
+PASS Fit R8
+PASS Solder R8
+PASS Fit R9
+PASS Solder R9
+PASS Fit R10
+PASS Solder R10
+PASS Fit R11
+PASS Solder R11
+PASS Fit R12
+PASS Solder R12
+PASS Fit R13
+PASS Solder R13
+PASS Fit C1
+PASS Solder C1
+PASS Fit C2
+PASS Solder C2
+PASS Fit C3
+PASS Solder C3
+PASS Fit C4
+PASS Solder C4
+PASS Fit C5
+PASS Solder C5
+PASS Fit C6
+PASS Solder C6
+PASS Fit C7
+PASS Solder C7
+PASS Fit C8
+PASS Solder C8
+PASS Fit C9
+PASS Solder C9
+PASS Fit C10
+PASS Solder C10
+PASS Fit C11
+PASS Solder C11
+PASS Fit C12
+PASS Solder C12
+PASS Fit C13
+PASS Solder C13
+PASS Fit C14
+PASS Solder C14
+PASS Fit D1
+PASS Solder D1
+PASS Fit D2
+PASS Solder D2
+PASS Fit D3
+PASS Solder D3
+PASS Fit J1
+PASS Solder J1
+PASS Fit J2
+PASS Solder J2
+PASS Fit LED1
+PASS Solder LED1
+PASS Fit LED2
+PASS Solder LED2
+PASS Fit W067
+PASS Solder W067
+PASS Manager confirms 1/6
+PASS Master UI can close and reopen the active controls
+PASS All 31 controls are on screen in Pad View
+FAIL Wire tool reaches the highlighted pad with controls visible
+SCENARIO STOPPED System.Exception: Wire tool reaches the highlighted pad with controls visible
+  at SparkFinalNative97QA.Check (System.Boolean pass, System.String detail) [0x0002e] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\NativeDrawFinalQA\Editor\SparkFinalNative97QA.cs:11 
+  at SparkFinalNative97QA.CheckControlsAndRouting (ProjectSpark.UIManagement.SparkUIManager ui, AAAUI.VFX.SignalWireBuilder wire) [0x002ed] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\NativeDrawFinalQA\Editor\SparkFinalNative97QA.cs:115 
+  at SparkFinalNative97QA.Play () [0x003d5] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\NativeDrawFinalQA\Editor\SparkFinalNative97QA.cs:140 
+  at SparkFinalNative97QA.State (UnityEditor.PlayModeStateChange state) [0x0014f] in D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\NativeDrawFinalQA\Editor\SparkFinalNative97QA.cs:50 
+PASS Checkpoint digest unchanged.

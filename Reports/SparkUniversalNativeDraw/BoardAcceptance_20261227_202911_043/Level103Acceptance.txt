@@ -1,0 +1,94 @@
+THE POWER CORE / CPX11-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign and native Wire tool resolve.
+PASS MainMenu loads The Power Core.
+PASS Campaign starts at 0/6 with the board empty and W117 open.
+PASS Serialized board has 232 route endpoints, eight layers and 30 native via barrels.
+PASS W117 maps to the intended U10 and U11 terminals.
+PASS Board art fits 10.13 × 7.60 on the 15.79 × 8.54 table.
+PASS Wrong component is rejected.
+PASS Wrong orientation and incomplete placement cannot be soldered.
+PASS Fit part is available.
+PASS Fit preview leaves the solder contact open.
+PASS Solder is available.
+PASS Assembly controls close a real contact.
+PASS Reload The Power Core for checkpoint verification.
+PASS Resume is available.
+PASS Resume restores the solder contact with power isolated and calibration cleared.
+PASS Manager objective 1/6.
+PASS Wrong-layer copper and via actions are blocked.
+PASS An open barrel blocks its required copper.
+PASS Native Wire tool connects the exact pair of highlighted pads.
+PASS An assembled 116-route network still requires W117.
+PASS W117 connected through the native circuit graph.
+PASS Manager objective 2/6.
+PASS All six training continuity branches conduct.
+PASS The shared model still runs the Level 110 default 1.05 V profile.
+PASS Unpowered probes cannot authorize a capture.
+PASS Enable the protected 12 V input.
+PASS Power-up starts with both auxiliary gates open and calibration invalid.
+PASS Startup capture requires calibrated independent probes.
+PASS Acquire fresh voltage, current and thermal data.
+Run 1 · 0.995–0.995 V · 0.13 mVpp · Phase spread 0.00 A · P4 rise 0 °C · Peak 26 °C · efficiency 82% · profiles 1/1
+PASS Manager objective 3/6.
+PASS Each native path enables an active phase in the load-line commissioning capture.
+PASS Acquire fresh voltage, current and thermal data.
+Run 2 · 0.941–1.005 V · 0.13 mVpp · Phase spread 0.00 A · P4 rise 0 °C · Peak 37 °C · efficiency 82% · profiles 4/4
+PASS Manager objective 4/6.
+PASS Idle 2 A, nominal 10 A, peak 20 A and transient loads qualify.
+PASS Injecting the fault invalidates old calibration and qualification.
+PASS Acquire fresh voltage, current and thermal data.
+Run 3 · 0.940–1.006 V · 0.13 mVpp · Phase spread 0.86 A · P4 rise 0 °C · Peak 40 °C · efficiency 82% · profiles 4/4
+PASS The diagnostic load produces a new measured failure.
+PASS F1 changes Phase 2 sense and balance while all native phase paths remain intact.
+PASS Rework is rejected live and input isolation succeeds.
+PASS Only the diagnosed component or via accepts isolated rework.
+PASS Enable the protected 12 V input.
+PASS Power-up starts with both auxiliary gates open and calibration invalid.
+PASS Recalibrate after the repaired phase settles.
+PASS Acquire fresh voltage, current and thermal data.
+Run 4 · 0.941–1.005 V · 0.13 mVpp · Phase spread 0.00 A · P4 rise 0 °C · Peak 39 °C · efficiency 82% · profiles 4/4
+PASS A new full measured load set qualifies the repaired VRM.
+PASS Injecting the fault invalidates old calibration and qualification.
+PASS Acquire fresh voltage, current and thermal data.
+Run 5 · 0.909–1.036 V · 0.25 mVpp · Phase spread 6.81 A · P4 rise 0 °C · Peak 48 °C · efficiency 79% · profiles 4/4
+PASS The diagnostic load produces a new measured failure.
+PASS F2 physically opens the Phase 3 output and removes its current contribution.
+PASS Rework is rejected live and input isolation succeeds.
+PASS Only the diagnosed component or via accepts isolated rework.
+PASS Enable the protected 12 V input.
+PASS Power-up starts with both auxiliary gates open and calibration invalid.
+PASS Recalibrate after the repaired phase settles.
+PASS Acquire fresh voltage, current and thermal data.
+Run 6 · 0.941–1.005 V · 0.13 mVpp · Phase spread 0.01 A · P4 rise 0 °C · Peak 40 °C · efficiency 82% · profiles 4/4
+PASS A new full measured load set qualifies the repaired VRM.
+PASS Injecting the fault invalidates old calibration and qualification.
+PASS Acquire fresh voltage, current and thermal data.
+Run 7 · 0.940–1.005 V · 0.13 mVpp · Phase spread 0.08 A · P4 rise 43 °C · Peak 80 °C · efficiency 45% · profiles 4/4
+PASS The diagnostic load produces a new measured failure.
+PASS F3 creates excess measured Phase 4 heat with all four paths intact.
+PASS Rework is rejected live and input isolation succeeds.
+PASS Only the diagnosed component or via accepts isolated rework.
+PASS Enable the protected 12 V input.
+PASS Power-up starts with both auxiliary gates open and calibration invalid.
+PASS Recalibrate after the repaired phase settles.
+PASS Acquire fresh voltage, current and thermal data.
+Run 8 · 0.941–1.005 V · 0.13 mVpp · Phase spread 0.01 A · P4 rise 14 °C · Peak 43 °C · efficiency 82% · profiles 4/4
+PASS A new full measured load set qualifies the repaired VRM.
+PASS Manager objective 5/6.
+PASS Open W117 is available.
+PASS W117 opens the trusted path and keeps independent power and VCORE available.
+PASS Restore W117 is available.
+PASS Fresh pulses alone cannot clear U11 or reuse earlier measurements.
+PASS Acquire fresh voltage, current and thermal data.
+Run 9 · 0.941–1.005 V · 0.13 mVpp · Phase spread 0.00 A · P4 rise 1 °C · Peak 39 °C · efficiency 82% · profiles 4/4
+PASS Pre-reset diagnostic load qualification still leaves CPU authorization inhibited.
+PASS Reset safety is available.
+PASS Explicit reset alone cannot certify the level.
+PASS Acquire fresh voltage, current and thermal data.
+Run 10 · 0.940–1.005 V · 0.13 mVpp · Phase spread 0.00 A · P4 rise 0 °C · Peak 39 °C · efficiency 82% · profiles 4/4
+PASS Manager objective 6/6.
+PASS A new protected load set and the live campaign manager certify all six objectives.
+PASS The VCORE capture is visible on the scope.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

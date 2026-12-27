@@ -15,11 +15,15 @@ namespace ProjectSpark.SparkV5.Pro
 
         private string StartPanelBoard(SparkNativeWiringPlan plan, LevelGamePlayManager manager, SparkAILevelContext level)
         {
-            if (!plan.MatchesReviewedLayout(level.Definition, manager.LayoutLoader.ActiveSourcePrefab, out string reason))
-                return Message(reason);
+            if(plan)
+            {
+                if (!plan.MatchesReviewedLayout(level.Definition, manager.LayoutLoader.ActiveSourcePrefab, out string reason))
+                    return Message(reason);
 #if UNITY_EDITOR
-            if (!plan.ValidateStoredAuthoredRevision(out reason)) return Message(reason);
+                if (!plan.ValidateStoredAuthoredRevision(out reason)) return Message(reason);
 #endif
+            }
+            else if(!NoCompetingReview(level,out string conflict))return Message(conflict);
             var boards = level.Layout.GetComponentsInChildren<MonoBehaviour>()
                 .OfType<ISparkPanelBoardProcedure>().Where(candidate => candidate.Layout == level.Layout).Take(2).ToArray();
             var port = GetComponent<SparkAINativeSignalWirePort>();
@@ -41,7 +45,7 @@ namespace ProjectSpark.SparkV5.Pro
             WiringOperationRevision++;
             SetPhase(ExecutionPhase.Running);
             activeRoutine = StartCoroutine(GuardV12Routine(RunPanelBoard(board, manager)));
-            return Message("AUTO started the reviewed board procedure. Spark will use the native panel and original-hand Wire Tool.");
+            return Message("AUTO started the native board controller procedure. Spark will use the native panel and original-hand Wire Tool.");
         }
 
         private bool PanelBoardContextValid() =>

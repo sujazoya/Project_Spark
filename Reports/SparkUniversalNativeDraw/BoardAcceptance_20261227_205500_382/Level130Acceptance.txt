@@ -1,0 +1,163 @@
+THE RECOVERY LAB / H610-RECOVERY-1
+PASS Serialized campaign prefab and bindings resolve.
+PASS MainMenu provides native layout, selection and electrical services.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Factory art is present. Service parts start empty, isolated and 0/6.
+PASS Original substrate is centered at 9.42 × 7.98 on the 15.79 × 8.54 game table.
+PASS Intake rejects missing inspection and inventory.
+PASS Original landmark recorded: D01 · ATX_24
+PASS Original landmark recorded: D02 · EPS_8
+PASS Original landmark recorded: D03 · U_BIOS
+PASS Original landmark recorded: D04 · CPU_FAN1
+PASS Original landmark recorded: D05 · DDR5_1
+PASS Original landmark recorded: D06 · DDR5_2
+PASS Original landmark recorded: D07 · M2_1
+PASS Original landmark recorded: D08 · PCIE_X16
+PASS Original landmark recorded: D09 · U_PCH
+PASS Original landmark recorded: D10 · BATTERY
+PASS Service tray is available.
+PASS The native pointer ray selects the original CPU footprint. CPU socket. Ray hits: ProjectSpark_Gameplay/_ENGINEERING/Level System/Levels_LayoutRoot/Level_130_Layout(Clone)/Recovery Lab fixture/Training artwork/CPU socket [6.64], Systems/CircuitBoard/bread-board [6.89], PS_PRO_GAME_ROOM/_PS_ROOM_WALKABLE_COLLIDERS/CentralTable [6.96], PS_PRO_GAME_ROOM/_PS_ROOM_WALKABLE_COLLIDERS/Floor [9.00]
+PASS Power and CPU seating are blocked with the socket guard closed.
+PASS Open guard is available.
+PASS Rotate 90° is available.
+PASS A misaligned CPU key cannot seat.
+PASS Seating previews the CPU and requires separate confirmation.
+PASS CPU retention frame secures the aligned processor.
+PASS Cooler requires a correctly ordered cross-clamp.
+PASS Tightened cooler corner 1
+PASS Tightened cooler corner 4
+PASS Tightened cooler corner 2
+PASS Tightened cooler corner 3
+PASS Cooler locks only after all four mounts.
+PASS DDR4 distractor is rejected by the DDR5 footprint.
+PASS First DDR5 channel is keyed, seated and latched.
+PASS Second independent DDR5 channel is latched.
+PASS M.2 drive secures with the retaining screw.
+PASS Ten original observations and five compatible service parts sign intake.
+PASS Manager objective 1/6.
+PASS Restart reloads the native campaign prefab.
+PASS Checkpoint restores service hardware and requires fresh rail and POST evidence.
+PASS The campaign measurement system is present.
+PASS Main power waits for a valid loaded standby reading.
+PASS Native measurement accepted standby before main request.
+PASS EPS upstream  12.000 V  /  66.7 mA
+PASS Native EPS socket and protected VCORE are dead although upstream EPS is energized.
+PASS Staged POST started.
+PASS POST ended at CPU
+PASS The standby visual anchor cannot claim an EPS fault.
+PASS EPS fault captured with measured upstream and downstream readings. Standby 5.00 V · EPS source 12.00 V · socket 0.00 V · core 0.00 V
+PASS Powered inspection and repair are rejected; motherboard supplies are off after isolation.
+PASS The correct component requires a separate isolated inspection.
+PASS The wrong recovery action is rejected.
+PASS Matched recovery action requires later powered retest.
+PASS Main power waits for a valid loaded standby reading.
+PASS Native measurement accepted standby before main request.
+PASS EPS upstream  12.000 V  /  66.7 mA
+PASS EPS socket  11.999 V  /  60.0 mA
+PASS CPU core  1.100 V  /  110.0 mA
+PASS DDR5  1.100 V  /  33.3 mA
+PASS I/O  3.300 V  /  27.5 mA
+PASS Six current-boot loaded measurements are in range.
+PASS EPS recovery uses fresh native measurement events and restored loaded CPU power. Seated EPS 12.00 V · protected core 1.10 V
+PASS Manager objective 2/6.
+PASS ROM fault changes the native data-ready branch while the flash power branch stays live.
+PASS Staged POST started.
+PASS POST ended at Firmware
+PASS ROM's two corrupt reads are captured before memory training. ROM reads F09E681A / 58035FF9 · lab reference 7408CC4E
+PASS Powered inspection and repair are rejected; motherboard supplies are off after isolation.
+PASS The correct component requires a separate isolated inspection.
+PASS The wrong recovery action is rejected.
+PASS Matched recovery action requires later powered retest.
+PASS Main power waits for a valid loaded standby reading.
+PASS Native measurement accepted standby before main request.
+PASS EPS upstream  12.000 V  /  66.7 mA
+PASS EPS socket  11.999 V  /  60.0 mA
+PASS CPU core  1.100 V  /  110.0 mA
+PASS DDR5  1.100 V  /  33.3 mA
+PASS I/O  3.300 V  /  27.5 mA
+PASS Six current-boot loaded measurements are in range.
+PASS Firmware repair cannot qualify before independent cold initialization.
+PASS Staged POST started.
+PASS POST ended at Ready
+PASS The fictional ROM now produces the approved repeat CRC and a fresh POST. Lab ROM reads matched 7408CC4E · cold POST ready
+PASS Manager objective 3/6.
+PASS ROM's recovery boot cannot be reused as the next objective's fresh device audit.
+PASS Main power waits for a valid loaded standby reading.
+PASS Native measurement accepted standby before main request.
+PASS EPS upstream  12.000 V  /  66.7 mA
+PASS EPS socket  11.999 V  /  60.0 mA
+PASS CPU core  1.100 V  /  110.0 mA
+PASS DDR5  1.100 V  /  33.3 mA
+PASS I/O  3.300 V  /  27.5 mA
+PASS Six current-boot loaded measurements are in range.
+PASS Staged POST started.
+PASS POST ended at Ready
+PASS DDR5 channel 1 · 64 / 64 pattern reads
+PASS DDR5 channel 2 · 64 / 64 pattern reads
+PASS PCIe ×16 · 12 / 12 lane patterns
+PASS PCIe ×1 · 12 / 12 lane patterns
+PASS NVMe board socket · 12 / 12 block CRCs verified
+PASS Both DDR5 channels, both PCIe links and the NVMe test sign a new boot.
+PASS Manager objective 4/6.
+PASS Open the cooling feedback case from the clean device baseline.
+PASS Staged POST started.
+PASS POST ended at Ready
+PASS DDR5 channel 1 · 64 / 64 pattern reads
+PASS DDR5 channel 2 · 64 / 64 pattern reads
+PASS PCIe ×16 · 12 / 12 lane patterns
+PASS PCIe ×1 · 12 / 12 lane patterns
+PASS NVMe board socket · 12 / 12 block CRCs verified
+PASS The fan motor is powered while feedback is open. The trial requires a measured diagnosis.
+PASS Fan motor versus native tach discrepancy measured. Motor 1200 RPM · tach 0 RPM
+PASS The independent missing-tach guard removed the CPU load while retaining standby.
+PASS The latched bench rejects restart and premature reset.
+PASS Powered inspection and repair are rejected; motherboard supplies are off after isolation.
+PASS The correct component requires a separate isolated inspection.
+PASS The wrong recovery action is rejected.
+PASS Matched recovery action requires later powered retest.
+PASS The exact kit tach spare is present and an isolated acknowledgement clears the latch.
+PASS Main power waits for a valid loaded standby reading.
+PASS Native measurement accepted standby before main request.
+PASS EPS upstream  12.000 V  /  66.7 mA
+PASS EPS socket  11.999 V  /  60.0 mA
+PASS CPU core  1.100 V  /  110.0 mA
+PASS DDR5  1.100 V  /  33.3 mA
+PASS I/O  3.300 V  /  27.5 mA
+PASS Six current-boot loaded measurements are in range.
+PASS Staged POST started.
+PASS POST ended at Ready
+PASS DDR5 channel 1 · 64 / 64 pattern reads
+PASS DDR5 channel 2 · 64 / 64 pattern reads
+PASS PCIe ×16 · 12 / 12 lane patterns
+PASS PCIe ×1 · 12 / 12 lane patterns
+PASS NVMe board socket · 12 / 12 block CRCs verified
+PASS Fan replacement requires a new full loaded thermal qualification.
+PASS All samples pass with independently restored motor and tach. Tach 1200 RPM · guarded test and 28/28 healthy samples
+PASS Manager objective 5/6.
+PASS Final release rejects all evidence from the fan repair boot.
+PASS Main power waits for a valid loaded standby reading.
+PASS Native measurement accepted standby before main request.
+PASS EPS upstream  12.000 V  /  66.7 mA
+PASS EPS socket  11.999 V  /  60.0 mA
+PASS CPU core  1.100 V  /  110.0 mA
+PASS DDR5  1.100 V  /  33.3 mA
+PASS I/O  3.300 V  /  27.5 mA
+PASS Six current-boot loaded measurements are in range.
+PASS Staged POST started.
+PASS POST ended at Ready
+PASS DDR5 channel 1 · 64 / 64 pattern reads
+PASS DDR5 channel 2 · 64 / 64 pattern reads
+PASS PCIe ×16 · 12 / 12 lane patterns
+PASS PCIe ×1 · 12 / 12 lane patterns
+PASS NVMe board socket · 12 / 12 block CRCs verified
+PASS Final audit requires fresh thermal evidence even after power, POST and device checks.
+PASS The final audit accepts power, POST, devices and thermal evidence from one fresh boot. Peak 38.0 °C · recovery 34.0 °C · tach 1200 RPM · 28/28 samples
+PASS Manager objective 6/6.
+PASS 6/6 at the native manager. Peak 38.0 °C · recovery 34.0 °C · tach 1200 RPM · 28/28 samples
+PASS F1 journal retains ordered before/after evidence tied to the repair, topology and boot.
+PASS F2 journal retains ordered before/after evidence tied to the repair, topology and boot.
+PASS F3 journal retains ordered before/after evidence tied to the repair, topology and boot.
+PASS Angle view is available.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

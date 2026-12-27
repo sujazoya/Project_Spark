@@ -1,0 +1,22 @@
+THE MOTION CITADEL / MCX27-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS MainMenu campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W337 open and PWM inhibited.
+PASS 248 footprints, 336 distinct native route pairs, 124 barrels and 30 layers exist in the loaded prefab.
+PASS W337, three phase witnesses and two STO contacts bind to separate authoritative terminals.
+FAIL System.IO.DirectoryNotFoundException: Could not find a part of the path "D:\Project_Spark_Master_Project\Project_Spark\Assets\ProjectSpark\Level119\MCX27\Data\ComponentPlacements.csv".
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) [0x00164] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.IO.FileOptions options) [0x00000] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at (wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,int,System.IO.FileOptions)
+  at System.IO.StreamReader..ctor (System.String path, System.Text.Encoding encoding, System.Boolean detectEncodingFromByteOrderMarks, System.Int32 bufferSize) [0x00055] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.StreamReader..ctor (System.String path, System.Text.Encoding encoding) [0x00000] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at (wrapper remoting-invoke-with-check) System.IO.StreamReader..ctor(string,System.Text.Encoding)
+  at System.IO.ReadLinesIterator.CreateIterator (System.String path, System.Text.Encoding encoding, System.IO.StreamReader reader) [0x00000] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.ReadLinesIterator.CreateIterator (System.String path, System.Text.Encoding encoding) [0x00000] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.File.ReadLines (System.String path) [0x0002c] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at ProjectSpark.EditorTools.MotionCitadel.Level119Acceptance.Run () [0x00563] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_119_Layout\MCX27\Unity\Editor\SparkLevel119Acceptance.cs:148 
+  at ProjectSpark.EditorTools.MotionCitadel.Level119Acceptance.Play (UnityEditor.PlayModeStateChange state) [0x00156] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_119_Layout\MCX27\Unity\Editor\SparkLevel119Acceptance.cs:96 
+Returned to Edit Mode.

@@ -1,0 +1,113 @@
+THE ORBITAL BASTION / OBX32-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS MainMenu campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W417 open and the protected output inhibited.
+PASS 328 footprints, 416 distinct native route pairs, 164 barrels and 40 layers exist in the loaded prefab.
+PASS W417, five sensor channels, four wheel shunts, their gates and the momentum dump use separate native terminals.
+PASS All original placements align and the board fits 10.13 × 7.77 on 15.79 × 8.54.
+PASS Eight heat sinks and three shields resolve to their authored model records.
+PASS All eleven structural parts align at their original source positions.
+PASS The visible board label matches OBX-32.
+PASS The assembled reference remains inactive and cannot award placement evidence.
+PASS Mismatched packages are rejected.
+PASS Wrong orientation and unseated parts cannot be secured.
+PASS Fit part is available.
+PASS Precision contacts require inspection before soldering.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads a partially assembled board.
+PASS Resume is available.
+PASS The checkpoint restores the actual assembly contact with bench power isolated.
+PASS Manager objective 1/6.
+PASS Wrong-layer plating and wiring are rejected.
+PASS All 40 inspection layers display the original matching reference.
+PASS A route requiring a barrel remains blocked until plated.
+PASS Native Wire tool connects the selected copper pair.
+PASS Completed copper cannot bridge or replace the independent W417 edge.
+PASS Initial W417 edge is inserted in the native graph.
+PASS Manager objective 2/6.
+PASS All six circuit domains solve. Unpowered calibration is rejected.
+PASS Powered rails do not bypass dual-clock measurement or sensor commissioning.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 73.0 µs.
+PASS Five live sensor paths · four measured wheel shunts · tachometer reference 5.000 V.
+PASS Manager objective 3/6.
+PASS Stale tracking, excess current and uncorrectable ECC each independently block the gate request.
+PASS Deterministic 64-sample attitude trial started.
+PASS Manager objective 4/6.
+PASS Attitude trial qualifies eclipse pointing, wheel unloading and ECC safe mode. 64/64 qualified · final pointing 0.18°
+Momentum 0.88 → 0.21 · 2 ECC repairs
+PASS Campaign reloads the commissioned board to check stale evidence.
+PASS Resume is available.
+PASS Manager objective 4/6.
+PASS Checkpoint retains copper and milestones and expires protected authorization.
+PASS Bench re-enabled.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 73.0 µs.
+PASS Five live sensor paths · four measured wheel shunts · tachometer reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample attitude trial started.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample attitude trial started.
+PASS Fault 1 has a distinct measured signature. RW3 shunt 416 mA · RW2 50 mA · U3 latched.
+PASS The native RW3 shunt trips U3 while independent telemetry and neighboring wheel loads stay live.
+PASS Cycling power with the same shunt cannot clear the native current latch.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS Repair changed the exact native device and requires fresh trials.
+PASS Bench re-enabled.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 73.0 µs.
+PASS Five live sensor paths · four measured wheel shunts · tachometer reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample attitude trial started.
+PASS Repair 1 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample attitude trial started.
+PASS Fault 2 has a distinct measured signature. V031 · 26 stale tracker B frames · tracker A and gyro stayed live.
+PASS The native tracker B via loses 26 frames while tracker A and the gyro stay live.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Tracker via repair requires its correct entry layer.
+PASS Repair site has its own board collider.
+PASS Repair changed the exact native device and requires fresh trials.
+PASS Bench re-enabled.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 73.0 µs.
+PASS Five live sensor paths · four measured wheel shunts · tachometer reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample attitude trial started.
+PASS Repair 2 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample attitude trial started.
+PASS Fault 3 has a distinct measured signature. SN4 reference 3.76 V · 41% normalized speed difference.
+PASS The native tachometer reference drifts while independent wheel current and tracker timing remain healthy.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS Repair changed the exact native device and requires fresh trials.
+PASS Bench re-enabled.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 73.0 µs.
+PASS Five live sensor paths · four measured wheel shunts · tachometer reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample attitude trial started.
+PASS Repair 3 earns credit only after new measurement and replay.
+PASS Manager objective 5/6.
+PASS Test U3 timer is available.
+PASS A static high on W417 cannot satisfy the independent U3 watchdog.
+PASS Protected trial is available.
+PASS All four wheel gates and the independently solved unload gate are energized before opening W417.
+PASS The native circuit opens W417 during a protected attitude trial.
+PASS W417 disabled all four wheel outputs and the unload gate with 31 trials pending while wheel supply, compute and telemetry stayed live.
+PASS Reconnection alone cannot bypass U3 or restore stale evidence.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 73.0 µs.
+PASS Five live sensor paths · four measured wheel shunts · tachometer reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample attitude trial started.
+PASS An explicit U3 reset is required. Gates remain safe until the next authorized attitude sample.
+PASS Manager objective 6/6.
+PASS Campaign completed 6/6 after 64/64 verified gate decisions, including 16 native unload samples and six ECC holds.
+PASS Wheel map is available.
+PASS Angle view is available.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

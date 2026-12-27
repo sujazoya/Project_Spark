@@ -133,7 +133,7 @@ namespace ProjectSpark.SparkV5.Pro
         public string CurrentAction => currentAction;
         public string LastMessage => lastMessage;
         public bool SpokenActionNarration => spokenActionNarration;
-        public string PendingStep => string.IsNullOrEmpty(pendingFrom) ? "None" : pendingFrom + " -> " + pendingTo;
+        public string PendingStep => pendingBoardLabel??(string.IsNullOrEmpty(pendingFrom) ? "None" : pendingFrom + " -> " + pendingTo);
         public IReadOnlyList<string> RecentMessages => recentMessages;
 
         internal bool OwnsApprovedDispatch(string from, string to) =>
@@ -195,6 +195,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (director) director.StatusChanged -= OnNativeStatus;
             if (performer) performer.StageChanged -= OnNativeStage;
             CancelInternal("Control hub disabled; unfinished AI work cancelled.", true);
+            ReleaseNativeDraft();
             RestoreCommandMode();
         }
 
@@ -249,6 +250,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             CancelInternal("Scene changed. AI tools released.", true);
             ClearPending();
+            ReleaseNativeDraft();
             Reload();
         }
 
@@ -296,6 +298,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         private void ClearPending()
         {
+            ClearUniversalSuggestion();
             pendingFrom = null;
             pendingTo = null;
             pendingRoot = null;
@@ -330,8 +333,8 @@ namespace ProjectSpark.SparkV5.Pro
             if (phase == ExecutionPhase.Cancelled) SetPhase(ExecutionPhase.Idle);
             return Message("Mode: " + next + ". " +
                 (next == OperatingMode.Manual ? "Player controls construction; Spark cannot wire on its own." :
-                 next == OperatingMode.Assisted ? "Spark proposes one reviewed wire and waits for explicit approval." :
-                 "Spark may execute reviewed practice plans; power and exam safety remain mandatory."));
+                 next == OperatingMode.Assisted ? "Spark proposes one native action and waits for explicit approval." :
+                 "Spark may execute reviewed or source-authorized native procedures; power and exam safety remain mandatory."));
         }
 
         public string Status()
@@ -431,8 +434,6 @@ namespace ProjectSpark.SparkV5.Pro
             if (!GetContext(out var manager, out var level, out string reason)) return Message(reason);
             if (mode == OperatingMode.Manual)
                 return Message($"Level {level.Definition.LevelNumber} is in Manual mode. Select Assisted or Auto to authorize Spark construction.");
-            if (!FindApprovedPlan(level, out _, requireRevision: true))
-                return Preview(requireCurrentRevision: true);
             return mode == OperatingMode.Assisted ? SuggestNext(requireRevision: true) : StartAuto(requireRevision: true);
         }
 
@@ -443,13 +444,14 @@ namespace ProjectSpark.SparkV5.Pro
         public string ExplainConstruction()
         {
             if (!GetContext(out var manager, out var level, out string reason)) return Message(reason);
-            var plan = FindApprovedPlan(level, out reason, requireRevision: true);
+            var plan = FindActionPlan(level, out reason, requireRevision: true);
             string verdict = manager.HasCurrentElectricalEvaluation
                 ? $"Evaluator: {manager.SatisfiedTargetCount}/{level.Definition.TargetCount} satisfied."
                 : "Awaiting a current electrical evaluation.";
             if (!plan)
                 return Message($"Level {level.Definition.LevelNumber}: {reason} {verdict} " +
                     "Review the authored layout, task requirements, and native tool capabilities before approving construction.");
+            if (NativeDraft(plan)) return Message(ExplainNativePlan(plan)+" "+verdict+" "+PreviewDetails(plan,manager,level));
             string machine = plan.RegistrationControls.Count > 0
                 ? $" plus {plan.RegistrationControls.Count} reviewed panel operations" : "";
             return Message($"Level {level.Definition.LevelNumber}: {plan.Wires.Count} reviewed wires{machine}. Evidence: " +
@@ -464,7 +466,7 @@ namespace ProjectSpark.SparkV5.Pro
             var layout = manager && manager.LayoutLoader ? manager.LayoutLoader.ActiveLayout : null;
             string power = layout ? (HasActivePower(layout) ? "On" : "Off") : "Unavailable";
             return $"Level {(level ? level.LevelNumber.ToString() : "—")}, {mode}, {phase}, " +
-                $"{completedSteps}/{totalSteps} reviewed actions. {currentAction}. Hand: {stage}. " +
+                $"{completedSteps}/{totalSteps} native actions. {currentAction}. Hand: {stage}. " +
                 $"Native tool: {(director && director.IsBusy ? "Busy" : "Idle")}. Power: {power}.";
         }
 
@@ -492,9 +494,18 @@ namespace ProjectSpark.SparkV5.Pro
         private string Preview(bool requireCurrentRevision)
         {
             if (!GetContext(out var manager, out var level, out string reason)) return Message(reason);
-            var plan = FindApprovedPlan(level, out reason, requireCurrentRevision);
+            var plan = FindActionPlan(level, out reason, requireCurrentRevision);
             if (!plan)
             {
+                if(NoCompetingReview(level,out _))
+                {
+                    string board=UniversalBoardPreview(manager,level);
+                    if(board!=null)return Message(board);
+                    if(level.Definition.LevelNumber>=94&&level.Definition.LevelNumber<=100)
+                        return Message("Native board controller procedure: Auto mode may execute its native assembly and commissioning actions. No inferred wire plan.");
+                    if(level.Definition.LevelNumber>=128&&level.Definition.LevelNumber<=130)
+                        return Message(WorkshopPreview(level)??"Native workshop controls unavailable.");
+                }
                 SparkNativeWiringPlan candidate = null;
                 foreach (var draft in loadedPlans)
                 {
@@ -516,7 +527,9 @@ namespace ProjectSpark.SparkV5.Pro
         private string PreviewDetails(SparkNativeWiringPlan plan, LevelGamePlayManager manager, SparkAILevelContext level,
             bool reviewed = true)
         {
-            var result = new StringBuilder(reviewed ? "APPROVED PRACTICE PLAN: " : "REVIEW REQUIRED: ").Append(plan.name);
+            var result = new StringBuilder(NativeDraft(plan) ? "NATIVE SOURCE CONTRACT (not a reviewed plan): " :
+                reviewed ? "APPROVED PRACTICE PLAN: " : "REVIEW REQUIRED: ").Append(plan.name);
+            if(NativeDraft(plan))result.Append("\n").Append(ExplainNativePlan(plan));
             if (plan.WorkstationProcedure)
                 return result.Append("\nOriginal-hand native stock placement, reviewed wire pairs, physical switches and official circuit validation.").ToString();
             if (plan.NativeBoardProcedure == SparkNativeWiringPlan.BoardProcedure.VoltageGuardianCommissioning)
@@ -559,11 +572,21 @@ namespace ProjectSpark.SparkV5.Pro
         private string SuggestNext(bool requireRevision)
         {
             if (mode != OperatingMode.Assisted)
-                return Message("Switch to Assisted mode to request one suggested reviewed wire.");
+                return Message("Switch to Assisted mode to request one native action.");
             if (IsExecuting || (director && director.IsBusy)) return Message("A native wiring action is already in progress.");
             if (!GetContext(out var manager, out var level, out string reason)) return Message(reason);
-            var plan = FindApprovedPlan(level, out reason, requireRevision);
-            if (!plan) return Message(requireRevision ? ConstructionBlock(level, reason) : reason);
+            var plan = FindActionPlan(level, out reason, requireRevision);
+            if (!plan)
+            {
+                if(NoCompetingReview(level,out _))
+                {
+                    var board=SuggestUniversalBoard(manager,level);
+                    if(board!=null)return board;
+                    var workshop=SuggestWorkshop(level);if(workshop!=null)return workshop;
+                }
+                ClearPending();
+                return Message(requireRevision ? ConstructionBlock(level, reason) : reason);
+            }
             if (plan.NativeBoardProcedure != SparkNativeWiringPlan.BoardProcedure.None || plan.KelvinProcedure)
                 return Message("This mixed procedure uses reviewed Auto execution. Native controls remain with the player in Assisted mode.");
             ClearPending();
@@ -578,18 +601,18 @@ namespace ProjectSpark.SparkV5.Pro
                 pendingRoot = level.Layout.transform;
                 pendingPlan = plan;
                 pendingTopology = manager.CircuitSystem.TopologyVersion;
-                pendingRevision = requireRevision ? plan.ReviewedRevision : null;
+                pendingRevision = NativeDraft(plan) ? string.Empty : requireRevision ? plan.ReviewedRevision : null;
                 currentAction = "Review: " + PendingStep;
                 return Message("SUGGESTION ONLY: " + PendingStep + ". Confirm the authored schematic, then explicitly approve this step. No cable created.");
             }
-            return Message("All reviewed wiring connections are already present. The official evaluator determines remaining objectives.");
+            return Message("All authorized wiring connections are already present. The official evaluator determines remaining objectives.");
         }
 
         private string ShowSuggestedSource()
         {
             if (!GetContext(out _, out var level, out string reason)) return Message(reason);
-            if (!pendingRoot || pendingRoot != level.Layout.transform || !pendingPlan || !pendingPlan.IsApproved)
-                return Message("Suggest a reviewed wire for the active level first.");
+            if (!pendingRoot || pendingRoot != level.Layout.transform || !pendingPlan || (!pendingPlan.IsApproved&&!NativeDraft(pendingPlan)))
+                return Message("Suggest a native wire for the active level first.");
             if (!level.Layout.SceneBindings.TryResolveLivePair(level.Layout, pendingFrom, pendingTo, out var source, out _, out reason))
                 return Message(reason);
             var character = GetComponent<SparkProCharacter>();
@@ -605,13 +628,23 @@ namespace ProjectSpark.SparkV5.Pro
             if (mode != OperatingMode.Assisted) return Message("This command requires Assisted mode.");
             if (deviceOperator && deviceOperator.IsBusy) return Message("A device action already owns Spark's hands.");
             if (IsExecuting || (director && director.IsBusy)) return Message("A wiring action is already running.");
+            if(pendingWorkshop!=null)
+            {
+                if(!GetContext(out var workshopManager,out var workshopLevel,out string workshopReason))return Message(workshopReason);
+                return ApproveWorkshop(workshopManager,workshopLevel);
+            }
+            if(pendingUniversalBoard!=null)
+            {
+                if(!GetContext(out var boardManager,out var boardLevel,out string boardReason))return Message(boardReason);
+                return ApproveUniversalBoard(boardManager,boardLevel);
+            }
             if (string.IsNullOrEmpty(pendingFrom) || !pendingRoot || !pendingPlan)
                 return Message("No current suggestion. Use 'spark suggest next wire' first.");
             if (!GetContext(out var manager, out var level, out string reason)) return Message(reason);
-            if (level.Layout.transform != pendingRoot || FindApprovedPlan(level, out reason) != pendingPlan)
+            if (level.Layout.transform != pendingRoot || FindActionPlan(level, out reason) != pendingPlan)
             { ClearPending(); return Message("Plan or level changed. Suggest again before approval."); }
             if (pendingRevision != null && (manager.CircuitSystem.TopologyVersion != pendingTopology ||
-                FindApprovedPlan(level, out _, requireRevision: true) != pendingPlan || pendingPlan.ReviewedRevision != pendingRevision))
+                FindActionPlan(level, out _, requireRevision: true) != pendingPlan || pendingPlan.ReviewedRevision != pendingRevision))
             { ClearPending(); return Message("The circuit or reviewed plan changed. Ask for a fresh suggestion."); }
             if (!PowerSafe(level)) return Message("Turn the virtual power output OFF before wiring.");
             SparkNativeWiringPlan.WireStep found = null;
@@ -640,7 +673,7 @@ namespace ProjectSpark.SparkV5.Pro
             WiringOperationRevision++;
             SetPhase(ExecutionPhase.Running);
             activeRoutine = StartCoroutine(GuardV12Routine(ExecuteSingle(sourceId, destinationId, a, b)));
-            return Message("Approved one reviewed wire: " + currentAction + ". Spark is using the actual player tool.");
+            return Message("Approved one native wire: " + currentAction + ". Spark is using the actual player tool.");
         }
 
        
@@ -746,8 +779,16 @@ private IEnumerator ExecuteSingle(
                 return Message("Stop the v11 recorder or existing automation before starting v14.");
             if (!director) return Message("Native player wire director is missing.");
             if (!GetContext(out var manager, out var level, out string reason)) return Message(reason);
-            var plan = FindApprovedPlan(level, out reason, requireRevision);
-            if (!plan) return Message(requireRevision ? ConstructionBlock(level, reason) : reason);
+            var plan = FindActionPlan(level, out reason, requireRevision);
+            if (!plan)
+            {
+                if(level.Definition.LevelNumber>=94)
+                {
+                    var board=StartNativeBoardFallback(manager,level);
+                    if(board!=null)return board;
+                }
+                return Message(requireRevision ? ConstructionBlock(level, reason) : reason);
+            }
             if (plan.NativeBoardProcedure is SparkNativeWiringPlan.BoardProcedure.SiliconBrainCommissioning or
                 SparkNativeWiringPlan.BoardProcedure.TransientShieldCommissioning or
                 SparkNativeWiringPlan.BoardProcedure.PulseArchitectCommissioning or
@@ -770,7 +811,7 @@ private IEnumerator ExecuteSingle(
                     !machine.CanBeginConstruction || machine.ConstructionWireCount != plan.Wires.Count)
                     return Message("The reviewed native registration procedure needs its exact initialized Level 48 controller at mission start.");
             }
-            else if (!reviewedSupply && plan.Replacement == null && !PowerSafe(level)) return Message("Turn the virtual power output OFF before AI wiring.");
+            else if (!reviewedSupply && plan.Replacement == null && !NativeDraft(plan) && !PowerSafe(level)) return Message("Turn the virtual power output OFF before AI wiring.");
             if (plan.Replacement != null && (!plan.HasRevisionReview || !TryBindReplacement(level, plan.Replacement, out reason)))
                 return Message("Reviewed resistor construction is unavailable. " + reason);
             for (int i = 0; i < plan.Wires.Count; i++)
@@ -794,11 +835,11 @@ private IEnumerator ExecuteSingle(
             activePlan = plan;
             constructionSupply = reviewedSupply;
             registrationMachine = machine;
-            currentAction = "Preparing approved plan: " + plan.name;
+            currentAction = "Preparing native plan: " + plan.name;
             WiringOperationRevision++;
             SetPhase(ExecutionPhase.Running);
             activeRoutine = StartCoroutine(GuardV12Routine(ExecutePlan(plan, requireRevision && plan.LevelNumber != 20)));
-            return Message("AUTO started: " + plan.Wires.Count + " reviewed wires using the real PLAYER Wire Tool" +
+            return Message("AUTO started: " + plan.Wires.Count + (NativeDraft(plan)?" source-declared wires":" reviewed wires") + " using the real PLAYER Wire Tool" +
                 (machine ? $" and {plan.RegistrationControls.Count} reviewed native machine controls."
                     : plan.Replacement != null ? ", native resistor placement and reviewed power sequencing."
                     : reviewedSupply ? " and reviewed native supply commissioning." : ".") +
@@ -878,6 +919,8 @@ private IEnumerator ExecuteSingle(
         private IEnumerator ExecutePlan(SparkNativeWiringPlan plan, bool requireOfficialCompletion)
         {
             yield return null;
+            if(NativeDraft(plan)&&!IsolateSourceDraft(out string sourceIsolation))
+            {FinishFailure("Source-contract isolation failed. "+sourceIsolation);yield break;}
             if (constructionSupply && plan.IsolateSupplyBeforeWiring)
             {
                 currentAction = "Isolate reviewed supply: " + plan.CompletionSupplyId;
@@ -941,6 +984,21 @@ private IEnumerator ExecuteSingle(
                 yield break;
             }
             var evaluator = executive ? executive.ActiveLevelManager : null;
+            if(NativeDraft(plan))
+            {
+                double until=Time.realtimeSinceStartupAsDouble+6d;
+                while(evaluator&&!evaluator.HasCurrentElectricalEvaluation&&Time.realtimeSinceStartupAsDouble<until)
+                {
+                    if(cancelRequested){FinishCancelled();yield break;}
+                    if(!ContextMatches(out string issue)){FinishFailure(issue);yield break;}
+                    yield return null;
+                }
+                if(!ContextMatches(out string nativeIssue)){FinishFailure(nativeIssue);yield break;}
+                if(evaluator&&evaluator.HasCurrentElectricalEvaluation&&evaluator.IsCompleted)
+                    FinishSuccess("Source-declared native wiring and official completion verified.");
+                else FinishNativeHandoff("All source-declared wires verified. Complete outstanding power, stock or functional objectives using native controls. No victory claimed.");
+                yield break;
+            }
             if (requireOfficialCompletion)
             {
                 currentAction = "Verify official objectives";
@@ -958,7 +1016,7 @@ private IEnumerator ExecuteSingle(
                     string count = evaluator && evaluator.HasCurrentElectricalEvaluation
                         ? $"Official evaluator {evaluator.SatisfiedTargetCount}/{evaluator.ActiveTargetCount}."
                         : "A fresh official evaluation is unavailable.";
-                    FinishFailure("All reviewed native connections verified. " + count + " Remaining actions require authored review.");
+                    FinishNativeHandoff("All reviewed native connections verified. " + count + " Remaining actions require authored review.");
                     yield break;
                 }
             }
@@ -966,7 +1024,8 @@ private IEnumerator ExecuteSingle(
                 ? evaluator.IsCompleted ? "Official level evaluator reports completed."
                     : $"Official evaluator reports {evaluator.SatisfiedTargetCount}/{evaluator.ActiveLevel.TargetCount} objectives. Turn on power or complete remaining tasks through the native controls."
                 : "Wiring finished. Await a current official evaluation.";
-            FinishSuccess("All approved practice wires checked. " + verdict);
+            if(evaluator&&evaluator.HasCurrentElectricalEvaluation&&evaluator.IsCompleted)FinishSuccess("All approved practice wires checked. " + verdict);
+            else FinishNativeHandoff("All approved practice wires checked. " + verdict);
         }
 
         private IEnumerator ExecuteReviewedWire(SparkNativeWiringPlan plan, int i)
@@ -989,31 +1048,41 @@ private IEnumerator ExecuteSingle(
             SetPhase(ExecutionPhase.Running);
             if (activeCircuit.HasConnectionBetween(a, b))
             {
+                if(UseNativeExactAutoWire(plan)&&!ExactNativeWire(a,b)){FinishFailure("Existing connection is not one exact native wire.");yield break;}
                 completedSteps++;
                 Note("Already connected; verified " + currentAction + ".", false);
                 yield break;
             }
-            Note("I will approach " + step.fromId + " and carry the native cable to " + step.toId + ".");
-            if (!DispatchReviewedWire(step.fromId, step.toId, out string startInfo))
-            { FinishFailure("Native director rejected step " + (i + 1) + ": " + startInfo); yield break; }
-            float deadline = Time.realtimeSinceStartup + maxSecondsPerCable;
-            float nextSafetyProbe = 0f;
-            while (director && director.IsBusy && !cancelRequested && Time.realtimeSinceStartup < deadline)
+            if(UseNativeExactAutoWire(plan))
             {
-                if (Time.realtimeSinceStartup >= nextSafetyProbe)
-                {
-                    if (!ContextMatches(out string runningError))
-                    { FinishFailure("Safety interrupted native wiring: " + runningError); yield break; }
-                    nextSafetyProbe = Time.realtimeSinceStartup + 0.15f;
-                }
-                yield return null;
+                if(!CommitNativeExactAutoWire(a,b,out string nativeToolReason))
+                {FinishFailure("Native exact tool rejected step "+(i+1)+": "+nativeToolReason);yield break;}
+                Note("Native Wire Tool API committed exact terminals; no physical hand claim.",false);
             }
-            if (cancelRequested) { FinishCancelled(); yield break; }
-            if (director && director.IsBusy) { FinishFailure("Wire " + (i + 1) + " timed out."); yield break; }
-            if (performer && !performer.Succeeded)
-            { FinishFailure($"Wire {i + 1} did not finish its physical action safely. " + director.LastStatus); yield break; }
-            if (!activeCircuit || !a || !b || !activeCircuit.HasConnectionBetween(a, b))
-            { FinishFailure("Native cable for step " + (i + 1) + " was not registered by SparkCircuitSystem."); yield break; }
+            else
+            {
+                Note("I will approach " + step.fromId + " and carry the native cable to " + step.toId + ".");
+                if (!DispatchReviewedWire(step.fromId, step.toId, out string startInfo))
+                { FinishFailure("Native director rejected step " + (i + 1) + ": " + startInfo); yield break; }
+                float deadline = Time.realtimeSinceStartup + maxSecondsPerCable;
+                float nextSafetyProbe = 0f;
+                while (director && director.IsBusy && !cancelRequested && Time.realtimeSinceStartup < deadline)
+                {
+                    if (Time.realtimeSinceStartup >= nextSafetyProbe)
+                    {
+                        if (!ContextMatches(out string runningError))
+                        { FinishFailure("Safety interrupted native wiring: " + runningError); yield break; }
+                        nextSafetyProbe = Time.realtimeSinceStartup + 0.15f;
+                    }
+                    yield return null;
+                }
+                if (cancelRequested) { FinishCancelled(); yield break; }
+                if (director && director.IsBusy) { FinishFailure("Wire " + (i + 1) + " timed out."); yield break; }
+                if (performer && !performer.Succeeded)
+                { FinishFailure($"Wire {i + 1} did not finish its physical action safely. " + director.LastStatus); yield break; }
+                if (!activeCircuit || !a || !b || !activeCircuit.HasConnectionBetween(a, b))
+                { FinishFailure("Native cable for step " + (i + 1) + " was not registered by SparkCircuitSystem."); yield break; }
+            }
             completedSteps++;
             Note("Native cable confirmed: " + currentAction + ".");
             // FixedUpdate may stop indefinitely while gameplay is paused.
@@ -1283,7 +1352,24 @@ private IEnumerator ExecuteSingle(
             if (!activeRoot || level.Layout.transform != activeRoot ||
                 !activeCircuit || manager.CircuitSystem != activeCircuit)
             { error = "Active level, layout or circuit system changed."; return false; }
-            if (!ReferenceEquals(activePlan, null) && (!activePlan || !activePlan.IsApproved))
+            if((activeWorkshop!=null||NativeBoardActive||NativeDraft(activePlan))&&BodyHoldsEngineering(out error))return false;
+            if(activeWorkshop!=null)
+            {
+                if(!activeWorkshop.owner||activeWorkshop.layout!=level.Layout||!activeWorkshop.isolated())
+                {error="Native workshop identity or isolation changed.";return false;}
+                return true;
+            }
+            if(NativeBoardActive)
+            {
+                if(!universalBoard.owner||universalBoard.layout!=level.Layout||universalBoard.powered())
+                {error="Native board identity or bench isolation changed.";return false;}
+                return true;
+            }
+            if(NativeDraft(activePlan))
+            {
+                if(!ValidateNativeDraft(level,activePlan,out error,requireIsolation))return false;
+            }
+            else if (!ReferenceEquals(activePlan, null) && (!activePlan || !activePlan.IsApproved))
             { error = "Approved plan was edited or revoked."; return false; }
             if (activePlan && activePlan.HasRevisionReview &&
                 !activePlan.MatchesReviewedLayout(level.Definition, manager.LayoutLoader.ActiveSourcePrefab, out error))
@@ -1446,6 +1532,7 @@ private IEnumerator ExecuteSingle(
                 try{action();}
                 catch(Exception error){Debug.LogException(error,this);if(cleanupFault==null)cleanupFault=error;}
             }
+            ReleaseStage(()=>ReleaseUniversalBoard());
             ReleaseStage(()=>ReleaseConstructionSupply(isolate));
             ReleaseStage(()=>ReleaseBoardConstruction(isolate));
             ReleaseStage(()=>ReleasePanelBoard(isolate));

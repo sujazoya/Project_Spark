@@ -162,6 +162,25 @@ namespace ProjectSpark.Gameplay
                 terminalLookup.TryGetValue(id,out terminal) && terminal!=null;
         }
 
+        /// <summary>Exact fixed physical reference for teaching only. Electrically disabled
+        /// owners are allowed, but retired, runtime-slot, overridden and duplicate IDs are not.
+        /// Never use this method for wiring, registration or electrical acceptance.</summary>
+        public bool TryGetFixedStageReference(SparkLevelLayout activeLayout, string id, out SparkTerminal terminal)
+        {
+            terminal=null;
+            if(!activeLayout || !activeLayout.isActiveAndEnabled || activeLayout.SceneBindings!=this ||
+                string.IsNullOrWhiteSpace(id))return false;
+            EnsureLookupCache();
+            if(duplicateTerminalIds.Contains(id)||declaredRuntimeTerminals.Contains(id)||
+                retiredTerminalIds.Contains(id)||runtimeTerminalOverrides.ContainsKey(id)||
+                !terminalLookup.TryGetValue(id,out var candidate)||!candidate||!candidate.Owner||
+                !candidate.isActiveAndEnabled||!candidate.IsOwnerActive||
+                !candidate.transform.IsChildOf(activeLayout.transform)||
+                !candidate.Owner.transform.IsChildOf(activeLayout.transform))return false;
+            terminal=candidate;
+            return true;
+        }
+
         public bool IsTerminalIdDeclared(string id)
         {
             EnsureLookupCache();

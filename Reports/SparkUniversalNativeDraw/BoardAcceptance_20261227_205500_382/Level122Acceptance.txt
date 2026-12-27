@@ -1,0 +1,110 @@
+THE AUTONOMY SENTINEL / ANX30-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS MainMenu campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W385 open and the protected output inhibited.
+PASS 296 footprints, 384 distinct native route pairs, 148 barrels and 36 layers exist in the loaded prefab.
+PASS W385, dual GNSS, dual radar and redundant IMU use separate native terminals.
+PASS All original placements align and the board fits 10.13 × 7.60 on 15.79 × 8.54.
+PASS Four heat sinks, six antennas and four shields resolve to their authored model records.
+PASS All fourteen structural parts align at their original source positions.
+PASS The visible board label matches ANX-30.
+PASS The assembled reference remains inactive and cannot award placement evidence.
+PASS Mismatched packages are rejected.
+PASS Wrong orientation and unseated parts cannot be secured.
+PASS Fit part is available.
+PASS Precision contacts require inspection before soldering.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads a partially assembled board.
+PASS Resume is available.
+PASS The checkpoint restores the actual assembly contact with bench power isolated.
+PASS Manager objective 1/6.
+PASS Wrong-layer plating and wiring are rejected.
+PASS All 36 inspection layers display the original matching reference.
+PASS A route requiring a barrel remains blocked until plated.
+PASS Native Wire tool connects the selected copper pair.
+PASS Completed copper cannot bridge or replace the independent W385 edge.
+PASS Initial W385 edge is inserted in the native graph.
+PASS Manager objective 2/6.
+PASS All eight circuit domains solve. Unpowered calibration is rejected.
+PASS Powered rails do not bypass PLL measurement or sensor commissioning.
+PASS Clock contact measurement · reference 5.000 V · PLL 5.000 V · 29.0 ns.
+PASS Sensor commissioning · six live links 6/6 · reference 5.000 V.
+PASS Manager objective 3/6.
+PASS Spoofed GNSS, a stale command and disagreeing IMUs each receive an independent hold.
+PASS Deterministic 64-sample navigation trial started.
+PASS Manager objective 4/6.
+PASS Navigation qualifies indoor/outdoor localization, obstacle, geofence and command freshness. Peak pose error 0.05 m · uncertainty 0.40 m
+64/64 correct · 23 obstacle stops · 5 boundary holds
+PASS Campaign reloads the commissioned board to check stale evidence.
+PASS Resume is available.
+PASS Manager objective 4/6.
+PASS Checkpoint retains copper and milestones and expires protected authorization.
+PASS Bench re-enabled.
+PASS Clock contact measurement · reference 5.000 V · PLL 5.000 V · 29.0 ns.
+PASS Sensor commissioning · six live links 6/6 · reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample navigation trial started.
+PASS Fault diagnosis requires new observed evidence.
+PASS Radar PLL failure exceeds the jitter limit while the U17 timebase stays powered.
+PASS Deterministic 64-sample navigation trial started.
+PASS Fault 1 opens its own contact and produces a distinct measured signature. U18 trim 0.00 V · 171.0 ns peak jitter · 64 radar holds.
+PASS All 64 radar trials lose ranging integrity while GNSS and IMU stay valid.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS A correct replacement closes that exact native contact and requires fresh trials.
+PASS Bench re-enabled.
+PASS Clock contact measurement · reference 5.000 V · PLL 5.000 V · 29.0 ns.
+PASS Sensor commissioning · six live links 6/6 · reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample navigation trial started.
+PASS Repair 1 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample navigation trial started.
+PASS Fault 2 opens its own contact and produces a distinct measured signature. V020 · 12 outdoor GNSS A dropouts · GNSS B stayed live.
+PASS GNSS A intermittency affects outdoors while independent GNSS B and indoor radar stay live.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS GNSS A repair requires inspection of the correct via entry layer.
+PASS Repair site has its own board collider.
+PASS A correct replacement closes that exact native contact and requires fresh trials.
+PASS Bench re-enabled.
+PASS Clock contact measurement · reference 5.000 V · PLL 5.000 V · 29.0 ns.
+PASS Sensor commissioning · six live links 6/6 · reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample navigation trial started.
+PASS Repair 2 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample navigation trial started.
+PASS Fault 3 opens its own contact and produces a distinct measured signature. U11 reference 0.00 V · 20.4° mismatch · 64 holds.
+PASS The native U11 reference contact opens while both IMUs stay powered and 64 estimates disagree.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS A correct replacement closes that exact native contact and requires fresh trials.
+PASS Bench re-enabled.
+PASS Clock contact measurement · reference 5.000 V · PLL 5.000 V · 29.0 ns.
+PASS Sensor commissioning · six live links 6/6 · reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample navigation trial started.
+PASS Repair 3 earns credit only after new measurement and replay.
+PASS Manager objective 5/6.
+PASS A solved U4 permit starts protected motion.
+PASS The native circuit opens W385 during active protected acquisition.
+PASS W385 inhibited 58 pending sets while independent diagnostics and sensors stayed powered.
+PASS Reconnection alone cannot bypass U4 or restore stale evidence.
+PASS Clock contact measurement · reference 5.000 V · PLL 5.000 V · 29.0 ns.
+PASS Sensor commissioning · six live links 6/6 · reference 5.000 V.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample navigation trial started.
+PASS Explicit U4 reset releases the freshly qualified protected output.
+PASS Manager objective 6/6.
+PASS Campaign manager completed 6/6 after 64/64 verified native motion-gate decisions.
+PASS Sensor map is available.
+PASS Angle view is available.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

@@ -125,10 +125,28 @@ namespace ProjectSpark.UI.VisualTeaching
         {
             public int level, nativePages, validPages, invalidPages, worldPages, strokeCount, guideCount, routeCount,
                 livePages, liveValidPages, liveInvalidPages, conflicts=-1, mergedAliases, pendingPorts=-1, pendingDevices=-1,
-                proposedConnections, nativePairs, pendingNativePairs, emptySlots, wireCount, satisfiedObjectives, totalObjectives;
+                proposedConnections, nativePairs, pendingNativePairs, stagedNativePairs, nativeSocketPairs, emptySlots, wireCount, satisfiedObjectives, totalObjectives;
             public bool presented, electricalReady, unchanged;
             public string levelId, kind, presentation, outcome, detail;
+            public string manualPair,manualEvidence,manualInputStyle;
+            public int manualCandidates,manualPickable;
+            public bool manualPreview,manualCancel,manualInvalidRelease,manualCommit,manualDuplicateGuard,manualRemoval,manualRegistryRestored,manualSlotsRestored,manualBuilderIdle;
+            public bool manualCleanupUnsafe,manualElectricalReady;
         }
+#if UNITY_EDITOR
+        // Only exposes source-backed candidates to the separate Editor QA runner.
+        // This whiteboard still never creates or removes a wire.
+        public void CopyManualAuditPairs(List<(SparkTerminal a,SparkTerminal b,string evidence)> output)
+        {
+            if(output==null)throw new ArgumentNullException(nameof(output));
+            output.Clear();
+            var context=ResolveContext();
+            if(!Application.isPlaying||!context.Layout||!context.Definition||!context.Manager||
+                !levelLoader||!levelLoader.ActiveSourcePrefab)return;
+            var map=SparkNativeTeachingV5.Capture(context.Layout,levelLoader.ActiveSourcePrefab,context.Manager.CircuitSystem);
+            map?.CopyManualAuditPairs(output);
+        }
+#endif
         public RuntimeDrawAudit AuditCurrentRuntime()
         {
             var result=new RuntimeDrawAudit{outcome="FAIL",detail=""};
@@ -159,7 +177,7 @@ namespace ProjectSpark.UI.VisualTeaching
             {
                 result.kind=map.AuditKind;result.conflicts=map.AuditConflicts;result.mergedAliases=map.AuditMergedAliases;
                 result.pendingPorts=map.AuditPendingPorts;result.pendingDevices=map.AuditPendingDevices;
-                result.nativePairs=map.AuditNativePairs;result.pendingNativePairs=map.AuditPendingNativePairs;
+                result.nativePairs=map.AuditNativePairs;result.pendingNativePairs=map.AuditPendingNativePairs;result.stagedNativePairs=map.AuditStagedNativePairs;result.nativeSocketPairs=map.AuditSocketPairs;
                 result.proposedConnections=map.AuditProposedConnections;
                 result.nativePages=map.Count;
                 InspectPages(map,false);
@@ -175,11 +193,12 @@ namespace ProjectSpark.UI.VisualTeaching
             if(!result.presented)issues.Add("Default LEVEL DRAW presentation unavailable");
             if(map!=null&&result.presentation!="NativeV7")issues.Add("Default presentation did not use native reference");
             if(!teachingManager||!teachingManager.NativeWorldReady)issues.Add("Native 3D presenter not ready");
-            if((result.proposedConnections>0||result.nativePairs>0)&&result.routeCount==0)issues.Add("No connection route guides");
+            if((result.proposedConnections>0||result.nativePairs>0||result.stagedNativePairs>0)&&result.routeCount==0)issues.Add("No connection route guides");
             if(!result.unchanged)issues.Add("Native topology or slot snapshot changed during audit");
             if(!result.electricalReady)issues.Add("No current native electrical evaluation");
             if(result.conflicts>0)issues.Add("Unresolved binding conflicts");
             if(result.pendingPorts>0||result.pendingDevices>0||result.pendingNativePairs>0)issues.Add("Pending physical endpoints or devices");
+            if(result.stagedNativePairs>0)issues.Add("Exact authored stage reference; inactive electrical state not exercised");
             if(result.kind=="INVENTORY_ONLY")issues.Add("Inventory only; full circuit absent");
             if(result.worldPages==0)issues.Add("No native world guides");
             if(result.kind=="SEMANTIC_PROPOSAL"||result.kind=="PASSIVE_PROPOSAL")issues.Add("Proposed topology; electrical acceptance not run");

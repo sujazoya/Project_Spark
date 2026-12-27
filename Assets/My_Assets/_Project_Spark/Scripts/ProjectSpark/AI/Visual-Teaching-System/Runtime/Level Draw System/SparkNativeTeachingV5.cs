@@ -43,6 +43,9 @@ namespace ProjectSpark.UI.VisualTeaching
         private SparkNativeDrawCatalog.Record nativeRecord;
         private readonly List<SparkShelfSlot> nativeSlots = new List<SparkShelfSlot>();
         private readonly List<SparkNativeDrawCatalog.Pair> unresolvedNativePairs = new List<SparkNativeDrawCatalog.Pair>();
+        private readonly Dictionary<SparkNativeDrawCatalog.Pair,(SparkTerminal a,SparkTerminal b)> stagedNativePairs =
+            new Dictionary<SparkNativeDrawCatalog.Pair,(SparkTerminal a,SparkTerminal b)>();
+        private readonly Dictionary<SparkTerminal,int> fixedStageStates=new Dictionary<SparkTerminal,int>();
         private readonly List<SparkNativeDrawCatalog.Pair[]> unresolvedPairPages = new List<SparkNativeDrawCatalog.Pair[]>();
         private SparkNativeBindingTopology bindingGraph;
         private SparkNativeCircuitIntelligence intelligentCandidate;
@@ -71,6 +74,7 @@ namespace ProjectSpark.UI.VisualTeaching
 
         internal bool HasDrawableReference => nativeBoard ? Count > 0 : pages.Any(page => page.edges.Count > 0) || PendingPages > 0;
         internal int DefaultNativePage => nativeBoard || HasIntelligentCandidate ? 0 :
+            layout.LevelDefinition.LevelNumber!=1 && stagedNativePairs.Count>0 ? GraphStart+GraphPages :
             layout.LevelDefinition.LevelNumber!=1 && GraphPages>0 && (PendingPages>0 || !pages.Any(p=>p.edges.Count>0)) ? GraphStart :
             pages.Any(p=>p.edges.Count>0) ? pages.FindIndex(p=>p.edges.Count>0) : GraphPages>0 ? GraphStart : 0;
         internal bool HasBindingTopology => !nativeBoard && GraphPages>0 && layout.LevelDefinition.LevelNumber!=1;
@@ -82,6 +86,32 @@ namespace ProjectSpark.UI.VisualTeaching
         internal int AuditProposedConnections=>roleProposal?.proposedConnections??intelligentCandidate?.AuditProposedConnections??0;
         internal int AuditPendingNativePairs=>unresolvedNativePairs.Count;
         internal int AuditNativePairs=>traces.Count;
+        internal int AuditStagedNativePairs=>stagedNativePairs.Count;
+        internal int AuditSocketPairs=>traces.Count(t=>SparkNativeBindingTopology.IsIsolatedSocket(t.a)||SparkNativeBindingTopology.IsIsolatedSocket(t.b));
+#if UNITY_EDITOR
+        // QA discovery only: native authored references plus exact proposal guide
+        // endpoints. No arbitrary pair, empty-slot transform, or inactive endpoint.
+        internal void CopyManualAuditPairs(List<(SparkTerminal a,SparkTerminal b,string evidence)> output)
+        {
+            var seen=new HashSet<(int,int)>();
+            void Add(SparkTerminal a,SparkTerminal b,string evidence)
+            {
+                if(!IsActiveOwnedPin(a)||!IsActiveOwnedPin(b)||a==b||a.SharesElectricalOwnerWith(b))return;
+                int x=a.GetInstanceID(),y=b.GetInstanceID();
+                if(seen.Add(x<y?(x,y):(y,x)))output.Add((a,b,evidence));
+            }
+            foreach(var trace in traces)Add(trace.a,trace.b,nativeBoard?"NATIVE_BOARD_REFERENCE":"NATIVE_REFERENCE");
+            if(HasIntelligentCandidate)
+            {
+                var visual=Build(0)?.schematic?.engineering;
+                if(visual!=null)
+                    foreach(var g in visual.guides)
+                        if(g.a&&g.b&&!g.footprint&&!g.terminal&&!g.path)
+                            Add(g.a.GetComponent<SparkTerminal>(),g.b.GetComponent<SparkTerminal>(),"PROPOSED_REFERENCE");
+            }
+        }
+#endif
+
         internal string AuditKind=>nativeBoard?"BOARD_ADAPTER":roleProposal!=null?"SEMANTIC_PROPOSAL":
             intelligentCandidate!=null?"PASSIVE_PROPOSAL":HasDrawableReference?"NATIVE_REFERENCE":"INVENTORY_ONLY";
 
@@ -144,13 +174,25 @@ namespace ProjectSpark.UI.VisualTeaching
                 foreach(var pair in map.nativeRecord.pairs??Array.Empty<SparkNativeDrawCatalog.Pair>())
                 {
                     if(pair==null)continue;
+                    SparkTerminal fa=null,fb=null;
+                    bool fixedPair=l.LevelDefinition.LevelNumber!=1 &&
+                        bindings.TryGetFixedStageReference(l,pair.fromId,out fa) &&
+                        bindings.TryGetFixedStageReference(l,pair.toId,out fb) &&
+                        fa!=fb&&!fa.SharesElectricalOwnerWith(fb);
+                    if(fixedPair)
+                    {
+                        map.fixedStageStates[fa]=map.FixedStageState(fa);
+                        map.fixedStageStates[fb]=map.FixedStageState(fb);
+                    }
                     if(bindings.ResolveLiveTerminal(l,pair.fromId,out var a)==SparkLevelSceneBindings.TerminalResolution.Resolved &&
                         bindings.ResolveLiveTerminal(l,pair.toId,out var b)==SparkLevelSceneBindings.TerminalResolution.Resolved &&
                         map.IsActiveOwnedPin(a)&&map.IsActiveOwnedPin(b)&&a!=b)
                         map.Route("Native mission",a,b);
+                    else if(fixedPair&&(!fa.IsElectricalEnabled||!fb.IsElectricalEnabled))
+                        map.stagedNativePairs.Add(pair,(fa,fb));
                     else map.unresolvedNativePairs.Add(pair);
                 }
-                map.referenceEvidence="Native authored mission: "+map.traces.Count+" active pairs; "+map.unresolvedNativePairs.Count+" unresolved endpoints. Reference only.";
+                map.referenceEvidence="Native authored mission: "+map.traces.Count+" active pairs; "+map.unresolvedNativePairs.Count+" unresolved pairs; "+map.stagedNativePairs.Count+" exact electrically disabled stage pairs; "+map.AuditSocketPairs+" isolated-socket pairs. Reference only.";
             }
             if(l.LevelDefinition.LevelNumber==1 && hasNativePairs &&
                 (map.unresolvedNativePairs.Count>0 || map.traces.Count==0))
@@ -217,27 +259,31 @@ namespace ProjectSpark.UI.VisualTeaching
                 map.referenceEvidence+=" No verified wiring reference; use native objectives.";
             map.CaptureNodes();
             map.CaptureSlots();
-            if(map.referenceEvidence.StartsWith("REFERENCE WITHHELD:",StringComparison.Ordinal))
-                map.unresolvedNativePairs.Clear();
+            bool withheldSourceConflict=map.referenceEvidence.StartsWith("REFERENCE WITHHELD:",StringComparison.Ordinal);
+            if(withheldSourceConflict)
+            {
+                map.unresolvedNativePairs.Clear();map.stagedNativePairs.Clear();map.fixedStageStates.Clear();
+            }
             // Keep native references. Only unresolved circuits or a compatible differential
             // bridge need a candidate capture; never scan unrelated reference-only lessons.
             bool bridgeIntent=(l.LevelDefinition.DisplayName+" "+l.LevelDefinition.Description)
                 .IndexOf("bridge balance",StringComparison.OrdinalIgnoreCase)>=0;
             if(l.LevelDefinition.LevelNumber!=1&&map.unresolvedNativePairs.Count==0&&
-                ((!hasNativePairs&&map.traces.Count==0)||bridgeIntent))
+                (((!hasNativePairs||withheldSourceConflict)&&map.traces.Count==0)||bridgeIntent))
             {
                 try
                 {
-                    var candidate=SparkNativeCircuitIntelligence.Capture(l,circuit,map.nativeSlots,map.nativeRecord);
-                    if(candidate!=null&&((!hasNativePairs&&map.traces.Count==0)||
+                    var candidate=SparkNativeCircuitIntelligence.Capture(l,circuit,map.nativeSlots,map.nativeRecord,withheldSourceConflict);
+                    if(candidate!=null&&(((!hasNativePairs||withheldSourceConflict)&&map.traces.Count==0)||
                         candidate.MatchesBridgeReference(map.traces.Select(t=>(t.a,t.b)))))
                         map.intelligentCandidate=candidate;
                 }
                 catch(Exception error){Debug.LogWarning("[Native Draw] Candidate unavailable: "+error.Message);}
             }
             map.CaptureBoundTopology(bindings,circuit);
-            for(int i=0;i<map.unresolvedNativePairs.Count;i+=4)
-                map.unresolvedPairPages.Add(map.unresolvedNativePairs.Skip(i).Take(4).ToArray());
+            var referencePairs=map.stagedNativePairs.Keys.Concat(map.unresolvedNativePairs).ToArray();
+            for(int i=0;i<referencePairs.Length;i+=4)
+                map.unresolvedPairPages.Add(referencePairs.Skip(i).Take(4).ToArray());
             map.BuildCircuitPages();
             if(hasNativePairs && circuit && !circuit.IsTopologyDirty)
             {
@@ -304,7 +350,11 @@ namespace ProjectSpark.UI.VisualTeaching
                 return stamp;
             }
         }
-        internal bool SlotStateChanged=>capturedSlotStamp!=SlotStamp();
+        internal bool SlotStateChanged=>capturedSlotStamp!=SlotStamp()||
+            fixedStageStates.Any(p=>FixedStageState(p.Key)!=p.Value);
+        private int FixedStageState(SparkTerminal pin)=>!pin||!pin.Owner?0:
+            (pin.isActiveAndEnabled&&pin.IsOwnerActive&&Own(pin.transform)&&Own(pin.Owner.transform)?
+                (IsActiveOwnedPin(pin)?2:1):0);
         private void CaptureSlots()
         {
             foreach(var slot in layout.GetComponentsInChildren<SparkShelfSlot>(true))
@@ -320,10 +370,11 @@ namespace ProjectSpark.UI.VisualTeaching
                 if(!liveSnapshot)
                 {
                     foreach(var trace in traces)bindingGraph.AddExpected(trace.a,trace.b);
+                    foreach(var pair in stagedNativePairs.Keys)bindingGraph.AddExpected(pair.fromId,pair.toId);
                     foreach(var pair in unresolvedNativePairs)bindingGraph.AddExpected(pair.fromId,pair.toId);
                 }
                 bindingGraph.Seal();
-                if(!liveSnapshot&&intelligentCandidate==null&&traces.Count==0&&unresolvedNativePairs.Count==0)
+                if(!liveSnapshot&&intelligentCandidate==null&&traces.Count==0&&unresolvedNativePairs.Count==0&&stagedNativePairs.Count==0)
                 {
                     try{roleProposal=bindingGraph.CreateRoleProposal();}
                     catch(Exception error){Debug.LogWarning("[Native Draw] Role proposal unavailable: "+error.Message,layout);}
@@ -409,19 +460,30 @@ namespace ProjectSpark.UI.VisualTeaching
                 var a=new Vector2(.16f,y);var b=new Vector2(.84f,y);
                 for(int j=0;j<10;j++)v.Line(Amber,g,1.5f,false,
                     Vector2.Lerp(a,b,j/10f),Vector2.Lerp(a,b,(j+.55f)/10f));
-                PendingEnd(v,edge.fromId,a,g);PendingEnd(v,edge.toId,b,g);
+                bool stage=stagedNativePairs.TryGetValue(edge,out var fixedPins);
+                if(stage)
+                {
+                    // Exact physically present endpoints only. Never a live connection or a
+                    // synthetic position. Amber reference survives electrical stage gating.
+                    v.Ring(a,.012f,Amber,g);v.Ring(b,.012f,Amber,g);
+                    v.Terminal(fixedPins.a.transform,Amber,g);v.Terminal(fixedPins.b.transform,Amber,g);
+                    v.Connect(fixedPins.a.transform,fixedPins.b.transform,Amber,g);
+                }
+                else {PendingEnd(v,edge.fromId,a,g);PendingEnd(v,edge.toId,b,g);}
                 v.Label(a+new Vector2(.08f,.065f),Clip(edge.fromId,24),White,g,.38f);
                 v.Label(b+new Vector2(-.08f,.065f),Clip(edge.toId,24),White,g,.38f);
                 var sa=SlotForAlias(edge.fromId);var sb=SlotForAlias(edge.toId);
-                string note=sa?sa.SlotId+" "+SlotState(sa):sb?sb.SlotId+" "+SlotState(sb):"Native terminal unavailable";
+                string note=stage?"AUTHORED / ELECTRICALLY DISABLED":sa?sa.SlotId+" "+SlotState(sa):sb?sb.SlotId+" "+SlotState(sb):"Native terminal unavailable";
                 v.Label(new Vector2(.5f,y-.045f),Clip(note,40),Amber,g,.63f);
                 names.Add(edge.fromId+" → "+edge.toId+" ("+note+")");
             }
-            return Wrap(v,"EXPECTED PAIRS / UNRESOLVED "+(index+1),
-                "Explicit native relationships with missing or unavailable endpoints. "+string.Join("; ",names),
-                "Dashed guidance only; no placeholder is electrically registered. Open slot pages for footprint state.");
+            return Wrap(v,"NATIVE STAGE / REFERENCE PAIRS "+(index+1),
+                "Exact authored stage endpoints where available; unresolved aliases remain pending. "+string.Join("; ",names),
+                "Amber reference only; disabled components are not enabled, wired or electrically verified.");
         }
-        private bool IsActiveOwnedPin(SparkTerminal p)=>p&&Own(p.transform)&&p.isActiveAndEnabled&&p.IsElectricalEnabled&&p.IsOwnerActive&&p.Owner&&Own(p.Owner.transform);
+        private bool IsActiveOwnedPin(SparkTerminal p)=>p&&Own(p.transform)&&p.isActiveAndEnabled&&p.IsOwnerActive&&
+            p.Owner&&Own(p.Owner.transform)&&(p.IsElectricalEnabled||
+                (layout.LevelDefinition.LevelNumber!=1&&SparkNativeBindingTopology.IsIsolatedSocket(p)));
 
         internal static bool DirectAcrossSupply(int positive,int negative,int anode,int cathode)
             =>positive>=0 && negative>=0 && anode>=0 && cathode>=0 &&
@@ -463,6 +525,8 @@ namespace ProjectSpark.UI.VisualTeaching
         private static void HighlightNode(SparkEngineeringVisualV6 v,Node n,Color c,int g)
         {
             if(n.inventoryOnly)return;
+            if(n.kind=="SOCKET"&&n.pins.Count==1)
+            {v.Terminal(n.pins[0].transform,c,g);return;}
             if(n.pins.Count==2 && (v.PrecisionBench||n.kind!="BLOCK"))
                 v.Footprint(n.target,n.pins[0].transform,n.pins[1].transform,c,g);
             else if(v.PrecisionBench&&n.pins.Count>0)
@@ -485,6 +549,8 @@ namespace ProjectSpark.UI.VisualTeaching
             foreach(var component in layout.GetComponentsInChildren<SparkElectricalComponent>(false))
             {
                 if(!component||!component.isActiveAndEnabled||!Own(component.transform))continue;
+                if(layout.LevelDefinition.LevelNumber!=1&&component is SparkResistor holder&&
+                    !holder.ElectricalEnabled&&!holder.TerminalA&&!holder.TerminalB)continue;
                 var n=new Node{target=component.transform,name=component.name,kind="BLOCK"};
                 if(component is SparkBattery battery){n.kind="DC";AddPin(n,battery.PositiveTerminal);AddPin(n,battery.NegativeTerminal);}
                 else if(component is SparkPowerSupply supply){n.kind="DC";n.setting=Setting(supply.OutputVoltage,"V");AddPin(n,supply.PositiveTerminal);AddPin(n,supply.NegativeTerminal);}
@@ -522,6 +588,11 @@ namespace ProjectSpark.UI.VisualTeaching
             foreach(var pin in layout.GetComponentsInChildren<SparkTerminal>(false).Concat(traces.SelectMany(t=>new[]{t.a,t.b})).Distinct())
             {
                 if(!IsActiveOwnedPin(pin)||byPin.ContainsKey(pin)||ambiguousPins.Contains(pin))continue;
+                if(layout.LevelDefinition.LevelNumber!=1&&SparkNativeBindingTopology.IsIsolatedSocket(pin))
+                {
+                    var socket=new Node{target=pin.transform,name=TerminalLabel(pin),kind="SOCKET"};
+                    AddPin(socket,pin);nodes.Add(socket);byPin[pin]=socket;continue;
+                }
                 var owner=pin.Owner&&Own(pin.Owner.transform)?pin.Owner.transform:pin.transform;
                 if(!owners.TryGetValue(owner,out var n))
                 {
@@ -664,7 +735,7 @@ namespace ProjectSpark.UI.VisualTeaching
                 if(page.edges.Count==0)break;
                 pages.Add(page);
             }
-            var remaining=nodes.Where(n=>!used.Contains(n)).ToArray();
+            var remaining=nodes.Where(n=>!used.Contains(n)&&(n.kind!="SOCKET"||bindingGraph==null)).ToArray();
             for(int i=0;i<remaining.Length;i+=NodePage)
             {
                 var p=new CircuitPage();p.nodes.AddRange(remaining.Skip(i).Take(NodePage));pages.Add(p);
@@ -696,7 +767,9 @@ namespace ProjectSpark.UI.VisualTeaching
             if(HasIntelligentCandidate)
             {
                 if(page==0)return Wrap(intelligentCandidate!=null?intelligentCandidate.Render():roleProposal.visual,"INTELLIGENT CIRCUIT • PROPOSED",
-                    intelligentCandidate!=null?intelligentCandidate.Summary:roleProposal.summary,
+                    intelligentCandidate!=null?intelligentCandidate.Summary+
+                        (referenceEvidence.StartsWith("REFERENCE WITHHELD:",StringComparison.Ordinal)?
+                         "\n"+referenceEvidence:""):roleProposal.summary,
                     "Candidate topology only · manual wiring and native electrical validation remain authoritative.");
                 page--;
             }
@@ -1003,6 +1076,11 @@ namespace ProjectSpark.UI.VisualTeaching
                 }
                 v.Label(P(0,.087f),n.liveSwitch?(n.liveSwitch.IsClosed?"SW CLOSED":"SW OPEN"):string.IsNullOrEmpty(n.setting)?n.kind:n.kind+" "+n.setting,c,g,.22f);
                 return;
+            }
+            if(n.kind=="SOCKET"&&n.pins.Count==1)
+            {
+                pins[n.pins[0]]=P(.105f,0);v.Ring(p,.022f,c,g);
+                L(P(.022f,0),P(.105f,0));return;
             }
             v.Box(p,new Vector2(.077f,.083f),c,g,2f);v.Label(p,n.kind,c,g,.15f);
             if(!string.IsNullOrEmpty(n.setting))v.Label(p+new Vector2(0,.105f),n.setting,Amber,g,.26f);

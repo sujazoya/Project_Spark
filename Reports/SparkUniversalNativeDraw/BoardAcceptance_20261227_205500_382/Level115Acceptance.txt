@@ -1,0 +1,146 @@
+THE SECURE ENCLAVE / SHX23-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W273 open and bench power isolated.
+PASS Serialized board contains 196 footprints, 272 route pairs, 22 layers and 92 native vias.
+PASS W273 connects the fictional U7 trust output to the independent U8 input.
+PASS Board art fits 10.13 × 7.24 on the 15.79 × 8.54 table.
+PASS The original footprints have visible placement markings.
+PASS Mismatched parts are rejected.
+PASS Wrong orientation cannot be secured.
+PASS Fit part is available.
+PASS Placement preview requires contact inspection before closing the contact.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads the board for checkpoint verification.
+PASS Resume is available.
+PASS Checkpoint restores the real assembly contact with power isolated.
+PASS Manager objective 1/6.
+PASS All original placements and four shield mounts complete.
+PASS Wrong-layer plating and wiring are blocked.
+PASS The first route needs its own plated span.
+PASS Native Wire tool connects the highlighted physical terminals.
+PASS All copper still requires the independent W273 connection.
+PASS W273 connects in the authoritative circuit.
+PASS Manager objective 2/6.
+PASS All continuity groups solve and unpowered commissioning is blocked.
+PASS Bench power is available.
+PASS Independent solved rails, held reset, clock and tamper continuity pass.
+PASS Manager objective 3/6.
+PASS A powered board alone cannot attest.
+PASS Load study fixture 1 and start boot.
+PASS Digest blocks authentication and objective advancement.
+Boot 1 · Digest · 0.00
+Image bytes do not match the signed manifest digest.
+PASS Load study fixture 2 and start boot.
+PASS Signature blocks authentication and objective advancement.
+Boot 2 · Signature · 0.00
+The image signature is not trusted by the pinned workshop root.
+PASS Load study fixture 3 and start boot.
+PASS Rollback blocks authentication and objective advancement.
+Boot 3 · Rollback · 1.00
+Publisher authenticated, but the version violates the rollback floor.
+PASS Return to the pinned-root version 3 study image.
+PASS Start the cold boot state machine.
+PASS Signature and version verification alone leave objective four pending.
+PASS Issue a fresh independently verified nonce.
+PASS Verify the current signed device quote.
+Signed nonce kf3MqkFl63… · boot 4
+Version 3 · policy 1 · mesh clear
+PASS Manager objective 4/6.
+PASS A consumed nonce cannot be replayed and the monotonic version advances.
+PASS Fault 1 invalidates cached boot evidence.
+PASS Start a diagnostic boot on the faulted hardware.
+PASS Fault 1 produces its own native voltage discontinuity.
+PASS Measured localization succeeds and hot rework is blocked.
+PASS Bench isolated for repair.
+PASS Wrong target cannot repair the Q1 feed.
+PASS Renew the selected Q1 secure-feed contact.
+PASS Restore diagnostic power after mechanical repair.
+PASS Start a new trusted-boot attempt.
+PASS Digest, pinned-root signature and rollback checks passed.
+Boot 6 · version 3 · policy 1
+SHA-256 uNoAs4ES66Do… · RSA signature verified
+PASS Issue a fresh independently verified nonce.
+PASS Verify the current signed device quote.
+Signed nonce K54muF+esm… · boot 6
+Version 3 · policy 1 · mesh clear
+PASS Repair 1 requires its own fresh authenticated boot and quote.
+PASS Fault 2 invalidates cached boot evidence.
+PASS Start a diagnostic boot on the faulted hardware.
+PASS Fault 2 produces its own native voltage discontinuity.
+PASS Measured localization succeeds and hot rework is blocked.
+PASS Bench isolated for repair.
+PASS Via repair requires inspection of the diagnosed span.
+PASS Wrong-layer repair is rejected.
+PASS The original flash via contact is restored on its own span.
+PASS Restore diagnostic power after mechanical repair.
+PASS Start a new trusted-boot attempt.
+PASS Digest, pinned-root signature and rollback checks passed.
+Boot 8 · version 3 · policy 1
+SHA-256 uNoAs4ES66Do… · RSA signature verified
+PASS Issue a fresh independently verified nonce.
+PASS Verify the current signed device quote.
+Signed nonce 08CXhLT6AS… · boot 8
+Version 3 · policy 1 · mesh clear
+PASS Repair 2 requires its own fresh authenticated boot and quote.
+PASS Fault 3 invalidates cached boot evidence.
+PASS The physical shield loop opens and rejects boot while diagnostics stay live.
+PASS Measured localization succeeds and hot rework is blocked.
+PASS Bench isolated for repair.
+PASS SH3 must be lifted and bench power remains blocked while it is removed.
+PASS Remounting the repaired seam retains the independent latch.
+PASS Restore diagnostic power after mechanical repair.
+PASS Real loop continuity permits explicit reset and a fresh boot.
+PASS Start a new trusted-boot attempt.
+PASS Digest, pinned-root signature and rollback checks passed.
+Boot 9 · version 3 · policy 1
+SHA-256 uNoAs4ES66Do… · RSA signature verified
+PASS Issue a fresh independently verified nonce.
+PASS Verify the current signed device quote.
+Signed nonce jvtsyS8fZh… · boot 9
+Version 3 · policy 1 · mesh clear
+PASS Repair 3 requires its own fresh authenticated boot and quote.
+PASS Manager objective 5/6.
+PASS Physical W273 open drops only the protected workload and preserves history.
+PASS Reconnection alone cannot clear the latch or reuse the old quote.
+PASS Start a new trusted-boot attempt.
+PASS Digest, pinned-root signature and rollback checks passed.
+Boot 10 · version 3 · policy 1
+SHA-256 uNoAs4ES66Do… · RSA signature verified
+PASS Issue a fresh independently verified nonce.
+PASS Verify the current signed device quote.
+Signed nonce T5HaYzqnJp… · boot 10
+Version 3 · policy 1 · mesh clear
+PASS The independent reset requires the newer boot and nonce-bound attestation.
+PASS Manager objective 6/6.
+PASS Live campaign authority grants 6/6 only after restored U8 authorization.
+PASS Layer view is available.
+PASS Layer 01 changes presentation while the native board remains solved.
+PASS Layer 02 changes presentation while the native board remains solved.
+PASS Layer 03 changes presentation while the native board remains solved.
+PASS Layer 04 changes presentation while the native board remains solved.
+PASS Layer 05 changes presentation while the native board remains solved.
+PASS Layer 06 changes presentation while the native board remains solved.
+PASS Layer 07 changes presentation while the native board remains solved.
+PASS Layer 08 changes presentation while the native board remains solved.
+PASS Layer 09 changes presentation while the native board remains solved.
+PASS Layer 10 changes presentation while the native board remains solved.
+PASS Layer 11 changes presentation while the native board remains solved.
+PASS Layer 12 changes presentation while the native board remains solved.
+PASS Layer 13 changes presentation while the native board remains solved.
+PASS Layer 14 changes presentation while the native board remains solved.
+PASS Layer 15 changes presentation while the native board remains solved.
+PASS Layer 16 changes presentation while the native board remains solved.
+PASS Layer 17 changes presentation while the native board remains solved.
+PASS Layer 18 changes presentation while the native board remains solved.
+PASS Layer 19 changes presentation while the native board remains solved.
+PASS Layer 20 changes presentation while the native board remains solved.
+PASS Layer 21 changes presentation while the native board remains solved.
+PASS Layer 22 changes presentation while the native board remains solved.
+PASS Angle view is available.
+PASS Inspection view displays the mounted original shield cans.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

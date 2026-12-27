@@ -1,0 +1,181 @@
+THE PACKET CITADEL / NFX25-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS Campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W305 open and bench power isolated.
+PASS Serialized board contains 220 footprints, 304 route pairs, 26 layers and 108 native vias.
+PASS W305 connects the fictional U35 network-ready output to independent U36.
+PASS Board art fits 10.13 × 7.05 on the 15.79 × 8.54 table.
+PASS The original footprints have visible placement markings.
+PASS Original P1 cage and lens are seated at the authored right-edge coordinates.
+PASS Original P2 cage and lens are seated at the authored right-edge coordinates.
+PASS Original P3 cage and lens are seated at the authored right-edge coordinates.
+PASS Original P4 cage and lens are seated at the authored right-edge coordinates.
+PASS Mismatched parts are rejected.
+PASS Wrong orientation cannot be secured.
+PASS Fit part is available.
+PASS Placement preview requires contact inspection before closing the contact.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads the board for checkpoint verification.
+PASS Resume is available.
+PASS Checkpoint restores the real assembly contact with power isolated.
+PASS Manager objective 1/6.
+PASS All original placements and BGA contacts complete.
+PASS Wrong-layer plating and wiring are blocked.
+PASS The first route needs its own plated span.
+PASS Native Wire tool connects the highlighted physical terminals.
+PASS All copper still requires the independent W305 connection.
+PASS W305 connects in the authoritative circuit.
+PASS Manager objective 2/6.
+PASS All continuity groups solve and unpowered commissioning is blocked.
+PASS Bench power is available.
+PASS Solved rails alone cannot qualify traffic or authorize a protected workload.
+PASS Train four native optical paths and measure their individual transmit and receive levels.
+PASS Manager objective 3/6.
+PASS Start a fresh independent PTP timestamp capture.
+PASS PTP locked from measured timestamp exchanges.
+PTP +0.06 µs offset · 4.68 µs path
+32 exchanges · late peak 0.22 µs
+PASS Start fresh priority, CRC and latency packet tests.
+512/512 accepted · 0 dropped · 0 CRC
+P95 5.28 µs · PTP +0.06 µs
+PASS Manager objective 4/6.
+PASS All four ports delivered 128 frames with no observed integrity errors.
+PASS Real queue service demonstrates class priority, bounded latency and independent four-timestamp lock.
+PASS Reload the trained layout for safe checkpoint verification.
+PASS Resume is available.
+PASS Manager objective 4/6.
+PASS Checkpoint restores wiring and history with expired link, PTP and packet evidence.
+PASS Enable the resumed bench.
+PASS Train all four original ports.
+PASS Start a fresh independent PTP timestamp capture.
+PASS PTP locked from measured timestamp exchanges.
+PTP +0.06 µs offset · 4.68 µs path
+32 exchanges · late peak 0.22 µs
+PASS Start fresh priority, CRC and latency packet tests.
+512/512 accepted · 0 dropped · 0 CRC
+P95 5.28 µs · PTP +0.06 µs
+PASS Fresh optical and timing evidence qualifies the restored board.
+PASS Fault 1 invalidates earlier evidence.
+PASS Measure the faulted optical training result.
+PASS Start a fresh independent PTP timestamp capture.
+PASS PTP locked from measured timestamp exchanges.
+PTP +0.06 µs offset · 4.68 µs path
+32 exchanges · late peak 0.22 µs
+PASS Start fresh priority, CRC and latency packet tests.
+256/512 accepted · 256 dropped · 0 CRC
+P95 5.26 µs · PTP +0.06 µs
+PASS Fault 1 can be localized from current measurements with hot service blocked.
+PASS Fault 1 has its own native and measured failure signature.
+PASS Isolate the real module rail before rework.
+PASS An unrelated part cannot repair this fault.
+PASS The measured component needs its matched spare.
+PASS Re-enable the repaired optical bench.
+PASS Train all four original ports.
+PASS Start a fresh independent PTP timestamp capture.
+PASS PTP locked from measured timestamp exchanges.
+PTP +0.06 µs offset · 4.68 µs path
+32 exchanges · late peak 0.22 µs
+PASS Start fresh priority, CRC and latency packet tests.
+512/512 accepted · 0 dropped · 0 CRC
+P95 5.27 µs · PTP +0.06 µs
+PASS Repair 1 passes fresh optical, timing and packet verification.
+PASS Fault 2 invalidates earlier evidence.
+PASS Measure the faulted optical training result.
+PASS Start a fresh independent PTP timestamp capture.
+PASS Y2 drift prevents disciplined lock.
+PTP +23.14 µs offset · 4.68 µs path
+32 exchanges · late peak 23.14 µs
+PASS Start fresh priority, CRC and latency packet tests.
+512/512 accepted · 0 dropped · 0 CRC
+P95 5.31 µs · PTP +23.14 µs
+PASS Fault 2 can be localized from current measurements with hot service blocked.
+PASS Fault 2 has its own native and measured failure signature.
+PASS Isolate the real module rail before rework.
+PASS An unrelated part cannot repair this fault.
+PASS The measured component needs its matched spare.
+PASS Re-enable the repaired optical bench.
+PASS Train all four original ports.
+PASS Start a fresh independent PTP timestamp capture.
+PASS PTP locked from measured timestamp exchanges.
+PTP +0.06 µs offset · 4.68 µs path
+32 exchanges · late peak 0.22 µs
+PASS Start fresh priority, CRC and latency packet tests.
+512/512 accepted · 0 dropped · 0 CRC
+P95 5.30 µs · PTP +0.06 µs
+PASS Repair 2 passes fresh optical, timing and packet verification.
+PASS Fault 3 invalidates earlier evidence.
+PASS Measure the faulted optical training result.
+PASS Start a fresh independent PTP timestamp capture.
+PASS PTP locked from measured timestamp exchanges.
+PTP +0.06 µs offset · 4.68 µs path
+32 exchanges · late peak 0.22 µs
+PASS Start fresh priority, CRC and latency packet tests.
+468/512 accepted · 11 dropped · 33 CRC
+P95 5.26 µs · PTP +0.06 µs
+PASS Fault 3 can be localized from current measurements with hot service blocked.
+PASS Fault 3 has its own native and measured failure signature.
+PASS Isolate the real module rail before rework.
+PASS P4 repair requires inspection of the diagnosed native span.
+PASS The incorrect entry layer is rejected.
+PASS Repair the original isolated P4 span.
+PASS Re-enable the repaired optical bench.
+PASS Train all four original ports.
+PASS Start a fresh independent PTP timestamp capture.
+PASS PTP locked from measured timestamp exchanges.
+PTP +0.06 µs offset · 4.68 µs path
+32 exchanges · late peak 0.22 µs
+PASS Start fresh priority, CRC and latency packet tests.
+512/512 accepted · 0 dropped · 0 CRC
+P95 5.30 µs · PTP +0.06 µs
+PASS Repair 3 passes fresh optical, timing and packet verification.
+PASS Manager objective 5/6.
+PASS Start an authorized protected traffic burst.
+PASS W305 stops the in-flight workload and retains real diagnostic and optical supplies.
+PASS Physical reconnection alone cannot restore a stale authorization.
+PASS Train all four original ports.
+PASS Start a fresh independent PTP timestamp capture.
+PASS PTP locked from measured timestamp exchanges.
+PTP +0.06 µs offset · 4.68 µs path
+32 exchanges · late peak 0.22 µs
+PASS Start fresh priority, CRC and latency packet tests.
+512/512 accepted · 0 dropped · 0 CRC
+P95 5.24 µs · PTP +0.06 µs
+PASS U36 reset requires the current independent link, PTP and packet evidence.
+PASS Manager objective 6/6.
+PASS The campaign reaches 6/6 only after the native interlock releases protected traffic.
+PASS The recovered U36 starts a new protected burst.
+PASS Layer view is available.
+PASS Layer 01 isolates its native overlay without changing the solved graph.
+PASS Layer 02 isolates its native overlay without changing the solved graph.
+PASS Layer 03 isolates its native overlay without changing the solved graph.
+PASS Layer 04 isolates its native overlay without changing the solved graph.
+PASS Layer 05 isolates its native overlay without changing the solved graph.
+PASS Layer 06 isolates its native overlay without changing the solved graph.
+PASS Layer 07 isolates its native overlay without changing the solved graph.
+PASS Layer 08 isolates its native overlay without changing the solved graph.
+PASS Layer 09 isolates its native overlay without changing the solved graph.
+PASS Layer 10 isolates its native overlay without changing the solved graph.
+PASS Layer 11 isolates its native overlay without changing the solved graph.
+PASS Layer 12 isolates its native overlay without changing the solved graph.
+PASS Layer 13 isolates its native overlay without changing the solved graph.
+PASS Layer 14 isolates its native overlay without changing the solved graph.
+PASS Layer 15 isolates its native overlay without changing the solved graph.
+PASS Layer 16 isolates its native overlay without changing the solved graph.
+PASS Layer 17 isolates its native overlay without changing the solved graph.
+PASS Layer 18 isolates its native overlay without changing the solved graph.
+PASS Layer 19 isolates its native overlay without changing the solved graph.
+PASS Layer 20 isolates its native overlay without changing the solved graph.
+PASS Layer 21 isolates its native overlay without changing the solved graph.
+PASS Layer 22 isolates its native overlay without changing the solved graph.
+PASS Layer 23 isolates its native overlay without changing the solved graph.
+PASS Layer 24 isolates its native overlay without changing the solved graph.
+PASS Layer 25 isolates its native overlay without changing the solved graph.
+PASS Layer 26 isolates its native overlay without changing the solved graph.
+PASS Angle view is available.
+PASS The angled inspection shows the four original SFP cages and lenses.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

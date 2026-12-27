@@ -1,0 +1,147 @@
+EXPANSION NEXUS / ENX13-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Campaign starts at 0/6 with the board empty and W133 open.
+PASS Serialized board has 264 route endpoints, eight layers and 38 native via barrels.
+PASS W133 maps to the intended U12 and U13 terminals.
+PASS Board art fits 10.13 × 7.13 on the 15.79 × 8.54 table.
+PASS The separate ECX-4 tray and all six card placements fit the same table.
+PASS Both boards show authored footprint guides and preserve unobstructed assembly selection.
+PASS Wrong component is rejected.
+PASS Wrong orientation and incomplete placement cannot be soldered.
+PASS Fit part is available.
+PASS Fit preview leaves the solder contact open.
+PASS BGA solder is blocked before alignment inspection.
+PASS Inspect BGA is available.
+PASS Solder is available.
+PASS Assembly controls close a real contact.
+PASS Reload Expansion Nexus for checkpoint verification.
+PASS Resume is available.
+PASS Resume restores the solder contact with power isolated and training cleared.
+PASS Manager objective 1/6.
+PASS Wrong-layer copper and via actions are blocked.
+PASS An open barrel blocks its required copper.
+PASS Native Wire tool connects the exact pair of highlighted pads.
+PASS An assembled 132-route network still requires W133.
+PASS W133 connected through the native circuit graph.
+PASS Manager objective 2/6.
+PASS All seven continuity domains conduct.
+PASS The parked ECX-4 has a physical target that opens the slot inspection view.
+PASS Detached ECX-4 cannot train or skip ground-first alignment.
+PASS Align card is available.
+PASS Card ground and presence engage before power and signal contacts.
+PASS Bench power is available.
+PASS Partially engaged presence cannot train. Hot mechanical actions are blocked.
+PASS Bench power is available.
+PASS Seat ECX-4 is available.
+PASS Mechanical seating closes the individual sideband, clock and lane contacts.
+PASS Enable the current-limited bench.
+PASS Clock and reset alone cannot enumerate or transfer.
+PASS Train link is available.
+PASS Manager objective 3/6.
+PASS Both polarities of four bidirectional lane pairs qualify at ×4 and 5.0 GT/s.
+PASS Resource assignment and traffic require protocol enumeration in order.
+PASS Read config is available.
+PASS Assign resources is available.
+PASS The resource window is assigned on the current link.
+PASS Run traffic is available.
+Run 1 · epoch 1 · 128 frames · 4096 B · 0 CRC errors
+PASS Manager objective 4/6.
+PASS The enumerated endpoint verifies 128 sequence-tagged frames and 4,096 bytes in both directions.
+PASS Fault trial is available.
+PASS Fault injection invalidates prior evidence and blocks unmeasured repairs.
+PASS Start a fresh link diagnostic.
+PASS C22 opens the native lane 2 TX path. ×2 fallback cannot pass ×4 enumeration.
+PASS Locate fault is available.
+PASS Measured diagnosis locates the exact part and blocks hot rework.
+PASS Bench power is available.
+PASS A wrong component target cannot repair the measured fault.
+PASS Apply rework is available.
+PASS Enable the current-limited bench.
+PASS Train link is available.
+PASS Read config is available.
+PASS Assign resources is available.
+PASS The resource window is assigned on the current link.
+PASS Run traffic is available.
+Run 2 · epoch 3 · 128 frames · 4096 B · 0 CRC errors
+PASS New clock, link, enumeration and clean data verify this repair.
+PASS Fault trial is available.
+PASS Fault injection invalidates prior evidence and blocks unmeasured repairs.
+PASS Start a fresh link diagnostic.
+PASS The missing negative REFCLK state holds reset and blocks Polling with the endpoint still powered.
+PASS Locate fault is available.
+PASS Measured diagnosis locates the exact part and blocks hot rework.
+PASS Bench power is available.
+PASS A wrong component target cannot repair the measured fault.
+PASS Apply rework is available.
+PASS Enable the current-limited bench.
+PASS Train link is available.
+PASS Read config is available.
+PASS Assign resources is available.
+PASS The resource window is assigned on the current link.
+PASS Run traffic is available.
+Run 3 · epoch 5 · 128 frames · 4096 B · 0 CRC errors
+PASS New clock, link, enumeration and clean data verify this repair.
+PASS Fault trial is available.
+PASS Fault injection invalidates prior evidence and blocks unmeasured repairs.
+PASS Start a fresh link diagnostic.
+PASS The intermittent slot fault permits initial training.
+PASS Read config is available.
+PASS Assign resources is available.
+PASS The resource window is assigned on the current link.
+PASS Run traffic is available.
+Run 4 · epoch 6 · 128 frames · 4096 B · 4 CRC errors
+PASS The native lane 3 contact opens under traffic and produces actual lane-specific CRC errors.
+PASS Locate fault is available.
+PASS Measured diagnosis locates the exact part and blocks hot rework.
+PASS Bench power is available.
+PASS The intermittent contact cannot be repaired without physical reseating.
+PASS Remove card is available.
+PASS Align card is available.
+PASS Seat ECX-4 is available.
+PASS Apply rework is available.
+PASS Enable the current-limited bench.
+PASS Train link is available.
+PASS Read config is available.
+PASS Assign resources is available.
+PASS The resource window is assigned on the current link.
+PASS Run traffic is available.
+Run 5 · epoch 7 · 128 frames · 4096 B · 0 CRC errors
+PASS New clock, link, enumeration and clean data verify this repair.
+PASS Manager objective 5/6.
+PASS Open W133 is available.
+PASS W133 physically opens and the independent U13 permit drops while REFCLK and ECX-4 remain powered.
+PASS Restore W133 is available.
+PASS Restoring the wire cannot reuse stale link, enumeration or traffic evidence.
+PASS Train link is available.
+PASS Read config is available.
+PASS Assign resources is available.
+PASS The resource window is assigned on the current link.
+PASS Run traffic is available.
+Run 6 · epoch 8 · 128 frames · 4096 B · 0 CRC errors
+PASS Fresh post-reconnect evidence alone retains the latched inhibition.
+PASS Reset safety is available.
+PASS Manager objective 6/6.
+PASS Fresh ×4 link, enumeration, traffic and an explicit U13 reset restore the physical workload permit.
+PASS Board overview is available.
+PASS The live four-lane timing plot renders.
+PASS Layer view is available.
+PASS Topology overlays isolate L01 during live diagnostics.
+PASS Next layer is available.
+PASS Topology overlays isolate L02 during live diagnostics.
+PASS Next layer is available.
+PASS Topology overlays isolate L03 during live diagnostics.
+PASS Next layer is available.
+PASS Topology overlays isolate L04 during live diagnostics.
+PASS Next layer is available.
+PASS Topology overlays isolate L05 during live diagnostics.
+PASS Next layer is available.
+PASS Topology overlays isolate L06 during live diagnostics.
+PASS Next layer is available.
+PASS Topology overlays isolate L07 during live diagnostics.
+PASS Next layer is available.
+PASS Topology overlays isolate L08 during live diagnostics.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

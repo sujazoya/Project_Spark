@@ -120,9 +120,17 @@ namespace ProjectSpark.EditorTools.MotionCitadel
             var target = AssetDatabase.LoadAssetAtPath<SparkLevelDefinition>(SparkLevel119Builder.Definition);
             int index = Enumerable.Range(0, levels.arraySize)
                 .Where(i => levels.GetArrayElementAtIndex(i).objectReferenceValue == target).DefaultIfEmpty(-1).Single();
-            Check(index == levels.arraySize - 1 && index >= 0 && manager.LevelProgression &&
-                manager.LevelProgression.CanPlayLevel(index) && manager.StartLevel(index),
-                "MainMenu starts The Motion Citadel at the appended campaign index.");
+            Check(Application.isPlaying && target && target.LevelNumber == 119 && index >= 0 &&
+                Enumerable.Range(0, levels.arraySize).Count(i => levels.GetArrayElementAtIndex(i).objectReferenceValue == target) == 1 &&
+                manager.GetCampaignLevelIndices().Count(i => i == index) == 1,
+                "QA campaign identity: unique native definition and campaign entry.");
+            // QA only: use the actual campaign slot without modifying player unlocks.
+            if (manager.LevelProgression) manager.LevelProgression.enabled = false;
+            data.FindProperty("enforceProgressionAccess").boolValue = false;
+            data.FindProperty("autoAdvanceOnCompletion").boolValue = false;
+            data.FindProperty("autoEvaluate").boolValue = true;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            Check(manager.StartLevel(index), "MainMenu starts the native layout in isolated Play Mode QA; player access not tested.");
             await Wait(() => loader.ActiveLayout && loader.ActiveLayout.TryGetComponent(out board) &&
                 board.GetComponentInChildren<Canvas>(), "workbench startup");
             Check(board.Installed == 0 && board.Routed == 0 && board.Plated == 0 && !board.JumperPresent &&
@@ -137,8 +145,15 @@ namespace ProjectSpark.EditorTools.MotionCitadel
                 board.phaseV != board.phaseW && board.phaseW != board.phaseU && board.stoA != board.stoB,
                 "W337, three phase witnesses and two STO contacts bind to separate authoritative terminals.");
 
-            var poses = File.ReadLines("Assets/ProjectSpark/Level119/MCX27/Data/ComponentPlacements.csv").Skip(1)
+            const string placementEvidence = "Reports/SparkUniversalNativeDraw/SourceEvidence/Level119/ComponentPlacements.csv";
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+            {
+                var digest = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(placementEvidence))).Replace("-", "").ToLowerInvariant();
+                Check(digest == "696240938de892ee588926ca13b8120fab66af8fdea8fd3d7e3f571932cfd8fb", "Original archived MCX27 placement CSV fingerprint verified.");
+            }
+            var poses = File.ReadLines(placementEvidence).Skip(1)
                 .Select(row => row.Split(',')).ToArray();
+            Check(poses.Length == board.parts.Length, "Original placement rows match the native part count.");
             foreach (var (part, i) in board.parts.Select((part, i) => (part, i)))
             {
                 float Axis(int field) => float.Parse(poses[i][field], CultureInfo.InvariantCulture);

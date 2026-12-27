@@ -15,14 +15,14 @@ MonoBehaviour:
   levelNumber: 14
   layoutName: Level_14_Layout
   layoutPrefab: {fileID: 2293502149512616694, guid: 922724e2c124c9f47b4b6d2e908cb9d3, type: 3}
-  authoringEvidence: Reports/SuperAI_v21/Drafts/Level_014_Resistor_Replacement_v212.json
+  authoringEvidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset
   steps:
   - id: isolate-supply
     action: 17
     fromId: 
     toId: 
     targetId: PowerSupply_01
-    evidence: Reports/SuperAI_v21/Drafts/Level_014_Resistor_Replacement_v212.json#replacement.supplyId
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset#replacement.supplyId
     dependsOn: 
     levelNumber: 14
     layoutRevision: 81FE7BA1C0B9567A48EB9AB46350FC6CDDCA640F5236AD0ECDAD24B6008F7309
@@ -40,7 +40,7 @@ MonoBehaviour:
     fromId: 
     toId: 
     targetId: Register_Slot_2
-    evidence: Reports/SuperAI_v21/Drafts/Level_014_Resistor_Replacement_v212.json#replacement
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset#replacement
     dependsOn: isolate-supply
     levelNumber: 14
     layoutRevision: 81FE7BA1C0B9567A48EB9AB46350FC6CDDCA640F5236AD0ECDAD24B6008F7309
@@ -58,7 +58,7 @@ MonoBehaviour:
     fromId: Battery_positive
     toId: SwitchInput
     targetId: 
-    evidence: 'Reports/SuperAI_v21/Drafts/Level_014_Resistor_Replacement_v212.json#wires[0]'
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset#wires[0]'
     dependsOn: install-resistor
     levelNumber: 14
     layoutRevision: 81FE7BA1C0B9567A48EB9AB46350FC6CDDCA640F5236AD0ECDAD24B6008F7309
@@ -76,7 +76,7 @@ MonoBehaviour:
     fromId: SwitchOutput
     toId: R_LIMIT_Input
     targetId: 
-    evidence: 'Reports/SuperAI_v21/Drafts/Level_014_Resistor_Replacement_v212.json#wires[1]'
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset#wires[1]'
     dependsOn: wire-001
     levelNumber: 14
     layoutRevision: 81FE7BA1C0B9567A48EB9AB46350FC6CDDCA640F5236AD0ECDAD24B6008F7309
@@ -94,7 +94,7 @@ MonoBehaviour:
     fromId: R_LIMIT_Output
     toId: LED_Anode
     targetId: 
-    evidence: 'Reports/SuperAI_v21/Drafts/Level_014_Resistor_Replacement_v212.json#wires[2]'
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset#wires[2]'
     dependsOn: wire-002
     levelNumber: 14
     layoutRevision: 81FE7BA1C0B9567A48EB9AB46350FC6CDDCA640F5236AD0ECDAD24B6008F7309
@@ -112,7 +112,7 @@ MonoBehaviour:
     fromId: LED_Cathode
     toId: Battery_negative
     targetId: 
-    evidence: 'Reports/SuperAI_v21/Drafts/Level_014_Resistor_Replacement_v212.json#wires[3]'
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset#wires[3]'
     dependsOn: wire-003
     levelNumber: 14
     layoutRevision: 81FE7BA1C0B9567A48EB9AB46350FC6CDDCA640F5236AD0ECDAD24B6008F7309
@@ -130,7 +130,7 @@ MonoBehaviour:
     fromId: SwitchOutput
     toId: Resistor_470_Input
     targetId: 
-    evidence: 'Reports/SuperAI_v21/Drafts/Level_014_Resistor_Replacement_v212.json#wires[4]'
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset#wires[4]'
     dependsOn: wire-004
     levelNumber: 14
     layoutRevision: 81FE7BA1C0B9567A48EB9AB46350FC6CDDCA640F5236AD0ECDAD24B6008F7309
@@ -148,7 +148,7 @@ MonoBehaviour:
     fromId: Resistor_470_Output
     toId: Battery_negative
     targetId: 
-    evidence: 'Reports/SuperAI_v21/Drafts/Level_014_Resistor_Replacement_v212.json#wires[5]'
+    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset#wires[5]'
     dependsOn: wire-005
     levelNumber: 14
     layoutRevision: 81FE7BA1C0B9567A48EB9AB46350FC6CDDCA640F5236AD0ECDAD24B6008F7309
@@ -166,7 +166,7 @@ MonoBehaviour:
     fromId: 
     toId: 
     targetId: Power_Switch
-    evidence: Reports/SuperAI_v21/Drafts/Level_014_Resistor_Replacement_v212.json#replacement.switchId
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset#replacement.switchId
     dependsOn: wire-006
     levelNumber: 14
     layoutRevision: 81FE7BA1C0B9567A48EB9AB46350FC6CDDCA640F5236AD0ECDAD24B6008F7309
@@ -184,7 +184,7 @@ MonoBehaviour:
     fromId: 
     toId: 
     targetId: PowerSupply_01
-    evidence: Reports/SuperAI_v21/Drafts/Level_014_Resistor_Replacement_v212.json#replacement.supplyId
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_14_Layout/Level_14.asset#replacement.supplyId
     dependsOn: close-switch
     levelNumber: 14
     layoutRevision: 81FE7BA1C0B9567A48EB9AB46350FC6CDDCA640F5236AD0ECDAD24B6008F7309
@@ -215,4 +215,4 @@ MonoBehaviour:
     retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
     failureDiagnostics: Report the action ID and native rejection or readback.
     blockedReason: 
-  generatedDigest: 79BFFE9FF6CB057BAC660C2EF3B695F8A9A8F7D238197FC502E27A386DF9CA0A
+  generatedDigest: 7D7DB7F7A10C27F71FDE8C7FA44BE9091848CC69A9D51D04B53F994913BCC787

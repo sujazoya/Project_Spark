@@ -15,14 +15,18 @@ namespace ProjectSpark.SparkV5.Pro
 
         private string StartIsolatedBoard(SparkNativeWiringPlan plan, LevelGamePlayManager manager, SparkAILevelContext level)
         {
-            if (!plan.MatchesReviewedLayout(level.Definition, manager.LayoutLoader.ActiveSourcePrefab, out string reason))
-                return Message(reason);
+            if(plan)
+            {
+                if (!plan.MatchesReviewedLayout(level.Definition, manager.LayoutLoader.ActiveSourcePrefab, out string reason))
+                    return Message(reason);
 #if UNITY_EDITOR
-            if (!plan.ValidateStoredAuthoredRevision(out reason)) return Message(reason);
+                if (!plan.ValidateStoredAuthoredRevision(out reason)) return Message(reason);
 #endif
+            }
+            else if(!NoCompetingReview(level,out string conflict))return Message(conflict);
             var board = level.Layout.GetComponentInChildren<SparkLevel100Process>();
             var port = GetComponent<SparkAINativeSignalWirePort>();
-            bool commission = plan.NativeBoardProcedure == SparkNativeWiringPlan.BoardProcedure.DigitalNexusCommissioning;
+            bool commission = !plan || plan.NativeBoardProcedure == SparkNativeWiringPlan.BoardProcedure.DigitalNexusCommissioning;
             if (!board || board.layout != level.Layout || !board.CanRunIsolatedConstruction ||
                 !performer || performer.IsPerforming || !port || !port.IsConfigured || port.HasBoardRoute ||
                 SignalWireBuilder.AnyWireDrawing)
@@ -42,7 +46,7 @@ namespace ProjectSpark.SparkV5.Pro
             WiringOperationRevision++;
             SetPhase(ExecutionPhase.Running);
             activeRoutine = StartCoroutine(GuardV12Routine(RunIsolatedBoard(board, manager, port, commission)));
-            return Message("AUTO started the reviewed Digital Nexus procedure. Fit, solder and vias use native panel controls. The original hand routes copper and W093." +
+            return Message("AUTO started the native Digital Nexus procedure. Fit, solder and vias use native panel controls. The original hand routes copper and W093." +
                 (commission ? " The plan includes powered native commissioning and fault trials." : " The bench will remain isolated."));
         }
 

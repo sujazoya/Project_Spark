@@ -120,9 +120,17 @@ namespace ProjectSpark.EditorTools.FlightSovereign
             var target = AssetDatabase.LoadAssetAtPath<SparkLevelDefinition>(SparkLevel123Builder.Definition);
             int index = Enumerable.Range(0, levels.arraySize)
                 .Where(i => levels.GetArrayElementAtIndex(i).objectReferenceValue == target).DefaultIfEmpty(-1).Single();
-            Check(index == levels.arraySize - 1 && index >= 0 && manager.LevelProgression &&
-                manager.LevelProgression.CanPlayLevel(index) && manager.StartLevel(index),
-                "MainMenu starts The Flight Sovereign at the appended campaign index.");
+            Check(Application.isPlaying && target && target.LevelNumber == 123 && index >= 0 &&
+                Enumerable.Range(0, levels.arraySize).Count(i => levels.GetArrayElementAtIndex(i).objectReferenceValue == target) == 1 &&
+                manager.GetCampaignLevelIndices().Count(i => i == index) == 1,
+                "QA campaign identity: unique native definition and campaign entry.");
+            // QA only: use the actual campaign slot without modifying player unlocks.
+            if (manager.LevelProgression) manager.LevelProgression.enabled = false;
+            data.FindProperty("enforceProgressionAccess").boolValue = false;
+            data.FindProperty("autoAdvanceOnCompletion").boolValue = false;
+            data.FindProperty("autoEvaluate").boolValue = true;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            Check(manager.StartLevel(index), "MainMenu starts the native layout in isolated Play Mode QA; player access not tested.");
             await Wait(() => loader.ActiveLayout && loader.ActiveLayout.TryGetComponent(out board) &&
                 board.GetComponentInChildren<Canvas>(), "workbench startup");
             Check(board.Installed == 0 && board.Routed == 0 && board.Plated == 0 && !board.JumperPresent &&

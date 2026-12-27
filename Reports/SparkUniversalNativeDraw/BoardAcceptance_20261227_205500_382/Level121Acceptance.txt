@@ -1,0 +1,109 @@
+THE PERCEPTION NEXUS / PNX29-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS MainMenu campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W369 open and the protected output inhibited.
+PASS 280 footprints, 368 distinct native route pairs, 140 barrels and 34 layers exist in the loaded prefab.
+PASS W369, four camera returns, LiDAR and IMU use separate native terminals.
+PASS All original placements align and the board fits 10.13 × 7.50 on 15.79 × 8.54.
+PASS All four heat sinks align at their original source positions.
+PASS The visible board label matches PNX-29.
+PASS The assembled reference remains inactive and cannot award placement evidence.
+PASS Mismatched packages are rejected.
+PASS Wrong orientation and unseated parts cannot be secured.
+PASS Fit part is available.
+PASS Precision contacts require inspection before soldering.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads a partially assembled board.
+PASS Resume is available.
+PASS The checkpoint restores the actual assembly contact with bench power isolated.
+PASS Manager objective 1/6.
+PASS Wrong-layer plating and wiring are rejected.
+PASS All 34 inspection layers display the original matching reference.
+PASS A route requiring a barrel remains blocked until plated.
+PASS Native Wire tool connects the selected copper pair.
+PASS Completed copper cannot bridge or replace the independent W369 edge.
+PASS Initial W369 edge is inserted in the native graph.
+PASS Manager objective 2/6.
+PASS All eleven circuit domains solve. Unpowered calibration is rejected.
+PASS Powered rails do not bypass PPS measurement or calibration.
+PASS Clock contact measurement · PPS 5.000 V · trim 5.000 V · 121.7 µs.
+PASS Native sensor calibration · cameras 4/4 · LiDAR bias 5.000 V · idle 4.999 V · pulse 4.991 V · IMU 5.000 V.
+PASS Manager objective 3/6.
+PASS An out-of-window sample, duplicate sequence and corrupt CRC are each rejected.
+PASS Seeded 64-set replay started.
+PASS Manager objective 4/6.
+PASS Measured stereo, LiDAR and IMU fusion meets freshness, obstacle, tracking and confidence limits. Peak range/pose error 3.2 mm · skew 122 µs
+Confidence 93% min · 64/64 decisions
+PASS Campaign reloads the commissioned board to check stale evidence.
+PASS Resume is available.
+PASS Manager objective 4/6.
+PASS Checkpoint retains copper and milestones and expires protected authorization.
+PASS Bench re-enabled.
+PASS Clock contact measurement · PPS 5.000 V · trim 5.000 V · 121.7 µs.
+PASS Native sensor calibration · cameras 4/4 · LiDAR bias 5.000 V · idle 4.999 V · pulse 4.991 V · IMU 5.000 V.
+PASS Invalid inputs are rejected with the new calibration.
+PASS Seeded 64-set replay started.
+PASS Fault diagnosis requires new observed evidence.
+PASS Seeded 64-set replay started.
+PASS Fault 1 produces a distinct measured signature. V027 · 24 missing Camera B frames; Camera A stayed live.
+PASS Camera B intermittency invalidates stereo while Camera A and the other sensors stay live.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Camera B repair requires inspection of the correct training via entry layer.
+PASS Repair site has its own board collider.
+PASS A seated repair must earn fresh operating evidence.
+PASS Bench re-enabled.
+PASS Clock contact measurement · PPS 5.000 V · trim 5.000 V · 121.7 µs.
+PASS Native sensor calibration · cameras 4/4 · LiDAR bias 5.000 V · idle 4.999 V · pulse 4.991 V · IMU 5.000 V.
+PASS Invalid inputs are rejected with the new calibration.
+PASS Seeded 64-set replay started.
+PASS Repair 1 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS PPS trim fault crosses the timing limit with the reference still powered.
+PASS Seeded 64-set replay started.
+PASS Fault 2 produces a distinct measured signature. U4 trim 0.00 V · 828 µs peak skew · 64 rejected.
+PASS Clock drift rejects all stale pairings while range acquisition stays live.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS A seated repair must earn fresh operating evidence.
+PASS Bench re-enabled.
+PASS Clock contact measurement · PPS 5.000 V · trim 5.000 V · 121.7 µs.
+PASS Native sensor calibration · cameras 4/4 · LiDAR bias 5.000 V · idle 4.999 V · pulse 4.991 V · IMU 5.000 V.
+PASS Invalid inputs are rejected with the new calibration.
+PASS Seeded 64-set replay started.
+PASS Repair 2 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Seeded 64-set replay started.
+PASS Fault 3 produces a distinct measured signature. LiDAR pulse rail 3.75 V · 1.11 V load sag · 64 range drops.
+PASS The native solver measures load-step sag at the LiDAR filter while main rails and timestamps stay healthy.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS A seated repair must earn fresh operating evidence.
+PASS Bench re-enabled.
+PASS Clock contact measurement · PPS 5.000 V · trim 5.000 V · 121.7 µs.
+PASS Native sensor calibration · cameras 4/4 · LiDAR bias 5.000 V · idle 4.999 V · pulse 4.991 V · IMU 5.000 V.
+PASS Invalid inputs are rejected with the new calibration.
+PASS Seeded 64-set replay started.
+PASS Repair 3 earns credit only after new measurement and replay.
+PASS Manager objective 5/6.
+PASS A solved U6 permit starts protected perception.
+PASS The native circuit opens W369 during active protected acquisition.
+PASS W369 inhibited 58 pending sets while independent diagnostics and sensors stayed powered.
+PASS Reconnection alone cannot bypass U6 or restore stale evidence.
+PASS Clock contact measurement · PPS 5.000 V · trim 5.000 V · 121.7 µs.
+PASS Native sensor calibration · cameras 4/4 · LiDAR bias 5.000 V · idle 4.999 V · pulse 4.991 V · IMU 5.000 V.
+PASS Invalid inputs are rejected with the new calibration.
+PASS Seeded 64-set replay started.
+PASS Explicit U6 reset releases the freshly qualified protected output.
+PASS Manager objective 6/6.
+PASS Campaign manager completed 6/6 after 64/64 new protected sensor sets.
+PASS Sensor map is available.
+PASS Angle view is available.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

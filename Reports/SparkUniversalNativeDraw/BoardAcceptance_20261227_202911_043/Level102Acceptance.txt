@@ -1,0 +1,96 @@
+SIGNAL PHANTOM / HSX10-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign and native Wire tool resolve.
+PASS MainMenu loads Signal Phantom.
+PASS Campaign starts at 0/6 with the board empty and W109 open.
+PASS Serialized board has 216 route endpoints, six layers and 28 native via barrels.
+PASS W109 maps to the intended U9 and U11 terminals.
+PASS Board art fits 10.13 × 7.09 on the 15.79 × 8.54 table.
+PASS Wrong component is rejected.
+PASS Wrong orientation and incomplete placement cannot be soldered.
+PASS Fit part is available.
+PASS Fit preview leaves the solder contact open.
+PASS Solder is available.
+PASS Assembly controls close a real contact.
+PASS Reload Signal Phantom for checkpoint verification.
+PASS Resume is available.
+PASS Resume restores the solder contact with power isolated and calibration cleared.
+PASS Manager objective 1/6.
+PASS Wrong-layer copper and via actions are blocked.
+PASS An open barrel blocks its required copper.
+PASS Native Wire tool connects the exact pair of highlighted pads.
+PASS An assembled 108-route network still requires W109.
+PASS W109 connected through the native circuit graph.
+PASS Manager objective 2/6.
+PASS All six training continuity branches conduct.
+PASS Unpowered checks cannot create a capture.
+PASS Enable the isolated protected bench.
+PASS Bench startup waits for both gates and starts uncalibrated.
+PASS Calibration is required before either lane trains.
+PASS Calibrate probes and train both native lanes.
+PASS Manager objective 3/6.
+PASS Both differential receivers follow the verified transmit polarity.
+PASS Acquire fresh TDR, eye and finite PRBS capture.
+Capture 1 · training epoch 1 · modeled 1.0 Gb/s
+PASS Manager objective 4/6.
+PASS Both lanes pass a finite 4096-bit interval with 100 Ω TDR terminations.
+PASS Fault invalidates the previous qualification.
+PASS Acquire fresh TDR, eye and finite PRBS capture.
+Capture 2 · training epoch 1 · modeled 1.0 Gb/s
+PASS A new failing capture leaves the controller and lane training online.
+PASS F1 affects the native R1 load and Lane A TDR alone reports 150 Ω.
+PASS Only the diagnosed target can be repaired after power isolation.
+PASS Enable the isolated protected bench.
+PASS Bench startup waits for both gates and starts uncalibrated.
+PASS Calibrate probes and train both native lanes.
+PASS Acquire fresh TDR, eye and finite PRBS capture.
+Capture 3 · training epoch 2 · modeled 1.0 Gb/s
+PASS A later calibrated training epoch and full capture certify the repair.
+PASS Fault invalidates the previous qualification.
+PASS Acquire fresh TDR, eye and finite PRBS capture.
+Capture 4 · training epoch 2 · modeled 1.0 Gb/s
+PASS A new failing capture leaves the controller and lane training online.
+PASS F2 compresses the modeled parallel spacing and raises measured coupling.
+PASS Trace spacing cannot be repaired live.
+PASS Acquire fresh TDR, eye and finite PRBS capture.
+Capture 5 · training epoch 2 · modeled 1.0 Gb/s
+PASS Pausing the aggressor isolates coupling without awarding a qualification.
+PASS Only the diagnosed target can be repaired after power isolation.
+PASS Enable the isolated protected bench.
+PASS Bench startup waits for both gates and starts uncalibrated.
+PASS Calibrate probes and train both native lanes.
+PASS Acquire fresh TDR, eye and finite PRBS capture.
+Capture 6 · training epoch 3 · modeled 1.0 Gb/s
+PASS A later calibrated training epoch and full capture certify the repair.
+PASS Fault invalidates the previous qualification.
+PASS Acquire fresh TDR, eye and finite PRBS capture.
+Capture 7 · training epoch 3 · modeled 1.0 Gb/s
+PASS A new failing capture leaves the controller and lane training online.
+PASS F3 produces a Lane B stub reflection while V19 still conducts.
+PASS Only the diagnosed target can be repaired after power isolation.
+PASS Enable the isolated protected bench.
+PASS Bench startup waits for both gates and starts uncalibrated.
+PASS Calibrate probes and train both native lanes.
+PASS Acquire fresh TDR, eye and finite PRBS capture.
+Capture 8 · training epoch 4 · modeled 1.0 Gb/s
+PASS A later calibrated training epoch and full capture certify the repair.
+PASS Manager objective 5/6.
+PASS Open W109 is available.
+PASS W109 opening breaks the actual health connection without depowering U11 or the lanes.
+PASS Restore W109 is available.
+PASS Reconnection and fresh edges alone keep the permit inhibited.
+PASS Acquire fresh TDR, eye and finite PRBS capture.
+Capture 9 · training epoch 4 · modeled 1.0 Gb/s
+PASS A new capture without explicit reset cannot clear the latch.
+PASS Reset safety is available.
+PASS U11 reset requires retraining and invalidates any old capture.
+PASS Calibrate probes and train both native lanes.
+PASS A fresh training epoch alone cannot enable the output.
+PASS Acquire fresh TDR, eye and finite PRBS capture.
+Capture 10 · training epoch 5 · modeled 1.0 Gb/s
+PASS Manager objective 6/6.
+PASS The fresh two-lane capture and restored hardware permit certify all six objectives.
+PASS TDR / Eye is available.
+PASS The eye plot has an active Canvas renderer.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

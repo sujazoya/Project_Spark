@@ -1,0 +1,59 @@
+PHOENIX PROTOCOL / PFX15-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign and native Wire tool resolve.
+PASS MainMenu loads Phoenix Protocol.
+PASS Playable board starts empty with W149 disconnected.
+PASS Firmware status indicators and native receiver scope resolve.
+PASS PFX-15 is 10.13 × 7.51 on the 15.79 × 8.54 tabletop.
+PASS Wrong component is rejected.
+PASS Fit part is available.
+PASS Solder is available.
+PASS Normal UI installs a real solder contact.
+PASS Restart Phoenix Protocol for checkpoint test.
+PASS Resume is available.
+PASS Resume reconstructs native contact and keeps power isolated.
+PASS Manager objective 1/6.
+PASS Copper cannot bypass its unplated via.
+PASS Native Wire gesture reaches both highlighted pads.
+PASS 148 routes and 46 vias require the actual W149 edge.
+PASS Manager objective 2/6.
+PASS U6 responds with corrupted data; the programmer rejects unverified recovery.
+PASS Verified U7 authorizes a primary-only rewrite.
+PASS Primary digest verifies and U6 protection restored.
+PASS Start fresh POST.
+PASS Manager objective 3/6.
+PASS Begin an authorized primary update.
+PASS Power interruption leaves a partial U6 image and intact protected U7.
+PASS A partial image cannot boot.
+PASS Verified U7 authorizes a primary-only rewrite.
+PASS Primary digest verifies and U6 protection restored.
+PASS Start fresh POST.
+PASS Manager objective 4/6.
+PASS F1 removes actual modeled U6 chip-select voltage.
+PASS Live repair of F1 is blocked.
+PASS Wrong U7 footprint cannot clear U6.
+PASS Correct U6 contact rework restores the solved SPI witness.
+PASS Start fresh POST.
+PASS Fresh POST verifies repaired F1.
+PASS F2 preserves SPI response while invalidating image integrity.
+PASS Verified U7 authorizes a primary-only rewrite.
+PASS Primary digest verifies and U6 protection restored.
+PASS Start fresh POST.
+PASS Authenticated U6 rewrite and POST verify F2.
+PASS F3 produces no valid recovery request transition.
+PASS Pull-up rework restores real high-low-high input readings.
+PASS Start fresh POST.
+PASS Manager objective 5/6.
+PASS All three evidence-led repairs verified.
+PASS Open W149 is available.
+PASS Open W149 isolates only the protected load and rejects reset.
+PASS Restore W149 is available.
+PASS Jumper reconnection alone leaves safety latched.
+PASS Fresh U6 readback acquired.
+PASS Start fresh POST.
+PASS Both current bank checks and POST are required before the explicit reset.
+PASS Manager objective 6/6.
+PASS Native permissive and campaign completion agree.
+PASS Bench model loads stay intact through the whole exercise.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

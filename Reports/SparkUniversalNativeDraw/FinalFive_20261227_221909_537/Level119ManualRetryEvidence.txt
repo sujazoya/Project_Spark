@@ -1,0 +1,155 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS D:\Digonostics\SPARK_Native_Board_119_129_QA_Closure\board_two_closure> powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Run-BoardAcceptance.ps1 -ProjectRoot "D:\Project_Spark_Master_Project\Project_Spark" -Run -ConfirmCleanEditor
+Remaining verified test fingerprints: 2/2. Report: D:\Project_Spark_Master_Project\Project_Spark\Reports\SparkUniversalNativeDraw\BoardAcceptance_20261227_214936_077
+Level 119 native acceptance running...
+WARNING: Level 119 did not complete. See native report.
+Level 129 native acceptance running...
+Level 129 : PASS_NATIVE_WORKSHOP_GAMEPLAY_NOT_WIRE
+PS D:\Digonostics\SPARK_Native_Board_119_129_QA_Closure\board_two_closure> Get-ChildItem "D:\Project_Spark_Master_Project\Project_Spark\Reports\SparkUniversalNativeDraw" -Recurse -Filter "Level119Acceptance.txt" |
+>> Sort-Object LastWriteTime -Descending |
+>> Select-Object -First 1 |
+>> Get-Content
+THE MOTION CITADEL / MCX27-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS MainMenu campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W337 open and PWM inhibited.
+PASS 248 footprints, 336 distinct native route pairs, 124 barrels and 30 layers exist in the loaded prefab.
+PASS W337, three phase witnesses and two STO contacts bind to separate authoritative terminals.
+PASS Original archived MCX27 placement CSV fingerprint verified.
+PASS Original placement rows match the native part count.
+PASS All original placements align and the board fits 10.13 Ã— 7.29 on 15.79 Ã— 8.54.
+PASS Both source heat sinks align in board coordinates (-0.196 m and -0.130 m).
+PASS The assembled reference remains inactive and cannot award placement evidence.
+PASS Mismatched packages are rejected.
+PASS Wrong orientation and unseated parts cannot be secured.
+PASS Fit part is available.
+PASS Precision contacts require inspection before soldering.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads a partially assembled board.
+PASS Resume is available.
+PASS The checkpoint restores the actual assembly contact with bench power isolated.
+PASS Manager objective 1/6.
+PASS Wrong-layer plating and wiring are rejected.
+PASS All 30 inspection layers display the original matching reference.
+FAIL System.IO.IOException: Sharing violation on path D:\Project_Spark_Master_Project\Project_Spark\Logs\Level119Acceptance.txt
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) [0x0019e] in <41d29b352f6a475ab1bf7c6628b82790>:0
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.IO.FileOptions options) [0x00000] in <41d29b352f6a475ab1bf7c6628b82790>:0
+  at (wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,int,System.IO.FileOptions)
+  at System.IO.StreamWriter..ctor (System.String path, System.Boolean append, System.Text.Encoding encoding, System.Int32 bufferSize) [0x00055] in <41d29b352f6a475ab1bf7c6628b82790>:0
+  at System.IO.StreamWriter..ctor (System.String path, System.Boolean append) [0x00008] in <41d29b352f6a475ab1bf7c6628b82790>:0
+  at (wrapper remoting-invoke-with-check) System.IO.StreamWriter..ctor(string,bool)
+  at System.IO.File.AppendAllText (System.String path, System.String contents) [0x00026] in <41d29b352f6a475ab1bf7c6628b82790>:0
+  at ProjectSpark.EditorTools.MotionCitadel.Level119Acceptance.Log (System.String label) [0x00000] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_119_Layout\MCX27\Unity\Editor\SparkLevel119Acceptance.cs:399
+  at ProjectSpark.EditorTools.MotionCitadel.Level119Acceptance.Check (System.Boolean success, System.String label) [0x0000a] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_119_Layout\MCX27\Unity\Editor\SparkLevel119Acceptance.cs:396
+  at ProjectSpark.EditorTools.MotionCitadel.Level119Acceptance.Run () [0x00f2a] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_119_Layout\MCX27\Unity\Editor\SparkLevel119Acceptance.cs:227
+  at ProjectSpark.EditorTools.MotionCitadel.Level119Acceptance.Play (UnityEditor.PlayModeStateChange state) [0x00156] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_119_Layout\MCX27\Unity\Editor\SparkLevel119Acceptance.cs:96
+Returned to Edit Mode.
+PS D:\Digonostics\SPARK_Native_Board_119_129_QA_Closure\board_two_closure> Get-Content "D:\Project_Spark_Master_Project\Project_Spark\Logs\Level119Acceptance.txt" -Encoding UTF8
+THE MOTION CITADEL / MCX27-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS MainMenu campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W337 open and PWM inhibited.
+PASS 248 footprints, 336 distinct native route pairs, 124 barrels and 30 layers exist in the loaded prefab.
+PASS W337, three phase witnesses and two STO contacts bind to separate authoritative terminals.
+PASS Original archived MCX27 placement CSV fingerprint verified.
+PASS Original placement rows match the native part count.
+PASS All original placements align and the board fits 10.13 × 7.29 on 15.79 × 8.54.
+PASS Both source heat sinks align in board coordinates (-0.196 m and -0.130 m).
+PASS The assembled reference remains inactive and cannot award placement evidence.
+PASS Mismatched packages are rejected.
+PASS Wrong orientation and unseated parts cannot be secured.
+PASS Fit part is available.
+PASS Precision contacts require inspection before soldering.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads a partially assembled board.
+PASS Resume is available.
+PASS The checkpoint restores the actual assembly contact with bench power isolated.
+PASS Manager objective 1/6.
+PASS Wrong-layer plating and wiring are rejected.
+PASS All 30 inspection layers display the original matching reference.
+PASS A route requiring a barrel remains blocked until plated.
+PASS Native Wire tool connects the selected copper pair.
+PASS Completed copper cannot bridge or replace the independent W337 edge.
+PASS Initial W337 edge is inserted in the native graph.
+PASS Manager objective 2/6.
+PASS All 15 domain returns solve and unpowered commissioning is rejected.
+PASS Bench rails solve; precharge and STO verification cannot be bypassed.
+PASS Each STO channel independently drops and restores before encoder alignment.
+PASS Manager objective 3/6.
+PASS Loop tuning is available.
+PASS Bounded service profile started.
+PASS Manager objective 4/6.
+PASS Healthy speed, phase balance, braking and current limits qualify. Cruise 487 rpm · 0.14 N·m · peak 3.40 A
+Link 12.26 V · regen 1.78 J · brake 1.68 J
+PASS Campaign reloads the commissioned board for evidence freshness.
+PASS Resume is available.
+PASS Manager objective 4/6.
+PASS Checkpoint restores history and copper with expired operating evidence.
+PASS Bench rails solve; precharge and STO verification cannot be bypassed.
+PASS Each STO channel independently drops and restores before encoder alignment.
+PASS Bounded service profile started.
+PASS Fault evidence must be collected after staging.
+PASS Bounded service profile started.
+PASS Fault 1 produces its own measured signature. U12 phase-V high side reads 0.00 V · 6331 clipped PWM samples.
+PASS Only the modeled phase-V high-side path is open.
+PASS Repairs require a bench isolated from power.
+PASS A valid repair kit at the wrong footprint is rejected.
+PASS Repair target has its own board collider.
+PASS Repair closes the fault transaction and awaits new measurements.
+PASS Bench rails solve; precharge and STO verification cannot be bypassed.
+PASS Each STO channel independently drops and restores before encoder alignment.
+PASS Bounded service profile started.
+PASS Repair 1 qualifies only after a fresh full profile. Cruise 487 rpm · 0.14 N·m · peak 3.40 A
+Link 12.26 V · regen 1.77 J · brake 1.68 J
+PASS Fault evidence must be collected after staging.
+PASS Bounded service profile started.
+PASS Fault 2 produces its own measured signature. V061 missed 3222 samples · peak position disagreement 180.0°.
+PASS Encoder intermittency leaves independent resolver evidence live.
+PASS Repairs require a bench isolated from power.
+PASS A valid repair kit at the wrong footprint is rejected.
+PASS Intermittent encoder contact requires its original training via entry layer.
+PASS Repair target has its own board collider.
+PASS Repair closes the fault transaction and awaits new measurements.
+PASS Bench rails solve; precharge and STO verification cannot be bypassed.
+PASS Each STO channel independently drops and restores before encoder alignment.
+PASS Bounded service profile started.
+PASS Repair 2 qualifies only after a fresh full profile. Cruise 487 rpm · 0.14 N·m · peak 3.40 A
+Link 12.26 V · regen 1.77 J · brake 1.68 J
+PASS Fault evidence must be collected after staging.
+PASS Bounded service profile started.
+PASS Fault 3 produces its own measured signature. U14 brake sensor 0.00 V · link peak 14.65 V · brake 0.01 J.
+PASS Brake under-read causes modeled overvoltage with PWM inhibited and diagnostics retained.
+PASS Repairs require a bench isolated from power.
+PASS A valid repair kit at the wrong footprint is rejected.
+PASS Repair target has its own board collider.
+PASS Repair closes the fault transaction and awaits new measurements.
+PASS Bench rails solve; precharge and STO verification cannot be bypassed.
+PASS Each STO channel independently drops and restores before encoder alignment.
+PASS Bounded service profile started.
+PASS Repair 3 qualifies only after a fresh full profile. Cruise 487 rpm · 0.14 N·m · peak 3.40 A
+Link 12.26 V · regen 1.77 J · brake 1.68 J
+PASS Manager objective 5/6.
+PASS Protected motion starts only with active U40 permission.
+PASS W337 opens through native wire removal during protected motion.
+PASS W337 cut PWM and torque at 250 rpm with bus, diagnostics and independent STO preserved.
+PASS W337 interruption preserves 5/6 history and rejects an immediate reset.
+PASS Reconnection alone cannot authorize motion.
+PASS W337 recovery collects fresh independent STO and alignment.
+PASS Bounded service profile started.
+PASS Explicit U40 reset releases the otherwise fresh inhibited permit.
+PASS Protected requalification profile can now run.
+PASS Manager objective 6/6.
+PASS Native manager reached 6/6 after protected post-reset speed, braking and cooldown evidence.
+PASS Angle view is available.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

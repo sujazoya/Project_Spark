@@ -1,0 +1,39 @@
+THE MOTION CITADEL / MCX27-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS MainMenu campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W337 open and PWM inhibited.
+PASS 248 footprints, 336 distinct native route pairs, 124 barrels and 30 layers exist in the loaded prefab.
+PASS W337, three phase witnesses and two STO contacts bind to separate authoritative terminals.
+PASS Original archived MCX27 placement CSV fingerprint verified.
+PASS Original placement rows match the native part count.
+PASS All original placements align and the board fits 10.13 × 7.29 on 15.79 × 8.54.
+PASS Both source heat sinks align in board coordinates (-0.196 m and -0.130 m).
+PASS The assembled reference remains inactive and cannot award placement evidence.
+PASS Mismatched packages are rejected.
+PASS Wrong orientation and unseated parts cannot be secured.
+PASS Fit part is available.
+PASS Precision contacts require inspection before soldering.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads a partially assembled board.
+PASS Resume is available.
+PASS The checkpoint restores the actual assembly contact with bench power isolated.
+PASS Manager objective 1/6.
+PASS Wrong-layer plating and wiring are rejected.
+PASS All 30 inspection layers display the original matching reference.
+FAIL System.IO.IOException: Sharing violation on path D:\Project_Spark_Master_Project\Project_Spark\Logs\Level119Acceptance.txt
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) [0x0019e] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.IO.FileOptions options) [0x00000] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at (wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,int,System.IO.FileOptions)
+  at System.IO.StreamWriter..ctor (System.String path, System.Boolean append, System.Text.Encoding encoding, System.Int32 bufferSize) [0x00055] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.IO.StreamWriter..ctor (System.String path, System.Boolean append) [0x00008] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at (wrapper remoting-invoke-with-check) System.IO.StreamWriter..ctor(string,bool)
+  at System.IO.File.AppendAllText (System.String path, System.String contents) [0x00026] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at ProjectSpark.EditorTools.MotionCitadel.Level119Acceptance.Log (System.String label) [0x00000] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_119_Layout\MCX27\Unity\Editor\SparkLevel119Acceptance.cs:399 
+  at ProjectSpark.EditorTools.MotionCitadel.Level119Acceptance.Check (System.Boolean success, System.String label) [0x0000a] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_119_Layout\MCX27\Unity\Editor\SparkLevel119Acceptance.cs:396 
+  at ProjectSpark.EditorTools.MotionCitadel.Level119Acceptance.Run () [0x00f2a] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_119_Layout\MCX27\Unity\Editor\SparkLevel119Acceptance.cs:227 
+  at ProjectSpark.EditorTools.MotionCitadel.Level119Acceptance.Play (UnityEditor.PlayModeStateChange state) [0x00156] in D:\Project_Spark_Master_Project\Project_Spark\Assets\My_Assets\_Project_Spark\Prefabs\Levels\Level_119_Layout\MCX27\Unity\Editor\SparkLevel119Acceptance.cs:96 
+Returned to Edit Mode.

@@ -1,0 +1,190 @@
+THE EMC GAUNTLET / EMC20-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS Campaign and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Campaign starts at 0/6 with the board empty and W209 open.
+PASS Serialized board has 416 route endpoints, 16 layers and 68 native via barrels.
+PASS W209 maps to the intended U21 and U9 terminals.
+PASS Board art fits 10.13 × 7.03 on the 15.79 × 8.54 table.
+PASS Authored footprint markings are visible at the original placements.
+PASS Wrong component is rejected.
+PASS Wrong orientation and incomplete placement cannot be soldered.
+PASS Fit part is available.
+PASS Fit preview leaves the solder contact open.
+PASS Precision solder is blocked before contact inspection.
+PASS Inspect contacts is available.
+PASS Solder is available.
+PASS Assembly controls close a real contact.
+PASS Reload The EMC Gauntlet for checkpoint verification.
+PASS Resume is available.
+PASS Resume restores the solder contact with power isolated and training cleared.
+PASS The component count cannot pass assembly without the three original shield cans.
+PASS Shield can 1 is available.
+PASS Shield can 2 is available.
+PASS Incomplete shield assembly keeps the native bond open.
+PASS Shield can 3 is available.
+PASS All three removable shielding assemblies seat and close the nominal shield bond.
+PASS All three shield cans occupy distinct, clickable mounts.
+PASS Manager objective 1/6.
+PASS The routing view exposes pads beneath the lids with all three native mounts intact.
+PASS Wrong-layer copper and via actions are blocked.
+PASS An open barrel blocks its required copper.
+PASS Native Wire tool connects the exact pair of highlighted pads.
+PASS An assembled 208-route network still requires W209.
+PASS W209 connected through the native circuit graph.
+PASS Manager objective 2/6.
+PASS All seven native training continuity groups conduct.
+PASS Unpowered measurements are rejected.
+PASS Enable protected bench and auxiliary power.
+PASS Energized shield service and uncalibrated measurements are blocked.
+PASS Calibrate native differential clock and fixture states.
+PASS Calibrated reference gain alone cannot replace a measured idle baseline.
+PASS Capture baseline is available.
+PASS Manager objective 3/6.
+PASS Start loaded spectrum and independent packet comparison.
+Run 1 · 47.3 dBµV port · 24.5 dBµV/m proxy
+24 MHz loss 21.5 dB · 0/512 packet errors
+Bond 15.5 mΩ, load 0.89 A, L1 3.27 V, eye 593 mV.
+PASS Manager objective 4/6.
+PASS Suppression, bond, return and eye pass with 512 finite received packets.
+PASS Spread spectrum is available.
+PASS Native U6 changes invalidate the previous detector epoch.
+PASS Record fresh clock, fixture gain and idle spectrum.
+PASS Start loaded spectrum and independent packet comparison.
+Run 2 · 47.3 dBµV port · 22.6 dBµV/m proxy
+24 MHz loss 21.5 dB · 0/512 packet errors
+Bond 15.5 mΩ, load 0.89 A, L1 3.27 V, eye 593 mV.
+PASS Spread spectrum reduces the observed 24 MHz band under the same load.
+PASS Spread spectrum is available.
+PASS Record fresh clock, fixture gain and idle spectrum.
+PASS Start loaded spectrum and independent packet comparison.
+Run 3 · 47.3 dBµV port · 24.5 dBµV/m proxy
+24 MHz loss 21.5 dB · 0/512 packet errors
+Bond 15.5 mΩ, load 0.89 A, L1 3.27 V, eye 593 mV.
+PASS Fault trial is available.
+PASS Fault injection invalidates cached evidence and speculative diagnosis.
+PASS Record fresh clock, fixture gain and idle spectrum.
+PASS Start loaded spectrum and independent packet comparison.
+Run 4 · 47.3 dBµV port · 43.6 dBµV/m proxy
+24 MHz loss 21.5 dB · 0/512 packet errors
+Bond 450.0 mΩ, load 0.89 A, L1 3.27 V, eye 593 mV.
+PASS The actual fault blocks current suppression qualification.
+PASS A real seam opening increases bond impedance and radiated proxy while packet data still pass.
+PASS Locate fault is available.
+PASS Measured diagnosis localizes the fault and blocks energized repairs.
+PASS Bench power is available.
+PASS The wrong component cannot rework the diagnosed seam.
+PASS The mounted shield must be removed for seam service.
+PASS Shield can 1 is available.
+PASS The unmounted shield blocks bench power.
+PASS Apply rework is available.
+PASS Shield can 1 is available.
+PASS Remounting the rebuilt seam closes the native bond.
+PASS Enable protected bench and auxiliary power.
+PASS Record fresh clock, fixture gain and idle spectrum.
+PASS Start loaded spectrum and independent packet comparison.
+Run 5 · 47.3 dBµV port · 24.5 dBµV/m proxy
+24 MHz loss 21.5 dB · 0/512 packet errors
+Bond 15.5 mΩ, load 0.89 A, L1 3.27 V, eye 593 mV.
+PASS Fresh baseline, suppression, eye and packet comparisons verify the repair.
+PASS Fault trial is available.
+PASS Fault injection invalidates cached evidence and speculative diagnosis.
+PASS Record fresh clock, fixture gain and idle spectrum.
+PASS Start loaded spectrum and independent packet comparison.
+Run 6 · 52.3 dBµV port · 24.5 dBµV/m proxy
+24 MHz loss 8.4 dB · 0/512 packet errors
+Bond 15.5 mΩ, load 0.89 A, L1 1.09 V, eye 581 mV.
+PASS The actual fault blocks current suppression qualification.
+PASS L1 saturates at solved workload current and recovers on idle, reducing loaded insertion loss and failing conducted emissions.
+PASS Locate fault is available.
+PASS Measured diagnosis localizes the fault and blocks energized repairs.
+PASS Bench power is available.
+PASS The wrong footprint cannot replace L1.
+PASS Apply rework is available.
+PASS Enable protected bench and auxiliary power.
+PASS Record fresh clock, fixture gain and idle spectrum.
+PASS Start loaded spectrum and independent packet comparison.
+Run 7 · 47.3 dBµV port · 24.5 dBµV/m proxy
+24 MHz loss 21.5 dB · 0/512 packet errors
+Bond 15.5 mΩ, load 0.89 A, L1 3.27 V, eye 593 mV.
+PASS Fresh baseline, suppression, eye and packet comparisons verify the repair.
+PASS Fault trial is available.
+PASS Fault injection invalidates cached evidence and speculative diagnosis.
+PASS Record fresh clock, fixture gain and idle spectrum.
+PASS Start loaded spectrum and independent packet comparison.
+Run 8 · 52.5 dBµV port · 41.7 dBµV/m proxy
+24 MHz loss 21.5 dB · 341/512 packet errors
+Bond 15.5 mΩ, load 0.89 A, L1 3.27 V, eye 216 mV.
+PASS The actual fault blocks current suppression qualification.
+PASS V44 opens the real reference path, collapses the sampled eye and damages counted packets with the bench powered.
+PASS Locate fault is available.
+PASS Measured diagnosis localizes the fault and blocks energized repairs.
+PASS Bench power is available.
+PASS Wrong-layer or generic via actions cannot repair V44.
+PASS Apply rework is available.
+PASS Enable protected bench and auxiliary power.
+PASS Record fresh clock, fixture gain and idle spectrum.
+PASS Start loaded spectrum and independent packet comparison.
+Run 9 · 47.3 dBµV port · 24.5 dBµV/m proxy
+24 MHz loss 21.5 dB · 0/512 packet errors
+Bond 15.5 mΩ, load 0.89 A, L1 3.27 V, eye 593 mV.
+PASS Fresh baseline, suppression, eye and packet comparisons verify the repair.
+PASS Manager objective 5/6.
+PASS Open W209 is available.
+PASS W209 opens the native edge, drops the protected relay and preserves the powered measurement bench.
+PASS Restore W209 is available.
+PASS Physical reconnection cannot reuse EMC evidence or reset the latch.
+PASS Record fresh clock, fixture gain and idle spectrum.
+PASS Start loaded spectrum and independent packet comparison.
+Run 10 · 47.3 dBµV port · 24.5 dBµV/m proxy
+24 MHz loss 21.5 dB · 0/512 packet errors
+Bond 15.5 mΩ, load 0.89 A, L1 3.27 V, eye 593 mV.
+PASS Fresh pre-reset evidence keeps the independent U9 latch inhibited.
+PASS Reset safety is available.
+PASS Explicit reset requires another complete qualification.
+PASS Record fresh clock, fixture gain and idle spectrum.
+PASS Start loaded spectrum and independent packet comparison.
+Run 11 · 47.3 dBµV port · 24.5 dBµV/m proxy
+24 MHz loss 21.5 dB · 0/512 packet errors
+Bond 15.5 mΩ, load 0.89 A, L1 3.27 V, eye 593 mV.
+PASS Manager objective 6/6.
+PASS Post-reset spectra and packets restore the actual U9 permit.
+PASS Board overview is available.
+PASS Conducted is available.
+PASS The live conducted spectrum renders.
+PASS Near-field is available.
+PASS Layer view is available.
+PASS Live routed copper isolates layer 01 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 02 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 03 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 04 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 05 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 06 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 07 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 08 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 09 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 10 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 11 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 12 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 13 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 14 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 15 without changing readiness.
+PASS Next layer is available.
+PASS Live routed copper isolates layer 16 without changing readiness.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

@@ -1,0 +1,103 @@
+THE DETERMINISTIC GRID / TSX26-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS MainMenu campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W321 open and protected output inhibited.
+PASS 236 footprints, 320 distinct native route pairs, 116 barrels and 28 layers exist in the loaded prefab.
+PASS W321, two clocks, six PHYs and both uplinks have distinct native terminals.
+PASS All original placements align and the board fits 10.13 × 7.18 on 15.79 × 8.54.
+PASS Both original cage assemblies align with the source board orientation.
+PASS The board carries the TSX-26 silkscreen.
+PASS The assembled reference remains inactive and cannot award placement evidence.
+PASS Mismatched packages are rejected.
+PASS Wrong orientation and unseated parts cannot be secured.
+PASS Fit part is available.
+PASS Precision contacts require inspection before soldering.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads a partially assembled board.
+PASS Resume is available.
+PASS The checkpoint restores the actual assembly contact with bench power isolated.
+PASS Manager objective 1/6.
+PASS Wrong-layer plating and wiring are rejected.
+PASS All 28 inspection layers display the original matching reference.
+PASS A route requiring a barrel remains blocked until plated.
+PASS Native Wire tool connects the selected copper pair.
+PASS Completed copper cannot bridge or replace the independent W321 edge.
+PASS Initial W321 edge is inserted in the native graph.
+PASS Manager objective 2/6.
+PASS All 11 circuit domains solve; unpowered commissioning is rejected.
+PASS Bench power is available.
+PASS Rails alone cannot load the schedule or authorize protected traffic.
+PASS Six native PHY returns and separate uplinks train.
+PASS Separate clocks qualify; backup uncertainty 514 ns at 180 ms and 1230 ns at 620 ms.
+PASS Manager objective 3/6.
+PASS Select windows is available.
+PASS A shared window too short for a full command is rejected.
+PASS Select windows is available.
+PASS Readback CRC and guarded schedule authorize a congestion run.
+PASS Manager objective 4/6.
+PASS Deadline, jitter, CRC, exact-once delivery, both path copies and sustained queue overload are verified. Worst 74 µs · jitter 4 µs · CRC errors 0
+A 192 / B 192 copies · background drops 628
+PASS Campaign reloads the commissioned board for evidence freshness.
+PASS Resume is available.
+PASS Manager objective 4/6.
+PASS Checkpoint retains native copper and objective history with expired qualification.
+PASS Re-energize the restored bench.
+PASS Six native PHY returns and separate uplinks train.
+PASS Separate clocks qualify; backup uncertainty 514 ns at 180 ms and 1230 ns at 620 ms.
+PASS Readback CRC and guarded schedule authorize a congestion run.
+PASS Staged faults require fresh observed evidence.
+PASS Primary clock fault measurement starts.
+PASS Y1 trim opens with clock power retained and an independently stable backup. Y1 trim 0.00 V · 46.22 ppm · backup 1.33 ppm.
+PASS Fault repair requires bench isolation.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair target resolves to its own board collider.
+PASS The repair transaction awaits fresh qualification before credit.
+PASS Six native PHY returns and separate uplinks train.
+PASS Separate clocks qualify; backup uncertainty 514 ns at 180 ms and 1230 ns at 620 ms.
+PASS Readback CRC and guarded schedule authorize a congestion run.
+PASS Repair 1 qualifies only after new clock, path, gate and traffic evidence.
+PASS Staged faults require fresh observed evidence.
+PASS Six native PHY returns and separate uplinks train.
+PASS Separate clocks qualify; backup uncertainty 514 ns at 180 ms and 1230 ns at 620 ms.
+PASS Run timed traffic with a seeded Path B contact fault.
+PASS Path A sustains delivery while Path B loses continuity and its recovering copies can fail CRC. V098 opened in 40 cycles. 40 commands fell back to A.
+PASS Fault repair requires bench isolation.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Path B repair requires inspecting the original training via at its entry layer.
+PASS Repair target resolves to its own board collider.
+PASS The repair transaction awaits fresh qualification before credit.
+PASS Six native PHY returns and separate uplinks train.
+PASS Separate clocks qualify; backup uncertainty 514 ns at 180 ms and 1230 ns at 620 ms.
+PASS Readback CRC and guarded schedule authorize a congestion run.
+PASS Repair 2 qualifies only after new clock, path, gate and traffic evidence.
+PASS Staged faults require fresh observed evidence.
+PASS Six native PHY returns and separate uplinks train.
+PASS Separate clocks qualify; backup uncertainty 514 ns at 180 ms and 1230 ns at 620 ms.
+PASS U15 opened data line corrupts readback. Scheduled traffic is rejected. U15 return 0.00 V. Gate-table readback failed CRC.
+PASS Fault repair requires bench isolation.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair target resolves to its own board collider.
+PASS The repair transaction awaits fresh qualification before credit.
+PASS Six native PHY returns and separate uplinks train.
+PASS Separate clocks qualify; backup uncertainty 514 ns at 180 ms and 1230 ns at 620 ms.
+PASS Readback CRC and guarded schedule authorize a congestion run.
+PASS Repair 3 qualifies only after new clock, path, gate and traffic evidence.
+PASS Manager objective 5/6.
+PASS An active U32 permit starts the protected burst.
+PASS The native wire registry opens W321 during active delivery.
+PASS W321 stops 184 pending commands while both clocks and the independent rail stay powered.
+PASS Reconnection does not clear U32 or recreate expired operating evidence.
+PASS Six native PHY returns and separate uplinks train.
+PASS Separate clocks qualify; backup uncertainty 514 ns at 180 ms and 1230 ns at 620 ms.
+PASS Readback CRC and guarded schedule authorize a congestion run.
+PASS U32 requires deliberate reset after fresh evidence before starting the recovery burst.
+PASS Manager objective 6/6.
+PASS Campaign manager reached 6/6 after 192/192 fresh protected commands.
+PASS Port map is available.
+PASS Angle view is available.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

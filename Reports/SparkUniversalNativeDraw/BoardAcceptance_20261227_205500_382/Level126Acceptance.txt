@@ -1,0 +1,119 @@
+THE ECLIPSE CORE / EPX34-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS MainMenu campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W449 open and the protected output inhibited.
+PASS 360 footprints, 448 distinct native route pairs, 180 barrels and 44 layers exist in the loaded prefab.
+PASS W449, solar inputs, battery converters, essential rail and the auxiliary gate use separate native terminals.
+PASS All original placements align and the board fits 10.13 × 7.91 on 15.79 × 8.54.
+PASS Six heat spreaders and three busbars resolve to their authored model records.
+PASS All nine structural parts align at their original source positions.
+PASS The visible board label matches EPX-34.
+PASS The assembled reference remains inactive and cannot award placement evidence.
+PASS Mismatched packages are rejected.
+PASS Wrong orientation and unseated parts cannot be secured.
+PASS Fit part is available.
+PASS Precision contacts require inspection before soldering.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads a partially assembled board.
+PASS Resume is available.
+PASS The checkpoint restores the actual assembly contact with bench power isolated.
+PASS Manager objective 1/6.
+PASS Wrong-layer plating and wiring are rejected.
+PASS All 44 inspection layers display the original matching reference.
+PASS A route requiring a barrel remains blocked until plated.
+PASS Native Wire tool connects the selected copper pair.
+PASS Completed copper cannot bridge or replace the independent W449 edge.
+PASS Initial W449 edge is inserted in the native graph.
+PASS Manager objective 2/6.
+PASS All eight circuit domains solve. Unpowered calibration is rejected.
+PASS Powered rails do not bypass native load-step measurement or converter commissioning.
+PASS Measured both solar feeds and the native essential load step. 180.0 W solar · 60.0 W essential · 45.0 W auxiliary
+Loaded bus 4.997 V · signed-current gain 1.000
+PASS Redundant converters and both supervisors commission on native circuit evidence.
+PASS Manager objective 3/6.
+PASS Capacity, reserve, unserved load and bad-data guards each reject an invalid operating state.
+PASS Deterministic 64-sample eclipse trial started.
+PASS Manager objective 4/6.
+PASS Eclipse resilience verifies reserve, load shedding, sunrise recharge and energy conservation. 92.1 Wh after eclipse · 155.3 Wh after sunrise
+36 shed samples · 15.50 Wh losses · 0.000 Wh residual
+PASS Campaign reloads the commissioned board to check stale evidence.
+PASS Resume is available.
+PASS Manager objective 4/6.
+PASS Checkpoint retains copper and milestones and expires protected authorization.
+PASS Bench re-enabled.
+PASS Measured both solar feeds and the native essential load step. 180.0 W solar · 60.0 W essential · 45.0 W auxiliary
+Loaded bus 4.997 V · signed-current gain 1.000
+PASS Redundant converters and both supervisors commission on native circuit evidence.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample eclipse trial started.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample eclipse trial started.
+PASS Fault 1 has a distinct measured signature. Q1 peaked at 417 mA · solar A isolated · B delivers 90 W.
+PASS Q1 trips the native solar-A branch while solar B and telemetry stay live.
+PASS Cycling power cannot clear the unresolved solar-A latch.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS Repair changed the exact native device and requires fresh trials.
+PASS Bench re-enabled.
+PASS Measured both solar feeds and the native essential load step. 180.0 W solar · 60.0 W essential · 45.0 W auxiliary
+Loaded bus 4.997 V · signed-current gain 1.000
+PASS Redundant converters and both supervisors commission on native circuit evidence.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample eclipse trial started.
+PASS Repair 1 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample eclipse trial started.
+PASS Fault 2 has a distinct measured signature. R1 gain 1.47 · independent ledger disagrees by 47.0 Wh.
+PASS R1 causes native signed-current calibration drift while the independent energy ledger remains conserved.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS Repair changed the exact native device and requires fresh trials.
+PASS Bench re-enabled.
+PASS Measured both solar feeds and the native essential load step. 180.0 W solar · 60.0 W essential · 45.0 W auxiliary
+Loaded bus 4.997 V · signed-current gain 1.000
+PASS Redundant converters and both supervisors commission on native circuit evidence.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample eclipse trial started.
+PASS Repair 2 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-sample eclipse trial started.
+PASS Fault 3 has a distinct measured signature. C1 loaded bus 3.79 V · 0.35 V load-step sag.
+PASS C1 produces a native load-step dip and lost essential energy with the upstream converter still live.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS Repair changed the exact native device and requires fresh trials.
+PASS Bench re-enabled.
+PASS Measured both solar feeds and the native essential load step. 180.0 W solar · 60.0 W essential · 45.0 W auxiliary
+Loaded bus 4.997 V · signed-current gain 1.000
+PASS Redundant converters and both supervisors commission on native circuit evidence.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample eclipse trial started.
+PASS Repair 3 earns credit only after new measurement and replay.
+PASS Manager objective 5/6.
+PASS Test U3 timer is available.
+PASS A static high on W449 cannot satisfy the independent U3 watchdog.
+PASS Protected trial is available.
+PASS Both native solar branches are out and auxiliary power is shed while the essential load remains energized.
+PASS Sunrise energizes the native protected auxiliary load before opening W449.
+PASS The native circuit opens W449 while the sunrise load is active.
+PASS W449 inhibited auxiliary power with 21 samples pending. Essential load and telemetry stayed live. U3 refused reset while open.
+PASS Reconnection alone cannot bypass U3 or restore stale evidence.
+PASS Measured both solar feeds and the native essential load step. 180.0 W solar · 60.0 W essential · 45.0 W auxiliary
+Loaded bus 4.997 V · signed-current gain 1.000
+PASS Redundant converters and both supervisors commission on native circuit evidence.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-sample eclipse trial started.
+PASS An explicit U3 reset is required. Auxiliary stays inhibited until a new load sample is authorized.
+PASS Manager objective 6/6.
+PASS Campaign completed 6/6 after 64/64 verified gate decisions, including 22 protected sunrise samples.
+PASS Power map is available.
+PASS Angle view is available.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

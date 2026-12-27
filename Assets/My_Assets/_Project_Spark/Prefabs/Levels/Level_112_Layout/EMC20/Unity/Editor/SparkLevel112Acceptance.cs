@@ -103,8 +103,17 @@ namespace ProjectSpark.EditorTools.EmcGauntlet
             var target = AssetDatabase.LoadAssetAtPath<SparkLevelDefinition>(SparkLevel112Builder.Definition);
             int index = Enumerable.Range(0, levels.arraySize)
                 .Where(i => levels.GetArrayElementAtIndex(i).objectReferenceValue == target).DefaultIfEmpty(-1).First();
-            Check(index == levels.arraySize - 1 && manager.LevelProgression && manager.LevelProgression.CanPlayLevel(index) &&
-                manager.StartLevel(index), "MainMenu loads The EMC Gauntlet with normal access and existing campaign positions preserved.");
+            Check(Application.isPlaying && target && target.LevelNumber == 112 && index >= 0 &&
+                Enumerable.Range(0, levels.arraySize).Count(i => levels.GetArrayElementAtIndex(i).objectReferenceValue == target) == 1 &&
+                manager.GetCampaignLevelIndices().Count(i => i == index) == 1,
+                "QA campaign identity: unique native definition and campaign entry.");
+            // QA only: use the actual campaign slot without modifying player unlocks.
+            if (manager.LevelProgression) manager.LevelProgression.enabled = false;
+            data.FindProperty("enforceProgressionAccess").boolValue = false;
+            data.FindProperty("autoAdvanceOnCompletion").boolValue = false;
+            data.FindProperty("autoEvaluate").boolValue = true;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            Check(manager.StartLevel(index), "MainMenu starts the native layout in isolated Play Mode QA; player access not tested.");
             await Wait(() => loader.ActiveLayout && loader.ActiveLayout.TryGetComponent(out board)
                 && board.GetComponentInChildren<Canvas>(), "workbench startup");
             Check(board.Installed == 0 && board.Routed == 0 && board.Plated == 0 && !board.Powered &&

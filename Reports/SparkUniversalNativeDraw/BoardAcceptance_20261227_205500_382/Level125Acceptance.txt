@@ -1,0 +1,113 @@
+THE SIGNAL HORIZON / DSX33-EDU-1
+PASS Serialized campaign prefab resolves.
+PASS The campaign startup scene resolves.
+PASS MainMenu campaign manager, layout loader and native Wire tool resolve.
+PASS QA campaign identity: unique native definition and campaign entry.
+PASS MainMenu starts the native layout in isolated Play Mode QA; player access not tested.
+PASS Starts empty at 0/6 with W433 open and the protected output inhibited.
+PASS 344 footprints, 432 distinct native route pairs, 172 barrels and 42 layers exist in the loaded prefab.
+PASS W433, two receivers, two test loads and the protected transmit gates use separate native terminals.
+PASS All original placements align and the board fits 10.13 × 7.84 on 15.79 × 8.54.
+PASS Six heat spreaders and three shields resolve to their authored model records.
+PASS All nine structural parts align at their original source positions.
+PASS The visible board label matches DSX-33.
+PASS The assembled reference remains inactive and cannot award placement evidence.
+PASS Mismatched packages are rejected.
+PASS Wrong orientation and unseated parts cannot be secured.
+PASS Fit part is available.
+PASS Precision contacts require inspection before soldering.
+PASS Inspect contacts is available.
+PASS Secure part is available.
+PASS Campaign reloads a partially assembled board.
+PASS Resume is available.
+PASS The checkpoint restores the actual assembly contact with bench power isolated.
+PASS Manager objective 1/6.
+PASS Wrong-layer plating and wiring are rejected.
+PASS All 42 inspection layers display the original matching reference.
+PASS A route requiring a barrel remains blocked until plated.
+PASS Native Wire tool connects the selected copper pair.
+PASS Completed copper cannot bridge or replace the independent W433 edge.
+PASS Initial W433 edge is inserted in the native graph.
+PASS Manager objective 2/6.
+PASS All eight circuit domains solve. Unpowered calibration is rejected.
+PASS Powered rails do not bypass dual-clock measurement or sensor commissioning.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 59.3 ns.
+PASS Two live receive stages, two measured transmit shunts and C1 filter at 4.990 V. CRC-16 check 0x29B1 · virtual reference link margin +14.71 dB.
+PASS Manager objective 3/6.
+PASS Duplicate sequences, expired timestamps and uncorrectable payloads each fail the decoder.
+PASS Deterministic 64-frame link trial started.
+PASS Manager objective 4/6.
+PASS Virtual link verifies margin, bounded corrections and failover while transmission stays inhibited. 64/64 decoded · 10 FEC corrections · 17 backup frames
+2 handovers · +4.56 dB minimum margin
+PASS Campaign reloads the commissioned board to check stale evidence.
+PASS Resume is available.
+PASS Manager objective 4/6.
+PASS Checkpoint retains copper and milestones and expires protected authorization.
+PASS Bench re-enabled.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 59.3 ns.
+PASS Two live receive stages, two measured transmit shunts and C1 filter at 4.990 V. CRC-16 check 0x29B1 · virtual reference link margin +14.71 dB.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-frame link trial started.
+PASS Fault diagnosis requires new observed evidence.
+PASS Y1 stays powered while the native trim contact opens and measured timing fails.
+PASS Deterministic 64-frame link trial started.
+PASS Fault 1 has a distinct measured signature. Y1 trim 0.00 V · 275 ns skew · 64 timing holds.
+PASS Clock drift rejects all 64 frames while both receivers stay powered.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS Repair changed the exact native device and requires fresh trials.
+PASS Bench re-enabled.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 59.3 ns.
+PASS Two live receive stages, two measured transmit shunts and C1 filter at 4.990 V. CRC-16 check 0x29B1 · virtual reference link margin +14.71 dB.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-frame link trial started.
+PASS Repair 1 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-frame link trial started.
+PASS Fault 2 has a distinct measured signature. C1 supply 2.93 V · 64 noisy RX B samples · RX A still live.
+PASS The native C1 series loss leaves RX A usable and prevents RX B from covering the 16-frame handover.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS Repair changed the exact native device and requires fresh trials.
+PASS Bench re-enabled.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 59.3 ns.
+PASS Two live receive stages, two measured transmit shunts and C1 filter at 4.990 V. CRC-16 check 0x29B1 · virtual reference link margin +14.71 dB.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-frame link trial started.
+PASS Repair 2 earns credit only after new measurement and replay.
+PASS Fault diagnosis requires new observed evidence.
+PASS Deterministic 64-frame link trial started.
+PASS Fault 3 has a distinct measured signature. TX A 417 mA · TX B 50 mA · U3 latched.
+PASS The native Q1 shunt trips U3 while reception and independent telemetry stay live.
+PASS Cycling power with the same Q1 condition cannot clear the native current latch.
+PASS The selected repair is blocked until the bench is isolated.
+PASS A correct spare on the wrong footprint is rejected.
+PASS Repair site has its own board collider.
+PASS Repair changed the exact native device and requires fresh trials.
+PASS Bench re-enabled.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 59.3 ns.
+PASS Two live receive stages, two measured transmit shunts and C1 filter at 4.990 V. CRC-16 check 0x29B1 · virtual reference link margin +14.71 dB.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-frame link trial started.
+PASS Repair 3 earns credit only after new measurement and replay.
+PASS Manager objective 5/6.
+PASS Test U3 timer is available.
+PASS A static high on W433 cannot satisfy the independent U3 watchdog.
+PASS Protected downlink is available.
+PASS Live native TX A handed over to live TX B before opening W433.
+PASS The native circuit opens W433 during protected backup transmit.
+PASS W433 inhibited both TX paths with 31 frames pending. RX and diagnostics stayed live. U3 refused reset while open.
+PASS Reconnection alone cannot bypass U3 or restore stale evidence.
+PASS Timing · clock A 5.000 V · clock B 5.000 V · 59.3 ns.
+PASS Two live receive stages, two measured transmit shunts and C1 filter at 4.990 V. CRC-16 check 0x29B1 · virtual reference link margin +14.71 dB.
+PASS Guard challenges pass with the new commissioning evidence.
+PASS Deterministic 64-frame link trial started.
+PASS An explicit U3 reset is required. Transmit stays inhibited until a fresh burst is authorized.
+PASS Manager objective 6/6.
+PASS Campaign completed 6/6 after 64/64 verified gate decisions, including 17 native backup bursts.
+PASS Channel map is available.
+PASS Angle view is available.
+COMPLETE. Live LevelGamePlayManager evaluated all six objectives.
+Returned to Edit Mode.

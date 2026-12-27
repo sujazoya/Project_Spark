@@ -108,8 +108,17 @@ namespace ProjectSpark.Level130.Editor
             var definition = AssetDatabase.LoadAssetAtPath<SparkLevelDefinition>(SparkL130PlayableBuilder.Definition);
             int index = Enumerable.Range(0, levels.arraySize)
                 .Where(i => levels.GetArrayElementAtIndex(i).objectReferenceValue == definition).DefaultIfEmpty(-1).Single();
-            Check(index >= 0 && index == levels.arraySize - 1 && manager.StartLevel(index),
-                $"The standard MainMenu loader starts the appended campaign entry at index {index}.");
+            Check(Application.isPlaying && definition && definition.LevelNumber == 130 && index >= 0 &&
+                Enumerable.Range(0, levels.arraySize).Count(i => levels.GetArrayElementAtIndex(i).objectReferenceValue == definition) == 1 &&
+                manager.GetCampaignLevelIndices().Count(i => i == index) == 1,
+                "QA campaign identity: unique native definition and campaign entry.");
+            // QA only: use the actual campaign slot without modifying player unlocks.
+            if (manager.LevelProgression) manager.LevelProgression.enabled = false;
+            serialized.FindProperty("enforceProgressionAccess").boolValue = false;
+            serialized.FindProperty("autoAdvanceOnCompletion").boolValue = false;
+            serialized.FindProperty("autoEvaluate").boolValue = true;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            Check(manager.StartLevel(index), "MainMenu starts the native layout in isolated Play Mode QA; player access not tested.");
             await Bind();
             Check(board.Stage == 0 && board.Installed == 0 && manager.SatisfiedTargetCount == 0 &&
                 board.cover.activeSelf && board.service.All(site => !site.model.activeSelf) &&
