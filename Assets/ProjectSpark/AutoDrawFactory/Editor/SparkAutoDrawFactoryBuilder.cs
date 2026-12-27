@@ -513,20 +513,33 @@ namespace ProjectSpark.AutoDrawFactory.Editor
             var discovery = new SparkAutoDrawSourceDiscovery();
             var results = new List<Assessment>();
             Directory.CreateDirectory(ReportFolder);
-            foreach (var level in levels)
+            try
             {
-                var result = Assess(level, discovery);
-                if (persist) Persist(result);
-                results.Add(result);
-                if (persist && (results.Count % 20 == 0 || results.Count == levels.Count))
+                foreach (var level in levels)
                 {
-                    AssetDatabase.SaveAssets();
-                    File.AppendAllText(ReportFolder + "/Batch_Checkpoints.csv",
-                        $"{DateTime.UtcNow:O},{level.level},{results.Count},{results.Count(item => item.steps.Count > 0)}\n");
-                    SparkAutoDrawFactoryReports.Write(results, levels.Count, partial: results.Count != levels.Count);
+                    if (!Application.isBatchMode && EditorUtility.DisplayCancelableProgressBar(
+                        "Auto Draw Factory", $"Assessing Level {level.level} ({results.Count}/{levels.Count})",
+                        results.Count / (float)levels.Count))
+                        break;
+
+                    var result = Assess(level, discovery);
+                    if (persist) Persist(result);
+                    results.Add(result);
+                    if (persist && results.Count % 20 == 0)
+                    {
+                        AssetDatabase.SaveAssets();
+                        File.AppendAllText(ReportFolder + "/Batch_Checkpoints.csv",
+                            $"{DateTime.UtcNow:O},{level.level},{results.Count},{results.Count(item => item.steps.Count > 0)}\n");
+                        SparkAutoDrawFactoryReports.Write(results, levels.Count, partial: results.Count != levels.Count);
+                    }
                 }
+                if (persist && results.Count > 0) AssetDatabase.SaveAssets();
+                SparkAutoDrawFactoryReports.Write(results, levels.Count, partial: results.Count != levels.Count);
             }
-            if (!persist || levels.Count == 0) SparkAutoDrawFactoryReports.Write(results, levels.Count, partial: false);
+            finally
+            {
+                if (!Application.isBatchMode) EditorUtility.ClearProgressBar();
+            }
             Debug.Log($"[Auto Draw Factory] Discovered {levels.Count} campaign levels. Reconciled {results.Count(item => item.steps.Count > 0)} nonempty procedures.");
         }
     }

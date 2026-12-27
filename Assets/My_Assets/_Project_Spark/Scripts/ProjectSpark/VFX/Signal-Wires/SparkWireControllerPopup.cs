@@ -34,6 +34,9 @@ namespace ProjectSpark.Gameplay
         [SerializeField]
         private bool logStateChanges = false;
 
+        // Read-only native visual identity for the gesture route.
+        public GameObject GesturePopupVisual => popupPanel;
+
         private float nextCheckTime;
         private float lastVisibleTime;
         private bool panelVisible;

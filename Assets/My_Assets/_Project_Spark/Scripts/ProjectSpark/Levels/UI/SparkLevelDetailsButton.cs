@@ -107,7 +107,7 @@ namespace ProjectSpark.UI
             bar.sizeDelta = new Vector2(Mathf.Clamp(hud.rect.width - 24, 260, 440), 60);
         }
 
-        private void ToggleDetails()
+        public void ToggleDetails()
         {
             if (IsDetailsOpen())
             {
@@ -121,7 +121,7 @@ namespace ProjectSpark.UI
             Refresh();
         }
 
-        private bool IsDetailsOpen() => detailsRequested && teaching.PanelOpen &&
+        public bool IsDetailsOpen() => detailsRequested && teaching && teaching.PanelOpen &&
             teaching.LevelDrawing == drawing && teaching.View == SparkTeachingView.WhiteboardOnly;
 
         private void Refresh()

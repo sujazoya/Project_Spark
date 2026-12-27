@@ -160,6 +160,11 @@ namespace ProjectSpark.UI
         }
 
         public DrawerMode CurrentMode => currentMode;
+        public RectTransform GestureVisual => detailedDrawer?detailedDrawer.transform as RectTransform:null;
+        public bool GestureNativeReady => motionInitialized && isActiveAndEnabled &&
+            currentMode==DrawerMode.Detailed && animation==null && detailedDrawer &&
+            detailedDrawer.activeInHierarchy && detailedGroup && detailedGroup.interactable &&
+            detailedGroup.blocksRaycasts;
 
         private void Awake()
         {
@@ -188,7 +193,7 @@ namespace ProjectSpark.UI
             currentMode = (DrawerMode)Mathf.Clamp(modeNumber, 0, 2);
             CaptureRestPositions();
             SetModeImmediate(currentMode);
-            RefreshAvailability();
+            if (currentMode != DrawerMode.Hidden) RefreshAvailability();
         }
 
         private void OnDestroy()
@@ -231,6 +236,7 @@ namespace ProjectSpark.UI
                 animation = null;
             }
 
+            ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.NativeWillWrite(GestureVisual);
             currentMode = mode;
             if (rememberMode) PlayerPrefs.SetInt(ModeKey, (int)mode);
             if (!motionInitialized) CaptureRestPositions();
@@ -288,6 +294,7 @@ namespace ProjectSpark.UI
 
         private void SetModeImmediate(DrawerMode mode)
         {
+            ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.NativeWillWrite(GestureVisual);
             if (!motionInitialized) CaptureRestPositions();
             for (int i = 0; i < 3; i++)
             {

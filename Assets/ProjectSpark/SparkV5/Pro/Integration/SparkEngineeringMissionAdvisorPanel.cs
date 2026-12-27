@@ -18,8 +18,12 @@ namespace ProjectSpark.SparkV5.Pro
         private TMP_Text feedbackText;
         private ScrollRect scroll;
         private RectTransform drawerTab, safeArea;
+        private bool unifiedLauncher;
+        public void SetUnifiedLauncher(bool value) { unifiedLauncher=value; if(drawerTab) drawerTab.gameObject.SetActive(!value); }
         private bool visible, visibleBeforeBoard, boardWorkspace;
         public bool IsExpanded => visible;
+        public RectTransform GestureVisual => drawer ? drawer.transform as RectTransform : null;
+        public bool GestureNativeReady => visible && !boardWorkspace && isActiveAndEnabled;
         public event Action<bool> VisibilityChanged;
         private readonly Color titleColor = new Color(.31f, .89f, .97f);
         private readonly Color textColor = new Color(.91f, .96f, .99f);
@@ -36,7 +40,23 @@ namespace ProjectSpark.SparkV5.Pro
             if (advisor) advisor.ReportChanged -= Refresh;
             Canvas.preWillRenderCanvases -= ApplyBoardSafeArea;
         }
-        private void Start() { Build(); Refresh(); }
+        private void Start() { Build(); Refresh(); TryBindGestureVisual(); }
+        private void TryBindGestureVisual()
+        {
+            if(!Application.isPlaying || !GestureVisual ||
+               GestureVisual.GetComponent<ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow>())return;
+            var owners=FindObjectsByType<SparkEngineeringMissionAdvisorPanel>(FindObjectsInactive.Include,FindObjectsSortMode.None);
+            if(owners.Length!=1 || owners[0]!=this)return;
+            var wires=FindObjectsByType<ProjectSpark.Gameplay.SparkWireListUI>(FindObjectsInactive.Include,FindObjectsSortMode.None);
+            if(wires.Length!=1 || !wires[0].GesturePilotEnabled)return;
+            var config=wires[0].GetComponent<ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureCohortConfig>();
+            var manager=ProjectSpark.UIManagement.SparkUIManager.Instance;
+            if(!config || !config.enabled || !config.Allows("level-readiness",GestureVisual) || !manager)return;
+            var shelves=FindObjectsByType<ProjectSpark.Gameplay.SparkShelfDragHandler>(FindObjectsInactive.Include,FindObjectsSortMode.None);
+            if(shelves.Length>1)return;
+            ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.BindNative(GestureVisual,"level-readiness","",manager,
+                wires[0],shelves.Length==1?shelves[0]:null,()=>GestureNativeReady,false);
+        }
         private void OnDestroy() { if (canvasObject) Destroy(canvasObject); }
 
         public void SetExpanded(bool value)
@@ -44,6 +64,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (visible == value) return;
             visible = value;
             if (drawer) drawer.SetActive(value);
+            if(value)TryBindGestureVisual();
             VisibilityChanged?.Invoke(value);
         }
 
@@ -72,8 +93,12 @@ namespace ProjectSpark.SparkV5.Pro
         private void ApplyWorkspacePosition()
         {
             if (drawerTab) drawerTab.anchoredPosition = new Vector2(-18, boardWorkspace ? -84 : -125);
-            if (drawer) ((RectTransform)drawer.transform).anchoredPosition =
-                new Vector2(-18, boardWorkspace ? -126 : -167);
+            if (drawer)
+            {
+                var rect=(RectTransform)drawer.transform;
+                ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.NativeWillWrite(rect);
+                rect.anchoredPosition = new Vector2(-18, boardWorkspace ? -126 : -167);
+            }
         }
 
         private void ApplyBoardSafeArea()
@@ -152,6 +177,7 @@ namespace ProjectSpark.SparkV5.Pro
             var tab = UI("MISSION INSPECTOR", safeArea, new Vector2(1, 1),
                 new Vector2(1, 1), new Vector2(-18, -125), new Vector2(184, 36));
             drawerTab = (RectTransform)tab.transform;
+            tab.SetActive(!unifiedLauncher);
             var tabImage = tab.AddComponent<Image>();
             tabImage.color = new Color(.07f, .25f, .32f, .97f);
             var toggle = tab.AddComponent<Button>();

@@ -28,6 +28,8 @@ namespace ProjectSpark.Gameplay
         private float elapsed;
         private bool initialized;
 
+        public RectTransform GestureVisual => drawerPanel;
+        public bool GestureNativeReady => isActiveAndEnabled && initialized && IsOpen && Mathf.Approximately(progress,1f);
         public bool IsOpen => targetProgress >= 0.5f;
 
         private void Awake() => Initialize();
@@ -35,6 +37,7 @@ namespace ProjectSpark.Gameplay
         private void OnEnable()
         {
             Initialize();
+            ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.NativeWillWrite(drawerPanel);
             progress = startOpen ? 1f : 0f;
             fromProgress = targetProgress = progress;
             elapsed = animationDuration;
@@ -65,6 +68,7 @@ namespace ProjectSpark.Gameplay
 
         private void ApplyPosition()
         {
+            if(ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.OwnsGeometry(drawerPanel))return;
             // At closed, panel starts just beyond the right screen edge.
             // The toggle tab, placed to the panel's left, remains visible.
             float travel = drawerPanel.rect.width +
@@ -93,6 +97,7 @@ namespace ProjectSpark.Gameplay
         {
             Initialize();
             if (!initialized) return;
+            ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.NativeWillWrite(drawerPanel);
             fromProgress = progress;
             targetProgress = target;
             elapsed = 0f;

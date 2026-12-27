@@ -55,7 +55,7 @@ namespace ProjectSpark.SparkV5.Pro
 
         public bool Visible => gameObject.activeInHierarchy;
 
-        public static SparkProLivePanel Install(SparkProExecutive executive, SparkUIManager manager)
+        public static SparkProLivePanel Install(SparkProExecutive executive, SparkUIManager manager, bool unifiedLauncher = false)
         {
             if (!executive || !manager)
                 return null;
@@ -81,6 +81,7 @@ namespace ProjectSpark.SparkV5.Pro
             var bounds = (RectTransform)launcher.transform;
             var launch = MakeButton(bounds, "Open Spark Live", "Spark Live", out _, () => manager.Open(PanelId));
             Anchor((RectTransform)launch.transform, 1, 1, 1, 1, -173, -56, -16, -12);
+            if (unifiedLauncher) launch.gameObject.SetActive(false);
             if (executive.Hologram)
                 executive.Hologram.AttachControls(bounds);
             return panel;

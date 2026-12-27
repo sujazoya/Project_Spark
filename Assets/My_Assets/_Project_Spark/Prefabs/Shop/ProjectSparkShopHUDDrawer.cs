@@ -76,6 +76,8 @@ namespace ProjectSpark.UI
         }
 
         public bool DrawerOpen => isOpen;
+        public RectTransform GestureVisual => drawer;
+        public bool GestureNativeReady => isOpen && animationRoutine==null && isActiveAndEnabled;
         public void Toggle()
         {
             SetOpen(!isOpen);
@@ -104,6 +106,7 @@ namespace ProjectSpark.UI
                 animationRoutine = null;
             }
 
+            ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.NativeWillWrite(drawer);
             UpdateToggleLabel();
 
             animationRoutine = StartCoroutine(
@@ -144,6 +147,7 @@ namespace ProjectSpark.UI
                 animationRoutine = null;
             }
 
+            ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.NativeWillWrite(drawer);
             SetPosition(open ? OpenX : ClosedX);
             UpdateToggleLabel();
         }

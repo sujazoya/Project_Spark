@@ -1,0 +1,268 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbcf2efd0d400c45bb9124777514e60, type: 3}
+  m_Name: Level_96_Drawing
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.VisualTeaching.SparkLevelDrawingAsset
+  levelId: level_96
+  levelTitle: Sensor Matrix
+  initialPage: 0
+  pages:
+  - title: Level 96 | Sensor Matrix
+    explanation: 'Build and commission a four-channel sensor acquisition board, repair
+      its faults and recover W059 trusted reference feedback.
+
+      Read-only teaching
+      reference. Native objectives decide completion.'
+    caption: MISSION OVERVIEW | 6 official objectives
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: LEVEL 96
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: 6 OBJECTIVES
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: BOARD ASSEMBLY
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 1 | Install and solder all 44 Sensor Matrix components
+    explanation: "Recorded from the electrical graph, valid calibrated feedback and
+      the level\u2019s verified run history.\nNative objective binding: L103_Assembly.\nComplete
+      and verify with the original level controller."
+    caption: AUTHORED OBJECTIVE 1/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 1
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Install and solder all 44 Senso\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L103_Assembly
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 2 | Route 58 copper tasks, 12 vias and trusted W059
+    explanation: "Recorded from the electrical graph, valid calibrated feedback and
+      the level\u2019s verified run history.\nNative objective binding: L103_Routing.\nComplete
+      and verify with the original level controller."
+    caption: AUTHORED OBJECTIVE 2/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 2
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Route 58 copper tasks, 12 vias \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L103_Routing
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 3 | Verify reference and calibrate all four channels
+    explanation: "Recorded from the electrical graph, valid calibrated feedback and
+      the level\u2019s verified run history.\nNative objective binding: L103_Calibration.\nComplete
+      and verify with the original level controller."
+    caption: AUTHORED OBJECTIVE 3/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 3
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Verify reference and calibrate \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L103_Calibration
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 4 | Qualify four-channel acquisition at 128 samples/s/channel
+    explanation: "Recorded from the electrical graph, valid calibrated feedback and
+      the level\u2019s verified run history.\nNative objective binding: L103_Acquisition.\nComplete
+      and verify with the original level controller."
+    caption: AUTHORED OBJECTIVE 4/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 4
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Qualify four-channel acquisitio\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L103_Acquisition
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 5 | Diagnose and recover all three sensor-chain faults
+    explanation: "Recorded from the electrical graph, valid calibrated feedback and
+      the level\u2019s verified run history.\nNative objective binding: L103_Repairs.\nComplete
+      and verify with the original level controller."
+    caption: AUTHORED OBJECTIVE 5/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 5
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Diagnose and recover all three \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L103_Repairs
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 6 | Recover W059 loss with fresh calibration and qualification
+    explanation: "Recorded from the electrical graph, valid calibrated feedback and
+      the level\u2019s verified run history.\nNative objective binding: L103_Recovery.\nComplete
+      and verify with the original level controller."
+    caption: AUTHORED OBJECTIVE 6/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 6
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Recover W059 loss with fresh ca\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L103_Recovery
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 1
+    explanation: 'OperateDevice: 104 authored records; 0 blocked.
+
+      RouteCopper:
+      70 authored records; 0 blocked.
+
+      InstallJumper: 2 authored records; 0
+      blocked.
+
+      Inspect: 10 authored records; 0 blocked.
+
+      Reference only;
+      not an approved automated procedure.'
+    caption: FACTORY RECORDS | Draft
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.2, y: 0.65}
+      label: OperateDevice (104)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.4, y: 0.65}
+      label: RouteCopper (70)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.6, y: 0.65}
+      label: InstallJumper (2)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-3
+      kind: 9
+      position: {x: 0.8, y: 0.65}
+      label: Inspect (10)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 2
+    explanation: 'VerifyObjective: 1 authored records; 0 blocked.
+
+      IsolatePower:
+      1 authored records; 0 blocked.
+
+      Reference only; not an approved automated
+      procedure.'
+    caption: FACTORY RECORDS | Draft
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.33333334, y: 0.65}
+      label: VerifyObjective (1)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.6666667, y: 0.65}
+      label: IsolatePower (1)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Route reference unavailable
+    explanation: Use the native board/controller. No route geometry is inferred from
+      incomplete data.
+    caption: NO EXACT ROUTE DATA FOUND
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.33333334, y: 0.65}
+      label: NATIVE CONTROLLER
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.6666667, y: 0.65}
+      label: ROUTES UNAVAILABLE
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Review and verify
+    explanation: Check each authored objective using the original game controls.
+      No page energizes a circuit, sets a proof flag, or declares victory.
+    caption: NATIVE EVALUATION ONLY
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: INSPECT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: NATIVE TEST
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: OBJECTIVES
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []

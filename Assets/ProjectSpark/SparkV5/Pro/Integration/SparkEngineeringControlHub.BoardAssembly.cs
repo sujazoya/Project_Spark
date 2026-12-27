@@ -41,7 +41,7 @@ namespace ProjectSpark.SparkV5.Pro
             currentAction = "Reading the live Digital Nexus board";
             WiringOperationRevision++;
             SetPhase(ExecutionPhase.Running);
-            activeRoutine = StartCoroutine(RunIsolatedBoard(board, manager, port, commission));
+            activeRoutine = StartCoroutine(GuardV12Routine(RunIsolatedBoard(board, manager, port, commission)));
             return Message("AUTO started the reviewed Digital Nexus procedure. Fit, solder and vias use native panel controls. The original hand routes copper and W093." +
                 (commission ? " The plan includes powered native commissioning and fault trials." : " The bench will remain isolated."));
         }

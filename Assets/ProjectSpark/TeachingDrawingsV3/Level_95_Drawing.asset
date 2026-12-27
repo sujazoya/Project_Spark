@@ -1,0 +1,1126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbcf2efd0d400c45bb9124777514e60, type: 3}
+  m_Name: Level_95_Drawing
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.VisualTeaching.SparkLevelDrawingAsset
+  levelId: level_95
+  levelTitle: The Pulse Architect
+  initialPage: 0
+  pages:
+  - title: Level 95 | The Pulse Architect
+    explanation: 'Build a precision timing controller, measure its clocks and PWM,
+      and recover the W049 safety feedback.
+
+      Read-only teaching reference.
+      Native objectives decide completion.'
+    caption: MISSION OVERVIEW | 6 official objectives
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: LEVEL 95
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: 6 OBJECTIVES
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: BOARD ASSEMBLY
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 1 | Inspect and assemble the timing board
+    explanation: 'Review the timing netlist, then select, align and solder all 35
+      fixed components.
+
+      Native objective binding: L95_Assembly.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 1/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 1
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Inspect and assemble the timing\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L95_Assembly
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 2 | Route 48 traces, plate 10 vias and fit W049
+    explanation: 'Route the 48 specified traces through the original pads and ten
+      vias. Install W049 as the separate 36th part.
+
+      Native objective binding:
+      L95_Network.
+
+      Complete and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 2/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 2
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Route 48 traces, plate 10 vias \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L95_Network
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 3 | Capture and qualify the three clocks
+    explanation: 'Capture the powered master and divided clocks near 1024 Hz, 256
+      Hz and 2 Hz.
+
+      Native objective binding: L95_Clocks.
+
+      Complete and
+      verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 3/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 3
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Capture and qualify the three c\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L95_Clocks
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 4 | Verify 25%, 50% and 75% PWM under load
+    explanation: 'Capture 25%, 50% and 75% PWM and verify both solved load states
+      for each setting.
+
+      Native objective binding: L95_Duty.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 4/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 4
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Verify 25%, 50% and 75% PWM und\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L95_Duty
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 5 | Repair all three timing faults and retest
+    explanation: 'Diagnose and isolate V06, C1 and the Q1 bridge in sequence. Capture
+      a fresh powered result after each repair.
+
+      Native objective binding:
+      L95_Repair.
+
+      Complete and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 5/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 5
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Repair all three timing faults \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L95_Repair
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 6 | Recover W049 feedback and requalify
+    explanation: 'Remove W049 while powered, prove output inhibit, restore feedback,
+      acknowledge the latch and capture again.
+
+      Native objective binding: L95_Recovery.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 6/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 6
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Recover W049 feedback and requa\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L95_Recovery
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 1
+    explanation: 'OperateDevice: 122 authored records; 0 blocked.
+
+      RouteCopper:
+      58 authored records; 0 blocked.
+
+      InstallJumper: 2 authored records; 0
+      blocked.
+
+      Inspect: 5 authored records; 0 blocked.
+
+      Reference only;
+      not an approved automated procedure.'
+    caption: FACTORY RECORDS | Draft
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.2, y: 0.65}
+      label: OperateDevice (122)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.4, y: 0.65}
+      label: RouteCopper (58)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.6, y: 0.65}
+      label: InstallJumper (2)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-3
+      kind: 9
+      position: {x: 0.8, y: 0.65}
+      label: Inspect (5)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 2
+    explanation: 'VerifyObjective: 1 authored records; 0 blocked.
+
+      IsolatePower:
+      1 authored records; 0 blocked.
+
+      Reference only; not an approved automated
+      procedure.'
+    caption: FACTORY RECORDS | Draft
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.33333334, y: 0.65}
+      label: VerifyObjective (1)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.6666667, y: 0.65}
+      label: IsolatePower (1)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: "PCB route references 1\u20134"
+    explanation: "Route array #1: J1.5V_IN \u2192 D1.A | net VIN_RAW\r\nRoute array
+      #2: D1.K \u2192 U1.VDD | net +5V_PROT\r\nRoute array #3: D1.K \u2192 U2.VCC
+      | net +5V_PROT\r\nRoute array #4: D1.K \u2192 U3.VDD | net +5V_PROT; via V01\r\n\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 1\u20134/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: J1.5V_IN
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: D1.A
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: D1.K
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: U1.VDD
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: D1.K
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: U2.VCC
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: D1.K
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: U3.VDD
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 5\u20138"
+    explanation: "Route array #5: D1.K \u2192 U4.VCC | net +5V_PROT\r\nRoute array
+      #6: D1.K \u2192 U5.VIN | net +5V_PROT\r\nRoute array #7: D1.K \u2192 U6.VCC
+      | net +5V_PROT\r\nRoute array #8: D1.K \u2192 U7.VDD | net +5V_PROT\r\n\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 5\u20138/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: D1.K
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U4.VCC
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: D1.K
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: U5.VIN
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: D1.K
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: U6.VCC
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: D1.K
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: U7.VDD
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 9\u201312"
+    explanation: "Route array #9: J1.GND \u2192 U1.GND | net GND\r\nRoute array #10:
+      J1.GND \u2192 U2.GND | net GND; via V02\r\nRoute array #11: J1.GND \u2192 U3.GND
+      | net GND\r\nRoute array #12: J1.GND \u2192 U4.GND | net GND\r\n\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 9\u201312/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: U2.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: U3.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: U4.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 13\u201316"
+    explanation: "Route array #13: J1.GND \u2192 U5.GND | net GND\r\nRoute array
+      #14: J1.GND \u2192 U6.GND | net GND\r\nRoute array #15: J1.GND \u2192 U7.GND
+      | net GND\r\nRoute array #16: U5.VOUT \u2192 C4.POS | net +3V3_MON; via V03\r\n\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 13\u201316/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U5.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: U6.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: U7.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: U5.VOUT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: C4.POS
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 17\u201320"
+    explanation: "Route array #17: C4.NEG \u2192 J1.GND | net GND\r\nRoute array
+      #18: D1.K \u2192 R1.A | net OSC_CHARGE\r\nRoute array #19: R1.B \u2192 U1.DISCH
+      | net OSC_RA_NODE\r\nRoute array #20: U1.DISCH \u2192 R2.A | net OSC_RB_NODE;
+      via V04\r\n\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 17\u201320/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: C4.NEG
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: D1.K
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: R1.A
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: R1.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: U1.DISCH
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: U1.DISCH
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: R2.A
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 21\u201324"
+    explanation: "Route array #21: R2.B \u2192 U1.THRESH | net OSC_CAP_NODE\r\nRoute
+      array #22: U1.THRESH \u2192 U1.TRIG | net OSC_CAP_NODE\r\nRoute array #23:
+      U1.TRIG \u2192 C1.POS | net OSC_CAP_NODE\r\nRoute array #24: C1.NEG \u2192
+      J1.GND | net GND; via V05\r\n\nReference only. Amber links are PCB route relations,
+      not direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 21\u201324/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: R2.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U1.THRESH
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: U1.THRESH
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: U1.TRIG
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: U1.TRIG
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: C1.POS
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: C1.NEG
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 25\u201328"
+    explanation: "Route array #25: U1.RESET \u2192 D1.K | net OSC_ENABLE\r\nRoute
+      array #26: U1.CTRL \u2192 C2.POS | net OSC_CTRL_FILTER\r\nRoute array #27:
+      C2.NEG \u2192 J1.GND | net GND\r\nRoute array #28: U1.OUT \u2192 U2.IN1 | net
+      CLK1024_RAW; via V06\r\n\nReference only. Amber links are PCB route relations,
+      not direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 25\u201328/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: U1.RESET
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: D1.K
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: U1.CTRL
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: C2.POS
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: C2.NEG
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: U1.OUT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: U2.IN1
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 29\u201332"
+    explanation: "Route array #29: U2.OUT1 \u2192 U3.CLK | net CLK1024_COND\r\nRoute
+      array #30: U3.Q2 \u2192 U4.RAMP_SYNC | net CLK256\r\nRoute array #31: U3.Q9
+      \u2192 U7.SLOW_CLK | net CLK2\r\nRoute array #32: U4.PWM_OUT \u2192 U6.IN_A
+      | net PWM_RAW; via V07\r\n\nReference only. Amber links are PCB route relations,
+      not direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 29\u201332/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: U2.OUT1
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U3.CLK
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: U3.Q2
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: U4.RAMP_SYNC
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: U3.Q9
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: U7.SLOW_CLK
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: U4.PWM_OUT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: U6.IN_A
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 33\u201336"
+    explanation: "Route array #33: U7.SAFE_ENABLE \u2192 U6.IN_B | net PWM_GATE_PERMISSION\r\nRoute
+      array #34: U6.OUT \u2192 R7.A | net GATED_PWM\r\nRoute array #35: R7.B \u2192
+      Q1.G | net MOSFET_GATE\r\nRoute array #36: Q1.S \u2192 R9.A | net SHUNT_SENSE;
+      via V08\r\n\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 33\u201336/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: U7.SAFE_ENABLE
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U6.IN_B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: U6.OUT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: R7.A
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: R7.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Q1.G
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: Q1.S
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: R9.A
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 37\u201340"
+    explanation: "Route array #37: R9.B \u2192 J1.GND | net GND\r\nRoute array #38:
+      Q1.D \u2192 J2.LOAD_NEG | net LOAD_SWITCHED\r\nRoute array #39: D1.K \u2192
+      J2.LOAD_POS | net LOAD_POSITIVE\r\nRoute array #40: U3.Q2 \u2192 R5.A | net
+      CLK256_LED_DRV\r\n\nReference only. Amber links are PCB route relations, not
+      direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 37\u201340/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: R9.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: Q1.D
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: J2.LOAD_NEG
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: D1.K
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: J2.LOAD_POS
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: U3.Q2
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: R5.A
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 41\u201344"
+    explanation: "Route array #41: R5.B \u2192 LED1.A | net CLK_LED_SERIES; via V09\r\nRoute
+      array #42: LED1.C \u2192 J1.GND | net GND\r\nRoute array #43: U7.STAT_OUT \u2192
+      R6.A | net STATUS_LED_DRV\r\nRoute array #44: R6.B \u2192 LED2.A | net STATUS_LED_SERIES\r\n\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 41\u201344/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: R5.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: LED1.A
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: LED1.C
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: U7.STAT_OUT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: R6.A
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: R6.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: LED2.A
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 45\u201348"
+    explanation: "Route array #45: LED2.C \u2192 J1.GND | net GND\r\nRoute array
+      #46: RV1.WIPER \u2192 U4.DUTY_REF | net DUTY_REFERENCE; via V10\r\nRoute array
+      #47: D1.K \u2192 RV1.HI | net DUTY_SUPPLY\r\nRoute array #48: RV1.LO \u2192
+      J1.GND | net GND\r\n\nReference only. Amber links are PCB route relations,
+      not direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 45\u201348/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: LED2.C
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: RV1.WIPER
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: U4.DUTY_REF
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: D1.K
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: RV1.HI
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: RV1.LO
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: J1.GND
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 49\u201349"
+    explanation: "Route array #49: J3.A \u2192 J3.B | net Trusted load feedback\r\n\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 49\u201349/49"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: J3.A
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: J3.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: Review and verify
+    explanation: Check each authored objective using the original game controls.
+      No page energizes a circuit, sets a proof flag, or declares victory.
+    caption: NATIVE EVALUATION ONLY
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: INSPECT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: NATIVE TEST
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: OBJECTIVES
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []

@@ -21,7 +21,7 @@ namespace ProjectSpark.Gameplay
             Scene activeScene =
                 SceneManager.GetActiveScene();
 
-            ProjectSpark.Bootstrap.Bootstrap.ResetThroughOwner(()=>SceneManager.LoadScene(activeScene.buildIndex));
+            ProjectSpark.Bootstrap.Bootstrap.ResetThroughOwner(()=>RequestReset(() => SceneManager.LoadSceneAsync(activeScene.buildIndex, LoadSceneMode.Single)));
         }
 
         /// <summary>
@@ -32,7 +32,17 @@ namespace ProjectSpark.Gameplay
             Scene activeScene =
                 SceneManager.GetActiveScene();
 
-            ProjectSpark.Bootstrap.Bootstrap.ResetThroughOwner(()=>SceneManager.LoadScene(activeScene.name));
+            ProjectSpark.Bootstrap.Bootstrap.ResetThroughOwner(()=>RequestReset(() => SceneManager.LoadSceneAsync(activeScene.name, LoadSceneMode.Single)));
+        }
+
+        private static AsyncOperation pendingReset;
+
+        private static void RequestReset(System.Func<AsyncOperation> load)
+        {
+            if (pendingReset != null && !pendingReset.isDone) return;
+            pendingReset = load();
+            if (pendingReset == null)
+                throw new System.InvalidOperationException("Unity rejected the scene reset request.");
         }
 
         /// <summary>

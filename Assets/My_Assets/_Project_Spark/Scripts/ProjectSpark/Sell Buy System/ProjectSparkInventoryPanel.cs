@@ -33,6 +33,9 @@ private ProjectSparkShopRuntime shopPanel;
         private SparkEconomyService subscribed;
         private bool ready;
 
+        public RectTransform GestureVisual => transform.Find("Backdrop/InventoryWindow") as RectTransform;
+        public bool GestureNativeReady => ready && isActiveAndEnabled && backdrop && backdrop.activeInHierarchy;
+
         private void Awake()
         {
                     if (backdrop == null)

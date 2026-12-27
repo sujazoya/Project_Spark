@@ -72,6 +72,19 @@ namespace ProjectSpark.Gameplay.Shelf
         public IReadOnlyList<SparkShelfItem> RegisteredItems => items;
         public IReadOnlyList<SparkShelfSlot> RegisteredSlots => slots;
 
+        // A global asset sweep is deferred when shelf motion/reservations are active.
+        // This is a read-only native safety query; no movement or ownership changes.
+        internal bool IsIdleForMemoryMaintenance
+        {
+            get
+            {
+                if (motions.Count != 0 || destinations.Count != 0 || items == null) return false;
+                foreach (var item in items)
+                    if (item && item.IsMoving) return false;
+                return true;
+            }
+        }
+
         private void Awake()
         {
             Initialize();

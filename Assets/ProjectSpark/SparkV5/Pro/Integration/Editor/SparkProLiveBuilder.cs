@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Globalization;
 using ProjectSpark.AI;
 using ProjectSpark.AI.Tutorial;
 using ProjectSpark.Gameplay;
@@ -96,10 +97,28 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 AssetDatabase.CreateAsset(library, LibraryPath);
             }
 
-            var models = new List<SparkProHologram.TeachingModel>(library.models ?? Array.Empty<SparkProHologram.TeachingModel>());
+            // Construct a detached candidate list. Never store a model PPtr in generated metadata.
+            var models = new List<SparkProHologram.TeachingModel>();
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var existing in models)
-                if (existing != null && existing.model) seen.Add(existing.id);
+            int migrated = 0;
+            foreach (var existing in library.models ?? Array.Empty<SparkProHologram.TeachingModel>())
+            {
+                if (existing == null || string.IsNullOrWhiteSpace(existing.id) || !seen.Add(existing.id))
+                    throw new InvalidOperationException("Invalid or duplicate teaching entry; review the library before registering.");
+                string key = existing.resourceKey;
+                if (existing.model)
+                {
+                    key = GetOrCreateTeachingLink(existing.model);
+                    migrated++;
+                }
+                else
+                {
+                    var link = LoadTeachingLink(key);
+                    if (!link || !link.Model || !HasDrawableGeometry(link.Model))
+                        throw new InvalidOperationException("Teaching link missing or invalid for " + existing.id);
+                }
+                models.Add(new SparkProHologram.TeachingModel { id = existing.id, resourceKey = key, description = existing.description });
+            }
             int added = 0;
             foreach (var choice in Models)
             {
@@ -110,18 +129,56 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                     Debug.LogWarning($"[Spark Pro] Missing drawable source for {choice.Id}: {choice.Path}");
                     continue;
                 }
-                models.Add(new SparkProHologram.TeachingModel { id = choice.Id, model = model, description = choice.Description });
+                models.Add(new SparkProHologram.TeachingModel { id = choice.Id, resourceKey = GetOrCreateTeachingLink(model), description = choice.Description });
                 seen.Add(choice.Id);
                 added++;
             }
-            if (added > 0)
+            if (added > 0 || migrated > 0)
             {
                 Undo.RecordObject(library, "Register Spark teaching models");
                 library.models = models.ToArray();
                 EditorUtility.SetDirty(library);
                 AssetDatabase.SaveAssetIfDirty(library);
             }
-            Debug.Log($"[Spark Pro] Teaching library has {seen.Count} entries. Added {added}.");
+            Debug.Log($"[Spark Pro] Teaching library has {seen.Count} entries. Added {added}; migrated {migrated}.");
+        }
+
+        private static SparkProTeachingModelLink LoadTeachingLink(string key)
+        {
+            if (string.IsNullOrWhiteSpace(key) || !key.StartsWith(SparkProTeachingModelLink.ResourcePrefix, StringComparison.Ordinal))
+                return null;
+            return AssetDatabase.LoadAssetAtPath<SparkProTeachingModelLink>(Resources + "/" + key + ".asset");
+        }
+
+        private static string GetOrCreateTeachingLink(GameObject model)
+        {
+            if (!model || !HasDrawableGeometry(model) ||
+                !AssetDatabase.TryGetGUIDAndLocalFileIdentifier(model, out string guid, out long fileId) ||
+                string.IsNullOrWhiteSpace(guid) || fileId == 0)
+                throw new InvalidOperationException("Teaching source asset has no stable drawable identity.");
+            if (!AssetDatabase.IsValidFolder(Resources + "/SparkAdaptiveV1"))
+                AssetDatabase.CreateFolder(Resources, "SparkAdaptiveV1");
+            if (!AssetDatabase.IsValidFolder(Resources + "/SparkAdaptiveV1/Teaching"))
+                AssetDatabase.CreateFolder(Resources + "/SparkAdaptiveV1", "Teaching");
+            string key = SparkProTeachingModelLink.ResourcePrefix + guid + "_" + fileId.ToString(CultureInfo.InvariantCulture);
+            string path = Resources + "/" + key + ".asset";
+            var existing = AssetDatabase.LoadMainAssetAtPath(path);
+            if (existing)
+            {
+                var link = existing as SparkProTeachingModelLink;
+                if (!link || link.Model != model)
+                    throw new InvalidOperationException("Teaching link collision at " + path);
+                return key;
+            }
+            if (File.Exists(path))
+                throw new InvalidOperationException("Unimported or unrelated teaching link at " + path);
+            var created = ScriptableObject.CreateInstance<SparkProTeachingModelLink>();
+            var so = new SerializedObject(created);
+            so.FindProperty("model").objectReferenceValue = model;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            AssetDatabase.CreateAsset(created, path);
+            if (created.Model != model) throw new InvalidOperationException("Teaching link reference validation failed: " + path);
+            return key;
         }
 
         private static bool HasDrawableGeometry(GameObject model)

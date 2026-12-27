@@ -35,6 +35,7 @@ namespace ProjectSpark.Gameplay
 
         private SparkLevelLayout activeLayout;
         private SparkLevelLayout activeSourcePrefab;
+        private bool transitionInProgress;
 
         // =========================================================
         // PUBLIC STATE
@@ -47,6 +48,11 @@ namespace ProjectSpark.Gameplay
             activeLayout;
 
         public SparkLevelLayout ActiveSourcePrefab => activeLayout ? activeSourcePrefab : null;
+
+        // V2B: only the gate reads this when its native destination is ready.
+        internal bool CanReclaimUnusedAssets =>
+            Application.isPlaying && !transitionInProgress && activeLayout && activeSourcePrefab &&
+            objectShelf && objectShelf.isActiveAndEnabled && objectShelf.IsIdleForMemoryMaintenance;
 
         public SparkLevelLayout GetAuthoredPrefab(SparkLevelDefinition definition) =>
             catalog ? catalog.GetPrefab(definition) : null;
@@ -72,6 +78,15 @@ namespace ProjectSpark.Gameplay
             SparkLevelDefinition level,
             out string error)
         {
+            return TryResolvePrefab(level, out _, out error);
+        }
+
+        private bool TryResolvePrefab(
+            SparkLevelDefinition level,
+            out SparkLevelLayout prefab,
+            out string error)
+        {
+            prefab = null;
             error = string.Empty;
 
             if (level == null)
@@ -92,8 +107,7 @@ namespace ProjectSpark.Gameplay
                 return false;
             }
 
-            SparkLevelLayout prefab =
-                catalog.GetPrefab(level);
+            prefab = catalog.GetPrefab(level);
 
             if (prefab == null)
             {
@@ -124,7 +138,31 @@ namespace ProjectSpark.Gameplay
         public bool LoadLevel(
             SparkLevelDefinition level)
         {
-            if (!CanLoadLevel(level, out string error))
+            if (transitionInProgress)
+            {
+                Debug.LogWarning("[Spark Adaptive V2] Reentrant layout load rejected.", this);
+                return false;
+            }
+
+            transitionInProgress = true;
+            if (!activeLayout) activeSourcePrefab = null;
+            bool loaded = false;
+            try
+            {
+                BeginAdaptiveSample("load.begin");
+                loaded = LoadLevelCore(level);
+                return loaded;
+            }
+            finally
+            {
+                transitionInProgress = false;
+                RecordAdaptiveSample(loaded ? "load.ok" : "load.failed");
+            }
+        }
+
+        private bool LoadLevelCore(SparkLevelDefinition level)
+        {
+            if (!TryResolvePrefab(level, out SparkLevelLayout prefab, out string error))
             {
                 Debug.LogError(
                     "[SparkLevelLayoutLoader] " + error,
@@ -133,8 +171,14 @@ namespace ProjectSpark.Gameplay
                 return false;
             }
 
-            SparkLevelLayout prefab =
-                catalog.GetPrefab(level);
+            RecordAdaptiveSample("prefab.resolved");
+
+            ResolveShelf();
+            if (!objectShelf)
+            {
+                Debug.LogError("[LayoutLoader] SparkObjectShelf is missing.", this);
+                return false;
+            }
 
             Transform parent =
                 layoutRoot != null
@@ -143,23 +187,14 @@ namespace ProjectSpark.Gameplay
 
             SparkLevelLayout candidate = null;
 
-            // Instantiate an inactive candidate.
-            // This prevents its OnEnable() callbacks
-            // from running before the old layout is removed.
-            //
-            // Note: Unity still invokes Awake() during
-            // instantiation of an active prefab.
+            // Stage under an inactive parent; preserve the authored activeSelf
+            // flag and do not mutate the prefab asset.
             bool prefabWasActive =
                 prefab.gameObject.activeSelf;
 
             try
             {
-                // Temporarily deactivate the source prefab
-                // so the instantiated copy starts inactive.
-                //
-                // Do not modify the source prefab asset.
-                // Use an inactive staging parent instead
-                // if the prefab is stored as an active asset.
+                // Use an inactive staging parent without changing the asset.
 
                 GameObject stagingRoot =
                     new GameObject(
@@ -178,6 +213,7 @@ namespace ProjectSpark.Gameplay
                         stagingRoot.transform);
 
                     candidate.gameObject.SetActive(false);
+                    RecordAdaptiveSample("candidate.staged");
 
                     if (!candidate.Validate(
                             out string validationError))
@@ -192,22 +228,17 @@ namespace ProjectSpark.Gameplay
 
                         return false;
                     }
-                    ResolveShelf();
+                    RecordAdaptiveSample("candidate.validated");
 
-                                    
                     SparkLevelLayout previous = activeLayout;
 
                     if (previous != null)
                     {
+                        // Re-check after instantiation/validation before touching the old layout.
                         ResolveShelf();
-
-                        if (objectShelf == null)
+                        if (!objectShelf)
                         {
-                            Debug.LogError(
-                                "[LayoutLoader] Cannot replace level: " +
-                                "SparkObjectShelf is missing.",
-                                this);
-
+                            Debug.LogError("[LayoutLoader] SparkObjectShelf disappeared.", this);
                             DestroyLayoutSafely(candidate);
                             return false;
                         }
@@ -233,6 +264,10 @@ namespace ProjectSpark.Gameplay
                         // Old electrical connections, shelf registrations
                         // and level-owned objects are cleaned up here.
                         DestroyLayoutSafely(previous);
+                        activeLayout = null;
+                        activeSourcePrefab = null;
+                        RecordAdaptiveSample("previous.released");
+                        ProjectSpark.CircuitGate.SparkGateCoordinator.NoteLayoutReleased();
                     }
 
                     // Move the validated candidate into
@@ -255,11 +290,13 @@ namespace ProjectSpark.Gameplay
                             this);
 
                         activeLayout = null;
+                        activeSourcePrefab = null;
                         DestroyLayoutSafely(candidate);
                         return false;
                     }
 
                     if (Application.isPlaying) SparkSelectionController.RegisterLayoutTargets(candidate);
+                    RecordAdaptiveSample("candidate.registered");
                     LayoutLoaded?.Invoke(candidate);
 
                     if (debugLogging)
@@ -310,8 +347,32 @@ namespace ProjectSpark.Gameplay
         
 public void UnloadLevel()
 {
-    if (activeLayout == null)
+    if (transitionInProgress)
+    {
+        Debug.LogWarning("[Spark Adaptive V2] Reentrant layout unload rejected.", this);
         return;
+    }
+
+    transitionInProgress = true;
+    try
+    {
+        BeginAdaptiveSample("unload.begin");
+        UnloadLevelCore();
+    }
+    finally
+    {
+        transitionInProgress = false;
+        RecordAdaptiveSample(activeLayout ? "unload.retained" : "unload.released");
+    }
+}
+
+private void UnloadLevelCore()
+{
+    if (activeLayout == null)
+    {
+        activeSourcePrefab = null;
+        return;
+    }
 
     ResolveShelf();
 
@@ -337,8 +398,10 @@ public void UnloadLevel()
     }
 
     activeLayout = null;
+    activeSourcePrefab = null;
 
     DestroyLayoutSafely(previous);
+    ProjectSpark.CircuitGate.SparkGateCoordinator.NoteLayoutReleased();
 
     LayoutUnloaded?.Invoke();
 
@@ -531,11 +594,113 @@ private void UnregisterLayoutShelfContent(SparkLevelLayout layout)
 
 
         // =========================================================
+        // ADAPTIVE RUNTIME V2 - TRANSITION-ONLY TELEMETRY
+        // =========================================================
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private struct AdaptiveSample
+        {
+            public long sequence;
+            public string phase;
+            public int frame;
+            public double elapsedMs;
+            public bool layout;
+            public bool source;
+            public long allocatedBytes;
+        }
+
+        private readonly AdaptiveSample[] adaptiveSamples = new AdaptiveSample[64];
+        private long adaptiveSequence;
+        private double adaptiveStarted;
+#endif
+
+        [System.Diagnostics.Conditional("UNITY_EDITOR"), System.Diagnostics.Conditional("DEVELOPMENT_BUILD")]
+        private void BeginAdaptiveSample(string phase)
+        {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (!Application.isPlaying) return;
+            adaptiveStarted = Time.realtimeSinceStartupAsDouble;
+            RecordAdaptiveSample(phase);
+#endif
+        }
+
+        [System.Diagnostics.Conditional("UNITY_EDITOR"), System.Diagnostics.Conditional("DEVELOPMENT_BUILD")]
+        private void RecordAdaptiveSample(string phase)
+        {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (!Application.isPlaying) return;
+            long sequence = adaptiveSequence++;
+            adaptiveSamples[(int)(sequence % adaptiveSamples.Length)] = new AdaptiveSample
+            {
+                sequence = sequence + 1,
+                phase = phase,
+                frame = Time.frameCount,
+                elapsedMs = (Time.realtimeSinceStartupAsDouble - adaptiveStarted) * 1000.0,
+                layout = activeLayout != null,
+                source = activeSourcePrefab != null,
+                allocatedBytes = UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()
+            };
+#endif
+        }
+
+#if UNITY_EDITOR
+        [UnityEditor.MenuItem("Project Spark/Adaptive Runtime/V2 - Capture Transition Report")]
+        private static void CaptureAdaptiveRuntimeV2()
+        {
+            if (!Application.isPlaying)
+            {
+                Debug.LogWarning("[Spark Adaptive V2] Enter Play Mode and complete level navigation first.");
+                return;
+            }
+
+            var loader = UnityEngine.Object.FindFirstObjectByType<SparkLevelLayoutLoader>();
+            if (!loader)
+            {
+                Debug.LogWarning("[Spark Adaptive V2] No active layout loader found.");
+                return;
+            }
+
+            var report = new System.Text.StringBuilder();
+            report.AppendLine("SPARK Adaptive Runtime V2 - transition-only diagnostic");
+            report.AppendLine("Unity: " + Application.unityVersion);
+            report.AppendLine("Active level: " + (loader.activeLayout && loader.activeLayout.LevelDefinition
+                ? loader.activeLayout.LevelDefinition.LevelId : "(none)"));
+            report.AppendLine("Active layout: " + (loader.activeLayout != null));
+            report.AppendLine("Source prefab held: " + (loader.activeSourcePrefab != null));
+            report.AppendLine("Transition busy: " + loader.transitionInProgress);
+            report.AppendLine("Unity allocated bytes now: " + UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong());
+            report.AppendLine("NOTE: Unity allocator bytes, not Android process PSS; no forced collection.");
+            report.AppendLine("sequence,phase,frame,elapsed_ms,active_layout,source_prefab,unity_allocated_bytes");
+            long end = loader.adaptiveSequence;
+            long start = Math.Max(0L, end - loader.adaptiveSamples.Length);
+            for (long i = start; i < end; i++)
+            {
+                var sample = loader.adaptiveSamples[(int)(i % loader.adaptiveSamples.Length)];
+                report.Append(sample.sequence).Append(',').Append(sample.phase).Append(',')
+                    .Append(sample.frame).Append(',')
+                    .Append(sample.elapsedMs.ToString("F3", System.Globalization.CultureInfo.InvariantCulture)).Append(',')
+                    .Append(sample.layout).Append(',').Append(sample.source).Append(',')
+                    .Append(sample.allocatedBytes).AppendLine();
+            }
+
+            string directory = System.IO.Path.Combine(
+                System.IO.Path.GetDirectoryName(Application.dataPath), "Reports", "SparkAdaptiveRuntimeV2");
+            System.IO.Directory.CreateDirectory(directory);
+            string path = System.IO.Path.Combine(directory, "Transition_Report.txt");
+            System.IO.File.WriteAllText(path, report.ToString());
+            Debug.Log("[Spark Adaptive V2] Captured " + (end - start) + " samples: " + path);
+        }
+
+        [UnityEditor.MenuItem("Project Spark/Adaptive Runtime/V2 - Capture Transition Report", true)]
+        private static bool CanCaptureAdaptiveRuntimeV2() => Application.isPlaying;
+#endif
+
+        // =========================================================
         // UNITY LIFECYCLE
         // =========================================================
 
         private void OnDestroy()
         {
+            activeSourcePrefab = null;
             if (activeLayout == null)
                 return;
 

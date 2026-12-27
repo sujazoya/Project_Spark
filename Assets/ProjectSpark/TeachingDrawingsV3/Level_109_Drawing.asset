@@ -1,0 +1,3249 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbcf2efd0d400c45bb9124777514e60, type: 3}
+  m_Name: Level_109_Drawing
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.VisualTeaching.SparkLevelDrawingAsset
+  levelId: level_109
+  levelTitle: Thermal Endurance
+  initialPage: 0
+  pages:
+  - title: Level 109 | Thermal Endurance
+    explanation: 'Build the TRX-17, calibrate cooling, diagnose three thermal failures
+      and restore W165.
+
+      Read-only teaching reference. Native objectives decide
+      completion.'
+    caption: MISSION OVERVIEW | 6 official objectives
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: LEVEL 109
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: 6 OBJECTIVES
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: BOARD ASSEMBLY
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 1 | Assemble 124 components and cooling
+    explanation: 'Verify placement, solder contacts and both removable cooling assemblies.
+
+      Native
+      objective binding: L109_Proof_1.
+
+      Complete and verify with the original
+      level controller.'
+    caption: AUTHORED OBJECTIVE 1/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 1
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Assemble 124 components and coo\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L109_Proof_1
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 2 | Build the ten-layer network
+    explanation: 'Verify 164 native copper connections, 54 plated spans and W165.
+
+      Native
+      objective binding: L109_Proof_2.
+
+      Complete and verify with the original
+      level controller.'
+    caption: AUTHORED OBJECTIVE 2/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 2
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Build the ten-layer network
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L109_Proof_2
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 3 | Commission cooling and sensors
+    explanation: 'Measure the idle baseline, fan response and auxiliary, CPU and
+      DDR rails.
+
+      Native objective binding: L109_Proof_3.
+
+      Complete and
+      verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 3/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 3
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Commission cooling and sensors
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L109_Proof_3
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 4 | Pass thermal endurance
+    explanation: 'Run the controlled workload and ambient cycles with in-range thermal
+      and memory evidence.
+
+      Native objective binding: L109_Proof_4.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 4/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 4
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Pass thermal endurance
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L109_Proof_4
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 5 | Recover three reliability failures
+    explanation: 'Repair phase 3 loss, the CPU interface and U3''s warm contact,
+      then repeat the original thermal test.
+
+      Native objective binding: L109_Proof_5.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 5/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 5
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Recover three reliability failu\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L109_Proof_5
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 6 | Restore W165 workload authorization
+    explanation: 'Open W165, verify independent inhibition, reconnect, gather fresh
+      thermal evidence, reset U19 and requalify.
+
+      Native objective binding:
+      L109_Proof_6.
+
+      Complete and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 6/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 6
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Restore W165 workload authoriza\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L109_Proof_6
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 1
+    explanation: 'FitBoardPart: 124 authored records; 124 blocked.
+
+      SolderBoardPart:
+      124 authored records; 124 blocked.
+
+      PlateVia: 54 authored records; 54
+      blocked.
+
+      RouteCopper: 165 authored records; 165 blocked.
+
+      Reference
+      only; not an approved automated procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.2, y: 0.65}
+      label: FitBoardPart (124)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.4, y: 0.65}
+      label: SolderBoardPart (124)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.6, y: 0.65}
+      label: PlateVia (54)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-3
+      kind: 9
+      position: {x: 0.8, y: 0.65}
+      label: RouteCopper (165)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 2
+    explanation: 'VerifyObjective: 1 authored records; 0 blocked.
+
+      Unsupported:
+      11 authored records; 11 blocked.
+
+      Reference only; not an approved automated
+      procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.33333334, y: 0.65}
+      label: VerifyObjective (1)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.6666667, y: 0.65}
+      label: Unsupported (11)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: "PCB route references 1\u20134"
+    explanation: "W001: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_1; group Power di\u2026\r\nW002: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_1; group Power di\u2026\r\nW003:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_1; group Power di\u2026\r\nW004: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_1; group Pow\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 1\u20134/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 5\u20138"
+    explanation: "W005: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_1; group Power di\u2026\r\nW006: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_1; group Power di\u2026\r\nW007:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_1; group Power di\u2026\r\nW008: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_1; group Pow\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 5\u20138/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 9\u201312"
+    explanation: "W009: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_1; group Power di\u2026\r\nW010: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_1; group Power di\u2026\r\nW011:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_1; group Power di\u2026\r\nW012: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_1; group Pow\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 9\u201312/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 13\u201316"
+    explanation: "W013: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_1; group Power di\u2026\r\nW014: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_1; group Power di\u2026\r\nW015:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_1; group Power di\u2026\r\nW016: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_1; group Pow\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 13\u201316/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 17\u201320"
+    explanation: "W017: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_1; group Power di\u2026\r\nW018: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_1; group Power di\u2026\r\nW019:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_1; group Power di\u2026\r\nW020: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_1; group Pow\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 17\u201320/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 21\u201324"
+    explanation: "W021: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_1; group Power di\u2026\r\nW022: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_1; group Power di\u2026\r\nW023:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net PHASE_1_INPUT; group CP\u2026\r\nW024: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net PHASE_2_INPUT; gro\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 21\u201324/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 25\u201328"
+    explanation: "W025: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net PHASE_3_INPUT; group CP\u2026\r\nW026: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net PHASE_4_INPUT; group CP\u2026\r\nW027:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_2; group CPU VRM \u2026\r\nW028: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_2; group CPU\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 25\u201328/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 29\u201332"
+    explanation: "W029: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_2; group CPU VRM \u2026\r\nW030: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_2; group CPU VRM \u2026\r\nW031:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_2; group CPU VRM \u2026\r\nW032: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_2; group CPU\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 29\u201332/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 33\u201336"
+    explanation: "W033: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_2; group CPU VRM \u2026\r\nW034: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_2; group CPU VRM \u2026\r\nW035:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_2; group CPU VRM \u2026\r\nW036: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_2; group CPU\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 33\u201336/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 37\u201340"
+    explanation: "W037: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_2; group CPU VRM \u2026\r\nW038: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_2; group CPU VRM \u2026\r\nW039:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_2; group CPU VRM \u2026\r\nW040: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_2; group CPU\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 37\u201340/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 41\u201344"
+    explanation: "W041: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_2; group CPU VRM \u2026\r\nW042: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_2; group CPU VRM \u2026\r\nW043:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_2; group CPU VRM \u2026\r\nW044: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_2; group CPU\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 41\u201344/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 45\u201348"
+    explanation: "W045: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_2; group CPU VRM \u2026\r\nW046: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_2; group CPU VRM \u2026\r\nW047:
+      L109_TabletopFittedBoard_10\u2026 \u2192 U3.U3_DIAGNOSTIC_RX.IN | net U3_DIAGNOSTIC_RX;
+      group\u2026\r\nW048: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_3; group CPU DDR4\u2026\u2026\nReference only. Amber links are
+      PCB route relations, not direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 45\u201348/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: U3.U3_DIAGNOSTIC_RX.IN
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 49\u201352"
+    explanation: "W049: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_3; group CPU DDR4\u2026\r\nW050: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_3; group CPU DDR4\u2026\r\nW051:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_3; group CPU DDR4\u2026\r\nW052: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_3; group CPU\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 49\u201352/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 53\u201356"
+    explanation: "W053: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_3; group CPU DDR4\u2026\r\nW054: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_3; group CPU DDR4\u2026\r\nW055:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_3; group CPU DDR4\u2026\r\nW056: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_3; group CPU\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 53\u201356/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 57\u201360"
+    explanation: "W057: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_3; group CPU DDR4\u2026\r\nW058: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_3; group CPU DDR4\u2026\r\nW059:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_3; group CPU DDR4\u2026\r\nW060: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_3; group CPU\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 57\u201360/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 61\u201364"
+    explanation: "W061: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_3; group CPU DDR4\u2026\r\nW062: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_3; group CPU DDR4\u2026\r\nW063:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_3; group CPU DDR4\u2026\r\nW064: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_3; group CPU\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 61\u201364/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 65\u201368"
+    explanation: "W065: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_3; group CPU DDR4\u2026\r\nW066: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_3; group CPU DDR4\u2026\r\nW067:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_3; group CPU DDR4\u2026\r\nW068: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_3; group CPU\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 65\u201368/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 69\u201372"
+    explanation: "W069: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_3; group CPU DDR4\u2026\r\nW070: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_3; group CPU DDR4\u2026\r\nW071:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_4; group Thermal \u2026\r\nW072: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_4; group The\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 69\u201372/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 73\u201376"
+    explanation: "W073: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_4; group Thermal \u2026\r\nW074: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_4; group Thermal \u2026\r\nW075:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_4; group Thermal \u2026\r\nW076: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_4; group The\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 73\u201376/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 77\u201380"
+    explanation: "W077: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_4; group Thermal \u2026\r\nW078: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_4; group Thermal \u2026\r\nW079:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_4; group Thermal \u2026\r\nW080: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_4; group The\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 77\u201380/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 81\u201384"
+    explanation: "W081: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_4; group Thermal \u2026\r\nW082: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_4; group Thermal \u2026\r\nW083:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_4; group Thermal \u2026\r\nW084: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_4; group The\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 81\u201384/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 85\u201388"
+    explanation: "W085: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_4; group Thermal \u2026\r\nW086: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_4; group Thermal \u2026\r\nW087:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_4; group Thermal \u2026\r\nW088: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_4; group The\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 85\u201388/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 89\u201392"
+    explanation: "W089: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_4; group Thermal \u2026\r\nW090: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_4; group Thermal \u2026\r\nW091:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_4; group Thermal \u2026\r\nW092: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_4; group The\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 89\u201392/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 93\u201396"
+    explanation: "W093: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_4; group Thermal \u2026\r\nW094: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_4; group Thermal \u2026\r\nW095:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net PCIE_TRAINING_STABILITY\u2026\r\nW096: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_5; group Fir\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 93\u201396/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 97\u2013100"
+    explanation: "W097: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_5; group Firmware\u2026\r\nW098: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_5; group Firmware\u2026\r\nW099:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_5; group Firmware\u2026\r\nW100: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_5; group Fir\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 97\u2013100/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 101\u2013104"
+    explanation: "W101: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_5; group Firmware\u2026\r\nW102: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_5; group Firmware\u2026\r\nW103:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_5; group Firmware\u2026\r\nW104: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_5; group Fir\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 101\u2013104/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 105\u2013108"
+    explanation: "W105: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_5; group Firmware\u2026\r\nW106: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_5; group Firmware\u2026\r\nW107:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_5; group Firmware\u2026\r\nW108: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_5; group Fir\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 105\u2013108/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 109\u2013112"
+    explanation: "W109: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_5; group Firmware\u2026\r\nW110: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_5; group Firmware\u2026\r\nW111:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_5; group Firmware\u2026\r\nW112: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_5; group Fir\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 109\u2013112/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 113\u2013116"
+    explanation: "W113: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_5; group Firmware\u2026\r\nW114: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_5; group Firmware\u2026\r\nW115:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_5; group Firmware\u2026\r\nW116: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_5; group Fir\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 113\u2013116/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 117\u2013120"
+    explanation: "W117: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_6; group Reliabil\u2026\r\nW118: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_6; group Reliabil\u2026\r\nW119:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_6; group Reliabil\u2026\r\nW120: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_6; group Rel\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 117\u2013120/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 121\u2013124"
+    explanation: "W121: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_6; group Reliabil\u2026\r\nW122: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_6; group Reliabil\u2026\r\nW123:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_6; group Reliabil\u2026\r\nW124: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_6; group Rel\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 121\u2013124/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 125\u2013128"
+    explanation: "W125: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_6; group Reliabil\u2026\r\nW126: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_6; group Reliabil\u2026\r\nW127:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_6; group Reliabil\u2026\r\nW128: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_6; group Rel\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 125\u2013128/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 129\u2013132"
+    explanation: "W129: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_6; group Reliabil\u2026\r\nW130: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_6; group Reliabil\u2026\r\nW131:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_6; group Reliabil\u2026\r\nW132: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_6; group Rel\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 129\u2013132/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 133\u2013136"
+    explanation: "W133: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_6; group Reliabil\u2026\r\nW134: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_6; group Reliabil\u2026\r\nW135:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_6; group Reliabil\u2026\r\nW136: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_6; group Rel\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 133\u2013136/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 137\u2013140"
+    explanation: "W137: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_6; group Reliabil\u2026\r\nW138: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_6; group Reliabil\u2026\r\nW139:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_6; group Reliabil\u2026\r\nW140: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_6; group Rel\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 137\u2013140/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 141\u2013144"
+    explanation: "W141: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_7; group Safety s\u2026\r\nW142: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_7; group Safety s\u2026\r\nW143:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_7; group Safety s\u2026\r\nW144: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_7; group Saf\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 141\u2013144/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 145\u2013148"
+    explanation: "W145: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_7; group Safety s\u2026\r\nW146: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_7; group Safety s\u2026\r\nW147:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_7; group Safety s\u2026\r\nW148: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_7; group Saf\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 145\u2013148/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 149\u2013152"
+    explanation: "W149: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_7; group Safety s\u2026\r\nW150: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_7; group Safety s\u2026\r\nW151:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_7; group Safety s\u2026\r\nW152: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_7; group Saf\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 149\u2013152/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 153\u2013156"
+    explanation: "W153: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_7; group Safety s\u2026\r\nW154: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_7; group Safety s\u2026\r\nW155:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_7; group Safety s\u2026\r\nW156: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_7; group Saf\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 153\u2013156/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 157\u2013160"
+    explanation: "W157: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_7; group Safety s\u2026\r\nW158: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_7; group Safety s\u2026\r\nW159:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_7; group Safety s\u2026\r\nW160: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_7; group Saf\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 157\u2013160/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 161\u2013164"
+    explanation: "W161: L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_7; group Safety s\u2026\r\nW162: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_7; group Safety s\u2026\r\nW163:
+      L109_TabletopFittedBoard_10\u2026 \u2192 L109_TabletopFittedBoard_10\u2026
+      | net CHECK_7; group Safety s\u2026\r\nW164: L109_TabletopFittedBoard_10\u2026
+      \u2192 L109_TabletopFittedBoard_10\u2026 | net CHECK_7; group Saf\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 161\u2013164/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L109_TabletopFittedBoard_10_13x7_51/TRX17\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 165\u2013165"
+    explanation: "W165: U18.TRUSTED_THERMAL_HEALTH_\u2026 \u2192 U19.TRUSTED_THERMAL_HEALTH_\u2026
+      | net TRUSTED_THERMAL_HEALTH;\u2026\r\n\nReference only. Amber links are PCB
+      route relations, not direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 165\u2013165/165"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: U18.TRUSTED_THERMAL_HEALTH_OUT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U19.TRUSTED_THERMAL_HEALTH_IN
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: Review and verify
+    explanation: Check each authored objective using the original game controls.
+      No page energizes a circuit, sets a proof flag, or declares victory.
+    caption: NATIVE EVALUATION ONLY
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: INSPECT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: NATIVE TEST
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: OBJECTIVES
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []

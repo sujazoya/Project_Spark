@@ -1,0 +1,4042 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbcf2efd0d400c45bb9124777514e60, type: 3}
+  m_Name: Level_112_Drawing
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.VisualTeaching.SparkLevelDrawingAsset
+  levelId: level_112
+  levelTitle: The EMC Gauntlet
+  initialPage: 0
+  pages:
+  - title: Level 112 | The EMC Gauntlet
+    explanation: 'Build the 16-layer EMC-20, qualify emissions suppression, repair
+      three EMC faults and recover W209.
+
+      Read-only teaching reference. Native
+      objectives decide completion.'
+    caption: MISSION OVERVIEW | 6 official objectives
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: LEVEL 112
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: 6 OBJECTIVES
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: BOARD ASSEMBLY
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 1 | Assemble 152 components and shields
+    explanation: 'Verify each footprint and solder contact, then mount all three
+      shield cans.
+
+      Native objective binding: L112_Proof_1.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 1/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 1
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Assemble 152 components and shi\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L112_Proof_1
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 2 | Build the 16-layer network
+    explanation: 'Connect 208 native route pairs, 68 legal training spans and the
+      separate W209 jumper.
+
+      Native objective binding: L112_Proof_2.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 2/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 2
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Build the 16-layer network
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L112_Proof_2
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 3 | Calibrate and measure the emissions baseline
+    explanation: 'Verify power, reference states and fixture response, then measure
+      common and differential noise at idle.
+
+      Native objective binding: L112_Proof_3.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 3/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 3
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Calibrate and measure the emiss\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L112_Proof_3
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 4 | Verify suppression and packet integrity
+    explanation: 'Stress the board. Verify conducted, radiated, insertion loss, bonding,
+      return continuity, eye and finite packet evidence.
+
+      Native objective
+      binding: L112_Proof_4.
+
+      Complete and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 4/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 4
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Verify suppression and packet i\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L112_Proof_4
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 5 | Repair three EMC faults
+    explanation: 'Measure and repair the shield seam, L1 common-mode choke and V44
+      stitching via.
+
+      Native objective binding: L112_Proof_5.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 5/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 5
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Repair three EMC faults
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L112_Proof_5
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 6 | Restore W209 workload authorization
+    explanation: 'Open W209, prove independent inhibition, reconnect, reset U9 after
+      fresh evidence and requalify.
+
+      Native objective binding: L112_Proof_6.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 6/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 6
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Restore W209 workload authoriza\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L112_Proof_6
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 1
+    explanation: 'FitBoardPart: 152 authored records; 152 blocked.
+
+      SolderBoardPart:
+      152 authored records; 152 blocked.
+
+      PlateVia: 68 authored records; 68
+      blocked.
+
+      RouteCopper: 209 authored records; 209 blocked.
+
+      Reference
+      only; not an approved automated procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.2, y: 0.65}
+      label: FitBoardPart (152)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.4, y: 0.65}
+      label: SolderBoardPart (152)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.6, y: 0.65}
+      label: PlateVia (68)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-3
+      kind: 9
+      position: {x: 0.8, y: 0.65}
+      label: RouteCopper (209)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 2
+    explanation: 'VerifyObjective: 1 authored records; 0 blocked.
+
+      Unsupported:
+      35 authored records; 35 blocked.
+
+      Reference only; not an approved automated
+      procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.33333334, y: 0.65}
+      label: VerifyObjective (1)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.6666667, y: 0.65}
+      label: Unsupported (35)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: "PCB route references 1\u20134"
+    explanation: "W001: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW002: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Input po\u2026\r\nW003: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW004: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Inp\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 1\u20134/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W001\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W001\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W002\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W002\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W003\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W003\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W004\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W004\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 5\u20138"
+    explanation: "W005: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW006: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Input po\u2026\r\nW007: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW008: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Inp\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 5\u20138/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W005\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W005\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W006\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W006\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W007\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W007\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W008\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W008\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 9\u201312"
+    explanation: "W009: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW010: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Input po\u2026\r\nW011: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW012: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Inp\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 9\u201312/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W009\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W009\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W010\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W010\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W011\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W011\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W012\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W012\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 13\u201316"
+    explanation: "W013: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW014: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Input po\u2026\r\nW015: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW016: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Inp\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 13\u201316/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W013\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W013\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W014\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W014\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W015\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W015\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W016\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W016\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 17\u201320"
+    explanation: "W017: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW018: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Input po\u2026\r\nW019: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW020: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Inp\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 17\u201320/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W017\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W017\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W018\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W018\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W019\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W019\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W020\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W020\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 21\u201324"
+    explanation: "W021: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW022: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Input po\u2026\r\nW023: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW024: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Inp\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 21\u201324/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W021\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W021\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W022\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W022\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W023\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W023\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W024\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W024\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 25\u201328"
+    explanation: "W025: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW026: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Input po\u2026\r\nW027: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW028: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Inp\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 25\u201328/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W025\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W025\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W026\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W026\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W027\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W027\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W028\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W028\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 29\u201332"
+    explanation: "W029: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_1; group Input po\u2026\r\nW030: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_1; group
+      Input po\u2026\r\nW031: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 U2.REFCLK_P.B
+      | net REFCLK_P; group Clock a\u2026\r\nW032: ArtRoot/EMC20-EDU-1 trainin\u2026
+      \u2192 U2.REFCLK_N.B | net REFCLK_N; group Clock a\u2026\r\n\nReference only.
+      Amber links are PCB route relations, not direct jumpers. Full endpoint IDs:
+      Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 29\u201332/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W029\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W029\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W030\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W030\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/REFC\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: U2.REFCLK_P.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/REFC\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: U2.REFCLK_N.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 33\u201336"
+    explanation: "W033: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW034: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clock an\u2026\r\nW035: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW036: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 33\u201336/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W033\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W033\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W034\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W034\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W035\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W035\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W036\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W036\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 37\u201340"
+    explanation: "W037: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW038: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clock an\u2026\r\nW039: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW040: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 37\u201340/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W037\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W037\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W038\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W038\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W039\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W039\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W040\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W040\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 41\u201344"
+    explanation: "W041: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW042: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clock an\u2026\r\nW043: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW044: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 41\u201344/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W041\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W041\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W042\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W042\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W043\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W043\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W044\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W044\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 45\u201348"
+    explanation: "W045: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW046: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clock an\u2026\r\nW047: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW048: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 45\u201348/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W045\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W045\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W046\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W046\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W047\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W047\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W048\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W048\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 49\u201352"
+    explanation: "W049: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW050: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clock an\u2026\r\nW051: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW052: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 49\u201352/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W049\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W049\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W050\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W050\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W051\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W051\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W052\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W052\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 53\u201356"
+    explanation: "W053: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW054: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clock an\u2026\r\nW055: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW056: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 53\u201356/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W053\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W053\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W054\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W054\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W055\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W055\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W056\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W056\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 57\u201360"
+    explanation: "W057: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW058: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clock an\u2026\r\nW059: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_2; group Clock an\u2026\r\nW060: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_2; group
+      Clo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 57\u201360/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W057\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W057\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W058\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W058\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W059\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W059\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W060\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W060\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 61\u201364"
+    explanation: "W061: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net LANE0_P; group High-spe\u2026\r\nW062: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net LANE0_N; group
+      High-spe\u2026\r\nW063: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net LANE1_P; group High-spe\u2026\r\nW064: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net LANE1_N; group
+      Hig\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 61\u201364/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/LANE\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/U13.\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/LANE\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/U13.\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/LANE\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/U13.\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/LANE\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/U13.\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 65\u201368"
+    explanation: "W065: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net LANE2_P; group High-spe\u2026\r\nW066: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net LANE2_N; group
+      High-spe\u2026\r\nW067: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net LANE3_P; group High-spe\u2026\r\nW068: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net LANE3_N; group
+      Hig\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 65\u201368/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/LANE\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/U13.\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/LANE\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/U13.\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/LANE\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/U13.\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/LANE\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/U13.\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 69\u201372"
+    explanation: "W069: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_3; group High-spe\u2026\r\nW070: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_3; group
+      High-spe\u2026\r\nW071: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_3; group High-spe\u2026\r\nW072: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_3; group
+      Hig\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 69\u201372/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W069\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W069\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W070\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W070\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W071\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W071\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W072\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W072\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 73\u201376"
+    explanation: "W073: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_3; group High-spe\u2026\r\nW074: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_3; group
+      High-spe\u2026\r\nW075: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_3; group High-spe\u2026\r\nW076: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_3; group
+      Hig\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 73\u201376/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W073\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W073\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W074\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W074\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W075\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W075\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W076\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W076\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 77\u201380"
+    explanation: "W077: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_3; group High-spe\u2026\r\nW078: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_3; group
+      High-spe\u2026\r\nW079: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_3; group High-spe\u2026\r\nW080: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_3; group
+      Hig\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 77\u201380/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W077\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W077\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W078\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W078\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W079\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W079\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W080\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W080\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 81\u201384"
+    explanation: "W081: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_3; group High-spe\u2026\r\nW082: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_3; group
+      High-spe\u2026\r\nW083: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_3; group High-spe\u2026\r\nW084: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_3; group
+      Hig\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 81\u201384/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W081\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W081\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W082\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W082\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W083\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W083\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W084\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W084\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 85\u201388"
+    explanation: "W085: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_3; group High-spe\u2026\r\nW086: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_3; group
+      High-spe\u2026\r\nW087: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_3; group High-spe\u2026\r\nW088: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_3; group
+      Hig\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 85\u201388/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W085\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W085\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W086\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W086\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W087\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W087\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W088\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W088\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 89\u201392"
+    explanation: "W089: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_3; group High-spe\u2026\r\nW090: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_3; group
+      High-spe\u2026\r\nW091: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net FILTER_BIAS; group Comm\u2026\r\nW092: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 89\u201392/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W089\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W089\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W090\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W090\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/L1 f\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/U18.\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W092\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W092\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 93\u201396"
+    explanation: "W093: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW094: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Common-m\u2026\r\nW095: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW096: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 93\u201396/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W093\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W093\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W094\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W094\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W095\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W095\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W096\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W096\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 97\u2013100"
+    explanation: "W097: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW098: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Common-m\u2026\r\nW099: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW100: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 97\u2013100/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W097\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W097\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W098\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W098\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W099\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W099\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W100\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W100\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 101\u2013104"
+    explanation: "W101: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW102: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Common-m\u2026\r\nW103: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW104: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 101\u2013104/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W101\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W101\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W102\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W102\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W103\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W103\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W104\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W104\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 105\u2013108"
+    explanation: "W105: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW106: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Common-m\u2026\r\nW107: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW108: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 105\u2013108/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W105\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W105\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W106\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W106\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W107\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W107\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W108\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W108\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 109\u2013112"
+    explanation: "W109: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW110: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Common-m\u2026\r\nW111: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW112: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 109\u2013112/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W109\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W109\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W110\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W110\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W111\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W111\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W112\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W112\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 113\u2013116"
+    explanation: "W113: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW114: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Common-m\u2026\r\nW115: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW116: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 113\u2013116/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W113\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W113\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W114\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W114\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W115\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W115\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W116\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W116\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 117\u2013120"
+    explanation: "W117: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW118: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Common-m\u2026\r\nW119: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_4; group Common-m\u2026\r\nW120: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_4; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 117\u2013120/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W117\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W117\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W118\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W118\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W119\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W119\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W120\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W120\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 121\u2013124"
+    explanation: "W121: U20.CAN1_BOND.A \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026
+      | net CAN1_BOND; group Return\u2026\r\nW122: ArtRoot/EMC20-EDU-1 trainin\u2026
+      \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW123:
+      ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026
+      | net CHECK_5; group Return p\u2026\r\nW124: ArtRoot/EMC20-EDU-1 trainin\u2026
+      \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group Return p\u2026\r\n\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 121\u2013124/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: U20.CAN1_BOND.A
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/CAN1\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W122\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W122\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W123\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W123\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W124\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W124\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 125\u2013128"
+    explanation: "W125: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW126: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Return p\u2026\r\nW127: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW128: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Ret\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 125\u2013128/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W125\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W125\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W126\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W126\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W127\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W127\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W128\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W128\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 129\u2013132"
+    explanation: "W129: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW130: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Return p\u2026\r\nW131: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW132: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Ret\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 129\u2013132/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W129\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W129\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W130\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W130\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W131\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W131\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W132\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W132\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 133\u2013136"
+    explanation: "W133: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW134: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Return p\u2026\r\nW135: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW136: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Ret\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 133\u2013136/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W133\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W133\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W134\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W134\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W135\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W135\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W136\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W136\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 137\u2013140"
+    explanation: "W137: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW138: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Return p\u2026\r\nW139: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net RETURN_STITCH; group Re\u2026\r\nW140: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Ret\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 137\u2013140/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W137\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W137\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W138\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W138\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/U12.\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/U12.\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W140\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W140\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 141\u2013144"
+    explanation: "W141: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW142: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Return p\u2026\r\nW143: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW144: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Ret\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 141\u2013144/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W141\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W141\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W142\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W142\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W143\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W143\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W144\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W144\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 145\u2013148"
+    explanation: "W145: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW146: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Return p\u2026\r\nW147: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW148: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Ret\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 145\u2013148/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W145\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W145\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W146\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W146\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W147\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W147\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W148\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W148\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 149\u2013152"
+    explanation: "W149: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_5; group Return p\u2026\r\nW150: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_5; group
+      Return p\u2026\r\nW151: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW152: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Rad\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 149\u2013152/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W149\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W149\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W150\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W150\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W151\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W151\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W152\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W152\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 153\u2013156"
+    explanation: "W153: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW154: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Radiated\u2026\r\nW155: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW156: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Rad\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 153\u2013156/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W153\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W153\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W154\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W154\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W155\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W155\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W156\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W156\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 157\u2013160"
+    explanation: "W157: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW158: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Radiated\u2026\r\nW159: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW160: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Rad\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 157\u2013160/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W157\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W157\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W158\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W158\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W159\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W159\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W160\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W160\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 161\u2013164"
+    explanation: "W161: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW162: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Radiated\u2026\r\nW163: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW164: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Rad\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 161\u2013164/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W161\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W161\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W162\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W162\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W163\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W163\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W164\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W164\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 165\u2013168"
+    explanation: "W165: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW166: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Radiated\u2026\r\nW167: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW168: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Rad\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 165\u2013168/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W165\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W165\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W166\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W166\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W167\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W167\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W168\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W168\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 169\u2013172"
+    explanation: "W169: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW170: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Radiated\u2026\r\nW171: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW172: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Rad\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 169\u2013172/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W169\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W169\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W170\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W170\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W171\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W171\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W172\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W172\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 173\u2013176"
+    explanation: "W173: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW174: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Radiated\u2026\r\nW175: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW176: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Rad\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 173\u2013176/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W173\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W173\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W174\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W174\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W175\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W175\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W176\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W176\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 177\u2013180"
+    explanation: "W177: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW178: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Radiated\u2026\r\nW179: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_6; group Radiated\u2026\r\nW180: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_6; group
+      Rad\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 177\u2013180/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W177\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W177\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W178\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W178\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W179\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W179\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W180\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W180\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 181\u2013184"
+    explanation: "W181: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW182: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Protecti\u2026\r\nW183: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW184: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Pro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 181\u2013184/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W181\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W181\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W182\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W182\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W183\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W183\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W184\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W184\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 185\u2013188"
+    explanation: "W185: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW186: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Protecti\u2026\r\nW187: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW188: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Pro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 185\u2013188/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W185\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W185\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W186\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W186\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W187\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W187\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W188\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W188\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 189\u2013192"
+    explanation: "W189: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW190: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Protecti\u2026\r\nW191: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW192: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Pro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 189\u2013192/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W189\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W189\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W190\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W190\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W191\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W191\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W192\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W192\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 193\u2013196"
+    explanation: "W193: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW194: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Protecti\u2026\r\nW195: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW196: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Pro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 193\u2013196/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W193\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W193\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W194\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W194\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W195\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W195\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W196\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W196\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 197\u2013200"
+    explanation: "W197: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW198: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Protecti\u2026\r\nW199: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW200: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Pro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 197\u2013200/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W197\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W197\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W198\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W198\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W199\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W199\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W200\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W200\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 201\u2013204"
+    explanation: "W201: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW202: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Protecti\u2026\r\nW203: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW204: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Pro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 201\u2013204/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W201\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W201\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W202\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W202\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W203\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W203\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W204\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W204\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 205\u2013208"
+    explanation: "W205: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW206: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Protecti\u2026\r\nW207: ArtRoot/EMC20-EDU-1 trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1
+      trainin\u2026 | net CHECK_7; group Protecti\u2026\r\nW208: ArtRoot/EMC20-EDU-1
+      trainin\u2026 \u2192 ArtRoot/EMC20-EDU-1 trainin\u2026 | net CHECK_7; group
+      Pro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 205\u2013208/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W205\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W205\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W206\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W206\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W207\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W207\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W208\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "ArtRoot/EMC20-EDU-1 training circuit/W208\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 209\u2013209"
+    explanation: "W209: U21.EMC_QUALIFIED_OUT \u2192 U9.EMC_QUALIFIED_IN | net EMC_QUALIFIED;
+      group In\u2026\r\n\nReference only. Amber links are PCB route relations, not
+      direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 209\u2013209/209"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: U21.EMC_QUALIFIED_OUT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U9.EMC_QUALIFIED_IN
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: Review and verify
+    explanation: Check each authored objective using the original game controls.
+      No page energizes a circuit, sets a proof flag, or declares victory.
+    caption: NATIVE EVALUATION ONLY
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: INSPECT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: NATIVE TEST
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: OBJECTIVES
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []

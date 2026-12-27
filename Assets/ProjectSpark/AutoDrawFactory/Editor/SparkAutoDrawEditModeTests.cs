@@ -13,6 +13,45 @@ namespace ProjectSpark.AutoDrawFactory.Editor
     public sealed class SparkAutoDrawEditModeTests
     {
         [Test]
+        public void FinalNativeDrawingAlgorithms()
+        {
+            Assert.That(ProjectSpark.UI.VisualTeaching.SparkSchematicRenderer.TestSeriesLayoutV8(),Does.StartWith("PASS"));
+            Assert.That(ProjectSpark.UI.VisualTeaching.SparkSchematicRenderer.TestPrecisionV9(),Does.StartWith("PASS"));
+            Assert.That(ProjectSpark.UI.VisualTeaching.SparkSchematicRenderer.TestTopologyV10(),Does.StartWith("PASS"));
+            Assert.That(ProjectSpark.UI.VisualTeaching.SparkSchematicRenderer.TestNetEquivalenceFinal(),Does.StartWith("PASS"));
+        }
+
+        [MenuItem("Tools/Project Spark/Visual Teaching/FINAL - Export 130-level source readiness")]
+        public static void ExportFinalReadiness()
+        {
+            if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)
+            {Debug.LogWarning("Stop Play Mode and wait for compilation before readiness audit.");return;}
+            var definitions=AssetDatabase.FindAssets("t:SparkLevelDefinition").Select(AssetDatabase.GUIDToAssetPath)
+                .Select(AssetDatabase.LoadAssetAtPath<ProjectSpark.Gameplay.SparkLevelDefinition>).Where(a=>a).ToArray();
+            var drawings=AssetDatabase.FindAssets("t:SparkLevelDrawingAsset").Select(AssetDatabase.GUIDToAssetPath)
+                .Select(AssetDatabase.LoadAssetAtPath<ProjectSpark.UI.VisualTeaching.SparkLevelDrawingAsset>).Where(a=>a).ToArray();
+            var plans=AssetDatabase.FindAssets("t:SparkAutoDrawPlan").Select(AssetDatabase.GUIDToAssetPath)
+                .Select(AssetDatabase.LoadAssetAtPath<SparkAutoDrawPlan>).Where(a=>a).ToArray();
+            var native=AssetDatabase.FindAssets("t:SparkNativeWiringPlan").Select(AssetDatabase.GUIDToAssetPath)
+                .Select(AssetDatabase.LoadAssetAtPath<SparkNativeWiringPlan>).Where(a=>a).ToArray();
+            var rows=new System.Collections.Generic.List<string>{"Level,DefinitionAssets,DrawingAssets,ValidDrawingAssets,FactoryAssets,FactoryState,FactoryRecordedApproved,NativePlanAssets,NativeRecordedApproved,Runtime"};
+            for(int level=1;level<=130;level++)
+            {
+                var key="level_"+level;
+                var d=drawings.Where(a=>ProjectSpark.UI.VisualTeaching.SparkDrawCurrentLevel.TeachingRegistryKey(a.levelId)==key).ToArray();
+                var f=plans.Where(a=>a.LevelNumber==level).ToArray();
+                var n=native.Where(a=>a.LevelNumber==level).ToArray();
+                string state=f.Length==1?f[0].State.ToString():f.Length==0?"Missing":"Ambiguous";
+                rows.Add(SparkAutoDrawCsv.Encode(new object[]{level,definitions.Count(a=>a.LevelNumber==level),d.Length,
+                    d.Count(a=>a.PageCount>0),f.Length,state,f.Count(a=>a.IsApproved),n.Length,n.Count(a=>a.IsApproved),"NOT RUN"}));
+            }
+            string folder="Reports/SparkV12_AAA_FINAL";Directory.CreateDirectory(folder);
+            string report=Path.Combine(folder,"SourceReadiness_"+DateTime.UtcNow.ToString("yyyyMMdd_HHmmss")+".csv");
+            File.WriteAllLines(report,rows);
+            Debug.Log("FINAL source inventory exported: "+report+". Asset presence/recorded approval is not runtime certification.");
+        }
+
+        [Test]
         public void BaselineDefineOrderIsCanonical()
         {
             const string prefix = "  scriptingDefineSymbols:\n    Android: ";

@@ -25,7 +25,7 @@ namespace ProjectSpark.UI
         [SerializeField] private TMP_Text selectedToolText;
 
         [Header("Three Modes")]
-        [SerializeField] private DisplayMode startMode = DisplayMode.Hidden;
+        [SerializeField] private DisplayMode startMode = DisplayMode.Icons;
         [SerializeField, Min(48f)] private float iconsWidth = 94f;
         [SerializeField, Min(180f)] private float completeWidth = 324f;
         [SerializeField, Min(0.05f)] private float animationSeconds = 0.32f;
@@ -53,11 +53,87 @@ namespace ProjectSpark.UI
         [SerializeField] private UnityEvent onResetScene = new UnityEvent();
 
         public DisplayMode CurrentMode { get; private set; }
+        public RectTransform GestureVisual => drawer;
+        public bool GestureNativeReady => CurrentMode!=DisplayMode.Hidden && motion==null && isActiveAndEnabled;
         public int SelectedTool { get; private set; }
         public event Action<DisplayMode> ModeChanged;
         public event Action<int> ToolSelected;
 
         private Coroutine motion;
+        [SerializeField] private RectTransform content;
+        [SerializeField] private ScrollRect scroll;
+        private readonly System.Collections.Generic.Dictionary<string, Button> panels = new();
+        private readonly System.Collections.Generic.Dictionary<string, Func<bool>> states = new();
+        private readonly System.Collections.Generic.List<TMP_Text> panelLabels = new();
+        private float nextRefresh;
+
+        public void EnsureLayout()
+        {
+            if (content || !drawer) return;
+            var viewport = new GameObject("UnifiedViewport", typeof(RectTransform), typeof(Image), typeof(RectMask2D), typeof(ScrollRect));
+            var v = (RectTransform)viewport.transform;
+            v.SetParent(drawer, false);
+            v.anchorMin = Vector2.zero; v.anchorMax = Vector2.one;
+            v.offsetMin = new Vector2(6, 8); v.offsetMax = new Vector2(-6, -8);
+            viewport.GetComponent<Image>().color = new Color(0,0,0,.01f);
+            scroll = viewport.GetComponent<ScrollRect>();
+            content = new GameObject("UnifiedRows", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter)).GetComponent<RectTransform>();
+            content.SetParent(v,false); content.anchorMin = new Vector2(0,1); content.anchorMax = Vector2.one;
+            content.pivot = new Vector2(.5f,1); content.sizeDelta = Vector2.zero; content.anchoredPosition = Vector2.zero;
+            var layout = content.GetComponent<VerticalLayoutGroup>(); layout.spacing = 4; layout.childControlHeight = true; layout.childControlWidth = true; layout.childForceExpandHeight = false; layout.childForceExpandWidth = true;
+            content.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            scroll.viewport = v; scroll.content = content; scroll.horizontal = false; scroll.movementType = ScrollRect.MovementType.Clamped;
+            foreach (var button in toolButtons) if (button) { button.transform.SetParent(content,false); var e = button.GetComponent<LayoutElement>() ?? button.gameObject.AddComponent<LayoutElement>(); e.preferredHeight = 48; }
+            if (expandedHeader) expandedHeader.SetActive(false);
+            if (expandedFooter) expandedFooter.SetActive(false);
+            if (modeButton) modeButton.transform.SetAsLastSibling();
+        }
+
+        internal void AddPanelShortcut(string label, Action activate, UnityEngine.Object owner, Func<bool> visible = null)
+        {
+            EnsureLayout(); if (!content || panels.ContainsKey(label)) return;
+            var existing = content.Find(label);
+            if (existing) { BindRow(label, existing.GetComponent<Button>(), activate, owner, visible); return; }
+            var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
+            go.transform.SetParent(content,false); go.GetComponent<LayoutElement>().preferredHeight = 48;
+            var image = go.GetComponent<Image>(); image.color = normalColor;
+            var button = go.GetComponent<Button>(); button.targetGraphic = image;
+            
+            string glyph = label switch { "Wire Manager" => "WM", "Fault Inspector" => "FI", "Shop Quick Access" => "SH", "Teaching Whiteboard" => "WB", "Tutorial" => "TU", "Objectives" => "OB", "Spark Live" => "SL", _ => "SM" };
+            MakeLabel(go.transform, glyph, 0, 56, false);
+            var text = MakeLabel(go.transform, label, 62, 0, true); panelLabels.Add(text);
+            text.gameObject.SetActive(CurrentMode == DisplayMode.Complete);
+            BindRow(label,button,activate,owner,visible);
+        }
+        private void BindRow(string label, Button button, Action activate, UnityEngine.Object owner, Func<bool> visible)
+        {
+            if (!button) return;
+            button.onClick.AddListener(() => { if (owner) activate?.Invoke(); });
+            button.interactable = owner != null;
+            panels.Add(label,button); states.Add(label,visible);
+            var texts = button.GetComponentsInChildren<TMP_Text>(true);
+            if (texts.Length > 1 && !panelLabels.Contains(texts[1])) panelLabels.Add(texts[1]);
+        }
+        public void BakeRows()
+        {
+            EnsureLayout();
+            foreach (var name in new[] { "Wire Manager", "Fault Inspector", "Shop Quick Access", "Teaching Whiteboard", "Tutorial", "Objectives", "Spark Live", "Spark Mission" })
+                if (!content.Find(name)) AddPanelShortcut(name, null, null);
+            panels.Clear(); states.Clear();
+        }
+        private TMP_Text MakeLabel(Transform parent,string value,float left,float width,bool stretch)
+        {
+            var text = new GameObject("Label",typeof(RectTransform),typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+            text.transform.SetParent(parent,false); var r=text.rectTransform;
+            r.anchorMin=Vector2.zero; r.anchorMax=new Vector2(stretch?1:0,1); r.offsetMin=new Vector2(left,0); r.offsetMax=new Vector2(stretch?-6:left+width,0);
+            text.font=selectedToolText?selectedToolText.font:TMP_Settings.defaultFontAsset; text.text=value; text.fontSize=18; text.enableAutoSizing=true; text.fontSizeMin=12; text.fontSizeMax=18; text.alignment=stretch?TextAlignmentOptions.MidlineLeft:TextAlignmentOptions.Center; text.raycastTarget=false; return text;
+        }
+        private void LateUpdate()
+        {
+            if (CurrentMode == DisplayMode.Hidden || Time.unscaledTime < nextRefresh) return; nextRefresh=Time.unscaledTime+.15f;
+            foreach(var pair in panels) if(pair.Value && states[pair.Key]!=null) { var color = states[pair.Key]() ? new Color(.08f,.42f,.32f,1f) : normalColor; if (pair.Value.targetGraphic.color != color) pair.Value.targetGraphic.color=color; }
+        }
+
         private int direction = 1;
         private bool initialized;
         private readonly UnityAction[] clickActions = new UnityAction[9];
@@ -83,15 +159,17 @@ namespace ProjectSpark.UI
 
         private void Start()
         {
+            EnsureLayout();
             Canvas.ForceUpdateCanvases();
             initialized = true;
-            SetModeImmediate(startMode);
+            SetModeImmediate(startMode == DisplayMode.Hidden ? DisplayMode.Icons : startMode);
             UpdateSelectedVisuals();
         }
 
         private void OnDisable()
         {
             if (motion != null) { StopCoroutine(motion); motion = null; }
+            if (initialized) SetModeImmediate(CurrentMode);
         }
 
         private void OnDestroy()
@@ -115,12 +193,18 @@ namespace ProjectSpark.UI
 
         public void ShowIcons() => ChangeMode(DisplayMode.Icons);
         public void ShowComplete() => ChangeMode(DisplayMode.Complete);
+
+        internal void ShowQuickAccess()
+        {
+            ShowIcons();
+        }
         public void HideDrawer() => ChangeMode(DisplayMode.Hidden);
         public void CycleMode() => NextMode();
 
         public void ChangeMode(DisplayMode mode)
         {
             if (drawer == null) return;
+            ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.NativeWillWrite(drawer);
             mode = (DisplayMode)Mathf.Clamp((int)mode, 0, 2);
             CurrentMode = mode;
             if (mode == DisplayMode.Hidden) direction = 1;
@@ -138,6 +222,7 @@ namespace ProjectSpark.UI
         public void SetModeImmediate(DisplayMode mode)
         {
             if (drawer == null) return;
+            ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.NativeWillWrite(drawer);
             if (motion != null) { StopCoroutine(motion); motion = null; }
             CurrentMode = mode;
             if (mode == DisplayMode.Hidden) direction = 1;
@@ -189,8 +274,9 @@ namespace ProjectSpark.UI
 
         private void SetExpandedElements(bool expanded)
         {
-            if (expandedHeader != null) expandedHeader.SetActive(expanded);
-            if (expandedFooter != null) expandedFooter.SetActive(expanded);
+            foreach (var label in panelLabels) if (label) label.gameObject.SetActive(expanded);
+            if (expandedHeader != null) expandedHeader.SetActive(false);
+            if (expandedFooter != null) expandedFooter.SetActive(false);
             for (int i = 0; i < 9; i++)
             {
                 if (toolNames != null && i < toolNames.Length && toolNames[i] != null)

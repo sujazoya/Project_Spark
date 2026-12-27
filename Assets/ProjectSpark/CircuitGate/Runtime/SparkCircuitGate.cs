@@ -1,5 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using ProjectSpark.GlobalServices.Health;
+using ProjectSpark.RuntimeOmega;
 
 namespace ProjectSpark.CircuitGate
 {
@@ -31,6 +35,197 @@ namespace ProjectSpark.CircuitGate
         [SerializeField, Range(0,1)] private float soundVolume=.65f;
         [SerializeField] private AudioClip failureCue;
         private SparkGateCoordinator coordinator;
+
+        // V3: the existing persistent overlay owns the scalar governor; no new
+        // manager, render pipeline clone, preference or quality-settings edit.
+        private struct WorkloadPolicy
+        {
+            internal int Level;
+            private int heavy, light;
+            internal void Observe(bool high, bool low)
+            {
+                if(high)
+                {
+                    light=0;
+                    if(++heavy>=2){Level=Mathf.Min(2,Level+1);heavy=0;}
+                }
+                else if(low)
+                {
+                    heavy=0;
+                    if(++light>=6){Level=Mathf.Max(0,Level-1);light=0;}
+                }
+                else heavy=light=0;
+            }
+        }
+        private WorkloadPolicy cpuPolicy,gpuPolicy;
+        private double windowSeconds;
+        private int windowFrames, slowFrames;
+        private SparkHealthMonitor health;
+        private double nextHealthBind, nextScaleChange, lastHealthSample;
+        private UniversalRenderPipelineAsset ownedPipeline;
+        private float ownedBaseline,lastScale;
+        private bool externalScaleOwner;
+        private double latestCpuMs=-1,latestGpuMs=-1;
+        private int scaleChanges;
+        private static bool adaptiveWorkload=true;
+#if DEVELOPMENT_BUILD && !UNITY_EDITOR
+        private bool deviceCaptureStarted;
+#endif
+        public static int PresentationPressure => adaptiveWorkload && Instance && Instance.isActiveAndEnabled
+            ? Instance.cpuPolicy.Level : 0;
+        public static int GpuPressure => adaptiveWorkload && Instance && Instance.isActiveAndEnabled &&
+            Instance.latestCpuMs>0 && Instance.latestGpuMs>0 && Time.realtimeSinceStartupAsDouble-Instance.lastHealthSample<=12
+            ? Instance.gpuPolicy.Level : 0;
+        public static float CurrentRenderScale => GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset p
+            ? p.renderScale : -1f;
+        public static string WorkloadSnapshot()
+        {
+            var g=Instance;
+            return g ? $"enabled={adaptiveWorkload} cpuTier={PresentationPressure} gpuTier={GpuPressure} cpuMs={g.latestCpuMs:F2} gpuMs={g.latestGpuMs:F2} renderScale={CurrentRenderScale:F2} scaleChanges={g.scaleChanges}"
+                : "native gate unavailable";
+        }
+
+        private void ResetWindow()
+        { windowSeconds=0;windowFrames=slowFrames=0; }
+
+        private void UnbindHealth()
+        {
+            if(health)health.SamplePublished-=ObserveHealth;
+            health=null;
+            latestCpuMs=latestGpuMs=-1;
+        }
+        private void ObserveHealth()
+        {
+            // Reuse the native Health timing collector. No second GPU timing
+            // capture pipeline. Invalid/unsupported samples never lower resolution.
+            if(!adaptiveWorkload || !health || !health.HasSample || health.Paused ||
+                IsBlockingGameplayInput || Time.timeScale<=0 || !Application.isFocused) return;
+            var sample=health.Latest;
+            double cpu=sample.cpuFrameMs,gpu=sample.gpuFrameMs;
+            bool validCpu=cpu>0 && !double.IsNaN(cpu) && !double.IsInfinity(cpu);
+            bool validGpu=gpu>0 && !double.IsNaN(gpu) && !double.IsInfinity(gpu);
+            latestCpuMs=validCpu?cpu:-1;
+            latestGpuMs=validGpu?gpu:-1;
+            lastHealthSample=Time.realtimeSinceStartupAsDouble;
+            if(!validGpu || !validCpu){gpuPolicy.Observe(false,false);return;}
+            double target=OmegaFrameScheduler.CurrentTargetFrameMs;
+            bool high=gpu>target*1.05 && gpu>=cpu*.95;
+            bool low=gpu<target*.78 && sample.p95Ms<=target*1.10;
+            gpuPolicy.Observe(high,low);
+        }
+        private void TickWorkload()
+        {
+            if(!adaptiveWorkload || !Application.isPlaying || Instance!=this || IsBlockingGameplayInput ||
+                Time.timeScale<=0 || !Application.isFocused)
+            { ResetWindow();return; }
+
+            double now=Time.realtimeSinceStartupAsDouble;
+            if((!health || !health.isActiveAndEnabled) && now>=nextHealthBind)
+            {
+                nextHealthBind=now+5;
+                UnbindHealth();
+                health=FindFirstObjectByType<SparkHealthMonitor>();
+                if(health && health.isActiveAndEnabled)health.SamplePublished+=ObserveHealth;
+                else health=null;
+            }
+            double dt=Time.unscaledDeltaTime;
+            if(dt<=0 || dt>1 || double.IsNaN(dt)){ResetWindow();return;}
+            double target=OmegaFrameScheduler.CurrentTargetFrameMs;
+            windowSeconds+=dt;windowFrames++;
+            if(dt*1000>target*1.25)slowFrames++;
+            if(windowSeconds>=1)
+            {
+                double mean=1000*windowSeconds/windowFrames;
+                double slow=(double)slowFrames/windowFrames;
+                cpuPolicy.Observe(mean>target*1.12 || slow>.25,mean<=target*1.05 && slow<.05);
+                ResetWindow();
+            }
+#if DEVELOPMENT_BUILD && !UNITY_EDITOR
+            // Existing V5 probe, only in a DEVELOPMENT player, once after the
+            // actual laboratory is ready. No release-build telemetry.
+            if(!deviceCaptureStarted && Application.platform==RuntimePlatform.Android &&
+                ProjectSpark.Bootstrap.Bootstrap.IsPerformanceGameplayReady())
+            {
+                OmegaPerformanceProbe.Launch(false,180);
+                deviceCaptureStarted=OmegaPerformanceProbe.Current!=null;
+            }
+#endif
+        }
+
+        // Called only by the native level-specific Ready path, while fully covered.
+        internal void ApplyAdaptiveGpuAtLevelReady(int request)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(!adaptiveWorkload || !IsCovered(request) || Application.platform!=RuntimePlatform.Android ||
+                !ProjectSpark.Bootstrap.Bootstrap.IsPerformanceGameplayReady() ||
+                latestGpuMs<=0 || latestCpuMs<=0 || Time.realtimeSinceStartupAsDouble-lastHealthSample>12 ||
+                externalScaleOwner || Time.realtimeSinceStartupAsDouble<nextScaleChange) return;
+            var asset=GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+            if(!asset)return;
+            if(ownedPipeline && ownedPipeline!=asset)
+            {
+                RestoreOwnedScale();
+                return; // respect a quality/profile switch
+            }
+            if(!ownedPipeline)
+            {
+                // This project's reviewed Mobile_RPAsset baseline is 0.8.
+                // Respect manually selected/modified pipelines and scale values.
+                if(Mathf.Abs(asset.renderScale-.8f)>.001f)return;
+                ownedPipeline=asset;ownedBaseline=lastScale=asset.renderScale;
+            }
+            if(Mathf.Abs(asset.renderScale-lastScale)>.001f)
+            { externalScaleOwner=true;ownedPipeline=null;return; }
+            float desired=Mathf.MoveTowards(lastScale,Mathf.Max(.72f,ownedBaseline-.04f*gpuPolicy.Level),.04f);
+            if(Mathf.Abs(desired-lastScale)<.001f)return;
+            try
+            {
+                asset.renderScale=desired;
+                lastScale=asset.renderScale;
+                scaleChanges++;
+                nextScaleChange=Time.realtimeSinceStartupAsDouble+15;
+            }
+            catch(System.Exception e){Debug.LogWarning("[Spark Adaptive V3] Render scale unchanged: "+e.GetType().Name,this);}
+#endif
+        }
+        private void RestoreOwnedScale()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(ownedPipeline && Mathf.Abs(ownedPipeline.renderScale-lastScale)<.001f)
+                try {ownedPipeline.renderScale=ownedBaseline;}
+                catch(System.Exception e){Debug.LogWarning("[Spark Adaptive V3] Scale restore failed: "+e.GetType().Name,this);}
+#endif
+            ownedPipeline=null;
+        }
+#if UNITY_EDITOR
+        [UnityEditor.MenuItem("Project Spark/Adaptive Runtime/V3 - Workload Policy Self Test")]
+        private static void WorkloadPolicyTest()
+        {
+            var p=new WorkloadPolicy();
+            void Require(bool ok,string message){if(!ok)throw new System.InvalidOperationException(message);}
+            p.Observe(true,false);Require(p.Level==0,"transient ignored");
+            p.Observe(true,false);Require(p.Level==1,"first pressure tier");
+            p.Observe(true,false);p.Observe(true,false);Require(p.Level==2,"second pressure tier");
+            for(int i=0;i<5;i++)p.Observe(false,true);Require(p.Level==2,"recovery delay");
+            p.Observe(false,true);Require(p.Level==1,"gradual recovery");
+            for(int i=0;i<6;i++)p.Observe(false,true);Require(p.Level==0,"baseline recovery");
+            Debug.Log("[Spark Adaptive V3] 6/6 workload policy checks passed.");
+        }
+
+        [UnityEditor.MenuItem("Project Spark/Adaptive Runtime/V3 - Toggle Adaptive Workload (Play Mode)")]
+        private static void ToggleAdaptiveWorkload()
+        {
+            if(!Application.isPlaying)return;
+            adaptiveWorkload=!adaptiveWorkload;
+            OmegaFrameScheduler.SetAdaptiveSchedulingEnabled(adaptiveWorkload);
+            if(Instance)
+            {
+                Instance.cpuPolicy=default;Instance.gpuPolicy=default;
+                Instance.ResetWindow();
+            }
+            Debug.Log("[Spark Adaptive V3] Session-only adaptive workload="+adaptiveWorkload);
+        }
+#endif
         private float tier=1, frameAverage=.0167f, qualityTimer;
         private Rect previousSafe;
         private int lastScreenWidth,lastScreenHeight;
@@ -57,7 +252,7 @@ namespace ProjectSpark.CircuitGate
         private static readonly int ConfirmId = Shader.PropertyToID("_Confirm");
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatic() { Instance = null; }
+        private static void ResetStatic() { Instance = null; adaptiveWorkload=true; }
 
         private void Awake()
         {
@@ -189,6 +384,7 @@ namespace ProjectSpark.CircuitGate
 
         private void Update()
         {
+            TickWorkload();
             if (!IsBusy || !material) return;
             BlockNavigation();
             float dt = Mathf.Min(Time.unscaledDeltaTime, .1f);
@@ -289,7 +485,13 @@ namespace ProjectSpark.CircuitGate
         }
         private void OnDisable()
         {
-            if (Instance == this) Clear();
+            if (Instance == this)
+            {
+                Clear();
+                UnbindHealth();
+                RestoreOwnedScale();
+                ResetWindow();
+            }
         }
         private void OnDestroy()
         {

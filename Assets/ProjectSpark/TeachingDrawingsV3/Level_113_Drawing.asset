@@ -1,0 +1,4475 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbcf2efd0d400c45bb9124777514e60, type: 3}
+  m_Name: Level_113_Drawing
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.VisualTeaching.SparkLevelDrawingAsset
+  levelId: level_113
+  levelTitle: The Redundancy Citadel
+  initialPage: 0
+  pages:
+  - title: Level 113 | The Redundancy Citadel
+    explanation: 'Assemble the RDX-21, qualify independent power and ECC, repair
+      three faults and prove the W233 interlock.
+
+      Read-only teaching reference.
+      Native objectives decide completion.'
+    caption: MISSION OVERVIEW | 6 official objectives
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: LEVEL 113
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: 6 OBJECTIVES
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: BOARD ASSEMBLY
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 1 | Assemble 166 RDX-21 stations
+    explanation: 'Fit and secure each original footprint, inspecting the critical
+      packages and jumper station.
+
+      Native objective binding: L113_Proof_1.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 1/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 1
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Assemble 166 RDX-21 stations
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L113_Proof_1
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 2 | Verify the 18-layer training network
+    explanation: 'Build 232 copper connections and 76 vias. Verify continuity in
+      eight independent test domains.
+
+      Native objective binding: L113_Proof_2.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 2/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 2
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Verify the 18-layer training ne\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L113_Proof_2
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 3 | Commission redundant power
+    explanation: 'Measure both 12 V inputs, check reverse isolation and confirm protected
+      5 V and 3.3 V rails.
+
+      Native objective binding: L113_Proof_3.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 3/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 3
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Commission redundant power
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L113_Proof_3
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 4 | Qualify failover, ECC and timing
+    explanation: 'Time reserve transfer under load, classify single- and double-bit
+      ECC errors, and audit both clocks and the watchdog.
+
+      Native objective
+      binding: L113_Proof_4.
+
+      Complete and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 4/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 4
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Qualify failover, ECC and timing
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L113_Proof_4
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 5 | Diagnose and repair three faults
+    explanation: 'Localize and repair the primary OR-ing contact, the ECC via and
+      the clock reference. Reacquire the affected evidence.
+
+      Native objective
+      binding: L113_Proof_5.
+
+      Complete and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 5/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 5
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Diagnose and repair three faults
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L113_Proof_5
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 6 | Qualify the W233 safety interlock
+    explanation: 'Open W233 under supervision, confirm protected-load inhibition
+      with diagnostics powered, reconnect, requalify, explicitly reset and finish.
+
+      Native
+      objective binding: L113_Proof_6.
+
+      Complete and verify with the original
+      level controller.'
+    caption: AUTHORED OBJECTIVE 6/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 6
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Qualify the W233 safety interlo\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L113_Proof_6
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 1
+    explanation: 'FitBoardPart: 166 authored records; 166 blocked.
+
+      SolderBoardPart:
+      166 authored records; 166 blocked.
+
+      PlateVia: 76 authored records; 76
+      blocked.
+
+      RouteCopper: 233 authored records; 233 blocked.
+
+      Reference
+      only; not an approved automated procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.2, y: 0.65}
+      label: FitBoardPart (166)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.4, y: 0.65}
+      label: SolderBoardPart (166)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.6, y: 0.65}
+      label: PlateVia (76)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-3
+      kind: 9
+      position: {x: 0.8, y: 0.65}
+      label: RouteCopper (233)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 2
+    explanation: 'VerifyObjective: 1 authored records; 0 blocked.
+
+      Unsupported:
+      23 authored records; 23 blocked.
+
+      Reference only; not an approved automated
+      procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.33333334, y: 0.65}
+      label: VerifyObjective (1)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.6666667, y: 0.65}
+      label: Unsupported (23)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: "PCB route references 1\u20134"
+    explanation: "W001: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW002: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      group D\u2026\r\nW003: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW004: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 1\u20134/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 5\u20138"
+    explanation: "W005: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW006: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      group D\u2026\r\nW007: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW008: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 5\u20138/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 9\u201312"
+    explanation: "W009: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW010: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      group D\u2026\r\nW011: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW012: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 9\u201312/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 13\u201316"
+    explanation: "W013: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW014: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      group D\u2026\r\nW015: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW016: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 13\u201316/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 17\u201320"
+    explanation: "W017: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW018: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      group D\u2026\r\nW019: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW020: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 17\u201320/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 21\u201324"
+    explanation: "W021: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW022: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      group D\u2026\r\nW023: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW024: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 21\u201324/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 25\u201328"
+    explanation: "W025: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW026: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      group D\u2026\r\nW027: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW028: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D01.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 25\u201328/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 29\u201332"
+    explanation: "W029: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D01.CONTINUITY; group D\u2026\r\nW030: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      group C\u2026\r\nW031: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW032: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 29\u201332/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 33\u201336"
+    explanation: "W033: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW034: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      group C\u2026\r\nW035: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW036: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 33\u201336/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 37\u201340"
+    explanation: "W037: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW038: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      group C\u2026\r\nW039: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW040: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 37\u201340/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 41\u201344"
+    explanation: "W041: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW042: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      group C\u2026\r\nW043: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW044: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 41\u201344/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 45\u201348"
+    explanation: "W045: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW046: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      group C\u2026\r\nW047: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW048: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 45\u201348/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 49\u201352"
+    explanation: "W049: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW050: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      group C\u2026\r\nW051: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW052: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 49\u201352/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 53\u201356"
+    explanation: "W053: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW054: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      group C\u2026\r\nW055: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW056: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 53\u201356/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 57\u201360"
+    explanation: "W057: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D02.CONTINUITY; group C\u2026\r\nW058: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D02.CONTINUITY;
+      group C\u2026\r\nW059: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW060: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 57\u201360/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 61\u201364"
+    explanation: "W061: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW062: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      group C\u2026\r\nW063: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW064: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 61\u201364/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 65\u201368"
+    explanation: "W065: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW066: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      group C\u2026\r\nW067: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW068: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 65\u201368/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 69\u201372"
+    explanation: "W069: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW070: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      group C\u2026\r\nW071: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW072: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 69\u201372/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 73\u201376"
+    explanation: "W073: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW074: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      group C\u2026\r\nW075: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW076: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 73\u201376/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 77\u201380"
+    explanation: "W077: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW078: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      group C\u2026\r\nW079: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW080: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 77\u201380/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 81\u201384"
+    explanation: "W081: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW082: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      group C\u2026\r\nW083: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW084: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 81\u201384/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 85\u201388"
+    explanation: "W085: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW086: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D03.CONTINUITY;
+      group C\u2026\r\nW087: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D03.CONTINUITY; group C\u2026\r\nW088: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 85\u201388/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 89\u201392"
+    explanation: "W089: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW090: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      group E\u2026\r\nW091: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW092: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net U7.ECC_DQ_TEST;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 89\u201392/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 93\u201396"
+    explanation: "W093: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW094: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      group E\u2026\r\nW095: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW096: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 93\u201396/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 97\u2013100"
+    explanation: "W097: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW098: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      group E\u2026\r\nW099: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW100: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 97\u2013100/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 101\u2013104"
+    explanation: "W101: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW102: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      group E\u2026\r\nW103: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW104: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 101\u2013104/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 105\u2013108"
+    explanation: "W105: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW106: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      group E\u2026\r\nW107: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW108: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 105\u2013108/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 109\u2013112"
+    explanation: "W109: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW110: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      group E\u2026\r\nW111: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW112: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 109\u2013112/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 113\u2013116"
+    explanation: "W113: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW114: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      group E\u2026\r\nW115: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D04.CONTINUITY; group E\u2026\r\nW116: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D04.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 113\u2013116/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 117\u2013120"
+    explanation: "W117: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW118: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      group C\u2026\r\nW119: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW120: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 117\u2013120/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 121\u2013124"
+    explanation: "W121: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW122: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      group C\u2026\r\nW123: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW124: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 121\u2013124/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 125\u2013128"
+    explanation: "W125: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW126: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      group C\u2026\r\nW127: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW128: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 125\u2013128/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 129\u2013132"
+    explanation: "W129: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW130: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      group C\u2026\r\nW131: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW132: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 129\u2013132/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 133\u2013136"
+    explanation: "W133: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW134: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      group C\u2026\r\nW135: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW136: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 133\u2013136/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 137\u2013140"
+    explanation: "W137: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW138: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      group C\u2026\r\nW139: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW140: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 137\u2013140/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 141\u2013144"
+    explanation: "W141: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW142: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      group C\u2026\r\nW143: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW144: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D05.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 141\u2013144/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 145\u2013148"
+    explanation: "W145: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D05.CONTINUITY; group C\u2026\r\nW146: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      group T\u2026\r\nW147: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW148: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 145\u2013148/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 149\u2013152"
+    explanation: "W149: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW150: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      group T\u2026\r\nW151: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW152: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 149\u2013152/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 153\u2013156"
+    explanation: "W153: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW154: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      group T\u2026\r\nW155: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW156: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 153\u2013156/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 157\u2013160"
+    explanation: "W157: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW158: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      group T\u2026\r\nW159: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW160: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 157\u2013160/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 161\u2013164"
+    explanation: "W161: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW162: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      group T\u2026\r\nW163: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW164: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 161\u2013164/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 165\u2013168"
+    explanation: "W165: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW166: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      group T\u2026\r\nW167: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW168: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 165\u2013168/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 169\u2013172"
+    explanation: "W169: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW170: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      group T\u2026\r\nW171: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW172: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 169\u2013172/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 173\u2013176"
+    explanation: "W173: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D06.CONTINUITY; group T\u2026\r\nW174: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D06.CONTINUITY;
+      group T\u2026\r\nW175: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW176: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 173\u2013176/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 177\u2013180"
+    explanation: "W177: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW178: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      group C\u2026\r\nW179: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW180: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 177\u2013180/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 181\u2013184"
+    explanation: "W181: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW182: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      group C\u2026\r\nW183: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW184: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 181\u2013184/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 185\u2013188"
+    explanation: "W185: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW186: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      group C\u2026\r\nW187: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW188: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 185\u2013188/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 189\u2013192"
+    explanation: "W189: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW190: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      group C\u2026\r\nW191: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW192: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 189\u2013192/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 193\u2013196"
+    explanation: "W193: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW194: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      group C\u2026\r\nW195: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW196: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 193\u2013196/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 197\u2013200"
+    explanation: "W197: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW198: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      group C\u2026\r\nW199: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW200: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 197\u2013200/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 201\u2013204"
+    explanation: "W201: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW202: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D07.CONTINUITY;
+      group C\u2026\r\nW203: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D07.CONTINUITY; group C\u2026\r\nW204: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 201\u2013204/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 205\u2013208"
+    explanation: "W205: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW206: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      group S\u2026\r\nW207: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW208: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 205\u2013208/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 209\u2013212"
+    explanation: "W209: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW210: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      group S\u2026\r\nW211: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW212: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 209\u2013212/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 213\u2013216"
+    explanation: "W213: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW214: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      group S\u2026\r\nW215: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW216: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 213\u2013216/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 217\u2013220"
+    explanation: "W217: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW218: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      group S\u2026\r\nW219: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW220: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 217\u2013220/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 221\u2013224"
+    explanation: "W221: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW222: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      group S\u2026\r\nW223: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW224: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 221\u2013224/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 225\u2013228"
+    explanation: "W225: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW226: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      group S\u2026\r\nW227: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW228: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 225\u2013228/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 229\u2013232"
+    explanation: "W229: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW230: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      group S\u2026\r\nW231: RDX-21 playable workbench/R\u2026 \u2192 RDX-21 playable
+      workbench/R\u2026 | net D08.CONTINUITY; group S\u2026\r\nW232: RDX-21 playable
+      workbench/R\u2026 \u2192 RDX-21 playable workbench/R\u2026 | net D08.CONTINUITY;
+      gr\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 229\u2013232/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "RDX-21 playable workbench/RDX21-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 233\u2013233"
+    explanation: "W233: U15.TRUSTED_FAILOVER_READY_\u2026 \u2192 U6.TRUSTED_FAILOVER_READY_IN
+      | net TRUSTED_FAILOVER_READY;\u2026\r\n\nReference only. Amber links are PCB
+      route relations, not direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 233\u2013233/233"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: U15.TRUSTED_FAILOVER_READY_OUT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U6.TRUSTED_FAILOVER_READY_IN
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: Review and verify
+    explanation: Check each authored objective using the original game controls.
+      No page energizes a circuit, sets a proof flag, or declares victory.
+    caption: NATIVE EVALUATION ONLY
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: INSPECT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: NATIVE TEST
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: OBJECTIVES
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []

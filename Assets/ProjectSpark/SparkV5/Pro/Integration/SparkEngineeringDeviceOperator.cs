@@ -74,7 +74,8 @@ namespace ProjectSpark.SparkV5.Pro
         {
             lastStatus = message;
             Debug.Log("[Spark Device Operator v16] " + message, this);
-            StatusChanged?.Invoke();
+            if (hub && hub.IsTracingUiCommand) hub.NotifyObservers(StatusChanged, "Device.StatusChanged");
+            else StatusChanged?.Invoke();
             return message;
         }
         private bool Context(out LevelGamePlayManager manager, out SparkAILevelContext context, out string error)

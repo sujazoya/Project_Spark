@@ -98,6 +98,7 @@ namespace ProjectSpark.UI
         private UnityEngine.Rect lastSafeArea;
         private Vector2Int lastScreenSize;
         private bool revealSelectedAfterFit;
+        private bool revealChapterAfterFit;
         private GameObject lastFocus;
         private bool launchFailed;
 
@@ -198,13 +199,20 @@ namespace ProjectSpark.UI
             if (launching) return;
             Fit();
             FitMissionGrid();
-            if (revealSelectedAfterFit)
+            if (revealSelectedAfterFit || revealChapterAfterFit)
             {
+                var revealChapter = revealChapterAfterFit;
                 revealSelectedAfterFit = false;
+                revealChapterAfterFit = false;
+                Canvas.ForceUpdateCanvases();
+                if (revealChapter)
+                {
+                    var chapter = chapters.Find(row => row.Chapter == selectedChapter);
+                    if (chapter != null) Reveal(chapterScroll, (RectTransform)chapter.Button.transform);
+                }
                 var selected = missions.Find(row => row.Index >= 0 && row.Index == selectedIndex);
                 if (selected != null)
                 {
-                    Canvas.ForceUpdateCanvases();
                     Reveal(missionScroll, (RectTransform)selected.Card.transform);
                 }
             }
@@ -278,7 +286,7 @@ public void OpenFromMasterPanel(Action returnToWorktop)
         {
             if(!host||!manager||!isActiveAndEnabled||IsOpen)return;
             requested=true;
-            if(overlay){Present();return;}
+            if(overlay){if(loading==null)Present();return;}
             if(loading==null)loading=StartCoroutine(LoadView());
         }
         private IEnumerator LoadView()
@@ -291,11 +299,34 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             yield return chapterRequest;
             yield return missionRequest;
             yield return OmegaFrameScheduler.BindView(this,"omega.campaign",()=>requested && host && manager,
-                ()=>BindCampaign(shellRequest,chapterRequest,missionRequest,started));
+                ()=>BindCampaign(shellRequest,chapterRequest,missionRequest));
+            if (requested && overlay)
+            {
+                yield return null;
+                if (requested && overlay && isActiveAndEnabled)
+                {
+                    try
+                    {
+                        using (new Unity.Profiling.ProfilerMarker("Omega.Campaign.Present").Auto()) Present();
+                    }
+                    catch (Exception error)
+                    {
+                        Debug.LogException(error, this);
+                        Hide();
+                        loading = null;
+                        ReleaseHiddenView();
+                        if (uiManager && uiRegistration) uiManager.Close(PanelId);
+                        yield break;
+                    }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                    Debug.Log($"[SparkUIOmega] Campaign ready {(Time.realtimeSinceStartupAsDouble-started)*1000:F1} ms");
+#endif
+                }
+            }
             loading=null;
             if(!requested||!host||!manager||!isActiveAndEnabled){requested=false;onPresented=null;yield break;}
         }
-        private void BindCampaign(ResourceRequest shellRequest,ResourceRequest chapterRequest,ResourceRequest missionRequest,double started)
+        private void BindCampaign(ResourceRequest shellRequest,ResourceRequest chapterRequest,ResourceRequest missionRequest)
         {
             shellTemplate=shellRequest.asset as GameObject;
             chapterTemplate=chapterRequest.asset as GameObject;
@@ -304,10 +335,7 @@ public void OpenFromMasterPanel(Action returnToWorktop)
                 if(!shellTemplate||!chapterTemplate||!missionTemplate)
                     Debug.LogWarning("[SparkUIOmega] Incomplete Campaign bake, using original builder for missing templates.",this);
                 using(new Unity.Profiling.ProfilerMarker("Omega.Campaign.Bind").Auto())Build(host);
-                if(requested)Present();
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-                Debug.Log($"[SparkUIOmega] Campaign ready {(Time.realtimeSinceStartupAsDouble-started)*1000:F1} ms");
-#endif
+
             }catch(Exception e){
                 Debug.LogException(e,this);
                 Hide();
@@ -344,15 +372,8 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             SparkChapterDefinition chapter = manager.Campaign.FindChapter(manager.GetLevel(index));
             SelectChapter(chapter ? chapter : manager.Campaign.GetChapter(0), index, opening: true);
             close.Select();
-            ChapterRow chapterRow = chapters.Find(row => row.Chapter == selectedChapter);
-            MissionRow missionRow = missions.Find(row => row.Index == selectedIndex);
-            Canvas.ForceUpdateCanvases();
-            FitMissionGrid();
-            Canvas.ForceUpdateCanvases();
-            if (chapterRow != null)
-                Reveal(chapterScroll, (RectTransform)chapterRow.Button.transform);
-            if (missionRow != null)
-                Reveal(missionScroll, (RectTransform)missionRow.Card.transform);
+            revealChapterAfterFit = true;
+            revealSelectedAfterFit = true;
             var presented=onPresented;
             onPresented=null;
             presented?.Invoke();
@@ -959,6 +980,10 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             if (missionGrid.cellSize != compactSize) missionGrid.cellSize = compactSize;
         }
 
+        private static readonly Unity.Profiling.ProfilerMarker MissionCreationMarker = new("Spark.Campaign.CreateMissionCard");
+        private static readonly Unity.Profiling.ProfilerMarker MissionBindingMarker = new("Spark.Campaign.BindMissionCard");
+        private static readonly Unity.Profiling.ProfilerMarker ChapterRefreshMarker = new("Spark.Campaign.RefreshChapterSelection");
+
         private void SelectChapter(SparkChapterDefinition chapter, int preferred = -1, bool opening = false)
         {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -982,14 +1007,18 @@ public void OpenFromMasterPanel(Action returnToWorktop)
                 if (index < 0)
                     continue;
                 if (slot == missions.Count)
-                    missions.Add(new MissionRow { Card = CreateCard() });
+                {
+                    using (MissionCreationMarker.Auto())
+                        missions.Add(new MissionRow { Card = CreateCard() });
+                }
                 MissionRow entry = missions[slot++];
                 entry.Card.SetCampaignCompact(showcaseWide);
                 entry.Index = index;
                 entry.Level=level.LevelNumber;entry.Artwork=null;entry.Attempted=false;
                 entry.Card.name = $"Level {level.LevelNumber}";
-                entry.Card.SetMission(level.LevelNumber, level.DisplayName, chapter.DisplayName, level.TargetCount,
-                    entry.Artwork, () => { SelectMission(index); if (narrow) SetNarrowPage(2); });
+                using (MissionBindingMarker.Auto())
+                    entry.Card.BindMission(level.LevelNumber, level.DisplayName, chapter.DisplayName, level.TargetCount,
+                        entry.Artwork, () => { SelectMission(index); if (narrow) SetNarrowPage(2); });
                 entry.Card.gameObject.SetActive(true);
                 if (recommended < 0 && manager.CanStartLevel(index) && !(progression && progression.IsCompleted(index)))
                     recommended = index;
@@ -1015,14 +1044,9 @@ public void OpenFromMasterPanel(Action returnToWorktop)
             chapterDescription.text = chapter.Description;
             galleryCount.text = $"{slot:00} MISSIONS";
             if (showcaseWide) missionScroll.horizontalNormalizedPosition = 0; else missionScroll.verticalNormalizedPosition = 1;
-            SelectMission(selectedIndex);
-            // Present fits and reveals both lists after focus is assigned.
+            using (ChapterRefreshMarker.Auto()) SelectMission(selectedIndex);
             if (!opening && selectedIndex >= 0)
-            {
-                Canvas.ForceUpdateCanvases(); FitMissionGrid(); Canvas.ForceUpdateCanvases();
-                var row = missions.Find(entry => entry.Index == selectedIndex);
-                if (row != null) Reveal(missionScroll, (RectTransform)row.Card.transform);
-            }
+                revealSelectedAfterFit = true;
         
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             }

@@ -42,7 +42,7 @@ namespace ProjectSpark.SparkV5.Pro
             currentAction = "Preparing the reviewed Kelvin procedure";
             WiringOperationRevision++;
             SetPhase(ExecutionPhase.Running);
-            activeRoutine = StartCoroutine(ExecuteKelvin(plan, manager));
+            activeRoutine = StartCoroutine(GuardV12Routine(ExecuteKelvin(plan, manager)));
             return Message("AUTO started: reviewed Kelvin FORCE and SENSE wiring, native measurements, diagnostics and repair.");
         }
 
@@ -181,7 +181,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             if (isolate && kelvinFixture && kelvinFixture.source && kelvinFixture.source.IsOutputActive &&
                 (!deviceOperator || !deviceOperator.IsolateInterruptedReplacement(kelvinFixture.source, activeRoot)))
-                Debug.LogWarning("Spark could not confirm isolation of the interrupted Kelvin supply.", this);
+                throw new System.InvalidOperationException("Spark could not confirm isolation of the interrupted Kelvin supply.");
             kelvinFixture = null;
             kelvinPowerDispatch = null;
         }

@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace ProjectSpark.UI.VisualTeaching
 {
     [DisallowMultipleComponent]
-    public sealed class SparkSchematicRenderer : MonoBehaviour, IScrollHandler, IDragHandler
+    public sealed class SparkSchematicRenderer : MonoBehaviour, IScrollHandler, IDragHandler, IPointerClickHandler, IPointerDownHandler, IPointerUpHandler
     {
         [Header("Builder assigns these")]
         [SerializeField] private RectTransform viewport;
@@ -22,6 +22,95 @@ namespace ProjectSpark.UI.VisualTeaching
         private readonly List<SparkVisualStroke> graphics = new List<SparkVisualStroke>();
         private readonly List<GameObject> labels = new List<GameObject>();
         private Vector2 lastSize;
+        private float reveal=1f;
+        private float pendingRevealTime;
+        private bool presentationVisible=true;
+        private readonly Dictionary<int,Vector2> diagramPointersFinal=new Dictionary<int,Vector2>(2);
+        private float suppressFocusUntilFinal;
+        private void ClearPointersFinal(){diagramPointersFinal.Clear();}
+        public void OnPointerDown(PointerEventData e)
+        {
+            if(!presentationVisible||!viewport||!diagramContent||e.button!=PointerEventData.InputButton.Left||
+                diagramPointersFinal.Count>=2)return;
+            if(RectTransformUtility.RectangleContainsScreenPoint(viewport,e.position,e.pressEventCamera))
+                diagramPointersFinal[e.pointerId]=e.position;
+        }
+        public void OnPointerUp(PointerEventData e){diagramPointersFinal.Remove(e.pointerId);}
+        private void ClampPanFinal()
+        {
+            if(!diagramContent)return;
+            var limit=diagramContent.rect.size*Mathf.Max(0f,(zoom-1f)*.5f+.12f);
+            var p=diagramContent.anchoredPosition;
+            diagramContent.anchoredPosition=new Vector2(Mathf.Clamp(p.x,-limit.x,limit.x),Mathf.Clamp(p.y,-limit.y,limit.y));
+        }
+        private void ZoomAtFinal(float target,Vector2 screen,Camera camera)
+        {
+            if(!diagramContent||!(diagramContent.parent is RectTransform parent))return;
+            if(!RectTransformUtility.ScreenPointToLocalPointInRectangle(parent,screen,camera,out var local)){SetZoom(target);return;}
+            float prior=Mathf.Max(.01f,zoom);
+            Vector2 offset=local-(Vector2)diagramContent.localPosition;
+            SetZoom(target);
+            diagramContent.anchoredPosition+=offset*(1f-zoom/prior);
+            ClampPanFinal();
+        }
+        internal void SetPresentationVisible(bool visible)
+        {
+            if(presentationVisible==visible)return;
+            presentationVisible=visible;
+            if(!visible)ClearPointersFinal();
+            if(visible)
+            {
+                if(diagramContent&&(diagramContent.rect.size-lastSize).sqrMagnitude>.01f)Rebuild();
+                else ApplyReveal();
+            }
+        }
+        public static string TestSeriesLayoutV8()=>SparkNativeTeachingV5.TestSeriesV8();
+        public static string TestPrecisionV9()=>SparkNativeTeachingV5.TestPrecisionV9();
+        public static string TestTopologyV10()=>SparkNativeTeachingV5.TestTopologyV10();
+        public static string TestNetEquivalenceFinal()=>SparkNativeTeachingV5.TestNetIdsV12();
+        private readonly List<Color> baseEngineeringColors=new List<Color>();
+        public int FocusedGroup {get;private set;}
+        private readonly List<int> engineeringStrokeGroups=new List<int>();
+        private readonly List<int> engineeringLabelGroups=new List<int>();
+        private readonly List<Color> engineeringLabelColors=new List<Color>();
+        public float NativeRevealProgress => reveal;
+        public static string TestBoardProjectionV7()=>SparkBoardProjectionV7.SelfTest();
+        public float NativeBoardAspect => data?.engineering?.physicalAspect ?? 0f;
+        internal void StartNativeReveal()
+        {
+            if (graphics.Count == 0) return;
+            reveal=0f; pendingRevealTime=0f; ApplyReveal();
+        }
+        internal void AdvanceNativeReveal(float dt)
+        {
+            if (reveal>=1f || !lines || dt<=0f) return;
+            float duration=data?.engineering!=null?Mathf.Clamp(1.7f+data.engineering.groups*.12f,2f,5.8f):1.35f;
+            pendingRevealTime+=dt;
+            if(pendingRevealTime<(Application.isMobilePlatform ? .04f : .02f)&&reveal+pendingRevealTime/duration<1f)return;
+            reveal=Mathf.Min(1f,reveal+pendingRevealTime/duration);pendingRevealTime=0f;ApplyReveal();
+        }
+        private void ApplyReveal()
+        {
+            if (!lines || !presentationVisible) return;
+            if(data?.engineering!=null && engineeringStrokeGroups.Count==graphics.Count)
+            {
+                for(int i=0;i<graphics.Count;i++)graphics[i].progress=data.engineering.Fraction(reveal,engineeringStrokeGroups[i]);
+                for(int i=0;i<labels.Count&&i<engineeringLabelGroups.Count;i++)
+                {
+                    bool show=data.engineering.Fraction(reveal,engineeringLabelGroups[i])>.18f;
+                    if(labels[i]&&labels[i].activeSelf!=show)labels[i].SetActive(show);
+                }
+                lines.SetVerticesDirty();return;
+            }
+            // Glow and core are paired. No list allocation or label rebuild per animation tick.
+            int groups=(graphics.Count+1)/2;
+            for(int i=0;i<graphics.Count;i++)
+                graphics[i].progress=Mathf.Clamp01(reveal*(groups+2f)/2f-(i/2)*.5f);
+            lines.SetVerticesDirty();
+        }
+        public bool IsConfigured => diagramContent && lines;
+        public bool HasRenderedContent => IsConfigured && data != null && diagramContent.rect.width > 0 &&
+            diagramContent.rect.height > 0 && (graphics.Count > 0 || labels.Count > 0);
         private const int SymbolRetention = 32, CardRetention = 16;
         private readonly Stack<GameObject> idleSymbols = new Stack<GameObject>();
         private readonly Stack<GameObject> idleCards = new Stack<GameObject>();
@@ -31,6 +120,7 @@ namespace ProjectSpark.UI.VisualTeaching
         private void OnDisable()
         {
             Application.lowMemory -= TrimAllIdle;
+            ClearPointersFinal();
             TrimAllIdle();
         }
         private void OnDestroy()
@@ -110,13 +200,13 @@ namespace ProjectSpark.UI.VisualTeaching
 
         public void Display(SparkSchematicData schematic)
         {
-            data = schematic;
+            FocusedGroup=0;reveal=1f; pendingRevealTime=0f; data = schematic;
             Rebuild();
         }
 
         public void Clear()
         {
-            data = null;
+            FocusedGroup=0;reveal=1f; pendingRevealTime=0f; data = null;
             Rebuild();
         }
 
@@ -124,33 +214,93 @@ namespace ProjectSpark.UI.VisualTeaching
         public void ZoomOut() => SetZoom(zoom - .2f);
         public void ResetView()
         {
+            FocusedGroup=0;ApplyFocus();
             SetZoom(1f);
             if (diagramContent != null) diagramContent.anchoredPosition = Vector2.zero;
         }
 
         public void SetZoom(float value)
         {
+            if(float.IsNaN(value)||float.IsInfinity(value))return;
             zoom = Mathf.Clamp(value, .65f, 2.5f);
             if (diagramContent != null) diagramContent.localScale = Vector3.one * zoom;
+            ClampPanFinal();
         }
 
         public void OnScroll(PointerEventData eventData)
         {
-            SetZoom(zoom + Mathf.Sign(eventData.scrollDelta.y) * zoomSpeed * .01f);
+            ZoomAtFinal(zoom + Mathf.Sign(eventData.scrollDelta.y) * zoomSpeed * .01f,eventData.position,eventData.pressEventCamera);
         }
 
         public void OnDrag(PointerEventData eventData)
         {
-            if (!allowPan || diagramContent == null) return;
+            if(!presentationVisible||!diagramContent)return;
+            if(diagramPointersFinal.TryGetValue(eventData.pointerId,out var previous))
+            {
+                diagramPointersFinal[eventData.pointerId]=eventData.position;
+                if(diagramPointersFinal.Count==2)
+                {
+                    foreach(var pair in diagramPointersFinal)
+                    {
+                        if(pair.Key==eventData.pointerId)continue;
+                        float before=Vector2.Distance(previous,pair.Value),after=Vector2.Distance(eventData.position,pair.Value);
+                        if(before>8f&&after>8f)ZoomAtFinal(zoom*after/before,(eventData.position+pair.Value)*.5f,eventData.pressEventCamera);
+                        suppressFocusUntilFinal=Time.unscaledTime+.25f;break;
+                    }
+                    return;
+                }
+            }
+            if (!allowPan) return;
             float canvasScale = 1f;
             Canvas c = GetComponentInParent<Canvas>();
             if (c != null) canvasScale = Mathf.Max(.01f, c.scaleFactor);
-            diagramContent.anchoredPosition += eventData.delta / canvasScale;
+            var p=diagramContent.anchoredPosition+eventData.delta/canvasScale;
+            var limit=diagramContent.rect.size*Mathf.Max(0f,(zoom-1f)*.5f+.12f);
+            diagramContent.anchoredPosition=new Vector2(Mathf.Clamp(p.x,-limit.x,limit.x),Mathf.Clamp(p.y,-limit.y,limit.y));
         }
 
+        // A tap chooses an actual drawn group, never creates or invokes native gameplay.
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if(Time.unscaledTime<suppressFocusUntilFinal || diagramPointersFinal.Count>1 || eventData.dragging || reveal<.999f || data?.engineering==null || !diagramContent)return;
+            if(!RectTransformUtility.ScreenPointToLocalPointInRectangle(diagramContent,eventData.position,eventData.pressEventCamera,out var p))return;
+            int group=0;float best=18f*18f;
+            for(int i=0;i<graphics.Count&&i<engineeringStrokeGroups.Count;i++)
+            {
+                int g=engineeringStrokeGroups[i];if(g==0)continue;
+                var stroke=graphics[i];var pts=stroke.points;
+                int count=pts.Length-1+(stroke.closed?1:0);
+                for(int j=0;j<count;j++)
+                {
+                    var a=pts[j%pts.Length];var d=pts[(j+1)%pts.Length]-a;
+                    float t=d.sqrMagnitude>.00001f?Mathf.Clamp01(Vector2.Dot(p-a,d)/d.sqrMagnitude):0f;
+                    float distance=(p-a-d*t).sqrMagnitude;
+                    if(distance<best){best=distance;group=g;}
+                }
+            }
+            FocusedGroup=group==FocusedGroup?0:group;
+            ApplyFocus();
+        }
+        private void ApplyFocus()
+        {
+            if(!lines||baseEngineeringColors.Count!=graphics.Count||engineeringStrokeGroups.Count!=graphics.Count)return;
+            for(int i=0;i<graphics.Count;i++)
+            {
+                var c=baseEngineeringColors[i];
+                if(FocusedGroup!=0&&engineeringStrokeGroups[i]!=FocusedGroup)c.a*=engineeringStrokeGroups[i]==0 ? .55f : .20f;
+                graphics[i].color=c;
+            }
+            for(int i=0;i<labels.Count&&i<engineeringLabelGroups.Count;i++)
+            {
+                if(!labels[i])continue;
+                var label=labels[i].GetComponent<TMP_Text>();
+                if(label&&i<engineeringLabelColors.Count){var original=engineeringLabelColors[i];if(FocusedGroup!=0&&engineeringLabelGroups[i]!=FocusedGroup)original.a*=.30f;label.color=original;}
+            }
+            lines.SetVerticesDirty();
+        }
         private void LateUpdate()
         {
-            if (diagramContent != null && (diagramContent.rect.size - lastSize).sqrMagnitude > .01f)
+            if (presentationVisible && diagramContent != null && (diagramContent.rect.size - lastSize).sqrMagnitude > .01f)
                 Rebuild();
         }
 
@@ -165,16 +315,23 @@ namespace ProjectSpark.UI.VisualTeaching
         {
             ReleaseLabels();
             graphics.Clear();
+            engineeringStrokeGroups.Clear();engineeringLabelGroups.Clear();engineeringLabelColors.Clear();baseEngineeringColors.Clear();
             if (lines == null || diagramContent == null) return;
             Vector2 size = diagramContent.rect.size;
             lastSize = size;
-            if (data == null)
+            if (data == null || size.x<=0f || size.y<=0f)
             {
                 lines.Clear();
                 if (captionText != null) captionText.text = "No verified schematic loaded";
                 return;
             }
             if (captionText != null) captionText.text = data.caption;
+            if(data.engineering!=null)
+            {
+                DrawEngineering(data.engineering,size);
+                foreach(var stroke in graphics)baseEngineeringColors.Add(stroke.color);
+                lines.SetStrokes(graphics);ApplyReveal();ApplyFocus();return;
+            }
             if (data.objectiveCards != null)
             {
                 DrawObjectiveCards(data.objectiveCards, size);
@@ -193,6 +350,36 @@ namespace ProjectSpark.UI.VisualTeaching
                 foreach (SparkSchematicPart part in data.parts)
                     if (part != null) DrawPart(part, size);
             lines.SetStrokes(graphics);
+            if (reveal<1f) ApplyReveal();
+        }
+
+        private void DrawEngineering(SparkEngineeringVisualV6 page,Vector2 size)
+        {
+            if(page.physicalAspect>0f)
+            {
+                float aspect=page.physicalAspect;
+                if(size.x/Mathf.Max(1f,size.y)>aspect)size.x=size.y*aspect;else size.y=size.x/aspect;
+            }
+            foreach(var stroke in page.strokes)
+            {
+                var points=new Vector2[stroke.points.Length];
+                for(int i=0;i<points.Length;i++)points[i]=Local(stroke.points[i],size);
+                int before=graphics.Count;
+                // Faint background tracks use one stroke; focused routes retain a subtle glow.
+                if(stroke.group==0)graphics.Add(new SparkVisualStroke{points=points,color=stroke.color,width=stroke.width,closed=stroke.closed});
+                else Add(points,stroke.color,stroke.width,stroke.closed);
+                for(int i=before;i<graphics.Count;i++)engineeringStrokeGroups.Add(stroke.group);
+            }
+            foreach(var label in page.labels)
+            {
+                int before=labels.Count;
+                float width=Mathf.Clamp(size.x*label.width,Mathf.Min(24f,size.x),size.x);
+                var at=Local(label.position,size);
+                at.x=Mathf.Clamp(at.x,-size.x*.5f+width*.5f,size.x*.5f-width*.5f);
+                int font=Mathf.Clamp(Mathf.RoundToInt(size.y*.085f),14,24);
+                MakeLabel(label.value,at,label.color,width,font,true);
+                if(labels.Count>before){engineeringLabelGroups.Add(label.group);engineeringLabelColors.Add(label.color);}
+            }
         }
 
         private static Vector2 Local(Vector2 normalized, Vector2 size) =>
@@ -350,12 +537,15 @@ namespace ProjectSpark.UI.VisualTeaching
             }
             if (!string.IsNullOrWhiteSpace(part.label))
             {
-                float labelOffset = part.kind == SparkSchematicKind.Meter ? -47f : -40f;
-                MakeLabel(part.label, p + new Vector2(0,labelOffset), c, 116, 14);
+                bool routeEndpoint = part.kind == SparkSchematicKind.Generic && !string.IsNullOrEmpty(part.id) &&
+                    (part.id.StartsWith("a-", System.StringComparison.Ordinal) || part.id.StartsWith("b-", System.StringComparison.Ordinal));
+                float labelOffset = routeEndpoint ? -21f : part.kind == SparkSchematicKind.Meter ? -47f : -40f;
+                MakeLabel(part.label, p + new Vector2(0,labelOffset), c,
+                    routeEndpoint ? Mathf.Min(220f, size.x * .40f) : 116f, routeEndpoint ? 15 : 14, routeEndpoint);
             }
         }
 
-        private void MakeLabel(string content, Vector2 at, Color color, float width, int fontSize)
+        private void MakeLabel(string content, Vector2 at, Color color, float width, int fontSize, bool routeEndpoint = false)
         {
             if (string.IsNullOrWhiteSpace(content)) return;
             GameObject go = PopValid(idleSymbols);
@@ -372,11 +562,14 @@ namespace ProjectSpark.UI.VisualTeaching
             rt.anchoredPosition = at;
             TextMeshProUGUI text = go.GetComponent<TextMeshProUGUI>();
             text.text = content;
+            text.richText = false;
             text.fontSize = fontSize;
             text.enableAutoSizing = true;
-            text.fontSizeMin = 10;
+            text.fontSizeMin = routeEndpoint ? 12 : 10;
             text.fontSizeMax = fontSize;
             text.alignment = TextAlignmentOptions.Center;
+            text.textWrappingMode = routeEndpoint ? TextWrappingModes.NoWrap : TextWrappingModes.Normal;
+            text.overflowMode = routeEndpoint ? TextOverflowModes.Ellipsis : TextOverflowModes.Overflow;
             text.color = color;
             text.raycastTarget = false;
             labels.Add(go);

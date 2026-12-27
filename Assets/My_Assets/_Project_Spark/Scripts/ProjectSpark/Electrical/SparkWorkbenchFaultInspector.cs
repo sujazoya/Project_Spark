@@ -80,6 +80,7 @@ namespace ProjectSpark.UI.VisualTeaching
         public int FindingCount => findings.Count;
         public string Status => stateMessage ?? "Waiting for the active level";
         public bool Expanded => expanded;
+        public RectTransform GestureVisual => expandedPanel ? expandedPanel.transform as RectTransform : null;
 
         private void Awake()
         {

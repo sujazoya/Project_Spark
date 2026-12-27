@@ -40,7 +40,7 @@ namespace ProjectSpark.SparkV5.Pro
             currentAction = "Reading the live board";
             WiringOperationRevision++;
             SetPhase(ExecutionPhase.Running);
-            activeRoutine = StartCoroutine(RunPanelBoard(board, manager));
+            activeRoutine = StartCoroutine(GuardV12Routine(RunPanelBoard(board, manager)));
             return Message("AUTO started the reviewed board procedure. Spark will use the native panel and original-hand Wire Tool.");
         }
 

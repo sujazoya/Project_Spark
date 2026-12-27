@@ -111,7 +111,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             if (isolate && constructionEnergized && constructionSupply && constructionSupply.IsOutputActive &&
                 (!deviceOperator || !deviceOperator.IsolateInterruptedReplacement(constructionSupply, activeRoot)))
-                Debug.LogWarning("Spark could not confirm isolation of the interrupted commissioning supply.", this);
+                throw new System.InvalidOperationException("Spark could not confirm isolation of the interrupted commissioning supply.");
             constructionSupply = null;
             constructionPowerDispatch = null;
             constructionEnergized = false;

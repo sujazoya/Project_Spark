@@ -556,12 +556,15 @@ namespace ProjectSpark.SparkV5.Pro
 #endif
 }
 
+        private bool workflowRowsDirty;
+
         private void Tick()
         {
             if (context == null || (!Visible && !workflow.Busy)) return;
             context.Tick();
             workflow.Tick();
             if (!Visible) return;
+            if (workflowRowsDirty) { workflowRowsDirty = false; RefreshRows(); }
             Resize();
             TitanLayout(); // Also handles dock/reparent and late viewport layout changes.
             UpdateVoice();
@@ -661,7 +664,7 @@ namespace ProjectSpark.SparkV5.Pro
             stop.interactable = workflow.HasTerminalResult || workflow.Busy || workflow.NativeExtractionActive || (hub && hub.IsExecuting) ||
                 (executive.TryGetComponent<SparkEngineeringDeviceOperator>(out var devices) && devices.IsBusy);
             run.interactable = !workflow.Busy;
-            RefreshRows();
+            workflowRowsDirty = true; // Coalesce rapid workflow stage notifications.
         }
 
         private void RefreshRows()

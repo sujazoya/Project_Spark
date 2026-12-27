@@ -48,6 +48,8 @@ namespace ProjectSpark.SparkV5.Pro
         private Coroutine activeRoutine;
         private SparkCircuitSystem activeCircuit;
         private Transform activeRoot;
+        private bool nativeRecoveryFaultV12;
+        private float nextObserverWarningFinal;
         private SparkNativeWiringPlan activePlan;
         private SparkLevel48Registration registrationMachine;
         private bool registrationControlsRunning;
@@ -86,6 +88,39 @@ namespace ProjectSpark.SparkV5.Pro
             RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         public event Action StateChanged;
+
+        // Only the UI command scope enables these markers. Native safety observers
+        // retain their original synchronous order and exception semantics.
+        private int uiTraceDepth;
+        internal bool IsTracingUiCommand => uiTraceDepth > 0;
+        internal void BeginUiCommandTrace() => uiTraceDepth++;
+        internal void EndUiCommandTrace() => uiTraceDepth = Mathf.Max(0, uiTraceDepth - 1);
+
+        public void TraceUiStage(string stage)
+        {
+            if (IsTracingUiCommand)
+                Debug.Log("[SparkAIRecovery] frame=" + Time.frameCount + " " + stage, this);
+        }
+
+        internal void NotifyObservers(Action observers, string signal)
+        {
+            if(observers==null)return;
+            // Status subscribers are advisory. One faulty UI subscriber cannot prevent native cleanup.
+            foreach(Delegate entry in observers.GetInvocationList())
+            {
+                var handler=(Action)entry;
+                try{TraceUiStage("OBSERVER_BEGIN "+signal);handler();TraceUiStage("OBSERVER_END "+signal);}
+                catch(Exception error)
+                {
+                    if(Time.unscaledTime>=nextObserverWarningFinal)
+                    {
+                        nextObserverWarningFinal=Time.unscaledTime+3f;
+                        Debug.LogWarning("[Spark AI] Status observer failed: "+signal+" / "+error.Message,this);
+                    }
+                }
+            }
+        }
+
         public OperatingMode Mode => mode;
         public OperatingMode PlayerMode => previousCommandMode ?? mode;
         internal int ModeAcknowledgement { get; private set; }
@@ -170,7 +205,9 @@ namespace ProjectSpark.SparkV5.Pro
         internal bool TryBeginCommandMode(OperatingMode required, out string reason)
         {
             reason = null;
-            if (executive && executive.ExamMode)
+            if(nativeRecoveryFaultV12 && required!=OperatingMode.Manual)
+                reason="Incomplete native recovery. Restart game before another AI action.";
+            else if (executive && executive.ExamMode)
                 reason = "Independent examination is active.";
             else if (previousCommandMode.HasValue || CommandOwnsMotion || SignalWireBuilder.AnyWireDrawing)
                 reason = "Finish or stop the current action first.";
@@ -187,9 +224,17 @@ namespace ProjectSpark.SparkV5.Pro
             if (!CommandOwnsMotion) RestoreCommandMode();
         }
 
+        private float nextFactoryPrefetch;
         private void LateUpdate()
         {
             if (previousCommandMode.HasValue) ReleaseCommandMode();
+            if (Time.unscaledTime < nextFactoryPrefetch) return;
+            nextFactoryPrefetch = Time.unscaledTime + .25f;
+            var manager = executive ? executive.ActiveLevelManager : null;
+            if (!manager || !manager.ActiveLevel || manager.ActiveLevel.LevelNumber == 20 || !manager.LayoutLoader) return;
+            var prefab = manager.LayoutLoader.ActiveSourcePrefab;
+            if (prefab)
+                ProjectSpark.AutoDrawFactory.SparkFactoryPlanIndex.TryGet(manager.ActiveLevel.LevelNumber, prefab.name, out _, out _);
         }
 
         private void RestoreCommandMode()
@@ -197,7 +242,7 @@ namespace ProjectSpark.SparkV5.Pro
             if (!previousCommandMode.HasValue) return;
             mode = previousCommandMode.Value;
             previousCommandMode = null;
-            StateChanged?.Invoke();
+            NotifyObservers(StateChanged, "Hub.StateChanged");
         }
 
         private void OnSceneChanged(Scene previous, Scene next)
@@ -225,7 +270,7 @@ namespace ProjectSpark.SparkV5.Pro
                 Note("Native tool: " + information, false);
         }
 
-        private void OnNativeStage() => StateChanged?.Invoke();
+        private void OnNativeStage() => NotifyObservers(StateChanged, "Hub.StateChanged");
 
         private void Note(string message, bool narrate = true)
         {
@@ -233,15 +278,20 @@ namespace ProjectSpark.SparkV5.Pro
             recentMessages.Add(message);
             if (recentMessages.Count > MaxRecentMessages) recentMessages.RemoveAt(0);
             Debug.Log("[Spark Engineering v14] " + message, this);
-            StateChanged?.Invoke();
+            NotifyObservers(StateChanged, "Hub.StateChanged");
             if (narrate && spokenActionNarration && optionalVoiceController)
-                optionalVoiceController.SpeakText(message);
+            {
+                TraceUiStage("NARRATION_BEGIN");
+                try{optionalVoiceController.SpeakText(message);}
+                catch(Exception error){Debug.LogWarning("[Spark AI] Optional narration unavailable: "+error.Message,this);}
+                TraceUiStage("NARRATION_END");
+            }
         }
 
         private void SetPhase(ExecutionPhase value)
         {
             phase = value;
-            StateChanged?.Invoke();
+            NotifyObservers(StateChanged, "Hub.StateChanged");
         }
 
         private void ClearPending()
@@ -251,7 +301,7 @@ namespace ProjectSpark.SparkV5.Pro
             pendingRoot = null;
             pendingPlan = null;
             pendingRevision = null;
-            StateChanged?.Invoke();
+            NotifyObservers(StateChanged, "Hub.StateChanged");
         }
 
         public string SelectMode(OperatingMode next)
@@ -262,9 +312,17 @@ namespace ProjectSpark.SparkV5.Pro
             {
                 // Changing owner cancels only the AI's unfinished native operation;
                 // confirmed connections remain in the actual player wire registry.
+                TraceUiStage("MODE_CANCEL_NATIVE_BEGIN");
                 CancelInternal("Tool ownership changed; unfinished Spark action cancelled.", true);
-                if (deviceOperator) deviceOperator.Cancel();
+                TraceUiStage("MODE_CANCEL_NATIVE_END");
+                if (deviceOperator)
+                {
+                    TraceUiStage("MODE_CANCEL_DEVICE_BEGIN");
+                    deviceOperator.Cancel();
+                    TraceUiStage("MODE_CANCEL_DEVICE_END");
+                }
                 ClearPending();
+                TraceUiStage("MODE_PENDING_CLEARED");
             }
             previousCommandMode = null;
             mode = next;
@@ -318,6 +376,8 @@ namespace ProjectSpark.SparkV5.Pro
                 error = "Independent exam mode forbids AI construction.";
             else if (manager.IsFailed)
                 error = "The official evaluator reports level failure.";
+            else if(nativeRecoveryFaultV12)
+                error="Incomplete native recovery. Restart the game before starting another AI action; inspect native bench state.";
             return error == null;
         }
 
@@ -579,7 +639,7 @@ namespace ProjectSpark.SparkV5.Pro
             pauseRequested = false;
             WiringOperationRevision++;
             SetPhase(ExecutionPhase.Running);
-            activeRoutine = StartCoroutine(ExecuteSingle(sourceId, destinationId, a, b));
+            activeRoutine = StartCoroutine(GuardV12Routine(ExecuteSingle(sourceId, destinationId, a, b)));
             return Message("Approved one reviewed wire: " + currentAction + ". Spark is using the actual player tool.");
         }
 
@@ -737,12 +797,82 @@ private IEnumerator ExecuteSingle(
             currentAction = "Preparing approved plan: " + plan.name;
             WiringOperationRevision++;
             SetPhase(ExecutionPhase.Running);
-            activeRoutine = StartCoroutine(ExecutePlan(plan, requireRevision && plan.LevelNumber != 20));
+            activeRoutine = StartCoroutine(GuardV12Routine(ExecutePlan(plan, requireRevision && plan.LevelNumber != 20)));
             return Message("AUTO started: " + plan.Wires.Count + " reviewed wires using the real PLAYER Wire Tool" +
                 (machine ? $" and {plan.RegistrationControls.Count} reviewed native machine controls."
                     : plan.Replacement != null ? ", native resistor placement and reviewed power sequencing."
                     : reviewedSupply ? " and reviewed native supply commissioning." : ".") +
                 " Pause operates between actions.");
+        }
+
+        // V12.1: guard nested native iterators while preserving Unity yield instructions.
+        private IEnumerator GuardV12Routine(IEnumerator routine)
+        {
+            var stack = new Stack<IEnumerator>();
+            stack.Push(routine);
+            try
+            {
+                while (stack.Count != 0)
+                {
+                    var current = stack.Peek();
+                    bool moved = false;
+                    object yielded = null;
+                    Exception fault = null;
+                    try
+                    {
+                        moved = current.MoveNext();
+                        if (moved) yielded = current.Current;
+                    }
+                    catch (Exception ex) { fault = ex; }
+                    if (fault != null)
+                    {
+                        Debug.LogException(fault, this);
+                        // Unwind iterator finally blocks before native isolation.
+                        while (stack.Count != 0) DisposeV12Iterator(stack.Pop());
+                        try { FinishFailure("Native drawing interrupted. See Unity log for details."); }
+                        catch (Exception recoveryFault)
+                        {
+                            Debug.LogException(recoveryFault, this);
+                            // Do not claim successful isolation when native recovery failed.
+                            activeRoutine = null;
+                            pauseRequested = false;
+                            cancelRequested = true;
+                            currentAction = "Recovery failed; check native tool and supply state";
+                            lastMessage = "Native cleanup did not confirm release. Stop automation and inspect the native bench; manual progress is not fabricated.";
+                            nativeRecoveryFaultV12=true;
+                            phase = ExecutionPhase.Failed;
+                            NotifyObservers(StateChanged,"Hub.StateChanged");
+                        }
+                        yield break;
+                    }
+                    if (!moved)
+                    {
+                        var disposalFault=DisposeV12Iterator(stack.Pop());
+                        if(disposalFault!=null)
+                        {
+                            while(stack.Count!=0)DisposeV12Iterator(stack.Pop());
+                            nativeRecoveryFaultV12=true;
+                            FinishFailure("Native iterator cleanup failed. Restart game before further AI actions.");
+                            yield break;
+                        }
+                        continue;
+                    }
+                    if (yielded is IEnumerator nested && !(yielded is CustomYieldInstruction))
+                        stack.Push(nested);
+                    else
+                        yield return yielded;
+                }
+            }
+            finally
+            {
+                while (stack.Count != 0) DisposeV12Iterator(stack.Pop());
+            }
+        }
+
+        private Exception DisposeV12Iterator(IEnumerator iterator)
+        {
+            try { (iterator as IDisposable)?.Dispose();return null; }
+            catch(Exception ex){nativeRecoveryFaultV12=true;Debug.LogException(ex,this);return ex;}
         }
 
         private IEnumerator ExecutePlan(SparkNativeWiringPlan plan, bool requireOfficialCompletion)
@@ -886,7 +1016,21 @@ private IEnumerator ExecuteSingle(
             { FinishFailure("Native cable for step " + (i + 1) + " was not registered by SparkCircuitSystem."); yield break; }
             completedSteps++;
             Note("Native cable confirmed: " + currentAction + ".");
-            yield return new WaitForFixedUpdate();
+            // FixedUpdate may stop indefinitely while gameplay is paused.
+            double fixedBefore = Time.fixedTimeAsDouble;
+            double fixedDeadline = Time.realtimeSinceStartupAsDouble + 6d;
+            while (Time.fixedTimeAsDouble <= fixedBefore)
+            {
+                if (cancelRequested) { FinishCancelled(); yield break; }
+                if (!ContextMatches(out string fixedError))
+                { FinishFailure("Post-wire evaluation interrupted: " + fixedError); yield break; }
+                if (Time.realtimeSinceStartupAsDouble >= fixedDeadline)
+                { FinishFailure("No native physics step after wiring. Resume gameplay and retry; confirmed connections remain."); yield break; }
+                yield return null;
+            }
+            if (cancelRequested) { FinishCancelled(); yield break; }
+            if (!ContextMatches(out string postWireError))
+            { FinishFailure("Post-wire evaluation interrupted: " + postWireError); yield break; }
             if (executive.ActiveLevelManager.IsFailed)
             { FinishFailure("Official evaluator reported a failed level. No override attempted."); yield break; }
         }
@@ -1182,8 +1326,10 @@ private IEnumerator ExecuteSingle(
                 return Message("Stopping extraction at the next safe point and returning the original hand.");
             }
             CancelInternal("Player cancelled. Confirmed player-native connections were not removed.", true);
-            if (deviceOperator && (deviceOperator.IsBusy || deviceOperator.Proposal != "None")) deviceOperator.Cancel();
+            try{if(deviceOperator&&(deviceOperator.IsBusy||deviceOperator.Proposal!="None"))deviceOperator.Cancel();}
+            catch(Exception error){nativeRecoveryFaultV12=true;Debug.LogException(error,this);phase=ExecutionPhase.Failed;lastMessage="Device cancellation failed; inspect native bench and restart game.";NotifyObservers(StateChanged,"Hub.StateChanged");}
             ClearPending();
+            if(phase==ExecutionPhase.Failed)return lastMessage;
             return Message("AI wiring cancelled; native tool released. Previously confirmed connections are retained.");
         }
 
@@ -1217,10 +1363,24 @@ private IEnumerator ExecuteSingle(
         private void CancelInternal(string why, bool cancelWire)
         {
             cancelRequested = true;
-            if (activeRoutine != null) StopCoroutine(activeRoutine);
-            activeRoutine = null;
-            if (cancelWire && director && director.IsBusy) director.Cancel();
-            ReleaseRegistration(isolate: true);
+            Exception fault=null;
+            try{if(activeRoutine!=null)StopCoroutine(activeRoutine);}
+            catch(Exception error){fault=error;Debug.LogException(error,this);}
+            activeRoutine=null;
+            try{if(cancelWire && director && director.IsBusy)director.Cancel();}
+            catch(Exception error){fault=error;Debug.LogException(error,this);}
+            try{ReleaseRegistration(isolate:true);}
+            catch(Exception error){fault=error;Debug.LogException(error,this);}
+            if(fault!=null || nativeRecoveryFaultV12)
+            {
+                nativeRecoveryFaultV12=true;
+                pauseRequested=false;
+                phase=ExecutionPhase.Failed;
+                currentAction="Native cleanup reported a fault";
+                lastMessage="Cancellation incomplete; inspect native bench and Unity log before retrying.";
+                NotifyObservers(StateChanged,"Hub.StateChanged");
+                return;
+            }
             activeCircuit = null;
             activeRoot = null;
             activePlan = null;
@@ -1244,13 +1404,23 @@ private IEnumerator ExecuteSingle(
 
         private void FinishFailure(string problem)
         {
-            if (director && director.IsBusy) director.Cancel();
-            ReleaseRegistration(isolate: true);
-            activeRoutine = null;
-            activeCircuit = null;
-            activeRoot = null;
-            activePlan = null;
-            currentAction = "None";
+            Exception fault=null;
+            try{if(director && director.IsBusy)director.Cancel();}
+            catch(Exception error){fault=error;Debug.LogException(error,this);}
+            try{ReleaseRegistration(isolate:true);}
+            catch(Exception error){fault=error;Debug.LogException(error,this);}
+            activeRoutine=null;pauseRequested=false;
+            if(fault!=null || nativeRecoveryFaultV12)
+            {
+                nativeRecoveryFaultV12=true;
+                phase=ExecutionPhase.Failed;cancelRequested=true;
+                currentAction="Native cleanup reported a fault";
+                lastMessage="STOPPED: "+problem+" Cleanup incomplete; inspect native bench and Unity log.";
+                NotifyObservers(StateChanged,"Hub.StateChanged");
+                return;
+            }
+            activeCircuit=null;activeRoot=null;activePlan=null;
+            currentAction="None";
             SetPhase(ExecutionPhase.Failed);
             Note("STOPPED: " + problem, false);
         }
@@ -1269,30 +1439,46 @@ private IEnumerator ExecuteSingle(
 
         private void ReleaseRegistration(bool isolate)
         {
-            ReleaseConstructionSupply(isolate);
-            ReleaseBoardConstruction(isolate);
-            ReleasePanelBoard(isolate);
-            ReleaseKelvin(isolate);
-            if (isolate && replacementEnergized && replacementSupply && replacementSupply.IsOutputActive &&
-                (!deviceOperator || !deviceOperator.IsolateInterruptedReplacement(replacementSupply, activeRoot)))
-                Debug.LogWarning("Spark could not confirm isolation of the interrupted replacement supply.", this);
-            if (isolate && activePlan && (activePlan.Replacement != null || activePlan.WorkstationProcedure) &&
-                performer && performer.IsPerforming)
-                performer.CancelPerformance();
-            replacementEnergized = replacementDesired = false;
-            replacementDispatch = null;
-            replacementSupply = null;
-            replacementSwitch = null;
-            replacementLever = null;
-            replacementSlot = null;
-            replacementStock = null;
-            replacementPlacement = null;
-            replacementBand = null;
-            if (isolate && registrationMachine && registrationControlsRunning)
-                registrationMachine.IsolateInterruptedConstruction();
-            registrationMachine = null;
-            registrationDispatch = null;
-            registrationControlsRunning = false;
+            Exception cleanupFault=null;
+            void ReleaseStage(Action action)
+            {
+                if(!isolate){action();return;}
+                try{action();}
+                catch(Exception error){Debug.LogException(error,this);if(cleanupFault==null)cleanupFault=error;}
+            }
+            ReleaseStage(()=>ReleaseConstructionSupply(isolate));
+            ReleaseStage(()=>ReleaseBoardConstruction(isolate));
+            ReleaseStage(()=>ReleasePanelBoard(isolate));
+            ReleaseStage(()=>ReleaseKelvin(isolate));
+            ReleaseStage(()=>
+            {
+                if (isolate && replacementEnergized && replacementSupply && replacementSupply.IsOutputActive &&
+                    (!deviceOperator || !deviceOperator.IsolateInterruptedReplacement(replacementSupply, activeRoot)))
+                    throw new InvalidOperationException("Spark could not confirm isolation of the interrupted replacement supply.");
+                replacementEnergized = replacementDesired = false;
+                replacementDispatch = null;
+                replacementSupply = null;
+                replacementSwitch = null;
+                replacementLever = null;
+                replacementSlot = null;
+                replacementStock = null;
+                replacementPlacement = null;
+                replacementBand = null;
+            });
+            ReleaseStage(()=>
+            {
+                if (isolate && activePlan && (activePlan.Replacement != null || activePlan.WorkstationProcedure) &&
+                    performer && performer.IsPerforming) performer.CancelPerformance();
+            });
+            ReleaseStage(()=>
+            {
+                if (isolate && registrationMachine && registrationControlsRunning)
+                    registrationMachine.IsolateInterruptedConstruction();
+                registrationMachine = null;
+                registrationDispatch = null;
+                registrationControlsRunning = false;
+            });
+            if(cleanupFault!=null){nativeRecoveryFaultV12=true;throw new InvalidOperationException("Native interruption cleanup reported an exception.",cleanupFault);}
         }
 
         private bool HasNativeAIWireCommand(string q)

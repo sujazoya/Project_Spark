@@ -1,0 +1,3109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbcf2efd0d400c45bb9124777514e60, type: 3}
+  m_Name: Level_108_Drawing
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.VisualTeaching.SparkLevelDrawingAsset
+  levelId: level_108
+  levelTitle: Ghost in the Circuit
+  initialPage: 0
+  pages:
+  - title: Level 108 | Ghost in the Circuit
+    explanation: 'Assemble the DFX-16 training board, isolate three diagnostic faults,
+      and prove the independent W157 safety recovery.
+
+      Read-only teaching reference.
+      Native objectives decide completion.'
+    caption: MISSION OVERVIEW | 6 official objectives
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: LEVEL 108
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: 6 OBJECTIVES
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: BOARD ASSEMBLY
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 1 | Assemble 118 components
+    explanation: 'Assemble 118 components
+
+      Native objective binding: L108_Proof_1.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 1/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 1
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Assemble 118 components
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L108_Proof_1
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 2 | Complete 156 training routes and 50 vias
+    explanation: 'Verify continuity on the ten-layer DFX16-EDU-1 training circuit.
+
+      Native
+      objective binding: L108_Proof_2.
+
+      Complete and verify with the original
+      level controller.'
+    caption: AUTHORED OBJECTIVE 2/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 2
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Complete 156 training routes an\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L108_Proof_2
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 3 | Capture initial diagnostic baseline
+    explanation: 'Capture initial diagnostic baseline
+
+      Native objective binding:
+      L108_Proof_3.
+
+      Complete and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 3/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 3
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Capture initial diagnostic base\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L108_Proof_3
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 4 | Prove root causes using evidence and isolation
+    explanation: 'Prove root causes using evidence and isolation
+
+      Native objective
+      binding: L108_Proof_4.
+
+      Complete and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 4/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 4
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Prove root causes using evidenc\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L108_Proof_4
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 5 | Repair F1-F3 and requalify cold/warm/PCIe
+    explanation: 'Repair F1-F3 and requalify cold/warm/PCIe
+
+      Native objective
+      binding: L108_Proof_5.
+
+      Complete and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 5/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 5
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Repair F1-F3 and requalify cold\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L108_Proof_5
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 6 | Disconnect/restore W157
+    explanation: 'Disconnect/restore W157; fresh safety qualification
+
+      Native
+      objective binding: L108_Proof_6.
+
+      Complete and verify with the original
+      level controller.'
+    caption: AUTHORED OBJECTIVE 6/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 6
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Disconnect/restore W157
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L108_Proof_6
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 1
+    explanation: 'FitBoardPart: 118 authored records; 118 blocked.
+
+      SolderBoardPart:
+      118 authored records; 118 blocked.
+
+      PlateVia: 50 authored records; 50
+      blocked.
+
+      RouteCopper: 156 authored records; 156 blocked.
+
+      Reference
+      only; not an approved automated procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.2, y: 0.65}
+      label: FitBoardPart (118)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.4, y: 0.65}
+      label: SolderBoardPart (118)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.6, y: 0.65}
+      label: PlateVia (50)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-3
+      kind: 9
+      position: {x: 0.8, y: 0.65}
+      label: RouteCopper (156)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 2
+    explanation: 'InstallJumper: 1 authored records; 1 blocked.
+
+      VerifyObjective:
+      1 authored records; 0 blocked.
+
+      IsolatePower: 1 authored records; 1 blocked.
+
+      Reference
+      only; not an approved automated procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: InstallJumper (1)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: VerifyObjective (1)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: IsolatePower (1)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: "PCB route references 1\u20134"
+    explanation: "W001: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group STANDBY_POWER; author\u2026\r\nW002: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group STANDBY_POWER; author\u2026\r\nW003:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group STANDBY_POWER; author\u2026\r\nW004: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group STANDBY_POWER; a\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 1\u20134/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 5\u20138"
+    explanation: "W005: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group STANDBY_POWER; author\u2026\r\nW006: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group STANDBY_POWER; author\u2026\r\nW007:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group STANDBY_POWER; author\u2026\r\nW008: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group STANDBY_POWER; a\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 5\u20138/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 9\u201312"
+    explanation: "W009: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group STANDBY_POWER; author\u2026\r\nW010: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group STANDBY_POWER; author\u2026\r\nW011:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group STANDBY_POWER; author\u2026\r\nW012: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group STANDBY_POWER; a\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 9\u201312/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 13\u201316"
+    explanation: "W013: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group STANDBY_POWER; author\u2026\r\nW014: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group STANDBY_POWER; author\u2026\r\nW015:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group STANDBY_POWER; author\u2026\r\nW016: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group STANDBY_POWER; a\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 13\u201316/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 17\u201320"
+    explanation: "W017: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group STANDBY_POWER; author\u2026\r\nW018: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group STANDBY_POWER; author\u2026\r\nW019:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group STANDBY_POWER; author\u2026\r\nW020: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group STANDBY_POWER; a\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 17\u201320/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 21\u201324"
+    explanation: "W021: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group STANDBY_POWER; author\u2026\r\nW022: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group STANDBY_POWER; author\u2026\r\nW023:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group CPU_VRM_RESET; author\u2026\r\nW024: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group CPU_VRM_RESET; a\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 21\u201324/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 25\u201328"
+    explanation: "W025: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group CPU_VRM_RESET; author\u2026\r\nW026: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group CPU_VRM_RESET; author\u2026\r\nW027:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group CPU_VRM_RESET; author\u2026\r\nW028: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group CPU_VRM_RESET; a\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 25\u201328/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 29\u201332"
+    explanation: "W029: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group CPU_VRM_RESET; author\u2026\r\nW030: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group CPU_VRM_RESET; author\u2026\r\nW031:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group CPU_VRM_RESET; author\u2026\r\nW032: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group CPU_VRM_RESET; a\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 29\u201332/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 33\u201336"
+    explanation: "W033: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group CPU_VRM_RESET; author\u2026\r\nW034: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group CPU_VRM_RESET; author\u2026\r\nW035:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group CPU_VRM_RESET; author\u2026\r\nW036: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group CPU_VRM_RESET; a\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 33\u201336/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 37\u201340"
+    explanation: "W037: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group CPU_VRM_RESET; author\u2026\r\nW038: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group CPU_VRM_RESET; author\u2026\r\nW039:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group CPU_VRM_RESET; author\u2026\r\nW040: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group CPU_VRM_RESET; a\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 37\u201340/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 41\u201344"
+    explanation: "W041: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group CPU_VRM_RESET; author\u2026\r\nW042: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group CPU_VRM_RESET; author\u2026\r\nW043:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group CPU_VRM_RESET; author\u2026\r\nW044: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group CPU_VRM_RESET; a\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 41\u201344/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 45\u201348"
+    explanation: "W045: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DDR4_MEMORY; authored\u2026\r\nW046: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DDR4_MEMORY; authored\u2026\r\nW047:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DDR4_MEMORY; authored\u2026\r\nW048: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DDR4_MEMORY; aut\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 45\u201348/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 49\u201352"
+    explanation: "W049: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DDR4_MEMORY; authored\u2026\r\nW050: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DDR4_MEMORY; authored\u2026\r\nW051:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DDR4_MEMORY; authored\u2026\r\nW052: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DDR4_MEMORY; aut\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 49\u201352/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 53\u201356"
+    explanation: "W053: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DDR4_MEMORY; authored\u2026\r\nW054: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DDR4_MEMORY; authored\u2026\r\nW055:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DDR4_MEMORY; authored\u2026\r\nW056: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DDR4_MEMORY; aut\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 53\u201356/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 57\u201360"
+    explanation: "W057: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DDR4_MEMORY; authored\u2026\r\nW058: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DDR4_MEMORY; authored\u2026\r\nW059:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DDR4_MEMORY; authored\u2026\r\nW060: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DDR4_MEMORY; aut\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 57\u201360/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 61\u201364"
+    explanation: "W061: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DDR4_MEMORY; authored\u2026\r\nW062: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DDR4_MEMORY; authored\u2026\r\nW063:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DDR4_MEMORY; authored\u2026\r\nW064: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DDR4_MEMORY; aut\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 61\u201364/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 65\u201368"
+    explanation: "W065: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DDR4_MEMORY; authored\u2026\r\nW066: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DDR4_MEMORY; authored\u2026\r\nW067:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DDR4_MEMORY; authored\u2026\r\nW068: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DDR4_MEMORY; aut\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 65\u201368/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 69\u201372"
+    explanation: "W069: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group FIRMWARE_EC; authored\u2026\r\nW070: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group FIRMWARE_EC; authored\u2026\r\nW071:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group FIRMWARE_EC; authored\u2026\r\nW072: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group FIRMWARE_EC; aut\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 69\u201372/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 73\u201376"
+    explanation: "W073: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group FIRMWARE_EC; authored\u2026\r\nW074: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group FIRMWARE_EC; authored\u2026\r\nW075:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group FIRMWARE_EC; authored\u2026\r\nW076: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group FIRMWARE_EC; aut\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 73\u201376/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 77\u201380"
+    explanation: "W077: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group FIRMWARE_EC; authored\u2026\r\nW078: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group FIRMWARE_EC; authored\u2026\r\nW079:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group FIRMWARE_EC; authored\u2026\r\nW080: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group FIRMWARE_EC; aut\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 77\u201380/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 81\u201384"
+    explanation: "W081: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group FIRMWARE_EC; authored\u2026\r\nW082: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group FIRMWARE_EC; authored\u2026\r\nW083:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group FIRMWARE_EC; authored\u2026\r\nW084: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group FIRMWARE_EC; aut\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 81\u201384/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 85\u201388"
+    explanation: "W085: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group FIRMWARE_EC; authored\u2026\r\nW086: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group FIRMWARE_EC; authored\u2026\r\nW087:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group FIRMWARE_EC; authored\u2026\r\nW088: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group FIRMWARE_EC; aut\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 85\u201388/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 89\u201392"
+    explanation: "W089: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group FIRMWARE_EC; authored\u2026\r\nW090: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group FIRMWARE_EC; authored\u2026\r\nW091:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group PCIE_CLOCK; authored \u2026\r\nW092: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group PCIE_CLOCK; auth\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 89\u201392/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 93\u201396"
+    explanation: "W093: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group PCIE_CLOCK; authored \u2026\r\nW094: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group PCIE_CLOCK; authored \u2026\r\nW095:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group PCIE_CLOCK; authored \u2026\r\nW096: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group PCIE_CLOCK; auth\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 93\u201396/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 97\u2013100"
+    explanation: "W097: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group PCIE_CLOCK; authored \u2026\r\nW098: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group PCIE_CLOCK; authored \u2026\r\nW099:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group PCIE_CLOCK; authored \u2026\r\nW100: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group PCIE_CLOCK; auth\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 97\u2013100/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 101\u2013104"
+    explanation: "W101: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group PCIE_CLOCK; authored \u2026\r\nW102: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group PCIE_CLOCK; authored \u2026\r\nW103:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group PCIE_CLOCK; authored \u2026\r\nW104: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group PCIE_CLOCK; auth\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 101\u2013104/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 105\u2013108"
+    explanation: "W105: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group PCIE_CLOCK; authored \u2026\r\nW106: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group PCIE_CLOCK; authored \u2026\r\nW107:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group PCIE_CLOCK; authored \u2026\r\nW108: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group PCIE_CLOCK; auth\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 105\u2013108/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 109\u2013112"
+    explanation: "W109: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group PCIE_CLOCK; authored \u2026\r\nW110: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group PCIE_CLOCK; authored \u2026\r\nW111:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group PCIE_CLOCK; authored \u2026\r\nW112: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group PCIE_CLOCK; auth\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 109\u2013112/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 113\u2013116"
+    explanation: "W113: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group PCIE_CLOCK; authored \u2026\r\nW114: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group PCIE_CLOCK; authored \u2026\r\nW115:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DIAGNOSTIC_ISOLATION;\u2026\r\nW116: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DIAGNOSTIC_ISOLA\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 113\u2013116/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 117\u2013120"
+    explanation: "W117: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DIAGNOSTIC_ISOLATION;\u2026\r\nW118: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DIAGNOSTIC_ISOLATION;\u2026\r\nW119:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DIAGNOSTIC_ISOLATION;\u2026\r\nW120: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DIAGNOSTIC_ISOLA\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 117\u2013120/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 121\u2013124"
+    explanation: "W121: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DIAGNOSTIC_ISOLATION;\u2026\r\nW122: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DIAGNOSTIC_ISOLATION;\u2026\r\nW123:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DIAGNOSTIC_ISOLATION;\u2026\r\nW124: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DIAGNOSTIC_ISOLA\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 121\u2013124/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 125\u2013128"
+    explanation: "W125: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DIAGNOSTIC_ISOLATION;\u2026\r\nW126: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DIAGNOSTIC_ISOLATION;\u2026\r\nW127:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DIAGNOSTIC_ISOLATION;\u2026\r\nW128: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DIAGNOSTIC_ISOLA\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 125\u2013128/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 129\u2013132"
+    explanation: "W129: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DIAGNOSTIC_ISOLATION;\u2026\r\nW130: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DIAGNOSTIC_ISOLATION;\u2026\r\nW131:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DIAGNOSTIC_ISOLATION;\u2026\r\nW132: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DIAGNOSTIC_ISOLA\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 129\u2013132/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 133\u2013136"
+    explanation: "W133: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DIAGNOSTIC_ISOLATION;\u2026\r\nW134: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DIAGNOSTIC_ISOLATION;\u2026\r\nW135:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group DIAGNOSTIC_ISOLATION;\u2026\r\nW136: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group DIAGNOSTIC_ISOLA\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 133\u2013136/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 137\u2013140"
+    explanation: "W137: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group SAFETY_TESTPOINTS; au\u2026\r\nW138: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group SAFETY_TESTPOINTS; au\u2026\r\nW139:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group SAFETY_TESTPOINTS; au\u2026\r\nW140: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group SAFETY_TESTPOINT\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 137\u2013140/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 141\u2013144"
+    explanation: "W141: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group SAFETY_TESTPOINTS; au\u2026\r\nW142: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group SAFETY_TESTPOINTS; au\u2026\r\nW143:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group SAFETY_TESTPOINTS; au\u2026\r\nW144: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group SAFETY_TESTPOINT\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 141\u2013144/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 145\u2013148"
+    explanation: "W145: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group SAFETY_TESTPOINTS; au\u2026\r\nW146: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group SAFETY_TESTPOINTS; au\u2026\r\nW147:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group SAFETY_TESTPOINTS; au\u2026\r\nW148: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group SAFETY_TESTPOINT\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 145\u2013148/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 149\u2013152"
+    explanation: "W149: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group SAFETY_TESTPOINTS; au\u2026\r\nW150: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group SAFETY_TESTPOINTS; au\u2026\r\nW151:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group SAFETY_TESTPOINTS; au\u2026\r\nW152: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group SAFETY_TESTPOINT\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 149\u2013152/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 153\u2013156"
+    explanation: "W153: L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group SAFETY_TESTPOINTS; au\u2026\r\nW154: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group SAFETY_TESTPOINTS; au\u2026\r\nW155:
+      L108_TabletopFittedBoard_10\u2026 \u2192 L108_TabletopFittedBoard_10\u2026
+      | group SAFETY_TESTPOINTS; au\u2026\r\nW156: L108_TabletopFittedBoard_10\u2026
+      \u2192 L108_TabletopFittedBoard_10\u2026 | group SAFETY_TESTPOINT\u2026\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 153\u2013156/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "L108_TabletopFittedBoard_10_13x7_51/L108_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 157\u2013157"
+    explanation: "W157: U16.TRAINING_READY_OUT \u2192 U17.TRAINING_READY_IN | group
+      INDEPENDENT SAFETY; a\u2026\r\n\nReference only. Amber links are PCB route
+      relations, not direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 157\u2013157/157"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: U16.TRAINING_READY_OUT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U17.TRAINING_READY_IN
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: Review and verify
+    explanation: Check each authored objective using the original game controls.
+      No page energizes a circuit, sets a proof flag, or declares victory.
+    caption: NATIVE EVALUATION ONLY
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: INSPECT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: NATIVE TEST
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: OBJECTIVES
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []

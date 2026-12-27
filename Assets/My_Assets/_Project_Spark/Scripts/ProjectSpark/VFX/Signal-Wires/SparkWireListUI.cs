@@ -25,6 +25,15 @@ namespace ProjectSpark.Gameplay
         [SerializeField] private Vector2 insetFromTopRight = new Vector2(22f, 22f);
         [SerializeField] private int sortingOrder = 150;
 
+        // Gesture pilot is opt-in in an isolated scene. Native behavior remains the default.
+        [SerializeField] private bool gesturePilotEnabled;
+        [SerializeField] private bool gesturePilotMinimizeVerified;
+        [SerializeField] private GameObject gesturePilotLegacyHost;
+        public RectTransform GestureVisual => panel;
+        public bool GesturePilotEnabled => gesturePilotEnabled;
+        public bool GesturePilotMinimizeVerified => gesturePilotMinimizeVerified;
+        public bool GestureRouteEditing => routeEditor != null && routeEditor.IsEditing;
+
         private Font runtimeFont;
         private Canvas generatedCanvas;
         private RectTransform panel;

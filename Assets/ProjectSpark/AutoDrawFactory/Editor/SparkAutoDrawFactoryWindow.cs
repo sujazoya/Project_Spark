@@ -120,6 +120,23 @@ namespace ProjectSpark.AutoDrawFactory.Editor
             }
         }
 
+        private void QueueReplay(int level)
+        {
+            const string request = "Logs/SparkWorkbench/run.request";
+            Directory.CreateDirectory(Path.GetDirectoryName(request));
+            try
+            {
+                using var stream = new FileStream(request, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+                using var writer = new StreamWriter(stream);
+                writer.Write(SparkAutoDrawCampaignVerification.V32Prefix + level);
+                message = $"Queued isolated Level {level} replay. Review the result in Reports/SuperAI_v32/Evidence.";
+            }
+            catch (IOException error)
+            {
+                message = "Replay could not be queued. Check for an existing request. " + error.Message;
+            }
+        }
+
         private static string DisplayState(SparkAutoDrawPlan plan) =>
             plan.State == SparkAutoDrawPlanState.Draft ? "NeedsReview" : plan.State.ToString();
 
@@ -171,6 +188,11 @@ namespace ProjectSpark.AutoDrawFactory.Editor
                 if (!string.IsNullOrEmpty(source.blocker))
                     EditorGUILayout.LabelField(source.blocker, EditorStyles.wordWrappedLabel);
             }
+
+            bool canReplay = SparkAutoDrawCampaignVerification.CanVerifyWiring(result, plan);
+            using (new EditorGUI.DisabledScope(!canReplay || EditorApplication.isPlayingOrWillChangePlaymode))
+                if (GUILayout.Button("Queue isolated native replay"))
+                    QueueReplay(level.level);
 
             reviewer = EditorGUILayout.TextField("Reviewer", reviewer);
             using (new EditorGUILayout.HorizontalScope())

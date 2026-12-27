@@ -128,8 +128,12 @@ namespace ProjectSpark.FlyingRoboFastAutoDraw
 
         private void OnHubChanged()
         {
+            if (hub) hub.TraceUiStage("FLIGHT_POLICY_BEGIN");
             ApplyPolicy();
+            if (hub) hub.TraceUiStage("FLIGHT_POLICY_END");
+            if (hub) hub.TraceUiStage("FLIGHT_SAMPLE_BEGIN");
             Sample(false);
+            if (hub) hub.TraceUiStage("FLIGHT_SAMPLE_END");
         }
         private void OnStageChanged() { Sample(false); }
 
@@ -158,8 +162,12 @@ namespace ProjectSpark.FlyingRoboFastAutoDraw
                 try
                 {
                     // Capture the previous value and own only the switch on THIS performer.
+                    hub.TraceUiStage("FLIGHT_REFLECTION_READ_BEGIN");
                     fieldOriginalValue = (bool)FlightFirstField.GetValue(cinematic);
+                    hub.TraceUiStage("FLIGHT_REFLECTION_READ_END");
+                    hub.TraceUiStage("FLIGHT_REFLECTION_WRITE_BEGIN");
                     FlightFirstField.SetValue(cinematic, true);
+                    hub.TraceUiStage("FLIGHT_REFLECTION_WRITE_END");
                     ownsField = true;
                     runtimeFlightFirst = true;
                     Add("Policy", "Flight-first native motion enabled for Auto mode; collision/lead safety remain authoritative.");

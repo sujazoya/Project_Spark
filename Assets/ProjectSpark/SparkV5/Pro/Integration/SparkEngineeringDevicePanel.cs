@@ -13,6 +13,8 @@ namespace ProjectSpark.SparkV5.Pro
         private SparkEngineeringDeviceOperator deviceOperator;
         private GameObject canvasRoot;
         private GameObject drawer;
+        public GameObject GestureCardVisual => drawer;
+        public static event Action<SparkEngineeringDevicePanel> GestureVisualReady;
         private TMP_InputField deviceInput;
         private TMP_Text status;
         private static readonly Color Cyan = new Color(.36f,.90f,.98f);
@@ -135,6 +137,7 @@ namespace ProjectSpark.SparkV5.Pro
                 if (newUi != null && typeof(BaseInputModule).IsAssignableFrom(newUi)) es.AddComponent(newUi);
                 else es.AddComponent<StandaloneInputModule>();
             }
+            GestureVisualReady?.Invoke(this);
         }
         private void UpdateStatus()
         { if (status && deviceOperator) status.text = deviceOperator.LastStatus; }

@@ -77,7 +77,10 @@ namespace ProjectSpark.CircuitGate
                 }
                 finally {completed?.Invoke(ok);}
                 if(!gate)return;
-                if(ok && Loaded(manager,index))gate.Ready(id);
+                if(ok && Loaded(manager,index))
+                    gate.ReadyAfterLayoutCleanup(id, () => Loaded(manager,index), Source,
+                        () => Loaded(manager,index) && manager.LayoutLoader.CanReclaimUnusedAssets &&
+                            ProjectSpark.Bootstrap.Bootstrap.CanMaintainLevelMemory());
                 else Failed(gate,id,"Level change blocked",Source);
             },Source);
         }

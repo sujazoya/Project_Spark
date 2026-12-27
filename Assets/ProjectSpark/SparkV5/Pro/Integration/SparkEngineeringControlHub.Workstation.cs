@@ -250,7 +250,7 @@ namespace ProjectSpark.SparkV5.Pro
             currentAction = "Preparing the reviewed stock and controlled supply";
             WiringOperationRevision++;
             SetPhase(ExecutionPhase.Running);
-            activeRoutine = StartCoroutine(ExecuteWorkstation());
+            activeRoutine = StartCoroutine(GuardV12Routine(ExecuteWorkstation()));
             return Message("AUTO started the reviewed workstation procedure using native stock and the original hand.");
 
             IEnumerator ExecuteWorkstation()

@@ -154,14 +154,30 @@ namespace ProjectSpark.AutoDrawFactory
             reason = null;
             if (!definition || definition.LevelNumber == 20 || !layout) return null;
             SparkAutoDrawPlan match = null;
-            var plans = Resources.LoadAll<SparkAutoDrawPlan>("SparkAutoDrawFactory");
+            int unreviewedCount = 0;
+            SparkAutoDrawPlan unreviewed = null;
+            SparkAutoDrawPlan[] plans;
 #if UNITY_EDITOR
-            if (verificationPlan) plans = plans.Append(verificationPlan).ToArray();
+            // Explicit authoring replay and edit-mode tooling retain the original synchronous fixture semantics.
+            if (verificationPlan || !Application.isPlaying)
+            {
+                plans = Resources.LoadAll<SparkAutoDrawPlan>("SparkAutoDrawFactory");
+                if (verificationPlan) plans = plans.Append(verificationPlan).ToArray();
+            }
+            else
 #endif
+            if (!SparkFactoryPlanIndex.TryGet(definition.LevelNumber, layout.name, out plans, out reason))
+                return null;
             foreach (var plan in plans)
             {
-                if (!plan || plan.LevelNumber != definition.LevelNumber || plan.LayoutName != layout.name ||
-                    !plan.HasRecordedReview) continue;
+                if (!plan || plan.LevelNumber != definition.LevelNumber || plan.LayoutName != layout.name)
+                    continue;
+                if (!plan.HasRecordedReview)
+                {
+                    unreviewedCount++;
+                    unreviewed = plan;
+                    continue;
+                }
                 if (match)
                 {
                     reason = "More than one Factory review matches this layout.";
@@ -169,7 +185,22 @@ namespace ProjectSpark.AutoDrawFactory
                 }
                 match = plan;
             }
-            return match && match.TryGetExecution(definition, layout, out var execution, out reason) ? execution : null;
+            if (!match)
+            {
+                if (unreviewedCount > 1)
+                    reason = "Multiple unreviewed Factory plans match this layout. Inspect ambiguity in the Factory dashboard. Manual play remains available.";
+                else if (unreviewed)
+                {
+                    if (unreviewed.Steps == null || unreviewed.Steps.Count == 0)
+                        reason = "No authored construction actions exist for this layout. Auto Draw unavailable; continue manually.";
+                    else if (unreviewed.State != SparkAutoDrawPlanState.Draft)
+                        reason = "Factory construction is " + unreviewed.State + ". Inspect native action diagnostics in the Factory dashboard; continue manually.";
+                    else
+                        reason = "An authored draft exists but lacks native replay review. Auto Draw requires approval of the exact revision; continue manually.";
+                }
+                return null;
+            }
+            return match.TryGetExecution(definition, layout, out var execution, out reason) ? execution : null;
         }
     }
 }

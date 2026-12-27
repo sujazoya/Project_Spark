@@ -215,6 +215,14 @@ namespace ProjectSpark.AAAArchitecture
         public void SetMission(int levelNumber, string missionTitle, string chapter,
             int targetCount, Sprite artwork, Action onSelected)
         {
+            BindMission(levelNumber, missionTitle, chapter, targetCount, artwork, onSelected);
+            SetState("Unknown", F.Muted, null, false, F.Muted);
+        }
+
+        // The Campaign applies its authoritative status in the same synchronous refresh.
+        internal void BindMission(int levelNumber, string missionTitle, string chapter,
+            int targetCount, Sprite artwork, Action onSelected)
+        {
             item = null;
             selected = null;
             missionSelected = onSelected;
@@ -223,8 +231,6 @@ namespace ProjectSpark.AAAArchitecture
             SetIdentity(levelNumber, missionTitle, chapter,
                 Mathf.Max(0, targetCount) + " TARGETS", artwork, "ENGINEERING\nMISSION");
 
-            // Reset pooled state until the campaign supplies the authoritative status.
-            SetState("Unknown", F.Muted, null, false, F.Muted);
         }
 
         /// <summary>

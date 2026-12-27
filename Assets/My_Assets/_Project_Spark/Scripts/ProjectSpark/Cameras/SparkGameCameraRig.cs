@@ -665,7 +665,7 @@ namespace ProjectSpark.Cameras
 #else
             var mouse=Mouse.current;
             if(mouse==null)return;
-            bool overUI=EventSystem.current!=null&&EventSystem.current.IsPointerOverGameObject();
+            bool overUI=SparkBenchPointer.IsOverUI();
             Vector2 pointer=mouse.position.ReadValue();
             if (IsPointerOverViewControls(pointer))
                 overUI=true;

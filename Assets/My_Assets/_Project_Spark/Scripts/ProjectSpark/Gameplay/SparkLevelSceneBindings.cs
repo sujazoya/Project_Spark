@@ -139,6 +139,29 @@ namespace ProjectSpark.Gameplay
                 BuildLookupCache();
         }
 
+        /// <summary>Read-only discovery of all declared terminal identities, including empty runtime slots.
+        /// Consumers must still use ResolveLiveTerminal for electrical ownership and duplicate checks.</summary>
+        public void CopyDeclaredTerminalIds(List<string> destination)
+        {
+            if (destination == null) throw new ArgumentNullException(nameof(destination));
+            EnsureLookupCache();
+            destination.Clear();
+            foreach (var id in terminalLookup.Keys) destination.Add(id);
+            foreach (var id in declaredRuntimeTerminals)
+                if (!terminalLookup.ContainsKey(id)) destination.Add(id);
+            destination.Sort(StringComparer.Ordinal);
+        }
+
+        /// <summary>Fixed authored identity for visual footprints only, including inactive or retired references.
+        /// This is deliberately not a live binding and must never be used to register a wire.</summary>
+        public bool TryGetAuthoredTerminalForTeaching(string id, out SparkTerminal terminal)
+        {
+            EnsureLookupCache();
+            terminal=null;
+            return !string.IsNullOrWhiteSpace(id) && !duplicateTerminalIds.Contains(id) &&
+                terminalLookup.TryGetValue(id,out terminal) && terminal!=null;
+        }
+
         public bool IsTerminalIdDeclared(string id)
         {
             EnsureLookupCache();

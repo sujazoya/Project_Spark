@@ -1598,16 +1598,7 @@ private bool PrepareLevelLayout(
 
     if (needsNewLayout)
     {
-        // Validate before replacing the active level.
-        if (!layoutLoader.CanLoadLevel(level, out string error))
-        {
-            Debug.LogError(
-                "[LevelGamePlayManager] " + error,
-                this);
-
-            return false;
-        }
-
+        // Loader resolves and validates the source once, before replacing the active level.
         // Loader owns:
         // - Old circuit cleanup
         // - Old shelf item unregistration

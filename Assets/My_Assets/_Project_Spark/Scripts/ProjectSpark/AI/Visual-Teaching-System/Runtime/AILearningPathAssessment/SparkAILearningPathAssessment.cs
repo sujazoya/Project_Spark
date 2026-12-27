@@ -34,6 +34,7 @@ namespace ProjectSpark.UI.VisualTeaching
         [SerializeField, Min(1f)] private float maxFrameAgeSeconds = 15f;
         [Header("Editor-generated UI")]
         [SerializeField] private GameObject panel;
+        public GameObject GestureCardVisual => panel;
         [SerializeField] private TMP_Text bankTitleText;
         [SerializeField] private TMP_Text bankDescriptionText;
         [SerializeField] private TMP_Text questionCountText;

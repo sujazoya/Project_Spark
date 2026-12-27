@@ -24,6 +24,19 @@ namespace ProjectSpark.UIManagement
         private readonly List<string> history = new List<string>();
         private SparkUIPanel focused;
         private float nextNativePoll;
+        private readonly List<SparkUIPanel> nativePollSnapshot=new List<SparkUIPanel>(64);
+        private bool pollingNative;
+        private bool HasVisibleModal(bool includeBlocking)
+        {
+            for(int i=0;i<registeredPanels.Count;i++)
+            {
+                var panel=registeredPanels[i];
+                if(panel && panel.IsVisible &&
+                    ((includeBlocking && panel.BlocksGameplayInput) || panel.Layer==SparkUILayer.Modal ||
+                        panel.Layer==SparkUILayer.Fullscreen))return true;
+            }
+            return false;
+        }
 
         public static SparkUIManager Instance { get; private set; }
         public event Action Changed;
@@ -31,14 +44,23 @@ namespace ProjectSpark.UIManagement
         public IReadOnlyList<SparkUIPanel> Panels { get { return registeredPanels; } }
         public IReadOnlyList<string> History { get { return history; } }
         public string FocusedId { get { return focused ? focused.Id : "None"; } }
-        public bool IsModalOpen { get { return registeredPanels.Any(p => p && p.IsVisible && (p.Layer == SparkUILayer.Modal || p.Layer == SparkUILayer.Fullscreen)); } }
+        public bool IsModalOpen => HasVisibleModal(false);
         /// <summary>Allows immediate-mode workbench annotations to yield to a top-level panel.</summary>
         public static bool SuppressWorkbenchAnnotations =>
             SparkUIMonitorDashboard.IsConsoleVisible || (Instance && Instance.IsModalOpen);
 
-        public bool IsGameplayInputBlocked { get { return ProjectSpark.CircuitGate.SparkCircuitGate.IsBlockingGameplayInput || SparkUIMonitorDashboard.IsConsoleVisible || registeredPanels.Any(p => p && p.IsVisible && (p.BlocksGameplayInput || p.Layer == SparkUILayer.Modal || p.Layer == SparkUILayer.Fullscreen)); } }
+        public bool IsGameplayInputBlocked { get { return ProjectSpark.CircuitGate.SparkCircuitGate.IsBlockingGameplayInput || SparkUIMonitorDashboard.IsConsoleVisible || HasVisibleModal(true); } }
         public bool IsPointerOverUI { get { return EventSystem.current && EventSystem.current.IsPointerOverGameObject(); } }
-        public int OpenCount { get { return registeredPanels.Count(p => p && p.IsVisible); } }
+        public int OpenCount
+        {
+            get
+            {
+                int count=0;
+                for(int i=0;i<registeredPanels.Count;i++)
+                {var panel=registeredPanels[i];if(panel && panel.IsVisible)count++;}
+                return count;
+            }
+        }
         public int TransitionCount { get { return running.Count; } }
 
         private void Awake()
@@ -75,10 +97,14 @@ namespace ProjectSpark.UIManagement
                 if (lookup.ContainsKey(p.Id)) { Debug.LogError("[SparkUI] Duplicate panel ID: " + p.Id, p); continue; }
                 lookup.Add(p.Id, p);
                 bool visible=p.VisibleOnStart || p.AlwaysVisible;
-                p.gameObject.SetActive(true);
-                p.Group.alpha = visible ? 1f : 0f;
-                p.Group.interactable = visible;
-                p.Group.blocksRaycasts = visible;
+                // Never wake a dormant closed panel just to configure a CanvasGroup.
+                // Some feature scripts build large trees in Awake/OnEnable.
+                bool keepActive=visible || !p.DeactivateWhenClosed;
+                if(keepActive && !p.gameObject.activeSelf)p.gameObject.SetActive(true);
+                var group=p.Group;
+                group.alpha = visible ? 1f : 0f;
+                group.interactable = visible;
+                group.blocksRaycasts = visible;
                 p.SetState(visible ? SparkUIPanelState.Open : SparkUIPanelState.Closed);
                 if (visible) openOrder.Add(p);
                 else if (p.DeactivateWhenClosed) p.gameObject.SetActive(false);
@@ -107,13 +133,23 @@ namespace ProjectSpark.UIManagement
 
         private void ObserveNativePanels()
         {
-            foreach(var panel in registeredPanels.ToArray())
+            // Callbacks can mutate the registry. Keep its original snapshot
+            // semantics without allocating an array on every native poll.
+            if(pollingNative)return;
+            pollingNative=true;
+            nativePollSnapshot.Clear();
+            nativePollSnapshot.AddRange(registeredPanels);
+            try
             {
-                if(!panel || panel.NativeIsVisible==null) continue;
-                bool visible=panel.NativeIsVisible();
-                if(visible && !panel.IsVisible) Open(panel.Id);
-                else if(!visible && panel.IsVisible) Close(panel.Id);
+                foreach(var panel in nativePollSnapshot)
+                {
+                    if(!panel || panel.NativeIsVisible==null) continue;
+                    bool visible=panel.NativeIsVisible();
+                    if(visible && !panel.IsVisible) Open(panel.Id);
+                    else if(!visible && panel.IsVisible) Close(panel.Id);
+                }
             }
+            finally {nativePollSnapshot.Clear();pollingNative=false;}
         }
 
         public bool Unregister(string id)

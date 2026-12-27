@@ -38,6 +38,13 @@ namespace ProjectSpark.AutoDrawFactory
             !string.IsNullOrEmpty(sourceRevision) && sourceRevision == reviewedRevision &&
             steps is { Count: > 0 } && graphDigest == SparkAutoDrawDigest.Actions(steps);
 
+        // Whiteboard reference only: exact source identity, never grants execution.
+        public bool MatchesTeachingSource(SparkLevelDefinition activeDefinition, SparkLevelLayout source)
+        {
+            return activeDefinition && source && activeDefinition == definition && source == layout &&
+                source.LevelDefinition == activeDefinition && LevelNumber == activeDefinition.LevelNumber;
+        }
+
         internal bool TryGetExecution(SparkLevelDefinition activeDefinition, SparkLevelLayout source,
             out SparkNativeWiringPlan execution, out string reason)
         {

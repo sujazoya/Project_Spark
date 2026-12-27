@@ -75,7 +75,7 @@ namespace ProjectSpark.Bootstrap
                 }
                 finally {switchingLevel=false;}
                 if(!gate)return;
-                if(opened)gate.Ready(id);
+                if(opened) ReadyAfterLevelCleanup(gate,id,index);
                 else SparkGateRoute.Failed(gate,id,$"Level unavailable: {navigation}/{page}, allowed={CanPlay(index)}, busy={Working}",()=>HubReady()||ErrorReady());
             },HubReady);
         }
@@ -85,11 +85,27 @@ namespace ProjectSpark.Bootstrap
             gate.Report(id,"Restoring controls");
             while(gate&&gate.ActiveTicket==id&&Time.realtimeSinceStartupAsDouble<deadline)
             {
-                if(LabReady()&&Loaded(index)){gate.Ready(id);yield break;}
+                if(LabReady()&&Loaded(index)){ReadyAfterLevelCleanup(gate,id,index);yield break;}
                 yield return null;
             }
             if(gate&&gate.ActiveTicket==id)SparkGateRoute.Failed(gate,id,"Controls unavailable",HubReady);
         }
+        // Direct level routes and hub level selection share the same native safety gate.
+        internal static bool CanMaintainLevelMemory() =>
+            owner && owner.LabReady() && !owner.Working && owner.academyRequests.Count == 0 &&
+            !ProjectSpark.RuntimeOmega.OmegaFrameScheduler.HasPendingPresentationWork;
+        internal static bool IsPerformanceGameplayReady() => owner && owner.LabReady();
+        internal static string ActivePerformanceLevel() => owner && owner.levels && owner.levels.ActiveLevel
+            ? owner.levels.ActiveLevel.LevelId : "";
+
+        void ReadyAfterLevelCleanup(SparkGateCoordinator gate,int id,int index)
+        {
+            gate.ReadyAfterLayoutCleanup(id,
+                () => LabReady() && Loaded(index),
+                () => HubReady() || ErrorReady(),
+                () => LabReady() && Loaded(index) && CanMaintainLevelMemory() && levels.LayoutLoader.CanReclaimUnusedAssets);
+        }
+
         void ApplyGateSettings()
         {
             var gate=SparkCircuitGate.Instance;

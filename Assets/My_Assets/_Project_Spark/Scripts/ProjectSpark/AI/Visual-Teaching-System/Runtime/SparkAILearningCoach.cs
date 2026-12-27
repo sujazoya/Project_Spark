@@ -71,6 +71,7 @@ namespace ProjectSpark.UI.VisualTeaching
 
         [Header("Generated panel")]
         [SerializeField] private GameObject card;
+        public GameObject GestureCardVisual => card;
         [SerializeField] private TMP_Text headerText;
         [SerializeField] private TMP_Text progressText;
         [SerializeField] private TMP_Text recommendationText;

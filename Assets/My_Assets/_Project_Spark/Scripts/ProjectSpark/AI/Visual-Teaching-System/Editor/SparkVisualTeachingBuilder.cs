@@ -1,4 +1,8 @@
 #if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Object = UnityEngine.Object;
 using TMPro;
 using UnityEditor;
 using UnityEditor.Events;
@@ -15,6 +19,64 @@ public static class SparkVisualTeachingBuilder
     private static readonly Color White = new Color(.94f,.98f,1f,1f);
     private static readonly Color Muted = new Color(.59f,.73f,.82f,1f);
     private static readonly Color Gold = new Color(1f,.80f,.31f,1f);
+
+    [MenuItem("Tools/Project Spark/Visual Teaching/Audit and repair level drawing registry")]
+    public static void RepairLevelDrawings()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
+        { Debug.LogWarning("Stop Play Mode before reviewing the drawing registry."); return; }
+        var controllers = UnityEngine.Object.FindObjectsByType<SparkDrawCurrentLevel>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+            .Where(c => c.gameObject.scene.IsValid() && c.gameObject.scene.isLoaded).ToArray();
+        if (controllers.Length != 1)
+        { Debug.LogWarning("Open the actual gameplay MainMenu scene with exactly one native drawing controller. Found " + controllers.Length); return; }
+        var controller = controllers[0];
+        var data = new SerializedObject(controller);
+        var list = data.FindProperty("drawings");
+        if (list == null || !list.isArray)
+        { Debug.LogError("Native drawing registry field is unavailable; no changes made."); return; }
+        var assets = AssetDatabase.FindAssets("t:SparkLevelDrawingAsset").Select(AssetDatabase.GUIDToAssetPath)
+            .Select(AssetDatabase.LoadAssetAtPath<SparkLevelDrawingAsset>).Where(a => a).ToArray();
+        int Number(SparkLevelDrawingAsset asset)
+        {
+            if (!asset || string.IsNullOrEmpty(asset.levelId)) return 0;
+            string id = asset.levelId.Trim();
+            if (!id.StartsWith("level_", StringComparison.OrdinalIgnoreCase)) return 0;
+            return int.TryParse(id.Substring(6), out int n) && n >= 1 && n <= 130 ? n : 0;
+        }
+        var registered = new HashSet<int>();
+        for (int i = 0; i < list.arraySize; i++)
+        {
+            int n = Number(list.GetArrayElementAtIndex(i).objectReferenceValue as SparkLevelDrawingAsset);
+            if (n != 0 && !registered.Add(n))
+            { Debug.LogError("Duplicate registered drawing for Level " + n + "; resolve manually. No changes made."); return; }
+        }
+        var groups = assets.Where(a => Number(a) != 0 && a.pages != null && a.pages.Length > 0).GroupBy(Number).ToDictionary(g => g.Key, g => g.ToArray());
+        var append = new List<SparkLevelDrawingAsset>();
+        var report = new List<string> { "Level,Registered,UniqueAuthoredCandidates,Action" };
+        for (int n = 1; n <= 130; n++)
+        {
+            int count = groups.TryGetValue(n, out var matches) ? matches.Length : 0;
+            string action = registered.Contains(n) ? "Preserve" : count == 1 ? "AddExistingAsset" : count == 0 ? "Missing" : "Ambiguous";
+            if (action == "AddExistingAsset") append.Add(matches[0]);
+            report.Add(n + "," + registered.Contains(n) + "," + count + "," + action);
+        }
+        System.IO.Directory.CreateDirectory("Reports/SparkLevelDrawV2");
+        System.IO.File.WriteAllLines("Reports/SparkLevelDrawV2/TeachingRegistry.csv", report);
+        if (append.Count == 0) { Debug.Log("Registry audit saved. No uniquely missing references to add."); return; }
+        if (!EditorUtility.DisplayDialog("Repair native teaching registry",
+                "Add " + append.Count + " existing, unique level drawing assets to the loaded controller? Does not create drawings or approve construction. Existing entries are preserved.", "Add references", "Cancel")) return;
+        Undo.RecordObject(controller, "Repair native drawing registry");
+        foreach (var asset in append)
+        {
+            int i = list.arraySize;
+            list.arraySize++;
+            list.GetArrayElementAtIndex(i).objectReferenceValue = asset;
+        }
+        data.ApplyModifiedProperties();
+        PrefabUtility.RecordPrefabInstancePropertyModifications(controller);
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(controller.gameObject.scene);
+        Debug.Log("Native references added. Review and save the scene manually. No production approvals changed.", controller);
+    }
 
     [MenuItem("Tools/Project Spark/AI/Create Visual Teaching System (AAA)")]
     public static void Create()
@@ -123,7 +185,7 @@ public static class SparkVisualTeachingBuilder
         Button pause=Button(board.transform,"PauseButton","PAUSE",509,-861,149,44,Blue);
         TMP_Text pauseText = pause.GetComponentInChildren<TMP_Text>();
         Button clear=Button(board.transform,"ClearButton","CLEAR",20,-919,119,38,new Color(.37f,.17f,.20f));
-        Button demo=Button(board.transform,"DemoButton","DEMO",151,-919,120,38,Blue);
+        Button demo=Button(board.transform,"DemoButton","LEVEL DRAW",151,-919,120,38,Blue);
         Button zoomIn=Button(board.transform,"ZoomInButton","ZOOM +",282,-919,120,38,Blue);
         Button zoomOut=Button(board.transform,"ZoomOutButton","ZOOM -",414,-919,120,38,Blue);
         Button zoomReset=Button(board.transform,"ZoomResetButton","RESET VIEW",546,-919,112,38,Blue);

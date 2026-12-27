@@ -46,12 +46,12 @@ namespace ProjectSpark.UI.VisualTeaching
             return new SparkVisualTeachingPlan
             {
                 title = Clip(SparkAILevelContext.Title(level.Definition), 100),
-                explanation = SparkAILevelContext.CompletionRule(level.Definition),
+                explanation = Clip(SparkAILevelContext.CompletionRule(level.Definition), 500),
                 instruction = Clip(hint, 260),
                 status = "Objective status comes from gameplay evaluation.",
                 schematic = new SparkSchematicData
                 {
-                    caption = "MISSION OBJECTIVES  /  " + level.StateText().Split('\n')[0],
+                    caption = Clip("MISSION OBJECTIVES  /  " + level.StateText().Split('\n')[0], 150),
                     objectiveCards = cards.ToArray()
                 }
             };
@@ -121,7 +121,7 @@ namespace ProjectSpark.UI.VisualTeaching
             foreach (var component in level.Layout.GetComponents<MonoBehaviour>())
             {
                 if (component is ISparkAILevelTeachingFocus focus &&
-                    focus.TryGetTeachingFocus(out target, out instruction) && target && target.gameObject.activeInHierarchy)
+                    focus.TryGetTeachingFocus(out target, out instruction) && IsLoadedTarget(level, target))
                     break;
                 target = null;
             }
@@ -130,13 +130,13 @@ namespace ProjectSpark.UI.VisualTeaching
             {
                 var bindings = level.Layout.SceneBindings;
                 if (bindings && objective.HasRequiredConnectionPair &&
-                    bindings.TryGetTerminal(objective.RequiredPositiveTerminalId, out var connectionStart))
+                    bindings.TryGetTerminal(objective.RequiredPositiveTerminalId, out var connectionStart) && connectionStart)
                     target = connectionStart.transform;
-                else if (bindings && bindings.TryGetTerminal(objective.TargetTerminalId, out var terminal)) target = terminal.transform;
-                else if (bindings && bindings.TryGetComponent(objective.TargetComponentId, out var component)) target = component.transform;
+                else if (bindings && bindings.TryGetTerminal(objective.TargetTerminalId, out var terminal) && terminal) target = terminal.transform;
+                else if (bindings && bindings.TryGetComponent(objective.TargetComponentId, out var component) && component) target = component.transform;
                 if (target) instruction = SparkAILevelContext.TargetName(objective);
             }
-            if (!target || !target.gameObject.activeInHierarchy) return null;
+            if (!IsLoadedTarget(level, target)) return null;
 
             var point = new SparkVisualPoint { space = SparkPointSpace.WorldAnchor, liveTarget = target, anchorId = "loaded-target" };
             return new SparkVisualTeachingPlan
@@ -162,6 +162,10 @@ namespace ProjectSpark.UI.VisualTeaching
                 }
             };
         }
+
+        private static bool IsLoadedTarget(SparkAILevelContext level, Transform target) =>
+            level.Layout && target && target.gameObject.activeInHierarchy &&
+            (target == level.Layout.transform || target.IsChildOf(level.Layout.transform));
 
         private static string Clip(string value, int limit) =>
             string.IsNullOrEmpty(value) || value.Length <= limit ? value ?? "" : value.Substring(0, limit - 1) + "…";

@@ -24,6 +24,7 @@ namespace ProjectSpark.UI.VisualTeaching
 
         [Header("Editor-generated UI")]
         [SerializeField] private GameObject hubCard;
+        public GameObject GestureCardVisual => hubCard;
         [SerializeField] private TMP_Text levelStatus;
         [SerializeField] private TMP_Text lessonStatus;
         [SerializeField] private TMP_Text feedback;

@@ -62,6 +62,7 @@ namespace ProjectSpark.UI.VisualTeaching
         public SparkSchematicPart[] parts = Array.Empty<SparkSchematicPart>();
         public SparkSchematicWire[] wires = Array.Empty<SparkSchematicWire>();
         [NonSerialized] internal SparkObjectiveCard[] objectiveCards;
+        [NonSerialized] internal SparkEngineeringVisualV6 engineering;
     }
 
     internal sealed class SparkObjectiveCard

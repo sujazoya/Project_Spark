@@ -67,6 +67,36 @@ namespace ProjectSpark.GlobalServices.CommandCenter
         public int ActiveTab => tab;
         public int VisibleRows { get; private set; }
         public bool InterfaceBuilt => built;
+        private const int MaxRetainedCards=32;
+        private sealed class CardView
+        {
+            internal RectTransform Root;
+            internal Image Edge;
+            internal SparkCommandArt Frame,Icon;
+            internal TMP_Text Title,Value;
+        }
+        private readonly List<CardView> cardPool=new List<CardView>(MaxRetainedCards);
+        private readonly HashSet<Transform> pooledRoots=new HashSet<Transform>();
+        private int usedCards;
+#if UNITY_EDITOR
+        [UnityEditor.MenuItem("Project Spark/Adaptive Runtime/V4 - Check Open Command Center Pool")]
+        private static void CheckCommandPool()
+        {
+            var panel=FindFirstObjectByType<SparkPlayerCommandCenter>();
+            if(!Application.isPlaying || !panel || !panel.isActiveAndEnabled || !panel.built)
+            {Debug.LogWarning("[Spark Adaptive V4] Open the native Player Command Center first.");return;}
+            panel.Render(false);
+            int created=panel.CardCreationCount,reused=panel.CardReuseCount;
+            panel.Render(false);
+            bool ok=panel.cardPool.Count<=MaxRetainedCards && panel.CardCreationCount==created &&
+                panel.CardReuseCount>reused;
+            if(ok)Debug.Log("[Spark Adaptive V4] PASS: native card pool reused; no new cards on repeated render.");
+            else Debug.LogWarning("[Spark Adaptive V4] REVIEW: current page exceeded pool or no cards were visible.");
+        }
+#endif
+        public int RetainedCardCount=>cardPool.Count;
+        public int CardReuseCount{get;private set;}
+        public int CardCreationCount{get;private set;}
         public void Bind(SparkNativeProgressionBridge native, SparkIdentityManager account, SparkCloudVault localVault, SparkNativeCampaignMap map, SparkUniverseSettings settings)
         { bridge=native;identity=account;vault=localVault;approvedMap=map;universe=settings;archiveSummary="Select Inspect local snapshots to read backup summaries."; key=null; if(isActiveAndEnabled && Application.isPlaying) Refresh(); }
         void OnEnable(){ if(Application.isPlaying){ if(catalog==null)catalog=UniverseRules.Catalog(); if(generateInterface&&!built)Build(); key=null;Refresh();ticker=StartCoroutine(Poll()); } }
@@ -127,12 +157,70 @@ namespace ProjectSpark.GlobalServices.CommandCenter
         HorizontalLayoutGroup Row(RectTransform r,int spacing=6){var l=r.gameObject.AddComponent<HorizontalLayoutGroup>();l.spacing=spacing;l.childControlWidth=true;l.childControlHeight=true;l.childForceExpandWidth=true;l.childForceExpandHeight=true;return l;}
         TMP_Text Text(RectTransform parent,string value,float size,Color color,float height=0){var r=Node("Label",parent);var t=r.gameObject.AddComponent<TextMeshProUGUI>();if(font)t.font=font;t.text=value;t.fontSize=size;t.color=color;t.richText=false;t.raycastTarget=false;t.alignment=TextAlignmentOptions.MidlineLeft;t.enableWordWrapping=true;if(height>0)Height(r,height);return t;}
         Button MakeButton(RectTransform parent,string label,Action action){var r=Node(label,parent);var image=Background(r,Panel2);var b=r.gameObject.AddComponent<Button>();b.targetGraphic=image;var colors=b.colors;colors.normalColor=Color.white;colors.highlightedColor=new Color(.78f,.94f,1);colors.pressedColor=new Color(.65f,.8f,.85f);colors.selectedColor=Color.white;colors.disabledColor=new Color(.52f,.59f,.64f,.65f);colors.fadeDuration=.10f;b.colors=colors;b.onClick.AddListener(()=>action());var t=Text(r,label,21,White);Stretch(t.rectTransform,5);t.alignment=TextAlignmentOptions.Center;t.enableAutoSizing=true;t.fontSizeMin=13;t.fontSizeMax=21;return b;}
-        void Card(string title,string value,Color color){
-            var r=Node(title,body);Background(r,Panel);Stack(r,5,12);AccentFrame(r,new Color(Cyan.r,Cyan.g,Cyan.b,.44f));
-            var edge=Node("Accent",r);edge.gameObject.AddComponent<LayoutElement>().ignoreLayout=true;edge.anchorMin=Vector2.zero;edge.anchorMax=new Vector2(0,1);edge.pivot=new Vector2(0,.5f);edge.anchoredPosition=Vector2.zero;edge.sizeDelta=new Vector2(3,0);Background(edge,color).raycastTarget=false;
+        CardView CreateCard(string title,Color color)
+        {
+            var r=Node(title,body);Background(r,Panel);Stack(r,5,12);
+            var frame=Art(r,SparkCommandArtKind.Frame,new Color(Cyan.r,Cyan.g,Cyan.b,.44f));
+            frame.rectTransform.gameObject.AddComponent<LayoutElement>().ignoreLayout=true;
+            var edge=Node("Accent",r);edge.gameObject.AddComponent<LayoutElement>().ignoreLayout=true;edge.anchorMin=Vector2.zero;edge.anchorMax=new Vector2(0,1);edge.pivot=new Vector2(0,.5f);edge.anchoredPosition=Vector2.zero;edge.sizeDelta=new Vector2(3,0);
+            var edgeImage=Background(edge,color);edgeImage.raycastTarget=false;
             var heading=Node("Card heading",r);Height(heading,27);var symbol=Art(heading,SparkCommandArtKind.Icon,color,tab);symbol.rectTransform.anchorMin=new Vector2(0,0);symbol.rectTransform.anchorMax=new Vector2(0,1);symbol.rectTransform.pivot=new Vector2(0,.5f);symbol.rectTransform.anchoredPosition=Vector2.zero;symbol.rectTransform.sizeDelta=new Vector2(26,0);
-            var label=Text(heading,title,17,Muted);Stretch(label.rectTransform);label.rectTransform.offsetMin=new Vector2(34,0);label.enableAutoSizing=true;label.fontSizeMin=12;label.fontSizeMax=17;label.enableWordWrapping=false;label.overflowMode=TextOverflowModes.Ellipsis;
-            var t=Text(r,value,23,color);t.alignment=TextAlignmentOptions.TopLeft;
+            var label=Text(heading,"",17,Muted);Stretch(label.rectTransform);label.rectTransform.offsetMin=new Vector2(34,0);label.enableAutoSizing=true;label.fontSizeMin=12;label.fontSizeMax=17;label.enableWordWrapping=false;label.overflowMode=TextOverflowModes.Ellipsis;
+            var t=Text(r,"",23,color);t.alignment=TextAlignmentOptions.TopLeft;
+            CardCreationCount++;
+            return new CardView{Root=r,Frame=frame,Icon=symbol,Edge=edgeImage,Title=label,Value=t};
+        }
+        void Card(string title,string value,Color color)
+        {
+            CardView view;
+            int slot=usedCards++;
+            if(slot<cardPool.Count && cardPool[slot].Root)
+            {
+                view=cardPool[slot];CardReuseCount++;
+            }
+            else
+            {
+                view=CreateCard(title,color);
+                if(slot<MaxRetainedCards)
+                {
+                    if(slot<cardPool.Count){pooledRoots.Remove(cardPool[slot].Root);cardPool[slot]=view;}
+                    else cardPool.Add(view);
+                    pooledRoots.Add(view.Root);
+                }
+            }
+            view.Root.name=title;view.Root.SetAsLastSibling();
+            view.Frame.SetAccent(new Color(Cyan.r,Cyan.g,Cyan.b,.44f));
+            view.Icon.Configure(SparkCommandArtKind.Icon,color,tab);
+            if(optionalArtworkMaterial){view.Frame.material=optionalArtworkMaterial;view.Icon.material=optionalArtworkMaterial;}
+            view.Edge.color=color;
+            if(view.Title.text!=title)view.Title.text=title;
+            if(view.Value.text!=value)view.Value.text=value;
+            view.Value.color=color;
+            if(!view.Root.gameObject.activeSelf)view.Root.gameObject.SetActive(true);
+        }
+        void ReleaseRenderedRows()
+        {
+            usedCards=0;
+            for(int i=body.childCount-1;i>=0;i--)
+            {
+                var child=body.GetChild(i);
+                child.gameObject.SetActive(false);
+                // Only typed read-only cards are retained. Action controls are
+                // destroyed normally so no stale click closure survives.
+                if(pooledRoots.Contains(child))continue;
+                child.SetParent(null,false);
+                Destroy(child.gameObject);
+            }
+        }
+        void ClearDormantCardText()
+        {
+            for(int i=usedCards;i<cardPool.Count;i++)
+            {
+                var view=cardPool[i];
+                if(!view.Root)continue;
+                view.Title.text="";view.Value.text="";
+                view.Root.name="Pooled Command Card";
+            }
         }
         void ProgressGauge(){var track=Node("Campaign gauge",body);Height(track,18);Background(track,Panel2);var fill=Node("Completed fill",track);fill.anchorMin=Vector2.zero;fill.anchorMax=new Vector2(ready?levels.Count/130f:0,1);fill.offsetMin=Vector2.zero;fill.offsetMax=Vector2.zero;Background(fill,Cyan).raycastTarget=false;AccentFrame(track,Cyan);}
         void Instrument(string title,string value,int glyph){var r=Node("Instrument",body);Height(r,142);Background(r,Panel);AccentFrame(r,Cyan);var art=Art(r,SparkCommandArtKind.Instrument,Cyan,glyph);art.rectTransform.anchorMin=new Vector2(0,0);art.rectTransform.anchorMax=new Vector2(.30f,1);art.rectTransform.offsetMin=new Vector2(6,4);art.rectTransform.offsetMax=new Vector2(-4,-4);var label=Text(r,title,17,Muted);label.rectTransform.anchorMin=new Vector2(.31f,.57f);label.rectTransform.anchorMax=new Vector2(1,.91f);label.rectTransform.offsetMin=Vector2.zero;label.rectTransform.offsetMax=new Vector2(-12,0);var status=Text(r,value,30,Cyan);status.rectTransform.anchorMin=new Vector2(.31f,.10f);status.rectTransform.anchorMax=new Vector2(1,.58f);status.rectTransform.offsetMin=Vector2.zero;status.rectTransform.offsetMax=new Vector2(-12,0);status.enableAutoSizing=true;status.fontSizeMin=16;status.fontSizeMax=30;}
@@ -168,7 +256,7 @@ namespace ProjectSpark.GlobalServices.CommandCenter
 #endif
 }
         void Render(bool resetScroll){
-            if(!body)return;float old=scroll.verticalNormalizedPosition;for(int i=body.childCount-1;i>=0;i--){var child=body.GetChild(i);child.gameObject.SetActive(false);child.SetParent(null,false);Destroy(child.gameObject);}VisibleRows=0;
+            if(!body)return;float old=scroll.verticalNormalizedPosition;ReleaseRenderedRows();VisibleRows=0;
             for(int i=0;i<nav.Length;i++){bool selected=i==tab;((Image)nav[i].targetGraphic).color=selected?Color.Lerp(Panel2,Cyan,.27f):Panel2;navArt[i].SetAccent(selected?Cyan:Muted);navLabels[i].color=selected?Cyan:White;}
             filterBar.gameObject.SetActive(tab==1||tab==2);headline.text="SPARK // "+Tabs[tab];footer.text="DEVICE-LOCAL / NATIVE UPLOAD, RESTORE & SCORES BLOCKED";
             if(tab==0){Instrument("ENGINEERING RANK / LOCAL DISPLAY ONLY",SparkCommandRules.Rank(ready?levels.Count:-1),0);Card("CAMPAIGN",ready?levels.Count+" / 130 completed":"Native bridge unavailable",ready?Mint:Amber);ProgressGauge();Card("ACHIEVEMENTS",ready?unlocked.Count+" / 139 (138 locally eligible)":"Awaiting native evidence",Cyan);Card("ACCOUNT",IdentityText()+"\nNative progress is device-local and not account-verified.",White);Card("CERTIFICATION","Level 120 official certification: evidence required",Amber);ActionRow("Refresh display",RefreshView);}
@@ -177,6 +265,7 @@ namespace ProjectSpark.GlobalServices.CommandCenter
             else if(tab==3){Card("COMPETITIVE RANKING","LOCKED / server verification required",Amber);foreach(var b in Boards)Card(b,"No verified score or ranking available",Muted);ActionRow("Browse platform leaderboards",OpenPlatformRanks,BrowseReady());}
             else if(tab==4){Instrument("DATA VAULT / DEVICE LOCAL",vault?"LOCAL VAULT":"NOT CONNECTED",4);Card("VAULT STATUS",VaultText(),White);Card("LOCAL SNAPSHOTS / READ ONLY",archiveSummary,Muted);ActionRow("Inspect local snapshots",InspectLocalSnapshots,ready&&approvedMap);Card("CLOUD ACCESS","Native upload and restoration blocked. Staging adapter is not production cloud sync.",Amber);}
             else{Card("IDENTITY",IdentityText()+"\n"+PlatformText(),White);var core=SparkGlobalServicesManager.Instance;Card("GLOBAL SERVICES V1",core&&core.IsRunning?"Editor sandbox running / not live service proof":"Service manager not running",Muted);Card("NATIVE BRIDGE",bridge?bridge.Status:"Not assigned",ready?Mint:Amber);Card("CLOUD VAULT",VaultText(),White);Card("NOTIFICATIONS",notice,Muted);Card("PROTECTION","No login, purchases, ads, native save writes or competitive submissions initiated by this panel.",Amber);ActionRow("Refresh display",RefreshView);ThemeControls();}
+            ClearDormantCardText();
             Canvas.ForceUpdateCanvases();LayoutNavigation();Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=resetScroll?1:Mathf.Clamp01(old);
         }
     }

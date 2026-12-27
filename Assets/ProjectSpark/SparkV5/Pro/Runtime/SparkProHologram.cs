@@ -11,7 +11,24 @@ namespace ProjectSpark.SparkV5.Pro
     [DisallowMultipleComponent]
     public sealed class SparkProHologram : MonoBehaviour
     {
-        [Serializable] public sealed class TeachingModel {public string id;public GameObject model;public string description;}
+        [Serializable]
+        public sealed class TeachingModel
+        {
+            public string id;
+            // Kept for manually authored local library entries and migration compatibility.
+            public GameObject model;
+            public string description;
+            public string resourceKey;
+            public bool IsRegistered => model || !string.IsNullOrWhiteSpace(resourceKey);
+
+            internal GameObject ResolveModel()
+            {
+                if (model) return model;
+                if (string.IsNullOrWhiteSpace(resourceKey)) return null;
+                var link = Resources.Load<SparkProTeachingModelLink>(resourceKey);
+                return link ? link.Model : null;
+            }
+        }
         [SerializeField] Transform projectionAnchor;
         [SerializeField] TeachingModel[] library=Array.Empty<TeachingModel>();
         [SerializeField] Material overrideMaterial;
@@ -92,34 +109,99 @@ namespace ProjectSpark.SparkV5.Pro
         TMP_Text selectedPart;
         Button terminalButton, isolateButton;
 
-        private void Awake()
-        {
-            generatedLibrary = Resources.Load<SparkProTeachingLibrary>("SparkProTeachingLibrary");
-        }
-
+        // No teaching library or model load during Awake. Listing loads metadata only.
         private IEnumerable<TeachingModel> Models()
         {
-            foreach (var model in library) yield return model;
+            foreach (var entry in library ?? Array.Empty<TeachingModel>()) yield return entry;
+            if (!generatedLibrary)
+                generatedLibrary = Resources.Load<SparkProTeachingLibrary>("SparkProTeachingLibrary");
             if (generatedLibrary && generatedLibrary.models != null)
-                foreach (var model in generatedLibrary.models)
-                    yield return model;
+                foreach (var entry in generatedLibrary.models)
+                    yield return entry;
         }
-        public string DescribeLibrary(){var names=new List<string>();foreach(var item in Models())if(item!=null&&item.model&&!string.IsNullOrWhiteSpace(item.id))names.Add(item.id);return names.Count==0?"No authored teaching models are registered.":string.Join(", ",names);}
-        public bool Show(string id,out string description){description="";if(string.IsNullOrWhiteSpace(id))return false;TeachingModel record=null;foreach(var item in Models())if(item!=null&&item.model&&string.Equals(item.id,id.Trim(),StringComparison.OrdinalIgnoreCase)){record=item;break;}if(record==null)return false;
-            Clear();displayed=AcquireRoot();var meshes=record.model.GetComponentsInChildren<MeshFilter>(true);Bounds bound=default;bool any=false;
-            foreach(var mesh in meshes){if(!mesh.sharedMesh)continue;var src=mesh.GetComponent<MeshRenderer>();if(!src)continue;var dst=AcquirePart(mesh.name);var go=dst.gameObject;Matrix4x4 matrix=record.model.transform.worldToLocalMatrix*mesh.transform.localToWorldMatrix;go.transform.localPosition=matrix.GetColumn(3);go.transform.localRotation=matrix.rotation;go.transform.localScale=matrix.lossyScale;go.GetComponent<MeshFilter>().sharedMesh=mesh.sharedMesh;var mats=src.sharedMaterials;if(overrideMaterial){for(int i=0;i<mats.Length;i++)mats[i]=overrideMaterial;}dst.sharedMaterials=mats;dst.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;dst.receiveShadows=false;go.SetActive(true);parts.Add(dst);if(!any){bound=dst.bounds;any=true;}else bound.Encapsulate(dst.bounds);}
-            if(!any){Clear();return false;}
-            // Normalize visual size from the copied geometry; no inference about electrical scale.
-            float size=Mathf.Max(bound.size.x,bound.size.y,bound.size.z);if(size<.00001f){Clear();return false;}Vector3 center=displayed.InverseTransformPoint(bound.center);foreach(var renderer in parts)renderer.transform.localPosition-=center;displayed.localScale*=displaySize/size;
-            homeScale = displayed.localScale;
-            foreach (var pin in record.model.GetComponentsInChildren<SparkTerminal>(true))
+
+        public string DescribeLibrary()
+        {
+            var names = new List<string>();
+            foreach (var item in Models())
+                if (item != null && item.IsRegistered && !string.IsNullOrWhiteSpace(item.id))
+                    names.Add(item.id);
+            return names.Count == 0 ? "No authored teaching models are registered." : string.Join(", ", names);
+        }
+
+        public bool Show(string id, out string description)
+        {
+            description = "";
+            if (string.IsNullOrWhiteSpace(id)) return false;
+            TeachingModel record = null;
+            GameObject sourceModel = null;
+            string requested = id.Trim();
+            foreach (var item in Models())
             {
-                terminalPositions.Add(record.model.transform.InverseTransformPoint(pin.transform.position) - center);
-                terminalNames.Add(pin.name);
+                if (item == null || !item.IsRegistered ||
+                    !string.Equals(item.id, requested, StringComparison.OrdinalIgnoreCase)) continue;
+                sourceModel = item.ResolveModel();
+                if (sourceModel) { record = item; break; }
             }
-            CurrentId=record.id;
-            RefreshControls();
-            description=string.IsNullOrWhiteSpace(record.description)?"Showing the registered teaching model "+record.id+".":record.description;return true;}
+            if (record == null || !sourceModel) return false;
+            // Only the selected model is acquired. No source-model or link reference is retained
+            // in runtime metadata; projection renderers own their meshes/materials until Clear().
+            Clear();
+            try
+            {
+                displayed = AcquireRoot();
+                var meshes = sourceModel.GetComponentsInChildren<MeshFilter>(true);
+                Bounds bound = default;
+                bool any = false;
+                foreach (var mesh in meshes)
+                {
+                    if (!mesh.sharedMesh) continue;
+                    var sourceRenderer = mesh.GetComponent<MeshRenderer>();
+                    if (!sourceRenderer) continue;
+                    var destination = AcquirePart(mesh.name);
+                    // Track immediately so an incomplete projection is cleaned up on failure.
+                    parts.Add(destination);
+                    var node = destination.gameObject;
+                    Matrix4x4 matrix = sourceModel.transform.worldToLocalMatrix * mesh.transform.localToWorldMatrix;
+                    node.transform.localPosition = matrix.GetColumn(3);
+                    node.transform.localRotation = matrix.rotation;
+                    node.transform.localScale = matrix.lossyScale;
+                    node.GetComponent<MeshFilter>().sharedMesh = mesh.sharedMesh;
+                    var materials = sourceRenderer.sharedMaterials;
+                    if (overrideMaterial)
+                        for (int i = 0; i < materials.Length; i++) materials[i] = overrideMaterial;
+                    destination.sharedMaterials = materials;
+                    destination.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    destination.receiveShadows = false;
+                    node.SetActive(true);
+                    if (!any) { bound = destination.bounds; any = true; }
+                    else bound.Encapsulate(destination.bounds);
+                }
+                if (!any) { Clear(); return false; }
+                // Preserve native projection normalization and terminal positions.
+                float size = Mathf.Max(bound.size.x, bound.size.y, bound.size.z);
+                if (size < .00001f) { Clear(); return false; }
+                Vector3 center = displayed.InverseTransformPoint(bound.center);
+                foreach (var renderer in parts) renderer.transform.localPosition -= center;
+                displayed.localScale *= displaySize / size;
+                homeScale = displayed.localScale;
+                foreach (var pin in sourceModel.GetComponentsInChildren<SparkTerminal>(true))
+                {
+                    terminalPositions.Add(sourceModel.transform.InverseTransformPoint(pin.transform.position) - center);
+                    terminalNames.Add(pin.name);
+                }
+                CurrentId = record.id;
+                RefreshControls();
+                description = string.IsNullOrWhiteSpace(record.description)
+                    ? "Showing the registered teaching model " + record.id + "." : record.description;
+                return true;
+            }
+            catch
+            {
+                Clear();
+                throw;
+            }
+        }
         public void Clear()
         {
             if (terminalMarker) terminalMarker.enabled = false;

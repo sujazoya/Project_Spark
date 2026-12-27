@@ -40,7 +40,7 @@ namespace ProjectSpark.Gameplay
         internal static bool IsOverUI()
         {
             Sample();
-            return (usingTouch && startedOverUi) || pointerHitsUi;
+            return ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.AnyGestureActive || (usingTouch && startedOverUi) || pointerHitsUi;
         }
 
         internal static bool TryGetCameraPair(out int firstId, out int secondId, out Vector2 a, out Vector2 b)
@@ -306,7 +306,7 @@ namespace ProjectSpark.Gameplay
         internal static bool IsOverUI()
         {
             Sample();
-            return startedOverUi || pointerHitsUi;
+            return ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.AnyGestureActive || startedOverUi || pointerHitsUi;
         }
 
         internal static bool TryGetCameraPair(out int firstId, out int secondId, out Vector2 a, out Vector2 b)
@@ -448,8 +448,21 @@ namespace ProjectSpark.Gameplay
             point = device != null ? device.position.ReadValue() : default;
             return device != null && SparkSafeScreenRay.IsFinite(point);
         }
-        internal static bool IsOverUI() => EventSystem.current &&
-            EventSystem.current.IsPointerOverGameObject(Device?.deviceId ?? -1);
+        private static readonly List<RaycastResult> desktopHits = new();
+        private static EventSystem desktopEventOwner;
+        private static PointerEventData desktopEvent;
+        internal static bool IsOverUI()
+        {
+            if(ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.AnyGestureActive)return true;
+            var events=EventSystem.current;
+            if(!events || !TryGetPosition(out var p))return false;
+            if(desktopEventOwner!=events){desktopEventOwner=events;desktopEvent=new PointerEventData(events);}
+            desktopEvent.Reset();desktopEvent.position=p;
+            events.RaycastAll(desktopEvent,desktopHits);
+            bool hit=false;
+            for(int i=0;i<desktopHits.Count&&!hit;i++)hit=desktopHits[i].module is GraphicRaycaster;
+            desktopHits.Clear();return hit;
+        }
         internal static bool Pressed => Device?.press.wasPressedThisFrame == true;
         internal static bool Held => Device?.press.isPressed == true;
         internal static bool Released => Device?.press.wasReleasedThisFrame == true;

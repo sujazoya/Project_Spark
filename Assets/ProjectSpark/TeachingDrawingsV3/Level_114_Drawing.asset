@@ -1,0 +1,4906 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbcf2efd0d400c45bb9124777514e60, type: 3}
+  m_Name: Level_114_Drawing
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.VisualTeaching.SparkLevelDrawingAsset
+  levelId: level_114
+  levelTitle: The Thermal Dominion
+  initialPage: 0
+  pages:
+  - title: Level 114 | The Thermal Dominion
+    explanation: 'Build the TDX-22, calibrate two compute dies and the VRM, repair
+      three heat paths and restore W257.
+
+      Read-only teaching reference. Native
+      objectives decide completion.'
+    caption: MISSION OVERVIEW | 6 official objectives
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: LEVEL 114
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: 6 OBJECTIVES
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: BOARD ASSEMBLY
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 1 | Assemble the 182 TDX-22 stations
+    explanation: 'Verify placement and alignment, solder contacts, and the five cooling
+      mounts.
+
+      Native objective binding: L114_Proof_1.
+
+      Complete and
+      verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 1/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 1
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Assemble the 182 TDX-22 stations
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L114_Proof_1
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 2 | Build the 20-layer training network
+    explanation: 'Verify all 256 native copper connections, all 88 plated spans and
+      the W257 jumper.
+
+      Native objective binding: L114_Proof_2.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 2/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 2
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Build the 20-layer training net\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L114_Proof_2
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 3 | Commission cooling and eight sensors
+    explanation: 'Qualify the solved rails, calibrate TS1 through TS8 and measure
+      the fan airflow sweep.
+
+      Native objective binding: L114_Proof_3.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 3/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 3
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Commission cooling and eight se\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L114_Proof_3
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 4 | Qualify the four workload states
+    explanation: 'Compare independent U1, U2 and VRM readings across idle, nominal,
+      burst and sustained load.
+
+      Native objective binding: L114_Proof_4.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 4/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 4
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Qualify the four workload states
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L114_Proof_4
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 5 | Recover three thermal faults
+    explanation: 'Renew HS1 TIM, replace the stalled fan and rebuild the separate
+      VRM heat-transfer span.
+
+      Native objective binding: L114_Proof_5.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 5/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 5
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Recover three thermal faults
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L114_Proof_5
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 6 | Restore W257 workload authorization
+    explanation: 'Open W257, verify U10 inhibition, reconnect the native edge, renew
+      evidence, reset and requalify.
+
+      Native objective binding: L114_Proof_6.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 6/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 6
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Restore W257 workload authoriza\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L114_Proof_6
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 1
+    explanation: 'FitBoardPart: 182 authored records; 182 blocked.
+
+      SolderBoardPart:
+      182 authored records; 182 blocked.
+
+      PlateVia: 88 authored records; 88
+      blocked.
+
+      RouteCopper: 257 authored records; 257 blocked.
+
+      Reference
+      only; not an approved automated procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.2, y: 0.65}
+      label: FitBoardPart (182)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.4, y: 0.65}
+      label: SolderBoardPart (182)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.6, y: 0.65}
+      label: PlateVia (88)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-3
+      kind: 9
+      position: {x: 0.8, y: 0.65}
+      label: RouteCopper (257)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 2
+    explanation: 'VerifyObjective: 1 authored records; 0 blocked.
+
+      Unsupported:
+      24 authored records; 24 blocked.
+
+      Reference only; not an approved automated
+      procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.33333334, y: 0.65}
+      label: VerifyObjective (1)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.6666667, y: 0.65}
+      label: Unsupported (24)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: "PCB route references 1\u20134"
+    explanation: "W001: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net U1.CPU_FEED; group CPU/\u2026\r\nW002: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net U2.ACCELERATOR_FEED;
+      gr\u2026\r\nW003: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW004: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 1\u20134/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 5\u20138"
+    explanation: "W005: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW006: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU/acce\u2026\r\nW007: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW008: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 5\u20138/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 9\u201312"
+    explanation: "W009: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW010: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU/acce\u2026\r\nW011: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW012: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 9\u201312/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 13\u201316"
+    explanation: "W013: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW014: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU/acce\u2026\r\nW015: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW016: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 13\u201316/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 17\u201320"
+    explanation: "W017: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW018: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU/acce\u2026\r\nW019: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW020: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 17\u201320/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 21\u201324"
+    explanation: "W021: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW022: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU/acce\u2026\r\nW023: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW024: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 21\u201324/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 25\u201328"
+    explanation: "W025: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW026: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU/acce\u2026\r\nW027: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW028: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 25\u201328/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 29\u201332"
+    explanation: "W029: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW030: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU/acce\u2026\r\nW031: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW032: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 29\u201332/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 33\u201336"
+    explanation: "W033: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW034: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU/acce\u2026\r\nW035: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW036: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 33\u201336/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 37\u201340"
+    explanation: "W037: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW038: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU/acce\u2026\r\nW039: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW040: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 37\u201340/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 41\u201344"
+    explanation: "W041: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW042: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU/acce\u2026\r\nW043: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_1; group CPU/acce\u2026\r\nW044: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_1; group
+      CPU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 41\u201344/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 45\u201348"
+    explanation: "W045: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net Q1.VRM_CONTINUITY; grou\u2026\r\nW046: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM phas\u2026\r\nW047: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW048: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 45\u201348/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 49\u201352"
+    explanation: "W049: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW050: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM phas\u2026\r\nW051: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW052: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 49\u201352/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 53\u201356"
+    explanation: "W053: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW054: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM phas\u2026\r\nW055: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW056: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 53\u201356/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 57\u201360"
+    explanation: "W057: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW058: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM phas\u2026\r\nW059: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW060: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 57\u201360/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 61\u201364"
+    explanation: "W061: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW062: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM phas\u2026\r\nW063: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW064: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 61\u201364/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 65\u201368"
+    explanation: "W065: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW066: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM phas\u2026\r\nW067: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW068: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 65\u201368/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 69\u201372"
+    explanation: "W069: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW070: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM phas\u2026\r\nW071: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW072: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 69\u201372/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 73\u201376"
+    explanation: "W073: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW074: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM phas\u2026\r\nW075: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW076: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 73\u201376/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 77\u201380"
+    explanation: "W077: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW078: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM phas\u2026\r\nW079: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW080: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 77\u201380/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 81\u201384"
+    explanation: "W081: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_2; group VRM phas\u2026\r\nW082: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_2; group
+      VRM phas\u2026\r\nW083: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net TS1.THERMOMETRY; group \u2026\r\nW084: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net TS2.THERMOMETRY;
+      g\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 81\u201384/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 85\u201388"
+    explanation: "W085: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net TS3.THERMOMETRY; group \u2026\r\nW086: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net TS4.THERMOMETRY;
+      group \u2026\r\nW087: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net TS5.THERMOMETRY; group \u2026\r\nW088: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net TS6.THERMOMETRY;
+      g\u2026\nReference only. Amber links are PCB route relations, not direct jumpers.
+      Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 85\u201388/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 89\u201392"
+    explanation: "W089: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net TS7.THERMOMETRY; group \u2026\r\nW090: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net TS8.THERMOMETRY;
+      group \u2026\r\nW091: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW092: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      The\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 89\u201392/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 93\u201396"
+    explanation: "W093: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW094: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      Thermal \u2026\r\nW095: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW096: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      The\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 93\u201396/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 97\u2013100"
+    explanation: "W097: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW098: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      Thermal \u2026\r\nW099: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW100: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      The\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 97\u2013100/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 101\u2013104"
+    explanation: "W101: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW102: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      Thermal \u2026\r\nW103: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW104: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      The\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 101\u2013104/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 105\u2013108"
+    explanation: "W105: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW106: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      Thermal \u2026\r\nW107: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW108: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      The\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 105\u2013108/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 109\u2013112"
+    explanation: "W109: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW110: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      Thermal \u2026\r\nW111: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW112: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      The\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 109\u2013112/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 113\u2013116"
+    explanation: "W113: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW114: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      Thermal \u2026\r\nW115: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW116: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      The\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 113\u2013116/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 117\u2013120"
+    explanation: "W117: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW118: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      Thermal \u2026\r\nW119: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW120: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      The\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 117\u2013120/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 121\u2013124"
+    explanation: "W121: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW122: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      Thermal \u2026\r\nW123: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_3; group Thermal \u2026\r\nW124: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_3; group
+      The\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 121\u2013124/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 125\u2013128"
+    explanation: "W125: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net U8.FAN_COMMAND; group C\u2026\r\nW126: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Cooling \u2026\r\nW127: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW128: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Coo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 125\u2013128/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 129\u2013132"
+    explanation: "W129: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW130: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Cooling \u2026\r\nW131: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW132: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Coo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 129\u2013132/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 133\u2013136"
+    explanation: "W133: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW134: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Cooling \u2026\r\nW135: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW136: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Coo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 133\u2013136/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 137\u2013140"
+    explanation: "W137: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW138: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Cooling \u2026\r\nW139: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW140: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Coo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 137\u2013140/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 141\u2013144"
+    explanation: "W141: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW142: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Cooling \u2026\r\nW143: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW144: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Coo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 141\u2013144/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 145\u2013148"
+    explanation: "W145: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW146: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Cooling \u2026\r\nW147: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW148: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Coo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 145\u2013148/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 149\u2013152"
+    explanation: "W149: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW150: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Cooling \u2026\r\nW151: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_4; group Cooling \u2026\r\nW152: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_4; group
+      Coo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 149\u2013152/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 153\u2013156"
+    explanation: "W153: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW154: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Computat\u2026\r\nW155: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW156: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 153\u2013156/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 157\u2013160"
+    explanation: "W157: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW158: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Computat\u2026\r\nW159: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW160: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 157\u2013160/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 161\u2013164"
+    explanation: "W161: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW162: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Computat\u2026\r\nW163: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW164: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 161\u2013164/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 165\u2013168"
+    explanation: "W165: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW166: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Computat\u2026\r\nW167: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW168: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 165\u2013168/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 169\u2013172"
+    explanation: "W169: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW170: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Computat\u2026\r\nW171: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW172: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 169\u2013172/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 173\u2013176"
+    explanation: "W173: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW174: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Computat\u2026\r\nW175: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW176: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 173\u2013176/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 177\u2013180"
+    explanation: "W177: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW178: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Computat\u2026\r\nW179: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW180: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Com\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 177\u2013180/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 181\u2013184"
+    explanation: "W181: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_5; group Computat\u2026\r\nW182: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_5; group
+      Computat\u2026\r\nW183: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW184: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Hea\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 181\u2013184/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 185\u2013188"
+    explanation: "W185: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW186: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Heat-zon\u2026\r\nW187: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW188: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Hea\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 185\u2013188/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 189\u2013192"
+    explanation: "W189: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW190: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Heat-zon\u2026\r\nW191: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW192: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Hea\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 189\u2013192/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 193\u2013196"
+    explanation: "W193: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW194: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Heat-zon\u2026\r\nW195: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW196: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Hea\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 193\u2013196/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 197\u2013200"
+    explanation: "W197: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW198: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Heat-zon\u2026\r\nW199: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW200: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Hea\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 197\u2013200/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 201\u2013204"
+    explanation: "W201: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW202: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Heat-zon\u2026\r\nW203: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW204: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Hea\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 201\u2013204/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 205\u2013208"
+    explanation: "W205: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW206: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Heat-zon\u2026\r\nW207: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW208: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Hea\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 205\u2013208/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 209\u2013212"
+    explanation: "W209: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW210: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Heat-zon\u2026\r\nW211: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW212: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Hea\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 209\u2013212/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 213\u2013216"
+    explanation: "W213: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW214: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Heat-zon\u2026\r\nW215: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW216: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Hea\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 213\u2013216/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 217\u2013220"
+    explanation: "W217: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW218: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Heat-zon\u2026\r\nW219: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW220: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Hea\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 217\u2013220/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 221\u2013224"
+    explanation: "W221: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW222: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Heat-zon\u2026\r\nW223: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW224: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Hea\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 221\u2013224/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 225\u2013228"
+    explanation: "W225: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW226: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Heat-zon\u2026\r\nW227: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_6; group Heat-zon\u2026\r\nW228: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_6; group
+      Hea\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 225\u2013228/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 229\u2013232"
+    explanation: "W229: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW230: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Safety s\u2026\r\nW231: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW232: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 229\u2013232/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 233\u2013236"
+    explanation: "W233: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW234: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Safety s\u2026\r\nW235: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW236: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 233\u2013236/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 237\u2013240"
+    explanation: "W237: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW238: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Safety s\u2026\r\nW239: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW240: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 237\u2013240/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 241\u2013244"
+    explanation: "W241: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW242: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Safety s\u2026\r\nW243: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW244: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 241\u2013244/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 245\u2013248"
+    explanation: "W245: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW246: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Safety s\u2026\r\nW247: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW248: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 245\u2013248/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 249\u2013252"
+    explanation: "W249: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW250: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Safety s\u2026\r\nW251: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW252: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 249\u2013252/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 253\u2013256"
+    explanation: "W253: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW254: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Safety s\u2026\r\nW255: TDX-22 playable workbench/T\u2026 \u2192 TDX-22 playable
+      workbench/T\u2026 | net CHECK_7; group Safety s\u2026\r\nW256: TDX-22 playable
+      workbench/T\u2026 \u2192 TDX-22 playable workbench/T\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 253\u2013256/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "TDX-22 playable workbench/TDX22-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 257\u2013257"
+    explanation: "W257: U11.SAFE_THERMAL_HEALTH_OUT \u2192 U10.SAFE_THERMAL_HEALTH_IN
+      | net SAFE_THERMAL_HEALTH; gr\u2026\r\n\nReference only. Amber links are PCB
+      route relations, not direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 257\u2013257/257"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: U11.SAFE_THERMAL_HEALTH_OUT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U10.SAFE_THERMAL_HEALTH_IN
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: Review and verify
+    explanation: Check each authored objective using the original game controls.
+      No page energizes a circuit, sets a proof flag, or declares victory.
+    caption: NATIVE EVALUATION ONLY
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: INSPECT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: NATIVE TEST
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: OBJECTIVES
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []

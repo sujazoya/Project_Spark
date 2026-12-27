@@ -1,0 +1,5194 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbcf2efd0d400c45bb9124777514e60, type: 3}
+  m_Name: Level_115_Drawing
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.VisualTeaching.SparkLevelDrawingAsset
+  levelId: level_115
+  levelTitle: The Secure Enclave
+  initialPage: 0
+  pages:
+  - title: Level 115 | The Secure Enclave
+    explanation: 'Assemble the SHX-23, authenticate signed firmware, recover three
+      hardware trust faults and restore W273.
+
+      Read-only teaching reference.
+      Native objectives decide completion.'
+    caption: MISSION OVERVIEW | 6 official objectives
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: LEVEL 115
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: 6 OBJECTIVES
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: BOARD ASSEMBLY
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 1 | Assemble the 196 SHX-23 stations
+    explanation: 'Verify footprints, contacts and the four shield mounts.
+
+      Native
+      objective binding: L115_Proof_1.
+
+      Complete and verify with the original
+      level controller.'
+    caption: AUTHORED OBJECTIVE 1/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 1
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Assemble the 196 SHX-23 stations
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L115_Proof_1
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 2 | Build the 22-layer training network
+    explanation: 'Verify 272 native routes, 92 plated spans and W273.
+
+      Native
+      objective binding: L115_Proof_2.
+
+      Complete and verify with the original
+      level controller.'
+    caption: AUTHORED OBJECTIVE 2/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 2
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Build the 22-layer training net\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L115_Proof_2
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 3 | Commission power, reset and clock
+    explanation: 'Measure the protected rails, clock witness, reset hold and shield
+      continuity.
+
+      Native objective binding: L115_Proof_3.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 3/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 3
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Commission power, reset and clo\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L115_Proof_3
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 4 | Authenticate boot and attest a fresh challenge
+    explanation: 'Verify digest, pinned-root signature, version policy and a fresh
+      signed challenge.
+
+      Native objective binding: L115_Proof_4.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 4/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 4
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Authenticate boot and attest a \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L115_Proof_4
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 5 | Recover three hardware trust faults
+    explanation: 'Repair the secure rail, boot-flash span and tamper joint with fresh
+      boot evidence.
+
+      Native objective binding: L115_Proof_5.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 5/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 5
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Recover three hardware trust fa\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L115_Proof_5
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 6 | Restore W273 authorization
+    explanation: 'Open W273, verify independent workload inhibit, reconnect, authenticate,
+      attest and reset U8.
+
+      Native objective binding: L115_Proof_6.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 6/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 6
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Restore W273 authorization
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L115_Proof_6
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 1
+    explanation: 'FitBoardPart: 196 authored records; 196 blocked.
+
+      SolderBoardPart:
+      196 authored records; 196 blocked.
+
+      PlateVia: 92 authored records; 92
+      blocked.
+
+      RouteCopper: 273 authored records; 273 blocked.
+
+      Reference
+      only; not an approved automated procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.2, y: 0.65}
+      label: FitBoardPart (196)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.4, y: 0.65}
+      label: SolderBoardPart (196)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.6, y: 0.65}
+      label: PlateVia (92)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-3
+      kind: 9
+      position: {x: 0.8, y: 0.65}
+      label: RouteCopper (273)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 2
+    explanation: 'VerifyObjective: 1 authored records; 0 blocked.
+
+      Unsupported:
+      20 authored records; 20 blocked.
+
+      Reference only; not an approved automated
+      procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.33333334, y: 0.65}
+      label: VerifyObjective (1)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.6666667, y: 0.65}
+      label: Unsupported (20)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: "PCB route references 1\u20134"
+    explanation: "W001: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net Q1.SECURE_FEED; group P\u2026\r\nW002: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Power_An\u2026\r\nW003: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW004: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 1\u20134/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 5\u20138"
+    explanation: "W005: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW006: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Power_An\u2026\r\nW007: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW008: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 5\u20138/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 9\u201312"
+    explanation: "W009: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW010: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Power_An\u2026\r\nW011: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW012: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 9\u201312/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 13\u201316"
+    explanation: "W013: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW014: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Power_An\u2026\r\nW015: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW016: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 13\u201316/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 17\u201320"
+    explanation: "W017: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW018: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Power_An\u2026\r\nW019: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW020: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 17\u201320/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 21\u201324"
+    explanation: "W021: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW022: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Power_An\u2026\r\nW023: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW024: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 21\u201324/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 25\u201328"
+    explanation: "W025: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW026: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Power_An\u2026\r\nW027: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW028: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 25\u201328/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 29\u201332"
+    explanation: "W029: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW030: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Power_An\u2026\r\nW031: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW032: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 29\u201332/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 33\u201336"
+    explanation: "W033: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW034: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Power_An\u2026\r\nW035: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_1; group Power_An\u2026\r\nW036: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 33\u201336/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 37\u201340"
+    explanation: "W037: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net Y1.CLOCK_WITNESS; group\u2026\r\nW038: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      BootCloc\u2026\r\nW039: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW040: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      Boo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 37\u201340/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 41\u201344"
+    explanation: "W041: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW042: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      BootCloc\u2026\r\nW043: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW044: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      Boo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 41\u201344/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 45\u201348"
+    explanation: "W045: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW046: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      BootCloc\u2026\r\nW047: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW048: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      Boo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 45\u201348/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 49\u201352"
+    explanation: "W049: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW050: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      BootCloc\u2026\r\nW051: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW052: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      Boo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 49\u201352/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 53\u201356"
+    explanation: "W053: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW054: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      BootCloc\u2026\r\nW055: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW056: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      Boo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 53\u201356/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 57\u201360"
+    explanation: "W057: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW058: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      BootCloc\u2026\r\nW059: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW060: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      Boo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 57\u201360/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 61\u201364"
+    explanation: "W061: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW062: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      BootCloc\u2026\r\nW063: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW064: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      Boo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 61\u201364/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 65\u201368"
+    explanation: "W065: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW066: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      BootCloc\u2026\r\nW067: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_2; group BootCloc\u2026\r\nW068: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_2; group
+      Boo\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 65\u201368/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 69\u201372"
+    explanation: "W069: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net U4.BOOT_IMAGE_DATA; gro\u2026\r\nW070: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW071: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW072: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 69\u201372/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 73\u201376"
+    explanation: "W073: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW074: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW075: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW076: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 73\u201376/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 77\u201380"
+    explanation: "W077: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW078: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW079: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW080: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 77\u201380/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 81\u201384"
+    explanation: "W081: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW082: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW083: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW084: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 81\u201384/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 85\u201388"
+    explanation: "W085: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW086: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW087: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW088: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 85\u201388/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 89\u201392"
+    explanation: "W089: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW090: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW091: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW092: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 89\u201392/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 93\u201396"
+    explanation: "W093: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW094: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW095: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW096: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 93\u201396/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 97\u2013100"
+    explanation: "W097: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW098: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW099: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW100: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 97\u2013100/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 101\u2013104"
+    explanation: "W101: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW102: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW103: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW104: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 101\u2013104/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 105\u2013108"
+    explanation: "W105: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW106: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW107: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW108: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 105\u2013108/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 109\u2013112"
+    explanation: "W109: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW110: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW111: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW112: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 109\u2013112/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 113\u2013116"
+    explanation: "W113: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW114: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW115: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW116: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 113\u2013116/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 117\u2013120"
+    explanation: "W117: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW118: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW119: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW120: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Cry\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 117\u2013120/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 121\u2013124"
+    explanation: "W121: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_3; group Crypto_S\u2026\r\nW122: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_3; group
+      Crypto_S\u2026\r\nW123: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net U10.SHIELD_RETURN; grou\u2026\r\nW124: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tam\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 121\u2013124/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 125\u2013128"
+    explanation: "W125: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW126: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tamper_S\u2026\r\nW127: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW128: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tam\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 125\u2013128/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 129\u2013132"
+    explanation: "W129: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW130: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tamper_S\u2026\r\nW131: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW132: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tam\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 129\u2013132/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 133\u2013136"
+    explanation: "W133: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW134: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tamper_S\u2026\r\nW135: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW136: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tam\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 133\u2013136/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 137\u2013140"
+    explanation: "W137: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW138: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tamper_S\u2026\r\nW139: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW140: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tam\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 137\u2013140/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 141\u2013144"
+    explanation: "W141: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW142: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tamper_S\u2026\r\nW143: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW144: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tam\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 141\u2013144/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 145\u2013148"
+    explanation: "W145: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW146: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tamper_S\u2026\r\nW147: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW148: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tam\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 145\u2013148/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 149\u2013152"
+    explanation: "W149: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW150: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tamper_S\u2026\r\nW151: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW152: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tam\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 149\u2013152/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 153\u2013156"
+    explanation: "W153: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW154: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tamper_S\u2026\r\nW155: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW156: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tam\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 153\u2013156/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 157\u2013160"
+    explanation: "W157: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW158: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tamper_S\u2026\r\nW159: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW160: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tam\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 157\u2013160/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 161\u2013164"
+    explanation: "W161: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW162: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tamper_S\u2026\r\nW163: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW164: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tam\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 161\u2013164/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 165\u2013168"
+    explanation: "W165: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_4; group Tamper_S\u2026\r\nW166: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_4; group
+      Tamper_S\u2026\r\nW167: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW168: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Tel\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 165\u2013168/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 169\u2013172"
+    explanation: "W169: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW170: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Telemetr\u2026\r\nW171: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW172: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Tel\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 169\u2013172/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 173\u2013176"
+    explanation: "W173: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW174: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Telemetr\u2026\r\nW175: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW176: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Tel\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 173\u2013176/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 177\u2013180"
+    explanation: "W177: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW178: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Telemetr\u2026\r\nW179: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW180: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Tel\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 177\u2013180/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 181\u2013184"
+    explanation: "W181: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW182: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Telemetr\u2026\r\nW183: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW184: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Tel\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 181\u2013184/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 185\u2013188"
+    explanation: "W185: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW186: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Telemetr\u2026\r\nW187: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW188: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Tel\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 185\u2013188/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 189\u2013192"
+    explanation: "W189: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW190: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Telemetr\u2026\r\nW191: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW192: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Tel\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 189\u2013192/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 193\u2013196"
+    explanation: "W193: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW194: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Telemetr\u2026\r\nW195: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW196: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Tel\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 193\u2013196/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 197\u2013200"
+    explanation: "W197: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW198: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Telemetr\u2026\r\nW199: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW200: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Tel\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 197\u2013200/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 201\u2013204"
+    explanation: "W201: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW202: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Telemetr\u2026\r\nW203: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_5; group Telemetr\u2026\r\nW204: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_5; group
+      Tel\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 201\u2013204/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 205\u2013208"
+    explanation: "W205: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW206: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Ground_R\u2026\r\nW207: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW208: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Gro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 205\u2013208/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 209\u2013212"
+    explanation: "W209: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW210: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Ground_R\u2026\r\nW211: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW212: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Gro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 209\u2013212/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 213\u2013216"
+    explanation: "W213: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW214: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Ground_R\u2026\r\nW215: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW216: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Gro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 213\u2013216/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 217\u2013220"
+    explanation: "W217: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW218: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Ground_R\u2026\r\nW219: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW220: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Gro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 217\u2013220/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 221\u2013224"
+    explanation: "W221: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW222: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Ground_R\u2026\r\nW223: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW224: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Gro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 221\u2013224/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 225\u2013228"
+    explanation: "W225: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW226: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Ground_R\u2026\r\nW227: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW228: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Gro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 225\u2013228/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 229\u2013232"
+    explanation: "W229: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW230: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Ground_R\u2026\r\nW231: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW232: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Gro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 229\u2013232/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 233\u2013236"
+    explanation: "W233: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW234: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Ground_R\u2026\r\nW235: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW236: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Gro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 233\u2013236/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 237\u2013240"
+    explanation: "W237: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW238: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Ground_R\u2026\r\nW239: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_6; group Ground_R\u2026\r\nW240: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_6; group
+      Gro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 237\u2013240/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 241\u2013244"
+    explanation: "W241: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW242: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Safety_A\u2026\r\nW243: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW244: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 241\u2013244/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 245\u2013248"
+    explanation: "W245: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW246: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Safety_A\u2026\r\nW247: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW248: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 245\u2013248/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 249\u2013252"
+    explanation: "W249: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW250: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Safety_A\u2026\r\nW251: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW252: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 249\u2013252/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 253\u2013256"
+    explanation: "W253: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW254: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Safety_A\u2026\r\nW255: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW256: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 253\u2013256/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 257\u2013260"
+    explanation: "W257: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW258: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Safety_A\u2026\r\nW259: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW260: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 257\u2013260/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 261\u2013264"
+    explanation: "W261: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW262: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Safety_A\u2026\r\nW263: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW264: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 261\u2013264/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 265\u2013268"
+    explanation: "W265: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW266: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Safety_A\u2026\r\nW267: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW268: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 265\u2013268/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 269\u2013272"
+    explanation: "W269: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW270: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Safety_A\u2026\r\nW271: SHX-23 playable workbench/S\u2026 \u2192 SHX-23 playable
+      workbench/S\u2026 | net CHECK_7; group Safety_A\u2026\r\nW272: SHX-23 playable
+      workbench/S\u2026 \u2192 SHX-23 playable workbench/S\u2026 | net CHECK_7; group
+      Saf\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 269\u2013272/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: "SHX-23 playable workbench/SHX23-EDU-1 nat\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 273\u2013273"
+    explanation: "W273: U7.TRUST_READY_OUT \u2192 U8.TRUST_READY_IN | net TRUST_READY;
+      group Inde\u2026\r\n\nReference only. Amber links are PCB route relations,
+      not direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 273\u2013273/273"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: U7.TRUST_READY_OUT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U8.TRUST_READY_IN
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: Review and verify
+    explanation: Check each authored objective using the original game controls.
+      No page energizes a circuit, sets a proof flag, or declares victory.
+    caption: NATIVE EVALUATION ONLY
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: INSPECT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: NATIVE TEST
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: OBJECTIVES
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []

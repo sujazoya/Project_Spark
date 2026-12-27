@@ -101,6 +101,8 @@ namespace ProjectSpark.UI
         private float OpenX => -openRightInset;
 
         public bool DrawerOpen => open;
+        public RectTransform GestureVisual => drawer;
+        public bool GestureNativeReady => open && motion==null && isActiveAndEnabled;
         public void ToggleDrawer() => SetOpen(!open);
         public void OpenDrawer() => SetOpen(true);
         public void CloseDrawer() => SetOpen(false);
@@ -108,6 +110,7 @@ namespace ProjectSpark.UI
         public void SetOpen(bool value)
         {
             if (drawer == null) return;
+            ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.NativeWillWrite(drawer);
             open = value;
             UpdateArrow();
             if (motion != null) StopCoroutine(motion);
@@ -120,6 +123,7 @@ namespace ProjectSpark.UI
             if (drawer == null) return;
             open = value;
             if (motion != null) { StopCoroutine(motion); motion = null; }
+            ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.NativeWillWrite(drawer);
             drawer.anchoredPosition = new Vector2(value ? OpenX : ClosedX, initialY);
             UpdateArrow();
         }

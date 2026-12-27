@@ -23,6 +23,7 @@ namespace ProjectSpark.Gameplay
         private RectTransform listRoot;
         private string lastText;
         private readonly List<Row> rows = new List<Row>();
+        private static readonly char[] LabelTrimCharacters = { ' ', '\t', ':', '|', '-', '—' };
         private static readonly Regex VoltageAtEnd = new Regex(
             @"(?<value>[+\-−]?\d+(?:[.,]\d+)?\s*(?:µV|uV|mV|kV|V))\s*$",
             RegexOptions.Compiled | RegexOptions.IgnoreCase);
@@ -120,17 +121,17 @@ namespace ProjectSpark.Gameplay
                 string raw = lines[i].Trim();
                 if (string.IsNullOrEmpty(raw)) continue;
                 Row row = GetRow(used);
-                Match match = VoltageAtEnd.Match(StripTags(raw));
+                string plain = StripTags(raw);
+                Match match = VoltageAtEnd.Match(plain);
                 if (match.Success)
                 {
-                    string plain = StripTags(raw);
-                    string label = plain.Substring(0, match.Index).Trim(' ', '\t', ':', '|', '-', '—');
+                    string label = plain.Substring(0, match.Index).Trim(LabelTrimCharacters);
                     row.label.text = string.IsNullOrEmpty(label) ? "VOLTAGE" : label;
                     row.value.text = match.Groups["value"].Value;
                 }
                 else
                 {
-                    row.label.text = StripTags(raw);
+                    row.label.text = plain;
                     row.value.text = "";
                 }
                 ApplyColor(row, used);

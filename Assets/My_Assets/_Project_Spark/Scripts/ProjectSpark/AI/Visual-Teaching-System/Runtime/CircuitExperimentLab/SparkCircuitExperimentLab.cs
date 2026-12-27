@@ -36,6 +36,8 @@ namespace ProjectSpark.UI.VisualTeaching
         [SerializeField] private Button captureAfterButton;
         [SerializeField] private Button exportButton;
 
+        public RectTransform GestureVisual => window ? window.transform as RectTransform : null;
+
         [Serializable]
         private sealed class TargetObservation
         {

@@ -44,7 +44,7 @@ public static class ProjectSparkThreeModeToolsBuilder
         r.anchorMin = r.anchorMax = new Vector2(1f, .5f);
         r.pivot = new Vector2(1f, .5f);
         r.sizeDelta = new Vector2(94, 680);
-        r.anchoredPosition = new Vector2(94, 0); // hidden; tab protrudes left
+        r.anchoredPosition = new Vector2(-14, 0); // icons default
         Image bg = root.AddComponent<Image>();
         bg.color = Navy;
         AddOutline(root, Cyan, 2);
@@ -124,12 +124,13 @@ public static class ProjectSparkThreeModeToolsBuilder
         SetArray(serialized, "toolNames", labels);
         SetArray(serialized, "shortcutLabels", keys);
         SetArray(serialized, "toolBackgrounds", backgrounds);
-        serialized.FindProperty("startMode").enumValueIndex = 0;
+        serialized.FindProperty("startMode").enumValueIndex = 1;
         serialized.FindProperty("iconsWidth").floatValue = 94f;
         serialized.FindProperty("completeWidth").floatValue = 324f;
         serialized.FindProperty("animationSeconds").floatValue = .32f;
         serialized.FindProperty("rightInset").floatValue = 14f;
         serialized.ApplyModifiedProperties();
+        controller.BakeRows();
 
         // Display hidden state already in the Scene view.
         header.SetActive(false);
@@ -141,6 +142,16 @@ public static class ProjectSparkThreeModeToolsBuilder
         Debug.Log("[Project Spark] Three-mode tools created. Wire actions on SparkThreeModeTools component.", root);
     }
 
+    [MenuItem("Tools/Project Spark/Tools/Bake Selected Drawer V3")]
+    public static void BakeSelected()
+    {
+        var panel = Selection.activeGameObject ? Selection.activeGameObject.GetComponentInParent<ProjectSparkThreeModeToolsPanel>() : null;
+        if (!panel || EditorApplication.isPlayingOrWillChangePlaymode) return;
+        Undo.RegisterFullObjectHierarchyUndo(panel.gameObject, "Bake Drawer V3");
+        panel.BakeRows();
+        EditorUtility.SetDirty(panel);
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(panel.gameObject.scene);
+    }
     private static Transform FindCanvasParent()
     {
         Transform selected = Selection.activeTransform;

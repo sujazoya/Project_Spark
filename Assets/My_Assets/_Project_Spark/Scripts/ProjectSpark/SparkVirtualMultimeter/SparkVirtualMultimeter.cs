@@ -348,12 +348,17 @@ namespace ProjectSpark.UI.VisualTeaching
             UpdateTabLabel();
         }
 
+        public RectTransform GestureVisual => panel?panel.GetComponent<RectTransform>():null;
+        public bool GestureNativeReady => isActiveAndEnabled && drawerInitialized && drawerMode==DrawerMode.Expanded &&
+            expandedVisibility>=1f && expandedCanvasGroup && expandedCanvasGroup.blocksRaycasts;
         private void SetDrawerMode(DrawerMode targetMode)
         {
             InitializeDrawer();
             // Old manually built meters remain usable without the compact UI upgrade.
             if (targetMode == DrawerMode.Small && smallPanel == null)
                 targetMode = DrawerMode.Expanded;
+            if(drawerMode!=targetMode)
+                ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.NativeWillWrite(expandedRect);
             drawerMode = targetMode;
             if (drawerMode == DrawerMode.Expanded && panel != null) panel.SetActive(true);
             if (drawerMode == DrawerMode.Small && smallPanel != null) smallPanel.SetActive(true);
@@ -400,7 +405,7 @@ namespace ProjectSpark.UI.VisualTeaching
             group.alpha = eased;
             group.interactable = selected && visibility >= .99f;
             group.blocksRaycasts = selected && visibility >= .99f;
-            if (rect != null)
+            if (rect != null && !ProjectSpark.AdaptiveUI.GesturePilot.SparkGestureWindow.OwnsGeometry(rect))
             {
                 rect.anchoredPosition = restPosition + Vector2.right * (slidePixels * (1f - eased));
                 rect.localScale = restScale * Mathf.Lerp(startScale, 1f, eased);

@@ -371,16 +371,17 @@ public bool ExternalInputControl
         return;
     }
 
+    // Cancellation wins over same-frame release.
+    if (SparkBenchPointer.SecondaryPressed || SparkBenchPointer.KeyDown(KeyCode.Escape))
+    {
+        CancelWire();
+        return;
+    }
+
     UpdateDragging();
 
     if (SparkBenchPointer.Released)
         EndWire();
-
-    if (SparkBenchPointer.SecondaryPressed)
-        CancelWire();
-
-    if (SparkBenchPointer.KeyDown(KeyCode.Escape))
-        CancelWire();
 }
 
 
@@ -545,6 +546,7 @@ private void DiscardVisualWire()
     }
 
     ResetWireState();
+    SetHoveredTerminal(null);
 }
 
 private void ResetWireState()
@@ -1375,7 +1377,10 @@ private SparkTerminal FindTerminalAtScreenPosition(
 public void CancelWire()
 {
     if (!drawing)
+    {
+        SetHoveredTerminal(null);
         return;
+    }
 
     if (logWireOperations)
     {

@@ -30,6 +30,7 @@ namespace ProjectSpark.UI.VisualTeaching
         [SerializeField] private SparkGuidedLearningPathAsset[] courses = Array.Empty<SparkGuidedLearningPathAsset>();
         [Header("Editor generated UI")]
         [SerializeField] private GameObject card;
+        public GameObject GestureCardVisual => card;
         [SerializeField] private TMP_Text courseTitleText;
         [SerializeField] private TMP_Text courseDescriptionText;
         [SerializeField] private TMP_Text stepCountText;

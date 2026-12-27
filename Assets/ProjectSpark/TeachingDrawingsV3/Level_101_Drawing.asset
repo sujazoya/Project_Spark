@@ -1,0 +1,2089 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dbcf2efd0d400c45bb9124777514e60, type: 3}
+  m_Name: Level_101_Drawing
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectSpark.UI.VisualTeaching.SparkLevelDrawingAsset
+  levelId: level_101
+  levelTitle: The Hidden Layers
+  initialPage: 0
+  pages:
+  - title: Level 101 | The Hidden Layers
+    explanation: 'Commission a six-layer MLX-9, diagnose three internal signal faults
+      and recover W101 authorization.
+
+      Read-only teaching reference. Native
+      objectives decide completion.'
+    caption: MISSION OVERVIEW | 6 official objectives
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: LEVEL 101
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: 6 OBJECTIVES
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: BOARD ASSEMBLY
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 1 | Assemble 76 components
+    explanation: 'Fit every component and close its native assembly contact.
+
+      Native
+      objective binding: L101_Proof_1.
+
+      Complete and verify with the original
+      level controller.'
+    caption: AUTHORED OBJECTIVE 1/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 1
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Assemble 76 components
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L101_Proof_1
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 2 | Route 100 traces and plate 24 vias
+    explanation: 'Verify all required native route pairs, plated spans and W101 continuity.
+
+      Native
+      objective binding: L101_Proof_2.
+
+      Complete and verify with the original
+      level controller.'
+    caption: AUTHORED OBJECTIVE 2/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 2
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: "Route 100 traces and plate 24 v\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L101_Proof_2
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 3 | Commission the MCU and memory
+    explanation: 'Verify all three rails, clock/reset, a qualified SPI flash image
+      and RAM readback.
+
+      Native objective binding: L101_Proof_3.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 3/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 3
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Commission the MCU and memory
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L101_Proof_3
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 4 | Qualify signal integrity
+    explanation: 'Train both native lanes and verify return impedance, skew, TDR
+      and a finite PRBS interval.
+
+      Native objective binding: L101_Proof_4.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 4/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 4
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Qualify signal integrity
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L101_Proof_4
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 5 | Recover three signal faults
+    explanation: 'Repair V09 continuity, the W073 ground stitch and W053 pair skew,
+      then qualify each in a fresh epoch.
+
+      Native objective binding: L101_Proof_5.
+
+      Complete
+      and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 5/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 5
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Recover three signal faults
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L101_Proof_5
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Objective 6 | Prove W101 recovery
+    explanation: 'Open W101, verify independent inhibition, reconnect, acquire new
+      edges, explicitly reset and certify a new training epoch.
+
+      Native objective
+      binding: L101_Proof_6.
+
+      Complete and verify with the original level controller.'
+    caption: AUTHORED OBJECTIVE 6/6
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: GOAL 6
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: Prove W101 recovery
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: L101_Proof_6
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 1
+    explanation: 'FitBoardPart: 76 authored records; 76 blocked.
+
+      SolderBoardPart:
+      76 authored records; 76 blocked.
+
+      PlateVia: 24 authored records; 24 blocked.
+
+      RouteCopper:
+      101 authored records; 101 blocked.
+
+      Reference only; not an approved automated
+      procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.2, y: 0.65}
+      label: FitBoardPart (76)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.4, y: 0.65}
+      label: SolderBoardPart (76)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.6, y: 0.65}
+      label: PlateVia (24)
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-3
+      kind: 9
+      position: {x: 0.8, y: 0.65}
+      label: RouteCopper (101)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: Procedure reference 2
+    explanation: 'VerifyObjective: 1 authored records; 0 blocked.
+
+      Reference
+      only; not an approved automated procedure.'
+    caption: FACTORY RECORDS | Blocked
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: VerifyObjective (1)
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []
+  - title: "PCB route references 1\u20134"
+    explanation: "W001: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_1; group Power/Re\u2026\r\nW002: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_1; group
+      Power/Re\u2026\r\nW003: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_1; group Power/Re\u2026\r\nW004: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 1\u20134/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W001 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W001.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W002 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W002.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W003 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W003.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W004 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W004.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 5\u20138"
+    explanation: "W005: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_1; group Power/Re\u2026\r\nW006: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_1; group
+      Power/Re\u2026\r\nW007: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_1; group Power/Re\u2026\r\nW008: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 5\u20138/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W005 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W005.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W006 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W006.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W007 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W007.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W008 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W008.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 9\u201312"
+    explanation: "W009: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_1; group Power/Re\u2026\r\nW010: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_1; group
+      Power/Re\u2026\r\nW011: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_1; group Power/Re\u2026\r\nW012: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 9\u201312/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W009 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W009.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W010 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W010.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W011 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W011.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W012 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W012.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 13\u201316"
+    explanation: "W013: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_1; group Power/Re\u2026\r\nW014: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_1; group
+      Power/Re\u2026\r\nW015: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_1; group Power/Re\u2026\r\nW016: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_1; group
+      Pow\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 13\u201316/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W013 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W013.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W014 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W014.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W015 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W015.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W016 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W016.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 17\u201320"
+    explanation: "W017: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_2; group MCU/Cloc\u2026\r\nW018: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_2; group
+      MCU/Cloc\u2026\r\nW019: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_2; group MCU/Cloc\u2026\r\nW020: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_2; group
+      MCU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 17\u201320/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W017 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W017.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W018 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W018.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W019 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W019.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W020 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W020.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 21\u201324"
+    explanation: "W021: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_2; group MCU/Cloc\u2026\r\nW022: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_2; group
+      MCU/Cloc\u2026\r\nW023: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_2; group MCU/Cloc\u2026\r\nW024: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_2; group
+      MCU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 21\u201324/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W021 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W021.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W022 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W022.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W023 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W023.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W024 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W024.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 25\u201328"
+    explanation: "W025: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_2; group MCU/Cloc\u2026\r\nW026: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_2; group
+      MCU/Cloc\u2026\r\nW027: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_2; group MCU/Cloc\u2026\r\nW028: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_2; group
+      MCU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 25\u201328/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W025 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W025.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W026 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W026.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W027 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W027.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W028 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W028.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 29\u201332"
+    explanation: "W029: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_2; group MCU/Cloc\u2026\r\nW030: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_2; group
+      MCU/Cloc\u2026\r\nW031: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_2; group MCU/Cloc\u2026\r\nW032: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_2; group
+      MCU\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 29\u201332/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W029 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W029.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W030 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W030.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W031 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W031.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W032 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W032.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 33\u201336"
+    explanation: "W033: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_2; group MCU/Cloc\u2026\r\nW034: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_2; group
+      MCU/Cloc\u2026\r\nW035: U1.SPI_SCK \u2192 Visuals/MLX9-EDU-1 training\u2026
+      | net SPI_SCK; group Memory/D\u2026\r\nW036: Visuals/MLX9-EDU-1 training\u2026
+      \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_3; group Memory/D\u2026\r\n\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 33\u201336/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W033 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W033.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W034 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W034.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: U1.SPI_SCK
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/V09.S\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W036 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W036.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 37\u201340"
+    explanation: "W037: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_3; group Memory/D\u2026\r\nW038: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_3; group
+      Memory/D\u2026\r\nW039: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_3; group Memory/D\u2026\r\nW040: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_3; group
+      Mem\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 37\u201340/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W037 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W037.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W038 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W038.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W039 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W039.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W040 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W040.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 41\u201344"
+    explanation: "W041: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_3; group Memory/D\u2026\r\nW042: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_3; group
+      Memory/D\u2026\r\nW043: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_3; group Memory/D\u2026\r\nW044: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_3; group
+      Mem\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 41\u201344/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W041 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W041.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W042 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W042.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W043 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W043.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W044 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W044.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 45\u201348"
+    explanation: "W045: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_3; group Memory/D\u2026\r\nW046: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_3; group
+      Memory/D\u2026\r\nW047: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_3; group Memory/D\u2026\r\nW048: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_3; group
+      Mem\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 45\u201348/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W045 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W045.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W046 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W046.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W047 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W047.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W048 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W048.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 49\u201352"
+    explanation: "W049: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_3; group Memory/D\u2026\r\nW050: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_3; group
+      Memory/D\u2026\r\nW051: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_3; group Memory/D\u2026\r\nW052: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_3; group
+      Mem\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 49\u201352/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W049 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W049.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W050 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W050.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W051 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W051.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W052 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W052.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 53\u201356"
+    explanation: "W053: Visuals/MLX9-EDU-1 training\u2026 \u2192 LANE_A_P.RX | net
+      LANE_A_P; group Differe\u2026\r\nW054: Visuals/MLX9-EDU-1 training\u2026 \u2192
+      LANE_A_N.RX | net LANE_A_N; group Differe\u2026\r\nW055: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 LANE_B_P.RX | net LANE_B_P; group Differe\u2026\r\nW056:
+      Visuals/MLX9-EDU-1 training\u2026 \u2192 LANE_B_N.RX | net LANE_B_N; group
+      Differe\u2026\r\n\nReference only. Amber links are PCB route relations, not
+      direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 53\u201356/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/LANE_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: LANE_A_P.RX
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/LANE_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: LANE_A_N.RX
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/LANE_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: LANE_B_P.RX
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/LANE_\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: LANE_B_N.RX
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 57\u201360"
+    explanation: "W057: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_4; group Differen\u2026\r\nW058: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_4; group
+      Differen\u2026\r\nW059: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_4; group Differen\u2026\r\nW060: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_4; group
+      Dif\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 57\u201360/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W057 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W057.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W058 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W058.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W059 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W059.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W060 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W060.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 61\u201364"
+    explanation: "W061: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_4; group Differen\u2026\r\nW062: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_4; group
+      Differen\u2026\r\nW063: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_4; group Differen\u2026\r\nW064: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_4; group
+      Dif\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 61\u201364/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W061 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W061.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W062 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W062.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W063 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W063.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W064 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W064.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 65\u201368"
+    explanation: "W065: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_4; group Differen\u2026\r\nW066: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_4; group
+      Differen\u2026\r\nW067: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_4; group Differen\u2026\r\nW068: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_4; group
+      Dif\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 65\u201368/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W065 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W065.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W066 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W066.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W067 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W067.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W068 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W068.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 69\u201372"
+    explanation: "W069: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_4; group Differen\u2026\r\nW070: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_4; group
+      Differen\u2026\r\nW071: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_4; group Differen\u2026\r\nW072: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_4; group
+      Dif\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 69\u201372/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W069 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W069.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W070 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W070.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W071 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W071.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W072 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W072.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 73\u201376"
+    explanation: "W073: TP.L5_RETURN \u2192 Visuals/MLX9-EDU-1 training\u2026 | net
+      L5_RETURN_STITCH; group\u2026\r\nW074: Visuals/MLX9-EDU-1 training\u2026 \u2192
+      Visuals/MLX9-EDU-1 training\u2026 | net CHECK_5; group Ground/R\u2026\r\nW075:
+      Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026
+      | net CHECK_5; group Ground/R\u2026\r\nW076: Visuals/MLX9-EDU-1 training\u2026
+      \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_5; group Ground/R\u2026\r\n\nReference
+      only. Amber links are PCB route relations, not direct jumpers. Full endpoint
+      IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 73\u201376/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: TP.L5_RETURN
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/L5.ST\u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W074 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W074.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W075 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W075.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W076 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W076.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 77\u201380"
+    explanation: "W077: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_5; group Ground/R\u2026\r\nW078: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_5; group
+      Ground/R\u2026\r\nW079: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_5; group Ground/R\u2026\r\nW080: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_5; group
+      Gro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 77\u201380/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W077 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W077.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W078 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W078.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W079 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W079.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W080 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W080.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 81\u201384"
+    explanation: "W081: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_5; group Ground/R\u2026\r\nW082: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_5; group
+      Ground/R\u2026\r\nW083: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_5; group Ground/R\u2026\r\nW084: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_5; group
+      Gro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 81\u201384/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W081 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W081.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W082 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W082.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W083 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W083.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W084 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W084.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 85\u201388"
+    explanation: "W085: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_5; group Ground/R\u2026\r\nW086: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_5; group
+      Ground/R\u2026\r\nW087: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_5; group Ground/R\u2026\r\nW088: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_5; group
+      Gro\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 85\u201388/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W085 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W085.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W086 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W086.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W087 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W087.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W088 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W088.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 89\u201392"
+    explanation: "W089: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_6; group Diagnost\u2026\r\nW090: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_6; group
+      Diagnost\u2026\r\nW091: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_6; group Diagnost\u2026\r\nW092: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_6; group
+      Dia\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 89\u201392/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W089 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W089.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W090 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W090.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W091 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W091.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W092 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W092.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 93\u201396"
+    explanation: "W093: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_6; group Diagnost\u2026\r\nW094: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_6; group
+      Diagnost\u2026\r\nW095: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_6; group Diagnost\u2026\r\nW096: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_6; group
+      Dia\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 93\u201396/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W093 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W093.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W094 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W094.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W095 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W095.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W096 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W096.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 97\u2013100"
+    explanation: "W097: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_6; group Diagnost\u2026\r\nW098: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_6; group
+      Diagnost\u2026\r\nW099: Visuals/MLX9-EDU-1 training\u2026 \u2192 Visuals/MLX9-EDU-1
+      training\u2026 | net CHECK_6; group Diagnost\u2026\r\nW100: Visuals/MLX9-EDU-1
+      training\u2026 \u2192 Visuals/MLX9-EDU-1 training\u2026 | net CHECK_6; group
+      Dia\u2026\nReference only. Amber links are PCB route relations, not direct
+      jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 97\u2013100/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: "Visuals/MLX9-EDU-1 training circuit/W097 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: Visuals/MLX9-EDU-1 training circuit/W097.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-1
+      kind: 9
+      position: {x: 0.22, y: 0.64}
+      label: "Visuals/MLX9-EDU-1 training circuit/W098 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-1
+      kind: 9
+      position: {x: 0.78, y: 0.64}
+      label: Visuals/MLX9-EDU-1 training circuit/W098.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-2
+      kind: 9
+      position: {x: 0.22, y: 0.42000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W099 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-2
+      kind: 9
+      position: {x: 0.78, y: 0.42000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W099.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: a-3
+      kind: 9
+      position: {x: 0.22, y: 0.20000002}
+      label: "Visuals/MLX9-EDU-1 training circuit/W100 \u2026"
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-3
+      kind: 9
+      position: {x: 0.78, y: 0.20000002}
+      label: Visuals/MLX9-EDU-1 training circuit/W100.B
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.64}
+      - {x: 0.73, y: 0.64}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.42000002}
+      - {x: 0.73, y: 0.42000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+    - points:
+      - {x: 0.27, y: 0.20000002}
+      - {x: 0.73, y: 0.20000002}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: "PCB route references 101\u2013101"
+    explanation: "W101: U7.TRUSTED_LINK_HEALTH_OUT \u2192 U8.TRUSTED_LINK_HEALTH_IN
+      | net TRUSTED_LINK_HEALTH; gr\u2026\r\n\nReference only. Amber links are PCB
+      route relations, not direct jumpers. Full endpoint IDs: Routes.csv."
+    caption: "AUTHORED PCB ROUTES | 101\u2013101/101"
+    parts:
+    - id: a-0
+      kind: 9
+      position: {x: 0.22, y: 0.86}
+      label: U7.TRUSTED_LINK_HEALTH_OUT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: b-0
+      kind: 9
+      position: {x: 0.78, y: 0.86}
+      label: U8.TRUSTED_LINK_HEALTH_IN
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    wires:
+    - points:
+      - {x: 0.27, y: 0.86}
+      - {x: 0.73, y: 0.86}
+      energized: 0
+      color: {r: 1, g: 0.71, b: 0.31, a: 1}
+  - title: Review and verify
+    explanation: Check each authored objective using the original game controls.
+      No page energizes a circuit, sets a proof flag, or declares victory.
+    caption: NATIVE EVALUATION ONLY
+    parts:
+    - id: info-0
+      kind: 9
+      position: {x: 0.25, y: 0.65}
+      label: INSPECT
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-1
+      kind: 9
+      position: {x: 0.5, y: 0.65}
+      label: NATIVE TEST
+      color: {r: 0.18, g: 0.86, b: 0.94, a: 1}
+    - id: info-2
+      kind: 9
+      position: {x: 0.75, y: 0.65}
+      label: OBJECTIVES
+      color: {r: 0.32, g: 0.86, b: 0.65, a: 1}
+    wires: []

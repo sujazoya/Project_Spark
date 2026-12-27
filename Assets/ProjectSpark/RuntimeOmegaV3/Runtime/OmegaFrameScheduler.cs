@@ -62,6 +62,40 @@ namespace ProjectSpark.RuntimeOmega
             int rate = targetRate > 0 ? Math.Max(15, Math.Min(120, targetRate)) : 60;
             return 1000d / rate;
         }
+        // Bootstrap owns player FPS settings. Use the actual capped cadence rather
+        // than mistaking an intentional Android 30 FPS cap for overload.
+        private static int cadenceRequested=int.MinValue,cadenceVsync=-1;
+        private static double cadenceNext,cadenceRefresh;
+        public static double CurrentTargetFrameMs
+        {
+            get
+            {
+                int requested=Application.targetFrameRate;
+                int vsync=QualitySettings.vSyncCount;
+                double now=Time.realtimeSinceStartupAsDouble;
+                if(requested!=cadenceRequested || vsync!=cadenceVsync || now>=cadenceNext)
+                {
+                    cadenceRequested=requested;cadenceVsync=vsync;cadenceNext=now+1;
+                    cadenceRefresh=Screen.currentResolution.refreshRateRatio.value;
+                }
+                double refresh=cadenceRefresh;
+                bool valid=refresh>=15 && refresh<=360 && !double.IsNaN(refresh);
+                if(Application.isMobilePlatform)
+                {
+                    double cap=requested>0?Math.Max(15,Math.Min(120,requested)):30;
+                    if(valid) cap=refresh/Math.Max(1,Math.Ceiling(refresh/cap-0.001));
+                    return 1000d/Math.Max(15,cap);
+                }
+                if(!Application.isEditor && valid && vsync>0)
+                    return 1000d/Math.Max(15,refresh/vsync);
+                return TargetFrameMs(requested);
+            }
+        }
+        // The safe V2B gate must not start a global sweep during outstanding
+        // asynchronous presentation loading or a queued native UI bind.
+        internal static bool HasPendingPresentationWork =>
+            prefabs.Count != 0 || (instance && instance.pending.Count != 0);
+
         public static bool AdaptiveSchedulingEnabled => adaptiveEnabled;
         // Main thread only. Session-local A/B switch; never writes player preferences.
         public static void SetAdaptiveSchedulingEnabled(bool enabled)
@@ -91,7 +125,7 @@ namespace ProjectSpark.RuntimeOmega
             internal bool cancelled, executing, rerun;
         }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics(){prefabs.Clear();instance=null;quitting=false;adaptiveEnabled=true;}
+        private static void ResetStatics(){prefabs.Clear();instance=null;quitting=false;adaptiveEnabled=true;cadenceRequested=int.MinValue;cadenceVsync=-1;cadenceNext=0;cadenceRefresh=0;}
         private static OmegaFrameScheduler GetOrCreate()
         {
             if(quitting || !Application.isPlaying)return null;
@@ -193,12 +227,15 @@ namespace ProjectSpark.RuntimeOmega
             // A long idle interval starts a new pressure observation window.
             if(lastObservedFrame < 0 || frame-lastObservedFrame > 60) adaptive=default;
             lastObservedFrame=frame;
-            if(adaptiveEnabled) adaptive.Observe(Time.unscaledDeltaTime*1000d, TargetFrameMs(Application.targetFrameRate));
+            if(adaptiveEnabled) adaptive.Observe(Time.unscaledDeltaTime*1000d, CurrentTargetFrameMs);
             else adaptive=default;
-            double budget=adaptive.Milliseconds;
-            int stepLimit=adaptive.Steps;
+            // Integrate the existing gate's long-window pressure, but never starve
+            // interactive work or alter authoritative solver/input/physics.
+            int pressure=adaptiveEnabled?Math.Max(adaptive.Level,ProjectSpark.CircuitGate.SparkCircuitGate.PresentationPressure):0;
+            double budget=pressure==2 ? 0.40 : pressure==1 ? 0.75 : BudgetMs;
+            int stepLimit=pressure==2?2:pressure==1?4:MaxStepsPerFrame;
             lastBudgetMs=budget; lastStepLimit=stepLimit;
-            if(adaptive.Level==2) constrainedFrames++; else if(adaptive.Level==1) reducedFrames++; else normalFrames++;
+            if(pressure==2) constrainedFrames++; else if(pressure==1) reducedFrames++; else normalFrames++;
             for(int i=0;i<stepLimit;i++)
             {
                 // Keep at least one opportunity per active frame, even under pressure.

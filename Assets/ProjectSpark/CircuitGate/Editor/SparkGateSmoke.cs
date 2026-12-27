@@ -48,7 +48,9 @@ namespace ProjectSpark.CircuitGate.Editor
         }
         static void Setup(){
             if(EditorApplication.isPlayingOrWillChangePlaymode||!File.Exists(Root+"play.request"))return;
-            File.Move(Root+"play.request",Root+"play."+DateTime.UtcNow.Ticks);
+            var requestPath = Root + "play.request";
+            bool interactive = File.ReadAllText(requestPath).Trim() == "interactive";
+            File.Move(requestPath,Root+"play."+DateTime.UtcNow.Ticks);
             try{
                 var sc=SceneManager.GetActiveScene();
                 Check(sc.name=="Bootstrap"&&SceneManager.sceneCount==1&&!sc.isDirty&&!EditorSceneManager.playModeStartScene,"Need clean Bootstrap");
@@ -63,6 +65,7 @@ namespace ProjectSpark.CircuitGate.Editor
                 SparkSentinelWindowsSave.ValidateSaveNamespaces(QA,out bool files,out bool prefs);
                 Check(files&&prefs,"isolation canary");
                 Note("QA isolated "+Application.unityVersion+" "+EditorUserBuildSettings.activeBuildTarget);
+                SessionState.SetBool(Key+".interactive",interactive);
                 SessionState.SetBool(Key,true);
                 EditorApplication.EnterPlaymode();
             }catch(Exception e){Note("SETUP "+e);Restore();}
@@ -77,7 +80,14 @@ namespace ProjectSpark.CircuitGate.Editor
         static async void Start(){
             if(!EditorApplication.isPlaying||!SessionState.GetBool(Key,false))return;
             SessionState.EraseBool(Key);
-            try{await Run();}
+            bool interactive = SessionState.GetBool(Key+".interactive",false);
+            SessionState.EraseBool(Key+".interactive");
+            failures = 0;
+            try
+            {
+                if (interactive) await RunInteractive();
+                else await Run();
+            }
             catch(Exception e){Note("ABORT "+e);failures++;}
             finally{Note("END failures="+failures);EditorApplication.ExitPlaymode();}
         }
@@ -91,11 +101,31 @@ namespace ProjectSpark.CircuitGate.Editor
             Check(entry.Outcome==(success?"Succeeded":"Recovered")&&gate.HistoryCount==before+1&&
                 !SparkCircuitGate.IsBlockingGameplayInput&&One<SparkCircuitGate>()==Overlay,name+" result");
         }
+        static async Task RunInteractive()
+        {
+            await Until(() => Object.FindFirstObjectByType<Boot>() && Overlay);
+            boot = One<Boot>();
+            gate = One<SparkGateCoordinator>();
+            await Until(() => Nav == "Welcome");
+            await Route("interactive enter", () => Call(boot,"Enter"));
+            await Route("interactive resume", () => Call(boot,"ResumeLab"));
+            Check(Nav == "Playing","interactive lab ready");
+            const int captureSeconds = 180;
+            ProjectSpark.RuntimeOmega.OmegaPerformanceProbe.Launch(false, captureSeconds);
+            double finishAt = EditorApplication.timeSinceStartup + captureSeconds;
+            Note("Interactive capture started. Use Game view to play the QA session.");
+            await Until(() => EditorApplication.timeSinceStartup >= finishAt &&
+                !ProjectSpark.RuntimeOmega.OmegaPerformanceProbe.Current, captureSeconds + 20);
+            Note("Interactive capture window finished. Inspect V5 phase coverage before evaluating.");
+        }
+
         static async Task Run(){
             Check(Application.productName==QA,"QA lost");
             await Until(()=>Object.FindFirstObjectByType<Boot>()&&Overlay);
             boot=One<Boot>();gate=One<SparkGateCoordinator>();
             await Until(()=>Nav=="Welcome");
+            EditorApplication.ExecuteMenuItem("Project Spark/Adaptive Runtime/V3 - Workload Policy Self Test");
+            EditorApplication.ExecuteMenuItem("Project Spark/Adaptive Runtime/V2B - Policy Self Test");
             await Route("preview success",()=>gate.PreviewCoordinated(false));
             await Route("preview failure",()=>gate.PreviewCoordinated(true),false);
             gate.PreviewCoordinated(false);
@@ -112,9 +142,14 @@ namespace ProjectSpark.CircuitGate.Editor
             Note("QA-only unlocked through 6. active="+m.ActiveLevelIndex);
             await Route("hub to lab paused",()=>Call(boot,"ResumeLab"));
             Check(Nav=="Playing","lab ownership");
+            ProjectSpark.RuntimeOmega.OmegaPerformanceProbe.Launch(false, 180);
+            if (m.ActiveLevelIndex != 0)
+                await Route("select Level 1 fixture", () => SparkGateRoute.Level(m, 0, "Opening Level 1", () => m.StartLevel(0)));
+            Check(m.ActiveLevelIndex == 0, "Level 1 fixture not active");
             await Route("restart",m.RequestRestart);
             await Route("invalid index",()=>SparkGateRoute.Level(m,-1,"Invalid",()=>m.StartLevel(-1)),false);
             Check(SparkGateRoute.Loaded(m,m.ActiveLevelIndex),"source recovery");
+            EditorApplication.ExecuteMenuItem("Project Spark/Adaptive Runtime/V2B - Request Covered Trim");
             try{await Victory();}catch(Exception e){Note("Victory failed "+e);failures++;}
             var campaign=One<ProjectSpark.UI.SparkCampaignPanel>();
             campaign.Open();
@@ -143,8 +178,26 @@ namespace ProjectSpark.CircuitGate.Editor
             Note("PASS gameplay and UI ownership after reveal");
             await Route("previous",m.OnPreviousLevelButtonClicked);
             await Route("next",m.OnNextLevelButtonClicked);
-            await Route("full scene reset",()=>Object.FindFirstObjectByType<SparkSceneReset>().ResetScene());
+            bool wasEnabled = UnityEngine.Profiling.Profiler.enabled;
+            bool wasBinary = UnityEngine.Profiling.Profiler.enableBinaryLog;
+            string previousLog = UnityEngine.Profiling.Profiler.logFile;
+            try
+            {
+                UnityEngine.Profiling.Profiler.logFile = Path.GetFullPath("Reports/SparkAdaptiveRuntimeV3V5Validation/ChapterAndReset/scene-reset.raw");
+                UnityEngine.Profiling.Profiler.enableBinaryLog = true;
+                UnityEngine.Profiling.Profiler.enabled = true;
+                await Route("full scene reset",()=>Object.FindFirstObjectByType<SparkSceneReset>().ResetScene());
+            }
+            finally
+            {
+                UnityEngine.Profiling.Profiler.enabled = false;
+                UnityEngine.Profiling.Profiler.enableBinaryLog = wasBinary;
+                UnityEngine.Profiling.Profiler.logFile = previousLog;
+                UnityEngine.Profiling.Profiler.enabled = wasEnabled;
+            }
             Check(Nav=="Hub"&&One<LevelGamePlayManager>()!=m,"scene rebound");
+            EditorApplication.ExecuteMenuItem("Project Spark/Adaptive Runtime/V2B - Capture Memory Report");
+            EditorApplication.ExecuteMenuItem("Project Spark/Adaptive Runtime/V5 - Stop and Export Capture");
         }
         static async Task Victory(){
             var bindings=m.SceneBindings;

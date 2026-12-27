@@ -66,6 +66,13 @@ namespace ProjectSpark.UI
         private string lastMessage = "";
 
 
+        public RectTransform GestureVisual => transform.Find("Backdrop/ShopWindow") as RectTransform;
+        public bool GestureNativeReady => initialized && isActiveAndEnabled && backdrop && backdrop.activeInHierarchy;
+        // Purchase confirmation and success UI retain exclusive pointer ownership.
+        public bool GestureInputReady => GestureNativeReady &&
+            (!confirmationPanel || !confirmationPanel.activeInHierarchy) &&
+            (!purchaseSuccessPanel || !purchaseSuccessPanel.activeInHierarchy);
+
         private void Awake()
         {
             if (backdrop == null)
