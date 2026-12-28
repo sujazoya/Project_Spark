@@ -127,13 +127,28 @@ MonoBehaviour:
     slotBindings: []
   - definition: {fileID: 11400000, guid: 75dca85951b518543a34f15d67e5654f, type: 2}
     source: {fileID: 8861480467021309645, guid: 40a7ed6898947bb4380da9e3f7873f0f, type: 3}
-    evidence: 
-    revision: 
-    slotId: 
-    inputId: 
-    outputId: 
-    resistanceOhms: 0
-    pairs: []
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#description,
+      powerSources, targets|Assets/ProjectSpark/SparkV5/Pro/Integration/Editor/SparkUniversalConstructionEditor.cs#TryReadDistributionRecipe
+    revision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
+    slotId: Register_Slot_2
+    inputId: R2_Input
+    outputId: R2_Output
+    resistanceOhms: 220
+    pairs:
+    - fromId: Battery_positive
+      toId: SwitchInput
+    - fromId: SwitchOutput
+      toId: Resistor_330_Input
+    - fromId: SwitchOutput
+      toId: R2_Input
+    - fromId: SwitchOutput
+      toId: Resistor_470_Input
+    - fromId: Resistor_330_Output
+      toId: Battery_negative
+    - fromId: R2_Output
+      toId: Battery_negative
+    - fromId: Resistor_470_Output
+      toId: Battery_negative
     slotBindings:
     - slotId: Register_Slot_2
       componentId: R2_Component
@@ -715,13 +730,27 @@ MonoBehaviour:
     slotBindings: []
   - definition: {fileID: 11400000, guid: 2dfb9aaf091eade4abcc22732c3842dd, type: 2}
     source: {fileID: 6623459664331696514, guid: d015849f1279b744d9c4f4641c806c1d, type: 3}
-    evidence: 
-    revision: 
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel37KelvinTest.cs#CheckWiring
+    revision: 9C224AA99446F7D3294B6A9F98B038E7D5E5B6D12B21EA2FD406B2157D1F729B
     slotId: 
     inputId: 
     outputId: 
     resistanceOhms: 0
-    pairs: []
+    pairs:
+    - fromId: Battery_positive
+      toId: LIMIT_IN
+    - fromId: LIMIT_OUT
+      toId: LEAD_PLUS_IN
+    - fromId: LEAD_PLUS_OUT
+      toId: CONNECTOR_PLUS
+    - fromId: CONNECTOR_MINUS
+      toId: LEAD_RETURN_IN
+    - fromId: LEAD_RETURN_OUT
+      toId: Battery_negative
+    - fromId: SENSE_PLUS
+      toId: CONNECTOR_PLUS
+    - fromId: SENSE_MINUS
+      toId: CONNECTOR_MINUS
     slotBindings: []
   - definition: {fileID: 11400000, guid: f3444e1dac3de7d4eb462ce75b1202a1, type: 2}
     source: {fileID: 3974842992166369835, guid: 1ac51cc670233c246b73eb3a301b34f6, type: 3}
@@ -821,13 +850,35 @@ MonoBehaviour:
     slotBindings: []
   - definition: {fileID: 11400000, guid: c314cb4cb0f711947b9f141f02ffc56a, type: 2}
     source: {fileID: 4312312759791992469, guid: 8f7a780cce222cd45b837e8b276d4936, type: 3}
-    evidence: 
-    revision: 
+    evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Scripts/Runtime/SparkLevel42SarAdc.cs#CheckWiring
+    revision: 6F9EABAF8929DB8B86D1D7698BAB37ECDF832754FDA07DB61162385A2D66034B
     slotId: 
     inputId: 
     outputId: 
     resistanceOhms: 0
-    pairs: []
+    pairs:
+    - fromId: BIT2
+      toId: B2_R_IN
+    - fromId: BIT1
+      toId: B1_R_IN
+    - fromId: BIT0
+      toId: B0_R_IN
+    - fromId: B2_R_OUT
+      toId: LINK21_IN
+    - fromId: LINK21_OUT
+      toId: B1_R_OUT
+    - fromId: LINK21_OUT
+      toId: LINK10_IN
+    - fromId: LINK10_OUT
+      toId: B0_R_OUT
+    - fromId: LINK10_OUT
+      toId: TERM_R_IN
+    - fromId: TERM_OUT
+      toId: DAC_RETURN
+    - fromId: SENSOR_OUT
+      toId: CMP_PLUS
+    - fromId: B2_R_OUT
+      toId: CMP_MINUS
     slotBindings: []
   - definition: {fileID: 11400000, guid: fcee5baf34084ab4d85590f93133b600, type: 2}
     source: {fileID: 749538454781349860, guid: fc54df6d8a239bf4681e4b90c8e3ae09, type: 3}

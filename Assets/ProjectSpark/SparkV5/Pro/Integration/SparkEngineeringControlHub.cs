@@ -820,6 +820,7 @@ private IEnumerator ExecuteSingle(
                 {
                     if (plan.Replacement != null && ReplacementPairAwaitsPlacement(level, plan.Wires[i], plan.Replacement))
                         continue;
+                    if(NativeDraft(plan)&&HasSourceSlot&&SourcePairPending(level,plan.Wires[i]))continue;
                     return Message("Approved step " + (i + 1) + " invalid: " + reason);
                 }
                 if (machine && !machine.MatchesConstructionWire(i, from, to))
@@ -833,6 +834,8 @@ private IEnumerator ExecuteSingle(
             activeRoot = level.Layout.transform;
             activeCircuit = manager.CircuitSystem;
             activePlan = plan;
+            nativeSlotPlacementPending=NativeDraft(plan)&&HasSourceSlot;
+            if(nativeSlotPlacementPending)totalSteps++;
             constructionSupply = reviewedSupply;
             registrationMachine = machine;
             currentAction = "Preparing native plan: " + plan.name;
@@ -918,9 +921,15 @@ private IEnumerator ExecuteSingle(
 
         private IEnumerator ExecutePlan(SparkNativeWiringPlan plan, bool requireOfficialCompletion)
         {
+            commissioningCreatedWires.Clear();
             yield return null;
             if(NativeDraft(plan)&&!IsolateSourceDraft(out string sourceIsolation))
             {FinishFailure("Source-contract isolation failed. "+sourceIsolation);yield break;}
+            if(nativeSlotPlacementPending)
+            {
+                yield return PrepareNativeSourceSlot();
+                if(!IsExecuting)yield break;
+            }
             if (constructionSupply && plan.IsolateSupplyBeforeWiring)
             {
                 currentAction = "Isolate reviewed supply: " + plan.CompletionSupplyId;
@@ -940,6 +949,16 @@ private IEnumerator ExecuteSingle(
             {
                 yield return PrepareReplacement(plan);
                 if (!IsExecuting) yield break;
+            }
+            if(NativeDraft(plan)&&plan.LevelNumber==48)
+            {
+                yield return RunSourceRegistration(plan);
+                yield break;
+            }
+            if(NativeDraft(plan)&&plan.LevelNumber==37)
+            {
+                yield return RunSourceKelvin(plan);
+                yield break;
             }
             for (int i = 0; i < plan.Wires.Count; i++)
             {
@@ -981,6 +1000,31 @@ private IEnumerator ExecuteSingle(
             if (constructionSupply)
             {
                 yield return CommissionWiring(plan);
+                yield break;
+            }
+            if(TryBindStarterCommission(plan,out var starterSupply))
+            {
+                yield return CommissionStarter(plan,starterSupply);
+                yield break;
+            }
+            if(NativeDraft(plan)&&StaticDcMission(plan.LevelNumber))
+            {
+                if(TryStaticDcProof(plan,false,out var dc,out string reason))
+                {
+                    yield return CommissionStaticDc(plan,dc);
+                    yield break;
+                }
+                FinishNativeHandoff("All authored wires verified. Static DC commissioning deferred: "+reason);
+                yield break;
+            }
+            if(NativeDraft(plan)&&CircuitCommissionMission(plan.LevelNumber))
+            {
+                if(TryBindCircuitCommission(plan,out var circuitProcedure,out string issue))
+                {
+                    yield return RunCircuitCommission(plan,circuitProcedure);
+                    yield break;
+                }
+                FinishNativeHandoff("Native wiring verified. Commissioning deferred: "+issue);
                 yield break;
             }
             var evaluator = executive ? executive.ActiveLevelManager : null;
@@ -1046,6 +1090,12 @@ private IEnumerator ExecuteSingle(
             { FinishFailure("Step " + (i + 1) + ": " + validationError); yield break; }
             currentAction = (i + 1) + "/" + plan.Wires.Count + ": " + step.fromId + " -> " + step.toId;
             SetPhase(ExecutionPhase.Running);
+            if(NativeDraft(plan)&&nativeHarnessPairs.Contains(TerminalPair(a,b)))
+            {
+                completedSteps++;
+                Note("Existing authored conductive harness verified; no duplicate wire created.",false);
+                yield break;
+            }
             if (activeCircuit.HasConnectionBetween(a, b))
             {
                 if(UseNativeExactAutoWire(plan)&&!ExactNativeWire(a,b)){FinishFailure("Existing connection is not one exact native wire.");yield break;}
@@ -1057,6 +1107,14 @@ private IEnumerator ExecuteSingle(
             {
                 if(!CommitNativeExactAutoWire(a,b,out string nativeToolReason))
                 {FinishFailure("Native exact tool rejected step "+(i+1)+": "+nativeToolReason);yield break;}
+                if(NativeDraft(plan)&&FaultCommissionMission(plan.LevelNumber))
+                {
+                    var port=GetComponent<SparkAINativeSignalWirePort>();
+                    if(!port||!activeCircuit.TryGetConnection(port.LastAIConnectionId,out var made)||
+                        made.Kind!=SparkConnectionKind.Wire||!made.Connects(a,b))
+                    {FinishFailure("Native feedback cable ownership could not be proved.");yield break;}
+                    commissioningCreatedWires[TerminalPair(a,b)]=made.Id;
+                }
                 Note("Native Wire Tool API committed exact terminals; no physical hand claim.",false);
             }
             else
@@ -1355,19 +1413,19 @@ private IEnumerator ExecuteSingle(
             if((activeWorkshop!=null||NativeBoardActive||NativeDraft(activePlan))&&BodyHoldsEngineering(out error))return false;
             if(activeWorkshop!=null)
             {
-                if(!activeWorkshop.owner||activeWorkshop.layout!=level.Layout||!activeWorkshop.isolated())
+                if(!activeWorkshop.owner||activeWorkshop.layout!=level.Layout||(!activeWorkshop.isolated()&&!workshopCommissioning))
                 {error="Native workshop identity or isolation changed.";return false;}
                 return true;
             }
             if(NativeBoardActive)
             {
-                if(!universalBoard.owner||universalBoard.layout!=level.Layout||universalBoard.powered())
+                if(!universalBoard.owner||universalBoard.layout!=level.Layout||(universalBoard.powered()&&!universalBoardCommissioning))
                 {error="Native board identity or bench isolation changed.";return false;}
                 return true;
             }
             if(NativeDraft(activePlan))
             {
-                if(!ValidateNativeDraft(level,activePlan,out error,requireIsolation))return false;
+                if(!ValidateNativeDraft(level,activePlan,out error,requireIsolation,nativeSlotPlacementPending))return false;
             }
             else if (!ReferenceEquals(activePlan, null) && (!activePlan || !activePlan.IsApproved))
             { error = "Approved plan was edited or revoked."; return false; }
@@ -1384,6 +1442,7 @@ private IEnumerator ExecuteSingle(
         {
             if (mode != OperatingMode.Auto || !IsExecuting) return Message("No Auto AI plan is currently running.");
             pauseRequested = true;
+            if(universalBoardCommissioning||circuitCommissioning)return Message("Diagnostic pause requested: AI will isolate the bench and return native controls.");
             return Message("Pause requested. Spark will finish the current native action safely, then pause before the next one.");
         }
 
@@ -1532,7 +1591,9 @@ private IEnumerator ExecuteSingle(
                 try{action();}
                 catch(Exception error){Debug.LogException(error,this);if(cleanupFault==null)cleanupFault=error;}
             }
-            ReleaseStage(()=>ReleaseUniversalBoard());
+            ReleaseStage(()=>ReleaseNativeSourceActions(isolate));
+            ReleaseStage(()=>ReleaseCircuitCommission(isolate));
+            ReleaseStage(()=>ReleaseUniversalBoard(isolate));
             ReleaseStage(()=>ReleaseConstructionSupply(isolate));
             ReleaseStage(()=>ReleaseBoardConstruction(isolate));
             ReleaseStage(()=>ReleasePanelBoard(isolate));

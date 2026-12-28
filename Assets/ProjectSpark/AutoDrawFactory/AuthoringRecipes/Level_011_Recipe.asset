@@ -25,7 +25,7 @@ MonoBehaviour:
     evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#replacement.supplyId
     dependsOn: 
     levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
+    layoutRevision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
     nativeTool: Authored gameplay controller
     parameters: 
     preconditions: Exact active authored layout and verified action dependencies.
@@ -43,7 +43,7 @@ MonoBehaviour:
     evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#replacement
     dependsOn: isolate-supply
     levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
+    layoutRevision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
     nativeTool: Native workstation and shelf
     parameters: '{"slotId":"Register_Slot_2","inputId":"R2_Input","outputId":"R2_Output","supplyId":"PowerSupply_01","switchId":"Power_Switch","graspBand":"Strip3","resistanceOhms":220}'
     preconditions: Exact active authored layout and verified action dependencies.
@@ -61,7 +61,7 @@ MonoBehaviour:
     evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#wires[0]'
     dependsOn: install-resistor
     levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
+    layoutRevision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
     nativeTool: Player Wire Tool and Spark original hand
     parameters: 
     preconditions: Exact active authored layout and verified action dependencies.
@@ -79,7 +79,7 @@ MonoBehaviour:
     evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#wires[1]'
     dependsOn: wire-001
     levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
+    layoutRevision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
     nativeTool: Player Wire Tool and Spark original hand
     parameters: 
     preconditions: Exact active authored layout and verified action dependencies.
@@ -97,7 +97,7 @@ MonoBehaviour:
     evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#wires[2]'
     dependsOn: wire-002
     levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
+    layoutRevision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
     nativeTool: Player Wire Tool and Spark original hand
     parameters: 
     preconditions: Exact active authored layout and verified action dependencies.
@@ -115,7 +115,7 @@ MonoBehaviour:
     evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#wires[3]'
     dependsOn: wire-003
     levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
+    layoutRevision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
     nativeTool: Player Wire Tool and Spark original hand
     parameters: 
     preconditions: Exact active authored layout and verified action dependencies.
@@ -133,7 +133,7 @@ MonoBehaviour:
     evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#wires[4]'
     dependsOn: wire-004
     levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
+    layoutRevision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
     nativeTool: Player Wire Tool and Spark original hand
     parameters: 
     preconditions: Exact active authored layout and verified action dependencies.
@@ -151,7 +151,7 @@ MonoBehaviour:
     evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#wires[5]'
     dependsOn: wire-005
     levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
+    layoutRevision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
     nativeTool: Player Wire Tool and Spark original hand
     parameters: 
     preconditions: Exact active authored layout and verified action dependencies.
@@ -169,43 +169,7 @@ MonoBehaviour:
     evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#wires[6]'
     dependsOn: wire-006
     levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
-    nativeTool: Player Wire Tool and Spark original hand
-    parameters: 
-    preconditions: Exact active authored layout and verified action dependencies.
-    safety: Isolate electrical power before using the player Wire Tool.
-    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
-    verification: SparkCircuitSystem confirms the exact live terminal pair.
-    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
-    failureDiagnostics: Report the action ID and native rejection or readback.
-    blockedReason: 
-  - id: wire-008
-    action: 0
-    fromId: LCD_Terminal_A
-    toId: R2_Input
-    targetId: 
-    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#wires[7]'
-    dependsOn: wire-007
-    levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
-    nativeTool: Player Wire Tool and Spark original hand
-    parameters: 
-    preconditions: Exact active authored layout and verified action dependencies.
-    safety: Isolate electrical power before using the player Wire Tool.
-    postconditions: SparkCircuitSystem confirms the exact live terminal pair.
-    verification: SparkCircuitSystem confirms the exact live terminal pair.
-    retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
-    failureDiagnostics: Report the action ID and native rejection or readback.
-    blockedReason: 
-  - id: wire-009
-    action: 0
-    fromId: LCD_Terminal_B
-    toId: Battery_negative
-    targetId: 
-    evidence: 'Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#wires[8]'
-    dependsOn: wire-008
-    levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
+    layoutRevision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
     nativeTool: Player Wire Tool and Spark original hand
     parameters: 
     preconditions: Exact active authored layout and verified action dependencies.
@@ -221,9 +185,9 @@ MonoBehaviour:
     toId: 
     targetId: Power_Switch
     evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#replacement.switchId
-    dependsOn: wire-009
+    dependsOn: wire-007
     levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
+    layoutRevision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
     nativeTool: Authored gameplay controller
     parameters: 
     preconditions: Exact active authored layout and verified action dependencies.
@@ -241,7 +205,7 @@ MonoBehaviour:
     evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#replacement.supplyId
     dependsOn: close-switch
     levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
+    layoutRevision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
     nativeTool: Authored gameplay controller
     parameters: 
     preconditions: Exact active authored layout and verified action dependencies.
@@ -257,9 +221,9 @@ MonoBehaviour:
     toId: 
     targetId: level_11
     evidence: Assets/My_Assets/_Project_Spark/Prefabs/Levels/Chapter_02/Level_11_Layout/Level_11.asset#targets
-    dependsOn: isolate-supply,install-resistor,wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,wire-008,wire-009,close-switch,enable-supply
+    dependsOn: isolate-supply,install-resistor,wire-001,wire-002,wire-003,wire-004,wire-005,wire-006,wire-007,close-switch,enable-supply
     levelNumber: 11
-    layoutRevision: 272D7BF290C1C20D982F7C384547532587D2643874BCE945E29EEA6BFA659E70
+    layoutRevision: BB395B9EFDDB1072C24E75B841B291FFE1CC8B92C8C33D9D286AB862DB13838C
     nativeTool: LevelGamePlayManager
     parameters: 
     preconditions: Exact active authored layout and verified action dependencies.
@@ -269,4 +233,4 @@ MonoBehaviour:
     retryPolicy: Stop on rejection or timeout. A new request reconciles native state.
     failureDiagnostics: Report the action ID and native rejection or readback.
     blockedReason: 
-  generatedDigest: A98E46ADFC44EBBDBD9DF90FB2D852A69534088E217E7976E0A57E0B33B1D2FD
+  generatedDigest: 3890B1A8CC365DEC32FF7ECE5B615C1F4E933CA414653955E82F2EDB91D88A39

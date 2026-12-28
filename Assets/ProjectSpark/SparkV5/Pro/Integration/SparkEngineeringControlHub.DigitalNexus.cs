@@ -29,9 +29,14 @@ namespace ProjectSpark.SparkV5.Pro
             currentAction = action;
             SetPhase(ExecutionPhase.Running);
             float deadline = Time.realtimeSinceStartup + 24f;
-            while (DigitalNexusCommissioningContext() && !verified() && Time.realtimeSinceStartup < deadline)
+            float nextEvaluation=0;
+            bool observed=false;
+            while (DigitalNexusCommissioningContext() && Time.realtimeSinceStartup < deadline)
+            {
+                if(NativeGateVerified(verified,ref nextEvaluation)){observed=true;break;}
                 yield return null;
-            if (!DigitalNexusCommissioningContext() || !verified())
+            }
+            if (!DigitalNexusCommissioningContext() || !observed)
             {
                 string detail = constructionBoard
                     ? $" Stage {constructionBoard.Stage}, {constructionBoard.Evidence}, protected output " +

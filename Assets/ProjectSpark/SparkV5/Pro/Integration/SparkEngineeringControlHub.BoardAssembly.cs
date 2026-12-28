@@ -46,7 +46,7 @@ namespace ProjectSpark.SparkV5.Pro
             WiringOperationRevision++;
             SetPhase(ExecutionPhase.Running);
             activeRoutine = StartCoroutine(GuardV12Routine(RunIsolatedBoard(board, manager, port, commission)));
-            return Message("AUTO started the native Digital Nexus procedure. Fit, solder and vias use native panel controls. The original hand routes copper and W093." +
+            return Message("AUTO started the native Digital Nexus procedure. Fit, solder and vias use native panel controls. The native authorized player tool routes copper and W093." +
                 (commission ? " The plan includes powered native commissioning and fault trials." : " The bench will remain isolated."));
         }
 
@@ -120,11 +120,19 @@ namespace ProjectSpark.SparkV5.Pro
                 if (!IsExecuting) yield break;
                 if (!activeCircuit.HasConnectionBetween(route.from, route.to))
                 {
-                    yield return performer.RouteBoardCopper(board, route.id, port, director.Workbench, BoardContextValid);
-                    if (!performer.Succeeded || !BoardContextValid() ||
-                        !activeCircuit.HasConnectionBetween(route.from, route.to) || port.HasBoardRoute)
-                    { FinishFailure(route.id + " native original-hand operation stopped. " + performer.LastError); yield break; }
-                    Note("Original hand routed and safely released " + route.id + ".", false);
+                    if(preferNativeExactAutoWire)
+                    {
+                        if(!CommitExactBoardRoute(board,route.id,port,BoardContextValid,out string reason))
+                        {FinishFailure(route.id+" native exact route stopped. "+reason);yield break;}
+                    }
+                    else
+                    {
+                        yield return performer.RouteBoardCopper(board, route.id, port, director.Workbench, BoardContextValid);
+                        if (!performer.Succeeded || !BoardContextValid() ||
+                            !activeCircuit.HasConnectionBetween(route.from, route.to) || port.HasBoardRoute)
+                        { FinishFailure(route.id + " native original-hand operation stopped. " + performer.LastError); yield break; }
+                    }
+                    Note("Native authorized copper registered "+route.id+".",false);
                 }
                 else Note("Reconciled existing native wire " + route.id + ".", false);
                 completedSteps++;

@@ -202,7 +202,19 @@ namespace ProjectSpark.Gameplay
                 ResetSafety();
                 return resetObserved;
             }, () => resetObserved && !plant.safetyLatched);
-            yield return Action.Panel("Requalify all three loads after resetting safety", StartLoads,
+            // Closing the native protected load changes the live rail sample. Wait for
+            // stable post-reset readings, then take fresh independent measurements.
+            float stableSince=-1f;
+            yield return Action.Await("Wait for stable post-reset protected rails", () =>
+            {
+                if(!resetObserved||plant.safetyLatched||plant.feedback!=TrustedFeedback.High||
+                    !plant.StableRails||!safeLoad.IsConducting||!RailCheck()||Isolated||fault>=0)
+                {stableSince=-1f;return false;}
+                if(stableSince<0)stableSince=UnityEngine.Time.realtimeSinceStartup;
+                return UnityEngine.Time.realtimeSinceStartup-stableSince>=.3f;
+            });
+            yield return Action.Panel("Requalify all three loads after resetting safety", () =>
+                { CheckRails(); return StartLoads(); },
                 () => !running && stage == 6 && evaluator.IsCompleted && evaluator.SatisfiedTargetCount == 6);
         }
 

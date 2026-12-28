@@ -16,7 +16,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView
                     };
                 }
@@ -27,7 +27,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView
                     };
                 }
@@ -38,7 +38,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView
                     };
                 }
@@ -49,7 +49,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectBga
                     };
@@ -61,7 +61,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectBga
                     };
@@ -73,7 +73,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView
                     };
                 }
@@ -84,7 +84,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.solder}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.via}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView
                     };
                 }
@@ -95,7 +95,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.solder}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.via}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView
                     };
                 }
@@ -106,7 +106,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts,
                         mount=()=> (b.heatsink.activeSelf||b.ToggleCooling(true))&&
@@ -121,7 +121,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.via}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectInventory(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectInventory(i);},selectRoute=b.SelectRoute,connect=b.ConnectRoute,
                         fit=b.Fit,solder=b.Solder,plate=b.PlateVia,focus=b.FocusRoute,home=b.Home,
                         flux=b.ApplyFlux,mount=b.MountCooling,coolingPresent=()=>b.cooling!=null&&b.cooling.All(p=>p&&p.activeSelf)
                     };
@@ -133,7 +133,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -145,7 +145,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts,
                         mount=()=>
@@ -164,7 +164,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -176,7 +176,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -188,7 +188,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -200,7 +200,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -212,7 +212,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -224,7 +224,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -236,7 +236,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -248,7 +248,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -260,7 +260,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -272,7 +272,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -284,7 +284,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -296,7 +296,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -308,7 +308,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -320,7 +320,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };
@@ -332,7 +332,7 @@ namespace ProjectSpark.SparkV5.Pro
                     return new SparkUniversalBoardContract{owner=b,layout=layout,stage=()=>b.Stage,powered=()=>b.Powered,
                         parts=b.parts.Select(p=>p==null?null:new Part{label=p.label,contact=p.contact}).ToArray(),
                         routes=b.routes.Concat(new[]{b.jumper}).Select(r=>r==null?null:new Route{id=r.id,from=r.from,to=r.to,via=r.barrel}).ToArray(),
-                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,
+                        selectPart=i=>{b.SelectFootprint(i);b.SelectPart(i);},selectRoute=b.SelectRoute,connect=b.ConnectPads,
                         fit=b.FitPart,solder=b.Solder,plate=b.PlateVia,focus=b.PadView,home=b.BoardView,
                         inspect=b.InspectContacts
                     };

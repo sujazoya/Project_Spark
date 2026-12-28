@@ -609,28 +609,87 @@ namespace ProjectSpark.SparkV5.Pro.Editor
         {
             steps = null;
             const string guide = "Game-Creations/Level Creations/Level-11/Level_11_Complete_Creation_Canvas.md";
-            evidence = AssetDatabase.GetAssetPath(definition) + "#description, powerSources, targets|" + guide + "#Exact physical wire checklist";
-            error = "The three-branch distribution guide, live target bindings and fixed loads must agree.";
-            if (!File.Exists(guide) || definition.SourceCount != 1 || definition.TargetCount != 4 ||
+            const string extractor = "Assets/ProjectSpark/SparkV5/Pro/Integration/Editor/SparkUniversalConstructionEditor.cs";
+            bool hasGuide=File.Exists(guide);
+            evidence = AssetDatabase.GetAssetPath(definition) + "#description, powerSources, targets" +
+                (hasGuide ? "|" + guide + "#Exact physical wire checklist" :
+                    "|" + extractor + "#TryReadDistributionRecipe");
+            error = "The authored three-branch distribution targets, fixed resistor values and exact endpoints must agree.";
+            if (!definition || !layout || layout.LevelDefinition != definition || !layout.SceneBindings ||
+                definition.SourceCount != 1 || definition.TargetCount != 4 ||
+                !definition.RequireClosedReturn || !definition.RejectShortCircuit || !definition.RejectTargetShort ||
                 !definition.Description.Contains("three-branch parallel power network", StringComparison.Ordinal) ||
-                !definition.Description.Contains("overloaded 100 ohm R2 with 220 ohm", StringComparison.Ordinal) ||
-                !definition.Targets.Any(target => target.TargetComponentId == "R2_Component" &&
-                    target.RequiredPositiveTerminalId == "R2_Input" && target.RequiredNegativeTerminalId == "R2_Output"))
+                !definition.Description.Contains("overloaded 100 ohm R2 with 220 ohm", StringComparison.Ordinal))
                 return false;
             if (!ValidateReplacementSlot(layout, "R2", out error)) return false;
+
             var source = definition.PowerSources[0];
-            var points = new (string from, string to)[]
-            {
-                (source.PositiveTerminalId, "SwitchInput"), ("SwitchOutput", "Resistor_330_Input"),
-                ("SwitchOutput", "R2_Input"), ("SwitchOutput", "Resistor_470_Input"),
-                ("Resistor_330_Output", source.NegativeTerminalId), ("R2_Output", source.NegativeTerminalId),
-                ("Resistor_470_Output", source.NegativeTerminalId), ("LCD_Terminal_A", "R2_Input"),
-                ("LCD_Terminal_B", source.NegativeTerminalId)
-            };
             var bindings = layout.SceneBindings;
+            if (!Mathf.Approximately(source.NominalVoltage, 5f) ||
+                !bindings.TryGetComponent(source.SourceName, out var supplyDevice) || supplyDevice is not SparkPowerSupply supply ||
+                !Mathf.Approximately(supply.OutputVoltage, 5f) ||
+                !bindings.TryGetComponent("Power_Switch", out var switchDevice) || switchDevice is not SparkSwitch control ||
+                !bindings.TryGetTerminal(source.PositiveTerminalId, out var positive) || positive != supply.PositiveTerminal ||
+                !bindings.TryGetTerminal(source.NegativeTerminalId, out var negative) || negative != supply.NegativeTerminal ||
+                !bindings.TryGetTerminal("SwitchInput", out var si) || si != control.InputTerminal ||
+                !bindings.TryGetTerminal("SwitchOutput", out var so) || so != control.OutputTerminal)
+            {error = "The authored 5 V switched source binding differs."; return false;}
+
+            bool FixedBranch(string stem, float ohms, out SparkResistor resistor)
+            {
+                resistor = null;
+                if (!bindings.TryGetTerminal(stem + "_Input", out var a) ||
+                    !bindings.TryGetTerminal(stem + "_Output", out var b) ||
+                    !a || !b || a == b || a.Owner is not SparkResistor r || b.Owner != r ||
+                    !Mathf.Approximately(r.ResistanceOhms, ohms) || r.IsBurned || r.MaximumPowerWatts < 25f / ohms ||
+                    !((a == r.TerminalA && b == r.TerminalB) || (a == r.TerminalB && b == r.TerminalA))) return false;
+                resistor = r; return true;
+            }
+            if (!FixedBranch("Resistor_330", 330f, out var r1) || !FixedBranch("Resistor_470", 470f, out var r3) || r1 == r3)
+            {error = "The two fixed 330/470 ohm native branch resistors do not agree."; return false;}
+            // Topology is explicit in the authored definition. Its total-current
+            // limits independently corroborate the 330/220/470 parallel network.
+            float r2Current = 5f/220f;
+            float total = 5f/330f + r2Current + 5f/470f;
+            bool Target(SparkLevelTarget t, SparkLevelTarget.TargetType type, string component, string a, string b)
+                => t != null && !t.Inverted && t.Type == type && t.TargetComponentId == component &&
+                    t.RequiredPositiveTerminalId == a && t.RequiredNegativeTerminalId == b;
+            int conductor = definition.Targets.Count(t => t!=null && !t.Inverted &&
+                t.Type==SparkLevelTarget.TargetType.ComponentConducting &&
+                bindings.TryGetComponent(t.TargetComponentId,out var device) && device==r1 &&
+                t.RequiredPositiveTerminalId=="Resistor_330_Input" && t.RequiredNegativeTerminalId=="Resistor_330_Output");
+            int r2I = definition.Targets.Count(t=>Target(t,SparkLevelTarget.TargetType.CurrentRange,"R2_Component","R2_Input","R2_Output") &&
+                t.UseMaximumCurrent && t.MinimumCurrent<=r2Current && r2Current<=t.MaximumCurrent);
+            int r2V = definition.Targets.Count(t=>Target(t,SparkLevelTarget.TargetType.VoltageRange,"R2_Component","R2_Input","R2_Output") &&
+                t.UseMaximumVoltage && t.MinimumVoltage<=5f && 5f<=t.MaximumVoltage);
+            int sourceI = definition.Targets.Count(t=>Target(t,SparkLevelTarget.TargetType.CurrentRange,source.SourceName,
+                source.PositiveTerminalId,source.NegativeTerminalId) && t.UseMaximumCurrent && t.MinimumCurrent<=total && total<=t.MaximumCurrent);
+            if (conductor!=1 || r2I!=1 || r2V!=1 || sourceI!=1 || supply.CurrentLimit<total)
+            {error="Native target ranges do not corroborate the authored parallel distribution network.";return false;}
+
+            // Preserve the existing authored checklist; its parallel branches are
+            // produced by the same loop, never inferred from spatial appearance.
+            var points = new List<(string from,string to)>{(source.PositiveTerminalId,"SwitchInput")};
+            foreach(string branch in new[]{"Resistor_330","R2","Resistor_470"}) points.Add(("SwitchOutput",branch+"_Input"));
+            foreach(string branch in new[]{"Resistor_330","R2","Resistor_470"}) points.Add((branch+"_Output",source.NegativeTerminalId));
+            if (!bindings.TryGetTerminal("LCD_Terminal_A",out var ma) || !bindings.TryGetTerminal("LCD_Terminal_B",out var mb) ||
+                !ma || !mb || ma.Owner is not SparkLCDMeter meter || mb.Owner!=meter || ma!=meter.TerminalA || mb!=meter.TerminalB ||
+                meter.IsInlineCurrentMode || meter.MeterResistanceOhms<1000f)
+            {error="The authored distribution meter is not a safe high-impedance native device.";return false;}
+            // With the exact original checklist available retain its two meter
+            // connections. The source-only fallback does not invent meter leads:
+            // the source prefab already has two native physical cables, whose
+            // actual live contact state is checked by the runtime harness audit.
+            if(hasGuide)
+            {
+                points.Add(("LCD_Terminal_A","R2_Input"));
+                points.Add(("LCD_Terminal_B",source.NegativeTerminalId));
+            }
+            else if(layout.GetComponentsInChildren<SparkSingleWire>(true).Length!=2)
+            {error="The authored distribution harness inventory differs; meter topology requires review.";return false;}
             foreach (var pair in points)
                 if (!bindings.IsTerminalIdDeclared(pair.from) || !bindings.IsTerminalIdDeclared(pair.to))
-                { error = $"The distribution guide's endpoints are incomplete for {pair.from} → {pair.to}."; return false; }
+                { error = $"The distribution endpoints are incomplete for {pair.from} → {pair.to}."; return false; }
             steps = points.Select(pair => new SparkNativeWiringPlan.WireStep { fromId = pair.from, toId = pair.to }).ToArray();
             error = null;
             return true;
@@ -873,6 +932,54 @@ namespace ProjectSpark.SparkV5.Pro.Editor
                 return true;
             if (number is 26 or 27)
                 return TryReadAuthoredDiodeTable(definition, layout, out steps, out evidence, out error);
+
+            // These two controllers express their topology inline in CheckWiring,
+            // rather than in a GetAuthoredWireNets method or static pin table.
+            if (number == 37)
+            {
+                var fixtures = layout.GetComponentsInChildren<SparkLevel37KelvinTest>(true);
+                if (fixtures.Length != 1) { error = "Expected one native Kelvin fixture."; return false; }
+                var d = fixtures[0];
+                if (d.layout != layout || !d.source || !d.limiter || !d.leadPositive || !d.connector ||
+                    !d.leadReturn || !d.senseMeter) { error = "Kelvin fixture has missing serialized parts."; return false; }
+                evidence = AssetDatabase.GetAssetPath(MonoScript.FromMonoBehaviour(d)) + "#CheckWiring";
+                var pairs = new (SparkTerminal, SparkTerminal)[] {
+                    (d.source.PositiveTerminal,d.limiter.TerminalA),
+                    (d.limiter.TerminalB,d.leadPositive.TerminalA),
+                    (d.leadPositive.TerminalB,d.connector.TerminalA),
+                    (d.connector.TerminalB,d.leadReturn.TerminalA),
+                    (d.leadReturn.TerminalB,d.source.NegativeTerminal),
+                    (d.senseMeter.TerminalA,d.connector.TerminalA),
+                    (d.senseMeter.TerminalB,d.connector.TerminalB)
+                };
+                return TryMapRecipe(layout, ids, ambiguous, pairs, out steps, out error);
+            }
+            if (number == 42)
+            {
+                var fixtures = layout.GetComponentsInChildren<SparkLevel42SarAdc>(true);
+                if (fixtures.Length != 1) { error = "Expected one native SAR ADC fixture."; return false; }
+                var d = fixtures[0];
+                if (d.layout != layout || !d.source || !d.sensor || !d.link21 || !d.link10 || !d.termination ||
+                    !d.terminationContact || !d.comparatorPlus || !d.comparatorMinus ||
+                    d.bitOutputs == null || d.bitOutputs.Length != 3 || d.bitOutputs.Any(x => !x) ||
+                    d.bitResistors == null || d.bitResistors.Length != 3 || d.bitResistors.Any(x => !x))
+                { error = "SAR ADC fixture has missing serialized parts."; return false; }
+                evidence = AssetDatabase.GetAssetPath(MonoScript.FromMonoBehaviour(d)) + "#CheckWiring";
+                var pairs = new (SparkTerminal, SparkTerminal)[] {
+                    (d.bitOutputs[2],d.bitResistors[2].TerminalA),
+                    (d.bitOutputs[1],d.bitResistors[1].TerminalA),
+                    (d.bitOutputs[0],d.bitResistors[0].TerminalA),
+                    (d.bitResistors[2].TerminalB,d.link21.TerminalA),
+                    (d.link21.TerminalB,d.bitResistors[1].TerminalB),
+                    (d.link21.TerminalB,d.link10.TerminalA),
+                    (d.link10.TerminalB,d.bitResistors[0].TerminalB),
+                    (d.link10.TerminalB,d.termination.TerminalA),
+                    (d.terminationContact.OutputTerminal,d.source.NegativeTerminal),
+                    (d.sensor.PositiveTerminal,d.comparatorPlus),
+                    (d.bitResistors[2].TerminalB,d.comparatorMinus)
+                };
+                return TryMapRecipe(layout, ids, ambiguous, pairs, out steps, out error);
+            }
 
             foreach (var mission in layout.GetComponentsInChildren<MonoBehaviour>(true))
             {

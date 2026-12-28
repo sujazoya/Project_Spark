@@ -49,6 +49,8 @@ namespace ProjectSpark.SparkV5.Pro
             }
         }
         private Workshop activeWorkshop,pendingWorkshop;
+        private bool workshopCommissioning;
+        private Func<bool> workshopIsolate;
         private int pendingWorkshopAction,pendingWorkshopMask;
         private static Workshop FindWorkshop(SparkLevelLayout layout)
         {
@@ -114,7 +116,7 @@ namespace ProjectSpark.SparkV5.Pro
         {
             var w=FindWorkshop(level.Layout);if(w==null)return null;
             w.Next(out string label);
-            return "Native workshop assembly: "+label+". Powered diagnosis and service tickets remain native player tasks.";
+            return "Native workshop assembly: "+label+". Auto mode uses native powered diagnostic procedures only from a clean isolated assembly.";
         }
         private string SuggestWorkshop(SparkAILevelContext level)
         {
@@ -139,12 +141,12 @@ namespace ProjectSpark.SparkV5.Pro
             if(w==null||!w.owner||!w.owner.isActiveAndEnabled||!w.isolated()||SignalWireBuilder.AnyWireDrawing||mode==OperatingMode.Manual||
                 (performer&&performer.IsPerforming)||(existingRecorder&&(existingRecorder.IsRecording||existingRecorder.IsExecuting)))
                 return Message("Native isolated workshop is unavailable. Manual play remains available.");
-            if(w.Next(out string label)<0)return Message(label);
+            if(w.Next(out string label)<0&&(single||mode!=OperatingMode.Auto||!CanCommissionWorkshop(w)))return Message(label);
             ClearPending();activeWorkshop=w;activeRoot=level.Layout.transform;activeCircuit=manager.CircuitSystem;activePlan=null;
             cancelRequested=pauseRequested=false;completedSteps=totalSteps=0;currentAction=label;
             WiringOperationRevision++;SetPhase(ExecutionPhase.Running);
             activeRoutine=StartCoroutine(GuardV12Routine(RunWorkshop(w,manager,single)));
-            return Message("Native workshop assembly started. No automatic power, diagnosis or victory.");
+            return Message("Native workshop sequence started. Auto commissioning requires official native readback.");
         }
         private IEnumerator RunWorkshop(Workshop w,LevelGamePlayManager manager,bool single)
         {
@@ -174,7 +176,12 @@ namespace ProjectSpark.SparkV5.Pro
                 if(cancelRequested){FinishCancelled();yield break;}
                 if(!ContextMatches(out string reason,false)){FinishFailure(reason);yield break;}
                 if(w.installed()==31&&manager.HasCurrentElectricalEvaluation&&manager.SatisfiedTargetCount>=1)
-                {FinishNativeHandoff("Native workshop assembly verified. Continue rail/POST/service diagnosis through the original controls.");yield break;}
+                {
+                    if(mode==OperatingMode.Auto&&!single&&CanCommissionWorkshop(w))
+                        yield return RunWorkshopCommission(w,manager);
+                    else FinishNativeHandoff("Native workshop assembly verified. Continue through the original controls.");
+                    yield break;
+                }
                 yield return null;
             }
             FinishFailure("Workshop assembly did not produce fresh official objective readback.");

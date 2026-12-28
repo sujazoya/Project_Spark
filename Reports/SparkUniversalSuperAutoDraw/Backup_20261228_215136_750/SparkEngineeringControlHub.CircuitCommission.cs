@@ -1,0 +1,632 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using ProjectSpark.AI.Tutorial;
+using ProjectSpark.Circuit;
+using ProjectSpark.Electrical;
+using ProjectSpark.Gameplay;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace ProjectSpark.SparkV5.Pro
+{
+    // One executor, native level-specific control vocabulary. No synthetic objectives,
+    // hidden stage writes, solver alterations, or additional runtime manager.
+    public sealed partial class SparkEngineeringControlHub
+    {
+        private sealed class CircuitProcedure
+        {
+            internal readonly MonoBehaviour owner;
+            internal readonly SparkPowerSupply supply;
+            internal readonly int targets;
+            internal readonly LevelGamePlayManager manager;
+            internal readonly List<(string label, Action action, Func<bool> ready, Func<bool> proof)> steps=new();
+            internal Action release;
+            internal SparkPowerSupply[] auxiliary=Array.Empty<SparkPowerSupply>();
+            internal CircuitProcedure(MonoBehaviour owner,SparkPowerSupply supply,int targets,LevelGamePlayManager manager)
+            {this.owner=owner;this.supply=supply;this.targets=targets;this.manager=manager;}
+            internal bool GateProof(int count)=>manager.SatisfiedTargetCount>=count&&
+                (count==targets?manager.IsCompleted&&manager.SatisfiedTargetCount==targets:manager.HasCurrentElectricalEvaluation);
+            internal void Wait(string label,Func<bool> proof)=>steps.Add((label,null,()=>true,proof));
+            internal void Gate(int count)=>Wait("Native objective "+count,()=>GateProof(count));
+            internal void Act(string label,Action action,Func<bool> ready,Func<bool> proof=null)
+                =>steps.Add((label,action,ready,proof??(()=>true)));
+            internal void Button(string label,Button button,Action action,Func<bool> proof=null)
+                =>Act(label,action,()=>button&&button.interactable,proof);
+            internal void ButtonGate(string label,Button button,Action action,int count)
+                =>Button(label,button,action,()=>GateProof(count));
+        }
+        private Action circuitCommissionRelease;
+        private Action circuitCommissionIsolation;
+        private bool circuitCommissioning;
+        private static bool CircuitCommissionMission(int n)=>n is 30 or 31 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 40 or 41 or 49 or 50 or 51 or 59 or 60;
+        private static T NativeMission<T>(SparkLevelLayout root) where T:MonoBehaviour
+        {
+            var all=root.GetComponentsInChildren<T>(true);
+            return all.Length==1&&all[0].isActiveAndEnabled?all[0]:null;
+        }
+        // Industrial benches contain serialized zero-volt signal sources in
+        // addition to the actual 5 V control rail. Never energize these here.
+        private static bool CircuitSupplyIdentity(SparkLevelLayout root,SparkPowerSupply main,int level)
+        {
+            var supplies=root.GetComponentsInChildren<SparkPowerSupply>(true).Where(x=>x&&x.isActiveAndEnabled).ToArray();
+            int expected=level switch {49=>6,50=>11,51=>6,_=>1};
+            return supplies.Length==expected&&supplies.Contains(main)&&supplies.All(x=>x==main||
+                (!x.IsOutputActive&&Mathf.Approximately(x.OutputVoltage,0f)));
+        }
+        private bool TryBindCircuitCommission(SparkNativeWiringPlan plan,out CircuitProcedure q,out string reason)
+        {
+            q=null;reason="Native commissioning requires exact isolated mission, wiring and source identity.";
+            if(mode!=OperatingMode.Auto||!NativeDraft(plan)||!CircuitCommissionMission(plan.LevelNumber)||
+                !GetContext(out var m,out var level,out _)||!ContextMatches(out _)||!BoardToolsIdle()||
+                level.Definition.SourceCount!=1||m.IsCompleted||m.IsFailed)return false;
+            var binding=level.Layout.SceneBindings;
+            var declared=level.Definition.PowerSources[0];
+            if(!binding.TryGetComponent(declared.SourceName,out var cmp)||cmp is not SparkPowerSupply source||
+                !source.isActiveAndEnabled||!source.ElectricalEnabled||source.IsOutputActive||
+                !Mathf.Approximately(declared.NominalVoltage,plan.LevelNumber==40?12f:5f)||
+                !Mathf.Approximately(source.OutputVoltage,declared.NominalVoltage)||
+                !CircuitSupplyIdentity(level.Layout,source,plan.LevelNumber)||
+                binding.ResolveLiveTerminal(level.Layout,declared.PositiveTerminalId,out var plus)!=SparkLevelSceneBindings.TerminalResolution.Resolved||
+                binding.ResolveLiveTerminal(level.Layout,declared.NegativeTerminalId,out var minus)!=SparkLevelSceneBindings.TerminalResolution.Resolved||
+                plus!=source.PositiveTerminal||minus!=source.NegativeTerminal)return false;
+            // ContextMatches verifies admission and rejects unrelated wires. Additionally
+            // require every contract pair to exist, not merely to be connectable.
+            foreach(var w in plan.Wires)
+                if(!ValidPair(level,w,out var a,out var b,out _)||
+                    (!nativeHarnessPairs.Contains(TerminalPair(a,b))&&!ExactNativeWire(a,b)))return false;
+            q=BuildCircuitProcedure(plan.LevelNumber,level.Layout,source,m);
+            if(q==null||q.targets!=m.ActiveTargetCount||q.targets!=level.Definition.TargetCount)
+            {q=null;reason="Native controller or authored objective count does not match the reviewed procedure.";return false;}
+            if(plan.LevelNumber is 49 or 50 or 51)
+                q.auxiliary=level.Layout.GetComponentsInChildren<SparkPowerSupply>(true)
+                    .Where(x=>x&&x.isActiveAndEnabled&&x!=source).ToArray();
+            reason=null;return true;
+        }
+        private IEnumerator RunCircuitCommission(SparkNativeWiringPlan plan,CircuitProcedure q,int initialGate=0)
+        {
+            var m=q.manager;var supply=q.supply;var topology=activeCircuit.TopologyVersion;
+            bool Valid(bool powered)=>!cancelRequested&&!pauseRequested&&mode==OperatingMode.Auto&&q.owner&&q.owner.isActiveAndEnabled&&
+                m&&supply&&supply.IsOutputActive==powered&&activeCircuit&&activeCircuit.TopologyVersion==topology&&
+                BoardToolsIdle()&&ContextMatches(out _,!powered)&&
+                q.auxiliary.All(x=>x&&x.isActiveAndEnabled&&!x.IsOutputActive&&Mathf.Approximately(x.OutputVoltage,0f))&&!m.IsFailed&&!supply.IsOverloaded&&
+                !m.SourceShorted&&!m.TargetShorted&&!m.Overloaded;
+            currentAction="Verify isolated native mission";totalSteps++;
+            float next=0;double until=Time.realtimeSinceStartupAsDouble+10d;
+            while(!NativeGateVerified(()=>m.HasCurrentElectricalEvaluation,ref next))
+            {
+                if(!Valid(false)||Time.realtimeSinceStartupAsDouble>=until){FinishFailure("Isolated native evaluation not ready.");yield break;}
+                yield return null;
+            }
+            // Kelvin's native gate is retained while isolated, but its evaluator
+            // requires 4.8–5.2 V and therefore cannot count the gate with output OFF.
+            bool cleanStart=initialGate==0?m.SatisfiedTargetCount==0:
+                initialGate==1&&q.owner is SparkLevel37KelvinTest kelvin&&
+                kelvin.layout.SceneBindings.TryGetComponent(SparkLevel37KelvinTest.Gates[0],out var forceGate)&&forceGate==supply&&
+                (!kelvin.layout.SceneBindings.TryGetComponent(SparkLevel37KelvinTest.Gates[1],out var senseGate)||!senseGate);
+            if(!Valid(false)||!cleanStart||!TryBindCircuitCommission(plan,out var checkedQ,out _)||
+                checkedQ.owner!=q.owner||checkedQ.supply!=supply)
+            {FinishFailure("Native mission is not in its clean starting state.");yield break;}
+            completedSteps++;
+            nativeCommissionSupply=supply;
+            circuitCommissionRelease=q.release;
+            circuitCommissioning=true;
+            SetPhase(ExecutionPhase.Running);
+            var power=SetNativeCommissionOutput(supply,true);
+            if(!power.Succeeded||!supply.IsOutputActive){FinishFailure("Native mission supply refused power: "+power.Message);yield break;}
+            foreach(var step in q.steps)
+            {
+                currentAction=step.label;totalSteps++;
+                until=Time.realtimeSinceStartupAsDouble+90d;
+                while(true)
+                {
+                    if(!Valid(true)){FinishFailure("Native mission interrupted or safety gate rejected "+step.label);yield break;}
+                    if(step.ready()&&m.ElectricalSolver&&!m.ElectricalSolver.IsDirty&&!m.ElectricalSolver.IsSolving)break;
+                    if(Time.realtimeSinceStartupAsDouble>=until){FinishFailure("Native control not ready: "+step.label);yield break;}
+                    yield return null;
+                }
+                step.action?.Invoke();
+                next=0;until=Time.realtimeSinceStartupAsDouble+90d;
+                while(true)
+                {
+                    yield return null;
+                    if(!Valid(true)){FinishFailure("Native mission interrupted or unsafe during "+step.label);yield break;}
+                    if(NativeGateVerified(step.proof,ref next))break;
+                    if(Time.realtimeSinceStartupAsDouble>=until){FinishFailure("No native evidence for "+step.label);yield break;}
+                }
+                completedSteps++;Note("Native circuit verified: "+step.label,false);
+            }
+            if(m.IsCompleted&&m.SatisfiedTargetCount==m.ActiveTargetCount)
+                FinishSuccess("Native mission commissioning and all official electrical objectives verified.");
+            else FinishFailure("Native control sequence ended without official completion.");
+        }
+        private IEnumerator RunSourceKelvin(SparkNativeWiringPlan plan)
+        {
+            if(!GetContext(out var m,out var level,out _)||!ContextMatches(out _)||
+                plan.Wires.Count!=7||!BoardToolsIdle()||m.IsCompleted||m.IsFailed)
+            {FinishFailure("Kelvin source contract not ready.");yield break;}
+            var d=NativeMission<SparkLevel37KelvinTest>(level.Layout);
+            if(!d||d.layout!=level.Layout||!d.source||!d.limiter||!d.leadPositive||!d.connector||
+                !d.leadReturn||!d.senseMeter||level.Definition.SourceCount!=1||m.ActiveTargetCount!=6||
+                m.SatisfiedTargetCount!=0||!d.source.isActiveAndEnabled||!d.source.ElectricalEnabled||
+                d.source.IsOutputActive||!Mathf.Approximately(d.source.OutputVoltage,5f)||
+                level.Layout.GetComponentsInChildren<SparkPowerSupply>(true).Count(x=>x&&x.isActiveAndEnabled)!=1)
+            {FinishFailure("Kelvin fixture is not in its clean isolated starting state.");yield break;}
+            var source=level.Definition.PowerSources[0];
+            if(!level.Layout.SceneBindings.TryGetComponent(source.SourceName,out var bound)||bound!=d.source||
+                !Mathf.Approximately(source.NominalVoltage,5f))
+            {FinishFailure("Kelvin source binding not verified.");yield break;}
+            var pairs=new (SparkTerminal,SparkTerminal)[]{
+                (d.source.PositiveTerminal,d.limiter.TerminalA),
+                (d.limiter.TerminalB,d.leadPositive.TerminalA),
+                (d.leadPositive.TerminalB,d.connector.TerminalA),
+                (d.connector.TerminalB,d.leadReturn.TerminalA),
+                (d.leadReturn.TerminalB,d.source.NegativeTerminal),
+                (d.senseMeter.TerminalA,d.connector.TerminalA),
+                (d.senseMeter.TerminalB,d.connector.TerminalB)};
+            for(int i=0;i<7;i++)
+                if(!ValidPair(level,plan.Wires[i],out var a,out var b,out _)||
+                    TerminalPair(a,b)!=TerminalPair(pairs[i].Item1,pairs[i].Item2))
+                {FinishFailure("Kelvin staged FORCE/SENSE identities changed.");yield break;}
+            for(int i=0;i<5;i++)
+            {
+                yield return ExecuteReviewedWire(plan,i);
+                if(!IsExecuting)yield break;
+            }
+            float evaluationTick=0;
+            double evaluationDeadline=Time.realtimeSinceStartupAsDouble+10d;
+            while(!NativeGateVerified(()=>m.HasCurrentElectricalEvaluation,ref evaluationTick))
+            {
+                if(cancelRequested||pauseRequested||!ContextMatches(out _)||!BoardToolsIdle()||
+                    Time.realtimeSinceStartupAsDouble>=evaluationDeadline)
+                {FinishFailure("Fresh isolated Kelvin FORCE evaluation not ready.");yield break;}
+                yield return null;
+            }
+            if(cancelRequested||pauseRequested||!ContextMatches(out _)||!BoardToolsIdle()||
+                !m.HasCurrentElectricalEvaluation||m.SourceShorted||m.TargetShorted||m.Overloaded)
+            {FinishFailure("Kelvin FORCE circuit not safe to energize.");yield break;}
+            for(int i=0;i<5;i++)
+                if(!nativeHarnessPairs.Contains(TerminalPair(pairs[i].Item1,pairs[i].Item2))&&
+                    !ExactNativeWire(pairs[i].Item1,pairs[i].Item2))
+                {FinishFailure("Missing FORCE connection.");yield break;}
+            nativeCommissionSupply=d.source;circuitCommissioning=true;
+            var topology=activeCircuit.TopologyVersion;
+            var powered=SetNativeCommissionOutput(d.source,true);
+            if(!powered.Succeeded||!d.source.IsOutputActive){FinishFailure("Kelvin FORCE power rejected.");yield break;}
+            bool Valid()=>!cancelRequested&&!pauseRequested&&mode==OperatingMode.Auto&&d&&d.isActiveAndEnabled&&
+                d.source&&d.source.IsOutputActive&&activeCircuit&&activeCircuit.TopologyVersion==topology&&
+                BoardToolsIdle()&&ContextMatches(out _,false)&&!m.IsFailed&&!d.source.IsOverloaded&&
+                !m.SourceShorted&&!m.TargetShorted&&!m.Overloaded;
+            currentAction="Measure native FORCE loop before SENSE wiring";totalSteps++;
+            var until=Time.realtimeSinceStartupAsDouble+30d;
+            while(Valid()&&(!d.readLoop||!d.readLoop.interactable)&&Time.realtimeSinceStartupAsDouble<until)yield return null;
+            if(!Valid()||!d.readLoop||!d.readLoop.interactable){FinishFailure("FORCE loop read not available.");yield break;}
+            d.ReadLoop();
+            float next=0;until=Time.realtimeSinceStartupAsDouble+30d;
+            while(Valid()&&!NativeGateVerified(()=>m.HasCurrentElectricalEvaluation&&m.SatisfiedTargetCount==1,ref next)&&Time.realtimeSinceStartupAsDouble<until)yield return null;
+            if(!Valid()||!m.HasCurrentElectricalEvaluation||m.SatisfiedTargetCount!=1)
+            {FinishFailure("Native FORCE objective not verified.");yield break;}
+            completedSteps++;
+            var isolated=SetNativeCommissionOutput(d.source,false);
+            if(!isolated.Succeeded||d.source.IsOutputActive||!ContextMatches(out _))
+            {FinishFailure("Kelvin isolation before SENSE failed.");yield break;}
+            circuitCommissioning=false;
+            for(int i=5;i<7;i++)
+            {
+                yield return ExecuteReviewedWire(plan,i);
+                if(!IsExecuting)yield break;
+            }
+            if(!TryBindCircuitCommission(plan,out var q,out string reason))
+            {FinishFailure("Kelvin SENSE commissioning unavailable: "+reason);yield break;}
+            yield return RunCircuitCommission(plan,q,1);
+        }
+        private IEnumerator RunSourceRegistration(SparkNativeWiringPlan plan)
+        {
+            if(!GetContext(out var m,out var level,out _)||!ContextMatches(out _)||!BoardToolsIdle()||
+                m.IsCompleted||m.IsFailed)
+            {FinishFailure("Native registration context is unavailable.");yield break;}
+            var d=NativeMission<SparkLevel48Registration>(level.Layout);
+            if(!d||d.layout!=level.Layout||!d.source||!d.CanBeginConstruction||
+                d.ConstructionWireCount!=plan.Wires.Count||level.Definition.SourceCount!=1||
+                m.ActiveTargetCount!=SparkLevel48Registration.Gates.Length)
+            {FinishFailure("Native registration fixture or initial state does not match.");yield break;}
+            var declared=level.Definition.PowerSources[0];
+            var binding=level.Layout.SceneBindings;
+            var supplies=level.Layout.GetComponentsInChildren<SparkPowerSupply>(true);
+            if(!binding.TryGetComponent(declared.SourceName,out var source)||source!=d.source||
+                !Mathf.Approximately(declared.NominalVoltage,5f)||!Mathf.Approximately(d.source.OutputVoltage,5f)||
+                supplies.Length!=6||supplies.Any(x=>!x||x!=d.source&&!Mathf.Approximately(x.OutputVoltage,0f)))
+            {FinishFailure("Registration control and signal source identities differ.");yield break;}
+            for(int i=0;i<plan.Wires.Count;i++)
+                if(!ValidPair(level,plan.Wires[i],out var a,out var b,out _)||
+                    (!d.MatchesConstructionWire(i,a,b)&&!d.MatchesConstructionWire(i,b,a)))
+                {FinishFailure("Registration wire identity differs from native controller.");yield break;}
+            circuitCommissionIsolation=()=>{
+                if(!d) return;
+                d.IsolateInterruptedConstruction();
+                if(supplies.Any(x=>x&&x.IsOutputActive))
+                    throw new InvalidOperationException("Registration native bench isolation failed.");
+            };
+            if(!d.TryObserveConstructionControl(SparkLevel48Registration.ConstructionControl.Isolate,out var available,out var confirmed,out var reason)||
+                (!confirmed&&(!available||!d.TryApplyConstructionControl(SparkLevel48Registration.ConstructionControl.Isolate,out reason)))||
+                !ContextMatches(out _))
+            {FinishFailure("Registration native isolation refused: "+reason);yield break;}
+            for(int i=0;i<plan.Wires.Count;i++)
+            {
+                yield return ExecuteReviewedWire(plan,i);
+                if(!IsExecuting)yield break;
+            }
+            if(!ContextMatches(out _)||!BoardToolsIdle()){FinishFailure("Registration wiring context changed.");yield break;}
+            var topology=activeCircuit.TopologyVersion;
+            circuitCommissioning=true;
+            var controls=SparkLevel48Registration.ConstructionProcedure.Skip(1).ToArray();
+            if(controls.Length!=12){FinishFailure("Native registration procedure count changed.");yield break;}
+            int GateFor(SparkLevel48Registration.ConstructionControl control)=>control switch
+            {
+                SparkLevel48Registration.ConstructionControl.Energize=>1,
+                SparkLevel48Registration.ConstructionControl.Calibrate=>2,
+                SparkLevel48Registration.ConstructionControl.Start30=>3,
+                SparkLevel48Registration.ConstructionControl.Select60=>4,
+                SparkLevel48Registration.ConstructionControl.TestGlare=>5,
+                SparkLevel48Registration.ConstructionControl.ResumeWeb or SparkLevel48Registration.ConstructionControl.StopVerifiedWeb=>6,
+                _=>0
+            };
+            for(int i=0;i<controls.Length;i++)
+            {
+                var control=controls[i];int gate=GateFor(control);currentAction="Native registration: "+control;totalSteps++;
+                bool applied=false,verified=false;float next=0;
+                double until=Time.realtimeSinceStartupAsDouble+90;
+                while(Time.realtimeSinceStartupAsDouble<until)
+                {
+                    if(cancelRequested||pauseRequested||mode!=OperatingMode.Auto||!d||!d.isActiveAndEnabled||
+                        !activeCircuit||activeCircuit.TopologyVersion!=topology||!BoardToolsIdle()||
+                        !ContextMatches(out _,false)||m.IsFailed||d.source.IsOverloaded)
+                    {FinishFailure("Registration ownership or safety changed: "+control);yield break;}
+                    if(!d.TryObserveConstructionControl(control,out available,out confirmed,out reason))
+                    {FinishFailure("Registration "+control+": "+reason);yield break;}
+                    if(confirmed&&control==SparkLevel48Registration.ConstructionControl.StopVerifiedWeb)
+                    {
+                        // Native evaluator can stop queueing after victory; re-evaluate the real stopped machine.
+                        m.EvaluateNow();
+                        if(!ContextMatches(out _,false)){FinishFailure("Registration changed after stop.");yield break;}
+                    }
+                    if(confirmed&&(gate==0||NativeGateVerified(()=>m.SatisfiedTargetCount>=gate&&
+                        (gate==6?m.IsCompleted:m.HasCurrentElectricalEvaluation),ref next)))
+                    {verified=true;break;}
+                    if(!applied&&available&&(control!=SparkLevel48Registration.ConstructionControl.Energize||
+                        m.HasCurrentElectricalEvaluation&&!m.SourceShorted&&!m.TargetShorted&&!m.Overloaded))
+                    {
+                        if(!d.TryApplyConstructionControl(control,out reason))
+                        {FinishFailure("Registration native control rejected: "+reason);yield break;}
+                        applied=true;
+                    }
+                    if(control==SparkLevel48Registration.ConstructionControl.Energize&&!applied)
+                        NativeGateVerified(()=>m.HasCurrentElectricalEvaluation,ref next);
+                    yield return null;
+                }
+                if(!verified){FinishFailure("Registration native readback timeout: "+control);yield break;}
+                completedSteps++;Note("Native registration verified: "+control,false);
+            }
+            if(m.IsCompleted&&m.SatisfiedTargetCount==m.ActiveTargetCount)
+                FinishSuccess("Native registration sequence, safe stop and all official objectives verified.");
+            else FinishFailure("Registration ended without official completion.");
+        }
+        private void ReleaseCircuitCommission(bool isolate)
+        {
+            var release=circuitCommissionRelease;var isolation=circuitCommissionIsolation;
+            circuitCommissionRelease=null;circuitCommissionIsolation=null;circuitCommissioning=false;
+            try { if(isolate)isolation?.Invoke(); }
+            finally { release?.Invoke(); }
+        }
+
+        private static CircuitProcedure BuildCircuitProcedure(int n,SparkLevelLayout root,SparkPowerSupply supply,LevelGamePlayManager m)
+        {
+            CircuitProcedure Q(MonoBehaviour d,int count)=>new CircuitProcedure(d,supply,count,m);
+            switch(n)
+            {
+                case 30:
+                {
+                    var d=NativeMission<SparkLevel30Lift>(root);if(!d)return null;
+                    var q=Q(d,SparkLevel30Lift.Gates.Length);
+                    q.Act("Test lower travel interlock",d.SelectDown,()=>d.Stage==0&&d.Status=="Select DOWN at the bottom to test the lower limit.",()=>q.GateProof(1));
+                    q.Act("Raise to upper stop and witness lamp",d.SelectUp,()=>d.Stage==1,()=>q.GateProof(3));
+                    q.Act("Descend to lower stop",d.SelectDown,()=>d.Stage==3,()=>q.GateProof(5));
+                    return q;
+                }
+                case 31:
+                {
+                    var d=NativeMission<SparkLevel31SealIn>(root);
+                    if(!d||d.layout!=root||d.source!=supply||!d.main||!d.start||!d.stop||!d.relay||!d.motor)return null;
+                    var q=Q(d,SparkLevel31SealIn.Gates.Length);
+                    q.release=()=>{if(d){d.SetStartPressed(false);d.SetStopPressed(false);}};
+                    q.Act("Enable MAIN with controls released",d.ToggleMain,()=>d.Stage==0&&d.main.IsOpen&&d.Status=="Turn MAIN on. The conveyor should remain stopped.",()=>q.GateProof(1));
+                    void Start(int s,int nextGate)
+                    {
+                        q.Act("Press START",()=>d.SetStartPressed(true),()=>d.Stage==s&&d.main.IsClosed&&d.start.IsOpen&&d.stop.IsClosed,
+                            ()=>d.start.IsClosed&&d.relay.IsEnergized&&d.motor.IsRunning);
+                        q.Act("Release START and witness seal-in",()=>d.SetStartPressed(false),()=>d.start.IsClosed,
+                            ()=>d.start.IsOpen&&d.relay.IsEnergized&&d.motor.IsRunning);
+                        if(nextGate>0)q.Gate(nextGate);
+                    }
+                    Start(1,2);
+                    q.Act("Press STOP",()=>d.SetStopPressed(true),()=>d.Stage==2&&d.stop.IsClosed,()=>d.stop.IsOpen&&!d.relay.IsEnergized&&!d.motor.IsRunning);
+                    q.Act("Release STOP",()=>d.SetStopPressed(false),()=>d.stop.IsOpen,()=>q.GateProof(3));
+                    Start(3,0);
+                    q.Act("Interrupt MAIN after seal-in",d.ToggleMain,()=>d.Stage==3&&d.main.IsClosed&&d.Status!=null&&d.Status.StartsWith("Turn MAIN off.",StringComparison.Ordinal),()=>q.GateProof(4));
+                    q.Act("Restore MAIN without automatic restart",d.ToggleMain,()=>d.Stage==4&&d.main.IsOpen,()=>q.GateProof(5));
+                    Start(5,6);
+                    return q;
+                }
+                case 32:
+                {
+                    var d=NativeMission<SparkLevel32OpticalSorter>(root);
+                    if(!d||d.layout!=root||d.source!=supply||!d.main||!d.statusText)return null;
+                    var q=Q(d,SparkLevel32OpticalSorter.Gates.Length);
+                    q.Act("Enable sorter MAIN",d.ToggleMain,()=>d.main.IsOpen&&d.statusText.text=="Wiring verified. Turn MAIN on.",()=>q.GateProof(1));
+                    q.Button("Calibrate dark reference",d.darkReference,d.UseDarkReference,()=>d.statusText.text.Contains("DARK OK"));
+                    q.ButtonGate("Calibrate bright reference",d.brightReference,d.UseBrightReference,2);
+                    foreach(int gate in new[]{3,4,5,6})q.ButtonGate("Run native sorting trial "+(gate-2),d.runTrial,d.RunTrial,gate);
+                    return q;
+                }
+                case 33:
+                {
+                    var d=NativeMission<SparkLevel33JamGuard>(root);if(!d||d.layout!=root||d.source!=supply)return null;
+                    var q=Q(d,SparkLevel33JamGuard.Gates.Length);
+                    q.ButtonGate("Start clear conveyor",d.startButton,d.StartTest,1);
+                    q.ButtonGate("Brief obstruction",d.briefButton,d.BriefBlock,2);
+                    q.ButtonGate("Sustained jam trip",d.jamButton,d.ToggleJam,3);
+                    q.ButtonGate("Prove reset denied while blocked",d.resetButton,d.ResetTrip,4);
+                    q.ButtonGate("Clear jam without automatic restart",d.jamButton,d.ToggleJam,5);
+                    q.ButtonGate("Deliberate reset and restart",d.resetButton,d.ResetTrip,6);
+                    return q;
+                }
+                case 34:
+                {
+                    var d=NativeMission<SparkLevel34PriorityPower>(root);if(!d||d.layout!=root||d.source!=supply)return null;
+                    var q=Q(d,SparkLevel34PriorityPower.Gates.Length);
+                    q.Gate(1);q.ButtonGate("Connect auxiliary load",d.auxButton,d.ConnectAux,2);
+                    q.ButtonGate("Apply demand; observe sag and autonomous shedding",d.demandButton,d.ToggleDemand,4);
+                    q.ButtonGate("Remove demand; observe recovery without reconnect",d.demandButton,d.ToggleDemand,5);
+                    q.ButtonGate("Restore auxiliary load explicitly",d.restoreButton,d.RestoreAux,6);
+                    return q;
+                }
+                case 35:
+                {
+                    var d=NativeMission<SparkLevel35BridgeBalance>(root);if(!d||d.layout!=root||d.source!=supply)return null;
+                    var q=Q(d,SparkLevel35BridgeBalance.Gates.Length);
+                    q.Gate(1);q.ButtonGate("Capture measured bridge baseline",d.capture,d.CaptureBaseline,2);
+                    void Case(string label,Button choice,Action diagnose,int gate)
+                    {
+                        q.Button("Load "+label,d.loadCase,d.LoadCase,()=>choice&&choice.interactable);
+                        q.ButtonGate("Diagnose "+label,choice,diagnose,gate);
+                    }
+                    Case("left midpoint fault",d.chooseLeft,d.DiagnoseLeft,3);
+                    Case("right midpoint fault",d.chooseRight,d.DiagnoseRight,4);
+                    Case("false balance",d.chooseBoth,d.DiagnoseBoth,5);
+                    q.Button("Fit left nominal resistor",d.fitLeft,d.FitLeftNominal,()=>d.fitLeft&&!d.fitLeft.interactable);
+                    q.Button("Fit right nominal resistor",d.fitRight,d.FitRightNominal,()=>d.fitRight&&!d.fitRight.interactable);
+                    q.ButtonGate("Verify measured bridge repair",d.verify,d.VerifyRepair,6);
+                    return q;
+                }
+                case 36:
+                {
+                    var d=NativeMission<SparkLevel36ThermalInterlock>(root);if(!d||d.layout!=root||d.source!=supply)return null;
+                    var q=Q(d,SparkLevel36ThermalInterlock.Gates.Length);
+                    q.Gate(1);q.ButtonGate("Heat sensor",d.hotButton,d.SelectHot,2);
+                    q.ButtonGate("Prove warm hysteresis",d.warmButton,d.SelectWarm,3);
+                    q.Button("Cool back below threshold",d.coolButton,d.SelectCool,()=>d.warmButton&&d.warmButton.interactable);
+                    q.ButtonGate("Prove warm state after cooling",d.warmButton,d.SelectWarm,4);
+                    q.Button("Return to cool before fault test",d.coolButton,d.SelectCool,()=>d.openButton&&d.openButton.interactable);
+                    q.ButtonGate("Inject native open-sensor fault",d.openButton,d.OpenSensor,5);
+                    q.Button("Restore open sensor",d.restoreButton,d.RestoreSensor,()=>d.resetButton&&d.resetButton.interactable);
+                    q.Button("Reset open fault explicitly",d.resetButton,d.ResetFault,()=>d.shortButton&&d.shortButton.interactable);
+                    q.Button("Inject native short-sensor fault",d.shortButton,d.ShortSensor,()=>d.restoreButton&&d.restoreButton.interactable);
+                    q.Button("Restore shorted sensor",d.restoreButton,d.RestoreSensor,()=>d.resetButton&&d.resetButton.interactable);
+                    q.ButtonGate("Reset and prove cold outputs",d.resetButton,d.ResetFault,6);
+                    return q;
+                }
+                case 37:
+                {
+                    var d=NativeMission<SparkLevel37KelvinTest>(root);if(!d||d.layout!=root||d.source!=supply)return null;
+                    var q=Q(d,SparkLevel37KelvinTest.Gates.Length);
+                    q.Gate(1);
+                    q.ButtonGate("Capture Kelvin baseline",d.readKelvin,d.ReadKelvin,2);
+                    q.Button("Load lead fault",d.loadCase,d.LoadCase,()=>d.diagnoseLead&&d.diagnoseLead.interactable);
+                    q.ButtonGate("Diagnose lead fault",d.diagnoseLead,d.DiagnoseLead,3);
+                    q.Button("Load connector fault",d.loadCase,d.LoadCase,()=>d.diagnoseConnector&&d.diagnoseConnector.interactable);
+                    q.ButtonGate("Diagnose connector fault",d.diagnoseConnector,d.DiagnoseConnector,4);
+                    q.ButtonGate("Fit native connector",d.fitConnector,d.FitConnector,5);
+                    q.ButtonGate("Restore native lead",d.replaceLead,d.ReplaceLead,6);
+                    return q;
+                }
+                case 38:
+                {
+                    var d=NativeMission<SparkLevel38OnePress>(root);if(!d||d.layout!=root||d.source!=supply)return null;
+                    var q=Q(d,SparkLevel38OnePress.Gates.Length);
+                    q.Gate(1);q.ButtonGate("Observe raw contact bounce",d.rawTestButton,d.RunRawTest,2);
+                    q.Button("Select filtered input",d.filteredModeButton,d.SelectFiltered,()=>d.glitchButton&&d.glitchButton.interactable);
+                    q.ButtonGate("Reject brief glitch",d.glitchButton,d.RunGlitch,3);
+                    q.ButtonGate("Count one press",d.pressButton,d.RunPress,4);
+                    q.ButtonGate("Release without extra count",d.releaseButton,d.RunRelease,5);
+                    q.ButtonGate("Run complete count cycle",d.cycleButton,d.RunCycle,6);
+                    return q;
+                }
+                case 40:
+                {
+                    var d=NativeMission<SparkLevel40TheLongRun>(root);if(!d||d.layout!=root||d.source!=supply)return null;
+                    var q=Q(d,SparkLevel40TheLongRun.Gates.Length);
+                    q.Gate(1);q.ButtonGate("Measure midscale",d.midscaleButton,d.SelectMidscale,2);
+                    q.ButtonGate("Fit long cable",d.cableButton,d.ToggleCable,3);
+                    q.ButtonGate("Prove fullscale headroom limitation",d.fullscaleButton,d.SelectFullscale,4);
+                    q.ButtonGate("Restore short cable",d.cableButton,d.ToggleCable,5);
+                    q.Button("Open line and observe zero current",d.lineButton,d.ToggleLine,()=>d.IsLineOpen&&d.lineButton.interactable);
+                    q.ButtonGate("Restore line and observe 20 mA",d.lineButton,d.ToggleLine,6);
+                    return q;
+                }
+                case 41:
+                {
+                    var d=NativeMission<SparkLevel41AnalogOutput>(root);
+                    if(!d||d.layout!=root||d.source!=supply||!d.meterText||d.bitButtons==null||d.bitButtons.Length!=3)return null;
+                    var q=Q(d,SparkLevel41AnalogOutput.Gates.Length);
+                    q.Gate(1);
+                    int previous=0;
+                    string Bits(int code)=>Convert.ToString(code,2).PadLeft(3,'0');
+                    bool Read(string field,int code)=>d.meterText&&d.meterText.text.Contains(field+" "+Bits(code));
+                    void Code(int code,Func<bool> proof)
+                    {
+                        Action[] toggle={d.ToggleBit0,d.ToggleBit1,d.ToggleBit2};
+                        for(int bit=0;bit<3;bit++)
+                            if(((previous^code)&(1<<bit))!=0)
+                            {
+                                int before=previous;int after=previous^(1<<bit);int index=bit;
+                                q.Act("Select DAC code "+Bits(after),toggle[index],()=>d.bitButtons[index]&&d.bitButtons[index].interactable&&Read("SELECTED",before),()=>Read("SELECTED",after));
+                                previous=after;
+                            }
+                        q.Act("Apply DAC code "+Bits(code),d.ApplyCode,()=>d.applyButton&&d.applyButton.interactable&&Read("SELECTED",code),()=>Read("APPLIED",code)&&proof());
+                    }
+                    Code(1,()=>q.GateProof(2));
+                    Code(2,()=>d.applyButton&&d.applyButton.interactable);
+                    Code(4,()=>q.GateProof(3));
+                    Code(5,()=>q.GateProof(4));
+                    Code(7,()=>d.linkButton&&d.linkButton.interactable);
+                    q.Button("Open native termination link",d.linkButton,d.ToggleTermination,()=>d.diagnoseOpenButton&&d.diagnoseOpenButton.interactable);
+                    q.ButtonGate("Diagnose measured open termination",d.diagnoseOpenButton,d.DiagnoseOpen,5);
+                    q.Button("Restore native termination",d.linkButton,d.ToggleTermination,()=>d.sweepButton&&d.sweepButton.interactable);
+                    q.ButtonGate("Sweep eight DAC steps",d.sweepButton,d.RunSweep,6);
+                    return q;
+                }
+                case 49:
+                {
+                    var d=NativeMission<SparkLevel49Shear>(root);if(!d||d.layout!=root||d.source!=supply||!d.statusText)return null;
+                    var q=Q(d,SparkLevel49Shear.Gates.Length);
+                    string Label(Button b)=>b&&b.GetComponentInChildren<Text>()?b.GetComponentInChildren<Text>().text:"";
+                    q.Gate(1);
+                    q.Button("Home carriage",d.homeButton,d.HomeCarriage,()=>d.calibrateButton&&d.calibrateButton.interactable);
+                    q.ButtonGate("Calibrate registration pitch",d.calibrateButton,d.Calibrate,2);
+                    q.Act("Start native AUTO at 30 RPM",d.StartWeb,()=>d.startButton&&d.startButton.interactable&&Label(d.manualButton)=="MODE: AUTO",()=>q.GateProof(3));
+                    q.ButtonGate("Change to 60 RPM",d.fastButton,d.Speed60,4);
+                    q.ButtonGate("Apply speed disturbance",d.loadButton,d.TestLoad,5);
+                    q.Act("Open guard during running cycle",d.ToggleGuard,()=>d.stopButton&&d.stopButton.interactable&&Label(d.guardButton)=="OPEN GUARD",
+                        ()=>d.statusText.text.StartsWith("SAFE STOP",StringComparison.Ordinal)&&Label(d.guardButton)=="CLOSE GUARD");
+                    q.Act("Restore guard",d.ToggleGuard,()=>Label(d.guardButton)=="CLOSE GUARD",()=>d.resetButton&&d.resetButton.interactable);
+                    q.Button("Reset native guard latch",d.resetButton,d.ResetFault,()=>d.homeButton&&d.homeButton.interactable);
+                    q.Button("Re-home carriage",d.homeButton,d.HomeCarriage,()=>d.startButton&&d.startButton.interactable);
+                    q.ButtonGate("Verify recovered cut",d.startButton,d.StartWeb,6);
+                    return q;
+                }
+                case 50:
+                {
+                    var d=NativeMission<SparkLevel50Factory>(root);if(!d||d.layout!=root||d.source!=supply||!d.statusText)return null;
+                    var q=Q(d,SparkLevel50Factory.Gates.Length);
+                    q.Gate(1);
+                    q.Button("Home factory line",d.homeButton,d.Home,()=>d.calibrateButton&&d.calibrateButton.interactable);
+                    q.ButtonGate("Calibrate mark pitch",d.calibrateButton,d.Calibrate,2);
+                    q.ButtonGate("Process three nominal products",d.startButton,d.StartLine,3);
+                    q.Button("Select 60 RPM",d.fastButton,d.Speed60,()=>d.mixedButton&&d.mixedButton.interactable);
+                    q.ButtonGate("Process mixed batch",d.mixedButton,d.Mixed,4);
+                    q.Button("Apply native speed test",d.loadButton,d.TestSpeed,()=>d.loadButton&&!d.loadButton.interactable);
+                    q.ButtonGate("Challenge false mark rejection",d.glareButton,d.TestGlare,5);
+                    q.Act("Trigger emergency stop",d.ToggleSafety,()=>d.stopButton&&d.stopButton.interactable,
+                        ()=>d.statusText.text.StartsWith("SAFE STOP",StringComparison.Ordinal));
+                    q.Act("Restore emergency input",d.ToggleSafety,()=>d.statusText.text.StartsWith("SAFE STOP",StringComparison.Ordinal),
+                        ()=>d.resetButton&&d.resetButton.interactable);
+                    q.Button("Reset native latch",d.resetButton,d.ResetFault,()=>d.homeButton&&d.homeButton.interactable);
+                    q.Button("Re-home factory",d.homeButton,d.Home,()=>d.calibrateButton&&d.calibrateButton.interactable);
+                    q.Button("Recalibrate pitch",d.calibrateButton,d.Calibrate,()=>d.startButton&&d.startButton.interactable);
+                    q.ButtonGate("Deliver four recovered good products",d.startButton,d.StartLine,6);
+                    return q;
+                }
+                case 51:
+                {
+                    var d=NativeMission<SparkLevel51Maintenance>(root);if(!d||d.layout!=root||d.source!=supply||!d.detailText)return null;
+                    var q=Q(d,SparkLevel51Maintenance.Gates.Length);
+                    string Label(Button b)=>b&&b.GetComponentInChildren<Text>()?b.GetComponentInChildren<Text>().text:"";
+                    q.Gate(1);
+                    q.Button("Start healthy rotor",d.startButton,d.StartMachine,()=>d.baselineButton&&d.baselineButton.interactable);
+                    q.ButtonGate("Record stable healthy baseline",d.baselineButton,d.Baseline,2);
+                    q.Button("Stop for imbalance test",d.stopButton,d.StopMachine,()=>d.imbalanceButton&&d.imbalanceButton.interactable);
+                    q.Button("Fit native eccentric test weight",d.imbalanceButton,d.Imbalance,()=>d.startButton&&d.startButton.interactable);
+                    q.Button("Collect imbalance signature",d.startButton,d.StartMachine,()=>d.analyzeButton&&d.analyzeButton.interactable&&d.detailText.text.Contains("ROTOR IMBALANCE"));
+                    q.Wait("Confirm selected diagnosis",()=>Label(d.answerButton)=="ROTOR IMBALANCE");
+                    q.ButtonGate("Confirm measured imbalance diagnosis",d.analyzeButton,d.Analyze,3);
+                    q.Button("Stop for bearing test",d.stopButton,d.StopMachine,()=>d.bearingButton&&d.bearingButton.interactable);
+                    q.Button("Fit worn test bearing",d.bearingButton,d.Bearing,()=>d.startButton&&d.startButton.interactable);
+                    q.Button("Select measured bearing diagnosis",d.answerButton,d.SelectDiagnosis,()=>Label(d.answerButton)=="BEARING WEAR");
+                    q.Button("Collect worn bearing signature",d.startButton,d.StartMachine,()=>d.analyzeButton&&d.analyzeButton.interactable&&d.detailText.text.Contains("BEARING WEAR"));
+                    q.ButtonGate("Confirm bearing diagnosis",d.analyzeButton,d.Analyze,4);
+                    q.Button("Stop for progressive wear test",d.stopButton,d.StopMachine,()=>d.wearButton&&d.wearButton.interactable);
+                    q.Button("Load progressive wear",d.wearButton,d.Progressive,()=>d.startButton&&d.startButton.interactable);
+                    q.Button("Run until predictive warning",d.startButton,d.StartMachine,()=>d.preventButton&&d.preventButton.interactable);
+                    q.ButtonGate("Preventive protective stop",d.preventButton,d.Prevent,5);
+                    q.Act("Open stationary service guard",d.Guard,()=>d.guardButton&&d.guardButton.interactable&&Label(d.guardButton)=="OPEN GUARD",
+                        ()=>d.weightButton&&d.weightButton.interactable);
+                    q.Button("Remove eccentric mass",d.weightButton,d.Balance,()=>d.weightButton&&!d.weightButton.interactable);
+                    q.Act("Remove worn bearing",d.Service,()=>d.cartridgeButton&&d.cartridgeButton.interactable&&Label(d.cartridgeButton)=="REMOVE BEARING",
+                        ()=>Label(d.cartridgeButton)=="INSTALL BEARING");
+                    q.Act("Install healthy bearing",d.Service,()=>d.cartridgeButton&&d.cartridgeButton.interactable&&Label(d.cartridgeButton)=="INSTALL BEARING",
+                        ()=>!d.cartridgeButton.interactable);
+                    q.Act("Close guard after service",d.Guard,()=>d.guardButton&&d.guardButton.interactable&&Label(d.guardButton)=="CLOSE GUARD",
+                        ()=>d.resetButton&&d.resetButton.interactable);
+                    q.Button("Reset service latch",d.resetButton,d.ResetFault,()=>d.startButton&&d.startButton.interactable);
+                    q.Button("Start repaired rotor",d.startButton,d.StartMachine,()=>d.verifyButton&&d.verifyButton.interactable);
+                    q.ButtonGate("Certify repaired healthy baseline",d.verifyButton,d.Verify,6);
+                    return q;
+                }
+                case 59:
+                {
+                    var d=NativeMission<SparkLevel59BlackStart>(root);if(!d||d.layout!=root||d.source!=supply||!d.statusText)return null;
+                    var q=Q(d,SparkLevel59BlackStart.Gates.Length);
+                    q.Gate(1);
+                    q.Button("Enable BMS",d.bmsButton,d.Bms,()=>d.isolationButton&&d.isolationButton.interactable);
+                    q.Button("Verify isolated utility",d.isolationButton,d.Isolation,()=>d.prechargeButton&&d.prechargeButton.interactable);
+                    q.Button("Precharge native DC link",d.prechargeButton,d.Precharge,()=>d.inverterButton&&d.inverterButton.interactable);
+                    q.ButtonGate("Form independent bus",d.inverterButton,d.Inverter,2);
+                    q.Button("Restore lighting",d.lightButton,d.Light,()=>d.controlButton&&d.controlButton.interactable);
+                    q.Button("Restore controls",d.controlButton,d.Control,()=>d.coolingButton&&d.coolingButton.interactable);
+                    q.ButtonGate("Restore essential cooling",d.coolingButton,d.Cooling,3);
+                    void Generator(bool first)
+                    {
+                        q.Button("Start backup generator",d.startButton,d.StartGenerator,()=>d.syncButton&&d.syncButton.interactable);
+                        q.Button("Acquire synchronism",d.syncButton,d.Sync,()=>d.statusText.text=="SYNC WINDOW HELD · close QGEN.");
+                        q.Act("Close generator in native sync window",d.Close,()=>d.closeButton&&d.closeButton.interactable&&d.statusText.text=="SYNC WINDOW HELD · close QGEN.",
+                            ()=>d.motorButton&&d.motorButton.interactable);
+                        if(first)q.Gate(4);
+                        q.Button("Restore motor feeder",d.motorButton,d.Motor,()=>d.auxButton&&d.auxButton.interactable);
+                        q.Button("Restore auxiliary feeder",d.auxButton,d.Aux,()=>first?q.GateProof(5):d.finalButton&&d.finalButton.interactable);
+                    }
+                    Generator(true);
+                    q.Button("Challenge generator failure",d.failureButton,d.Failure,()=>d.repairButton&&d.repairButton.interactable);
+                    q.Button("Repair stopped backup generator",d.repairButton,d.Repair,()=>d.resetButton&&d.resetButton.interactable);
+                    q.Button("Reset generator latch",d.resetButton,d.Reset,()=>d.startButton&&d.startButton.interactable);
+                    Generator(false);
+                    q.ButtonGate("Certify full restoration",d.finalButton,d.Final,6);
+                    return q;
+                }
+                case 60:
+                {
+                    var d=NativeMission<SparkLevel60Resilience>(root);if(!d||d.layout!=root||d.source!=supply)return null;
+                    var q=Q(d,SparkLevel60Resilience.Gates.Length);
+                    q.Gate(1);
+                    q.Button("Calibrate source channels",d.calibrateButton,d.Calibrate,()=>d.calibrateButton&&!d.calibrateButton.interactable);
+                    q.Button("Set battery reserve",d.reserveButton,d.Reserve);
+                    q.Button("Set generator start threshold",d.thresholdButton,d.Threshold);
+                    q.Button("Set native shedding priority",d.policyButton,d.Policy,()=>d.autoButton&&d.autoButton.interactable);
+                    q.ButtonGate("Enable predictive dispatch",d.autoButton,d.Auto,2);
+                    q.ButtonGate("Apply cloud cover",d.cloudButton,d.Cloud,3);
+                    q.ButtonGate("Apply utility outage",d.outageButton,d.Outage,4);
+                    q.Button("Apply motor surge after generator synchronization",d.surgeButton,d.Surge,()=>d.failureButton&&d.failureButton.interactable);
+                    q.ButtonGate("Apply generator loss and verify essential continuity",d.failureButton,d.Failure,5);
+                    q.Button("Repair stopped generator",d.repairButton,d.Repair,()=>d.resetButton&&d.resetButton.interactable);
+                    q.Button("Reset and re-synchronize backup",d.resetButton,d.Reset,()=>d.gridButton&&d.gridButton.interactable);
+                    q.Button("Restore utility in sync window",d.gridButton,d.Grid,()=>d.motorButton&&d.motorButton.interactable);
+                    q.Button("Restore motor load",d.motorButton,d.Motor,()=>d.auxButton&&d.auxButton.interactable);
+                    q.Button("Restore auxiliary load",d.auxButton,d.Aux,()=>d.finalButton&&d.finalButton.interactable);
+                    q.ButtonGate("Certify uninterrupted essential service",d.finalButton,d.Final,6);
+                    return q;
+                }
+                default:return null;
+            }
+        }
+    }
+}

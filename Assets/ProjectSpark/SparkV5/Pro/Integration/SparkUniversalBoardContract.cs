@@ -28,7 +28,7 @@ namespace ProjectSpark.SparkV5.Pro
         internal Func<int> stage;
         internal Func<bool> powered;
         internal Action<int> selectPart,selectRoute;
-        internal Func<bool> fit, solder, inspect, plate, mount;
+        internal Func<bool> fit, solder, inspect, plate, mount, connect;
         internal Action flux, focus, home;
         internal Func<bool> coolingPresent;
         internal bool Valid
@@ -36,7 +36,7 @@ namespace ProjectSpark.SparkV5.Pro
             get
             {
                 if(!owner||!owner.isActiveAndEnabled||!layout||parts==null||parts.Length==0||
-                    routes==null||routes.Length==0||stage==null||powered==null)return false;
+                    routes==null||routes.Length==0||stage==null||powered==null||connect==null)return false;
                 var contacts=new HashSet<SparkSwitch>();
                 foreach(var p in parts)
                     if(p==null || !p.contact || !p.contact.transform.IsChildOf(layout.transform)||!contacts.Add(p.contact))return false;

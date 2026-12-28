@@ -106,6 +106,29 @@ namespace ProjectSpark.SuperAutoDraw.Editor
             Debug.Log("[Super Auto Draw] Read-only readiness: 130 rows; no AI gameplay acceptance inferred. "+path);
         }
 
+        private sealed class NativeCompletionWitness : IDisposable
+        {
+            private readonly LevelGamePlayManager manager;
+            private readonly SparkLevelDefinition definition;
+            private readonly SparkLevelLayout layout;
+            private bool witnessed;
+            public NativeCompletionWitness(LevelGamePlayManager manager)
+            {
+                this.manager=manager;definition=manager.ActiveLevel;layout=manager.LayoutLoader.ActiveLayout;
+                manager.SparkV103EvaluatorCompleted+=OnCompleted;
+            }
+            private bool SameRun => manager&&manager.ActiveLevel==definition&&manager.LayoutLoader&&
+                manager.LayoutLoader.ActiveLayout==layout;
+            private void OnCompleted(SparkLevelDefinition completed)
+            {
+                if(SameRun&&completed==definition&&manager.IsCompleted&&manager.ActiveTargetCount>0&&
+                    manager.SatisfiedTargetCount==manager.ActiveTargetCount)witnessed=true;
+            }
+            public bool Verified => witnessed&&SameRun&&manager.IsCompleted&&
+                manager.ActiveTargetCount>0&&manager.SatisfiedTargetCount==manager.ActiveTargetCount;
+            public void Dispose(){if(manager)manager.SparkV103EvaluatorCompleted-=OnCompleted;}
+        }
+
         // Tests the actual active game, not a synthetic solution. The user explicitly authorizes mutations.
         // No access/progression bypass. Run in a disposable project/profile if preserving game progress.
         [MenuItem(Menu+"Run Active Level Acceptance (Play Mode)")]
@@ -132,6 +155,7 @@ namespace ProjectSpark.SuperAutoDraw.Editor
                     EditorApplication.timeSinceStartup<until)await Task.Delay(200);
                 if(!EditorApplication.isPlaying||!manager||manager.ActiveLevel!=level||manager.LayoutLoader.ActiveLayout!=layout)
                     throw new InvalidOperationException("Active level changed before execution.");
+                using var witness=new NativeCompletionWitness(manager);
                 detail=hub.DrawCurrentLevel();
                 started=hub.IsExecuting;
                 if(started)
@@ -140,7 +164,7 @@ namespace ProjectSpark.SuperAutoDraw.Editor
                     while(EditorApplication.isPlaying&&manager&&manager.ActiveLevel==level&&hub&&hub.IsExecuting&&
                         EditorApplication.timeSinceStartup<until)await Task.Delay(200);
                     if(hub&&hub.IsExecuting){hub.CancelAutomation();detail="Timeout; cancelled unfinished action.";}
-                    else if(manager&&manager.ActiveLevel==level&&manager.HasCurrentElectricalEvaluation&&manager.IsCompleted&&
+                    else if(manager&&manager.ActiveLevel==level&&witness.Verified&&
                         hub&&hub.Phase==SparkEngineeringControlHub.ExecutionPhase.Completed)
                         result="PASS_AI_OFFICIAL_COMPLETE";
                     else if(manager&&manager.ActiveLevel==level&&manager.HasCurrentElectricalEvaluation&&
@@ -150,6 +174,7 @@ namespace ProjectSpark.SuperAutoDraw.Editor
                     else if(hub&&hub.Phase==SparkEngineeringControlHub.ExecutionPhase.Idle&&hub.CompletedSteps>0)
                         result="PARTIAL_NATIVE_ACTIONS_VERIFIED";
                     detail=hub?hub.LastMessage:detail;
+                    if(result=="PASS_AI_OFFICIAL_COMPLETE")detail+=" Native evaluator completion event captured.";
                 }
                 else result="NO_AUTO_EXECUTION";
             }
@@ -170,7 +195,36 @@ namespace ProjectSpark.SuperAutoDraw.Editor
             }
         }
         [MenuItem(Menu+"Run Unlocked Campaign Acceptance (disposable profile)")]
-        private static async void RunCampaign()
+        private static void RunCampaign()=>RunCampaignLevels(Enumerable.Range(1,130).ToArray(),"AICampaign");
+        [MenuItem(Menu+"Run Circuit Smoke Acceptance (disposable profile)")]
+        private static void RunCircuitSmoke()=>RunCampaignLevels(new[]{1,20,30,67,88,93},"AICircuitSmoke");
+        [MenuItem(Menu+"Run Static DC Commissioning Acceptance (disposable profile)")]
+        private static void RunStaticDcClosure()=>RunCampaignLevels(new[]{1,11,12,13,14,15,18,19},"AIStaticDcClosure");
+        [MenuItem(Menu+"Run Stock and Board Closure Acceptance (disposable profile)")]
+        private static void RunStockBoardClosure()=>RunCampaignLevels(new[]{1,12,13,14,15,18,19,94,95,96,97,98,99,100},"AIStockBoardClosure");
+        [MenuItem(Menu+"Run Advanced Native PCB Acceptance (disposable profile)")]
+        private static void RunAdvancedBoardClosure()=>RunCampaignLevels(Enumerable.Range(101,27).ToArray(),"AIAdvancedBoardClosure");
+        [MenuItem(Menu+"Run Advanced Commissioning Acceptance (disposable profile)")]
+        private static void RunAdvancedCommissionClosure()=>RunCampaignLevels(Enumerable.Range(101,27).ToArray(),"AIAdvancedCommissionClosure");
+        [MenuItem(Menu+"Run Final Board and Workshop Acceptance (disposable profile)")]
+        private static void RunBoardWorkshopClosure()=>RunCampaignLevels(new[]{122,128,129,130},"AIBoardWorkshopClosure");
+        [MenuItem(Menu+"Run Circuit Native Commissioning Acceptance (disposable profile)")]
+        private static void RunCircuitNativeClosure()=>RunCampaignLevels(new[]{30,31,32,33,34,35,36,37,38,40,41,42},"AICircuitNativeCommissionClosure");
+        [MenuItem(Menu+"Run Industrial Commissioning Acceptance (disposable profile)")]
+        private static void RunIndustrialClosure()=>RunCampaignLevels(new[]{48,49,50,51,59,60},"AIIndustrialCommissionClosure");
+        [MenuItem(Menu+"Run Native Fault Recovery Acceptance (disposable profile)")]
+        private static void RunFaultRecovery()=>RunCampaignLevels(new[]{52,53,58},"AINativeFaultRecoveryClosure");
+        [MenuItem(Menu+"Run Extended Native Fault Recovery Acceptance (disposable profile)")]
+        private static void RunExtendedFaultRecovery()=>RunCampaignLevels(new[]{54,55,56,57,61,62,63,64,65,66},"AIExtendedFaultRecoveryClosure");
+        [MenuItem(Menu+"Run Recovery Regression Acceptance (disposable profile)")]
+        private static void RunRecoveryRegression()=>RunCampaignLevels(new[]{48,54,56},"AIRecoveryRegressionClosure");
+        [MenuItem(Menu+"Run Native Process Commissioning Acceptance (disposable profile)")]
+        private static void RunProcessClosure()=>RunCampaignLevels(new[]{67,68,69,70},"AINativeProcessCommissionClosure");
+        [MenuItem(Menu+"Run Wafer Process Acceptance (disposable profile)")]
+        private static void RunWaferProcessClosure()=>RunCampaignLevels(new[]{71,72,73},"AIWaferProcessClosure");
+        [MenuItem(Menu+"Run Manufacturing Process Acceptance (disposable profile)")]
+        private static void RunManufacturingClosure()=>RunCampaignLevels(new[]{74,75,76,77},"AIManufacturingProcessClosure");
+        private static async void RunCampaignLevels(int[] levels,string reportPrefix)
         {
             if(running||!EditorApplication.isPlaying){Debug.LogWarning("Enter Play Mode first.");return;}
             if(!EditorUtility.DisplayDialog("Campaign acceptance",
@@ -178,14 +232,14 @@ namespace ProjectSpark.SuperAutoDraw.Editor
             var manager=Object.FindFirstObjectByType<LevelGamePlayManager>();
             if(!manager||!manager.LayoutLoader){Debug.LogWarning("Native campaign manager unavailable.");return;}
             string[] rows=Enumerable.Range(1,130).Select(n=>$"{n},NOT_RUN,0,NOT_RUN,NOT_RUN,").ToArray();
-            string path=Path.Combine(ReportFolder,"AICampaign_"+DateTime.Now.ToString("yyyyMMdd_HHmmss_fff")+".csv");
+            string path=Path.Combine(ReportFolder,reportPrefix+"_"+DateTime.Now.ToString("yyyyMMdd_HHmmss_fff")+".csv");
             Directory.CreateDirectory(ReportFolder);
             void Save()=>File.WriteAllLines(path,new[]{"Level,AIStatus,VerifiedActions,PhysicalMouse,AndroidTouch,Detail"}.Concat(rows));
             Save();running=true;
             SparkEngineeringControlHub hub=null;var oldMode=SparkEngineeringControlHub.OperatingMode.Manual;
             try
             {
-                for(int n=1;n<=130;n++)
+                foreach(int n in levels)
                 {
                     if(!EditorApplication.isPlaying||!manager)break;
                     var indexes=manager.GetCampaignLevelIndices().Where(i=>manager.GetLevel(i)&&manager.GetLevel(i).LevelNumber==n).ToArray();
@@ -220,6 +274,7 @@ namespace ProjectSpark.SuperAutoDraw.Editor
                                 status="LEVEL_CHANGED";
                             else
                             {
+                                using var witness=new NativeCompletionWitness(manager);
                                 detail=hub.DrawCurrentLevel();
                                 if(!hub.IsExecuting)status="NO_AUTO_EXECUTION";
                                 else
@@ -231,13 +286,14 @@ namespace ProjectSpark.SuperAutoDraw.Editor
                                     count=hub.CompletedSteps;
                                     if(!manager.ActiveLevel||manager.ActiveLevel.LevelNumber!=n)status="LEVEL_CHANGED_UNVERIFIED";
                                     else if(hub.IsExecuting){hub.CancelAutomation();status="TIMEOUT_CANCELLED";}
-                                    else if(hub.Phase==SparkEngineeringControlHub.ExecutionPhase.Completed&&manager.IsCompleted&&manager.HasCurrentElectricalEvaluation)
+                                    else if(hub.Phase==SparkEngineeringControlHub.ExecutionPhase.Completed&&witness.Verified)
                                         status="PASS_AI_OFFICIAL_COMPLETE";
                                     else if(hub.Phase==SparkEngineeringControlHub.ExecutionPhase.Completed&&manager.HasCurrentElectricalEvaluation&&
                                         manager.ActiveTargetCount>0&&manager.SatisfiedTargetCount==manager.ActiveTargetCount)
                                         status="ALL_NATIVE_TARGETS_MET_COMPLETION_UNVERIFIED";
                                     else if(hub.Phase==SparkEngineeringControlHub.ExecutionPhase.Idle&&count>0)status="PARTIAL_NATIVE_ACTIONS_VERIFIED";
                                     detail=hub.LastMessage;
+                                    if(status=="PASS_AI_OFFICIAL_COMPLETE")detail+=" Native evaluator completion event captured.";
                                 }
                             }
                             if(hub.IsExecuting)hub.CancelAutomation();
