@@ -70,10 +70,10 @@ namespace ProjectSpark.SparkV5.Pro
         }
 
         private bool CollectAuthoredHarness(SparkAILevelContext level,HashSet<(int,int)> expected,
-            HashSet<(int,int)> contacts,out string reason)
+            HashSet<(int,int)> contacts,out string reason,SparkLevelLayout authoredSource=null)
         {
             reason=null;nativeHarnessPairs.Clear();
-            var root=level.Layout.transform;var sourceRoot=nativeRecord.source.transform;
+            var root=level.Layout.transform;var sourceRoot=(authoredSource?authoredSource:nativeRecord.source).transform;
             foreach(var wire in level.Layout.GetComponentsInChildren<SparkSingleWire>(false))
             {
                 if(!wire || (!wire.HasTerminalAConnection&&!wire.HasTerminalBConnection))continue;
@@ -191,8 +191,14 @@ namespace ProjectSpark.SparkV5.Pro
                     if(allowPendingSlot&&SourcePairPending(level,w)){reason=null;continue;}
                     return false;
                 }
+                if(circuitCommissioning&&activePairSwap!=null&&plan==activePlan&&SwapCommissionMission(plan.LevelNumber))
+                    activePairSwap.Map(ref a,ref b);
                 if(!expected.Add(TerminalPair(a,b))){reason="Two aliases identify the same physical pair.";return false;}
             }
+            var jumper=circuitCommissioning&&plan==activePlan&&plan.LevelNumber==39&&
+                activeIsolationJumper!=null&&activeIsolationJumper.admitted?activeIsolationJumper:null;
+            if(jumper!=null&&(!jumper.a||!jumper.b||!expected.Add(TerminalPair(jumper.a,jumper.b))))
+            {reason="Temporary isolation return pair overlaps the native contract.";return false;}
             // Native shelf items need not be reparented to the board. Admit only
             // the two currently installed, bridge-resolved resistor terminals.
             var installedEndpoints=InstalledSourceEndpoints(level);
@@ -225,15 +231,682 @@ namespace ProjectSpark.SparkV5.Pro
                     if(allowPendingSlot&&SourcePairPending(level,w)){reason=null;continue;}
                     return false;
                 }
+                if(circuitCommissioning&&activePairSwap!=null&&plan==activePlan&&SwapCommissionMission(plan.LevelNumber))
+                    activePairSwap.Map(ref a,ref b);
                 if(actual.Contains(TerminalPair(a,b))||nativeHarnessPairs.Contains(TerminalPair(a,b)))continue;
                 if(!a.CanConnectTo(b,SparkConnectionKind.Wire,SparkConnectionDirection.Bidirectional,out reason))return false;
                 remaining[a]=remaining.TryGetValue(a,out int ca)?ca+1:1;
                 remaining[b]=remaining.TryGetValue(b,out int cb)?cb+1:1;
             }
+            if(jumper!=null)
+            {
+                var ja=jumper.a;var jb=jumper.b;var pair=TerminalPair(ja,jb);
+                if(nativeHarnessPairs.Contains(pair)){reason="Temporary jumper cannot be a built-in connection.";return false;}
+                if(!actual.Contains(pair))
+                {
+                    if(!ja.CanConnectTo(jb,SparkConnectionKind.Wire,SparkConnectionDirection.Bidirectional,out reason))return false;
+                    remaining[ja]=remaining.TryGetValue(ja,out int jca)?jca+1:1;
+                    remaining[jb]=remaining.TryGetValue(jb,out int jcb)?jcb+1:1;
+                }
+            }
             foreach(var entry in remaining)
                 if(entry.Key.ConnectionCount+entry.Value>entry.Key.MaxConnections)
                 {reason="Native terminal capacity insufficient for all remaining wires: "+entry.Key.name;return false;}
             return true;
+        }
+
+        // Reviewed four-slot static network: reuse existing native shelf, wire and
+        // power leases. No new approvals or mutations of the review asset.
+        private sealed class Bridge20
+        {
+            internal SparkLevelLayout layout,prefab;
+            internal SparkPowerSupply supply;
+            internal SparkSwitch control;
+            internal SparkLCDMeter meter;
+            internal SparkShelfSlot[] slots;
+            internal SparkObjectShelf shelf;
+            internal SparkManualShelfPlacement placement;
+        }
+        private static readonly string[] Bridge20Aliases={"R_LTOP","R_LBOTTOM","R_RTOP","R_RBOTTOM"};
+        private static readonly string[] Bridge20Slots={"Register_Slot_L_TOP","Register_Slot_L_BOTTOM","Register_Slot_R_TOP","Register_Slot_R_BOTTOM"};
+        private static readonly float[] Bridge20Ohms={330,470,330,470};
+        private static readonly (string a,string b)[] Bridge20Pairs={
+            ("SwitchOutput","R_LTOP_Input"),("R_LTOP_Output","Battery_negative__1_"),
+            ("R_LBOTTOM_Input","Battery_negative__1_"),("Battery_negative__1_","LCD_Terminal_B"),
+            ("R_LTOP_Input","R_RTOP_Input"),("R_RTOP_Output","Battery_negative__2_"),
+            ("Battery_negative__2_","R_RBOTTOM_Input"),("Battery_negative","R_LBOTTOM_Output"),
+            ("R_LBOTTOM_Output","R_RBOTTOM_Output"),("Battery_negative__2_","LCD_Terminal_A")};
+        private static bool Bridge20Stock(SparkShelfItem stock,float ohms) =>
+            stock&&stock.TryGetComponent<SparkResistor>(out var r)&&Mathf.Approximately(r.ResistanceOhms,ohms)&&
+            !r.IsBurned&&25f/ohms<=r.MaximumPowerWatts;
+        private bool TryBindBridge20(SparkNativeWiringPlan plan,SparkAILevelContext level,out Bridge20 q,out string reason)
+        {
+            q=null;reason="Level 20 requires its exact previously approved bridge layout, wiring and electrical targets.";
+            var def=level.Definition;var layout=level.Layout;var prefab=executive.ActiveLevelManager.LayoutLoader.ActiveSourcePrefab;
+            if(!plan||plan.LevelNumber!=20||!plan.IsApproved||!plan.HasRevisionReview||
+                plan.SchematicReference!="level-20-complete-wiring"||plan.Wires.Count!=Bridge20Pairs.Length||
+                !plan.Wires.Zip(Bridge20Pairs,(w,p)=>w!=null&&w.fromId==p.a&&w.toId==p.b).All(x=>x)||
+                !prefab||def.LevelNumber!=20||def.SourceCount!=1||def.TargetCount!=5||
+                !def.RequireClosedReturn||!def.RejectShortCircuit||!def.RejectTargetShort||
+                def.CompletionModeValue!=SparkLevelDefinition.CompletionMode.AllTargets||
+                !def.Description.Contains("RIGHT TOP workstation initially has an incorrect 220 ohm resistor")||
+                !def.Targets.Select(x=>x.TargetId).SequenceEqual(new[]{"level20_bridge_balance","level20_midpoint_voltage",
+                    "level20_left_current","level20_right_current","level20_source_current"})||
+                !plan.MatchesReviewedLayout(def,prefab,out reason))return false;
+            var declared=def.PowerSources[0];var binding=layout.SceneBindings;
+            if(declared.SourceName!="PowerSupply_01"||declared.PositiveTerminalId!="Battery_positive"||
+                declared.NegativeTerminalId!="Battery_negative"||!Mathf.Approximately(declared.NominalVoltage,5f)||
+                !binding.TryGetComponent(declared.SourceName,out var sc)||sc is not SparkPowerSupply supply||
+                !binding.TryGetComponent("Power_Switch",out var sw)||sw is not SparkSwitch control||
+                !binding.TryGetComponent("LCD_Displey",out var mm)||mm is not SparkLCDMeter meter||
+                !Mathf.Approximately(supply.OutputVoltage,5f)||!Mathf.Approximately(supply.CurrentLimit,1f)||
+                !supply.isActiveAndEnabled||!supply.ElectricalEnabled||!control.isActiveAndEnabled||!control.ElectricalEnabled||
+                !meter.isActiveAndEnabled||!meter.ElectricalEnabled||meter.IsInlineCurrentMode||meter.MeterResistanceOhms<1000f||
+                layout.GetComponentsInChildren<SparkPowerSupply>(false).Count(x=>x&&x.isActiveAndEnabled)!=1)
+            {reason="Native bridge source/switch/voltage meter identity or rating differs.";return false;}
+            var slots=new SparkShelfSlot[4];
+            for(int i=0;i<slots.Length;i++)
+            {
+                string slotId=Bridge20Slots[i],alias=Bridge20Aliases[i];
+                var found=layout.GetComponentsInChildren<SparkShelfSlot>(true).Where(x=>x&&x.isActiveAndEnabled&&
+                    x.Kind==SparkShelfSlotKind.Workstation&&x.SlotId==slotId).ToArray();
+                if(found.Length!=1||!found[0].EnableSmartBinding||!found[0].HasValidSmartBindingIds||
+                    found[0].RuntimeComponentId!=alias+"_Component"||found[0].RuntimeTerminalAId!=alias+"_Input"||
+                    found[0].RuntimeTerminalBId!=alias+"_Output")
+                {reason="Four native resistor workstations must publish their exact aliases.";return false;}
+                slots[i]=found[0];
+            }
+            var shelves=FindObjectsByType<SparkObjectShelf>(FindObjectsSortMode.None).Where(x=>x&&x.isActiveAndEnabled).ToArray();
+            var tools=FindObjectsByType<SparkManualShelfPlacement>(FindObjectsSortMode.None).Where(x=>x&&x.isActiveAndEnabled).ToArray();
+            if(shelves.Length!=1||tools.Length!=1||tools[0].HasSelection)
+            {reason="Native shelf or selection tool unavailable.";return false;}
+            q=new Bridge20{layout=layout,prefab=prefab,supply=supply,control=control,meter=meter,slots=slots,shelf=shelves[0],placement=tools[0]};
+            return true;
+        }
+        // Exact alias and ownership proof; empty slots remain empty until the native
+        // shelf settles and publishes both aliases. No synthetic endpoint objects.
+        private bool ReadBridge20(Bridge20 q,SparkAILevelContext level,bool requireStock,bool requireWires,
+            out List<(SparkTerminal a,SparkTerminal b)> missing,out string reason)
+        {
+            missing=new();reason="Bridge bindings, stock or wiring changed.";
+            if(q==null||q.layout!=level.Layout||!q.supply||!q.control||!q.meter||
+                !q.supply.isActiveAndEnabled||!q.supply.ElectricalEnabled||!q.control.isActiveAndEnabled||!q.control.ElectricalEnabled||
+                !q.meter.isActiveAndEnabled||!q.meter.ElectricalEnabled||q.meter.IsInlineCurrentMode||
+                q.meter.MeterResistanceOhms<1000f||!Mathf.Approximately(q.supply.OutputVoltage,5f)||
+                !Mathf.Approximately(q.supply.CurrentLimit,1f)||q.supply.IsOverloaded)return false;
+            var binding=level.Layout.SceneBindings;
+            var aliases=new Dictionary<string,SparkTerminal>(StringComparer.Ordinal);
+            bool Fixed(string id,SparkTerminal terminal)
+            {
+                if(!terminal||!terminal.isActiveAndEnabled||binding.ResolveLiveTerminal(level.Layout,id,out var t)!=
+                    SparkLevelSceneBindings.TerminalResolution.Resolved||t!=terminal||
+                    !AuthoredCounterpart(t,level.Layout.transform,q.prefab.transform))return false;
+                aliases[id]=t;return true;
+            }
+            if(!Fixed("Battery_positive",q.supply.PositiveTerminal)||!Fixed("Battery_negative",q.supply.NegativeTerminal)||
+                !Fixed("SwitchInput",q.control.InputTerminal)||!Fixed("SwitchOutput",q.control.OutputTerminal)||
+                !Fixed("LCD_Terminal_A",q.meter.TerminalA)||!Fixed("LCD_Terminal_B",q.meter.TerminalB))return false;
+            foreach(string id in new[]{"Battery_negative__1_","Battery_negative__2_"})
+                if(binding.ResolveLiveTerminal(level.Layout,id,out var t)!=SparkLevelSceneBindings.TerminalResolution.Resolved||
+                    !Fixed(id,t))return false;
+            for(int i=0;i<4;i++)
+            {
+                var slot=q.slots[i];var alias=Bridge20Aliases[i];var item=slot?slot.InstalledItem:null;
+                if(!slot||!slot.isActiveAndEnabled||!slot.transform.IsChildOf(level.Layout.transform))return false;
+                if(!item)
+                {
+                    if(requireStock||slot.Occupant||
+                        binding.ResolveLiveTerminal(level.Layout,alias+"_Input",out _)!=SparkLevelSceneBindings.TerminalResolution.RUNTIME_SLOT_UNPOPULATED||
+                        binding.ResolveLiveTerminal(level.Layout,alias+"_Output",out _)!=SparkLevelSceneBindings.TerminalResolution.RUNTIME_SLOT_UNPOPULATED)return false;
+                    continue;
+                }
+                if(item.IsMoving||item.CurrentSlot!=slot||!item.TryGetComponent<SparkResistor>(out var r)||
+                    !r.isActiveAndEnabled||!r.ElectricalEnabled||r.IsBurned||r.IsOverPower||
+                    requireStock&&!Bridge20Stock(item,Bridge20Ohms[i])||
+                    !binding.TryGetComponent(alias+"_Component",out var bound)||bound!=r||
+                    binding.ResolveLiveTerminal(level.Layout,alias+"_Input",out var a)!=SparkLevelSceneBindings.TerminalResolution.Resolved||
+                    binding.ResolveLiveTerminal(level.Layout,alias+"_Output",out var b)!=SparkLevelSceneBindings.TerminalResolution.Resolved||
+                    !a||!b||a==b||a.Owner!=r||b.Owner!=r||!r.TerminalA||!r.TerminalB||
+                    TerminalPair(a,b)!=TerminalPair(r.TerminalA,r.TerminalB))return false;
+                aliases[alias+"_Input"]=a;aliases[alias+"_Output"]=b;
+            }
+            if(aliases.Values.Distinct().Count()!=aliases.Count)return false;
+            var pairs=Bridge20Pairs.Concat(new[]{(a:"Battery_positive",b:"SwitchInput")});
+            var expected=new HashSet<(int,int)>();var resolved=new List<(SparkTerminal a,SparkTerminal b)>();
+            foreach(var p in pairs)
+                if(aliases.TryGetValue(p.a,out var a)&&aliases.TryGetValue(p.b,out var b))
+                {if(!expected.Add(TerminalPair(a,b)))return false;resolved.Add((a,b));}
+                else if(requireStock)return false;
+            var circuit=executive.ActiveLevelManager.CircuitSystem;
+            nativeEdges.Clear();circuit.CopyConnections(nativeEdges);
+            var contacts=new HashSet<(int,int)>();
+            if(!CollectAuthoredHarness(level,expected,contacts,out reason,q.prefab))return false;
+            if(!nativeHarnessPairs.IsSubsetOf(expected))
+            {reason="Unreviewed conductive native harness; bridge power blocked.";return false;}
+            var actual=new HashSet<(int,int)>();var endpoints=new HashSet<SparkTerminal>(aliases.Values);
+            bool InCircuit(SparkTerminal t)=>t&&(t.transform.IsChildOf(level.Layout.transform)||endpoints.Contains(t));
+            foreach(var edge in nativeEdges)
+            {
+                if(!edge.A||!edge.B||(!InCircuit(edge.A)&&!InCircuit(edge.B)))continue;
+                var pair=TerminalPair(edge.A,edge.B);
+                if(edge.Kind==SparkConnectionKind.Wire&&contacts.Contains(pair))continue;
+                if(edge.Kind!=SparkConnectionKind.Wire||!expected.Contains(pair)||nativeHarnessPairs.Contains(pair)||!actual.Add(pair))
+                {reason="Unrelated or duplicate bridge wiring; player cables preserved.";return false;}
+            }
+            foreach(var pair in resolved)
+                if(!actual.Contains(TerminalPair(pair.a,pair.b))&&!nativeHarnessPairs.Contains(TerminalPair(pair.a,pair.b)))
+                {
+                    if(requireWires){reason="Bridge contract is incomplete.";return false;}
+                    if(!pair.a.CanConnectTo(pair.b,SparkConnectionKind.Wire,SparkConnectionDirection.Bidirectional,out reason))return false;
+                    missing.Add(pair);
+                }
+            if(missing.SelectMany(x=>new[]{x.a,x.b}).GroupBy(x=>x).Any(g=>g.Key.ConnectionCount+g.Count()>g.Key.MaxConnections))
+            {reason="Bridge terminal capacity insufficient.";return false;}
+            reason=null;return true;
+        }
+        private string StartBridge20(SparkNativeWiringPlan plan,LevelGamePlayManager manager,SparkAILevelContext level)
+        {
+            if(manager.IsCompleted||manager.IsFailed||!BoardToolsIdle())return Message("Restart the native bridge or release active tools.");
+            if(!TryBindBridge20(plan,level,out var q,out var reason)||
+                !ReadBridge20(q,level,false,false,out _,out reason))return Message(reason??"Bridge admission refused.");
+            activePlan=plan;activeRoot=level.Layout.transform;activeCircuit=manager.CircuitSystem;
+            cancelRequested=pauseRequested=false;completedSteps=0;totalSteps=17;
+            currentAction="Native four-slot bridge commissioning";WiringOperationRevision++;
+            SetPhase(ExecutionPhase.Running);
+            activeRoutine=StartCoroutine(GuardV12Routine(RunBridge20(plan,q,manager)));
+            return Message("AUTO started: reviewed four-resistor bridge, native stock and power commissioning.");
+        }
+        private IEnumerator RunBridge20(SparkNativeWiringPlan plan,Bridge20 q,LevelGamePlayManager manager)
+        {
+            yield return null;
+            string reason=null;
+            bool Valid(bool powered)=>mode==OperatingMode.Auto&&!cancelRequested&&!pauseRequested&&
+                q.layout&&q.supply&&q.control&&q.meter&&q.shelf&&q.placement&&
+                q.supply.isActiveAndEnabled&&q.supply.ElectricalEnabled&&q.supply.IsOutputActive==powered&&
+                ContextMatches(out _,!powered)&&!BodyHoldsEngineering(out _)&&BoardToolsIdle()&&!q.placement.HasSelection;
+            nativeCommissionSupply=q.supply;
+            if(cancelRequested||pauseRequested||!ContextMatches(out reason,false)||
+                !SetNativeCommissionOutput(q.supply,false).Succeeded||q.supply.IsOutputActive||!Valid(false))
+            {FinishFailure(reason??"Could not isolate bridge supply.");yield break;}
+            if(q.control.IsClosed)
+            {
+                var off=q.control.Toggle(new SparkInteractionContext(this,q.control,SparkInteractionType.Toggle,
+                    SparkToolType.Select,q.control.transform.position,Vector3.up,default,q.control.gameObject));
+                if(!off.Succeeded||q.control.IsClosed){FinishFailure("Native switch refuses isolation.");yield break;}
+            }
+            completedSteps++;
+            for(int i=0;i<4;i++)
+            {
+                if(!Valid(false)||q.control.IsClosed||!GetContext(out _,out var level,out reason)||
+                    !ReadBridge20(q,level,false,false,out _,out reason))
+                {FinishFailure(reason??"Bridge stock admission changed.");yield break;}
+                var slot=q.slots[i];float ohms=Bridge20Ohms[i];var item=slot.InstalledItem;
+                currentAction="Verify "+slot.SlotId+" / "+ohms+" ohm";
+                if(!Bridge20Stock(item,ohms))
+                {
+                    // Never disconnect a player's cable to make a replacement fit.
+                    var stock=q.shelf.RegisteredItems.Where(x=>x&&x.IsInStorage&&x.CurrentSlot&&
+                        x.CurrentSlot==x.PreferredStorageSlot&&x.CurrentSlot.InstalledItem==x&&x.CanBeSelected&&
+                        Bridge20Stock(x,ohms)&&q.placement.AllowsPlacement(x,slot)&&q.shelf.CanMoveItemSafely(x))
+                        .OrderBy(x=>x.ItemId,StringComparer.Ordinal).ToArray();
+                    if(stock.Length==0||stock.Length>1&&stock[0].ItemId==stock[1].ItemId)
+                    {FinishFailure("Eligible native stock missing or ambiguous.");yield break;}
+                    if(item)
+                    {
+                        if(!q.shelf.CanMoveItemSafely(item)||!q.placement.TryReturnItem(item))
+                        {FinishFailure("Wrong installed resistor is wired or cannot return safely. Native wiring preserved.");yield break;}
+                        double returned=Time.realtimeSinceStartupAsDouble+15d;
+                        while(Valid(false)&&(item.IsMoving||slot.Occupant)&&Time.realtimeSinceStartupAsDouble<returned)yield return null;
+                        if(!Valid(false)||item.IsMoving||slot.Occupant||!item.IsInStorage)
+                        {FinishFailure("Native stock return did not settle.");yield break;}
+                    }
+                    item=stock[0];
+                    if(!Valid(false)||!slot.CanAccept(item)||!q.shelf.CanMoveItemSafely(item))
+                    {FinishFailure("Native stock placement admission changed.");yield break;}
+                    bool accepted=false;
+                    try{accepted=q.placement.SelectItem(item)&&q.placement.SelectedItem==item&&q.placement.TryPlaceAt(slot);}
+                    finally{if(q.placement&&q.placement.SelectedItem==item)q.placement.CancelSelection();}
+                    if(!accepted){FinishFailure("Native shelf rejected bridge placement.");yield break;}
+                    double installed=Time.realtimeSinceStartupAsDouble+15d;
+                    while(Valid(false)&&Time.realtimeSinceStartupAsDouble<installed)
+                    {
+                        if(!item.IsMoving&&slot.InstalledItem==item&&ReadBridge20(q,level,false,false,out _,out reason))break;
+                        yield return null;
+                    }
+                    if(!Valid(false)||item.IsMoving||slot.InstalledItem!=item||
+                        !ReadBridge20(q,level,false,false,out _,out reason))
+                    {FinishFailure(reason??"Native stock binding did not settle.");yield break;}
+                }
+                completedSteps++;Note("Native bridge resistor verified: "+slot.SlotId,false);
+            }
+            if(!GetContext(out _,out var finalLevel,out reason)){FinishFailure(reason);yield break;}
+            // Include the source-declared switched feed if it is not already native.
+            for(int i=0;i<11;i++)
+            {
+                if(!Valid(false)||q.control.IsClosed||!ReadBridge20(q,finalLevel,true,false,out var pending,out reason))
+                {FinishFailure(reason??"Bridge wiring admission changed.");yield break;}
+                if(pending.Count==0)break;
+                var pair=pending[0];currentAction="Commit reviewed bridge wire";
+                int rev=activeCircuit.TopologyVersion;
+                if(!CommitNativeExactAutoWire(pair.a,pair.b,out reason)||activeCircuit.TopologyVersion!=rev+1)
+                {FinishFailure(reason??"Native bridge wire revision mismatch.");yield break;}
+                yield return null;
+            }
+            if(!Valid(false)||!ReadBridge20(q,finalLevel,true,true,out _,out reason))
+            {FinishFailure(reason??"Four-resistor bridge incomplete.");yield break;}
+            completedSteps+=11;Note("All eleven bridge pairs verified (including source feed).",false);
+            if(q.control.IsClosed){FinishFailure("Bridge switch changed while isolated.");yield break;}
+            var closed=q.control.Toggle(new SparkInteractionContext(this,q.control,SparkInteractionType.Toggle,
+                SparkToolType.Select,q.control.transform.position,Vector3.up,default,q.control.gameObject));
+            if(!closed.Succeeded||!q.control.IsClosed){FinishFailure("Native bridge switch refuses closure.");yield break;}
+            int topology=activeCircuit.TopologyVersion;
+            double until=Time.realtimeSinceStartupAsDouble+8d;
+            while(Valid(false)&&!manager.HasCurrentElectricalEvaluation&&Time.realtimeSinceStartupAsDouble<until)
+            {manager.EvaluateNow();yield return null;}
+            if(!Valid(false)||!manager.HasCurrentElectricalEvaluation||manager.SourceShorted||manager.TargetShorted||manager.Overloaded||
+                activeCircuit.TopologyVersion!=topology||!ReadBridge20(q,finalLevel,true,true,out _,out reason))
+            {FinishFailure(reason??"Isolated electrical bridge safety gate failed.");yield break;}
+            int priorSolve=manager.LastEvaluatedSolveRevision;
+            if(!SetNativeCommissionOutput(q.supply,true).Succeeded||!q.supply.IsOutputActive)
+            {FinishFailure("Native bridge power refused.");yield break;}
+            currentAction="Verify official five bridge objectives";until=Time.realtimeSinceStartupAsDouble+12d;float next=0;
+            while(Time.realtimeSinceStartupAsDouble<until)
+            {
+                if(!Valid(true)||!q.control.IsClosed||activeCircuit.TopologyVersion!=topology||
+                    !ReadBridge20(q,finalLevel,true,true,out _,out reason)||manager.IsFailed||
+                    manager.SourceShorted||manager.TargetShorted||manager.Overloaded)
+                {FinishFailure(reason??"Native powered bridge safety gate rejected.");yield break;}
+                if(NativeGateVerified(()=>manager.HasCurrentElectricalEvaluation&&manager.LastEvaluatedSolveRevision!=priorSolve&&
+                    manager.IsCompleted&&manager.SatisfiedTargetCount==5&&!manager.SourceShorted&&!manager.TargetShorted&&!manager.Overloaded,ref next))
+                {completedSteps++;FinishSuccess("Native four-resistor bridge and all five official electrical objectives verified.");yield break;}
+                yield return null;
+            }
+            FinishFailure("Bridge official objectives did not verify; output isolated.");
+        }
+
+        // Native RC/diode curriculum: one exact recipe executor, no generated approvals,
+        // no inferred screen topology, no synthetic objectives.
+        private sealed class EarlyPart
+        {
+            internal readonly string slot,component,a,b;
+            internal readonly char kind;
+            internal readonly float value;
+            internal EarlyPart(string slot,string component,string a,string b,char kind,float value)
+            {this.slot=slot;this.component=component;this.a=a;this.b=b;this.kind=kind;this.value=value;}
+            internal SparkElectricalComponent Match(SparkShelfItem item)
+            {
+                if(!item)return null;
+                if(kind=='R'&&item.TryGetComponent<SparkResistor>(out var r)&&
+                    Mathf.Approximately(r.ResistanceOhms,value)&&!r.IsBurned&&!r.IsOverPower&&25f/value<=r.MaximumPowerWatts)return r;
+                if(kind=='D'&&item.TryGetComponent<SparkDiode>(out var d)&&
+                    d.DisplayName.Contains("1N4007",StringComparison.OrdinalIgnoreCase)&&
+                    Mathf.Approximately(d.ForwardVoltage,value)&&!d.IsReverseFault)return d;
+                if(kind=='C'&&item.TryGetComponent<SparkCapacitor>(out var c)&&
+                    Mathf.Approximately(c.CapacitanceFarads,value)&&c.VoltageRating>=16f&&!c.IsOverVoltage)return c;
+                return null;
+            }
+            internal bool Pins(SparkElectricalComponent c,SparkTerminal x,SparkTerminal y)=>
+                c&&x&&y&&x!=y&&x.Owner==c&&y.Owner==c&&(c switch{
+                    // A/B are solver endpoints, not the workstation's logical input/output order.
+                    // Original resistor prefabs serialize A=Register_Output, B=Register_Input.
+                    // Preserve the native alias order for wiring; only membership is unordered.
+                    SparkResistor r=>r.TerminalA&&r.TerminalB&&r.TerminalA!=r.TerminalB&&
+                        ((r.TerminalA==x&&r.TerminalB==y)||(r.TerminalA==y&&r.TerminalB==x)),
+                    SparkDiode d=>d.AnodeTerminal==x&&d.CathodeTerminal==y,
+                    SparkCapacitor cap=>cap.PositiveTerminal==x&&cap.NegativeTerminal==y,
+                    _=>false});
+        }
+        private sealed class EarlyRecipe
+        {
+            internal readonly int n;
+            internal readonly string description;
+            internal readonly string[] targets;
+            internal readonly EarlyPart[] parts;
+            internal readonly (string a,string b)[] pairs;
+            internal EarlyRecipe(int n,string description,string[] targets,EarlyPart[] parts,(string,string)[] pairs)
+            {this.n=n;this.description=description;this.targets=targets;this.parts=parts;this.pairs=pairs;}
+        }
+        private static EarlyRecipe EarlyCircuitRecipe(int n)
+        {
+            switch(n)
+            {
+                case 21:return new EarlyRecipe(21,"Build a 5 V RC charging circuit with a 1 kOhm resistor and 1000 uF capacitor. Charge the capacitor near 5 V and verify that the charging resistor voltage drop settles near zero.",new[]{"level21_supply","level21_capacitor_voltage","level21_resistor_settled"},new[]{new EarlyPart("Register_Slot_L_TOP","R_CHARGE_Component","R_CHARGE_Input","R_CHARGE_Output",'R',1000f),new EarlyPart("Capacitor_Slot_01","C_STORE_Component","C_STORE_Input","C_STORE_Output",'C',0.001f)},new[]{("Battery_positive","SwitchInput"),("SwitchOutput","R_CHARGE_Input"),("R_CHARGE_Output","C_STORE_Input"),("C_STORE_Output","Battery_negative"),("LCD_Terminal_A","C_STORE_Input"),("LCD_Terminal_B","C_STORE_Output")});
+                case 22:return new EarlyRecipe(22,"Build a 5 V forward-biased diode and green LED indicator circuit. Identify anode and cathode, place the 1N4007 correctly, and confirm safe LED current.",new[]{"level22_supply","level22_diode_forward","level22_led_on","level22_safe_current"},new[]{new EarlyPart("Slot_01","R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",'R',330f),new EarlyPart("Slot_02","D_PROTECT_Component","D_PROTECT_Anode","D_PROTECT_Cathode",'D',0.7f)},new[]{("Battery_positive","SwitchInput"),("SwitchOutput","R_LIMIT_Input"),("R_LIMIT_Output","D_PROTECT_Anode"),("D_PROTECT_Cathode","LED_Anode"),("LED_Cathode","Battery_negative")});
+                case 23:return new EarlyRecipe(23,"Build a 5 V circuit using a 150 ohm current-limiting resistor, three forward-biased 1N4007 diodes in series, and a green LED. Verify diode polarity, safe current, and illumination.",new[]{"level23_supply","level23_diode1","level23_diode2","level23_diode3","level23_led_on","level23_safe_current"},new[]{new EarlyPart("Slot_01","R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",'R',150f),new EarlyPart("Slot_02","D_SERIES_1_Component","D_SERIES_1_Anode","D_SERIES_1_Cathode",'D',0.7f),new EarlyPart("Slot_03","D_SERIES_2_Component","D_SERIES_2_Anode","D_SERIES_2_Cathode",'D',0.7f),new EarlyPart("Slot_04","D_SERIES_3_Component","D_SERIES_3_Anode","D_SERIES_3_Cathode",'D',0.7f)},new[]{("Battery_positive","SwitchInput"),("SwitchOutput","R_LIMIT_Input"),("R_LIMIT_Output","D_SERIES_1_Anode"),("D_SERIES_1_Cathode","D_SERIES_2_Anode"),("D_SERIES_2_Cathode","D_SERIES_3_Anode"),("D_SERIES_3_Cathode","LED_Anode"),("LED_Cathode","Battery_negative")});
+                case 24:return new EarlyRecipe(24,"Build a 5 V circuit using a 330 ohm resistor and two antiparallel 1N4007 diodes. The forward diode must conduct, the reverse diode must block, and the green LED must illuminate at safe current.",new[]{"level24_supply","level24_d1_forward","level24_d2_blocked","level24_led_on","level24_safe_current","level24_resistor_voltage"},new[]{new EarlyPart("Slot_01","R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",'R',330f),new EarlyPart("Slot_02","D_FORWARD_Component","D_FORWARD_Anode","D_FORWARD_Cathode",'D',0.7f),new EarlyPart("Slot_03","D_REVERSE_Component","D_REVERSE_Anode","D_REVERSE_Cathode",'D',0.7f)},new[]{("Battery_positive","SwitchInput"),("SwitchOutput","R_LIMIT_Input"),("R_LIMIT_Output","D_FORWARD_Anode"),("D_FORWARD_Anode","D_REVERSE_Cathode"),("D_FORWARD_Cathode","D_REVERSE_Anode"),("D_FORWARD_Cathode","LED_Anode"),("LED_Cathode","Battery_negative")});
+                case 25:return new EarlyRecipe(25,"Build a 5 V diode OR gate using two independently controlled switches, two forward-biased 1N4007 diodes, a common 330 ohm resistor, and a green LED. With switch A ON and switch B OFF, verify the forward path and safe current. Test the other switch states using the truth table.",new[]{"level25_supply","level25_diode_a","level25_led_on","level25_safe_current","level25_resistor_voltage"},new[]{new EarlyPart("Slot_01","R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",'R',330f),new EarlyPart("Slot_02","D_OR_A_Component","D_OR_A_Anode","D_OR_A_Cathode",'D',0.7f),new EarlyPart("Slot_03","D_OR_B_Component","D_OR_B_Anode","D_OR_B_Cathode",'D',0.7f)},new[]{("Battery_positive","SwitchInput"),("Battery_positive","SwitchB_Input"),("SwitchOutput","D_OR_A_Anode"),("SwitchB_Output","D_OR_B_Anode"),("D_OR_A_Cathode","R_LIMIT_Input"),("D_OR_B_Cathode","R_LIMIT_Input"),("R_LIMIT_Output","LED_Anode"),("LED_Cathode","Battery_negative")});
+                case 26:return new EarlyRecipe(26,"Build a 5 V DC four-diode bridge rectifier. Forward diodes D1 and D4 deliver current through a 220 ohm resistor and green LED while D2 and D3 block. Verify bridge polarity, safe series current and the illuminated LED.",new[]{"level26_supply","level26_diode1_forward","level26_diode4_forward","level26_led_on","level26_safe_current","level26_resistor_voltage"},new[]{new EarlyPart("Slot_01","R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",'R',220f),new EarlyPart("Slot_02","D_BRIDGE_1_Component","D_BRIDGE_1_Anode","D_BRIDGE_1_Cathode",'D',0.7f),new EarlyPart("Slot_04","D_BRIDGE_2_Component","D_BRIDGE_2_Anode","D_BRIDGE_2_Cathode",'D',0.7f),new EarlyPart("Slot_03","D_BRIDGE_3_Component","D_BRIDGE_3_Anode","D_BRIDGE_3_Cathode",'D',0.7f),new EarlyPart("Slot_05","D_BRIDGE_4_Component","D_BRIDGE_4_Anode","D_BRIDGE_4_Cathode",'D',0.7f)},new[]{("Battery_positive","SwitchInput"),("SwitchOutput","D_BRIDGE_1_Anode"),("D_BRIDGE_1_Anode","D_BRIDGE_3_Cathode"),("Battery_negative","D_BRIDGE_4_Cathode"),("D_BRIDGE_4_Cathode","D_BRIDGE_2_Anode"),("D_BRIDGE_1_Cathode","D_BRIDGE_2_Cathode"),("D_BRIDGE_4_Anode","D_BRIDGE_3_Anode"),("D_BRIDGE_1_Cathode","R_LIMIT_Input"),("R_LIMIT_Output","LED_Anode"),("LED_Cathode","D_BRIDGE_4_Anode")});
+                case 27:return new EarlyRecipe(27,"Build a 5 V DC diode-isolated reservoir circuit. A 220 ohm charging resistor feeds a 1000 uF capacitor and a 330 ohm LED load branch. Observe capacitor charging and confirm the stable output. This level demonstrates DC energy storage, not AC ripple suppression.",new[]{"level27_supply","level27_diode_forward","level27_cap_charge","level27_led_on","level27_safe_current","level27_charge_resistor"},new[]{new EarlyPart("Slot_01","D_ISOLATE_Component","D_ISOLATE_Anode","D_ISOLATE_Cathode",'D',0.7f),new EarlyPart("Slot_02","R_CHARGE_Component","R_CHARGE_Input","R_CHARGE_Output",'R',220f),new EarlyPart("Slot_03","C_RESERVOIR_Component","C_RESERVOIR_Positive","C_RESERVOIR_Negative",'C',0.001f),new EarlyPart("Slot_04","R_LED_Component","R_LED_Input","R_LED_Output",'R',330f)},new[]{("Battery_positive","SwitchInput"),("SwitchOutput","D_ISOLATE_Anode"),("D_ISOLATE_Cathode","R_CHARGE_Input"),("R_CHARGE_Output","C_RESERVOIR_Positive"),("C_RESERVOIR_Negative","Battery_negative"),("C_RESERVOIR_Positive","R_LED_Input"),("R_LED_Output","LED_Anode"),("LED_Cathode","Battery_negative")});
+                default:return null;
+            }
+        }
+        private static bool EarlyTargetsMatch(SparkLevelDefinition d)
+        {
+            var t=d.Targets;
+            bool T(int i,int kind,string component,string a,string b,float minV,float maxV,float minI,float maxI,
+                bool useV,bool useI,bool conduction)
+            {
+                if(i>=t.Length||t[i]==null)return false;
+                var x=t[i];
+                return (int)x.Type==kind&&x.TargetComponentId==component&&x.RequiredPositiveTerminalId==a&&
+                    x.RequiredNegativeTerminalId==b&&Mathf.Approximately(x.MinimumVoltage,minV)&&
+                    Mathf.Approximately(x.MaximumVoltage,maxV)&&Mathf.Approximately(x.MinimumCurrent,minI)&&
+                    Mathf.Approximately(x.MaximumCurrent,maxI)&&Mathf.Approximately(x.MinimumPower,0f)&&
+                    Mathf.Approximately(x.MaximumPower,0f)&&!x.UseMaximumPower&&x.UseMaximumVoltage==useV&&
+                    x.UseMaximumCurrent==useI&&x.RequireConduction==conduction&&x.RequireElectricalEnabled&&!x.Inverted;
+            }
+            switch(d.LevelNumber)
+            {
+                case 21:return T(0,5,"PowerSupply_01","Battery_positive","Battery_negative",4.8f,5.2f,0f,0f,true,false,false)&&
+                    T(1,5,"C_STORE_Component","C_STORE_Input","C_STORE_Output",4.75f,5.1f,0f,0f,true,false,false)&&
+                    T(2,5,"R_CHARGE_Component","R_CHARGE_Input","R_CHARGE_Output",0f,0.25f,0f,0f,true,false,false);
+                case 22:return T(0,5,"PowerSupply_01","Battery_positive","Battery_negative",4.8f,5.2f,0f,0f,true,false,false)&&
+                    T(1,5,"D_PROTECT_Component","D_PROTECT_Anode","D_PROTECT_Cathode",0.45f,1f,0f,0f,true,false,false)&&
+                    T(2,3,"led","LED_Anode","LED_Cathode",0f,0f,0f,0f,false,false,false)&&
+                    T(3,6,"R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",0f,0f,0.005f,0.008f,false,true,false);
+                case 23:return T(0,5,"PowerSupply_01","Battery_positive","Battery_negative",4.8f,5.2f,0f,0f,true,false,false)&&
+                    T(1,5,"D_SERIES_1_Component","D_SERIES_1_Anode","D_SERIES_1_Cathode",0.45f,1f,0f,0f,true,false,false)&&
+                    T(2,5,"D_SERIES_2_Component","D_SERIES_2_Anode","D_SERIES_2_Cathode",0.45f,1f,0f,0f,true,false,false)&&
+                    T(3,5,"D_SERIES_3_Component","D_SERIES_3_Anode","D_SERIES_3_Cathode",0.45f,1f,0f,0f,true,false,false)&&
+                    T(4,3,"led","LED_Anode","LED_Cathode",0f,0f,0f,0f,false,false,false)&&
+                    T(5,6,"R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",0f,0f,0.0045f,0.0065f,false,true,false);
+                case 24:return T(0,5,"PowerSupply_01","Battery_positive","Battery_negative",4.8f,5.2f,0f,0f,true,false,false)&&
+                    T(1,5,"D_FORWARD_Component","D_FORWARD_Anode","D_FORWARD_Cathode",0.45f,1f,0f,0f,true,false,false)&&
+                    T(2,6,"D_REVERSE_Component","D_REVERSE_Anode","D_REVERSE_Cathode",0f,0f,0f,0.00005f,false,true,false)&&
+                    T(3,3,"led","LED_Anode","LED_Cathode",0f,0f,0f,0f,false,false,false)&&
+                    T(4,6,"R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",0f,0f,0.005f,0.008f,false,true,false)&&
+                    T(5,5,"R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",2f,2.6f,0f,0f,true,false,false);
+                case 25:return T(0,5,"PowerSupply_01","Battery_positive","Battery_negative",4.8f,5.2f,0f,0f,true,false,false)&&
+                    T(1,5,"D_OR_A_Component","D_OR_A_Anode","D_OR_A_Cathode",0.45f,1f,0f,0f,true,false,false)&&
+                    T(2,3,"led","LED_Anode","LED_Cathode",0f,0f,0f,0f,false,false,false)&&
+                    T(3,6,"R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",0f,0f,0.005f,0.008f,false,true,false)&&
+                    T(4,5,"R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",2f,2.6f,0f,0f,true,false,false);
+                case 26:return T(0,5,"PowerSupply_01","Battery_positive","Battery_negative",4.8f,5.2f,0f,0f,true,false,false)&&
+                    T(1,5,"D_BRIDGE_1_Component","D_BRIDGE_1_Anode","D_BRIDGE_1_Cathode",0.45f,1f,0f,0f,true,false,false)&&
+                    T(2,5,"D_BRIDGE_4_Component","D_BRIDGE_4_Anode","D_BRIDGE_4_Cathode",0.45f,1f,0f,0f,true,false,false)&&
+                    T(3,3,"led","LED_Anode","LED_Cathode",0f,0f,0f,0f,false,false,false)&&
+                    T(4,6,"R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",0f,0f,0.006f,0.009f,false,true,false)&&
+                    T(5,5,"R_LIMIT_Component","R_LIMIT_Input","R_LIMIT_Output",1.3f,1.9f,0f,0f,true,false,false);
+                case 27:return T(0,5,"PowerSupply_01","Battery_positive","Battery_negative",4.8f,5.2f,0f,0f,true,false,false)&&
+                    T(1,5,"D_ISOLATE_Component","D_ISOLATE_Anode","D_ISOLATE_Cathode",0.45f,1f,0f,0f,true,false,false)&&
+                    T(2,5,"C_RESERVOIR_Component","C_RESERVOIR_Positive","C_RESERVOIR_Negative",3.1f,3.7f,0f,0f,true,false,false)&&
+                    T(3,3,"led","LED_Anode","LED_Cathode",0f,0f,0f,0f,false,false,false)&&
+                    T(4,6,"R_LED_Component","R_LED_Input","R_LED_Output",0f,0f,0.003f,0.006f,false,true,false)&&
+                    T(5,5,"R_CHARGE_Component","R_CHARGE_Input","R_CHARGE_Output",0.7f,1.2f,0f,0f,true,false,false);
+                default:return false;
+            }
+        }
+        private sealed class EarlyCircuit
+        {
+            internal EarlyRecipe recipe;
+            internal SparkLevelDefinition definition;
+            internal SparkLevelLayout layout,prefab;
+            internal SparkPowerSupply supply;
+            internal SparkSwitch main,branch;
+            internal SparkLED led;
+            internal SparkLCDMeter meter;
+            internal SparkShelfSlot[] slots;
+            internal SparkObjectShelf shelf;
+            internal SparkManualShelfPlacement placement;
+        }
+        private bool TryBindEarlyCircuit(SparkAILevelContext level,EarlyRecipe recipe,out EarlyCircuit q,out string reason)
+        {
+            q=null;reason="Early-circuit definition, source or native workstation changed.";
+            var d=level.Definition;var l=level.Layout;var prefab=executive.ActiveLevelManager.LayoutLoader.ActiveSourcePrefab;
+            if(recipe==null||!d||!l||!prefab||prefab.LevelDefinition!=d||d.LevelNumber!=recipe.n||
+                System.Text.RegularExpressions.Regex.Replace(d.Description??"",@"\s+"," ").Trim()!=recipe.description||
+                d.SourceCount!=1||d.TargetCount!=recipe.targets.Length||d.RequireClosedReturn!=(recipe.n!=21)||!d.RejectShortCircuit||
+                !d.RejectTargetShort||d.CompletionModeValue!=SparkLevelDefinition.CompletionMode.AllTargets||
+                !d.Targets.Select(t=>t.TargetId).SequenceEqual(recipe.targets)||!EarlyTargetsMatch(d))return false;
+            var source=d.PowerSources[0];var b=l.SceneBindings;
+            if(source.SourceName!="PowerSupply_01"||source.PositiveTerminalId!="Battery_positive"||
+                source.NegativeTerminalId!="Battery_negative"||!Mathf.Approximately(source.NominalVoltage,5f)||
+                !b.TryGetComponent("PowerSupply_01",out var sc)||sc is not SparkPowerSupply supply||
+                !b.TryGetComponent("Power_Switch",out var sw)||sw is not SparkSwitch main||
+                !Mathf.Approximately(supply.OutputVoltage,5f)||!Mathf.Approximately(supply.CurrentLimit,1f)||
+                l.GetComponentsInChildren<SparkPowerSupply>(false).Count(x=>x&&x.isActiveAndEnabled)!=1)return false;
+            SparkLED led=null;SparkLCDMeter meter=null;SparkSwitch branch=null;
+            if(recipe.n==21)
+            {
+                if(!b.TryGetComponent("LCD_Displey",out var mm)||mm is not SparkLCDMeter m||
+                    m.IsInlineCurrentMode||m.MeterResistanceOhms<1000f)return false;
+                meter=m;
+            }
+            else
+            {
+                if(!b.TryGetComponent("led",out var ll)||ll is not SparkLED light||
+                    !Mathf.Approximately(light.ForwardVoltage,2f)||light.ReverseVoltageLimit<5f)return false;
+                // Bound nominal current conservatively using the native 5 V, LED and
+                // declared forward drops, then monitor the real native fault flags.
+                int diodeCount=recipe.n==23?3:recipe.n==26?2:1;
+                float resistance=recipe.n==23?150f:recipe.n==26?220f:330f;
+                if((5f-1.9f-diodeCount*.65f)/resistance>light.MaximumForwardCurrent)return false;
+                led=light;
+            }
+            if(recipe.n==25)
+            {
+                if(!b.TryGetComponent("Power_Switch_B",out var sb)||sb is not SparkSwitch other||other==main)return false;
+                branch=other;
+            }
+            var slots=new SparkShelfSlot[recipe.parts.Length];
+            for(int i=0;i<slots.Length;i++)
+            {
+                var part=recipe.parts[i];
+                var match=l.GetComponentsInChildren<SparkShelfSlot>(true).Where(x=>x&&x.isActiveAndEnabled&&
+                    x.Kind==SparkShelfSlotKind.Workstation&&x.SlotId==part.slot).ToArray();
+                if(match.Length!=1||!match[0].EnableSmartBinding||!match[0].HasValidSmartBindingIds||
+                    match[0].RuntimeComponentId!=part.component||match[0].RuntimeTerminalAId!=part.a||
+                    match[0].RuntimeTerminalBId!=part.b)return false;
+                slots[i]=match[0];
+            }
+            var shelves=FindObjectsByType<SparkObjectShelf>(FindObjectsSortMode.None).Where(x=>x&&x.isActiveAndEnabled).ToArray();
+            var tools=FindObjectsByType<SparkManualShelfPlacement>(FindObjectsSortMode.None).Where(x=>x&&x.isActiveAndEnabled).ToArray();
+            if(shelves.Length!=1||tools.Length!=1||tools[0].HasSelection)
+            {reason="Native shelf unavailable or busy.";return false;}
+            q=new EarlyCircuit{recipe=recipe,definition=d,layout=l,prefab=prefab,supply=supply,main=main,branch=branch,
+                led=led,meter=meter,slots=slots,shelf=shelves[0],placement=tools[0]};reason=null;return true;
+        }
+        private bool ReadEarlyCircuit(EarlyCircuit q,SparkAILevelContext level,bool requireStock,bool requireWires,
+            out List<(SparkTerminal a,SparkTerminal b)> missing,out string reason)
+        {
+            missing=new();reason="Early circuit identity, stock, or exact wiring changed.";
+            bool Healthy(SparkElectricalComponent c)=>c&&c.isActiveAndEnabled&&c.ElectricalEnabled;
+            if(q==null||q.layout!=level.Layout||q.definition!=level.Definition||!Healthy(q.supply)||!Healthy(q.main)||
+                q.supply.IsOverloaded||!Mathf.Approximately(q.supply.OutputVoltage,5f)||
+                !Mathf.Approximately(q.supply.CurrentLimit,1f))return false;
+            var b=level.Layout.SceneBindings;var pins=new Dictionary<string,SparkTerminal>(StringComparer.Ordinal);
+            bool Fixed(string id,SparkTerminal pin)
+            {
+                if(!pin||!pin.isActiveAndEnabled||b.ResolveLiveTerminal(level.Layout,id,out var t)!=
+                    SparkLevelSceneBindings.TerminalResolution.Resolved||t!=pin||
+                    !AuthoredCounterpart(t,level.Layout.transform,q.prefab.transform))return false;
+                pins.Add(id,t);return true;
+            }
+            if(!Fixed("Battery_positive",q.supply.PositiveTerminal)||!Fixed("Battery_negative",q.supply.NegativeTerminal)||
+                !Fixed("SwitchInput",q.main.InputTerminal)||!Fixed("SwitchOutput",q.main.OutputTerminal))return false;
+            if(q.recipe.n==21)
+            {
+                if(!Healthy(q.meter)||q.meter.IsInlineCurrentMode||q.meter.MeterResistanceOhms<1000f||
+                    !Fixed("LCD_Terminal_A",q.meter.TerminalA)||!Fixed("LCD_Terminal_B",q.meter.TerminalB))return false;
+            }
+            else if(!Healthy(q.led)||q.led.IsOverCurrent||q.led.IsReverseVoltageExceeded||
+                !Fixed("LED_Anode",q.led.AnodeTerminal)||!Fixed("LED_Cathode",q.led.CathodeTerminal))return false;
+            if(q.recipe.n==25&&(!Healthy(q.branch)||!Fixed("SwitchB_Input",q.branch.InputTerminal)||
+                !Fixed("SwitchB_Output",q.branch.OutputTerminal)))return false;
+            for(int i=0;i<q.slots.Length;i++)
+            {
+                var slot=q.slots[i];var spec=q.recipe.parts[i];var item=slot?slot.InstalledItem:null;
+                if(!slot||!slot.isActiveAndEnabled||!slot.transform.IsChildOf(level.Layout.transform))return false;
+                if(!item)
+                {
+                    if(requireStock||slot.Occupant||
+                        b.ResolveLiveTerminal(level.Layout,spec.a,out _)!=SparkLevelSceneBindings.TerminalResolution.RUNTIME_SLOT_UNPOPULATED||
+                        b.ResolveLiveTerminal(level.Layout,spec.b,out _)!=SparkLevelSceneBindings.TerminalResolution.RUNTIME_SLOT_UNPOPULATED)return false;
+                    continue;
+                }
+                // The native inventory must already contain the exact prescribed component;
+                // wrong occupants are deliberately not touched in these lessons.
+                var part=spec.Match(item);
+                if(!Healthy(part)||item.IsMoving||item.CurrentSlot!=slot)
+                {reason="Native stock mismatch in "+spec.slot+" (installed "+item.ItemId+
+                    "; expected "+spec.kind+" "+spec.value+"); retain player stock and wires.";return false;}
+                if(!b.TryGetComponent(spec.component,out var bound)||bound!=part)
+                {reason="Native component alias mismatch in "+spec.slot+": "+spec.component;return false;}
+                var aState=b.ResolveLiveTerminal(level.Layout,spec.a,out var a);
+                var zState=b.ResolveLiveTerminal(level.Layout,spec.b,out var z);
+                if(aState!=SparkLevelSceneBindings.TerminalResolution.Resolved||
+                    zState!=SparkLevelSceneBindings.TerminalResolution.Resolved)
+                {reason="Native terminal alias unresolved in "+spec.slot+": "+spec.a+"="+aState+
+                    ", "+spec.b+"="+zState;return false;}
+                if(!spec.Pins(part,a,z))
+                {reason="Native terminal ownership/polarity mismatch in "+spec.slot+": "+a.name+" / "+z.name;return false;}
+                pins.Add(spec.a,a);pins.Add(spec.b,z);
+            }
+            if(pins.Values.Distinct().Count()!=pins.Count)return false;
+            var expected=new HashSet<(int,int)>();var resolved=new List<(SparkTerminal a,SparkTerminal b)>();
+            foreach(var pair in q.recipe.pairs)
+                if(pins.TryGetValue(pair.a,out var a)&&pins.TryGetValue(pair.b,out var z))
+                {if(!expected.Add(TerminalPair(a,z)))return false;resolved.Add((a,z));}
+                else if(requireStock)return false;
+            var circuit=executive.ActiveLevelManager.CircuitSystem;
+            nativeEdges.Clear();circuit.CopyConnections(nativeEdges);var contacts=new HashSet<(int,int)>();
+            if(!CollectAuthoredHarness(level,expected,contacts,out reason,q.prefab)||!nativeHarnessPairs.IsSubsetOf(expected))
+            {reason=reason??"Unreviewed conductive harness.";return false;}
+            var actual=new HashSet<(int,int)>();var endpoints=new HashSet<SparkTerminal>(pins.Values);
+            bool InCircuit(SparkTerminal t)=>t&&(t.transform.IsChildOf(q.layout.transform)||endpoints.Contains(t));
+            foreach(var edge in nativeEdges)
+            {
+                if(!edge.A||!edge.B||(!InCircuit(edge.A)&&!InCircuit(edge.B)))continue;
+                var pair=TerminalPair(edge.A,edge.B);
+                if(edge.Kind==SparkConnectionKind.Wire&&contacts.Contains(pair))continue;
+                if(edge.Kind!=SparkConnectionKind.Wire||!expected.Contains(pair)||nativeHarnessPairs.Contains(pair)||!actual.Add(pair))
+                {reason="Unexpected existing connection; preserve player wiring.";return false;}
+            }
+            foreach(var pair in resolved)
+                if(!actual.Contains(TerminalPair(pair.a,pair.b))&&!nativeHarnessPairs.Contains(TerminalPair(pair.a,pair.b)))
+                {
+                    if(requireWires){reason="Native circuit incomplete.";return false;}
+                    if(!pair.a.CanConnectTo(pair.b,SparkConnectionKind.Wire,SparkConnectionDirection.Bidirectional,out reason))return false;
+                    missing.Add(pair);
+                }
+            if(missing.SelectMany(x=>new[]{x.a,x.b}).GroupBy(x=>x).Any(g=>g.Key.ConnectionCount+g.Count()>g.Key.MaxConnections))
+            {reason="Native wire capacity insufficient.";return false;}
+            if(requireStock)
+            {
+                // Verify every objective's native electrical owner and exact endpoints.
+                foreach(var t in level.Definition.Targets)
+                    if(t.Inverted||!t.RequireElectricalEnabled||!b.TryGetComponent(t.TargetComponentId,out var owner)||!Healthy(owner)||
+                        !pins.TryGetValue(t.RequiredPositiveTerminalId,out var a)||!pins.TryGetValue(t.RequiredNegativeTerminalId,out var z)||
+                        a.Owner!=owner||z.Owner!=owner)
+                    {reason="Native objective owner and endpoint mismatch.";return false;}
+            }
+            reason=null;return true;
+        }
+        private string StartEarlyCircuit(LevelGamePlayManager manager,SparkAILevelContext level,EarlyRecipe recipe)
+        {
+            if(manager.IsCompleted||manager.IsFailed||!BoardToolsIdle())return Message("Restart native mission or release active tools.");
+            if(!NoCompetingReview(level,out var reason)||!TryBindEarlyCircuit(level,recipe,out var q,out reason)||
+                !ReadEarlyCircuit(q,level,false,false,out _,out reason))return Message(reason??"Native early contract admission refused.");
+            ClearPending();activePlan=null;activeRoot=level.Layout.transform;activeCircuit=manager.CircuitSystem;
+            cancelRequested=pauseRequested=false;completedSteps=0;totalSteps=recipe.parts.Length+recipe.pairs.Length+2;
+            currentAction="Native RC/diode construction";WiringOperationRevision++;
+            SetPhase(ExecutionPhase.Running);activeRoutine=StartCoroutine(GuardV12Routine(RunEarlyCircuit(q,manager)));
+            return Message("AUTO started: source-reviewed native RC/diode contract, Level "+recipe.n+".");
+        }
+        private IEnumerator RunEarlyCircuit(EarlyCircuit q,LevelGamePlayManager manager)
+        {
+            yield return null;
+            string reason=null;
+            bool Valid(bool powered)=>mode==OperatingMode.Auto&&!cancelRequested&&!pauseRequested&&q.layout&&q.supply&&q.main&&
+                q.shelf&&q.placement&&q.supply.IsOutputActive==powered&&manager.ActiveLevel==q.definition&&
+                manager.LayoutLoader.ActiveSourcePrefab==q.prefab&&ContextMatches(out _,!powered)&&
+                !BodyHoldsEngineering(out _)&&BoardToolsIdle()&&!q.placement.HasSelection;
+            bool IsolateSwitch(SparkSwitch s)
+            {
+                if(!s||!s.IsClosed)return true;
+                var result=s.Toggle(new SparkInteractionContext(this,s,SparkInteractionType.Toggle,SparkToolType.Select,
+                    s.transform.position,Vector3.up,default,s.gameObject));
+                return result.Succeeded&&!s.IsClosed;
+            }
+            nativeCommissionSupply=q.supply;
+            if(cancelRequested||pauseRequested||!ContextMatches(out reason,false)||
+                !SetNativeCommissionOutput(q.supply,false).Succeeded||q.supply.IsOutputActive||!Valid(false)||
+                !IsolateSwitch(q.main)||!IsolateSwitch(q.branch))
+            {FinishFailure(reason??"Native supply/switch isolation refused.");yield break;}
+            completedSteps++;
+            for(int i=0;i<q.slots.Length;i++)
+            {
+                if(!Valid(false)||q.main.IsClosed||(q.branch&&q.branch.IsClosed)||
+                    !GetContext(out _,out var level,out reason)||!ReadEarlyCircuit(q,level,false,false,out _,out reason))
+                {FinishFailure(reason??"Native stock admission changed.");yield break;}
+                var slot=q.slots[i];var spec=q.recipe.parts[i];var item=slot.InstalledItem;
+                currentAction="Install "+spec.component;
+                if(!item)
+                {
+                    var stock=q.shelf.RegisteredItems.Where(x=>x&&x.IsInStorage&&x.CurrentSlot&&
+                        x.CurrentSlot==x.PreferredStorageSlot&&x.CurrentSlot.InstalledItem==x&&x.CanBeSelected&&
+                        spec.Match(x)&&q.placement.AllowsPlacement(x,slot)&&slot.CanAccept(x)&&q.shelf.CanMoveItemSafely(x))
+                        .OrderBy(x=>x.CurrentSlot.SlotId,StringComparer.Ordinal).ThenBy(x=>x.ItemId,StringComparer.Ordinal).ToArray();
+                    if(stock.Length==0||stock.Select(x=>x.CurrentSlot.SlotId).Distinct().Count()!=stock.Length)
+                    {FinishFailure("Native eligible stock absent or ambiguous: "+spec.slot);yield break;}
+                    item=stock[0];bool accepted=false;
+                    try{accepted=q.placement.SelectItem(item)&&q.placement.SelectedItem==item&&q.placement.TryPlaceAt(slot);}
+                    finally{if(q.placement&&q.placement.SelectedItem==item)q.placement.CancelSelection();}
+                    if(!accepted){FinishFailure("Native shelf rejected "+spec.slot);yield break;}
+                    double untilStock=Time.realtimeSinceStartupAsDouble+15d;
+                    while(Valid(false)&&Time.realtimeSinceStartupAsDouble<untilStock)
+                    {
+                        if(!item.IsMoving&&slot.InstalledItem==item&&ReadEarlyCircuit(q,level,false,false,out _,out reason))break;
+                        yield return null;
+                    }
+                    if(!Valid(false)||item.IsMoving||slot.InstalledItem!=item||!ReadEarlyCircuit(q,level,false,false,out _,out reason))
+                    {FinishFailure(reason??"Native stock binding did not settle.");yield break;}
+                }
+                completedSteps++;Note("Native stock and ordered terminal identities verified: "+spec.slot,false);
+            }
+            if(!GetContext(out _,out var finalLevel,out reason)){FinishFailure(reason);yield break;}
+            for(int i=0;i<q.recipe.pairs.Length;i++)
+            {
+                if(!Valid(false)||q.main.IsClosed||(q.branch&&q.branch.IsClosed)||
+                    !ReadEarlyCircuit(q,finalLevel,true,false,out var pending,out reason))
+                {FinishFailure(reason??"Native circuit wiring admission changed.");yield break;}
+                if(pending.Count==0)break;
+                var pair=pending[0];currentAction="Commit exact native circuit wire";int rev=activeCircuit.TopologyVersion;
+                if(!CommitNativeExactAutoWire(pair.a,pair.b,out reason)||activeCircuit.TopologyVersion!=rev+1)
+                {FinishFailure(reason??"Native wire revision mismatch.");yield break;}
+                yield return null;
+            }
+            if(!Valid(false)||q.main.IsClosed||(q.branch&&q.branch.IsClosed)||
+                !ReadEarlyCircuit(q,finalLevel,true,true,out _,out reason))
+            {FinishFailure(reason??"Native circuit incomplete.");yield break;}
+            completedSteps+=q.recipe.pairs.Length;
+            var closed=q.main.Toggle(new SparkInteractionContext(this,q.main,SparkInteractionType.Toggle,SparkToolType.Select,
+                q.main.transform.position,Vector3.up,default,q.main.gameObject));
+            if(!closed.Succeeded||!q.main.IsClosed){FinishFailure("Native main switch refused closure.");yield break;}
+            int topology=activeCircuit.TopologyVersion;
+            double until=Time.realtimeSinceStartupAsDouble+8d;
+            while(Valid(false)&&!manager.HasCurrentElectricalEvaluation&&Time.realtimeSinceStartupAsDouble<until)
+            {manager.EvaluateNow();yield return null;}
+            if(!Valid(false)||!manager.HasCurrentElectricalEvaluation||manager.SourceShorted||manager.TargetShorted||manager.Overloaded||
+                activeCircuit.TopologyVersion!=topology||!ReadEarlyCircuit(q,finalLevel,true,true,out _,out reason))
+            {FinishFailure(reason??"Native isolated safety gate rejected.");yield break;}
+            int prior=manager.LastEvaluatedSolveRevision;
+            if(!SetNativeCommissionOutput(q.supply,true).Succeeded||!q.supply.IsOutputActive)
+            {FinishFailure("Native output refused.");yield break;}
+            // RC charging is owned by the existing level-local transient driver.
+            currentAction="Wait for fresh native electrical objectives";until=Time.realtimeSinceStartupAsDouble+45d;float next=0;
+            while(Time.realtimeSinceStartupAsDouble<until)
+            {
+                if(!Valid(true)||!q.main.IsClosed||(q.branch&&q.branch.IsClosed)||activeCircuit.TopologyVersion!=topology||
+                    !ReadEarlyCircuit(q,finalLevel,true,true,out _,out reason)||manager.IsFailed||
+                    manager.SourceShorted||manager.TargetShorted||manager.Overloaded)
+                {FinishFailure(reason??"Native powered circuit safety gate rejected.");yield break;}
+                if(NativeGateVerified(()=>manager.HasCurrentElectricalEvaluation&&manager.LastEvaluatedSolveRevision!=prior&&
+                    manager.IsCompleted&&manager.SatisfiedTargetCount==q.recipe.targets.Length,ref next))
+                {completedSteps++;FinishSuccess("Native RC/diode circuit and all official objectives verified.");yield break;}
+                yield return null;
+            }
+            FinishFailure("Native electrical objectives did not verify; supply isolated, confirmed cables retained.");
         }
 
         // Slot placement is derived from the catalog's original replacement declaration, not a

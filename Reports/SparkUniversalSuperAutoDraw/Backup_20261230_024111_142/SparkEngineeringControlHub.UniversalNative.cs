@@ -1,0 +1,827 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using AAAUI.VFX;
+using ProjectSpark.AI.Tutorial;
+using ProjectSpark.AutoDrawFactory;
+using ProjectSpark.Circuit;
+using ProjectSpark.Electrical;
+using ProjectSpark.Gameplay;
+using ProjectSpark.Gameplay.Shelf;
+using ProjectSpark.UI.VisualTeaching;
+using UnityEngine;
+
+namespace ProjectSpark.SparkV5.Pro
+{
+    // Not an additional manager. The existing hub retains the only AI action lease.
+    public sealed partial class SparkEngineeringControlHub
+    {
+        private SparkNativeWiringPlan nativeDraft;
+        private SparkNativeDrawCatalog.Record nativeRecord;
+        private SparkLevelLayout nativeLayout;
+        private bool NativeDraft(SparkNativeWiringPlan p) => p && p == nativeDraft;
+        private readonly List<SparkCircuitConnection> nativeEdges = new();
+        private static (int,int) TerminalPair(SparkTerminal a, SparkTerminal b)
+        {
+            int x=a.GetInstanceID(), y=b.GetInstanceID();
+            return x<y?(x,y):(y,x);
+        }
+
+        // A prefab-authored conductive cable registers contact edges through its own
+        // two internal terminals. Reconcile only exact unchanged source identities.
+        private readonly HashSet<(int,int)> nativeHarnessPairs = new();
+        private static bool SameAuthoredPose(Transform live, Transform source, Transform root, Transform sourceRoot)
+            => live && source && Vector3.Distance(root.InverseTransformPoint(live.position),
+                sourceRoot.InverseTransformPoint(source.position)) <= .002f &&
+                Quaternion.Angle(Quaternion.Inverse(root.rotation)*live.rotation,
+                    Quaternion.Inverse(sourceRoot.rotation)*source.rotation) <= .5f;
+
+        private static T AuthoredCounterpart<T>(T live, Transform root, Transform sourceRoot) where T:Component
+        {
+            if(!live || !root || !sourceRoot || !live.transform.IsChildOf(root))return null;
+            var path=new Stack<Transform>();
+            for(var node=live.transform;node!=root;node=node.parent)path.Push(node);
+            var target=sourceRoot;
+            while(path.Count>0)
+            {
+                var node=path.Pop(); int index=node.GetSiblingIndex();
+                if(index>=target.childCount)return null;
+                target=target.GetChild(index);
+                if(target.name!=node.name)return null;
+            }
+            var components=target.GetComponents<T>();
+            return components.Length==1 && SameAuthoredPose(live.transform,target,root,sourceRoot)?components[0]:null;
+        }
+
+        private static bool PairReachable(HashSet<(int,int)> links,int from,int to)
+        {
+            var visited=new HashSet<int>{from};var queue=new Queue<int>();queue.Enqueue(from);
+            while(queue.Count>0)
+            {
+                int n=queue.Dequeue();if(n==to)return true;
+                foreach(var edge in links)
+                {
+                    int next=edge.Item1==n?edge.Item2:edge.Item2==n?edge.Item1:n;
+                    if(visited.Add(next))queue.Enqueue(next);
+                }
+            }
+            return false;
+        }
+
+        private bool CollectAuthoredHarness(SparkAILevelContext level,HashSet<(int,int)> expected,
+            HashSet<(int,int)> contacts,out string reason)
+        {
+            reason=null;nativeHarnessPairs.Clear();
+            var root=level.Layout.transform;var sourceRoot=nativeRecord.source.transform;
+            foreach(var wire in level.Layout.GetComponentsInChildren<SparkSingleWire>(false))
+            {
+                if(!wire || (!wire.HasTerminalAConnection&&!wire.HasTerminalBConnection))continue;
+                var source=AuthoredCounterpart(wire,root,sourceRoot);
+                if(!source||!wire.IsConducting||!Mathf.Approximately(wire.WireResistance,source.WireResistance)||
+                    wire.WireResistance>.01f||!wire.TerminalA||!wire.TerminalB||wire.TerminalA==wire.TerminalB||
+                    AuthoredCounterpart(wire.TerminalA,root,sourceRoot)!=source.TerminalA||
+                    AuthoredCounterpart(wire.TerminalB,root,sourceRoot)!=source.TerminalB)
+                    continue; // unrecognized contacts are rejected by the ordinary edge audit below
+                var local=new HashSet<(int,int)>();
+                bool Contact(bool connected,SparkTerminal inner,SparkTerminal outer,SparkWireContact contact,
+                    SparkWireContact connectedSource,SparkWireContact authored)
+                {
+                    if(!connected)return true;
+                    if(!inner||!outer||!outer.isActiveAndEnabled||inner==outer||outer.transform.IsChildOf(wire.transform)||!contact||!authored||
+                        contact!=connectedSource||contact.Wire!=wire||AuthoredCounterpart(contact,root,sourceRoot)!=authored||
+                        !AuthoredCounterpart(outer,root,sourceRoot))return false;
+                    var pair=TerminalPair(inner,outer);
+                    return nativeEdges.Count(e=>e.A&&e.B&&e.Kind==SparkConnectionKind.Wire&&
+                        TerminalPair(e.A,e.B)==pair)==1&&local.Add(pair);
+                }
+                if(!Contact(wire.HasTerminalAConnection,wire.TerminalA,wire.ConnectedTerminalA,wire.ContactA,
+                    wire.ConnectedSourceA,source.ContactA)||
+                    !Contact(wire.HasTerminalBConnection,wire.TerminalB,wire.ConnectedTerminalB,wire.ContactB,
+                    wire.ConnectedSourceB,source.ContactB))continue;
+                foreach(var pair in local)
+                    if(!contacts.Add(pair)){reason="Duplicate native harness contact.";return false;}
+                if(wire.IsFullyConnected)
+                {
+                    var pair=TerminalPair(wire.ConnectedTerminalA,wire.ConnectedTerminalB);
+                    if(pair.Item1==pair.Item2||!nativeHarnessPairs.Add(pair))
+                    {reason="Shorted or duplicate native harness.";return false;}
+                }
+            }
+            // Do not let an authored harness (or chain of them) merge distinct planned nets.
+            if(nativeHarnessPairs.Count==0)return true;
+            var all=new HashSet<(int,int)>(expected);all.UnionWith(nativeHarnessPairs);
+            var nodes=expected.SelectMany(e=>new[]{e.Item1,e.Item2}).Distinct().ToArray();
+            for(int i=0;i<nodes.Length;i++)for(int j=i+1;j<nodes.Length;j++)
+                if(PairReachable(all,nodes[i],nodes[j])&&!PairReachable(expected,nodes[i],nodes[j]))
+                {reason="Authored harness joins different native contract nets.";return false;}
+            return true;
+        }
+
+        // Existing asset review remains authoritative, including revoked/stale or ambiguous reviews.
+        // An absent/rebuilding Factory index never silently authorizes another path.
+        private bool NoCompetingReview(SparkAILevelContext level, out string reason)
+        {
+            reason=null;
+            string key=LayoutKey(level.Layout.name);
+            if(loadedPlans==null) Reload();
+            if(loadedPlans!=null && loadedPlans.Any(p=>p && p.LevelNumber==level.Definition.LevelNumber
+                && p.LayoutName==key && p.HasRecordedApproval))
+            { reason="Existing native plan review is stale or ambiguous. Resolve it before AI construction."; return false; }
+            if(!SparkFactoryPlanIndex.TryGet(level.Definition.LevelNumber,key,out var factory,out reason)) return false;
+            if(factory!=null && factory.Any(p=>p && p.HasRecordedReview))
+            {reason="Existing Factory review is stale or ambiguous. Resolve it before AI construction.";return false;}
+            return true;
+        }
+
+        private SparkNativeWiringPlan FindActionPlan(SparkAILevelContext level,out string reason,bool requireRevision=false)
+        {
+            var reviewed=FindApprovedPlan(level,out reason,requireRevision);
+            if(reviewed)return reviewed;
+            if(!NoCompetingReview(level,out string reviewReason)){reason=reviewReason;return null;}
+            string key=LayoutKey(level.Layout.name);
+            // The old direct LED objective has no verified current-limited construction route.
+            if(level.Definition.LevelNumber==2){reason="No current-limited native Auto Draw contract for this mission. Manual controls remain available.";return null;}
+            // Board/workshop phases must use their own controller, never a simple wire recipe.
+            if(level.Definition.LevelNumber>=94){reason="This mission requires a native board or workshop procedure.";return null;}
+            var prefab=executive.ActiveLevelManager.LayoutLoader.ActiveSourcePrefab;
+            var record=SparkNativeDrawCatalog.Find(level.Definition,prefab);
+            if(record==null || record.pairs==null || record.pairs.Length==0 ||
+                string.IsNullOrWhiteSpace(record.evidence)||string.IsNullOrWhiteSpace(record.revision))
+            {reason="No unique source-declared wire contract. Proposed teaching diagrams are not executable. Use native controls.";return null;}
+#if UNITY_EDITOR
+            if(SparkNativeWiringPlan.AuthoredRevision(level.Definition,prefab,record.evidence)!=record.revision)
+            {reason="Native source contract is stale. Rebuild the Native Draw Catalog.";return null;}
+#endif
+            if(nativeLayout!=level.Layout || nativeRecord!=record || !NativeDraft(nativeDraft))
+            {
+                if(IsExecuting){reason="Another native operation owns the contract.";return null;}
+                if(nativeDraft)Destroy(nativeDraft);
+                nativeDraft=ScriptableObject.CreateInstance<SparkNativeWiringPlan>();
+                nativeDraft.hideFlags=HideFlags.HideAndDontSave;
+                nativeDraft.name="Native source contract (not an approved asset)";
+                nativeRecord=record;nativeLayout=level.Layout;
+                nativeDraft.LoadDraft(new SparkNativeWiringPlan.RecordedDraft{
+                    levelNumber=level.Definition.LevelNumber,layoutName=key,
+                    wires=record.pairs.Select(p=>p==null?null:new SparkNativeWiringPlan.WireStep{fromId=p.fromId,toId=p.toId}).ToArray()});
+            }
+            bool pending=mode==OperatingMode.Auto&&HasSourceSlot;
+            if(pending&&!TryNativeStock(level,out _,out _,out _,out reason))return null;
+            if(!ValidateNativeDraft(level,nativeDraft,out reason,requireIsolation:mode!=OperatingMode.Auto,allowPendingSlot:pending))return null;
+            return nativeDraft;
+        }
+
+        private bool ValidateNativeDraft(SparkAILevelContext level,SparkNativeWiringPlan plan,out string reason,bool requireIsolation=true,bool allowPendingSlot=false)
+        {
+            reason=null;
+            if(!NativeDraft(plan)||nativeLayout!=level.Layout||nativeRecord==null || nativeRecord.definition!=level.Definition
+                || nativeRecord.source!=executive.ActiveLevelManager.LayoutLoader.ActiveSourcePrefab
+                || plan.IsApproved || nativeRecord.pairs==null || nativeRecord.pairs.Length!=plan.Wires.Count
+                || !plan.ValidateStructure(out reason))
+            {reason=reason??"Native contract identity or structure changed.";return false;}
+            if(requireIsolation&&HasActivePower(level.Layout)){reason="Isolate the virtual supply before native AI wiring.";return false;}
+            var expected=new HashSet<(int,int)>();
+            for(int i=0;i<plan.Wires.Count;i++)
+            {
+                var p=nativeRecord.pairs[i];var w=plan.Wires[i];
+                if(p==null||p.fromId!=w.fromId||p.toId!=w.toId)
+                {reason="Native contract changed.";return false;}
+                if(!ValidPair(level,w,out var a,out var b,out reason))
+                {
+                    if(allowPendingSlot&&SourcePairPending(level,w)){reason=null;continue;}
+                    return false;
+                }
+                if(circuitCommissioning&&activePairSwap!=null&&plan==activePlan&&SwapCommissionMission(plan.LevelNumber))
+                    activePairSwap.Map(ref a,ref b);
+                if(!expected.Add(TerminalPair(a,b))){reason="Two aliases identify the same physical pair.";return false;}
+            }
+            // Native shelf items need not be reparented to the board. Admit only
+            // the two currently installed, bridge-resolved resistor terminals.
+            var installedEndpoints=InstalledSourceEndpoints(level);
+            bool InCircuit(SparkTerminal t)=>t&&(t.transform.IsChildOf(level.Layout.transform)||installedEndpoints.Contains(t));
+            var circuit=executive.ActiveLevelManager.CircuitSystem;
+            nativeEdges.Clear();circuit.CopyConnections(nativeEdges);
+            var actual=new HashSet<(int,int)>();
+            var contacts=new HashSet<(int,int)>();
+            if(!CollectAuthoredHarness(level,expected,contacts,out reason))return false;
+            foreach(var edge in nativeEdges)
+            {
+                if(!edge.A||!edge.B)continue;
+                if(!InCircuit(edge.A)&&!InCircuit(edge.B))continue;
+                var pair=TerminalPair(edge.A,edge.B);
+                if(edge.Kind==SparkConnectionKind.Wire)
+                {
+                    if(contacts.Contains(pair))continue;
+                    if(!expected.Contains(pair)||nativeHarnessPairs.Contains(pair)||!actual.Add(pair))
+                    {reason="Existing unrelated or duplicate wire: "+edge.A.name+" / "+edge.B.name+". AI preserves player wiring.";return false;}
+                }
+                else if(expected.Contains(pair))
+                {reason="Expected wire pair is occupied by a different connection kind.";return false;}
+            }
+            // Actual terminal admission is still checked by the player's native wire tool.
+            var remaining=new Dictionary<SparkTerminal,int>();
+            foreach(var w in plan.Wires)
+            {
+                if(!ValidPair(level,w,out var a,out var b,out reason))
+                {
+                    if(allowPendingSlot&&SourcePairPending(level,w)){reason=null;continue;}
+                    return false;
+                }
+                if(circuitCommissioning&&activePairSwap!=null&&plan==activePlan&&SwapCommissionMission(plan.LevelNumber))
+                    activePairSwap.Map(ref a,ref b);
+                if(actual.Contains(TerminalPair(a,b))||nativeHarnessPairs.Contains(TerminalPair(a,b)))continue;
+                if(!a.CanConnectTo(b,SparkConnectionKind.Wire,SparkConnectionDirection.Bidirectional,out reason))return false;
+                remaining[a]=remaining.TryGetValue(a,out int ca)?ca+1:1;
+                remaining[b]=remaining.TryGetValue(b,out int cb)?cb+1:1;
+            }
+            foreach(var entry in remaining)
+                if(entry.Key.ConnectionCount+entry.Value>entry.Key.MaxConnections)
+                {reason="Native terminal capacity insufficient for all remaining wires: "+entry.Key.name;return false;}
+            return true;
+        }
+
+        // Slot placement is derived from the catalog's original replacement declaration, not a
+        // teaching picture or a name search. Only an exact source record can authorize stock.
+        private bool nativeSlotPlacementPending;
+        private bool HasSourceSlot => nativeRecord!=null&&!string.IsNullOrWhiteSpace(nativeRecord.slotId)&&
+            !string.IsNullOrWhiteSpace(nativeRecord.inputId)&&!string.IsNullOrWhiteSpace(nativeRecord.outputId)&&
+            nativeRecord.inputId!=nativeRecord.outputId&&nativeRecord.resistanceOhms>0f;
+
+        private bool SourcePairPending(SparkAILevelContext level,SparkNativeWiringPlan.WireStep wire)
+        {
+            if(!HasSourceSlot||wire==null)return false;
+            var bindings=level.Layout.SceneBindings;
+            var a=bindings.ResolveLiveTerminal(level.Layout,wire.fromId,out _);
+            var b=bindings.ResolveLiveTerminal(level.Layout,wire.toId,out _);
+            bool Pending(string id,SparkLevelSceneBindings.TerminalResolution status)=>
+                (id==nativeRecord.inputId||id==nativeRecord.outputId)&&
+                status==SparkLevelSceneBindings.TerminalResolution.RUNTIME_SLOT_UNPOPULATED;
+            bool pa=Pending(wire.fromId,a),pb=Pending(wire.toId,b);
+            return (pa||pb)&&(pa||a==SparkLevelSceneBindings.TerminalResolution.Resolved)&&
+                (pb||b==SparkLevelSceneBindings.TerminalResolution.Resolved);
+        }
+
+        private bool SourceStockMatches(SparkShelfItem item)=>item&&item.TryGetComponent<SparkResistor>(out var resistor)&&
+            Mathf.Approximately(resistor.ResistanceOhms,nativeRecord.resistanceOhms);
+        private bool SourceStockBound(SparkAILevelContext level,SparkShelfSlot slot,SparkShelfItem stock)
+        {
+            if(!slot||!stock||!slot.isActiveAndEnabled||!slot.transform.IsChildOf(level.Layout.transform)||
+                slot.InstalledItem!=stock||stock.CurrentSlot!=slot||stock.IsMoving||
+                !SourceStockMatches(stock)||!stock.TryGetComponent<SparkResistor>(out var resistor))return false;
+            var bindings=level.Layout.SceneBindings;
+            return bindings.ResolveLiveTerminal(level.Layout,nativeRecord.inputId,out var a)==SparkLevelSceneBindings.TerminalResolution.Resolved&&
+                bindings.ResolveLiveTerminal(level.Layout,nativeRecord.outputId,out var b)==SparkLevelSceneBindings.TerminalResolution.Resolved&&
+                a&&b&&a!=b&&a.Owner==resistor&&b.Owner==resistor&&
+                a.transform.IsChildOf(stock.transform)&&b.transform.IsChildOf(stock.transform)&&
+                resistor.TerminalA&&resistor.TerminalB&&
+                TerminalPair(a,b)==TerminalPair(resistor.TerminalA,resistor.TerminalB);
+        }
+
+        private HashSet<SparkTerminal> InstalledSourceEndpoints(SparkAILevelContext level)
+        {
+            var endpoints=new HashSet<SparkTerminal>();
+            if(!HasSourceSlot||nativeRecord.definition!=level.Definition||nativeLayout!=level.Layout)return endpoints;
+            var slots=level.Layout.GetComponentsInChildren<SparkShelfSlot>(true).Where(x=>x&&x.isActiveAndEnabled&&
+                x.Kind==SparkShelfSlotKind.Workstation&&x.SlotId==nativeRecord.slotId).Take(2).ToArray();
+            if(slots.Length!=1||!SourceStockBound(level,slots[0],slots[0].InstalledItem))return endpoints;
+            var binding=level.Layout.SceneBindings;
+            if(binding.ResolveLiveTerminal(level.Layout,nativeRecord.inputId,out var a)==SparkLevelSceneBindings.TerminalResolution.Resolved&&
+                binding.ResolveLiveTerminal(level.Layout,nativeRecord.outputId,out var b)==SparkLevelSceneBindings.TerminalResolution.Resolved&&a&&b&&a!=b)
+            {endpoints.Add(a);endpoints.Add(b);}
+            return endpoints;
+        }
+
+        private bool TryNativeStock(SparkAILevelContext level,out SparkShelfSlot slot,out SparkShelfItem stock,
+            out SparkManualShelfPlacement placement,out string reason)
+        {
+            slot=null;stock=null;placement=null;
+            reason="Authored slot, inventory or native placement authority is missing.";
+            if(!HasSourceSlot||nativeRecord.definition!=level.Definition||nativeLayout!=level.Layout)return false;
+            var slots=level.Layout.GetComponentsInChildren<SparkShelfSlot>(true).Where(x=>x&&x.isActiveAndEnabled&&
+                x.Kind==SparkShelfSlotKind.Workstation&&x.SlotId==nativeRecord.slotId).ToArray();
+            if(slots.Length!=1)return false;
+            slot=slots[0];
+            bool smart=slot.EnableSmartBinding&&slot.HasValidSmartBindingIds&&slot.RuntimeTerminalAId==nativeRecord.inputId&&
+                slot.RuntimeTerminalBId==nativeRecord.outputId;
+            bool bridge=nativeRecord.slotBindings!=null&&nativeRecord.slotBindings.Count(x=>x!=null&&
+                x.slotId==nativeRecord.slotId&&x.inputId==nativeRecord.inputId&&x.outputId==nativeRecord.outputId)==1;
+            if(!smart&&!bridge)return false;
+            if(slot.Occupant)
+            {
+                stock=slot.InstalledItem;
+                if(!SourceStockBound(level,slot,stock)){reason="Authored slot is occupied or lacks exact installed resistor bindings.";return false;}
+                reason=null;return true;
+            }
+            // Both aliases must really be empty, not mapped to retired or unrelated objects.
+            var bindings=level.Layout.SceneBindings;
+            if(bindings.ResolveLiveTerminal(level.Layout,nativeRecord.inputId,out _)!=SparkLevelSceneBindings.TerminalResolution.RUNTIME_SLOT_UNPOPULATED||
+                bindings.ResolveLiveTerminal(level.Layout,nativeRecord.outputId,out _)!=SparkLevelSceneBindings.TerminalResolution.RUNTIME_SLOT_UNPOPULATED)return false;
+            var shelves=FindObjectsByType<SparkObjectShelf>(FindObjectsSortMode.None).Where(x=>x&&x.isActiveAndEnabled).ToArray();
+            var placements=FindObjectsByType<SparkManualShelfPlacement>(FindObjectsSortMode.None).Where(x=>x&&x.isActiveAndEnabled).ToArray();
+            if(shelves.Length!=1||placements.Length!=1||placements[0].HasSelection)return false;
+            placement=placements[0];
+            // Equivalent allowed resistors may exist; select deterministically by stable item identity.
+            var shelf=shelves[0];var target=slot;var tool=placement;
+            var items=shelf.RegisteredItems.Where(x=>x&&x.IsInStorage&&x.CurrentSlot&&x.CurrentSlot==x.PreferredStorageSlot&&
+                x.CurrentSlot.InstalledItem==x&&x.CanBeSelected&&SourceStockMatches(x)&&
+                tool.AllowsPlacement(x,target)&&target.CanAccept(x)&&shelf.CanMoveItemSafely(x))
+                .OrderBy(x=>x.ItemId,StringComparer.Ordinal).ToArray();
+            if(items.Length==0){reason="Required "+nativeRecord.resistanceOhms+" ohm native shelf stock is unavailable.";return false;}
+            if(items.Length>1&&items[0].ItemId==items[1].ItemId){reason="Native stock IDs are ambiguous.";return false;}
+            stock=items[0];reason=null;return true;
+        }
+
+        private IEnumerator PrepareNativeSourceSlot()
+        {
+            if(!GetContext(out _,out var level,out string reason)||!ContextMatches(out reason)||
+                !TryNativeStock(level,out var slot,out var stock,out var placement,out reason))
+            {FinishFailure(reason??"Source slot preflight failed.");yield break;}
+            while(pauseRequested&&!cancelRequested)
+            {
+                if(!ContextMatches(out reason)){FinishFailure(reason);yield break;}
+                if(phase!=ExecutionPhase.Paused)SetPhase(ExecutionPhase.Paused);
+                yield return null;
+            }
+            if(cancelRequested){FinishCancelled();yield break;}
+            if(!TryNativeStock(level,out slot,out stock,out placement,out reason))
+            {FinishFailure(reason);yield break;}
+            SetPhase(ExecutionPhase.Running);
+            currentAction="Install authored "+nativeRecord.resistanceOhms+" ohm native stock";
+            if(slot.InstalledItem!=stock)
+            {
+                if(cancelRequested||SignalWireBuilder.AnyWireDrawing||(deviceOperator&&deviceOperator.IsBusy)||
+                    (adaptiveBody&&adaptiveBody.ArmsInMotion)||!placement||placement.HasSelection)
+                {FinishFailure("Native shelf ownership changed.");yield break;}
+                bool accepted=false;
+                try
+                {
+                    accepted=placement.SelectItem(stock)&&placement.SelectedItem==stock&&placement.TryPlaceAt(slot);
+                }
+                finally
+                {
+                    if(placement&&placement.SelectedItem==stock)placement.CancelSelection();
+                }
+                if(!accepted){FinishFailure("Native shelf rejected the authored stock placement.");yield break;}
+                // Native shelf owns its accepted animated move. No electrical wire is created until it settles.
+                double until=Time.realtimeSinceStartupAsDouble+15d;
+                while(stock&&stock.IsMoving&&Time.realtimeSinceStartupAsDouble<until)
+                {
+                    if(cancelRequested){FinishCancelled();yield break;}
+                    if(!ContextMatches(out reason)){FinishFailure(reason);yield break;}
+                    yield return null;
+                }
+            }
+            if(cancelRequested){FinishCancelled();yield break;}
+            double bindingUntil=Time.realtimeSinceStartupAsDouble+3d;
+            while(!SourceStockBound(level,slot,stock)&&Time.realtimeSinceStartupAsDouble<bindingUntil)
+            {
+                if(cancelRequested){FinishCancelled();yield break;}
+                if(!ContextMatches(out reason)){FinishFailure(reason);yield break;}
+                yield return null;
+            }
+            nativeSlotPlacementPending=false;
+            if(!SourceStockBound(level,slot,stock)||!ContextMatches(out reason))
+            {FinishFailure(reason??"The installed resistor did not publish both exact live terminals.");yield break;}
+            completedSteps++;Note("Native shelf installation and resistor terminal ownership verified.",false);
+        }
+
+        // The catalog's authored resistor/LED networks are the authority; no teaching
+        // illustration, guessed wire or generic objective shortcut can authorize power.
+        // The review covers static switched DC missions, not dynamic controller challenges.
+        private static bool StaticDcMission(int n) => n>=11&&n<=15||n==18||n==19;
+        private sealed class StaticDcProof
+        {
+            public SparkPowerSupply Supply;
+            public SparkSwitch Switch;
+            public readonly List<SparkResistor> Resistors=new();
+            public readonly List<SparkLED> Leds=new();
+        }
+
+        private bool TryStaticDcProof(SparkNativeWiringPlan plan,bool powered,out StaticDcProof proof,out string reason)
+        {
+            proof=null;reason="No reviewed static DC commissioning contract.";
+            if(!NativeDraft(plan)||!StaticDcMission(plan.LevelNumber)||mode!=OperatingMode.Auto||
+                !GetContext(out var manager,out var level,out _)||
+                !ContextMatches(out reason,!powered)||level.Definition.SourceCount!=1||
+                !level.Definition.RequireClosedReturn||!level.Definition.RejectShortCircuit||
+                !level.Definition.RejectTargetShort||
+                level.Definition.CompletionModeValue!=SparkLevelDefinition.CompletionMode.AllTargets||
+                nativeRecord==null||!nativeRecord.source)return false;
+
+            var binding=level.Layout.SceneBindings;var authored=level.Definition.PowerSources[0];
+            if(!binding.TryGetComponent(authored.SourceName,out var source)||source is not SparkPowerSupply supply||
+                !supply.isActiveAndEnabled||!supply.ElectricalEnabled||supply.IsOutputActive!=powered||
+                !Mathf.Approximately(authored.NominalVoltage,5f)||!Mathf.Approximately(supply.OutputVoltage,5f)||
+                level.Layout.GetComponentsInChildren<SparkPowerSupply>(false).Count(x=>x&&x.isActiveAndEnabled)!=1||
+                !binding.TryGetComponent("Power_Switch",out var switchComponent)||switchComponent is not SparkSwitch control||
+                !control.isActiveAndEnabled||!control.ElectricalEnabled||
+                (powered&&!control.IsClosed))
+            {reason="Authored 5 V supply or native switch binding is not ready.";return false;}
+            bool Resolve(string id,out SparkTerminal t)=>binding.ResolveLiveTerminal(level.Layout,id,out t)==
+                SparkLevelSceneBindings.TerminalResolution.Resolved&&t&&t.isActiveAndEnabled;
+            if(!Resolve(authored.PositiveTerminalId,out var plus)||plus!=supply.PositiveTerminal||
+                !Resolve(authored.NegativeTerminalId,out var minus)||minus!=supply.NegativeTerminal||
+                !Resolve("SwitchInput",out var si)||si!=control.InputTerminal||
+                !Resolve("SwitchOutput",out var so)||so!=control.OutputTerminal)
+            {reason="Live supply/switch endpoints disagree with the authored bindings.";return false;}
+            SparkResistor installed=null;
+            if(HasSourceSlot)
+            {
+                if(!TryNativeStock(level,out var slot,out var stock,out _,out reason)||
+                    !SourceStockBound(level,slot,stock)||!stock.TryGetComponent<SparkResistor>(out installed))
+                {reason=reason??"The exact authored replacement resistor is not installed.";return false;}
+            }
+
+            var installedEndpoints=InstalledSourceEndpoints(level);
+            if(HasSourceSlot&&installedEndpoints.Count!=2)
+            {reason="Installed stock terminal identities could not be resolved.";return false;}
+            bool InCircuit(SparkTerminal t)=>t&&(t.transform.IsChildOf(activeRoot)||installedEndpoints.Contains(t));
+            var zero=new HashSet<(int,int)>();var nodes=new HashSet<SparkTerminal>();
+            var used=new HashSet<(int,int)>();
+            foreach(var w in plan.Wires)
+            {
+                if(!ValidPair(level,w,out var a,out var b,out reason))return false;
+                var pair=TerminalPair(a,b);
+                if(!nativeHarnessPairs.Contains(pair)&&nativeEdges.Count(e=>e.A&&e.B&&
+                    e.Kind==SparkConnectionKind.Wire&&TerminalPair(e.A,e.B)==pair)!=1)
+                {reason="A source-declared connection is missing.";return false;}
+                used.Add(pair);
+            }
+            // ValidateNativeDraft populated the authoritative connection snapshot and
+            // reconciled unchanged authored physical cables, including meter leads.
+            foreach(var edge in nativeEdges)
+            {
+                if(!edge.A||!edge.B||(!InCircuit(edge.A)&&!InCircuit(edge.B)))continue;
+                if(edge.Kind!=SparkConnectionKind.Wire||!InCircuit(edge.A)||!InCircuit(edge.B))
+                {
+                    reason="Static DC unreviewed "+edge.Kind+" edge: "+edge.A.name+
+                        " ("+(edge.A.Owner?edge.A.Owner.name:"no owner")+") / "+edge.B.name+
+                        " ("+(edge.B.Owner?edge.B.Owner.name:"no owner")+").";
+                    return false;
+                }
+                zero.Add(TerminalPair(edge.A,edge.B));nodes.Add(edge.A);nodes.Add(edge.B);
+            }
+            zero.UnionWith(nativeHarnessPairs);
+            zero.Add(TerminalPair(si,so)); // evaluate topology with the verified switch CLOSED
+            if(!used.Contains(TerminalPair(plus,si))||
+                PairReachable(zero,plus.GetInstanceID(),minus.GetInstanceID()))
+            {reason="Missing authored supply feed or zero-resistance rail short.";return false;}
+            var result=new StaticDcProof{Supply=supply,Switch=control};
+            var resistive=new List<(SparkTerminal a,SparkTerminal b,float ohms)>();
+            var owners=nodes.Select(t=>t.Owner).Where(o=>o).Distinct().ToArray();
+            bool Present(SparkTerminal t)=>t&&t.isActiveAndEnabled&&nodes.Contains(t);
+            foreach(var owner in owners)
+            {
+                if(owner==supply||owner==control)continue;
+                if(owner is SparkSingleWire cable)
+                {
+                    if(!cable.IsConducting){reason="Inactive physical cable contact.";return false;}
+                    continue; // exact contact identities and logical pairs already verified
+                }
+                if(owner is SparkResistor resistor)
+                {
+                    var prefabResistor=AuthoredCounterpart(resistor,activeRoot,nativeRecord.source.transform);
+                    if(resistor!=installed&&(!prefabResistor||
+                        !Mathf.Approximately(resistor.ResistanceOhms,prefabResistor.ResistanceOhms)))
+                    {reason="A fixed resistor differs from its authored value or identity.";return false;}
+                    if(!resistor.isActiveAndEnabled||!resistor.ElectricalEnabled||resistor.IsBurned||
+                        !Present(resistor.TerminalA)||!Present(resistor.TerminalB)||
+                        resistor.ResistanceOhms<100f||
+                        25f/resistor.ResistanceOhms>resistor.MaximumPowerWatts)
+                    {reason="Resistor identity, health, rating or both terminals are unverified.";return false;}
+                    result.Resistors.Add(resistor);
+                    resistive.Add((resistor.TerminalA,resistor.TerminalB,resistor.ResistanceOhms));
+                    continue;
+                }
+                if(owner is SparkLED led)
+                {
+                    if(!led.isActiveAndEnabled||!led.ElectricalEnabled||!Present(led.AnodeTerminal)||
+                        !Present(led.CathodeTerminal)||led.ReverseVoltageLimit<5f)
+                    {reason="LED polarity/rating or terminal identity is unverified.";return false;}
+                    result.Leds.Add(led);continue;
+                }
+                if(owner is SparkLCDMeter meter)
+                {
+                    if(!meter.isActiveAndEnabled||!meter.ElectricalEnabled||meter.IsInlineCurrentMode||
+                        meter.MeterResistanceOhms<1000f||!Present(meter.TerminalA)||!Present(meter.TerminalB))
+                    {reason="Meter must be a verified high-impedance voltage instrument.";return false;}
+                    resistive.Add((meter.TerminalA,meter.TerminalB,meter.MeterResistanceOhms));continue;
+                }
+                reason="Unsupported electrical owner in static DC circuit: "+owner.name;return false;
+            }
+            // Bare terminals are permitted only when they correspond to unchanged
+            // authored junctions, not unknown runtime objects.
+            if(nodes.Any(t=>!t.Owner&&!AuthoredCounterpart(t,activeRoot,nativeRecord.source.transform)))
+            {reason="An unowned terminal lacks authored junction identity.";return false;}
+            if(result.Resistors.Count==0||resistive.Sum(r=>5f/r.ohms)>supply.CurrentLimit)
+            {reason="Conservative total source current bound exceeds its native limit.";return false;}
+            // At 5 V, every resistor branch is bounded by V/R regardless of
+            // nonlinear LED forward voltage. A parallel LED anode must be fed
+            // exclusively through verified resistive branches; cathode must return.
+            foreach(var led in result.Leds)
+            {
+                int a=led.AnodeTerminal.GetInstanceID(), b=led.CathodeTerminal.GetInstanceID();
+                bool InAnode(SparkTerminal t)=>PairReachable(zero,a,t.GetInstanceID());
+                if(!PairReachable(zero,b,minus.GetInstanceID())||
+                    PairReachable(zero,a,plus.GetInstanceID())||PairReachable(zero,a,b)||
+                    result.Leds.Any(other=>other!=led&&InAnode(other.AnodeTerminal)))
+                {reason="LED is not an independently current-limited parallel load.";return false;}
+                float bound=resistive.Where(r=>InAnode(r.a)!=InAnode(r.b)).Sum(r=>5f/r.ohms);
+                if(bound<=0||bound>led.MaximumForwardCurrent)
+                {reason="Conservative LED current bound exceeds its native rating.";return false;}
+            }
+            var all=new HashSet<(int,int)>(zero);
+            foreach(var r in resistive)all.Add(TerminalPair(r.a,r.b));
+            foreach(var led in result.Leds)all.Add(TerminalPair(led.AnodeTerminal,led.CathodeTerminal));
+            if(!PairReachable(all,plus.GetInstanceID(),minus.GetInstanceID()))
+            {reason="No verified passive return path.";return false;}
+            // No controller dummy gate or target inversion is eligible. Every
+            // objective reads a real authored electrical device and its terminals.
+            foreach(var target in level.Definition.Targets)
+            {
+                if(target==null||target.Inverted||
+                    (target.Type!=SparkLevelTarget.TargetType.ComponentConducting&&
+                     target.Type!=SparkLevelTarget.TargetType.LEDOn&&
+                     target.Type!=SparkLevelTarget.TargetType.VoltageRange&&
+                     target.Type!=SparkLevelTarget.TargetType.CurrentRange&&
+                     target.Type!=SparkLevelTarget.TargetType.PowerRange)||
+                    !binding.TryGetComponent(target.TargetComponentId,out var device)||
+                    !device||!device.isActiveAndEnabled||!device.ElectricalEnabled||
+                    !Resolve(target.RequiredPositiveTerminalId,out var tp)||
+                    !Resolve(target.RequiredNegativeTerminalId,out var tn))
+                {reason="A target is not a live static electrical objective.";return false;}
+                if(device==supply)
+                {if(tp!=plus||tn!=minus){reason="Supply objective terminal mismatch.";return false;}}
+                else if(device is SparkResistor r&&result.Resistors.Contains(r))
+                {if(TerminalPair(tp,tn)!=TerminalPair(r.TerminalA,r.TerminalB)){reason="Resistor objective terminal mismatch.";return false;}}
+                else if(device is SparkLED led&&result.Leds.Contains(led))
+                {if(tp!=led.AnodeTerminal||tn!=led.CathodeTerminal){reason="LED objective polarity mismatch.";return false;}}
+                else {reason="Objective device is not part of the verified static network.";return false;}
+            }
+            proof=result;reason=null;return true;
+        }
+
+        private IEnumerator CommissionStaticDc(SparkNativeWiringPlan plan,StaticDcProof initial)
+        {
+            currentAction="Verify isolated authored DC network";totalSteps++;
+            var manager=executive.ActiveLevelManager;double until=Time.realtimeSinceStartupAsDouble+8d;
+            while(pauseRequested||!manager.HasCurrentElectricalEvaluation)
+            {
+                if(cancelRequested){FinishCancelled();yield break;}
+                if(!TryStaticDcProof(plan,false,out _,out string why)){FinishFailure(why);yield break;}
+                if(pauseRequested){SetPhase(ExecutionPhase.Paused);until=Time.realtimeSinceStartupAsDouble+8d;}
+                else manager.EvaluateNow();
+                if(Time.realtimeSinceStartupAsDouble>=until){FinishFailure("Fresh isolated evaluation unavailable.");yield break;}
+                yield return null;
+            }
+            if(cancelRequested){FinishCancelled();yield break;}
+            if(!TryStaticDcProof(plan,false,out var ready,out string reason)||ready.Supply!=initial.Supply||
+                ready.Switch!=initial.Switch||manager.SourceShorted||manager.TargetShorted||manager.Overloaded)
+            {FinishFailure(reason??"Native isolated safety gate refused power.");yield break;}
+            SetPhase(ExecutionPhase.Running);
+            nativeCommissionSupply=ready.Supply;
+            if(!ready.Switch.IsClosed)
+            {
+                var action=ready.Switch.Toggle(new SparkInteractionContext(this,ready.Switch,SparkInteractionType.Toggle,
+                    SparkToolType.Select,ready.Switch.transform.position,Vector3.up,default,ready.Switch.gameObject));
+                if(!action.Succeeded||!ready.Switch.IsClosed){FinishFailure("Native switch refused closure: "+action.Message);yield break;}
+            }
+            if(!TryStaticDcProof(plan,false,out _,out reason))
+            {FinishFailure(reason??"Native topology changed after switch closure.");yield break;}
+            int topology=activeCircuit.TopologyVersion,priorSolve=manager.LastEvaluatedSolveRevision;
+            var dispatch=SetNativeCommissionOutput(ready.Supply,true);
+            if(!dispatch.Succeeded||!ready.Supply.IsOutputActive)
+            {FinishFailure("Native DC supply refused output: "+dispatch.Message);yield break;}
+            currentAction="Confirm native powered electrical objectives";
+            until=Time.realtimeSinceStartupAsDouble+12d;float next=0;
+            while(Time.realtimeSinceStartupAsDouble<until)
+            {
+                if(cancelRequested){FinishCancelled();yield break;}
+                if(pauseRequested){FinishFailure("Powered DC trial paused; output isolated. Resume using the native Auto or Manual controls.");yield break;}
+                if(!TryStaticDcProof(plan,true,out var live,out reason)||live.Supply!=ready.Supply||
+                    live.Switch!=ready.Switch||topology!=activeCircuit.TopologyVersion)
+                {FinishFailure(reason??"Powered circuit identity or topology changed.");yield break;}
+                if(manager.IsFailed||manager.SourceShorted||manager.TargetShorted||manager.Overloaded||
+                    ready.Supply.IsOverloaded||live.Resistors.Any(r=>r.IsBurned||r.IsOverPower)||
+                    live.Leds.Any(l=>l.IsOverCurrent||l.IsReverseVoltageExceeded))
+                {FinishFailure("Native powered electrical safety gate rejected commissioning.");yield break;}
+                if(NativeGateVerified(()=>manager.HasCurrentElectricalEvaluation&&
+                    manager.LastEvaluatedSolveRevision!=priorSolve&&manager.IsCompleted&&
+                    !manager.SourceShorted&&!manager.TargetShorted&&!manager.Overloaded&&!ready.Supply.IsOverloaded&&
+                    !live.Resistors.Any(r=>r.IsBurned||r.IsOverPower)&&
+                    !live.Leds.Any(l=>l.IsOverCurrent||l.IsReverseVoltageExceeded)&&
+                    manager.SatisfiedTargetCount==manager.ActiveTargetCount,ref next))
+                {
+                    completedSteps++;FinishSuccess("Authored switched DC network and all official objectives verified.");yield break;
+                }
+                yield return null;
+            }
+            FinishFailure("Native powered DC objectives did not verify; output isolated, native wiring retained.");
+        }
+
+        // Only the explicitly authored Level 1 current-limited starter topology is approved
+        // for this automatic power trial. Other missions keep their existing native procedures.
+        private SparkPowerSupply nativeCommissionSupply;
+        private bool TryBindStarterCommission(SparkNativeWiringPlan plan,out SparkPowerSupply supply)
+        {
+            supply=null;
+            if(mode!=OperatingMode.Auto||!plan||plan.LevelNumber!=1||plan.Wires.Count!=3||
+                !GetContext(out var manager,out var level,out _)||!ContextMatches(out _)||
+                level.Definition.SourceCount!=1||level.Definition.TargetCount!=1||
+                !level.Definition.Description.StartsWith("Connect supply positive to the fixed 150 ohm resistor input,",StringComparison.Ordinal)||
+                !level.Definition.Description.Contains("Turn the supply on after wiring",StringComparison.Ordinal))return false;
+            var record=SparkNativeDrawCatalog.Find(level.Definition,manager.LayoutLoader.ActiveSourcePrefab);
+            if(record==null||record.pairs==null||record.pairs.Length!=3||string.IsNullOrWhiteSpace(record.revision))return false;
+#if UNITY_EDITOR
+            if(SparkNativeWiringPlan.AuthoredRevision(level.Definition,record.source,record.evidence)!=record.revision)return false;
+#endif
+            var source=level.Definition.PowerSources[0];var bindings=level.Layout.SceneBindings;
+            if(!bindings.TryGetComponent(source.SourceName,out var component)||component is not SparkPowerSupply p||
+                !p.isActiveAndEnabled||p.IsOutputActive||!Mathf.Approximately(p.OutputVoltage,5f)||
+                bindings.ResolveLiveTerminal(level.Layout,source.PositiveTerminalId,out var plus)!=SparkLevelSceneBindings.TerminalResolution.Resolved||
+                bindings.ResolveLiveTerminal(level.Layout,source.NegativeTerminalId,out var minus)!=SparkLevelSceneBindings.TerminalResolution.Resolved||
+                plus!=p.PositiveTerminal||minus!=p.NegativeTerminal||
+                bindings.ResolveLiveTerminal(level.Layout,"Register_Input",out var ri)!=SparkLevelSceneBindings.TerminalResolution.Resolved||
+                bindings.ResolveLiveTerminal(level.Layout,"Register_Output",out var ro)!=SparkLevelSceneBindings.TerminalResolution.Resolved||
+                !ri||!ro||ri==ro||ri.Owner is not SparkResistor resistor||ro.Owner!=resistor||
+                !Mathf.Approximately(resistor.ResistanceOhms,150f))return false;
+            var target=level.Definition.Targets[0];
+            if(target.Type!=SparkLevelTarget.TargetType.LEDOn||
+                bindings.ResolveLiveTerminal(level.Layout,target.RequiredPositiveTerminalId,out var anode)!=SparkLevelSceneBindings.TerminalResolution.Resolved||
+                bindings.ResolveLiveTerminal(level.Layout,target.RequiredNegativeTerminalId,out var cathode)!=SparkLevelSceneBindings.TerminalResolution.Resolved)return false;
+            var expected=new HashSet<(int,int)>{TerminalPair(plus,ri),TerminalPair(ro,anode),TerminalPair(minus,cathode)};
+            if(expected.Count!=3||
+                level.Layout.GetComponentsInChildren<SparkPowerSupply>(true).Any(x=>x&&x!=p))return false;
+            var catalogPairs=new HashSet<(int,int)>();
+            foreach(var r in record.pairs)
+            {
+                if(r==null||!bindings.TryResolveLivePair(level.Layout,r.fromId,r.toId,out var a,out var b,out _)||
+                    !expected.Contains(TerminalPair(a,b))||!catalogPairs.Add(TerminalPair(a,b)))return false;
+            }
+            var planned=new HashSet<(int,int)>();
+            foreach(var w in plan.Wires)
+                if(!ValidPair(level,w,out var a,out var b,out _)||!expected.Contains(TerminalPair(a,b))||!planned.Add(TerminalPair(a,b)))return false;
+            nativeEdges.Clear();activeCircuit.CopyConnections(nativeEdges);
+            var actual=new HashSet<(int,int)>();
+            foreach(var edge in nativeEdges)
+            {
+                if(!edge.A||!edge.B||edge.Kind!=SparkConnectionKind.Wire||
+                    (!edge.A.transform.IsChildOf(activeRoot)&&!edge.B.transform.IsChildOf(activeRoot)))continue;
+                var pair=TerminalPair(edge.A,edge.B);
+                if(!expected.Contains(pair)||!actual.Add(pair))return false;
+            }
+            if(!actual.SetEquals(expected))return false;
+            supply=p;return true;
+        }
+
+        private SparkResult SetNativeCommissionOutput(SparkPowerSupply supply,bool value)=>
+            supply.SetOutput(value,new SparkInteractionContext(this,supply,SparkInteractionType.Toggle,
+                SparkToolType.Select,supply.transform.position,Vector3.up,default,supply.gameObject));
+
+        private IEnumerator CommissionStarter(SparkNativeWiringPlan plan,SparkPowerSupply supply)
+        {
+            currentAction="Verify isolated starter circuit";totalSteps++;
+            var manager=executive.ActiveLevelManager;
+            double until=Time.realtimeSinceStartupAsDouble+8d;
+            while(pauseRequested||!manager.HasCurrentElectricalEvaluation)
+            {
+                if(cancelRequested){FinishCancelled();yield break;}
+                if(!TryBindStarterCommission(plan,out var checkedSupply)||checkedSupply!=supply)
+                {FinishFailure("Starter circuit identity changed before power.");yield break;}
+                if(pauseRequested){SetPhase(ExecutionPhase.Paused);until=Time.realtimeSinceStartupAsDouble+8d;}
+                if(Time.realtimeSinceStartupAsDouble>=until){FinishFailure("Fresh isolated evaluation unavailable.");yield break;}
+                yield return null;
+            }
+            if(cancelRequested){FinishCancelled();yield break;}
+            if(!TryBindStarterCommission(plan,out var verified)||verified!=supply||manager.SourceShorted||manager.TargetShorted||manager.Overloaded)
+            {FinishFailure("Starter topology or existing electrical safety state refused commissioning.");yield break;}
+            SetPhase(ExecutionPhase.Running);
+            int topology=activeCircuit.TopologyVersion,priorSolve=manager.LastEvaluatedSolveRevision;
+            nativeCommissionSupply=supply; // capture before dispatch, so every cancellation/exception isolates it
+            var result=SetNativeCommissionOutput(supply,true);
+            if(!result.Succeeded||!supply.IsOutputActive){FinishFailure("Native starter power refused: "+result.Message);yield break;}
+            currentAction="Verify powered starter objective";
+            until=Time.realtimeSinceStartupAsDouble+12d;
+            while(Time.realtimeSinceStartupAsDouble<until)
+            {
+                if(cancelRequested){FinishCancelled();yield break;}
+                if(!ContextMatches(out string reason,false)||!supply||!supply.IsOutputActive||activeCircuit.TopologyVersion!=topology)
+                {FinishFailure(reason??"Powered starter context changed.");yield break;}
+                if(manager.HasCurrentElectricalEvaluation&&manager.LastEvaluatedSolveRevision!=priorSolve)
+                {
+                    if(manager.SourceShorted||manager.TargetShorted||manager.Overloaded)
+                    {FinishFailure("Official electrical safety gate rejected starter power.");yield break;}
+                    if(manager.IsCompleted&&manager.SatisfiedTargetCount==manager.ActiveTargetCount)
+                    {completedSteps++;FinishSuccess("Native starter power and official objective verified.");yield break;}
+                }
+                yield return null;
+            }
+            FinishFailure("Starter power did not produce a fresh official completion.");
+        }
+
+        private void ReleaseNativeSourceActions(bool isolate)
+        {
+            nativeSlotPlacementPending=false;
+            var supply=nativeCommissionSupply;
+            if(isolate&&supply&&supply.IsOutputActive)
+            {
+                var result=SetNativeCommissionOutput(supply,false);
+                if(!result.Succeeded||supply.IsOutputActive)
+                    throw new InvalidOperationException("Native starter output isolation failed: "+result.Message);
+            }
+            nativeCommissionSupply=null;
+        }
+
+        // AUTO only: isolate through the existing interactive device API. Never energize an unreviewed circuit.
+        private bool IsolateSourceDraft(out string reason)
+        {
+            reason=null;
+            if(mode!=OperatingMode.Auto||!NativeDraft(activePlan)||!ContextMatches(out reason,false)||
+                SignalWireBuilder.AnyWireDrawing||(performer&&performer.IsPerforming)||(director&&director.IsBusy)||
+                (deviceOperator&&deviceOperator.IsBusy)||(adaptiveBody&&adaptiveBody.ArmsInMotion))
+            {reason=reason??"Native action ownership is unavailable for isolation.";return false;}
+            var layout=executive.ActiveLevelManager.LayoutLoader.ActiveLayout;
+            foreach(var supply in layout.GetComponentsInChildren<SparkPowerSupply>(true))
+            {
+                if(!supply||!supply.IsOutputActive)continue;
+                if(!supply.isActiveAndEnabled||!supply.transform.IsChildOf(activeRoot))
+                {reason="Active supply is not a controllable native layout device.";return false;}
+                var result=supply.SetOutput(false,new SparkInteractionContext(this,supply,SparkInteractionType.Toggle,
+                    SparkToolType.Select,supply.transform.position,Vector3.up,default,supply.gameObject));
+                if(!result.Succeeded||supply.IsOutputActive)
+                {reason="Native output isolation refused: "+result.Message;return false;}
+                Note("Native output OFF verified: "+supply.name,false);
+            }
+            return ContextMatches(out reason);
+        }
+
+        // Normal Auto circuits can use the original tool's explicit terminal-to-terminal automation API.
+        // This deliberately does not claim a robot hand gesture, mouse test, or PCB pad-layer inspection.
+        [SerializeField] private bool preferNativeExactAutoWire=true;
+        private bool UseNativeExactAutoWire(SparkNativeWiringPlan plan) =>
+            preferNativeExactAutoWire&&mode==OperatingMode.Auto&&plan&&plan.LevelNumber<94&&
+            !plan.KelvinProcedure&&!plan.WorkstationProcedure&&plan.Replacement==null&&
+            plan.NativeBoardProcedure==SparkNativeWiringPlan.BoardProcedure.None&&
+            plan.RegistrationControls.Count==0&&!constructionSupply;
+
+        private bool ExactNativeWire(SparkTerminal a,SparkTerminal b)
+        {
+            if(!activeCircuit||!a||!b)return false;
+            nativeEdges.Clear();activeCircuit.CopyConnections(nativeEdges);
+            var pair=TerminalPair(a,b);
+            return nativeEdges.Count(e=>e.A&&e.B&&e.Kind==SparkConnectionKind.Wire&&TerminalPair(e.A,e.B)==pair)==1;
+        }
+        private bool CommitNativeExactAutoWire(SparkTerminal a,SparkTerminal b,out string reason,bool reviewedFeedbackRestore=false)
+        {
+            reason=null;
+            if(!ContextMatches(out reason,!reviewedFeedbackRestore)||BodyHoldsEngineering(out reason)||
+                (!reviewedFeedbackRestore&&HasActivePower(executive.ActiveLevelManager.LayoutLoader.ActiveLayout))||SignalWireBuilder.AnyWireDrawing||
+                (director&&director.IsBusy)||(performer&&performer.IsPerforming)||
+                (deviceOperator&&deviceOperator.IsBusy)||(adaptiveBody&&adaptiveBody.ArmsInMotion))
+            {reason=reason??"Native wire action ownership is unavailable.";return false;}
+            if(!a.CanConnectTo(b,SparkConnectionKind.Wire,SparkConnectionDirection.Bidirectional,out reason))return false;
+            // Reuse the installed native player-tool lease, including inspector binding,
+            // lazy circuit resolution and restoration of the player's original input settings.
+            var port=GetComponent<SparkAINativeSignalWirePort>();
+            if(!port||!port.isActiveAndEnabled||port.IsWiring||port.HasBoardRoute||port.OwnsWithdrawal)
+            {reason="The native player wire port is unavailable or already reserved.";return false;}
+            if(!port.TryFindPlayerBuilder(out var tool,out reason))return false;
+            if(!tool||tool.IsDrawing||(tool.Circuit&&tool.Circuit!=activeCircuit))
+            {reason="The native player wire tool is busy or belongs to a different circuit.";return false;}
+            try
+            {
+                if(!port.Begin(a,b,out reason))return false;
+                if(!port.AttachSource(a,out reason))return false;
+                if(!port.AttachDestination(b,out reason))return false;
+                if(!ExactNativeWire(a,b))
+                {reason="Native wire port succeeded but exact circuit readback did not match.";return false;}
+                return true;
+            }
+            finally
+            {
+                // The port was idle at entry. Abort only our unfinished session.
+                if(port&&port.IsWiring)port.Abort();
+            }
+        }
+
+        private string ExplainNativePlan(SparkNativeWiringPlan plan)
+            => NativeDraft(plan) ? "Native source contract: "+nativeRecord.evidence+
+               ". Exact authored pairs; Auto isolates native power before construction and may place explicitly authored stock. Native objectives remain authoritative." : "";
+
+        private void ReleaseNativeDraft()
+        {
+            if(nativeDraft)Destroy(nativeDraft);
+            nativeDraft=null;nativeRecord=null;nativeLayout=null;
+        }
+
+        // Distinguish completed construction from campaign success. This never writes progression.
+        private void FinishNativeHandoff(string result)
+        {
+            ReleaseRegistration(isolate:false);
+            activeRoutine=null;activeCircuit=null;activeRoot=null;activePlan=null;
+            pauseRequested=false;currentAction="Player action required";
+            SetPhase(ExecutionPhase.Idle);
+            Note(result,false);
+        }
+    }
+}

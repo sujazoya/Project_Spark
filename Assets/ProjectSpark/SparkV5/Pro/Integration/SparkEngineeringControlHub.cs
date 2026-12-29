@@ -780,6 +780,8 @@ private IEnumerator ExecuteSingle(
             if (!director) return Message("Native player wire director is missing.");
             if (!GetContext(out var manager, out var level, out string reason)) return Message(reason);
             var plan = FindActionPlan(level, out reason, requireRevision);
+            var early=EarlyCircuitRecipe(level.Definition.LevelNumber);
+            if(early!=null&&(!plan||NativeDraft(plan)))return StartEarlyCircuit(manager,level,early);
             if (!plan)
             {
                 if(level.Definition.LevelNumber>=94)
@@ -798,6 +800,7 @@ private IEnumerator ExecuteSingle(
                 return StartPanelBoard(plan, manager, level);
             if (plan.NativeBoardProcedure != SparkNativeWiringPlan.BoardProcedure.None)
                 return StartIsolatedBoard(plan, manager, level);
+            if (plan.LevelNumber==20) return StartBridge20(plan,manager,level);
             if (plan.KelvinProcedure) return StartKelvin(plan, manager, level);
             if (plan.WorkstationProcedure) return StartWorkstation(plan, manager, level);
             SparkPowerSupply reviewedSupply = null;

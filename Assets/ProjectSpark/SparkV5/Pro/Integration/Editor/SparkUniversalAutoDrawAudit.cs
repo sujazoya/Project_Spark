@@ -224,6 +224,36 @@ namespace ProjectSpark.SuperAutoDraw.Editor
         private static void RunWaferProcessClosure()=>RunCampaignLevels(new[]{71,72,73},"AIWaferProcessClosure");
         [MenuItem(Menu+"Run Manufacturing Process Acceptance (disposable profile)")]
         private static void RunManufacturingClosure()=>RunCampaignLevels(new[]{74,75,76,77},"AIManufacturingProcessClosure");
+        [MenuItem(Menu+"Run Integrated Systems Acceptance (disposable profile)")]
+        private static void RunIntegratedSystemsClosure()=>RunCampaignLevels(new[]{78,79,80,81},"AIIntegratedSystemsClosure");
+        [MenuItem(Menu+"Run EMC Chamber Acceptance (disposable profile)")]
+        private static void RunEmcChamberClosure()=>RunCampaignLevels(new[]{82},"AIEmcChamberClosure");
+        [MenuItem(Menu+"Run Dynamic Signal Systems Acceptance (disposable profile)")]
+        private static void RunDynamicSignalsClosure()=>RunCampaignLevels(new[]{82,83,84,85,86,87,88},"AIDynamicSignalSystemsClosure");
+        [MenuItem(Menu+"Run Final Process Systems Acceptance (disposable profile)")]
+        private static void RunFinalProcessSystemsClosure()=>RunCampaignLevels(new[]{89,90,91,92,93},"AIFinalProcessSystemsClosure");
+        [MenuItem(Menu+"Run Motion Feedback Acceptance (disposable profile)")]
+        private static void RunMotionFeedbackClosure()=>RunCampaignLevels(new[]{45,47},"AIMotionFeedbackClosure");
+        [MenuItem(Menu+"Run Level 47 Sensor Recovery Acceptance (disposable profile)")]
+        private static void RunSensorRecoveryClosure()=>RunCampaignLevels(new[]{47},"AISensorRecoveryClosure");
+        [MenuItem(Menu+"Run Crossed Encoder Acceptance (disposable profile)")]
+        private static void RunCrossedEncoderClosure()=>RunCampaignLevels(new[]{46},"AICrossedEncoderClosure");
+        [MenuItem(Menu+"Run Position and Decoder Acceptance (disposable profile)")]
+        private static void RunPositionDecoderClosure()=>RunCampaignLevels(new[]{43,44},"AIPositionDecoderClosure");
+        [MenuItem(Menu+"Run RC and Diode Acceptance (disposable profile)")]
+        private static void RunEarlyCircuitClosure()=>RunCampaignLevels(new[]{21,22,23,24,25,26,27},"AIRcDiodeClosure");
+
+        [MenuItem(Menu+"Run Remaining Native Circuit Acceptance (disposable profile)")]
+        private static void RunRemainingNativeCircuitClosure()=>RunCampaignLevels(new[]{20,39,82,83,84,85,86,87,88},"AIRemainingNativeCircuitClosure");
+
+        [MenuItem(Menu+"Run Wheatstone Bridge Acceptance (disposable profile)")]
+        private static void RunBridge20Closure()=>RunCampaignLevels(new[]{20},"AIWheatstoneBridgeClosure");
+
+        [MenuItem(Menu+"Run Isolation Gap Acceptance (disposable profile)")]
+        private static void RunIsolationGapClosure()=>RunCampaignLevels(new[]{39},"AIIsolationGapClosure");
+
+        [MenuItem(Menu+"Run SAR ADC Acceptance (disposable profile)")]
+        private static void RunSARADCClosure()=>RunCampaignLevels(new[]{42},"AISarAdcClosure");
         private static async void RunCampaignLevels(int[] levels,string reportPrefix)
         {
             if(running||!EditorApplication.isPlaying){Debug.LogWarning("Enter Play Mode first.");return;}
@@ -234,14 +264,35 @@ namespace ProjectSpark.SuperAutoDraw.Editor
             string[] rows=Enumerable.Range(1,130).Select(n=>$"{n},NOT_RUN,0,NOT_RUN,NOT_RUN,").ToArray();
             string path=Path.Combine(ReportFolder,reportPrefix+"_"+DateTime.Now.ToString("yyyyMMdd_HHmmss_fff")+".csv");
             Directory.CreateDirectory(ReportFolder);
-            void Save()=>File.WriteAllLines(path,new[]{"Level,AIStatus,VerifiedActions,PhysicalMouse,AndroidTouch,Detail"}.Concat(rows));
+            void Save()
+            {
+                // Readers may open a live report. Never truncate the authoritative
+                // CSV or stop native gameplay because a reader holds it open.
+                string temp=path+".tmp";
+                try
+                {
+                    File.WriteAllLines(temp,new[]{"Level,AIStatus,VerifiedActions,PhysicalMouse,AndroidTouch,Detail"}.Concat(rows));
+                    if(File.Exists(path))File.Replace(temp,path,null);else File.Move(temp,path);
+                }
+                catch(IOException e){Debug.LogWarning("[Super Auto Draw] Report checkpoint deferred: "+e.Message);}
+            }
             Save();running=true;
+            int activeRow=0;int liveCount=0;string liveDetail="";double nextCheckpoint=0;
+            void Checkpoint(string state,int count,string detail)
+            {
+                if(activeRow<=0)return;
+                rows[activeRow-1]=$"{activeRow},{state},{count},NOT_RUN,NOT_RUN,{Csv(detail)}";
+                Save();
+            }
             SparkEngineeringControlHub hub=null;var oldMode=SparkEngineeringControlHub.OperatingMode.Manual;
             try
             {
                 foreach(int n in levels)
                 {
                     if(!EditorApplication.isPlaying||!manager)break;
+                    activeRow=n;liveCount=0;liveDetail="Starting native level";
+                    Checkpoint("RUNNING",0,liveDetail);
+                    Debug.Log($"[Super Auto Draw] Level {n}: RUNNING. Report: {path}");
                     var indexes=manager.GetCampaignLevelIndices().Where(i=>manager.GetLevel(i)&&manager.GetLevel(i).LevelNumber==n).ToArray();
                     string status="FAIL_OR_INCOMPLETE",detail="";int count=0;
                     if(indexes.Length!=1){status="MISSING_OR_AMBIGUOUS_LEVEL";}
@@ -280,8 +331,19 @@ namespace ProjectSpark.SuperAutoDraw.Editor
                                 else
                                 {
                                     until=EditorApplication.timeSinceStartup+1800;
+                                    nextCheckpoint=0;
                                     while(EditorApplication.isPlaying&&manager&&manager.ActiveLevel&&manager.ActiveLevel.LevelNumber==n&&
-                                        hub&&hub.IsExecuting&&EditorApplication.timeSinceStartup<until)await Task.Delay(200);
+                                        hub&&hub.IsExecuting&&EditorApplication.timeSinceStartup<until)
+                                    {
+                                        if(EditorApplication.timeSinceStartup>=nextCheckpoint)
+                                        {
+                                            liveCount=hub.CompletedSteps;
+                                            liveDetail=$"{hub.CurrentAction} | {liveCount}/{hub.TotalSteps} actions | {manager.SatisfiedTargetCount}/{manager.ActiveTargetCount} objectives"+hub.NativeCommissionEvidence;
+                                            Checkpoint("RUNNING",liveCount,liveDetail);
+                                            nextCheckpoint=EditorApplication.timeSinceStartup+3;
+                                        }
+                                        await Task.Delay(200);
+                                    }
                                     if(!EditorApplication.isPlaying||!manager||!hub)break;
                                     count=hub.CompletedSteps;
                                     if(!manager.ActiveLevel||manager.ActiveLevel.LevelNumber!=n)status="LEVEL_CHANGED_UNVERIFIED";
@@ -300,14 +362,19 @@ namespace ProjectSpark.SuperAutoDraw.Editor
                             hub.SelectMode(oldMode);hub=null;
                         }
                     }
-                    rows[n-1]=$"{n},{status},{count},NOT_RUN,NOT_RUN,{Csv(detail)}";Save();
+                    Checkpoint(status,count,detail);activeRow=0;
                     Debug.Log($"[Super Auto Draw] Level {n}: {status}");
                 }
             }
-            catch(Exception e){Debug.LogException(e);}
+            catch(Exception e){liveDetail+=" | "+e.GetType().Name+": "+e.Message;Debug.LogException(e);}
             finally
             {
                 if(hub&&EditorApplication.isPlaying){if(hub.IsExecuting)hub.CancelAutomation();hub.SelectMode(oldMode);}
+                if(activeRow>0)
+                {
+                    try{Checkpoint("INTERRUPTED_OR_INCOMPLETE",liveCount,liveDetail);}
+                    catch(IOException e){Debug.LogWarning("Could not persist interrupted report: "+e.Message);}
+                }
                 running=false;Save();Debug.Log("[Super Auto Draw] Campaign queue ended: "+path);
             }
         }
